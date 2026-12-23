@@ -209,7 +209,7 @@ end Packing
 
 open Packing (sides compact put arrangeLocal)
 
-private def packGeneral (w : Weight) (s : Tree) (u : Wrap) : Tree :=
+def packGeneral (w : Weight) (s : Tree) (u : Wrap) : Tree :=
   let (r,a,v) := sides w u
   let (d,y) := compact w (size s) r a v
   put w (.join s (arrangeLocal w d)) y
