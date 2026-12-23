@@ -112,7 +112,7 @@ open Offline
 
 /-- Only comparisons between labels of the instance are reversed.
 All other labels are placed after those of the instance in label order. -/
-private def invert (xs : IDs) (w : Weight) : Weight :=
+def invert (xs : IDs) (w : Weight) : Weight :=
   let M := (xs.map w).sum
   fun x => if x ∈ xs then M - w x else M + 1 + x
 
@@ -126,7 +126,7 @@ private theorem bound {x : Nat} {xs : IDs} (w : Weight) (h : x ∈ xs) :
     · omega
     · have := ih h; omega
 
-private theorem invert_le {xs : IDs} (w : Weight) {a b : Nat}
+theorem invert_le {xs : IDs} (w : Weight) {a b : Nat}
     (ha : a ∈ xs) (hb : b ∈ xs) :
     invert xs w a ≤ invert xs w b ↔ w b ≤ w a := by
   have := bound w ha
@@ -139,7 +139,7 @@ private theorem invert_out {xs : IDs} (w : Weight) {a b : Nat}
     invert xs w a < invert xs w b := by
   simp only [invert,ha,hb,ite_true,ite_false]; omega
 
-private theorem invert_inj (xs : IDs) {w : Weight} (hw : injective w) :
+theorem invert_inj (xs : IDs) {w : Weight} (hw : injective w) :
     injective (invert xs w) := by
   intro a b e
   by_cases ha : a ∈ xs <;> by_cases hb : b ∈ xs
