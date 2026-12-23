@@ -334,3 +334,10 @@ open LinearMatroid
 #print axioms SoftOrder.raisedOracle
 #print axioms SoftOrder.raised_heap
 #print axioms SoftOrder.raised_quotas
+#print axioms FiniteWeights.covers
+#print axioms TwoHeap.reference_congr
+#print axioms Synthesize.sound
+#print axioms Synthesize.complete
+#print axioms TwoRun.counted_spec
+#print axioms TwoRun.compiled
+#print axioms TwoRun.correct
