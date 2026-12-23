@@ -38,3 +38,5 @@ import LinearMatroid.TwoFlatRun
 import LinearMatroid.TwoPolynomial
 import LinearMatroid.TwoBasis
 import LinearMatroid.TwoPick
+import LinearMatroid.DagQuota
+import LinearMatroid.DagObstruction

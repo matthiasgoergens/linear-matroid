@@ -1,3 +1,4 @@
+import LinearMatroid.TwoFeasible
 import LinearMatroid.TwoPolynomial
 
 /-! A node is represented by the set of its reachable leaves. Multiple
@@ -105,5 +106,54 @@ theorem solve_correct (nd : xs.Nodup) (c : Compatible xs rs)
       ∀ b, Member xs rs k b → Dominates xs le a.val b := by
   obtain ⟨q,h,d⟩ := flat_oracle nd (laminar c k) (attainable_iff.mpr ok) le ord
   exact ⟨q,member_iff.mp h,fun b hb => d b (member_iff.mpr hb)⟩
+
+private def search (p : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | j+1 => if p (j+1) then j+1 else search p j
+
+private theorem search_spec (p : Nat → Bool) (n j : Nat) (hj : j ≤ n) (yes : p j = true) :
+    p (search p n) = true ∧ j ≤ search p n := by
+  induction n with
+  | zero =>
+    have : j = 0 := by omega
+    subst j
+    exact ⟨yes,Nat.le_refl _⟩
+  | succ n ih =>
+    rw [search]
+    split
+    · exact ⟨by assumption,hj⟩
+    next no =>
+      have : j ≠ n+1 := fun e => no (e ▸ yes)
+      exact ih (by omega)
+
+/-- Reorient the numerical intervals at each candidate size. The
+supports are unchanged. This search never examines priorities. -/
+def rank (xs : IDs) (rs : List Rule) :=
+  search (fun k => TwoFamily.feasible xs (rules xs rs k) k) xs.length
+
+theorem rank_spec (nd : xs.Nodup) (c : Compatible xs rs) {j : Nat}
+    (f : Attainable xs rs j) :
+    Attainable xs rs (rank xs rs) ∧ j ≤ rank xs rs := by
+  have iff (k : Nat) : TwoFamily.feasible xs (rules xs rs k) k = true ↔ Attainable xs rs k :=
+    (TwoFamily.feasible_iff nd (laminar c k)).trans attainable_iff
+  have len : j ≤ xs.length := by
+    obtain ⟨a,_,e⟩ := f
+    rw [←e]
+    exact List.length_filter_le ..
+  obtain ⟨ok,h⟩ := search_spec (fun k => TwoFamily.feasible xs (rules xs rs k) k)
+    xs.length j len ((iff j).mpr f)
+  exact ⟨(iff _).mp ok,h⟩
+
+def maximum (xs : IDs) (rs : List Rule) (le : Oracle) := solve xs rs (rank xs rs) le
+
+theorem maximum_correct (nd : xs.Nodup) (c : Compatible xs rs)
+    (f : ∃ j, Attainable xs rs j) (le : Oracle) (ord : WeakOrder xs le) :
+    let a := maximum xs rs le
+    a.calls ≤ 35*xs.length ∧ Member xs rs (rank xs rs) a.val ∧
+      (∀ j, Attainable xs rs j → j ≤ rank xs rs) ∧
+      ∀ b, Member xs rs (rank xs rs) b → Dominates xs le a.val b := by
+  obtain ⟨_,feas⟩ := f
+  obtain ⟨q,m,d⟩ := solve_correct nd c (rank_spec nd c feas).1 le ord
+  exact ⟨q,m,fun _ h => (rank_spec nd c h).2,d⟩
 
 end LinearMatroid.DagQuota

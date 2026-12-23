@@ -10,6 +10,8 @@ This is a research record, not a claim to have settled the literature.
   a 35n comparison bound for basis selection. Lean also proves a
   [polynomial structural work bound](DIRECT.md#structural-work).
   Try [DirectDemo.lean](DirectDemo.lean).
+* **[DAG quotas](DAG.md)** — compatible splits still admit 35n queries.
+  A single shared leaf can otherwise defeat every comparison-only solver.
 * **[Splits and shared heap views](SPLITS.md)** — rank-one splits force
   sorting complexity. Shared deletion has an equivalent matching
   formulation and can break greedy optimality even without empty pops.

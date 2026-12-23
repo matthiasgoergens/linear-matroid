@@ -5,6 +5,9 @@ handles upper quotas as intervals with lower bound zero. Choose the
 maximum feasible size with `largest` and pass it to `flat`. This route
 uses at most 35n queries and supports arbitrary weak orders.
 
+**Shared leaves.** [DAG quotas](DAG.md) gives a 35n algorithm for
+compatible splits and a four-leaf counterexample for unrestricted overlaps.
+
 **Earlier comparison bound.** Given n distinct labels and laminar capacity rules,
 [FamilyRun.correct](LinearMatroid/FamilyRun.lean) proves that a deterministic
 Lean program finds a maximum-weight basis with at most 65,536n comparisons.

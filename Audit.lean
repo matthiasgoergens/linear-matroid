@@ -408,3 +408,10 @@ open LinearMatroid
 #print axioms Two.Eight.prepare_spec
 #print axioms Two.Eight.pick_volume
 #print axioms Two.Direct.batch_spec
+#print axioms TwoFamily.feasible_iff
+#print axioms DagQuota.laminar
+#print axioms DagQuota.solve_correct
+#print axioms DagQuota.rank_spec
+#print axioms DagQuota.maximum_correct
+#print axioms DagObstruction.at_most_two
+#print axioms DagObstruction.no_solver
