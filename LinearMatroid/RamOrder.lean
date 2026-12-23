@@ -50,7 +50,7 @@ theorem cutList_spec (k : Nat) (xs : IDs) :
       simp [cutList,e]
       omega
 
-private def merging (le : Oracle) : IDs → IDs → Run (Work IDs)
+def merging (le : Oracle) : IDs → IDs → Run (Work IDs)
   | [], ys => ⟨⟨ys,0⟩,12⟩
   | xs, [] => ⟨⟨xs,0⟩,12⟩
   | x::xs, y::ys =>
@@ -63,7 +63,7 @@ private def merging (le : Oracle) : IDs → IDs → Run (Work IDs)
 termination_by xs ys => xs.length + ys.length
 decreasing_by all_goals simp
 
-private theorem merging_spec (le : Oracle) (xs ys : IDs) :
+theorem merging_spec (le : Oracle) (xs ys : IDs) :
     (merging le xs ys).val = merge le xs ys ∧
     (merge le xs ys).val.length = xs.length + ys.length ∧
     (merging le xs ys).steps ≤ 49*(xs.length+ys.length)+12 := by
@@ -100,7 +100,7 @@ decreasing_by
       List.length_take,List.length_drop] at *
     omega
 
-private theorem combine {a b : Nat} (ha : 0 < a) (hb : 0 < b) :
+theorem sort_combine {a b : Nat} (ha : 0 < a) (hb : 0 < b) :
     1000*(a+1)^2 + 1000*(b+1)^2 + 97*(a+b) + 96 ≤ 1000*(a+b+1)^2 := by
   have h := Nat.mul_le_mul_left a hb
   have h' := Nat.mul_le_mul_right b ha
@@ -125,7 +125,7 @@ private theorem sort_spec (le : Oracle) (xs : IDs) :
     obtain ⟨ep,lp,cp⟩ := merging_spec le (order le (xs.take k)).val (order le (xs.drop k)).val
     obtain ⟨eq,cq⟩ := cutList_spec k xs
     have total : (xs.take k).length + (xs.drop k).length = xs.length := by simp [k]; omega
-    have lim := combine (a:=(xs.take k).length) (b:=(xs.drop k).length)
+    have lim := sort_combine (a:=(xs.take k).length) (b:=(xs.drop k).length)
       (by simp [k]; omega) (by simp [k]; omega)
     rw [total] at lim
     change (order le (xs.take k)).val.length = _ at la
