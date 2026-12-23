@@ -26,7 +26,7 @@ theorem solveWork_le (h : mass s ≤ M) (nd : (ids s).Nodup) (cl : size s = 0)
 theorem solve_polynomial (nd : (ids s).Nodup) (cl : size s = 0)
     (ord : WeakOrder (ids s) le) :
     solveWork s le ≤ polynomial (mass s) ∧
-    (solve s le).calls ≤ 50*n s ∧ (solve s le).val.Nodup ∧
+    (solve s le).calls ≤ 35*n s ∧ (solve s le).val.Nodup ∧
     (solve s le).val.Perm
       (reference (Decision.encode (ids s) (ranks (ids s) le)) s).accepted :=
   ⟨solveWork_le (Nat.le_refl _) nd cl (represents ord),
@@ -39,7 +39,7 @@ def classifyWork (s : Tree) (le : Oracle) :=
 
 theorem classify_polynomial (nd : (ids s).Nodup) (ord : WeakOrder (ids s) le) :
     classifyWork s le ≤ 2*mass s + 4*polynomial (mass s+1) ∧
-    (classify s le).calls ≤ 100*n s ∧
+    (classify s le).calls ≤ 70*n s ∧
     ∀ x ∈ ids s, let spec := reference (Decision.encode (ids s) (ranks (ids s) le)) s
       (x ∈ (classify s le).rejected ↔ x ∈ spec.rejected) ∧
       (x ∈ (classify s le).live ↔ x ∈ spec.live) ∧
@@ -61,7 +61,7 @@ theorem quotas_polynomial (t : TwoExchange.Tree) (k : Nat)
     (r : Represents (TwoExchange.labels t) le w) :
     quotaWork t k le ≤ (TwoFamily.nodes t+1)*(TwoFamily.nodes t+1) +
         polynomial (3*(TwoFamily.nodes t+1)) ∧
-    (quotas t k le).calls ≤ 50*(TwoExchange.labels t).length ∧
+    (quotas t k le).calls ≤ 35*(TwoExchange.labels t).length ∧
     TwoCompile.Optimal t k w (quotas t k le).val := by
   refine ⟨?_,quotas_correct t k nd feas r⟩
   obtain ⟨b,h⟩ := feas
@@ -79,7 +79,7 @@ def flatPolynomial (n r : Nat) :=
 theorem flat_polynomial {xs : IDs} {rs : List Rule} {k : Nat}
     (nd : xs.Nodup) (lam : Laminar xs rs) (f : Attainable xs rs k) (ord : WeakOrder xs le) :
     flatWork xs rs k le ≤ flatPolynomial xs.length rs.length ∧
-    (flat xs rs k le).calls ≤ 50*xs.length ∧ Member xs rs k (flat xs rs k le).val ∧
+    (flat xs rs k le).calls ≤ 35*xs.length ∧ Member xs rs k (flat xs rs k le).val ∧
     ∀ b, Member xs rs k b → Dominates xs le (flat xs rs k le).val b := by
   refine ⟨Nat.add_le_add (TwoFamily.frontWork_le xs rs k nd) ?_,flat_oracle nd lam f le ord⟩
   split

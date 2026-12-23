@@ -48,7 +48,7 @@ arrival twice. Only the residual mask survives in the returned closure. -/
 def pass (fee : Fee) (rec : Engine) (s : Tree) (le : Oracle) : Run :=
   if n s ≤ block then leaf s le else
     let p := batch le s
-    let data := sampleData p.val
+    let data := Eight.sampleData p.val
     let a := rec data.1 le
     let zs := data.2 a.answer.val
     let m := fun x => decide (x ∈ zs)

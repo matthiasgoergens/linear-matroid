@@ -20,12 +20,12 @@ def weights (x : Nat) := (173*x + 17) % 317
 def directExample := solve forked (fun i j => decide (weights i ≤ weights j))
 #eval (directExample.calls,directExample.val.length,directExample.val.take 10)
 
--- Both 2176-label children exceed the block size, forcing a fork.
+-- Both 4352-label children exceed the block size, forcing a fork.
 def largeSide (start : Nat) : Tree :=
-  .batch .nil (List.range' start 2176) 180 90
+  .batch .nil (List.range' start 4352) 180 90
 
 def largeFork : Tree :=
-  .batch (.join (largeSide 0) (largeSide 2176)) (List.range' 4352 24) 1700 2136
+  .batch (.join (largeSide 0) (largeSide 4352)) (List.range' 8704 24) 3700 4488
 
 def largeResult := solve largeFork (fun i j => decide (weights i ≤ weights j))
 #eval (largeResult.calls,largeResult.val.length,largeResult.val.take 10)

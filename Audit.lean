@@ -405,3 +405,6 @@ open LinearMatroid
 #print axioms Two.Direct.quartic
 #print axioms Two.Direct.flat_degree
 #print axioms Two.Direct.basis_polynomial
+#print axioms Two.Eight.prepare_spec
+#print axioms Two.Eight.pick_volume
+#print axioms Two.Direct.batch_spec

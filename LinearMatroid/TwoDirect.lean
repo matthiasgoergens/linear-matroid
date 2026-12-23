@@ -1,5 +1,5 @@
 import LinearMatroid.TwoWalk
-import LinearMatroid.TwoPick
+import LinearMatroid.TwoEightPick
 import LinearMatroid.TwoSolve
 
 /-! The elementary recursive algorithm. All executable functions receive
@@ -21,7 +21,7 @@ def small (s : Tree) (le : Oracle) : Work Test :=
 def phase (rec : Solver) (s : Tree) (le : Oracle) : Work Test :=
   if n s ≤ block then small s le else
     let p := batch le s
-    let data := sampleData p.val
+    let data := Eight.sampleData p.val
     let first := rec data.1 le
     let zs := data.2 first.val
     let marked := fun x => decide (x ∈ zs)
@@ -38,13 +38,13 @@ def loop : Nat → Solver
       ⟨fun x => !p.val x,p.calls⟩
 
 def Right (s : Tree) (w : Weight) (p : Work Test) :=
-  p.calls ≤ 50*n s ∧ ∀ x ∈ ids s, p.val x = true ↔ hit w s x
+  p.calls ≤ 35*n s ∧ ∀ x ∈ ids s, p.val x = true ↔ hit w s x
 
 variable {s : Tree} {le : Oracle} {w : Weight}
 
 private theorem small_spec (r : Represents (ids s) le w) (inj : injective w)
     (lim : n s ≤ block) : Right s w (small s le) := by
-  obtain ⟨c,a⟩ := local_order (d:=11) r inj lim
+  obtain ⟨c,a⟩ := local_order (d:=12) r inj lim
   simp only [Right,small,indexed_eq]
   refine ⟨by unfold n block at *; omega,fun x hx => ?_⟩
   rw [decide_eq_true_eq,←hit_agree a hx]
@@ -71,17 +71,17 @@ private theorem phase_spec {fuel : Nat} {rec : Solver} (ih : Valid fuel rec)
     have dp : (ids p.val).Nodup := perm.nodup_iff.mpr nd
     have cp : size p.val = 0 := by rw [size,eq]; exact cl
     have orient : n p.val ≤ 2*rank p.val := by rw [lp,rank,eq]; exact major
-    change 4*p.calls + 1350*cost p.val + 8104 ≤ 50*n s at costP
-    obtain ⟨ct,nt,smallT,pass⟩ := pick_volume dp cp orient so
-    let t := (pick p.val).1
-    have sub : ids t ⊆ ids s := (pick_sub dp so).subset.trans perm.subset
+    change 8*p.calls + 4165*cost p.val + 24998 ≤ 105*n s at costP
+    obtain ⟨ct,nt,smallT,pass⟩ := Eight.pick_volume dp cp orient so
+    let t := (Eight.pick p.val).1
+    have sub : ids t ⊆ ids s := (Eight.pick_sub dp so).subset.trans perm.subset
     have lt : n t ≤ fuel := by
-      change 4*n t ≤ n p.val + 3*cost p.val at smallT
+      change 8*n t ≤ n p.val + 7*cost p.val at smallT
       omega
     let first := rec t le
     have correct₁ : Right t w first := ih t le w lt nt ct
       (fun x hx y hy => r x (sub hx) y (sub hy)) inj
-    let m := (pick p.val).2 first.val
+    let m := (Eight.pick p.val).2 first.val
     obtain ⟨safe,shrink⟩ := pass w rfl inj _ correct₁.2
     have cert : ∀ x ∈ ids s, m x = true → hit w s x := by
       intro x hx mx
@@ -90,7 +90,7 @@ private theorem phase_spec {fuel : Nat} {rec : Solver} (ih : Valid fuel rec)
     obtain ⟨pr,sz,restore⟩ := prune_spec s m nd inj cert
     have residual : (ids (prune s m)).Perm ((ids p.val).filter (fun x => !m x)) :=
       pr.trans (perm.symm.filter _)
-    have dec : 4*(n t + n (prune s m)) ≤ 3*n s + 27*cost p.val := by
+    have dec : 8*(n t + n (prune s m)) ≤ 5*n s + 119*cost p.val := by
       rw [←lp]
       unfold n
       rw [residual.length_eq]

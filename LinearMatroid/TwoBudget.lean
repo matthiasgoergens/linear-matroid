@@ -60,12 +60,12 @@ private theorem pass_cap (cap : Capped fee M B) (ih : Fits fee M B f)
     have dp : (ids p.val).Nodup := perm.nodup_iff.mpr nd
     have cp : size p.val = 0 := by rw [size,eq]; exact cl
     have orient : n p.val ≤ 2*rank p.val := by rw [lp,rank,eq]; exact major
-    change 4*p.calls + 1350*cost p.val + 8104 ≤ 50*n s at costP
-    obtain ⟨ct,nt,smallT,pass⟩ := pick_volume dp cp orient so
-    let t := (pick p.val).1
-    have sub : ids t ⊆ ids s := (pick_sub dp so).subset.trans perm.subset
+    change 8*p.calls + 4165*cost p.val + 24998 ≤ 105*n s at costP
+    obtain ⟨ct,nt,smallT,pass⟩ := Eight.pick_volume dp cp orient so
+    let t := (Eight.pick p.val).1
+    have sub : ids t ⊆ ids s := (Eight.pick_sub dp so).subset.trans perm.subset
     have lt : n t ≤ f := by
-      change 4*n t ≤ n p.val + 3*cost p.val at smallT
+      change 8*n t ≤ n p.val + 7*cost p.val at smallT
       omega
     let first := (run fee f t le).answer
     have correct₁ : Right t w first := by
@@ -73,7 +73,7 @@ private theorem pass_cap (cap : Capped fee M B) (ih : Fits fee M B f)
       rw [erase]
       exact loop_spec f t le w lt nt ct
         (fun x hx y hy => r x (sub hx) y (sub hy)) inj
-    let m := (pick p.val).2 first.val
+    let m := (Eight.pick p.val).2 first.val
     obtain ⟨safe,shrink⟩ := pass w rfl inj _ correct₁.2
     have cert : ∀ x ∈ ids s, m x = true → hit w s x := by
       intro x hx mx
@@ -82,7 +82,7 @@ private theorem pass_cap (cap : Capped fee M B) (ih : Fits fee M B f)
     obtain ⟨pr,sz,restore⟩ := prune_spec s m nd inj cert
     have residual : (ids (prune s m)).Perm ((ids p.val).filter (fun x => !m x)) :=
       pr.trans (perm.symm.filter _)
-    have dec : 4*(n t + n (prune s m)) ≤ 3*n s + 27*cost p.val := by
+    have dec : 8*(n t + n (prune s m)) ≤ 5*n s + 119*cost p.val := by
       rw [←lp]
       unfold n
       rw [residual.length_eq]
@@ -98,9 +98,9 @@ private theorem pass_cap (cap : Capped fee M B) (ih : Fits fee M B f)
       (fun x hx y hy => r x (sub hx) y (sub hy)) inj
     obtain ⟨bs,bp⟩ := ih hm (by omega) du (sz.trans cl)
       (fun x hx y hy => r x (sub' hx) y (sub' hy)) inj
-    let z := (sampleData p.val).2 first.val
+    let z := (Eight.sampleData p.val).2 first.val
     have nz : z.length ≤ n s :=
-      Nat.le_trans ((Sample.prepare_spec _ dp so).part first.val).length_le (Nat.le_of_eq lp)
+      Nat.le_trans ((Eight.prepare_spec _ dp so).part first.val).length_le (Nat.le_of_eq lp)
     let a := run fee f t le
     let b := run fee f (prune s m) le
     change a.steps ≤ _ at as₁
@@ -163,7 +163,7 @@ theorem run_cap (cap : Capped fee M B) (fuel : Nat) : Fits fee M B fuel := by
 
 /-- Includes decoding the accepted labels and forwarding all comparator calls. -/
 def total (M B : Nat) :=
-  budget M B M + 2*(M*M) + M*(probes M M+1) + 50*M*(M+2)
+  budget M B M + 2*(M*M) + M*(probes M M+1) + 35*M*(M+2)
 
 theorem execute_cap (cap : Capped fee M B) (h : mass s ≤ M)
     (nd : (ids s).Nodup) (cl : size s = 0) (r : Represents (ids s) le w) :
@@ -175,10 +175,10 @@ theorem execute_cap (cap : Capped fee M B) (h : mass s ≤ M)
     Nat.mul_le_mul_right _ (by omega : 2*n s+1 ≤ 2*M+1)
   have v : probes M (n s) ≤ probes M M :=
     Nat.mul_le_mul_right _ (by omega : n s+1 ≤ M+1)
-  have z : (run fee (n s) s (tie le)).answer.calls ≤ 50*n s := by
+  have z : (run fee (n s) s (tie le)).answer.calls ≤ 35*n s := by
     rw [erase]
     exact (loop_correct _ nd cl (tie_spec r) (Decision.strict _ _)).1
-  have q := Nat.mul_le_mul (Nat.le_trans z (Nat.mul_le_mul_left 50 ns))
+  have q := Nat.mul_le_mul (Nat.le_trans z (Nat.mul_le_mul_left 35 ns))
     (show n s+2 ≤ M+2 by omega)
   have p := Nat.mul_le_mul ns (Nat.add_le_add_right (Nat.le_trans b v) 1)
   simp only [execute,total]

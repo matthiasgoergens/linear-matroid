@@ -13,7 +13,7 @@ theorem quotas_correct (s : TwoExchange.Tree) (k : Nat)
     (nd : (TwoExchange.labels s).Nodup) (feas : ∃ b, TwoExchange.Basis s k b)
     {le : Oracle} {w : Weight} (r : Represents (TwoExchange.labels s) le w) :
     let out := quotas s k le
-    out.calls ≤ 50*(TwoExchange.labels s).length ∧ TwoCompile.Optimal s k w out.val := by
+    out.calls ≤ 35*(TwoExchange.labels s).length ∧ TwoCompile.Optimal s k w out.val := by
   obtain ⟨b,h⟩ := feas
   have a := loop_correct (TwoCompile.fixed s k) (by simpa) (TwoCompile.closed h)
     (le:=tie le) (w:=Decision.encode (TwoExchange.labels s) w)
@@ -29,7 +29,7 @@ theorem maximum_correct (s : TwoExchange.Tree) (nd : (TwoExchange.labels s).Nodu
     (feas : TwoCompile.viable s = true) {le : Oracle} {w : Weight}
     (r : Represents (TwoExchange.labels s) le w) :
     let out := maximum s le
-    out.calls ≤ 50*(TwoExchange.labels s).length ∧
+    out.calls ≤ 35*(TwoExchange.labels s).length ∧
       TwoCompile.Optimal s (TwoCompile.upper s) w out.val :=
   quotas_correct s _ nd ((TwoCompile.feasible_iff ..).mpr
     ⟨feas,TwoCompile.range feas,Nat.le_refl _⟩) r

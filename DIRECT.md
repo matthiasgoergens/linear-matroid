@@ -25,12 +25,11 @@ def priority (x : Nat) := [9,1,7,3][x]?.getD 0
 -- [0, 2]
 ```
 
-For a run large enough to exercise recursion, the demo also melds two
-1,024-label subtrees, inserts another 24 labels and empties the result.
-It accepts 1,012 labels in 31,891 queries, down from 820,831 with insertion
-sort and the previous block size. The 4,376-label example exercises a
-fork with two large children and takes 71,710 queries. These counts are
-specific to the examples.
+The demo also melds two 1,024-label subtrees, inserts another 24 labels
+and empties the result. It accepts 1,012 labels in 20,349 queries. This
+now fits in the base case. The 8,728-label example exercises recursion
+and a fork with two large children. It takes 144,547 queries. These counts
+are specific to the examples.
 
 ## Interfaces and proofs
 
@@ -40,12 +39,12 @@ first priority is at most the second. Ties go in increasing label order.
 
 | Function | Input and output | Checked theorem | Query bound |
 |---|---|---|---|
-| [basis](LinearMatroid/TwoBasis.lean) | Upper quotas to optimal basis mask, rank inferred | `basis_polynomial` | 50n |
-| [solve](LinearMatroid/TwoExecute.lean) | Closed heap to accepted labels | `solve_correct` | 50n |
-| [classify](LinearMatroid/TwoExecute.lean) | Arbitrary heap to rejected, live and accepted labels | `classify_correct`, `oracle_correct` | 100n |
-| [quotas](LinearMatroid/TwoQuotaRun.lean) | Quota tree and feasible size to optimal labels | `quotas_correct` | 50n |
-| [maximum](LinearMatroid/TwoQuotaRun.lean) | Viable tree to an optimal largest feasible set | `maximum_correct` | 50n |
-| [flat](LinearMatroid/TwoFlatRun.lean) | Laminar interval rules and feasible size to optimal labels | `flat_oracle`, `flat_signed` | 50n |
+| [basis](LinearMatroid/TwoBasis.lean) | Upper quotas to optimal basis mask, rank inferred | `basis_polynomial` | 35n |
+| [solve](LinearMatroid/TwoExecute.lean) | Closed heap to accepted labels | `solve_correct` | 35n |
+| [classify](LinearMatroid/TwoExecute.lean) | Arbitrary heap to rejected, live and accepted labels | `classify_correct`, `oracle_correct` | 70n |
+| [quotas](LinearMatroid/TwoQuotaRun.lean) | Quota tree and feasible size to optimal labels | `quotas_correct` | 35n |
+| [maximum](LinearMatroid/TwoQuotaRun.lean) | Viable tree to an optimal largest feasible set | `maximum_correct` | 35n |
+| [flat](LinearMatroid/TwoFlatRun.lean) | Laminar interval rules and feasible size to optimal labels | `flat_oracle`, `flat_signed` | 35n |
 
 Use `largest xs rules` for a feasible flat instance of unknown rank.
 The functions assume the stated preconditions. For example `solve`
@@ -65,15 +64,15 @@ on the two parts. This step makes no priority queries.
   The Python prototype caches individual comparisons on demand instead.
 * [TwoWalk](LinearMatroid/TwoWalk.lean) expands the input into binary joins
   and buffers paths with small side trees. The buffer proof bounds both
-  local queries and emitted batches. Lean uses block size 2,048, so each local
-  sort sees at most 4,096 labels. Python defaults to 1,408.
+  local queries and emitted batches. Lean uses block size 4,096, so each local
+  sort sees at most 8,192 labels. Python defaults to 1,408.
 * [TwoPack](LinearMatroid/TwoPack.lean) computes the same six classes as
   Python's `pack_path` by evaluating changes in threshold counts at both
   extreme incoming orders. Python explicitly simulates the extremes.
   A terminal with no incoming heap is evaluated directly.
-* [TwoPick](LinearMatroid/TwoPick.lean) takes sorted positions 1, 5, 9 and
-  so on. Rejection of a representative certifies it and up to three
-  preceding neighbours. [TwoDelete](LinearMatroid/TwoDelete.lean) removes
+* [TwoEightPick](LinearMatroid/TwoEightPick.lean) takes sorted positions 1, 9, 17 and
+  so on. Rejection of a representative certifies it and up to seven
+  preceding neighbours. Python retains groups of four. [TwoDelete](LinearMatroid/TwoDelete.lean) removes
   the marks from the original tree and cancels minimum pops on their
   paths. Python recomputes residual quotas.
 * [TwoDirect](LinearMatroid/TwoDirect.lean) runs both recursive calls.
@@ -83,38 +82,45 @@ on the two parts. This step makes no priority queries.
   The fuel parameter starts at n. The proof shows each recursive input
   is strictly smaller, so no nonempty input exhausts fuel.
 
-## Why 50n comparisons suffice
+## Why 35n comparisons suffice
 
-Let c be the comparisons used by batching, h the batches it produces,
-s the sample size and r the number of residual labels. The
-[sample proof](LinearMatroid/TwoSample.lean) keeps its rounding term
-instead of immediately bounding the two calls by a fixed fraction.
+Let c be the comparisons used by batching, h the number of batches
+it produces, s the sample size and r the number of residual labels.
+[TwoEightPick](LinearMatroid/TwoEightPick.lean) proves
 
-    4(s + r) ≤ 3n + 27h.
+    8(s + r) ≤ 5n + 119h.
 
-To prove a total of 50n by induction, we need to pay c plus 50(s+r).
-Multiplying by four shows that it suffices to prove
-4c + 1,350h ≤ 50n. This lets a pass with many batches benefit from
-the lower cost of sorting smaller blocks.
+Here is where 119 comes from. Write d for the number of minimum pops
+after orienting the heap, q for the number in the sample and z for
+the number of original labels marked for removal. We have
 
-[TwoWalk](LinearMatroid/TwoWalk.lean) proves the stronger invariant
+    8s ≤ n + 7h,    d ≤ 8q + 7h,    8q ≤ z + 7h.
+
+Thus z ≥ d − 14h ≥ n/2 − 14h. Substituting r = n − z gives the
+claimed 7 + 8·14 = 119. The earlier groups of four gave
+4(s + r) ≤ 3n + 27h. Moving to eight reduces the leading recursive
+fraction from 3/4 to 5/8 at the expense of larger rounding losses.
+
+For induction we need c + 35(s+r) ≤ 35n. Multiplying through by
+eight shows that 8c + 4,165h ≤ 105n suffices.
+[TwoWalk](LinearMatroid/TwoWalk.lean) proves a stronger invariant
 for a partially compressed subtree with m pending labels
 
-    4c + 1,350h + 50m + 16,208 ≤ 50n.
+    8c + 4,165h + 105m + 49,996 ≤ 105n.
 
-* A terminal of size t between 2,049 and 4,096 emits three batches.
-  Balanced merge sort costs at most 12t − 4,095 comparisons by
-  `local_order_affine`. So 4(12t − 4,095) + 3·1,350 + 16,208 ≤ 50t.
+* A terminal of size t between 4,097 and 8,192 emits three batches.
+  Balanced merge sort costs at most 13t − 8,191 comparisons by
+  `local_order_affine`. Thus 8(13t − 8,191) + 3·4,165 + 49,996 ≤ 105t.
 * Closing a pending path emits at most six batches. Sorting m labels
-  costs at most 11m + 1 by `local_order_tight`. Thus closing costs at
-  most 44m + 8,104 in the scaled inequality. For m > 2,048 the 50m
-  term alone covers this. For shorter paths use up to 8,104 from
-  the reserve. At a fork the two children each retain at least 8,104,
+  costs at most 12m + 1 by `local_order_tight`. Thus closing costs
+  at most 96m + 24,998 in the scaled inequality. For m > 4,096 the
+  105m term covers this. For shorter paths use up to 24,998 from the
+  reserve. At a fork the two children each retain at least 24,998,
   restoring the full reserve at the parent.
 
-At the root this gives 4c + 1,350h + 8,104 ≤ 50n. The positive slack
-forces both calls to be strictly smaller. Inputs of size at most 2,048
-use a direct sort with at most 11n comparisons.
+At the root this gives 8c + 4,165h + 24,998 ≤ 105n. The positive slack
+forces both calls to be strictly smaller. Inputs of size at most 4,096
+use a direct sort with at most 12n comparisons.
 
 The query count is the `calls` field of the executable result.
 The following work analysis accounts separately for structural operations.
@@ -152,11 +158,11 @@ The constants measure the chosen structural charges.
 
 | Interface | Queries | Structural work upper bound |
 |---|---:|---:|
-| Closed heap | 50n | P(M) |
-| Three final sets | 100n | 2M + 4P(M+1) |
-| Quota tree with t nodes | 50n | (t+1)² + P(3(t+1)) |
-| Flat intervals, feasible size | 50n | F(n,r) |
-| Upper quotas, rank inferred | 50n | r + 2F(n,r) + n(n+1) |
+| Closed heap | 35n | P(M) |
+| Three final sets | 70n | 2M + 4P(M+1) |
+| Quota tree with t nodes | 35n | (t+1)² + P(3(t+1)) |
+| Flat intervals, feasible size | 35n | F(n,r) |
+| Upper quotas, rank inferred | 35n | r + 2F(n,r) + n(n+1) |
 
 [TwoPolynomial](LinearMatroid/TwoPolynomial.lean) proves
 P(M) ≤ 37,000(M+1)⁴ and F(n,r) ≤ 90,000,000((n+1)(r+1))⁴
@@ -169,7 +175,7 @@ The work functions define an upper cost semantics for the direct code.
 A traversal charges for visited constructors and list cells. Arithmetic on
 counts, label tests, the supplied rule membership predicates and priority
 queries are unit operations. Local bag operations such as sorting and
-indexing up to 4,096 labels are fixed-size primitives. Their priority
+indexing up to 8,192 labels are fixed-size primitives. Their priority
 queries still count individually toward the separate comparison bound.
 
 * [TwoFamilyWork](LinearMatroid/TwoFamilyWork.lean) charges for the splits,

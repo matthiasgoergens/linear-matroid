@@ -26,7 +26,7 @@ theorem validTree (nd : xs.Nodup) (ne : xs ≠ []) (lam : Laminar xs rs)
 theorem flat_correct (nd : xs.Nodup) (lam : Laminar xs rs) (f : Attainable xs rs k)
     {le : Oracle} {w : Weight} (r : Represents xs le w) :
     let out := flat xs rs k le
-    out.calls ≤ 50*xs.length ∧ Member xs rs k out.val ∧
+    out.calls ≤ 35*xs.length ∧ Member xs rs k out.val ∧
       ∀ b, Member xs rs k b →
         (b.map w).sum ≤ (out.val.map w).sum ∧
         ∀ t, Quota.above t (b.map w) ≤ Quota.above t (out.val.map w) := by
@@ -52,7 +52,7 @@ theorem flat_correct (nd : xs.Nodup) (lam : Laminar xs rs) (f : Attainable xs rs
 theorem flat_oracle (nd : xs.Nodup) (lam : Laminar xs rs) (f : Attainable xs rs k)
     (le : Oracle) (ord : WeakOrder xs le) :
     let out := flat xs rs k le
-    out.calls ≤ 50*xs.length ∧ Member xs rs k out.val ∧
+    out.calls ≤ 35*xs.length ∧ Member xs rs k out.val ∧
       ∀ b, Member xs rs k b → Dominates xs le out.val b := by
   obtain ⟨cost,ok,dom⟩ := flat_correct nd lam f (represents ord)
   exact ⟨cost,ok,fun b hb => dominance ord ok.1 hb.1 (dom b hb).2⟩
@@ -60,7 +60,7 @@ theorem flat_oracle (nd : xs.Nodup) (lam : Laminar xs rs) (f : Attainable xs rs 
 theorem flat_signed (nd : xs.Nodup) (lam : Laminar xs rs) (f : Attainable xs rs k)
     (w : Nat → Int) :
     let out := flat xs rs k (fun x y => decide (w x ≤ w y))
-    out.calls ≤ 50*xs.length ∧ Member xs rs k out.val ∧
+    out.calls ≤ 35*xs.length ∧ Member xs rs k out.val ∧
       ∀ b, Member xs rs k b → (b.map w).sum ≤ (out.val.map w).sum := by
   have r : Represents xs (fun x y => decide (w x ≤ w y)) (Signed.offset xs w) := by
     intro x hx y hy

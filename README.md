@@ -7,7 +7,7 @@ This is a research record, not a claim to have settled the literature.
 
 * **[Executable elementary solver in Lean](DIRECT.md)** — the recursive
   [Python algorithm](two_sided.py) ported to Lean with correctness and
-  a 50n comparison bound for basis selection. Lean also proves a
+  a 35n comparison bound for basis selection. Lean also proves a
   [polynomial structural work bound](DIRECT.md#structural-work).
   Try [DirectDemo.lean](DirectDemo.lean).
 * **[Splits and shared heap views](SPLITS.md)** — rank-one splits force
@@ -19,9 +19,9 @@ This is a research record, not a claim to have settled the literature.
 * **[Soft heaps for the double-ended problem](SOFT_TWO.md)** — an alternative
   Lean proof using first reports from static soft min-heaps on unsorted
   batches, with a [Python implementation](soft_two.py).
-* **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 50n
+* **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 35n
   comparisons for [flat lists of laminar intervals](LinearMatroid/TwoFlatRun.lean)
-  and 100n for the [three final sets of a shy double-ended meldable
+  and 70n for the [three final sets of a shy double-ended meldable
   heap](LinearMatroid/TwoExecute.lean). See the [proof guide](FORMAL.md#two-sided-quotas-and-double-ended-heaps),
   [path lemma](TWOPATH.md) and [Python prototype](two_sided.py).
 * **[Laminar matroids in Lean](FORMAL.md#from-a-family-of-sets-to-a-basis)** — a deterministic

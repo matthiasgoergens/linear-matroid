@@ -1,6 +1,6 @@
 import LinearMatroid.TwoMass
 import LinearMatroid.TwoWalk
-import LinearMatroid.TwoPick
+import LinearMatroid.TwoEightPick
 
 /-! Even programs with arbitrarily many empty operations produce small samples.
 A bound on batch count alone would miss empty subtrees. We charge every fork
@@ -92,21 +92,21 @@ theorem batch_mass (nd : (ids s).Nodup) (r : Represents (ids s) le w)
   omega
 
 private theorem sample_nodes (s : Tree) :
-    mass (Sample.prepare s).1 = n (Sample.prepare s).1 + 4*cost s + 2*joins s + 1 := by
+    mass (Eight.prepare s).1 = n (Eight.prepare s).1 + 4*cost s + 2*joins s + 1 := by
   induction s <;>
-    simp only [Sample.prepare,Sample.trimmed,Sample.fresh,mass,n,ids,List.length_nil,
+    simp only [Eight.prepare,Eight.trimmed,Eight.fresh,mass,n,ids,List.length_nil,
       List.length_append,cost,joins] at * <;> omega
 
 /-- The entire sample, counting even empty constructors, fits inside the
 original label budget. This avoids multiplying structural size at every level. -/
 theorem sample_mass_le (nd : (ids s).Nodup) (r : Represents (ids s) le w)
-    (inj : injective w) (big : block < n s) : mass (pick (batch le s).val).1 ≤ n s := by
+    (inj : injective w) (big : block < n s) : mass (Eight.pick (batch le s).val).1 ≤ n s := by
   have h := batch_dense le big
   obtain ⟨sort,p,b,_⟩ := batch_spec nd r inj big
-  have hi := (Sample.prepare_spec _ (p.nodup_iff.mpr nd) sort).high
+  have hi := (Eight.prepare_spec _ (p.nodup_iff.mpr nd) sort).high
   have eq := p.length_eq
   unfold Dense at h
-  simp only [pick,sampleData,sample_nodes,n] at *
+  simp only [Eight.pick,Eight.sampleData,sample_nodes,n] at *
   omega
 
 end LinearMatroid.Two.Direct

@@ -3,13 +3,13 @@ import LinearMatroid.TwoPack
 import LinearMatroid.TwoBinary
 
 /-! Execution of the bottom-up walk. A pending path contains at most
-2048 labels after trimming. The amortised invariant also bounds the
+4096 labels after trimming. The amortised invariant also bounds the
 number of batches emitted, including batches with no fresh labels. -/
 namespace LinearMatroid.Two.Direct
 open Offline Comparison
 
 abbrev n (s : Tree) := (ids s).length
-abbrev block := 2048
+abbrev block := 4096
 
 structure Buffer where
   base : Tree
@@ -56,9 +56,9 @@ variable {le : Oracle} {w : Weight} {s t : Tree} {b : Buffer}
 private structure Ready (w : Weight) (s : Tree) (b : Buffer) : Prop where
   sorted : Sorted (fun v => v = w) b.base
   perm : (ids b.base ++ labels b.path).Perm (ids s)
-  -- Four times the query cost, plus 50 · 27 per batch for recursive
-  -- rounding. Each child reserves 8104 for closing at a fork.
-  budget : 4*b.calls + 1350*cost b.base + 50*(labels b.path).length + 16208 ≤ 50*n s
+  -- Eight times the query cost, plus 35 · 119 per batch for recursive
+  -- rounding. Each child reserves 24998 for closing at a fork.
+  budget : 8*b.calls + 4165*cost b.base + 105*(labels b.path).length + 49996 ≤ 105*n s
   same : ∀ i, feed (cheap w i) (eval (cheap w i) b.base) b.path = eval (cheap w i) s
 
 private def Built (w : Weight) (s : Tree) (b : Buffer) :=
@@ -68,19 +68,19 @@ private theorem close_spec (r : Represents (ids s) le w) (inj : injective w)
     (nd : (ids s).Nodup) (h : Ready w s b) (lim : (labels b.path).length ≤ 2*block) :
     let p := close le b
     Sorted (fun v => v = w) p.val ∧ (ids p.val).Perm (ids s) ∧
-    4*p.calls + 1350*cost p.val + (if (labels b.path).length ≤ block then 8104 else 16208)
-      ≤ 50*n s ∧
+    8*p.calls + 4165*cost p.val + (if (labels b.path).length ≤ block then 24998 else 49996)
+      ≤ 105*n s ∧
     ∀ i, eval (cheap w i) p.val = eval (cheap w i) s := by
   have sub : labels b.path ⊆ ids s := fun _ hm => h.perm.subset (List.mem_append_right _ hm)
   have du := (List.nodup_append.mp (h.perm.nodup_iff.mpr nd)).2.1
   have rep : Represents (labels b.path) le w := fun x hx y hy => r x (sub hx) y (sub hy)
-  obtain ⟨bound,agr⟩ := local_order_tight rep inj (d:=12) (by simpa [block] using lim)
+  obtain ⟨bound,agr⟩ := local_order_tight rep inj (d:=13) (by simpa [block] using lim)
   obtain ⟨sort,p,c,e⟩ := packPath_spec _ (strict _) _ _ du w inj h.sorted agr
   simp only [close,indexed_eq]
   refine ⟨sort,p.trans h.perm,?_,fun i => (e i).trans (h.same i)⟩
   have z := h.budget
   simp only [block] at *
-  change (order le (labels b.path)).calls ≤ 11*(labels b.path).length + 1 at bound
+  change (order le (labels b.path)).calls ≤ 12*(labels b.path).length + 1 at bound
   split <;> omega
 
 private theorem trim_spec (r : Represents (ids s) le w) (inj : injective w)
@@ -97,12 +97,12 @@ private theorem trim_spec (r : Represents (ids s) le w) (inj : injective w)
 private theorem terminal (r : Represents (ids s) le w) (inj : injective w)
     (big : block < n s) (small : n s ≤ 2*block) :
     Built w s (start le s) := by
-  obtain ⟨q,agr⟩ := local_order_affine r inj (d:=12)
+  obtain ⟨q,agr⟩ := local_order_affine r inj (d:=13)
     (Nat.le_of_lt big) small
   obtain ⟨so,p,c,e⟩ := packTerminal_spec _ (strict _) s w agr
   simp only [start,indexed_eq]
   refine ⟨⟨so,by simpa [labels] using p,?_,e⟩,by simp [labels]⟩
-  change (order le (ids s)).calls + 4096 ≤ 12*n s + 1 at q
+  change (order le (ids s)).calls + 8192 ≤ 13*n s + 1 at q
   simp only [labels,List.length_nil,block] at *
   omega
 
@@ -187,7 +187,7 @@ theorem batch_spec (nd : (ids s).Nodup) (r : Represents (ids s) le w)
     (inj : injective w) (big : block < n s) :
     let p := batch le s
     Sorted (fun v => v = w) p.val ∧ (ids p.val).Perm (ids s) ∧
-    4*p.calls + 1350*cost p.val + 8104 ≤ 50*n s ∧
+    8*p.calls + 4165*cost p.val + 24998 ≤ 105*n s ∧
     ∀ i, eval (cheap w i) p.val = eval (cheap w i) s := by
   obtain ⟨b,e,g⟩ := binarize_spec s
   have len : n (binarize s) = n s := congrArg List.length e

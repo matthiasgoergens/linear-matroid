@@ -67,20 +67,20 @@ def fixtures():
     yield 'path', t, [rng.randrange(37) for _ in xs]
 
     # The new block boundary and a tied dual solve just above it.
-    yield 'boundary', Node((), labels(2048), 512, 1536), [rng.randrange(11) for _ in range(2048)]
-    yield 'dual-recursive', Node((), labels(2049), 150, 1899), [0]*2049
+    yield 'boundary', Node((), labels(4096), 512, 3584), [rng.randrange(11) for _ in range(4096)]
+    yield 'dual-recursive', Node((), labels(4097), 150, 3947), [0]*4097
 
-    # Both children exceed 2048 and their join exceeds the 4096 terminal cap.
-    xs = labels(4200)
-    left = Node((), xs[:2100], 65, 124)
-    right = Node((), xs[2100:], 199, 99)
+    # Both children exceed 4096 and their join exceeds the 8192 terminal cap.
+    xs = labels(8400)
+    left = Node((), xs[:4200], 65, 124)
+    right = Node((), xs[4200:], 199, 99)
     yield 'large-fork', Node((left, right), (), 500, 311), [rng.randrange(17) for _ in xs]
 
-    # Buffer 2100 additional labels on the path above a large fork. This
+    # Buffer 4200 additional labels on the path above a large fork. This
     # forces a nonterminal path summary before the root is finished.
-    xs = labels(6300)
-    t = Node((Node((), xs[:2100], 180, 90), Node((), xs[2100:4200], 90, 180)))
-    for i in range(4200, len(xs), 150):
+    xs = labels(12600)
+    t = Node((Node((), xs[:4200], 180, 90), Node((), xs[4200:8400], 90, 180)))
+    for i in range(8400, len(xs), 150):
         chunk = xs[i:i+150]
         side = Node((), chunk[:90], 30, 15)
         t = Node((side, t) if i % 300 else (t, side), chunk[90:], 23, 24)
@@ -117,7 +117,7 @@ def test():
     assert len(rows) == len(cases), result.stdout
     for (name, t, w), row in zip(cases, rows):
         calls, rejected, live, accepted, closed_calls, winners = json.loads(row)
-        assert calls <= 100*t.n and closed_calls <= 50*t.n, name
+        assert calls <= 70*t.n and closed_calls <= 35*t.n, name
         truth = expected(t, w)
         for actual, wanted in zip([rejected, live, accepted, winners], (*truth, truth[2])):
             assert len(actual) == len(wanted) and set(actual) == wanted, name

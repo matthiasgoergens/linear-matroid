@@ -3,7 +3,7 @@
 **Direct implementation.** The [recursive Lean solver](DIRECT.md)
 handles upper quotas as intervals with lower bound zero. Choose the
 maximum feasible size with `largest` and pass it to `flat`. This route
-uses at most 50n queries and supports arbitrary weak orders.
+uses at most 35n queries and supports arbitrary weak orders.
 
 **Earlier comparison bound.** Given n distinct labels and laminar capacity rules,
 [FamilyRun.correct](LinearMatroid/FamilyRun.lean) proves that a deterministic

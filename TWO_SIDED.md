@@ -3,7 +3,7 @@
 **Theorem ([Lean proof](LinearMatroid/TwoFlatRun.lean)).** Let n distinctly labelled items have
 weights, and impose lower and upper cardinality bounds on any laminar
 family of sets. For any prescribed feasible size k, a maximum-weight
-feasible k-set can be found deterministically with at most **50n**
+feasible k-set can be found deterministically with at most **35n**
 weight comparisons. This includes the maximum feasible size. Infeasibility
 and the attainable sizes can be determined without weight comparisons.
 
@@ -66,10 +66,10 @@ recursive call so the number d of minimum pops is at least n/2.
 
 ## The algorithm
 
-The [executable proof](DIRECT.md#why-50n-comparisons-suffice) uses
-B = 2,048 and merge sort. It charges comparisons and batch rounding
-together. The following earlier decision-tree proof uses the same
-sampling and recursion with simpler accounting.
+The [executable proof](DIRECT.md#why-35n-comparisons-suffice) uses
+B = 4,096, groups of eight and merge sort. It charges comparisons and batch rounding
+together. The following earlier decision-tree proof uses groups of four
+with simpler accounting.
 
 Use B = 972. If n ≤ B, compare every pair and simulate. Otherwise apply
 the [six-batch lemma](TWOPATH.md) to obtain h ≤ 18n/B = n/54 batches.
@@ -158,7 +158,7 @@ substantial uncharged bookkeeping.
 If the final live size is m, complete the tree once with m maximum pops
 and once with m minimum pops. The first completion preserves the rejected
 set. The second preserves the accepted set. The remaining labels are
-exactly the live set. Two calls give [100n comparisons](LinearMatroid/TwoExecute.lean)
+exactly the live set. Two calls give [70n comparisons](LinearMatroid/TwoExecute.lean)
 for the three sets. The earlier decision-tree bound is 15552n. [TwoHeap.linear](LinearMatroid/TwoResults.lean)
 proves this against an independent sorted-bag reference semantics,
 including oversubscribed batches.

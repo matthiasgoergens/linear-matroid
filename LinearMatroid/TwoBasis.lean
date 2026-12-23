@@ -32,7 +32,7 @@ theorem basis_polynomial (xs : IDs) (rs : List Family.Rule) (nd : xs.Nodup)
     (lam : Family.Laminar xs rs) (le : Oracle) (ord : WeakOrder xs le) :
     basisWork xs rs le ≤ rs.length + 2*flatPolynomial xs.length rs.length +
       xs.length*(xs.length+1) ∧
-    (basis xs rs le).calls ≤ 50*xs.length ∧
+    (basis xs rs le).calls ≤ 35*xs.length ∧
     Optimal xs (Family.Allows rs) le (basis xs rs le).val := by
   let rules := intervalsOf rs
   let k := largest xs rules
