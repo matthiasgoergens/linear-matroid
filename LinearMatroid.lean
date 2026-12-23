@@ -36,3 +36,4 @@ import LinearMatroid.Shared
 import LinearMatroid.NearSort
 import LinearMatroid.TwoFlatRun
 import LinearMatroid.TwoPolynomial
+import LinearMatroid.TwoBasis

@@ -1,4 +1,4 @@
-import LinearMatroid.TwoFlatRun
+import LinearMatroid.TwoBasis
 
 /-! Run with lake env lean -s 65536 DirectDemo.lean.
 The larger example has two large children, a pending path and ties. -/
@@ -48,3 +48,13 @@ def chosen (w : Nat → Int) :=
 
 #eval chosen (fun x => (keys x : Int) - 10)
 #eval chosen (fun _ => -1)
+
+-- Upper quotas only. Infer the rank and decode the returned mask.
+def upperRules : List Family.Rule :=
+  [⟨fun _ => true,2⟩,⟨fun i => decide (i < 2),1⟩]
+def upperExample :=
+  let xs := [0,1,2,3]
+  let a := basis xs upperRules (fun i j => decide (keys i ≤ keys j))
+  (a.calls,xs.filter a.val)
+#eval upperExample
+#guard upperExample.2 == [0,2]

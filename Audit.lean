@@ -404,3 +404,4 @@ open LinearMatroid
 #print axioms Two.Direct.flat_polynomial
 #print axioms Two.Direct.quartic
 #print axioms Two.Direct.flat_degree
+#print axioms Two.Direct.basis_polynomial
