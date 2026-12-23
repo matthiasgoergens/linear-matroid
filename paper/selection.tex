@@ -119,19 +119,22 @@ to a hierarchy. There need not be a single separating pivot.
 For instance, a compulsory place in one lab may go to a candidate
 lighter than every rejected candidate in another.
 
-The one-ended, single-queue version is the heap evaluation problem of
-Berendsohn, Gorbachev and Kozma~\cite{BGK}. Their deterministic linear
-algorithm uses soft heaps~\cite{Chazelle}, and is part of a data
-structure that allows intermediate synchronisations. They credit an
-independent solution by G\"orgens~\cite{Go} for the associated
-unit-time scheduling problem. A related question on The Matroid
-Union~\cite{MU} asks for a simpler approach and illustrates the problem
-with weighted parentheses, which give a chain of quotas. We allow destructive melds and deletions
-at both ends, with a single observation at the end. In particular the
-result here does not provide the online synchronisation trade-off for
-meldable heaps. Kaplan, Kozma, Zamir and Zwick~\cite{KKZZ} also use
-soft heaps for selection. Their tree gives a partial order on keys. Ours gives a
-sequence of operations on each path.
+In April 2025 G\"orgens~\cite{Go} described a linear-time soft-heap
+algorithm for unit-time scheduling via \emph{heap evaluation}, computing
+the unordered final contents of a queue after insertions and silent
+deletions. Scanning deadlines backwards selects jobs by deleting maxima.
+Scanning forwards discards jobs by deleting minima. A related
+question~\cite{MU} asks for a simpler solution.
+
+Independently, Berendsohn, Gorbachev and Kozma solved heap evaluation
+in deterministic linear time using soft heaps~\cite{Chazelle} as part
+of their \emph{Sync Heap}~\cite[Theorem~1.1]{BGK}. They acknowledge
+G\"orgens's earlier solution on page~5. We retain the choice of which
+side to certify. Sorted groups replace soft heaps and allow destructive
+melds and deletions at both ends. We study a single final observation,
+leaving online synchronisation with melds open. In selection from
+heaps~\cite{KKZZ}, the tree gives a partial order on keys. Here it
+specifies operations.
 
 A broader formulation assigns each leaf a divisible or integral
 quantity. A subtree interval then bounds the flow through its incoming
