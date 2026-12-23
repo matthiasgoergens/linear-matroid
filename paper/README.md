@@ -28,6 +28,14 @@ Run `python3 -B check_applications.py` from the repository root to
 compare the five reductions against brute-force optima on small inputs.
 These tests exercise the Python prototype.
 
+## Matroid structure
+
+[Section 8](structure.tex) characterises open heaps by Higgs lifts and
+proves the block substitution theorem. [MELD.md](../MELD.md) maps the
+structural results to Lean. [QUOTIENTS.md](../QUOTIENTS.md) records
+extensions and open questions. [QuotaFrontier](../LinearMatroid/QuotaFrontier.lean)
+checks the greedy step under abstract prefix-rank hypotheses.
+
 ## Companion results
 
 * [Sample and pruning](sample.tex) — [sample volume](../LinearMatroid/TwoEightPick.lean)

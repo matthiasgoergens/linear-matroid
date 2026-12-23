@@ -263,5 +263,18 @@ and~\ref{sec:account} show how to afford both the loss and the local sorts.
 \input{sample}
 \input{path}
 \input{accounting}
+\clearpage
+\section{Outlook}
+Theorem~\ref{thm:blocks} charges for each block's two greedy bases once.
+Can we avoid paying for them again when the blocks themselves are
+specified recursively? The class $\mathcal G$ of Section~\ref{sec:structure}
+offers a concrete test. Keep a set of winners and a set of losers.
+A direct sum melds like sets. Truncation moves the lightest winners
+to the losers, since greedy stops at the new rank. Dual truncation
+moves the heaviest losers back to the winners by the same argument
+in reverse order. Can we recover the final partition in linear
+comparisons? A sampled rejection may now be undone. The proof of
+Lemma~\ref{lem:sampling} uses precisely the permanence of that decision.
+
 \input{references}
 \end{document}

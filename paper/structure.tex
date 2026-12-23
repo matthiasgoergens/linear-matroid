@@ -1,0 +1,153 @@
+\section{What does an open heap represent?}\label{sec:structure}
+
+Consider melding two fresh singleton heaps and choosing just one
+item. Fixing a rank for each child before the meld would settle the
+competition before seeing the weights. Instead, keep two matroids
+per heap. Their direct sums determine the optimum even when the
+allocation of places between children is unknown.
+
+\subsection{Endpoint matroids and duality}
+Let $[\ell,u]$ be the attainable sizes of a quota subtree on $E$.
+Let $M_k$ be the matroid of its feasible $k$-sets, using the exchange
+argument in Section~\ref{sec:heap}. Put $Q=M_\ell$ and $L=M_u$.
+Recall that $Q$ is a \emph{quotient} of $L$ on the same ground set
+if $r_L(X)-r_Q(X)$ is nondecreasing under inclusion of $X$. For such
+a pair the \emph{Higgs lift} $H^i_{Q,L}$ has rank function
+$\min\{r_Q(X)+i,r_L(X)\}$ for $0\le i\le r(L)-r(Q)$.
+See Bonin, Chun and Noble~\cite[Sections 2.2 and 3]{BCN}.
+
+\begin{theorem}\label{thm:layers}
+$Q$ is a quotient of $L$ and $M_k=H^{k-\ell}_{Q,L}$ for all
+$\ell\le k\le u$.
+\end{theorem}
+\begin{proof}
+Give every member of $X$ priority over every nonmember. Suppose $a$
+members are accepted and $b$ are live. The rank of $X$ is its largest
+intersection size with a basis. By Lemma~\ref{lem:compile},
+\[
+ r_{M_k}(X)=a+\min\{b,k-\ell\}.
+\]
+The endpoint ranks are $a$ and $a+b$. To see that $b$ is monotone
+in $X$, observe that melds add live counts. With $N$ items after
+arrivals and $p,q$ successful minimum and maximum pops, respectively,
+a batch changes the live count $x$ of members of $X$ to
+$\min\{(x-q)_+,N-p-q\}$. This is monotone in $x$, and $N,p,q$ are
+independent of $X$. Induction gives the quotient inequality.
+\end{proof}
+
+The union of the layers is a full Higgs lift delta-matroid in the
+terminology of~\cite{BCN}. We obtain an exact construction of the
+pairs arising from quota trees.
+\begin{enumerate}
+\item Start each label with a loop as its lower matroid and a coloop
+as its upper matroid.
+\item Meld disjoint pairs by forming
+$(Q_1\oplus Q_2,L_1\oplus L_2)$. The minimum total size requires
+both child minima, and likewise for the maximum.
+\item Narrow the interval to any nonempty $[a,b]\subseteq[\ell,u]$
+by replacing the pair by $(H^{a-\ell}_{Q,L},H^{b-\ell}_{Q,L})$.
+\end{enumerate}
+Conversely, these steps are realised by leaves, joins and a quota
+on the current subtree. A singleton interval gives an ordinary matroid.
+Complementation sends the pair to $(L^*,Q^*)$, reversing the lift
+index $i$ to $u-\ell-i$. Duality preserves direct sums, so a meld
+becomes a meld of the dual children. The live set stays the same.
+
+\subsection{Substituting other matroids at the leaves}
+For an arbitrary quotient pair, fix a common decreasing order of
+the keys. Write $G_Q,G_L$ for its greedy bases and
+$\operatorname{top}_i(S)$ for the $i$ highest-priority members of $S$.
+
+\begin{lemma}\label{lem:greedylift}
+$G_Q\subseteq G_L$. The greedy basis of $H^i_{Q,L}$ is
+\[
+              G_Q\cup\operatorname{top}_i(G_L\setminus G_Q).
+\]
+\end{lemma}
+\begin{proof}
+On every prefix $P$ of the order, greedy takes a maximal independent
+subset, so $|G_M\cap P|=r_M(P)$ for each matroid $M$. Every step
+increasing $r_Q$ increases $r_L$ by the quotient inequality. This
+gives the containment. The displayed set meets $P$ in
+$r_Q(P)+\min\{i,r_L(P)-r_Q(P)\}$ elements, precisely the lift rank.
+Counts on consecutive prefixes determine membership.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}\label{thm:blocks}
+Replace singleton leaves by arbitrary quotient pairs on disjoint
+blocks. Suppose block $j$ supplies its two greedy bases in $c_j$
+comparisons under a common tie-breaking order. For any tree of melds
+and interval restrictions ending at a prescribed feasible size, a
+greedy basis can be found using at most
+\[
+              \sum_j c_j+35\sum_j\bigl(r(L_j)-r(Q_j)\bigr)
+\]
+comparisons.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+In each block commit $G_Q$, discard the complement of $G_L$, and
+insert $G_L\setminus G_Q$ as a batch. Greedy bases of direct sums are
+unions of the child greedy bases. By Lemma~\ref{lem:greedylift},
+narrowing the size interval from $[\ell,u]$ to $[a,b]$ commits the
+$a-\ell$ largest live items and discards the $u-b$ smallest. All pop
+counts are therefore known before any comparison. The resulting closed
+heap has exactly $\sum_j(r(L_j)-r(Q_j))$ arrivals. Apply
+Theorem~\ref{thm:heap} and restore the committed items.
+\end{proof}
+
+In particular, taking $Q$ of rank zero allows a block to supply any
+independent set of $L$, subject to the outer quotas. The endpoint
+costs are essential. The pair $(M,M)$ has no live elements and already
+requires solving the entire basis problem for $M$.
+
+\subsection{Why ordinary truncation gives a different class}
+Let $\mathcal C$ be the class of fixed-size interval-quota matroids.
+Let $\mathcal G$ be generated from laminar matroids by duality, direct
+sums and ordinary truncation. Truncation to rank $k$ keeps every
+independent $k$-set as a basis. This can undo a compulsory choice in
+a child.
+
+\begin{theorem}
+Neither $\mathcal C$ nor $\mathcal G$ contains the other.
+\end{theorem}
+\begin{proof}
+\emph{Six elements in $\mathcal G$ outside $\mathcal C$.}
+Take the rank-two laminar matroid with parallel classes
+$\{0\},\{1,2\},\{3,4\}$. Dualise, add a coloop $5$ by direct sum,
+and truncate to rank three. Among triples of old labels precisely
+$012$ and $034$ are forbidden, since their complements among the old
+labels are parallel pairs. Every old pair extends to a permitted old
+triple, so all triples containing $5$ are bases.
+
+For either forbidden triple $T$, every single exchange from $T$ gives
+a basis. If $T$ violates an upper bound, every exchange must decrease
+the count on the support of that bound. Its support must be $T$.
+A violated lower bound similarly forces the complementary support.
+The two triples induce crossing splits, since the intersection, both
+differences and the outside are all nonempty. No choice of sides
+gives laminar supports.
+
+\emph{Eight elements in $\mathcal C$ outside $\mathcal G$.}
+Take four disjoint pairs $A,B,C,D$. Choose four elements, at least
+one each from $A,B$ and at most one each from $C,D$. Fix a basis $S$
+taking one from each pair. Join an insider to an outsider when they
+can be exchanged. This graph is connected. It contains all four
+within-pair edges, and the insiders in $C,D$ can each be exchanged
+with either outsider in $A,B$. A nontrivial direct sum would separate
+the graph, since every exchange stays in one summand.
+
+In a proper truncation $S$ extends to a larger independent set of the
+original matroid. An added element could replace \emph{every} insider,
+which here would require it to belong to both $A$ and $B$. Dually,
+a dual truncation would have an insider replaceable by every outsider.
+Swaps into $C$ and $D$ would require that insider to belong to both.
+
+Every laminar matroid can be built from singletons by direct sums and
+ordinary truncations, imposing each upper quota at its node. Push
+duals down any expression for a member of $\mathcal G$, allowing
+dual truncation as an operation. After removing identities, the last
+step on eight elements must be a direct sum, a proper truncation or
+a proper dual truncation. We have excluded all three.
+\end{proof}

@@ -139,6 +139,12 @@ must be a direct sum, a truncation or a dual truncation. The example
 rules out all three. In particular it is connected and belongs to
 neither the laminar nor the dual-laminar class.
 
+## Beyond quota trees
+
+[The follow-up note](QUOTIENTS.md) gives the comparison bound for
+substituting arbitrary quotient pairs at leaves, a counterexample to
+using ordinary meld across arbitrary cuts, and a research programme.
+
 ## Formal scope
 
 * [QuotaLift](LinearMatroid/QuotaLift.lean) proves the rank maximum
