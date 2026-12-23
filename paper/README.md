@@ -15,6 +15,19 @@ The submission deadline for that edition has passed. Check the intended
 venue's current rules and update the disclosure to reflect any further
 work before submitting. The PDF omits identifying links to this checkout.
 
+## Applications
+
+[Section 7](applications.tex) gives five reductions with their input
+representations and output reconstruction costs. Market clearing compares
+individual bids and asks. Scheduling compares job values. Parentheses
+use signed rewards, hierarchical rounding uses fractional parts, and
+resource allocation uses explicit marginal gains. These reductions are
+mathematical corollaries. The Lean theorems cover the common solver.
+
+Run `python3 -B check_applications.py` from the repository root to
+compare the five reductions against brute-force optima on small inputs.
+These tests exercise the Python prototype.
+
 ## Companion results
 
 * [Sample and pruning](sample.tex) — [sample volume](../LinearMatroid/TwoEightPick.lean)

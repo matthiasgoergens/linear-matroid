@@ -1,0 +1,139 @@
+\section{Applications}\label{sec:applications}
+
+A useful question when looking for an application is \emph{which
+decisions should be counted backwards?} A subtree quota counts selected
+leaves with coefficient $+1$. Complementing a binary decision changes
+its coefficient to $-1$ at the cost of a constant shift in every
+ancestor's quota. This lets a cardinality constraint express a balance
+between two kinds of items.
+
+We give the reductions explicitly. Each takes linear time in the
+indicated representation under the assumptions of Section~\ref{sec:work}.
+The bound of $35n$ applies to comparisons of the keys specified in
+each reduction. In particular, the first application uses only
+comparisons between the original prices.
+
+\subsection{Clearing a market on a capacitated tree}
+At each vertex of a tree there may be sellers offering one unit each
+at asks $a_i$ and buyers demanding one unit each at bids $b_j$.
+A trade pairs a seller with a buyer and uses one unit of capacity on
+every edge of their unique path. Edge $e$ can carry at most $c_e$
+units in total, counting both directions. Units are interchangeable.
+Choose disjoint pairs to maximise the sum of bids minus asks over all
+trades. The number of trades is a decision.
+
+\begin{theorem}
+With $n$ offers in total on a tree of $t$ vertices, an optimal list
+of trading pairs can be found in $O(t+n)$ time and at most $35n$
+price comparisons.
+\end{theorem}
+\begin{proof}
+Root the tree arbitrarily. Attach a leaf for each offer. Select
+\emph{participating sellers} and \emph{nonparticipating buyers}.
+If $D_v$ is the number of buyers below $v$, including those at $v$,
+and $s_v$ the number of selected leaves there, then
+\[
+    s_v-D_v
+    =\#\text{participating sellers below }v
+     -\#\text{participating buyers below }v .
+\]
+This is the net export of the subtree. Impose $s_{\rm root}=D_{\rm root}$
+and, for each edge $e$ from $v$ to its parent, impose
+$D_v-c_e\le s_v\le D_v+c_e$, clipped to the possible count range.
+Every feasible trading plan satisfies these constraints.
+
+Conversely, pair available opposite offers at each vertex bottom up,
+passing only unmatched participants to its parent. Each subtree sends
+only one kind of offer, so exactly $|s_v-D_v|$ pairs cross its boundary.
+No capacity is exceeded and nothing remains unmatched at the root.
+This proves sufficiency even though the constraints bound net flow
+and the problem bounds total traffic. Splice lists in constant time
+and remove each participant once. The output gives the endpoints of
+each path without expanding the paths edge by edge.
+
+Finally the gain is the sum of \emph{all} bids minus the sum of prices
+of selected leaves. Minimise the latter by reversing the price order
+in Theorem~\ref{thm:main}. No comparison of two candidate gains is needed.
+\end{proof}
+
+\subsection{Scheduling unit jobs with nested time windows}
+Each job has a nonnegative value and needs one slot on a single
+machine. Its allowed slots form a window. Any two windows are disjoint
+or nested. We seek a schedule of maximum value. Suppose the distinct
+windows are given as an inclusion tree, with children in chronological
+order and each job attached to its window. Add a root spanning the
+horizon if necessary.
+
+For each window $I$ put an upper quota of $|I|$ on the jobs whose
+windows are contained in $I$. These are exactly the jobs in its subtree.
+Necessity is immediate. To see sufficiency, schedule the selected jobs
+bottom up. A window receives the unused slots of its children and
+the gaps between them. After scheduling all strict descendants, the
+quota leaves enough slots for the selected jobs attached to the window
+itself. By laminar matroid augmentation, every feasible selection
+extends to a maximum-cardinality one. Nonnegative values make such
+an extension harmless.
+
+Store unused slots as a linked list of disjoint intervals. Splice the
+children's lists, add the gaps, and take slots from an interval end.
+There are linearly many gaps over the whole tree and every allocation
+consumes one job. Thus even a very long horizon need never be expanded.
+For $n$ jobs and $t$ windows this gives an actual schedule in $O(n+t)$
+time with at most $35n$ value comparisons. Ordinary deadlines give the
+chain of windows $[1,d_i]$ from~\cite{Go,BGK}. In that case truncate
+deadlines at $n$ and bucket the jobs to construct the tree in linear time.
+
+\subsection{Weighted parentheses, with a bound on nesting depth}
+Given a string of $n$ parentheses with possibly negative rewards, find
+a balanced subsequence of maximum reward. We may also prescribe a
+height interval $[L_i,U_i]$ after each original position $i$, for example
+$[0,H]$ to bound the nesting depth. Intersect all intervals with
+$[0,n]$ and require final height zero.
+
+Select a position if it is a \emph{kept opening} or a \emph{skipped
+closing}. Let $C_i$ count all closing parentheses in the first $i$
+positions. The height there is exactly $|S\cap[1,i]|-C_i$. Thus the
+prefix quotas are $[C_i+L_i,C_i+U_i]$ and the target size is $C_n$,
+regardless of the length of the answer. Give openings key $w_i$ and
+closings key $-w_i$. The reward equals the selected key sum plus the
+sum of all closing rewards. Decode in one scan. This takes $O(n)$
+time with at most $35n$ comparisons of \emph{signed} keys. For arbitrary
+rewards a comparison of $w_i$ with $-w_j$ requires more information
+than the order of the original rewards alone.
+
+\subsection{Rounding a hierarchical allocation}
+Suppose a budget is split fractionally among leaves. Round each share
+$x_i$ up or down, keeping every subtree total within its floor and
+ceiling, and minimise total absolute error. The same answer minimises
+total squared error. Write $x_i=\lfloor x_i\rfloor+f_i$ and select the
+leaves rounded up. Fix integral leaves down. For each subtree $v$ the
+quota on these choices is
+$[\lfloor F_v\rfloor,\lceil F_v\rceil]$, where $F_v$ sums the fractional
+parts below $v$. Prescribe either permitted total at the root.
+
+Both choices are attainable. List leaves in depth-first order and put
+$P_i=\sum_{j\le i} f_j$, with $P_0=0$. Differences of consecutive floors
+of $P_i$ give zero-one decisions. Each subtree is a contiguous interval,
+so its count is a difference of floors and rounds its sum either up or
+down. Using ceilings throughout attains the other root endpoint.
+
+For either loss, changing a leaf from down to up changes the error by
+$1-2f_i$. At fixed size we therefore maximise the sum of selected
+fractional parts. This gives a constrained version of the largest
+remainder rule using at most $35n$ comparisons of fractional parts.
+Computing the bounds and returning the rounded allocation take linear
+time for a tree with word-size exact arithmetic, for example with a
+common denominator and word-size totals.
+
+\subsection{Allocating units with diminishing returns}
+A project $i$ offers an explicit nonincreasing list of marginal gains
+$g_{i1},\ldots,g_{im_i}$. Assigning $q$ units earns the first $q$
+gains. Given a total budget in units and lower and upper bounds on
+the units assigned to each subtree of projects, create one leaf per
+listed gain. All leaves of a project have the same ancestors. Replacing
+any $q$ selected gains there by the first $q$ preserves every quota
+and cannot reduce the objective. Thus a single selection followed by
+counting gives an optimal allocation in time linear in the tree and
+the $N=\sum_i m_i$ listed gains, with at most $35N$ gain comparisons.
+This bound depends on the explicit lists and does not extend by
+expansion to a compact description of a large capacity.
