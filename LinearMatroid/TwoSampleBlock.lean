@@ -33,78 +33,100 @@ private theorem small_tail (xs : IDs) (short : xs.length ≤ 3) :
     simpa using Nat.le_trans (List.countP_le_length (p:=cheap w t) (l:=xs)) short
   · simp
 
-private theorem tail (xs : IDs) : ∃ b, Local xs b 3 := by
-  induction xs using WellFounded.induction (measure List.length).wf with
-  | _ xs ih =>
-    by_cases short : xs.length ≤ 3
-    · exact ⟨_,small_tail xs short⟩
-    let u := xs.take 3
-    have len : u.length = 3 := by simp [u]; omega
-    have e : u ++ xs.drop 3 = xs := List.take_append_drop _ _
-    obtain ⟨y,r,er⟩ : ∃ y r, xs.drop 3 = y::r := by
-      cases h : xs.drop 3 with
-      | nil =>
-        have := List.length_drop (l:=xs) (i:=3)
-        rw [h,List.length_nil] at this
-        omega
-      | cons y r => exact ⟨y,r,rfl⟩
-    rw [er] at e
-    obtain ⟨b,h⟩ := ih r (by change r.length < xs.length; rw [←e]; simp; omega)
-    rw [←e]
-    let pick : Test → IDs := fun a => if a y then u ++ y :: b.pick a else b.pick a
-    refine ⟨⟨y :: b.reps,pick⟩,?_⟩
-    constructor
-    · exact (h.sub.cons_cons y).trans (List.sublist_append_right _ _)
-    · have := h.low
-      simp only [List.length_append,List.length_cons,len]
-      omega
-    · have := h.high
-      simp only [List.length_append,List.length_cons,len]
-      omega
-    · intro a
-      simp only [pick]
-      split
-      · exact (h.part a).cons_cons y |>.append_left u
-      · exact ((h.part a).cons y).trans (List.sublist_append_right _ _)
-    · intro a
-      have := h.count a
-      cases ay : a y <;> simp [pick,ay,len] <;> omega
-    · intro w sorted t
-      rw [List.pairwise_append,List.pairwise_cons] at sorted
-      have ht := h.scale w sorted.2.1.2 t
-      have hu := List.countP_le_length (p:=cheap w t) (l:=u)
-      have l := sorted.2.1.1
-      simp only [List.countP_append,List.countP_cons]
-      split
-      · omega
-      · have hy : ¬cheap w t y = true := by assumption
-        have zero : r.countP (cheap w t) = 0 := by
-          apply List.countP_eq_zero.mpr; intro x hx
-          have := l x hx
-          simp [cheap] at hy ⊢; omega
-        omega
-    · intro w sorted a x hx
-      rw [List.pairwise_append,List.pairwise_cons] at sorted
-      have more : x ∈ b.pick a → ∃ z ∈ y::b.reps, a z = true ∧ w x ≤ w z := by
-        intro m
-        obtain ⟨z,hz,zx⟩ := h.link w sorted.2.1.2 a x m
-        exact ⟨z,.tail _ hz,zx⟩
-      simp only [pick] at hx
-      split at hx
-      · rcases List.mem_append.mp hx with hx|hx
-        · exact ⟨y,.head _,by assumption,sorted.2.2 x hx y (.head _)⟩
-        rcases List.mem_cons.mp hx with rfl|hx
-        · exact ⟨_,.head _,by assumption,Nat.le_refl _⟩
-        exact more hx
-      · exact more hx
+/-- Each complete tail group contributes its last label. A rejected
+representative marks all four labels, including itself. -/
+private def extend (u : IDs) (y : Nat) (b : Pack) : Pack :=
+  ⟨y :: b.reps, fun a => if a y then u ++ y :: b.pick a else b.pick a⟩
 
-theorem block (xs : IDs) : ∃ b, Local xs b 0 := by
+private theorem extend_spec (u : IDs) (y : Nat) (r : IDs) (b : Pack)
+    (len : u.length = 3) (h : Local r b 3) :
+    Local (u ++ y::r) (extend u y b) 3 := by
+  unfold extend
+  constructor
+  · exact (h.sub.cons_cons y).trans (List.sublist_append_right _ _)
+  · have := h.low
+    simp only [List.length_append,List.length_cons,len]
+    omega
+  · have := h.high
+    simp only [List.length_append,List.length_cons,len]
+    omega
+  · intro a
+    dsimp only
+    split
+    · exact (h.part a).cons_cons y |>.append_left u
+    · exact ((h.part a).cons y).trans (List.sublist_append_right _ _)
+  · intro a
+    have := h.count a
+    cases ay : a y <;> simp [ay,len] <;> omega
+  · intro w sorted t
+    rw [List.pairwise_append,List.pairwise_cons] at sorted
+    have ht := h.scale w sorted.2.1.2 t
+    have hu := List.countP_le_length (p:=cheap w t) (l:=u)
+    have l := sorted.2.1.1
+    simp only [List.countP_append,List.countP_cons]
+    split
+    · omega
+    · have hy : ¬cheap w t y = true := by assumption
+      have zero : r.countP (cheap w t) = 0 := by
+        apply List.countP_eq_zero.mpr; intro x hx
+        have := l x hx
+        simp [cheap] at hy ⊢; omega
+      omega
+  · intro w sorted a x hx
+    rw [List.pairwise_append,List.pairwise_cons] at sorted
+    have more : x ∈ b.pick a → ∃ z ∈ y::b.reps, a z = true ∧ w x ≤ w z := by
+      intro m
+      obtain ⟨z,hz,zx⟩ := h.link w sorted.2.1.2 a x m
+      exact ⟨z,.tail _ hz,zx⟩
+    dsimp only at hx
+    split at hx
+    · rcases List.mem_append.mp hx with hx|hx
+      · exact ⟨y,.head _,by assumption,sorted.2.2 x hx y (.head _)⟩
+      rcases List.mem_cons.mp hx with rfl|hx
+      · exact ⟨_,.head _,by assumption,Nat.le_refl _⟩
+      exact more hx
+    · exact more hx
+
+private def tail : IDs → Pack
+  | a::b::c::y::r => extend [a,b,c] y (tail r)
+  | _ => ⟨[],fun _ => []⟩
+
+private theorem tail_spec (xs : IDs) : Local xs (tail xs) 3 := by
+  induction xs using tail.induct with
+  | case1 a b c y r ih => exact extend_spec [a,b,c] y r _ rfl ih
+  | case2 xs short =>
+    rw [tail] <;> try assumption
+    apply small_tail
+    cases xs with
+    | nil => decide
+    | cons a xs =>
+      cases xs with
+      | nil => simp
+      | cons b xs =>
+        cases xs with
+        | nil => simp
+        | cons c xs =>
+          cases xs with
+          | nil => simp
+          | cons y r => exact (short _ _ _ _ _ rfl).elim
+
+/-- In a sorted batch take positions 1, 5, 9, ... . The first
+representative witnesses only itself. -/
+def packet : IDs → Pack
+  | [] => ⟨[],fun _ => []⟩
+  | x::xs =>
+    let b := tail xs
+    ⟨x :: b.reps, fun a => if a x then x :: b.pick a else b.pick a⟩
+
+theorem packet_spec (xs : IDs) : Local xs (packet xs) 0 := by
   cases xs with
-  | nil => exact ⟨⟨[],fun _ => []⟩,by constructor <;> simp⟩
+  | nil => constructor <;> simp [packet]
   | cons x xs =>
-    obtain ⟨b,h⟩ := tail xs
+    have h := tail_spec xs
+    let b := tail xs
     let pick : Test → IDs := fun a => if a x then x :: b.pick a else b.pick a
-    refine ⟨⟨x :: b.reps,pick⟩,?_⟩
+    change Local (x::xs) ⟨x :: b.reps,pick⟩ 0
+    change Local xs b 3 at h
     constructor
     · exact h.sub.cons_cons x
     · have := h.low; simp only [List.length_cons]; omega
@@ -141,5 +163,7 @@ theorem block (xs : IDs) : ∃ b, Local xs b 0 := by
         · exact ⟨_,.head _,by assumption,Nat.le_refl _⟩
         exact more hy
       · exact more hy
+
+theorem block (xs : IDs) : ∃ b, Local xs b 0 := ⟨_, packet_spec xs⟩
 
 end LinearMatroid.Two.Sample

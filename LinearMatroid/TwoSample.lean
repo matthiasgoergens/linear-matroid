@@ -6,18 +6,17 @@ rejection mask work uniformly for every remaining priority assignment. -/
 namespace LinearMatroid.Two
 open Offline
 
-theorem sample_pass_bounded {s : Tree} {K : Worlds}
+theorem sample_plan_bounded {s t : Tree} {marks : Test → IDs} {K : Worlds}
     (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
-    (few : 54*cost s ≤ (ids s).length) (sort : Sorted K s) :
-    ∃ t : Tree, ∃ mark : Test → Test, size t = 0 ∧ (ids t).Nodup ∧
+    (few : 54*cost s ≤ (ids s).length) (P : Sample.Plan K s t marks (cost s) (cost s)) :
+    size t = 0 ∧ (ids t).Nodup ∧
       4*(ids t).length ≤ (ids s).length + 3*cost s ∧
       ∀ (w : Weight), K w → injective w → ∀ a : Test, (∀ x ∈ ids t, a x = true ↔ hit w t x) →
-        (∀ x ∈ ids s, mark a x = true → hit w s x) ∧
-        8*((ids t).length + ((ids s).filter (fun x => !(mark a x))).length) ≤ 7*(ids s).length := by
-  obtain ⟨t,pick,P⟩ := Sample.build s nd sort
+        (∀ x ∈ ids s, decide (x ∈ marks a) = true → hit w s x) ∧
+        8*((ids t).length + ((ids s).filter (fun x => !(decide (x ∈ marks a)))).length) ≤ 7*(ids s).length := by
   have upper := P.upper
   have small := P.sub.nodup nd
-  refine ⟨t,fun a x => decide (x ∈ pick a),by omega,small,P.high,?_⟩
+  refine ⟨by omega,small,P.high,?_⟩
   intro w hw inj a ans
   constructor
   · intro x _ hx
@@ -28,6 +27,17 @@ theorem sample_pass_bounded {s : Tree} {K : Worlds}
     have part := P.part a
     exact TwoScale.sorted_shrink big few P.high P.pops count
       (Forest.pay _ _ (part.nodup nd) part.subset)
+
+theorem sample_pass_bounded {s : Tree} {K : Worlds}
+    (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
+    (few : 54*cost s ≤ (ids s).length) (sort : Sorted K s) :
+    ∃ t : Tree, ∃ mark : Test → Test, size t = 0 ∧ (ids t).Nodup ∧
+      4*(ids t).length ≤ (ids s).length + 3*cost s ∧
+      ∀ (w : Weight), K w → injective w → ∀ a : Test, (∀ x ∈ ids t, a x = true ↔ hit w t x) →
+        (∀ x ∈ ids s, mark a x = true → hit w s x) ∧
+        8*((ids t).length + ((ids s).filter (fun x => !(mark a x))).length) ≤ 7*(ids s).length := by
+  obtain ⟨t,marks,P⟩ := Sample.build s nd sort
+  exact ⟨t,fun a x => decide (x ∈ marks a),sample_plan_bounded nd empty big few P⟩
 
 theorem sample_pass {s : Tree} {K : Worlds}
     (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)

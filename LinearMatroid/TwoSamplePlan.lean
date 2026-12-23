@@ -161,26 +161,40 @@ theorem normalize (s : Tree) (xs : IDs) (k j : Nat) (f : Test) :
     List.length_nil]
   omega
 
-theorem build (s : Tree) (nd : (ids s).Nodup) (sort : Sorted K s) :
-    ∃ t pick, Plan K s t pick (cost s) (cost s) := by
+/-- Reuse the local arrival order produced by batching. The secondary
+output maps a rejection mask on the sample to the marked original labels.
+No weight queries are needed, even for the sample's maximum-pop counts. -/
+def prepare : Tree → Tree × (Test → IDs)
+  | .nil => (.nil, fun _ => [])
+  | .join a b =>
+    let l := prepare a
+    let r := prepare b
+    (.join l.1 r.1, fun ans => l.2 ans ++ r.2 ans)
+  | .batch a xs k j =>
+    let child := prepare a
+    let b := packet xs
+    let t := Tree.join child.1 (fresh b.reps)
+    let u := Tree.join a (fresh xs)
+    (trimmed u t (min k (size a + xs.length)) j, fun ans => child.2 ans ++ b.pick ans)
+
+theorem prepare_spec (s : Tree) (nd : (ids s).Nodup) (sort : Sorted K s) :
+    Plan K s (prepare s).1 (prepare s).2 (cost s) (cost s) := by
   induction s with
   | nil =>
-    refine ⟨.nil,fun _ => [],?_⟩
-    constructor <;> simp [ids,eval,size,rank,cost,span]
+    constructor <;> simp [prepare,ids,eval,size,rank,cost,span]
   | join a b ia ib =>
     obtain ⟨l,r,_⟩ := List.nodup_append.mp nd
-    obtain ⟨u,q,P⟩ := ia l sort.1
-    obtain ⟨v,z,Q⟩ := ib r sort.2
-    exact ⟨_,_,P.join Q nd⟩
+    exact (ia l sort.1).join (ib r sort.2) nd
   | batch a xs k j ih =>
     obtain ⟨l,_,_⟩ := List.nodup_append.mp nd
-    obtain ⟨u,q,P⟩ := ih l sort.1
-    obtain ⟨b,hb⟩ := block xs
-    have Q := P.join (singleton hb sort.2) nd
+    have Q := (ih l sort.1).join (singleton (packet_spec xs) sort.2) nd
     have ok : min k (size a + xs.length) ≤ size (.join a (fresh xs)) := by
       simp only [size,eval,plus,eval_fresh]; exact Nat.min_le_right _ _
-    obtain ⟨v,R⟩ := Q.trim _ j ok
-    refine ⟨v,_,R.cast ?_ (normalize a xs k j)⟩
+    refine (Q.trim_fixed _ j ok).cast ?_ (normalize a xs k j)
     simp [ids,fresh]
+
+theorem build (s : Tree) (nd : (ids s).Nodup) (sort : Sorted K s) :
+    ∃ t pick, Plan K s t pick (cost s) (cost s) :=
+  ⟨_,_,prepare_spec s nd sort⟩
 
 end LinearMatroid.Two.Sample
