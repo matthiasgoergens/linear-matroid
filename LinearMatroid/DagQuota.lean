@@ -107,7 +107,7 @@ theorem solve_correct (nd : xs.Nodup) (c : Compatible xs rs)
   obtain ⟨q,h,d⟩ := flat_oracle nd (laminar c k) (attainable_iff.mpr ok) le ord
   exact ⟨q,member_iff.mp h,fun b hb => d b (member_iff.mpr hb)⟩
 
-private def search (p : Nat → Bool) : Nat → Nat
+def search (p : Nat → Bool) : Nat → Nat
   | 0 => 0
   | j+1 => if p (j+1) then j+1 else search p j
 
