@@ -48,13 +48,13 @@ def startRun (le : Oracle) (s : Tree) : Run Buffer :=
   let a := enumIds s
   let p := sort le a.val
   let t := terminalRun (keys p.val.val) s
-  ⟨⟨t.val,.nil,p.val.calls⟩,a.steps+p.steps+t.steps+64⟩
+  ⟨⟨t.val,.nil,p.val.calls⟩,a.steps+p.steps+cacheFactor p.val.val*t.steps+64⟩
 
 def closeRun (le : Oracle) (b : Buffer) : Run (Work Tree) :=
   let a := pathIds b.path
   let p := sort le a.val
   let t := pack (keys p.val.val) b.base b.path
-  ⟨⟨t.val,b.calls+p.val.calls⟩,a.steps+p.steps+t.steps+64⟩
+  ⟨⟨t.val,b.calls+p.val.calls⟩,a.steps+p.steps+cacheFactor p.val.val*t.steps+64⟩
 
 def extendRun (le : Oracle) (b : Buffer) (s : Tree) (k j : Nat) : Run Buffer :=
   let u := Wrap.step b.path s k j
@@ -95,7 +95,7 @@ theorem start_steps (le : Oracle) {s : Tree} (h : mass s ≤ B) (l : n s ≤ 819
   have := sq_cap h
   have := sq_cap (Nat.le_trans (n_le_mass _) h)
   have : B+1 ≤ sq B := large
-  simp only [startRun,enumIds_val,Nat.reducePow] at *
+  simp only [startRun,enumIds_val,sort_factor le l,Nat.one_mul,Nat.reducePow] at *
   omega
 
 theorem close_steps (le : Oracle) {b : Buffer} (h : mass b.base ≤ B)
@@ -107,7 +107,7 @@ theorem close_steps (le : Oracle) {b : Buffer} (h : mass b.base ≤ B)
   have := sq_cap u
   have := sq_cap (Nat.le_trans (span_labels _) u)
   have : B+1 ≤ sq B := large
-  simp only [closeRun,pathIds_val,Nat.reducePow] at *
+  simp only [closeRun,pathIds_val,sort_factor le l,Nat.one_mul,Nat.reducePow] at *
   omega
 
 theorem extend_steps (le : Oracle) {b : Buffer} {s : Tree} (k j : Nat)

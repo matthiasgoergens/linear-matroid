@@ -40,3 +40,5 @@ import LinearMatroid.TwoBasis
 import LinearMatroid.TwoPick
 import LinearMatroid.DagQuota
 import LinearMatroid.DagObstruction
+import LinearMatroid.RamClassify
+import LinearMatroid.RamCompatible

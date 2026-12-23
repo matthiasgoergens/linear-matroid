@@ -36,7 +36,7 @@ def leaf (s : Tree) (le : Oracle) : Answer :=
   let b := sort le a.val
   let c := refEval (keys b.val.val) s
   let zs := c.val.rejected
-  ⟨fun x => member x zs,b.val.calls,a.steps+b.steps+c.steps+96⟩
+  ⟨fun x => member x zs,b.val.calls,a.steps+b.steps+cacheFactor b.val.val*c.steps+96⟩
 
 abbrev Engine := Tree → Oracle → Answer
 
@@ -132,7 +132,8 @@ private theorem leaf_cap (le : Oracle) (h : mass s ≤ M) (l : n s ≤ block) :
   simp only [TwoHeap.BagIds,List.length_append] at p
   have u : unit M ≤ budget M (n s) := Nat.le_mul_of_pos_left _ (by omega)
   have q : 100*(M+1) ≤ probe M (n s) := Nat.le_mul_of_pos_left _ (by omega)
-  simp only [leaf,enumIds_val]
+  have cap : (ids s).length ≤ 8192 := by unfold block n at l; omega
+  simp only [leaf,enumIds_val,sort_factor le cap,Nat.one_mul]
   constructor
   · have := Nat.le_trans (enumIds_steps s) (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.add_le_add_right h 1) 2))
     have := Nat.le_trans (sort_steps_sq le (ids s)) (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.add_le_add_right ns 1) 2))

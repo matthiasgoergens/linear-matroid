@@ -49,13 +49,28 @@ theorem keys_eq (xs : IDs) : keys xs = positions xs := by
     · by_cases h : x ∈ ys <;>
         simp [locate,e,h,List.idxOf_cons,Ne.symm e] at ih ⊢ <;> omega
 
-theorem key_steps (x : Nat) {xs : IDs} (h : xs.length ≤ 8192) :
-    (locate x xs).steps ≤ 1000000 := by
-  suffices (locate x xs).steps ≤ 32*(xs.length+1) by omega
-  clear h
+theorem locate_steps (x : Nat) (xs : IDs) :
+    (locate x xs).steps ≤ 32*(xs.length+1) := by
   induction xs with
   | nil => simp [locate]
   | cons y ys ih => rw [locate,List.length_cons]; split <;> simp only <;> omega
+
+/-- A cached operation reserves one million units per position lookup.
+Scale the entire charge if the table would exceed that allowance.
+The multiplier is ghost state. All reachable tables fit without scaling. -/
+def cacheFactor (xs : IDs) :=
+  if 32*(xs.length+1) ≤ 1000000 then 1 else 32*(xs.length+1)
+
+theorem key_steps (x : Nat) (xs : IDs) :
+    (locate x xs).steps ≤ cacheFactor xs * 1000000 := by
+  have := locate_steps x xs
+  unfold cacheFactor
+  split <;> omega
+
+theorem sort_factor (le : Comparison.Oracle) {xs : IDs} (h : xs.length ≤ 8192) :
+    cacheFactor (sort le xs).val.val = 1 := by
+  rw [sort_val,cacheFactor,order_length]
+  exact ite_eq_left (by omega)
 
 def select (f : Nat → Run Bool) : IDs → Run IDs
   | [] => ⟨[],8⟩
