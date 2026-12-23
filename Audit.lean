@@ -359,3 +359,7 @@ open LinearMatroid
 #print axioms CheckQuota.covers
 #print axioms CheckQuota.check_iff
 #print axioms FamilyRun.correct
+#print axioms OddRank.lower
+#print axioms OddRank.superlinear
+#print axioms OddRank.split_spec
+#print axioms OddRank.split_lower
