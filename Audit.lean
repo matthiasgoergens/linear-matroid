@@ -354,3 +354,8 @@ open LinearMatroid
 #print axioms Comparison.upper
 #print axioms Comparison.intervals
 #print axioms TwoRun.query_correct
+#print axioms Synthesize.Problem.sound
+#print axioms Synthesize.Problem.complete
+#print axioms CheckQuota.covers
+#print axioms CheckQuota.check_iff
+#print axioms FamilyRun.correct

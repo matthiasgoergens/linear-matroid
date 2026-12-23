@@ -36,31 +36,43 @@ def guess (f : Goal) (ws : List Weight) : Test :=
 def agrees (xs : IDs) (f : Goal) (ws : List Weight) :=
   ws.all fun w => xs.all fun x => guess f ws x == f w x
 
-def search (xs : IDs) (f : Goal) : Nat → List Weight → Option Code
+/-- A leaf may accept several masks for each order type. Its procedure
+must find a common answer whenever there is one. -/
+structure Problem where
+  valid : Weight → Test → Prop
+  leaf : List Weight → Option Test
+  leafSound : ∀ ws a, leaf ws = some a → ∀ w ∈ ws, valid w a
+  leafComplete : ∀ ws a, (∀ w ∈ ws, valid w a) → leaf ws ≠ none
+
+namespace Problem
+
+def search (xs : IDs) (f : Problem) : Nat → List Weight → Option Code
   | d, ws =>
-    if agrees xs f ws then some (.answer (guess f ws)) else
+    match f.leaf ws with
+    | some a => some (.answer a)
+    | none =>
       match d with
       | 0 => none
       | n+1 => (pairs xs).findSome? (tryPair (search xs f n) ws)
 
-variable {xs : IDs} {f : Goal} {d : Nat} {ws : List Weight} {c : Code}
+variable {xs : IDs} {f : Problem} {d : Nat} {ws : List Weight} {c : Code}
 
 theorem sound (h : search xs f d ws = some c) :
-    localTo xs c ∧ depth c ≤ d ∧ Fits xs f ws c := by
+    localTo xs c ∧ depth c ≤ d ∧ (∀ w ∈ ws, f.valid w (execute w c)) := by
   induction d generalizing ws c with
   | zero =>
     rw [search] at h
     split at h
     · rename_i e
       cases h
-      simpa [localTo,depth,Fits,execute,agrees] using e
+      exact ⟨trivial,Nat.zero_le _,f.leafSound ws _ e⟩
     · contradiction
   | succ d ih =>
     rw [search] at h
     split at h
     · rename_i e
       cases h
-      simpa [localTo,depth,Fits,execute,agrees] using e
+      exact ⟨trivial,Nat.zero_le _,f.leafSound ws _ e⟩
     · obtain ⟨u,⟨x,y⟩,v,eq,hp,_⟩ := List.findSome?_eq_some_iff.mp h
       have mem : (x,y) ∈ pairs xs := by rw [eq]; simp
       obtain ⟨hx,hy⟩ := pair_mem.mp mem
@@ -73,53 +85,50 @@ theorem sound (h : search xs f d ws = some c) :
       obtain ⟨ml,dl,fl⟩ := ih l
       obtain ⟨mr,dr,fr⟩ := ih r
       refine ⟨⟨hx,hy,ml,mr⟩,by simp [depth]; omega,?_⟩
-      intro w hw z hz
+      intro w hw
       rw [execute]
       split
-      · exact fl w (by simp [part,hw]; omega) z hz
-      · exact fr w (by simp [part,hw]; omega) z hz
+      · exact fl w (by simp [part,hw]; omega)
+      · exact fr w (by simp [part,hw]; omega)
 
-theorem complete (loc : localTo xs c) (cost : depth c ≤ d) (fit : Fits xs f ws c) :
+theorem complete (loc : localTo xs c) (cost : depth c ≤ d) (fit : (∀ w ∈ ws, f.valid w (execute w c))) :
     search xs f d ws ≠ none := by
   induction c generalizing d ws with
   | answer a =>
-    have ok : agrees xs f ws = true := by
-      simp only [agrees,List.all_eq_true,beq_iff_eq]
-      intro w hw x hx
-      cases ws with
-      | nil => contradiction
-      | cons v vs => exact (fit v (by simp) x hx).symm.trans (fit w hw x hx)
-    cases d <;> simp [search,ok]
+    have ok := f.leafComplete ws a fit
+    cases e : f.leaf ws with
+    | none => exact (ok e).elim
+    | some t => cases d <;> simp [search,e]
   | ask x y l r il ir =>
     obtain ⟨hx,hy,ml,mr⟩ := loc
     simp only [depth] at cost
     by_cases a : (part ws x y true).isEmpty = true
     · apply ir mr (by omega)
-      intro w hw z hz
+      intro w hw
       have hn : ¬ w x ≤ w y := by
         intro h
         have : w ∈ part ws x y true := by simp [part,hw,h]
         rw [List.isEmpty_iff.mp a] at this; contradiction
-      simpa [execute,hn] using fit w hw z hz
+      simpa [execute,hn] using fit w hw
     by_cases b : (part ws x y false).isEmpty = true
     · apply il ml (by omega)
-      intro w hw z hz
+      intro w hw
       have hn : w x ≤ w y := by
         apply Nat.le_of_not_gt; intro h
         have : w ∈ part ws x y false := by simp [part,hw,Nat.not_le.mpr h]
         rw [List.isEmpty_iff.mp b] at this; contradiction
-      simpa [execute,hn] using fit w hw z hz
+      simpa [execute,hn] using fit w hw
     cases d with
     | zero => omega
     | succ d =>
       have hl := il (ws:=part ws x y true) (d:=d) ml (by omega) (by
-        intro w hw z hz
+        intro w hw
         simp [part] at hw
-        simpa [execute,hw.2] using fit w hw.1 z hz)
+        simpa [execute,hw.2] using fit w hw.1)
       have hr := ir (ws:=part ws x y false) (d:=d) mr (by omega) (by
-        intro w hw z hz
+        intro w hw
         simp [part] at hw
-        simpa [execute,Nat.not_le.mpr hw.2] using fit w hw.1 z hz)
+        simpa [execute,Nat.not_le.mpr hw.2] using fit w hw.1)
       rw [search]
       split
       · simp
@@ -128,5 +137,40 @@ theorem complete (loc : localTo xs c) (cost : depth c ≤ d) (fit : Fits xs f ws
       cases el : search xs f d (part ws x y true) <;>
         cases er : search xs f d (part ws x y false) <;>
         simp [tryPair,a,b,el,er] at no hl hr
+
+
+end Problem
+
+def exactProblem (xs : IDs) (f : Goal) : Problem where
+  valid w a := ∀ x ∈ xs, a x = f w x
+  leaf ws := if agrees xs f ws then some (guess f ws) else none
+  leafSound := by
+    intro ws a h
+    split at h
+    · rename_i e
+      cases h
+      simpa [agrees] using e
+    · contradiction
+  leafComplete := by
+    intro ws a fit
+    have ok : agrees xs f ws = true := by
+      simp only [agrees,List.all_eq_true,beq_iff_eq]
+      intro w hw x hx
+      cases ws with
+      | nil => contradiction
+      | cons v vs => exact (fit v (by simp) x hx).symm.trans (fit w hw x hx)
+    simp [ok]
+
+def search (xs : IDs) (f : Goal) := Problem.search xs (exactProblem xs f)
+
+variable {xs : IDs} {f : Goal} {d : Nat} {ws : List Weight} {c : Code}
+
+theorem sound (h : search xs f d ws = some c) :
+    localTo xs c ∧ depth c ≤ d ∧ Fits xs f ws c :=
+  Problem.sound (f:=exactProblem xs f) h
+
+theorem complete (loc : localTo xs c) (cost : depth c ≤ d) (fit : Fits xs f ws c) :
+    search xs f d ws ≠ none :=
+  Problem.complete (f:=exactProblem xs f) loc cost fit
 
 end LinearMatroid.Synthesize

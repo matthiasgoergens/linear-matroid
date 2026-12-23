@@ -1,3 +1,4 @@
+import LinearMatroid.FamilyRun
 import LinearMatroid.SoftRun
 import LinearMatroid.TwoRun
 
@@ -41,3 +42,18 @@ def reps := sample arrivals reports id
 #eval certify arrivals reps.1 id rejected
 #check certificates (by decide) legal rejected
 end Early
+
+-- At most one of 0,1 and at most two overall. Reuse the same tree.
+namespace Quotas
+def xs := [0,1,2,3]
+def rules : List Family.Rule := [⟨fun i => decide (i < 2),1⟩,⟨fun _ => true,2⟩]
+def tree := FamilyRun.compile xs rules
+def select (le : Comparison.Oracle) :=
+  let p := Comparison.run le tree
+  (p.1,xs.filter p.2)
+
+#eval select oracle
+#eval select (fun _ _ => true)
+#eval select (fun i j => decide (i ≥ j))
+#eval Decision.depth (FamilyRun.compile [] [])
+end Quotas

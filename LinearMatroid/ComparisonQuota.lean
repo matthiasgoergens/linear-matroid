@@ -30,7 +30,7 @@ def Scores (xs : IDs) (ok : IDs → Prop) (c : Code) :=
 
 /-- The natural-number theorem is used twice, with two different
 representations. Neither is supplied to the executable. -/
-private theorem lift {xs : IDs} {ok : IDs → Prop} {c : Code} {n : Nat}
+theorem of_numeric {xs : IDs} {ok : IDs → Prop} {c : Code} {n : Nat}
     (loc : localTo xs c) (cost : depth c ≤ n)
     (best : ∀ w : Weight, let a := xs.filter (execute w c)
       ok a ∧ ∀ b : Test, ok (xs.filter b) →
@@ -58,7 +58,7 @@ private theorem lift {xs : IDs} {ok : IDs → Prop} {c : Code} {n : Nat}
 theorem upper (xs : IDs) (rs : List Family.Rule) (nd : xs.Nodup) (lam : Family.Laminar xs rs) :
     ∃ c, Solves xs (Family.Allows rs) (65536*xs.length) c ∧ Scores xs (Family.Allows rs) c := by
   obtain ⟨c,l,d,b⟩ := Family.linear xs rs nd lam
-  exact ⟨c,lift l d b⟩
+  exact ⟨c,of_numeric l d b⟩
 
 def fixed (rs : List TwoFamily.Rule) (k : Nat) (ys : IDs) :=
   TwoFamily.Allows rs ys ∧ ys.length = k
@@ -67,7 +67,7 @@ theorem intervals (xs : IDs) (rs : List TwoFamily.Rule) (k : Nat) (nd : xs.Nodup
     (lam : TwoFamily.Laminar xs rs) (feas : TwoFamily.Attainable xs rs k) :
     ∃ c, Solves xs (fixed rs k) (7776*xs.length) c ∧ Scores xs (fixed rs k) c := by
   obtain ⟨c,l,d,b⟩ := TwoFamily.linear xs rs k nd lam feas
-  refine ⟨c,lift l d ?_⟩
+  refine ⟨c,of_numeric l d ?_⟩
   intro w
   obtain ⟨ok,len,dom⟩ := b w
   refine ⟨⟨ok,len⟩,fun y hy => ?_⟩
