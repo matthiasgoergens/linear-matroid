@@ -7,7 +7,7 @@ feasible k-set can be found deterministically with at most **7776n**
 weight comparisons. This includes the maximum feasible size. Infeasibility
 and the attainable sizes can be determined without weight comparisons.
 
-The [implementation](two_sided.py) uses no soft heaps. Only pairwise
+The [Lean port](DIRECT.md) and [Python implementation](two_sided.py) use no soft heaps. Only pairwise
 comparisons of original items are charged. Resolve ties consistently by
 label. When reversing the order, reverse the tie breaker too. The exact
 constant assumes a comparison of strict keys costs one unit. For a
@@ -159,6 +159,11 @@ proves this against an independent sorted-bag reference semantics,
 including oversubscribed batches.
 
 ## Verification scope
+
+The [direct solver](LinearMatroid/TwoExecute.lean) executes the recursive
+algorithm and returns the query count. [Two.Direct.flat_oracle](LinearMatroid/TwoFlatRun.lean)
+proves correctness on flat laminar rules for arbitrary weak orders.
+See [the port guide](DIRECT.md) for differences from Python and tests.
 
 The [end-to-end proof](FORMAL.md#two-sided-quotas-and-double-ended-heaps)
 starts from a list of subsets and lower and upper quotas. It constructs

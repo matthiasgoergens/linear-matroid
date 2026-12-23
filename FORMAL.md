@@ -103,6 +103,16 @@ dominance at every upper threshold. Feasibility is defined by leaf, disjoint
 union and upper capacity, independently of any heap. There is no assumed
 optimality oracle. The hierarchy permits arbitrary branching via binary joins.
 
+## Direct recursive implementation
+
+The [port guide](DIRECT.md) maps the Python functions to Lean definitions.
+[Two.Direct.loop_correct](LinearMatroid/TwoDirect.lean) proves the
+recursive evaluator correct with at most 7,776n calls. The public
+[heap](LinearMatroid/TwoExecute.lean) and [flat quota](LinearMatroid/TwoFlatRun.lean)
+theorems refer directly to the functions that run. Their comparison
+oracle is the same Boolean interface as above. The only queries are
+in the bounded local sort. This route does not use synthesis.
+
 ## Executable compiler for laminar upper quotas
 
 [FamilyRun.compile](LinearMatroid/FamilyRun.lean) receives only labels
@@ -374,12 +384,10 @@ pays for obtaining it recursively and solving the residual instance.
 
 ## Scope
 
-* The recursive arguments prove existence of finite comparison trees.
-  For flat upper quotas and double-ended heap trees the executable
-  compilers use finite search. The axiom report for `FamilyRun.compile`
-  contains only `propext` and `Quot.sound`. The bounds exclude the cost
-  of preprocessing, and no Lean
-  theorem bounds the RAM time of the recursive algorithms.
+* The direct recursive implementation and the earlier finite-search
+  compilers coexist. The direct solver uses bounded local sorts, path
+  compression and recursion. Its comparison count excludes unweighted
+  work. No Lean theorem bounds its RAM time.
 * The sorted four-item proof uses direct loser certification on raw words.
   The Python [dual version](shy/shy.py) uses reversal and contraction.
   The [Python packet version](shy/packets.py) uses a carried remainder.

@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Executable elementary solver in Lean](DIRECT.md)** — the recursive
+  [Python algorithm](two_sided.py) ported to Lean with correctness and
+  query bounds for the running code. Try [DirectDemo.lean](DirectDemo.lean).
 * **[Splits and shared heap views](SPLITS.md)** — rank-one splits force
   sorting complexity. Shared deletion has an equivalent matching
   formulation and can break greedy optimality even without empty pops.
@@ -83,13 +86,16 @@ This repository uses Lean 4.37.1 and its standard library only. From here run
 ```sh
 lake build
 lake env lean Audit.lean
+lake env lean -s 65536 DirectDemo.lean
 lake env lean Demo.lean
 ```
 
 The second command prints the axioms of the main results. No local checkout
 of Mathlib or of the sibling project is required.
 
-[Demo.lean](Demo.lean) runs three examples. The proofs refer directly to
+[DirectDemo.lean](DirectDemo.lean) runs the [recursive implementation](DIRECT.md)
+on heaps and laminar quotas, including a 2,072-label example.
+[Demo.lean](Demo.lean) runs three earlier examples. The proofs refer directly to
 the executable definitions.
 
 * [FamilyRun.correct](LinearMatroid/FamilyRun.lean) covers the compiler
