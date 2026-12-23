@@ -470,3 +470,6 @@ open LinearMatroid
 #print axioms QuotaLift.higgs
 #print axioms QuotaLift.meld
 #print axioms QuotaLift.quotient
+#print axioms QuotaFrontier.prefix_count
+#print axioms QuotaFrontier.step
+#print axioms QuotaFrontier.greedy_step

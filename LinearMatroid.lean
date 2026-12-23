@@ -46,3 +46,4 @@ import LinearMatroid.LinearRun
 import LinearMatroid.QuotaCrossing
 import LinearMatroid.QuotaEight
 import LinearMatroid.QuotaLift
+import LinearMatroid.QuotaFrontier
