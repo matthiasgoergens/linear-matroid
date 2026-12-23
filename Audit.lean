@@ -385,3 +385,9 @@ open LinearMatroid
 #print axioms Two.Direct.flat_oracle
 #print axioms Two.Direct.flat_signed
 #print axioms Two.Direct.largest_spec
+#print axioms Two.sample_plan_volume
+#print axioms Two.pick_volume
+#print axioms Two.packTerminal_spec
+#print axioms Two.Direct.order_spec
+#print axioms Two.Direct.local_order_tight
+#print axioms Two.Direct.local_order_affine

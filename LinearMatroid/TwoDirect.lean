@@ -38,13 +38,13 @@ def loop : Nat → Solver
       ⟨fun x => !p.val x,p.calls⟩
 
 def Right (s : Tree) (w : Weight) (p : Work Test) :=
-  p.calls ≤ 7776*n s ∧ ∀ x ∈ ids s, p.val x = true ↔ hit w s x
+  p.calls ≤ 50*n s ∧ ∀ x ∈ ids s, p.val x = true ↔ hit w s x
 
 variable {s : Tree} {le : Oracle} {w : Weight}
 
 private theorem small_spec (r : Represents (ids s) le w) (inj : injective w)
     (lim : n s ≤ block) : Right s w (small s le) := by
-  obtain ⟨c,a⟩ := local_order (B:=block) r inj (by unfold n at lim; omega)
+  obtain ⟨c,a⟩ := local_order (d:=11) r inj lim
   simp only [Right,small,indexed_eq]
   refine ⟨by unfold n block at *; omega,fun x hx => ?_⟩
   rw [decide_eq_true_eq,←hit_agree a hx]
@@ -65,14 +65,14 @@ private theorem phase_spec {fuel : Nat} {rec : Solver} (ih : Valid fuel rec)
   · exact small_spec r inj (by assumption)
   next big =>
     let p := batch le s
-    obtain ⟨so,perm,costP,few,agree⟩ := batch_spec nd r inj (Nat.lt_of_not_ge big)
+    obtain ⟨so,perm,costP,agree⟩ := batch_spec nd r inj (Nat.lt_of_not_ge big)
     have eq := all_eval perm agree
     have lp : n p.val = n s := perm.length_eq
     have dp : (ids p.val).Nodup := perm.nodup_iff.mpr nd
     have cp : size p.val = 0 := by rw [size,eq]; exact cl
     have orient : n p.val ≤ 2*rank p.val := by rw [lp,rank,eq]; exact major
-    have fewP : 54*cost p.val ≤ n p.val := lp.symm ▸ few
-    obtain ⟨ct,nt,smallT,pass⟩ := pick_spec dp cp orient fewP so
+    change 4*p.calls + 1350*cost p.val + 8104 ≤ 50*n s at costP
+    obtain ⟨ct,nt,smallT,pass⟩ := pick_volume dp cp orient so
     let t := (pick p.val).1
     have sub : ids t ⊆ ids s := (pick_sub dp so).subset.trans perm.subset
     have lt : n t ≤ fuel := by
@@ -90,7 +90,7 @@ private theorem phase_spec {fuel : Nat} {rec : Solver} (ih : Valid fuel rec)
     obtain ⟨pr,sz,restore⟩ := prune_spec s m nd inj cert
     have residual : (ids (prune s m)).Perm ((ids p.val).filter (fun x => !m x)) :=
       pr.trans (perm.symm.filter _)
-    have dec : 8*(n t + n (prune s m)) ≤ 7*n s := by
+    have dec : 4*(n t + n (prune s m)) ≤ 3*n s + 27*cost p.val := by
       rw [←lp]
       unfold n
       rw [residual.length_eq]
@@ -104,7 +104,6 @@ private theorem phase_spec {fuel : Nat} {rec : Solver} (ih : Valid fuel rec)
     constructor
     · have b₁ := correct₁.1
       have b₂ := correct₂.1
-      change p.calls ≤ 972*n s at costP
       change p.calls + first.calls + second.calls ≤ _
       omega
     intro x hx

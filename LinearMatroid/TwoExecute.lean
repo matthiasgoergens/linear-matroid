@@ -24,7 +24,7 @@ def solve (s : Tree) (le : Oracle) : Work IDs :=
 theorem solve_correct (s : Tree) (nd : (ids s).Nodup) (cl : size s = 0)
     {le : Oracle} {w : Weight} (r : Represents (ids s) le w) :
     let out := solve s le
-    out.calls ≤ 7776*(ids s).length ∧ out.val.Nodup ∧
+    out.calls ≤ 50*(ids s).length ∧ out.val.Nodup ∧
       out.val.Perm (reference (Decision.encode (ids s) w) s).accepted := by
   let v := Decision.encode (ids s) w
   let a := loop (n s) s (tie le)
@@ -70,7 +70,7 @@ theorem classify_correct (s : Tree) (nd : (ids s).Nodup)
     {le : Oracle} {w : Weight} (r : Represents (ids s) le w) :
     let out := classify s le
     let spec := reference (Decision.encode (ids s) w) s
-    out.calls ≤ 15552*(ids s).length ∧
+    out.calls ≤ 100*(ids s).length ∧
     ∀ x ∈ ids s, (x ∈ out.rejected ↔ x ∈ spec.rejected) ∧
       (x ∈ out.live ↔ x ∈ spec.live) ∧ (x ∈ out.accepted ↔ x ∈ spec.accepted) := by
   have endOK (m : Bool) := loop_correct (finish m s) (by simpa) (finish_size _ _)
@@ -91,7 +91,7 @@ theorem oracle_correct (s : Tree) (nd : (ids s).Nodup)
     (le : Oracle) (ord : WeakOrder (ids s) le) :
     let out := classify s le
     let spec := reference (Decision.encode (ids s) (ranks (ids s) le)) s
-    out.calls ≤ 15552*(ids s).length ∧
+    out.calls ≤ 100*(ids s).length ∧
     ∀ x ∈ ids s, (x ∈ out.rejected ↔ x ∈ spec.rejected) ∧
       (x ∈ out.live ↔ x ∈ spec.live) ∧ (x ∈ out.accepted ↔ x ∈ spec.accepted) :=
   classify_correct s nd (represents ord)
