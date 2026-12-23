@@ -186,8 +186,9 @@ on the original heap operations, cancelling a minimum pop along each
 removed label's path. The Python prototype recompiles the residual
 quota intervals. Both use the original instance for the residual.
 
-The comparison model leaves all other work free. The Lean theorem does
-not certify Python source code, RAM time or a fast decision-tree compiler.
+The comparison model leaves all other work free. The separate
+[RAM evaluator](RAM.md) bounds charges for the direct algorithm.
+Python source refinement and compiler costs remain outside the proof.
 
 Run `python3 -B check_two_sided.py` for brute-force subset comparisons,
 full versus batched outputs, certificates, residuals and recursive solves.

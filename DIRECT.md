@@ -133,6 +133,10 @@ Agreement with the Python source is tested separately.
 
 ## Structural work
 
+The [RAM version](RAM.md) goes further than the structural model below.
+It expands fixed-block operations into metered list and tree procedures
+and includes a separate evaluator for compatible DAG quotas.
+
 For the upper-quota problem use [basis](LinearMatroid/TwoBasis.lean).
 It takes a list of labels, a list of `Family.Rule` and a Boolean comparator.
 Apply the returned mask to the input list. For example, in

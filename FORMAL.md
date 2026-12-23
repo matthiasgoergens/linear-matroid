@@ -396,7 +396,9 @@ pays for obtaining it recursively and solving the residual instance.
   compilers coexist. The direct solver uses bounded local sorts, path
   compression and recursion. Its comparison count excludes unweighted
   work. A separate theorem bounds the structural charges by a polynomial.
-  The correspondence of those charges with RAM time is not mechanised.
+  The [RAM evaluator](RAM.md) also meters the local operations and proves
+  polynomial bounds on those charges. The fixed prices for straight-line
+  blocks are assigned by hand.
 * The sorted four-item proof uses direct loser certification on raw words.
   The Python [dual version](shy/shy.py) uses reversal and contraction.
   The [Python packet version](shy/packets.py) uses a carried remainder.

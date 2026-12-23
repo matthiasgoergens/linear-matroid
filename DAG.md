@@ -37,8 +37,8 @@ bounds, since flipping an upper bound yields a lower bound.
 order. For unknown k, [maximum_correct](LinearMatroid/DagQuota.lean)
 assumes some feasible size exists. It checks sizes from n down using
 [weight-free feasibility](LinearMatroid/TwoFeasible.lean) and runs
-the optimiser once. The proof bounds priority queries. The extra
-feasibility passes are outside the structural work theorem for flat rules.
+the optimiser once. The [metered version](LinearMatroid/RamCompatible.lean)
+charges for every feasibility pass in its [polynomial step bound](RAM.md).
 
 [DagDemo.lean](DagDemo.lean) has three teams and three departments.
 Each department covers two teams and has capacity two. Every person

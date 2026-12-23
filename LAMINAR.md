@@ -186,7 +186,8 @@ maps each assertion to its theorem and documents the hypotheses.
 [QuotaMinor](LinearMatroid/QuotaMinor.lean) verifies the residual quotas,
 [MeldQuota](LinearMatroid/MeldQuota.lean) the converse compilation, and
 [DualQuota](LinearMatroid/DualQuota.lean) the dual comparison bound.
-There is no formal RAM-time or Python source refinement theorem.
+The [metered direct solver](RAM.md) separately bounds RAM charges.
+The Python implementation is checked against examples.
 
 The more general question is which other minor-closed families admit
 a tree of disjoint merges and local operations preserving both scaled
