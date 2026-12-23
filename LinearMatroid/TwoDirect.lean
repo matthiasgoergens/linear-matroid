@@ -42,7 +42,7 @@ def Right (s : Tree) (w : Weight) (p : Work Test) :=
 
 variable {s : Tree} {le : Oracle} {w : Weight}
 
-private theorem small_spec (r : Represents (ids s) le w) (inj : injective w)
+theorem small_spec (r : Represents (ids s) le w) (inj : injective w)
     (lim : n s ≤ block) : Right s w (small s le) := by
   obtain ⟨c,a⟩ := local_order (d:=12) r inj lim
   simp only [Right,small,indexed_eq]
