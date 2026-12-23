@@ -97,6 +97,18 @@ private theorem sample_nodes (s : Tree) :
     simp only [Eight.prepare,Eight.trimmed,Eight.fresh,mass,n,ids,List.length_nil,
       List.length_append,cost,joins] at * <;> omega
 
+/-- Number of constructors beyond the label occurrences in the batched
+tree and in its sample. These bounds need no hypotheses on priorities. -/
+theorem batch_structure (le : Oracle) (big : block < n s) :
+    let p := (batch le s).val
+    mass p ≤ n p + 3*cost p ∧
+    mass (Eight.pick p).1 ≤ n (Eight.pick p).1 + 6*cost p := by
+  have h := batch_dense le big
+  unfold Dense at h
+  simp only [Eight.pick,Eight.sampleData,sample_nodes]
+  rw [count_nodes (batch le s).val]
+  omega
+
 /-- The entire sample, counting even empty constructors, fits inside the
 original label budget. This avoids multiplying structural size at every level. -/
 theorem sample_mass_le (nd : (ids s).Nodup) (r : Represents (ids s) le w)
