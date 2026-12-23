@@ -476,3 +476,7 @@ open LinearMatroid
 #print axioms StarSummary.separate
 #print axioms StarSummary.lower
 #print axioms Deferred.contract_outside
+
+#print axioms LinearMatroid.Ports.expand
+#print axioms LinearMatroid.Ports.greedy_step
+#print axioms LinearMatroid.Ports.preserve

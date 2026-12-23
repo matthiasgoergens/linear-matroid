@@ -20,6 +20,8 @@ This is a research record, not a claim to have settled the literature.
 * **[Beyond quota trees](QUOTIENTS.md)** — substituting matroid blocks,
   what a pair of endpoint bases forgets across a cut, and a two-heap
   problem for truncation and dual truncation.
+* **[Unordered substitution](PORTS.md)** — combining graphic and quota
+  algorithms through interchangeable slots, with a Lean rank proof.
 * **[Live elements across cuts](BOUNDARY.md)** — a comparison bound
   for all matroids, two-basis residuals over finite fields, and a sorting
   obstruction even for graphic matroids.
