@@ -43,3 +43,6 @@ import LinearMatroid.DagObstruction
 import LinearMatroid.RamClassify
 import LinearMatroid.RamCompatible
 import LinearMatroid.LinearRun
+import LinearMatroid.QuotaCrossing
+import LinearMatroid.QuotaEight
+import LinearMatroid.QuotaLift

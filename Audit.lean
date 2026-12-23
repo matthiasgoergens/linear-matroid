@@ -461,3 +461,12 @@ open LinearMatroid
 #print axioms Ram.Fast.classify_correct
 #print axioms Ram.Fast.quotas_correct
 #print axioms Ram.Fast.maximum_correct
+#print axioms QuotaCrossing.no_laminar
+#print axioms QuotaEight.connected
+#print axioms QuotaEight.no_truncation
+#print axioms QuotaEight.no_dual_truncation
+#print axioms QuotaLift.dual_meld
+#print axioms QuotaLift.rank_spec
+#print axioms QuotaLift.higgs
+#print axioms QuotaLift.meld
+#print axioms QuotaLift.quotient
