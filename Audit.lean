@@ -297,3 +297,13 @@ open LinearMatroid
 #print axioms TwoFamily.attainable_iff
 #print axioms TwoFamily.linear
 #print axioms TwoFamily.maximum
+#print axioms Two.queryBound
+#print axioms Two.compressSix
+#print axioms Two.batch_bound
+#print axioms TwoHeap.same_of_eval
+#print axioms TwoHeap.eval_attach
+#print axioms TwoHeap.cost_attach
+#print axioms TwoHeap.ids_attach
+#print axioms TwoHeap.path_summary
+#print axioms TwoHeap.path_bags
+#print axioms TwoHeap.batch_bags
