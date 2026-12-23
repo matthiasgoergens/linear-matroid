@@ -190,7 +190,66 @@ hence also binary matroids. It applies only to methods determining
 sorted live sets. It does not apply to algorithms retaining unordered
 certificates, partial orders, or a different kind of summary.
 
-## 4. Next question
+## 4. An unordered summary can still encode a sort
+
+This is a different restriction. Fix the cut in advance. The first
+side sees only its own order and may send an arbitrary message. The
+second side gets that message and the outside instance. It may compare
+outside elements with one another or with inside elements, but it
+cannot ask any further comparison between two inside elements. It
+must produce an optimum for every outside instance. All access to
+priorities is by comparison. In particular the message cannot evaluate
+a delayed internal comparison when the second side calls it.
+
+**Two stars.** Use the simple graph $K_{2,n}$ with hubs u,v and
+leaves numbered 1 through n. Write $a_i$ for the weight on edge
+$u i$ and $b_i$ for that on $v i$. The cut separates the two stars.
+A spanning tree must take at least one edge at every leaf and both
+edges at exactly one leaf j. Conversely every such choice is a tree.
+For a maximum tree take the heavier edge at each leaf, then take
+the other edge at an index maximising
+
+$$
+                         \min(a_j,b_j).
+$$
+
+This algorithm takes at most 2n−1 comparisons. It learns no global
+ordering of either star. Grouping edges by leaf is a good decomposition
+for this graph.
+
+**One-way lower bound for the star cut.** Let the a's be any strict
+order. For any two distinct indices x,y put $b_x,b_y$ above every a
+and all other b's below every a. Fix the relative order within both
+outside bands by index. Every comparison involving a b is now determined
+by x,y and the labels alone. The unique doubled leaf is whichever of
+x,y has the larger a. Thus the same first-side message can answer
+every pairwise comparison of the a's. Different permutations must
+produce different messages, even if a message has no order fields.
+
+The first side needs at least log₂(n!) comparisons in the worst case.
+The same bound holds in worst-case expectation for zero-error
+randomisation by fixing the coins on the finite family of test inputs
+and averaging over a uniform first-side order. This argument does
+not require the algorithm to output the whole tree. Naming the doubled
+leaf already suffices.
+
+**What to relax.** For this particular family of outside instances,
+allowing one delayed internal comparison suffices after x,y are known.
+For arbitrary outside weights the 2n−1 algorithm above still works
+when both sides are available. A small message that retains labels
+for later comparisons escapes the bound. In the quota algorithm the
+six-batch path replacement also retains labels and permits fresh
+comparisons in the residual problem. It preserves the answer under
+every interleaving without answering every interleaving in advance.
+
+[StarSummary.lean](LinearMatroid/StarSummary.lean) proves separation of
+all input orders and the deterministic factorial bound for arbitrary
+message types in the resulting two-index query problem. The score uses
+one value per outside band, since refining that band by a label order
+cannot change the unique maximiser. The graph reduction and randomised
+extension above are written arguments.
+
+## 5. Next question
 
 Can one replace each sorted U by a small collection of unordered
 certificates and still transport the correct coupling across cuts?
@@ -202,4 +261,4 @@ without first learning the complete priority order on either basis.
 For the executable check run `python3 -B check_boundary.py`. The test
 compares every node with independent elimination in the opposite
 pivot order, including loops, parallel columns and unbalanced trees.
-The proofs on this page are written arguments, without Lean verification.
+The Python checks concern the traversal in Section 1, independently of the Lean summary bound.

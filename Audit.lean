@@ -473,3 +473,5 @@ open LinearMatroid
 #print axioms QuotaFrontier.prefix_count
 #print axioms QuotaFrontier.step
 #print axioms QuotaFrontier.greedy_step
+#print axioms StarSummary.separate
+#print axioms StarSummary.lower
