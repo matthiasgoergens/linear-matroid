@@ -87,7 +87,7 @@ private theorem extend_spec (u : IDs) (y : Nat) (r : IDs) (b : Pack)
       exact more hx
     · exact more hx
 
-private def tail : IDs → Pack
+def tail : IDs → Pack
   | a::b::c::d::e::f::g::y::r => extend [a,b,c,d,e,f,g] y (tail r)
   | _ => ⟨[],fun _ => []⟩
 
