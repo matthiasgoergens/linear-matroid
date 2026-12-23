@@ -40,6 +40,7 @@ first priority is at most the second. Ties go in increasing label order.
 
 | Function | Input and output | Checked theorem | Query bound |
 |---|---|---|---|
+| [basis](LinearMatroid/TwoBasis.lean) | Upper quotas to optimal basis mask, rank inferred | `basis_polynomial` | 50n |
 | [solve](LinearMatroid/TwoExecute.lean) | Closed heap to accepted labels | `solve_correct` | 50n |
 | [classify](LinearMatroid/TwoExecute.lean) | Arbitrary heap to rejected, live and accepted labels | `classify_correct`, `oracle_correct` | 100n |
 | [quotas](LinearMatroid/TwoQuotaRun.lean) | Quota tree and feasible size to optimal labels | `quotas_correct` | 50n |
@@ -115,14 +116,86 @@ At the root this gives 4c + 1,350h + 8,104 ≤ 50n. The positive slack
 forces both calls to be strictly smaller. Inputs of size at most 2,048
 use a direct sort with at most 11n comparisons.
 
-The count in the
-theorem is the `calls` field of the executable result. This is a
-comparison bound. Traversals, label operations, cache lookups and
-comparisons of local positions are uncharged. There is no verified
-machine-time bound.
+The query count is the `calls` field of the executable result.
+The following work analysis accounts separately for structural operations.
 
 [check_direct.py](check_direct.py) runs Lean and compares the returned
 sets with both Python's recursive implementation and its reference
 evaluator, including ties, branching and path compression. The Lean
 proof compares the executable with the [sorted-batch semantics](LinearMatroid/TwoCompileHeap.lean).
 Agreement with the Python source is tested separately.
+
+## Structural work
+
+For the upper-quota problem use [basis](LinearMatroid/TwoBasis.lean).
+It takes a list of labels, a list of `Family.Rule` and a Boolean comparator.
+Apply the returned mask to the input list. For example, in
+[DirectDemo.lean](DirectDemo.lean) the rank is two and at most one
+element can come from the first pair. The call returns labels 0 and 2
+in five comparisons.
+
+`basis_polynomial` assumes distinct labels, laminar supports and a weak
+order. It proves `Comparison.Optimal`, including dominance over *smaller*
+feasible sets. To see why the fixed-size algorithm suffices, take any
+witness from the older `Comparison.upper` theorem. Its cardinality must
+equal the rank computed by `largest`. The direct solution therefore
+dominates that witness, which in turn dominates every feasible set.
+Only the proof uses this witness. The executable sets lower quotas to
+zero, computes the rank, solves the fixed-size instance and returns a mask.
+
+### Bounds
+
+Write n for the number of labels, r for the number of rules and M for
+the number of heap tree constructors plus label occurrences. Empty
+operations contribute to M. The following bounds are deliberately loose.
+The constants measure the chosen structural charges.
+
+| Interface | Queries | Structural work upper bound |
+|---|---:|---:|
+| Closed heap | 50n | P(M) |
+| Three final sets | 100n | 2M + 4P(M+1) |
+| Quota tree with t nodes | 50n | (t+1)² + P(3(t+1)) |
+| Flat intervals, feasible size | 50n | F(n,r) |
+| Upper quotas, rank inferred | 50n | r + 2F(n,r) + n(n+1) |
+
+[TwoPolynomial](LinearMatroid/TwoPolynomial.lean) proves
+P(M) ≤ 37,000(M+1)⁴ and F(n,r) ≤ 90,000,000((n+1)(r+1))⁴
+in `quartic` and `flat_degree`. The last row includes one decoding
+of the mask on every input label.
+
+### What is counted
+
+The work functions define an upper cost semantics for the direct code.
+A traversal charges for visited constructors and list cells. Arithmetic on
+counts, label tests, the supplied rule membership predicates and priority
+queries are unit operations. Local bag operations such as sorting and
+indexing up to 4,096 labels are fixed-size primitives. Their priority
+queries still count individually toward the separate comparison bound.
+
+* [TwoFamilyWork](LinearMatroid/TwoFamilyWork.lean) charges for the splits,
+  nested membership scans, wrappers and recomputation of quota endpoints.
+  The compiled heap has mass at most 3(2 + 2n(r+1)).
+* [TwoWalkWork](LinearMatroid/TwoWalkWork.lean) follows the batching branches.
+  It checks the local size limit, counts even empty path steps, and charges
+  for repeated copying and threshold scans. `batchWork_spec` gives a cubic
+  bound per batching call.
+* [TwoShape](LinearMatroid/TwoShape.lean) proves that the entire sample
+  has mass at most n. In particular, counting only nonempty batches would
+  miss a potential source of growth. Pruning can only decrease mass.
+* [TwoMeter](LinearMatroid/TwoMeter.lean) instruments the two recursive
+  calls. A returned mask carries a charge per future probe. Selecting
+  marked labels pays for the sample probes, pruning scans each arrival
+  twice, and decoding pays for residual mask lookups. `Meter.execute_eq`
+  proves erasing this instrumentation gives the same answer and query
+  count as `solve`.
+* [TwoBudget](LinearMatroid/TwoBudget.lean) uses the fact that sample
+  and residual label counts sum to strictly less than the parent's.
+  Thus 2n+1 pays for every invocation including empty leaves. Each
+  invocation fits the same structural size bound, giving the fourth power.
+
+The charges are specified by hand. Lean verifies their bounds and the
+erasure theorem. Relating each charge to a constant amount of machine
+work is a modelling assumption. There is no verified instruction count,
+bit complexity or bound on arbitrary user-supplied predicate code.
+Run the direct functions for actual computation. Evaluating a work
+expression separately can replay parts of the algorithm.

@@ -115,6 +115,12 @@ theorems refer directly to the functions that run. Their comparison
 oracle is the same Boolean interface as above. The only queries are
 in the bounded local sort. This route does not use synthesis.
 
+[Two.Direct.basis_polynomial](LinearMatroid/TwoBasis.lean) takes the
+same flat upper quotas as the compiler below. It proves the same
+`Comparison.Optimal` predicate for the returned mask, with 50n queries
+including rank determination. The [structural work model](DIRECT.md#structural-work)
+also covers building the hierarchy and decoding the mask.
+
 ## Executable compiler for laminar upper quotas
 
 [FamilyRun.compile](LinearMatroid/FamilyRun.lean) receives only labels
@@ -389,7 +395,8 @@ pays for obtaining it recursively and solving the residual instance.
 * The direct recursive implementation and the earlier finite-search
   compilers coexist. The direct solver uses bounded local sorts, path
   compression and recursion. Its comparison count excludes unweighted
-  work. No Lean theorem bounds its RAM time.
+  work. A separate theorem bounds the structural charges by a polynomial.
+  The correspondence of those charges with RAM time is not mechanised.
 * The sorted four-item proof uses direct loser certification on raw words.
   The Python [dual version](shy/shy.py) uses reversal and contraction.
   The [Python packet version](shy/packets.py) uses a carried remainder.

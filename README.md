@@ -7,7 +7,9 @@ This is a research record, not a claim to have settled the literature.
 
 * **[Executable elementary solver in Lean](DIRECT.md)** — the recursive
   [Python algorithm](two_sided.py) ported to Lean with correctness and
-  query bounds for the running code. Try [DirectDemo.lean](DirectDemo.lean).
+  a 50n comparison bound for basis selection. Lean also proves a
+  [polynomial structural work bound](DIRECT.md#structural-work).
+  Try [DirectDemo.lean](DirectDemo.lean).
 * **[Splits and shared heap views](SPLITS.md)** — rank-one splits force
   sorting complexity. Shared deletion has an equivalent matching
   formulation and can break greedy optimality even without empty pops.
