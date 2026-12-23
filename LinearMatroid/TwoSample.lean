@@ -1,0 +1,42 @@
+import LinearMatroid.TwoSamplePlan
+import LinearMatroid.TwoSampleRank
+
+/-! The two-ended sorted pass. One sample and one map on its final
+rejection mask work uniformly for every remaining priority assignment. -/
+namespace LinearMatroid.Two
+open Offline
+
+theorem sample_pass_bounded {s : Tree} {K : Worlds}
+    (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
+    (few : 54*cost s ≤ (ids s).length) (sort : Sorted K s) :
+    ∃ t : Tree, ∃ mark : Test → Test, size t = 0 ∧ (ids t).Nodup ∧
+      4*(ids t).length ≤ (ids s).length + 3*cost s ∧
+      ∀ (w : Weight), K w → injective w → ∀ a : Test, (∀ x ∈ ids t, a x = true ↔ hit w t x) →
+        (∀ x ∈ ids s, mark a x = true → hit w s x) ∧
+        8*((ids t).length + ((ids s).filter (fun x => !(mark a x))).length) ≤ 7*(ids s).length := by
+  obtain ⟨t,pick,P⟩ := Sample.build s nd sort
+  have upper := P.upper
+  have small := P.sub.nodup nd
+  refine ⟨t,fun a x => decide (x ∈ pick a),by omega,small,P.high,?_⟩
+  intro w hw inj a ans
+  constructor
+  · intro x _ hx
+    obtain ⟨y,hy,ay,_,guard⟩ := P.link w hw inj a x (of_decide_eq_true hx)
+    exact guard.rejected ((ans y hy).mp ay)
+  · have count := P.count a
+    rw [rank_count small inj ans] at count
+    have part := P.part a
+    exact TwoScale.sorted_shrink big few P.high P.pops count
+      (Forest.pay _ _ (part.nodup nd) part.subset)
+
+theorem sample_pass {s : Tree} {K : Worlds}
+    (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
+    (few : 54*cost s ≤ (ids s).length) (sort : Sorted K s) :
+    ∃ t : Tree, ∃ mark : Test → Test, size t = 0 ∧ (ids t).Nodup ∧
+      ∀ (w : Weight), K w → injective w → ∀ a : Test, (∀ x ∈ ids t, a x = true ↔ hit w t x) →
+        (∀ x ∈ ids s, mark a x = true → hit w s x) ∧
+        8*((ids t).length + ((ids s).filter (fun x => !(mark a x))).length) ≤ 7*(ids s).length := by
+  obtain ⟨t,m,zero,ds,_,pass⟩ := sample_pass_bounded nd empty big few sort
+  exact ⟨t,m,zero,ds,pass⟩
+
+end LinearMatroid.Two
