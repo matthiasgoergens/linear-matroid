@@ -363,3 +363,7 @@ open LinearMatroid
 #print axioms OddRank.superlinear
 #print axioms OddRank.split_spec
 #print axioms OddRank.split_lower
+#print axioms Shared.transpose
+#print axioms Shared.different_sizes
+#print axioms Shared.greedy_fails
+#print axioms SoftOrder.Drain.near

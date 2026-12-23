@@ -122,3 +122,19 @@ They say nothing about machine time or an online heap.
 Run `python3 -B check_soft_two.py` for [prototype](soft_two.py) tests
 including adversarial first reports. Lean proves the mathematical
 algorithm independently of the Python implementation.
+
+## Relation to near-sorting
+
+Chazelle's [soft heap paper, §2, applications 4 and 5](https://www.cs.cmu.edu/afs/cs/academic/class/15859-f05/www/documents/p1012-chazelle.pdf#page=3)
+bounds the total inversions of a drain in deletion order. Theorem 2.1
+gives a separate construction bounding absolute rank displacement.
+
+For first reports we can bound inversions **per arriving label**.
+[Drain.near](LinearMatroid/NearSort.lean) proves that at most e strictly
+larger labels precede each x. If q labels are at most x, all q occur in
+the first q + e positions, which leaves room for only e larger labels.
+Thus total inversions are at most en. A label can still be very early.
+With e = 1 one may report the largest label alongside the first minimum,
+flatten it first, report each remaining minimum in turn and end with an
+empty report. The largest label moves n−1 positions. This distinction
+is why the certification scan checks original keys.

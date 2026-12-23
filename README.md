@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Splits and shared heap views](SPLITS.md)** — rank-one splits force
+  sorting complexity. Shared deletion has an equivalent matching
+  formulation and can break greedy optimality even without empty pops.
 * **[Comparison model](FORMAL.md#comparison-model)** — a Boolean oracle on
   pairs of labels, a proved query count, and optimality for every weak
   order. The same trees maximise signed integer sums among bases.
