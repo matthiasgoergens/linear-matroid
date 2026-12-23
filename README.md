@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Soft heaps for the double-ended problem](SOFT_TWO.md)** — an alternative
+  Lean proof using first reports from static soft min-heaps on unsorted
+  batches, with a [Python implementation](soft_two.py).
 * **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 7,776n
   comparisons for [flat lists of laminar intervals](LinearMatroid/TwoFlat.lean)
   and 15,552n for the [three final sets of a shy double-ended meldable

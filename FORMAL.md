@@ -244,6 +244,14 @@ to ordinary laminar upper quotas by setting all lower bounds to zero.
 The [algorithm notes](TWO_SIDED.md) give the mathematical argument and
 describe how the Python prototype differs from the Lean construction.
 
+## Soft heaps for two-sided quotas
+
+The [soft-heap guide](SOFT_TWO.md) traces the first-report invariant,
+the scan and both recursive calls. In [SoftSolve](LinearMatroid/SoftSolve.lean),
+`LinearMatroid.SoftOrder.raised_heap` and `raised_quotas` discharge the
+drain assumption using a static raised-key implementation. The generic
+`heap` and `quotas` theorems expose the dependence on drain cost.
+
 ## What the laminar checker tests
 
 The assertions in [check_laminar.py](check_laminar.py) have universal
