@@ -17,6 +17,16 @@ theorem pick_sub {s : Tree} {K : Worlds} (nd : (ids s).Nodup) (sort : Sorted K s
     (ids (pick s).1).Sublist (ids s) :=
   (Sample.prepare_spec s nd sort).sub
 
+theorem pick_volume {s : Tree} {K : Worlds}
+    (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
+    (sort : Sorted K s) :
+    size (pick s).1 = 0 ∧ (ids (pick s).1).Nodup ∧
+      4*(ids (pick s).1).length ≤ (ids s).length + 3*cost s ∧
+      ∀ (w : Weight), K w → injective w → ∀ a : Test, (∀ x ∈ ids (pick s).1, a x = true ↔ hit w (pick s).1 x) →
+        (∀ x ∈ ids s, (pick s).2 a x = true → hit w s x) ∧
+        4*((ids (pick s).1).length + ((ids s).filter (fun x => !((pick s).2 a x))).length) ≤ 3*(ids s).length + 27*cost s := by
+  exact sample_plan_volume nd empty big (Sample.prepare_spec s nd sort)
+
 theorem pick_spec {s : Tree} {K : Worlds}
     (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
     (few : 54*cost s ≤ (ids s).length) (sort : Sorted K s) :

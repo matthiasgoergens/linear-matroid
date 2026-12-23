@@ -250,15 +250,15 @@ private theorem general_spec (w : Weight) (safe : injective w) (s : Tree) (u : W
 
 /-- A terminal has no unknown incoming elements. Evaluate it once and
 separate its three bags instead of running the two extreme simulations. -/
-private def terminal (w : Weight) (s : Tree) : Tree :=
+def packTerminal (w : Weight) (s : Tree) : Tree :=
   let b := reference w s
   arrangeLocal w (.batch (isolate b.rejected b.accepted) b.live 0 0)
 
-private theorem terminal_spec (w : Weight) (safe : injective w) (s : Tree)
+theorem packTerminal_spec (w : Weight) (safe : injective w) (s : Tree)
     (z : Weight) (agr : agrees w z (ids s)) :
-    Sorted (fun v => v = z) (terminal w s) ∧ (ids (terminal w s)).Perm (ids s) ∧
-    cost (terminal w s) ≤ 6 ∧ ∀ i, eval (cheap z i) (terminal w s) = eval (cheap z i) s := by
-  unfold terminal
+    Sorted (fun v => v = z) (packTerminal w s) ∧ (ids (packTerminal w s)).Perm (ids s) ∧
+    cost (packTerminal w s) ≤ 3 ∧ ∀ i, eval (cheap z i) (packTerminal w s) = eval (cheap z i) s := by
+  unfold packTerminal
   rw [TwoHeap.ordered_reference s w z safe agr]
   let b := reference z s
   let t := Tree.batch (isolate b.rejected b.accepted) b.live 0 0
@@ -283,7 +283,7 @@ private theorem terminal_spec (w : Weight) (safe : injective w) (s : Tree)
 def packPath (w : Weight) (s : Tree) (u : Wrap) : Tree :=
   match s, u with
   | _, .nil => s
-  | .nil, .step .nil t 0 0 => terminal w t
+  | .nil, .step .nil t 0 0 => packTerminal w t
   | _, _ => packGeneral w s u
 
 theorem packPath_spec (w : Weight) (safe : injective w) (s : Tree) (u : Wrap)
@@ -297,8 +297,8 @@ theorem packPath_spec (w : Weight) (safe : injective w) (s : Tree) (u : Wrap)
   · exact ⟨ss,by simp [labels],by omega,fun _ => rfl⟩
   · rename_i t
     have a : agrees w z (ids t) := by simpa [labels] using agr
-    obtain ⟨st,pt,ct,et⟩ := terminal_spec w safe t z a
-    refine ⟨st,by simpa [ids,labels] using pt,ct,fun i => ?_⟩
+    obtain ⟨st,pt,ct,et⟩ := packTerminal_spec w safe t z a
+    refine ⟨st,by simpa [ids,labels] using pt,Nat.le_trans ct (by decide),fun i => ?_⟩
     have h := live_le (cheap z i) t
     rw [← size_eq (cheap z i)] at h
     simp only [et,feed,eval,plus,act]

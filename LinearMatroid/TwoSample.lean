@@ -6,14 +6,16 @@ rejection mask work uniformly for every remaining priority assignment. -/
 namespace LinearMatroid.Two
 open Offline
 
-theorem sample_plan_bounded {s t : Tree} {marks : Test → IDs} {K : Worlds}
+/-- Retain the batch-dependent rounding cost until we know the
+comparison cost of that very same pass. -/
+theorem sample_plan_volume {s t : Tree} {marks : Test → IDs} {K : Worlds}
     (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
-    (few : 54*cost s ≤ (ids s).length) (P : Sample.Plan K s t marks (cost s) (cost s)) :
+    (P : Sample.Plan K s t marks (cost s) (cost s)) :
     size t = 0 ∧ (ids t).Nodup ∧
       4*(ids t).length ≤ (ids s).length + 3*cost s ∧
       ∀ (w : Weight), K w → injective w → ∀ a : Test, (∀ x ∈ ids t, a x = true ↔ hit w t x) →
         (∀ x ∈ ids s, decide (x ∈ marks a) = true → hit w s x) ∧
-        8*((ids t).length + ((ids s).filter (fun x => !(decide (x ∈ marks a)))).length) ≤ 7*(ids s).length := by
+        4*((ids t).length + ((ids s).filter (fun x => !(decide (x ∈ marks a)))).length) ≤ 3*(ids s).length + 27*cost s := by
   have upper := P.upper
   have small := P.sub.nodup nd
   refine ⟨by omega,small,P.high,?_⟩
@@ -25,8 +27,23 @@ theorem sample_plan_bounded {s t : Tree} {marks : Test → IDs} {K : Worlds}
   · have count := P.count a
     rw [rank_count small inj ans] at count
     have part := P.part a
-    exact TwoScale.sorted_shrink big few P.high P.pops count
-      (Forest.pay _ _ (part.nodup nd) part.subset)
+    have residual := Forest.pay _ _ (part.nodup nd) part.subset
+    have high := P.high
+    have pops := P.pops
+    omega
+
+theorem sample_plan_bounded {s t : Tree} {marks : Test → IDs} {K : Worlds}
+    (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
+    (few : 54*cost s ≤ (ids s).length) (P : Sample.Plan K s t marks (cost s) (cost s)) :
+    size t = 0 ∧ (ids t).Nodup ∧
+      4*(ids t).length ≤ (ids s).length + 3*cost s ∧
+      ∀ (w : Weight), K w → injective w → ∀ a : Test, (∀ x ∈ ids t, a x = true ↔ hit w t x) →
+        (∀ x ∈ ids s, decide (x ∈ marks a) = true → hit w s x) ∧
+        8*((ids t).length + ((ids s).filter (fun x => !(decide (x ∈ marks a)))).length) ≤ 7*(ids s).length := by
+  obtain ⟨cl,nt,high,pass⟩ := sample_plan_volume nd empty big P
+  refine ⟨cl,nt,high,fun w hw inj a ans => ?_⟩
+  obtain ⟨safe,volume⟩ := pass w hw inj a ans
+  exact ⟨safe,by omega⟩
 
 theorem sample_pass_bounded {s : Tree} {K : Worlds}
     (nd : (ids s).Nodup) (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
