@@ -40,6 +40,8 @@ uses elementary sorting of bounded blocks and two recursive calls. It
 also admits linear work on a word RAM for an explicit tree. Applications
 include matching buyers and sellers on a capacitated tree, scheduling
 unit jobs with nested windows, and rounding hierarchical allocations.
+We also extend the online Sync Heap to destructive melds without
+increasing its asymptotic total time.
 \end{quotation}
 \end{titlepage}
 
@@ -133,8 +135,9 @@ in deterministic linear time using soft heaps~\cite{Chazelle} as part
 of their \emph{Sync Heap}~\cite[Theorem~1.1]{BGK}. They acknowledge
 G\"orgens's earlier solution on page~5. We retain the choice of which
 side to certify. Sorted groups replace soft heaps and allow destructive
-melds and deletions at both ends. We study a single final observation,
-leaving online synchronisation with melds open. In selection from
+melds and deletions at both ends. Section~\ref{sec:meldsync} also extends
+online synchronisation to destructive melds, a direction proposed
+in~\cite[p.~4]{BGK}. In selection from
 heaps~\cite{KKZZ}, the tree gives a partial order on keys. Here it
 specifies operations.
 
@@ -263,6 +266,7 @@ and~\ref{sec:account} show how to afford both the loss and the local sorts.
 \input{sample}
 \input{path}
 \input{accounting}
+\input{meldsync}
 \clearpage
 \section{Outlook}
 Theorem~\ref{thm:blocks} charges for each block's two greedy bases once.

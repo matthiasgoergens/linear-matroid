@@ -480,3 +480,6 @@ open LinearMatroid
 #print axioms LinearMatroid.Ports.expand
 #print axioms LinearMatroid.Ports.greedy_step
 #print axioms LinearMatroid.Ports.preserve
+
+#print axioms LinearMatroid.MeldSync.correct
+#print axioms LinearMatroid.MeldSync.budget

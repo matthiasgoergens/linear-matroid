@@ -1,0 +1,115 @@
+\section{Online synchronisation with melds}\label{sec:meldsync}
+
+Suppose two queues have both been observed, then each undergoes
+silent deletions before the queues are melded. Pooling their items
+and performing all the deletions together could take both queues'
+losses from just one side. We must respect the branch point.
+The useful observation is that only branch points joining two
+previously observed histories need separate synchronisation.
+
+\begin{theorem}\label{thm:meldsync}
+The Sync Heap of Berendsohn, Gorbachev and Kozma~\cite[Theorem~1.2]{BGK}
+admits destructive meld with the same asymptotic bound.
+An online sequence of $n$ operations on initially empty queues,
+including $d$ silent delete-min requests and $k$ observations, takes
+$O(n+d\log(1+k))$ deterministic total time in the model of
+Section~\ref{sec:work}.
+\end{theorem}
+
+The updates are insert, silent delete-min (ignored on empty), and
+meld consuming two queues to form their union. An observation of
+one queue either returns its minimum or reports and clears its
+unordered bag of unreported deletions. A minimum query preserves
+the bag. Meld concatenates both bags. Use global insertion numbers
+to break ties. The bound is amortised and needs no advance knowledge
+of the operation counts.
+
+\paragraph{Buffering.}
+Keep the logical size of every queue, discarding unsuccessful
+requests immediately. Buffer updates in a tree, with meld joining
+two trees. A previous observation leaves a materialised queue at
+a leaf, called an old leaf. To observe a queue, process just its
+tree. A maximal subtree with no old leaf is fresh. Evaluate every
+such subtree once by Theorem~\ref{thm:heap}, closing it by accepting
+all survivors. Save its rejections for reporting. If the whole tree
+is fresh, build the materialised queue directly from the survivors.
+
+Otherwise retain the tree connecting the old leaves to the root.
+A fresh side subtree now contributes a batch of insertions at its
+attachment point. The retained tree splits into paths starting
+at old leaves or binary joins and ending just before the next join
+or at the root. Include empty paths. Work upwards, melding the two
+materialised queues at each join. At the root answer the query and
+replace the whole tree by one old leaf. Use concatenable lists for
+pending reports, traversed only when cleared.
+
+\paragraph{One path.}
+Use the single-queue synchronisation rule of~\cite[Section~3]{BGK}.
+Let $X$ be the incoming queue and $b$ the number of successful global
+pops along the path. Evaluate just the path from empty, ignoring
+local underflow, obtaining local deletions $D$ and survivors $F$.
+Insert $D$ into $X$, take its $b$ smallest elements as a single
+unordered batch for reporting, then insert $F$.
+
+Indeed, simulate a local queue beside $X$. On every global pop,
+transfer the local minimum to the second queue if available and
+pop the second queue. The removed item is the minimum of the union.
+The second queue's size never increases across a complete step.
+It therefore keeps the largest elements of everything it has seen
+up to its current size, by induction. It sees precisely $X$ and $D$.
+This also explains why rejections internal to a fresh side subtree
+must be set aside before applying the path rule.
+
+\paragraph{Materialised queues.}
+Here are details for an elementary implementation. Maintain a
+heap-ordered binomial forest with at most one root per rank and
+a cached minimum. A rank-$r$ tree has $2^r$ nodes and children
+of ranks $r-1,\ldots,0$ at the root. Link equal ranks by one
+comparison. Keep an array of rank slots, with access to children
+in descending rank order. Insert by binary carries. To meld, insert
+the roots of the shorter array into the longer by rank.
+
+For a batch of $1\le b\le m$ minima from $m$ items, sweep ranks
+downwards, retaining the $b$ smallest nodes of rank at least the
+current rank, or all if fewer. At rank $r$ use linear selection on
+the previously retained nodes, their rank-$r$ children and any
+rank-$r$ root. An excluded parent already has $b$ better competitors,
+which also beat its children. This proves the invariant. Advance one
+child cursor per retained node. At most $m/2^r$ nodes have rank
+at least $r$, since each owns a disjoint block of size $2^r$
+consisting of itself and its child subtrees of ranks below $r$.
+Thus the sweep costs
+\[
+ O\left(\sum_{r=0}^{\lfloor\log_2 m\rfloor}
+       \min(2b+1,m/2^r)\right)=O(b(1+\log(m/b))).
+\]
+The winners are ancestor closed. Rebuild from untouched roots and
+unmarked children of winners. The sum of winner degrees is bounded
+by the same sum, counting winners of rank at least $r$ for each
+$r\ge1$. A zero batch does nothing.
+
+Charge links to the decrease in root count, paying for new roots
+at insertion and rebuild. In addition give each size-$m$ queue
+potential proportional to $\log_2(m+1)$. Insertion increases it by
+at most a constant and extraction never increases it. Melding sizes
+$x\le y$ releases at least $\log_2(x+1)-1$ units, paying for the
+shorter array scan up to a constant. Empty inputs cost constant
+time. Geometrically grown arrays charge growth to newly reached
+ranks, with rebuilding allowed at extraction.
+
+\paragraph{Counting paths.}
+Each observation creates one old leaf. Destructive meld ensures
+that each old leaf is consumed at most once. An observation consuming
+$i>0$ old leaves processes $i-1$ binary joins and $2i-1$ paths.
+Thus there are at most $2k$ paths over the entire run. Each buffered
+operation is visited once, and each fresh survivor can enter at
+most one path as a new arrival. All offline work is therefore linear.
+For positive batch sizes $b_j$, write $D=\sum_j b_j\le d$ and
+let $p\le 2k$ count them. If $D>0$, concavity gives
+\[
+ \sum_j b_j\log_2(n/b_j)\le D\log_2(np/D)
+ =D\log_2 p+D\log_2(n/D)=O(d\log(1+k)+n).
+\]
+This proves Theorem~\ref{thm:meldsync}. A single queue is a special
+case, so the worst-case obstruction from multiple selection in
+\cite{BGK} still applies.
