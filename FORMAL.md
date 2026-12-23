@@ -63,6 +63,7 @@ occurrences, including the ones that are subsequently deleted.
 | [Decision.meld](LinearMatroid/Decision.lean) | Tree of insert, pop, destructive meld | Both final bags, depth at most 65536n |
 | [Decision.selection](LinearMatroid/Single.lean) | Single quota k | Top min(k,n) elements, depth at most 65536n |
 | [Chain.linear_optimal](LinearMatroid/Chain.lean) | Prefix quotas compiled from a word with insertions | Optimal survivors, depth at most 4096n |
+| [FamilyRun.correct](LinearMatroid/FamilyRun.lean) | Flat laminar upper quotas | Executable compiler, at most 65536n queries, any weak order |
 | [Family.linear](LinearMatroid/Family.lean) | Any list of nested or disjoint upper quotas | Optimal basis, depth at most 65536n |
 | [Family.packets](LinearMatroid/Family.lean) | Same list via packets | Optimal basis, depth at most 12585600n |
 | [Decision.laminar](LinearMatroid/Decision.lean) | Hierarchical upper quotas | Optimal original labels, depth at most 65536n |
@@ -101,6 +102,29 @@ cardinality, maximum sum of the original natural priorities and simultaneous
 dominance at every upper threshold. Feasibility is defined by leaf, disjoint
 union and upper capacity, independently of any heap. There is no assumed
 optimality oracle. The hierarchy permits arbitrary branching via binary joins.
+
+## Executable compiler for laminar upper quotas
+
+[FamilyRun.compile](LinearMatroid/FamilyRun.lean) receives only labels
+and capacity rules. It enumerates [finite representatives](LinearMatroid/FiniteWeights.lean)
+of the possible weak orders, including ties. At a leaf it searches for
+one mask that is optimal for **every** remaining order. Choosing a
+particular optimum for each order independently could force unnecessary
+queries when several answers tie. [CheckQuota.check](LinearMatroid/CheckQuota.lean)
+checks all competitors and upward-closed tests on the finite list.
+
+If no common mask exists, [Problem.search](LinearMatroid/Synthesize.lean)
+tries input pairs that split the remaining orders and recursively solves
+both branches within the depth budget. Completeness follows by induction
+on a witnessing comparison tree. A comparison with a constant answer can
+be skipped. Otherwise the search tries that pair. The existence result
+from `Comparison.upper` therefore rules out search failure.
+
+The compiled tree runs through `Comparison.run`. The theorem
+`FamilyRun.correct` proves both `Solves` and `Scores` for this specific
+executable output. The compiler does no queries to the actual oracle.
+Its finite search is expensive even on small examples. No polynomial
+bound on total work is claimed.
 
 ## From a family of sets to a basis
 
@@ -350,10 +374,12 @@ pays for obtaining it recursively and solving the residual instance.
 
 ## Scope
 
-* These are worst-case deterministic comparison bounds. They prove
-  existence of finite decision trees. Extracting the chosen tree uses
-  classical choice. The proofs do not promise a fast compiler from a
-  trace to a decision tree or a Lean executable with linear RAM cost.
+* The recursive arguments prove existence of finite comparison trees.
+  For flat upper quotas and double-ended heap trees the executable
+  compilers use finite search. The axiom report for `FamilyRun.compile`
+  contains only `propext` and `Quot.sound`. The bounds exclude the cost
+  of preprocessing, and no Lean
+  theorem bounds the RAM time of the recursive algorithms.
 * The sorted four-item proof uses direct loser certification on raw words.
   The Python [dual version](shy/shy.py) uses reversal and contraction.
   The [Python packet version](shy/packets.py) uses a carried remainder.

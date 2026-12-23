@@ -1,10 +1,22 @@
 # Offline selection under hierarchical quotas
 
-**Claim.** A maximum-weight basis of any laminar matroid on n items can
-be found deterministically in O(n) weight comparisons. The algorithm
-uses disjoint order-statistic packets in both directions. It also works
-for the dual by complementing and reversing the order. We make no
-priority claim. Compare the [earlier expected bound](UPPER.md) and
+**Comparison bound.** Given n distinct labels and laminar capacity rules,
+[FamilyRun.correct](LinearMatroid/FamilyRun.lean) proves that a deterministic
+Lean program finds a maximum-weight basis with at most 65,536n comparisons.
+Its compiler uses exhaustive search on the unweighted instance. The bound
+counts only queries to the input comparison oracle. See the
+[comparison model](FORMAL.md#comparison-model) for ties and signed weights.
+
+**Which construction?** This note explains the rank-12 and rank-5 packet
+algorithm. Its Lean theorem is [Family.packets](LinearMatroid/Family.lean)
+with bound 12,585,600n. The 65,536n proof in the same file uses sorted
+groups of four. The recursive proofs use a buffer potential for batching.
+The skeleton argument below gives another way to see the batch count.
+The compiler can find a different tree from either proof.
+
+The packet method also works for the dual by complementing and reversing
+the order. We make no priority claim.
+Compare the [earlier expected bound](UPPER.md) and
 [Matthias's 2025 question](https://matroidunion.org/?page_id=2435).
 A single sequence of parentheses describes the chain case. The tree
 here may branch without restriction.

@@ -25,9 +25,9 @@ This is a research record, not a claim to have settled the literature.
   quotas. Includes separate sorted-block and order-statistic proofs.
 * **[Online Sync Heap without soft heaps](SYNC.md)** — binomial rank
   sweep, online analysis, [implementation](shy/sync_heap.py) and tests.
-* **[Elementary shy-heap evaluation](shy/README.md)** — deterministic linear
-  time without soft heaps. Includes the proof, a comparison-only Python
-  implementation, exact reference checks and Lean proofs of the core lemmas.
+* **[Elementary shy-heap evaluation](shy/README.md)** — a written linear-time
+  argument without soft heaps, a Python implementation and reference
+  checks. The Lean theorems bound weight comparisons.
 * [Hierarchical quotas](LAMINAR.md) — deterministic linear comparisons
   for laminar matroids via complementary packet certificates.
 * [Sparse local ranks](shy/SPARSE.md) — compression that provably leaves
@@ -86,8 +86,14 @@ lake env lean Demo.lean
 The second command prints the axioms of the main results. No local checkout
 of Mathlib or of the sibling project is required.
 
-[Demo.lean](Demo.lean) runs two examples. Both proofs refer directly to
+[Demo.lean](Demo.lean) runs three examples. The proofs refer directly to
 the executable definitions.
+
+* [FamilyRun.correct](LinearMatroid/FamilyRun.lean) covers the compiler
+  for nested or disjoint upper quotas. The example compiles four labels
+  with at most one of the first two and at most two overall, then reuses
+  the tree for three different comparison oracles. Compilation enumerates
+  weak orders and candidate masks. Use small examples.
 
 * [TwoRun.correct](LinearMatroid/TwoRun.lean) covers arbitrary operation
   trees with distinct labels. Build the two completion programs once
