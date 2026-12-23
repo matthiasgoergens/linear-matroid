@@ -17,7 +17,7 @@ def Batching : Prop :=
       ∀ v, J v → ∀ t, eval (cheap v t) p = eval (cheap v t) s)
       (972*(ids s).length)
 
-private theorem vacuous {K : Worlds} {s : Tree} {n : Nat} (h : ¬ ∃ v, K v) :
+theorem vacuous {K : Worlds} {s : Tree} {n : Nat} (h : ¬ ∃ v, K v) :
     Can K (Exact s) n :=
   .leaf ⟨fun _ => false,fun v hv => (h ⟨v,hv⟩).elim⟩
 
@@ -32,11 +32,11 @@ private theorem narrow {P K : Worlds} {goal : Target} {n : Nat}
     · exact il res (fun v hv => ⟨sub v hv.1,hv.2⟩)
     · exact ir res (fun v hv => ⟨sub v hv.1,hv.2⟩)
 
-private theorem reuse {P K : Worlds} {s : Tree} {n : Nat}
+theorem reuse {P K : Worlds} {s : Tree} {n : Nat}
     (h : Can P (Exact s) n) (sub : ∀ v, K v → P v) : Can K (Exact s) n :=
   narrow h (fun _ _ e ⟨a,f⟩ => ⟨a,fun v hv => f v (e v hv)⟩) sub
 
-private theorem all_eval {p s : Tree} {v : Weight}
+theorem all_eval {p s : Tree} {v : Weight}
     (perm : (ids p).Perm (ids s))
     (eq : ∀ t, eval (cheap v t) p = eval (cheap v t) s) :
     eval all p = eval all s := by

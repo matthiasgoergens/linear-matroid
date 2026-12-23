@@ -26,3 +26,4 @@ import LinearMatroid.TwoRoute
 import LinearMatroid.TwoVolume
 import LinearMatroid.TwoFlat
 import LinearMatroid.TwoCompileMinor
+import LinearMatroid.SoftSolve

@@ -44,7 +44,7 @@ private theorem separate {w : Weight} {xs l r : IDs} {k : Nat}
     omega
   omega
 
-private theorem select_block (xs : IDs) (K : Worlds) (nd : xs.Nodup) (n : Nat) :
+theorem select_block (xs : IDs) (K : Worlds) (nd : xs.Nodup) (n : Nat) :
     Can K (fun J => ∃ l r : IDs, (l++r).Perm xs ∧ r.length = xs.length-n ∧
       ∀ w, J w → ∀ x ∈ l, ∀ y ∈ r, w x ≤ w y) (65536*xs.length) := by
   obtain ⟨c,_,d,h⟩ := selection xs (xs.length-n) nd

@@ -118,7 +118,7 @@ open Offline hiding size rank
 open Two
 
 def Prepared (s : Tree) (J : Worlds) :=
-  (¬ ∃ w, J w) ∨ ∃ t : Tree, size t = 0 ∧ (ids t).Nodup ∧ (ids t).length < (ids s).length ∧
+  (¬ ∃ w, J w) ∨ ∃ t : Tree, size t = 0 ∧ (ids t).Nodup ∧ 8*(ids t).length ≤ 7*(ids s).length ∧
     ∀ L : Worlds, (∀ w, L w → J w) → Exact t L →
     Can L (fun H => (¬ ∃ w, H w) ∨ ∃ m : Test,
       (∀ v, H v → ∀ x ∈ ids s, m x = true → hit v s x) ∧
@@ -129,7 +129,7 @@ def Prepared (s : Tree) (J : Worlds) :=
 solved. The input batches need not be sorted or bounded in size. -/
 theorem pass {C : Nat} (oracle : Oracle C) (s : Tree) (nd : (ids s).Nodup)
     (empty : size s = 0) (big : (ids s).length ≤ 2*rank s)
-    (pos : 0 < (ids s).length) (few : 108*cost s ≤ (ids s).length)
+    (few : 108*cost s ≤ (ids s).length)
     (K : Worlds) (safe : ∀ w, K w → injective w) :
     Can K (Prepared s) ((C+4)*(ids s).length) := by
   apply (prepare oracle s nd K safe).bind (m:=0)

@@ -9,7 +9,7 @@ open Offline
 def marks (xs reps : IDs) (w : Weight) (a : Test) :=
   xs.filter (fun x => (reps.filter a).any (fun y => decide (w x ≤ w y)))
 
-private theorem greatest (x : Nat) (ys : IDs) (K : Worlds) :
+theorem greatest (x : Nat) (ys : IDs) (K : Worlds) :
     Can K (fun J => ∃ z ∈ x::ys, ∀ w, J w → ∀ i ∈ x::ys, w i ≤ w z) ys.length := by
   induction ys generalizing x K with
   | nil => exact .leaf ⟨x,by simp,by simp⟩
