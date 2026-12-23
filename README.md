@@ -20,6 +20,9 @@ This is a research record, not a claim to have settled the literature.
 * **[Beyond quota trees](QUOTIENTS.md)** — substituting matroid blocks,
   what a pair of endpoint bases forgets across a cut, and a two-heap
   problem for truncation and dual truncation.
+* **[Live elements across cuts](BOUNDARY.md)** — a comparison bound
+  for all matroids, two-basis residuals over finite fields, and a sorting
+  obstruction even for graphic matroids.
 * **[DAG quotas](DAG.md)** — compatible splits still admit 35n queries.
   A single shared leaf can otherwise defeat every comparison-only solver.
 * **[Splits and shared heap views](SPLITS.md)** — rank-one splits force
