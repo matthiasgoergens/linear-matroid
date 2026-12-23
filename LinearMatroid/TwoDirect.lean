@@ -52,7 +52,7 @@ private theorem small_spec (r : Represents (ids s) le w) (inj : injective w)
   rw [TwoHeap.evaluation,TwoHeap.evaluation]
   exact (TwoCompile.member (strict _) x _).symm
 
-private def Valid (fuel : Nat) (rec : Solver) :=
+def Valid (fuel : Nat) (rec : Solver) :=
   ∀ (s : Tree) (le : Oracle) (w : Weight), n s ≤ fuel → (ids s).Nodup → size s = 0 →
     Represents (ids s) le w → injective w → Right s w (rec s le)
 
@@ -114,7 +114,7 @@ private theorem phase_spec {fuel : Nat} {rec : Solver} (ih : Valid fuel rec)
       have mem := pr.symm.subset (List.mem_filter.mpr ⟨hx,by simp [e]⟩)
       simpa using (correct₂.2 x mem).trans (restore w inj cert x e)
 
-private theorem loop_spec (fuel : Nat) : Valid fuel (loop fuel) := by
+theorem loop_spec (fuel : Nat) : Valid fuel (loop fuel) := by
   induction fuel with
   | zero =>
     intro s le w len _ _ r inj

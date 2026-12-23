@@ -1,4 +1,5 @@
 import LinearMatroid.TwoFacts
+import LinearMatroid.TwoMass
 
 namespace LinearMatroid.Two
 open Offline
@@ -20,6 +21,15 @@ private def repair (m : Test) : Tree → Tree × Nat
 
 /-- Prune certified rejections in one traversal without priority queries. -/
 def prune (s : Tree) (m : Test) : Tree := (repair m s).1
+
+theorem mass_prune (s : Tree) (m : Test) : mass (prune s m) ≤ mass s := by
+  unfold prune
+  induction s with
+  | nil => exact Nat.le_refl _
+  | join a b ia ib => simp only [repair,mass]; omega
+  | batch a xs k j ih =>
+    have := List.length_filter_le (fun x => !m x) xs
+    simp only [repair,mass]; omega
 
 @[simp] theorem prune_ids (s : Tree) (m : Test) :
     ids (prune s m) = (ids s).filter (fun x => !m x) := by
