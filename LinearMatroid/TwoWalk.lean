@@ -171,6 +171,18 @@ private theorem walk_spec (binary : Binary s) (nd : (ids s).Nodup)
         congr 1
         simp only [plus,Nat.add_comm]
 
+/-- Sizes of the materialised and pending parts of a recursive walk. -/
+theorem walk_limits (binary : Binary s) (nd : (ids s).Nodup)
+    (r : Represents (ids s) le w) (inj : injective w) (big : block < n s) :
+    n (walk le s).base + 3*cost (walk le s).base ≤ 2*n s ∧
+      (labels (walk le s).path).length ≤ block := by
+  obtain ⟨h,lim⟩ := walk_spec binary nd r inj big
+  have p := h.perm.length_eq
+  rw [List.length_append] at p
+  have a := h.budget
+  unfold n at *
+  exact ⟨by omega,lim⟩
+
 theorem batch_spec (nd : (ids s).Nodup) (r : Represents (ids s) le w)
     (inj : injective w) (big : block < n s) :
     let p := batch le s
