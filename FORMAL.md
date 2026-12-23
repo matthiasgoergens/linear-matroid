@@ -56,6 +56,8 @@ occurrences, including the ones that are subsequently deleted.
 
 | Theorem | Input | Conclusion |
 |---|---|---|
+| [Two.Direct.flat_oracle](LinearMatroid/TwoFlatRun.lean) | Laminar intervals and feasible size | Executable optimisation in at most 50n queries |
+| [Two.Direct.oracle_correct](LinearMatroid/TwoExecute.lean) | Arbitrary double-ended heap tree | Executable classification in at most 100n queries |
 | [TwoFamily.linear](LinearMatroid/TwoFlat.lean) | Nested or disjoint lower and upper bounds, feasible size k | Maximum weight k-set, depth at most 7776n |
 | [TwoFamily.maximum](LinearMatroid/TwoFlat.lean) | Same constraints, any feasible size | Maximum weight basis of largest feasible size, depth at most 7776n |
 | [TwoHeap.linear](LinearMatroid/TwoResults.lean) | Destructive melds with minima and maxima, arbitrary final size | Three final sets, combined depth at most 15552n |
@@ -107,7 +109,7 @@ optimality oracle. The hierarchy permits arbitrary branching via binary joins.
 
 The [port guide](DIRECT.md) maps the Python functions to Lean definitions.
 [Two.Direct.loop_correct](LinearMatroid/TwoDirect.lean) proves the
-recursive evaluator correct with at most 7,776n calls. The public
+recursive evaluator correct with at most 50n calls. The public
 [heap](LinearMatroid/TwoExecute.lean) and [flat quota](LinearMatroid/TwoFlatRun.lean)
 theorems refer directly to the functions that run. Their comparison
 oracle is the same Boolean interface as above. The only queries are

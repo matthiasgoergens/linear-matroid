@@ -84,23 +84,24 @@ theorem painted (v : Path) (m : Nat) (w : Weight)
   split <;> split <;> simp only [PathProof.classes,PathProof.L] <;> exact by
     repeat' first | assumption | constructor
 
-/-- Compute each label's colour just once even though the six
-buckets appear multiple times in the summary. -/
-def buckets (xs : IDs) (p : Paint) : Shade → IDs :=
-  let data := xs.map (fun x => (x,p x))
-  fun a => (data.filter (fun e => decide (e.2 = a))).map Prod.fst
+def byShade (data : List (Nat × Shade)) (a : Shade) : IDs :=
+  (data.filter (fun e => decide (e.2 = a))).map Prod.fst
 
-theorem buckets_eq (xs : IDs) (p : Paint) : buckets xs p = bucket xs p := by
+theorem buckets_eq (xs : IDs) (p : Paint) :
+    byShade (xs.map (fun x => (x,p x))) = bucket xs p := by
   funext a
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    by_cases h : p x = a <;> simp [buckets,bucket,h] at ih ⊢ <;> exact ih
+    by_cases h : p x = a <;> simp [byShade,bucket,h] at ih ⊢ <;> exact ih
 
 /-- Six batches, with the two terminal decision bags pooled with
 the like decisions of the side trees. -/
 def compact (w : Weight) (m : Nat) (r a : IDs) (v : Path) : Tree × Path :=
-  let b := buckets (PathProof.labels v) (paint v m w)
+  -- Bind the list here so the compiler cannot eta-expand a function
+  -- returning buckets and recalculate every colour on each lookup.
+  let data := (PathProof.labels v).map (fun x => (x,paint v m w x))
+  let b := byShade data
   let ends := c v m m (cheap w 0)
   let f := ends.rejected - ((b .rl).length + (b .ra).length)
   (isolate (r ++ b .rr) (a ++ b .aa), PathProof.short b f ends.accepted)
@@ -123,7 +124,7 @@ theorem compact_spec (w : Weight) (m : Nat) (r a : IDs) (v : Path)
     omega
   have comp : compact w m r a v =
       (isolate (r ++ b .rr) (a ++ b .aa),PathProof.short b f g) := by
-    unfold compact
+    dsimp only [compact]
     rw [buckets_eq]
     change (_,PathProof.short b _ _) = _
     rw [fe,ends.a]

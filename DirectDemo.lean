@@ -1,7 +1,7 @@
 import LinearMatroid.TwoFlatRun
 
 /-! Run with lake env lean -s 65536 DirectDemo.lean.
-The large example has two large children, a pending path and ties. -/
+The larger example has two large children, a pending path and ties. -/
 open LinearMatroid Two Two.Direct
 
 def tiny : Tree :=
@@ -19,6 +19,16 @@ def forked : Tree :=
 def weights (x : Nat) := (173*x + 17) % 317
 def directExample := solve forked (fun i j => decide (weights i ≤ weights j))
 #eval (directExample.calls,directExample.val.length,directExample.val.take 10)
+
+-- Both 2176-label children exceed the block size, forcing a fork.
+def largeSide (start : Nat) : Tree :=
+  .batch .nil (List.range' start 2176) 180 90
+
+def largeFork : Tree :=
+  .batch (.join (largeSide 0) (largeSide 2176)) (List.range' 4352 24) 1700 2136
+
+def largeResult := solve largeFork (fun i j => decide (weights i ≤ weights j))
+#eval (largeResult.calls,largeResult.val.length,largeResult.val.take 10)
 
 -- Pick two labels. The first pair must contribute exactly one label.
 def team : TwoExchange.Tree :=

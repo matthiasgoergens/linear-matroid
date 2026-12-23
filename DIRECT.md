@@ -27,8 +27,10 @@ def priority (x : Nat) := [9,1,7,3][x]?.getD 0
 
 For a run large enough to exercise recursion, the demo also melds two
 1,024-label subtrees, inserts another 24 labels and empties the result.
-It accepts 1,012 labels in 820,831 queries. The count is specific to
-these data and this implementation.
+It accepts 1,012 labels in 31,891 queries, down from 820,831 with insertion
+sort and the previous block size. The 4,376-label example exercises a
+fork with two large children and takes 71,710 queries. These counts are
+specific to the examples.
 
 ## Interfaces and proofs
 
@@ -38,11 +40,11 @@ first priority is at most the second. Ties go in increasing label order.
 
 | Function | Input and output | Checked theorem | Query bound |
 |---|---|---|---|
-| [solve](LinearMatroid/TwoExecute.lean) | Closed heap to accepted labels | `solve_correct` | 7,776n |
-| [classify](LinearMatroid/TwoExecute.lean) | Arbitrary heap to rejected, live and accepted labels | `classify_correct`, `oracle_correct` | 15,552n |
-| [quotas](LinearMatroid/TwoQuotaRun.lean) | Quota tree and feasible size to optimal labels | `quotas_correct` | 7,776n |
-| [maximum](LinearMatroid/TwoQuotaRun.lean) | Viable tree to an optimal largest feasible set | `maximum_correct` | 7,776n |
-| [flat](LinearMatroid/TwoFlatRun.lean) | Laminar interval rules and feasible size to optimal labels | `flat_oracle`, `flat_signed` | 7,776n |
+| [solve](LinearMatroid/TwoExecute.lean) | Closed heap to accepted labels | `solve_correct` | 50n |
+| [classify](LinearMatroid/TwoExecute.lean) | Arbitrary heap to rejected, live and accepted labels | `classify_correct`, `oracle_correct` | 100n |
+| [quotas](LinearMatroid/TwoQuotaRun.lean) | Quota tree and feasible size to optimal labels | `quotas_correct` | 50n |
+| [maximum](LinearMatroid/TwoQuotaRun.lean) | Viable tree to an optimal largest feasible set | `maximum_correct` | 50n |
+| [flat](LinearMatroid/TwoFlatRun.lean) | Laminar interval rules and feasible size to optimal labels | `flat_oracle`, `flat_signed` | 50n |
 
 Use `largest xs rules` for a feasible flat instance of unknown rank.
 The functions assume the stated preconditions. For example `solve`
@@ -55,16 +57,15 @@ on the two parts. This step makes no priority queries.
 
 ## Port and proof structure
 
-* [TwoOrder](LinearMatroid/TwoOrder.lean) insertion-sorts each local block.
-  Each nonempty insertion step calls the comparator once and adds one
+* [TwoOrder](LinearMatroid/TwoOrder.lean) merge-sorts each local block.
+  Each merge step with two nonempty lists asks one question and adds one
   to the count. [TwoCache](LinearMatroid/TwoCache.lean) indexes the sorted
   labels. The remaining local comparisons inspect cached positions.
   The Python prototype caches individual comparisons on demand instead.
 * [TwoWalk](LinearMatroid/TwoWalk.lean) expands the input into binary joins
   and buffers paths with small side trees. The buffer proof bounds both
-  local queries and emitted batches. The Lean block size is 972. Python
-  defaults to 1,408. Each closed block has at most twice the Lean block
-  size, so even insertion sort charges at most 972 queries per label.
+  local queries and emitted batches. Lean uses block size 2,048, so each local
+  sort sees at most 4,096 labels. Python defaults to 1,408.
 * [TwoPack](LinearMatroid/TwoPack.lean) computes the same six classes as
   Python's `pack_path` by evaluating changes in threshold counts at both
   extreme incoming orders. Python explicitly simulates the extremes.
@@ -81,8 +82,40 @@ on the two parts. This step makes no priority queries.
   The fuel parameter starts at n. The proof shows each recursive input
   is strictly smaller, so no nonempty input exhausts fuel.
 
-The proof bounds the actual sample size s and residual size r by
-8(s+r) ≤ 7n. Hence 972n + 7,776(s+r) ≤ 7,776n. The count in the
+## Why 50n comparisons suffice
+
+Let c be the comparisons used by batching, h the batches it produces,
+s the sample size and r the number of residual labels. The
+[sample proof](LinearMatroid/TwoSample.lean) keeps its rounding term
+instead of immediately bounding the two calls by a fixed fraction.
+
+    4(s + r) ≤ 3n + 27h.
+
+To prove a total of 50n by induction, we need to pay c plus 50(s+r).
+Multiplying by four shows that it suffices to prove
+4c + 1,350h ≤ 50n. This lets a pass with many batches benefit from
+the lower cost of sorting smaller blocks.
+
+[TwoWalk](LinearMatroid/TwoWalk.lean) proves the stronger invariant
+for a partially compressed subtree with m pending labels
+
+    4c + 1,350h + 50m + 16,208 ≤ 50n.
+
+* A terminal of size t between 2,049 and 4,096 emits three batches.
+  Balanced merge sort costs at most 12t − 4,095 comparisons by
+  `local_order_affine`. So 4(12t − 4,095) + 3·1,350 + 16,208 ≤ 50t.
+* Closing a pending path emits at most six batches. Sorting m labels
+  costs at most 11m + 1 by `local_order_tight`. Thus closing costs at
+  most 44m + 8,104 in the scaled inequality. For m > 2,048 the 50m
+  term alone covers this. For shorter paths use up to 8,104 from
+  the reserve. At a fork the two children each retain at least 8,104,
+  restoring the full reserve at the parent.
+
+At the root this gives 4c + 1,350h + 8,104 ≤ 50n. The positive slack
+forces both calls to be strictly smaller. Inputs of size at most 2,048
+use a direct sort with at most 11n comparisons.
+
+The count in the
 theorem is the `calls` field of the executable result. This is a
 comparison bound. Traversals, label operations, cache lookups and
 comparisons of local positions are uncharged. There is no verified

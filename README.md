@@ -17,10 +17,10 @@ This is a research record, not a claim to have settled the literature.
 * **[Soft heaps for the double-ended problem](SOFT_TWO.md)** — an alternative
   Lean proof using first reports from static soft min-heaps on unsorted
   batches, with a [Python implementation](soft_two.py).
-* **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 7,776n
-  comparisons for [flat lists of laminar intervals](LinearMatroid/TwoFlat.lean)
-  and 15,552n for the [three final sets of a shy double-ended meldable
-  heap](LinearMatroid/TwoResults.lean). See the [proof guide](FORMAL.md#two-sided-quotas-and-double-ended-heaps),
+* **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 50n
+  comparisons for [flat lists of laminar intervals](LinearMatroid/TwoFlatRun.lean)
+  and 100n for the [three final sets of a shy double-ended meldable
+  heap](LinearMatroid/TwoExecute.lean). See the [proof guide](FORMAL.md#two-sided-quotas-and-double-ended-heaps),
   [path lemma](TWOPATH.md) and [Python prototype](two_sided.py).
 * **[Laminar matroids in Lean](FORMAL.md#from-a-family-of-sets-to-a-basis)** — a deterministic
   bound of 65,536n weight comparisons from a list of nested or disjoint
@@ -94,7 +94,7 @@ The second command prints the axioms of the main results. No local checkout
 of Mathlib or of the sibling project is required.
 
 [DirectDemo.lean](DirectDemo.lean) runs the [recursive implementation](DIRECT.md)
-on heaps and laminar quotas, including a 2,072-label example.
+on heaps and laminar quotas, including a 4,376-label example.
 [Demo.lean](Demo.lean) runs three earlier examples. The proofs refer directly to
 the executable definitions.
 

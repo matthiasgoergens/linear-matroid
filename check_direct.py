@@ -49,17 +49,15 @@ def fixtures():
 
     yield 'empty', Node(), []
     yield 'singleton', Node((), (0,), 0, 1), [0]
+    # Preserve these inputs and the random seed for before/after query counts.
     yield 'base', Node((), labels(972), 221, 751), [rng.randrange(11) for _ in range(972)]
-    # One over the Lean block size, all tied. Dualisation reverses labels too.
     yield 'dual', Node((), labels(973), 150, 823), [0]*973
 
-    # Both children exceed the Lean block size, forcing a branching walk.
     xs = labels(2083)
     left = Node((), xs[:1000], 65, 124)
     right = Node((), xs[1000:2000], 199, 99)
     yield 'fork', Node((left, right), xs[2000:], 500, 311), [rng.randrange(17) for _ in xs]
 
-    # Repeated side subtrees and mixed arrivals create a long buffered path.
     xs = labels(2511)
     t = Node((), xs[:1000], 211, 59)
     for i in range(1000, len(xs), 100):
@@ -67,6 +65,26 @@ def fixtures():
         side = Node((), chunk[:60], len(chunk)//5, len(chunk)//10)
         t = Node((side, t) if i % 200 else (t, side), chunk[60:], 23, 24)
     yield 'path', t, [rng.randrange(37) for _ in xs]
+
+    # The new block boundary and a tied dual solve just above it.
+    yield 'boundary', Node((), labels(2048), 512, 1536), [rng.randrange(11) for _ in range(2048)]
+    yield 'dual-recursive', Node((), labels(2049), 150, 1899), [0]*2049
+
+    # Both children exceed 2048 and their join exceeds the 4096 terminal cap.
+    xs = labels(4200)
+    left = Node((), xs[:2100], 65, 124)
+    right = Node((), xs[2100:], 199, 99)
+    yield 'large-fork', Node((left, right), (), 500, 311), [rng.randrange(17) for _ in xs]
+
+    # Buffer 2100 additional labels on the path above a large fork. This
+    # forces a nonterminal path summary before the root is finished.
+    xs = labels(6300)
+    t = Node((Node((), xs[:2100], 180, 90), Node((), xs[2100:4200], 90, 180)))
+    for i in range(4200, len(xs), 150):
+        chunk = xs[i:i+150]
+        side = Node((), chunk[:90], 30, 15)
+        t = Node((side, t) if i % 300 else (t, side), chunk[90:], 23, 24)
+    yield 'large-path', t, [rng.randrange(37) for _ in xs]
 
 
 def expected(t, w):
@@ -99,7 +117,7 @@ def test():
     assert len(rows) == len(cases), result.stdout
     for (name, t, w), row in zip(cases, rows):
         calls, rejected, live, accepted, closed_calls, winners = json.loads(row)
-        assert calls <= 15552*t.n and closed_calls <= 7776*t.n, name
+        assert calls <= 100*t.n and closed_calls <= 50*t.n, name
         truth = expected(t, w)
         for actual, wanted in zip([rejected, live, accepted, winners], (*truth, truth[2])):
             assert len(actual) == len(wanted) and set(actual) == wanted, name
