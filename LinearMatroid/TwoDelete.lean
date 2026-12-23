@@ -8,7 +8,7 @@ open TwoEndpoints (Counts)
 /- For each marked label remove the arrival and cancel one minimum
 pop on its way to the root. The second component counts how many
 removed labels are still waiting for a minimum pop. -/
-private def repair (m : Test) : Tree → Tree × Nat
+def repair (m : Test) : Tree → Tree × Nat
   | .nil => (.nil,0)
   | .join s t =>
     let a := repair m s
