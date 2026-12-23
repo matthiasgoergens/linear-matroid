@@ -249,6 +249,10 @@ one value per outside band, since refining that band by a label order
 cannot change the unique maximiser. The graph reduction and randomised
 extension above are written arguments.
 
+[Deferred comparisons](DEFERRED.md) gives the exact worst-case number
+of internal comparisons required after any first-side transcript, for
+arbitrary second-star weights.
+
 ## 5. Next question
 
 Can one replace each sorted U by a small collection of unordered
