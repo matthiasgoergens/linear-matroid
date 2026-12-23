@@ -69,7 +69,7 @@ private theorem one_side {root xs : IDs} {rs : List Rule} (sub : xs ⊆ root)
 
 /-- Add each rule exactly at the node whose support equals the rule
 on the original ground list. Duplicates are harmless. -/
-private def wrap (root xs : IDs) (s : Tree) : List Rule → Tree
+def wrap (root xs : IDs) (s : Tree) : List Rule → Tree
   | [] => s
   | r::rs =>
     let t := wrap root xs s rs
@@ -168,7 +168,7 @@ def EmptyOK (root : IDs) (rs : List Rule) :=
 the current ground. The singleton is always a candidate. Only the
 membership field is used. Returning a rule keeps the recursive scan
 outside the compiled membership predicate. -/
-private def cut (xs : IDs) (x : Nat) : List Rule → Rule
+def cut (xs : IDs) (x : Nat) : List Rule → Rule
   | [] => ⟨fun z => decide (z = x), 0, 0⟩
   | r::rs =>
     let p := cut xs x rs
@@ -176,7 +176,7 @@ private def cut (xs : IDs) (x : Nat) : List Rule → Rule
       r
     else p
 
-private theorem cut_max {xs : IDs} {x : Nat} (rs : List Rule)
+theorem cut_max {xs : IDs} {x : Nat} (rs : List Rule)
     (proper : ¬Whole xs (fun z => decide (z = x))) :
     let p := (cut xs x rs).mem
     p x = true ∧ ¬Whole xs p ∧
@@ -233,7 +233,7 @@ private theorem cut_spec {xs : IDs} {x : Nat} {rs : List Rule} (lam : Laminar xs
 
 /-- The fuel bounds the branch depth. Valid splits strictly shrink
 both children, so a nonempty valid input never takes a fallback. -/
-private def assemble (root : IDs) (rs : List Rule) : Nat → IDs → Tree
+def assemble (root : IDs) (rs : List Rule) : Nat → IDs → Tree
   | 0, _ => .leaf 0
   | _+1, [] => .leaf 0
   | _+1, [x] => wrap root [x] (.leaf x) rs
