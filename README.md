@@ -8,8 +8,9 @@ This is a research record, not a claim to have settled the literature.
 * **[Executable elementary solver in Lean](DIRECT.md)** — the recursive
   [Python algorithm](two_sided.py) ported to Lean with correctness and
   a 35n comparison bound for basis selection. The [metered version](RAM.md)
-  proves polynomial bounds with explicit RAM charges for list and tree
-  operations. Try [DirectDemo.lean](DirectDemo.lean) and [RamDemo.lean](RamDemo.lean).
+  proves **linear total charged work** for operation trees and quota
+  trees, including empty operations. Try [LinearDemo.lean](LinearDemo.lean).
+  Flat rules and compatible DAG inputs have separate polynomial bounds.
 * **[DAG quotas](DAG.md)** — compatible splits still admit 35n queries.
   A single shared leaf can otherwise defeat every comparison-only solver.
 * **[Splits and shared heap views](SPLITS.md)** — rank-one splits force

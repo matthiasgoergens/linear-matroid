@@ -136,6 +136,9 @@ Agreement with the Python source is tested separately.
 The [RAM version](RAM.md) goes further than the structural model below.
 It expands fixed-block operations into metered list and tree procedures
 and includes a separate evaluator for compatible DAG quotas.
+The [linear version](LinearMatroid/LinearRun.lean) prunes the compressed
+tree in the second recursive call. This can change the comparison trace.
+The correctness theorem compares the result to the heap specification.
 
 For the upper-quota problem use [basis](LinearMatroid/TwoBasis.lean).
 It takes a list of labels, a list of `Family.Rule` and a Boolean comparator.

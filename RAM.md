@@ -1,18 +1,20 @@
 # Charging for the work between comparisons
 
-The executable functions in `LinearMatroid.Ram` return a result and a
-step count. Lean proves that the result agrees with the [direct solver](DIRECT.md)
-and bounds the count by a polynomial on valid inputs. The comparison
-bound is still linear. The step bounds are deliberately loose.
+The [Fast solver](LinearMatroid/LinearRun.lean) takes **linear charged
+work** on heap and quota trees. It uses a Boolean comparison oracle.
+Lean proves both the output specification and the work bound for the
+executable recursion. The [model](#cost-model-and-proof-boundary) uses
+hand-priced blocks and direct addressing. The constants are loose.
 
 ```sh
 lake build
+lake env lean -s 65536 LinearDemo.lean
 lake env lean -s 65536 RamDemo.lean
 lake env lean Audit.lean
 lake env leanchecker LinearMatroid
 ```
 
-For example, this selects a basis of a laminar matroid with a global
+For an example using the older flat-rule interface, this selects a basis of a laminar matroid with a global
 capacity of two and at most one label from {2,3}.
 
 ```lean
@@ -44,6 +46,10 @@ from an edge list is outside the interface.
 
 | Interface and theorem | Weight queries | Maximum charge |
 |---|---:|---:|
+| [Fast.solve_correct](LinearMatroid/LinearRun.lean), closed heap | 35n | 10⁴⁰M |
+| [Fast.classify_correct](LinearMatroid/LinearRun.lean), all three sets | 70n | 10⁴⁰M |
+| [Fast.quotas_correct](LinearMatroid/LinearRun.lean), prescribed size | 35n | 10⁴¹(t+1) |
+| [Fast.maximum_correct](LinearMatroid/LinearRun.lean), maximum feasible size | 35n | 2·10⁴¹(t+1) |
 | [Closed heap, solve_correct](LinearMatroid/RamSolve.lean) | 35n | 10⁴²(M+1)⁴ |
 | [Three final sets, classify_correct](LinearMatroid/RamClassify.lean) | 70n | 10⁴²(M+2)⁴ |
 | [Quota tree, quotas_correct](LinearMatroid/RamFlat.lean) | 35n | 10⁴⁵(t+1)⁴ |
@@ -59,13 +65,56 @@ is a weak order. The rules must be laminar or, for the last two rows,
 interval problem must have at least one feasible size. These are promises
 on inputs. The step bounds do not include validating the promises.
 
+## Why the tree recursion is linear
+
+Consider a tree with thousands of empty operations below a large batch.
+Pruning labels can leave that whole path intact. A proof that only counts
+surviving labels gives no geometric series for the cost of visiting it.
+
+1. [Annotate](LinearMatroid/LinearIndex.lean) subtrees with label and live
+   counts. The [walk](LinearMatroid/LinearWalk.lean) can then choose a branch
+   without scanning it again. A pending path carries credit proportional
+   to its span, including empty steps. [Flushing](LinearMatroid/LinearBuffer.lean)
+   spends that credit. Local sorting and lookups involve at most 8192 labels.
+2. Form a compressed tree P. Batching permutes the labels and preserves
+   the evaluation at every weight threshold. Therefore each label has
+   the same minimum-pop status in P as in the original tree. Solve the
+   sample, mark certified minimum pops, then **prune P itself**. Restoration
+   on P answers the original question, even if its internal history differs.
+3. Let A be the sample and B the pruned tree. Write h for the number
+   of batches in P. The label bound is 8(nA+nB) ≤ 5n+119h.
+   The extra constructors cost at most 6h in A and 3h in B.
+   With 4096h ≤ 15n, [children_contract](LinearMatroid/LinearShrink.lean)
+   gives 7(MA+MB) ≤ 5n ≤ 5M. Thus even the sum of masses over the
+   entire recursion is at most 7M/2.
+4. [Materialise](LinearMatroid/LinearSolve.lean) each returning mask
+   in one pass. A parent can now test a label without walking down a
+   chain of closures. One direction bit handles any number of reversals.
+   The quota compiler computes both endpoints with each subtree. Its
+   output has mass at most three times the number of nodes it compiles.
+
+The first four rows use this algorithm. The remaining rows retain the
+earlier implementation. In particular a list of membership predicates
+requires separate work to discover the hierarchy.
+
 ## Cost model and proof boundary
 
 [Run](LinearMatroid/RamBasic.lean) is a pair of a value and a natural
 number. Like a writer monad, it allows a caller to use the result of a
 subcall more than once and pay once. The code uses explicit let bindings
-and sums. A mask is a function returning another Run, so invoking a mask
-pays for the lookup each time.
+and sums. The earlier implementation gives each mask probe its own Run.
+Fast charges for probes in the caller, using one indexed read per
+materialised mask.
+
+[makeTable_machine](LinearMatroid/LinearTable.lean) verifies a sequence
+of memory transitions for building and querying a table. Reserve a fresh
+zeroed address interval of stride U larger than every label for each
+table. Advance the base by U in one word operation. Only touched words
+cost time. The word width must cover all these intervals. This uses
+potentially much more address space than the number of words touched.
+Lean simulates the contents with a TreeSet, whose execution time differs
+from the machine charge. The separate dense scratch-array lemma is
+independent of the recursive proof.
 
 The intended machine uses persistent linked cells and a stack. A
 pointer, label, count or address fits a word. Field reads and writes,
@@ -90,7 +139,7 @@ set enforcing the prices, no proof of absence of finite-word overflow,
 and no bound on Lean runtime, garbage collection or arbitrary callback
 implementations. The RAM interpretation depends on this boundary.
 
-## How the charges compose
+## How the earlier polynomial charges compose
 
 * [Sorting](LinearMatroid/RamOrder.lean) pays for splitting lists,
   comparisons and merge allocations. [Local lookup](LinearMatroid/RamLists.lean)
