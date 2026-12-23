@@ -11,11 +11,11 @@ namespace LinearMatroid.Two
 open Offline
 
 def Batching : Prop :=
-  ∀ s : Tree, (ids s).Nodup → 1408 < (ids s).length →
+  ∀ s : Tree, (ids s).Nodup → 972 < (ids s).length →
     Can injective (fun J => ¬ (∃ w, J w) ∨ ∃ p : Tree,
       Sorted J p ∧ (ids p).Perm (ids s) ∧ 54*cost p ≤ (ids s).length ∧
       ∀ v, J v → ∀ t, eval (cheap v t) p = eval (cheap v t) s)
-      (1408*(ids s).length)
+      (972*(ids s).length)
 
 private theorem vacuous {K : Worlds} {s : Tree} {n : Nat} (h : ¬ ∃ v, K v) :
     Can K (Exact s) n :=
@@ -56,13 +56,13 @@ private theorem all_eval {p s : Tree} {v : Weight}
 
 private def Smaller (n : Nat) :=
   ∀ r : Tree, (ids r).length < n → (ids r).Nodup → size r = 0 →
-    Can injective (Exact r) (11264*(ids r).length)
+    Can injective (Exact r) (7776*(ids r).length)
 
 private theorem oriented (batching : Batching) (s : Tree) (nd : (ids s).Nodup)
     (cl : size s = 0) (major : (ids s).length ≤ 2*rank s) (ih : Smaller (ids s).length) :
-    Can injective (Exact s) (11264*(ids s).length) := by
-  by_cases short : (ids s).length ≤ 1408
-  · refine ((query injective (ids s) (fun _ h => h) (by omega)).bind (m:=0)
+    Can injective (Exact s) (7776*(ids s).length) := by
+  by_cases short : (ids s).length ≤ 972
+  · refine ((queryBound 972 injective (ids s) (fun _ h => h) (by omega)).bind (m:=0)
       (target:=Exact s) ?_).mono (by omega)
     intro K _ known
     by_cases ex : ∃ v, K v
@@ -70,7 +70,7 @@ private theorem oriented (batching : Batching) (s : Tree) (nd : (ids s).Nodup)
       exact .leaf ⟨fun x => decide (hit v s x),fun w hw x hx =>
         decide_eq_true_iff.trans (hit_agree (known v w hv hw) hx)⟩
     · exact vacuous ex
-  refine ((batching s nd (by omega)).bind (m:=9856*(ids s).length)
+  refine ((batching s nd (by omega)).bind (m:=6804*(ids s).length)
     (target:=Exact s) ?_).mono (by omega)
   intro J safe batched
   by_cases ex : ∃ w, J w
@@ -84,7 +84,7 @@ private theorem oriented (batching : Batching) (s : Tree) (nd : (ids s).Nodup)
     obtain ⟨t,mark,ct,nt,small,pass⟩ := sample_pass_bounded ndp close orient
       (by omega) sort
     have first := reuse (ih t (by omega) nt ct) safe
-    refine (first.bind (m:=9856*(ids s).length-11264*(ids t).length)
+    refine (first.bind (m:=6804*(ids s).length-7776*(ids t).length)
       (target:=Exact s) ?_).mono (by omega)
     intro L sl sample
     obtain ⟨a,ans⟩ := sample
@@ -115,7 +115,7 @@ private theorem oriented (batching : Batching) (s : Tree) (nd : (ids s).Nodup)
 
 theorem solve_of_batch (batching : Batching) (s : Tree)
     (nd : (ids s).Nodup) (cl : size s = 0) :
-    Can injective (Exact s) (11264*(ids s).length) := by
+    Can injective (Exact s) (7776*(ids s).length) := by
   induction s using (measure (fun s => (ids s).length)).wf.induction with
   | h s ih =>
     by_cases major : (ids s).length ≤ 2*rank s

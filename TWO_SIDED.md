@@ -3,7 +3,7 @@
 **Theorem ([Lean proof](LinearMatroid/TwoFlat.lean)).** Let n distinctly labelled items have
 weights, and impose lower and upper cardinality bounds on any laminar
 family of sets. For any prescribed feasible size k, a maximum-weight
-feasible k-set can be found deterministically with at most **11264n**
+feasible k-set can be found deterministically with at most **7776n**
 weight comparisons. This includes the maximum feasible size. Infeasibility
 and the attainable sizes can be determined without weight comparisons.
 
@@ -66,8 +66,8 @@ recursive call so the number d of minimum pops is at least n/2.
 
 ## The algorithm
 
-Use B = 1408. If n ≤ B, compare every pair and simulate. Otherwise apply
-the [six-batch lemma](TWOPATH.md) to obtain h ≤ 22n/B ≤ n/64 batches.
+Use B = 972. If n ≤ B, compare every pair and simulate. Otherwise apply
+the [six-batch lemma](TWOPATH.md) to obtain h ≤ 18n/B = n/54 batches.
 The lemma preserves every final status for this order. Keep the original
 instance for the residual solve. Every batch's fresh arrivals belong to
 one local calculation of at most 2B items and can already be sorted from
@@ -144,7 +144,7 @@ per batch. Certificates are disjoint even if all representatives hit.
 Both children are strictly smaller. Comparing every pair in disjoint
 local calculations of size at most 2B costs at most Bn, including sorting
 the fresh arrivals. This includes the direct base case. By induction the
-comparison total is at most Bn + 8B·7n/8 = 8Bn = 11264n. There is no
+comparison total is at most Bn + 8B·7n/8 = 8Bn = 7776n. There is no
 machine-time bound here. The prototype caches comparisons and may use
 substantial uncharged bookkeeping.
 
@@ -153,7 +153,7 @@ substantial uncharged bookkeeping.
 If the final live size is m, complete the tree once with m maximum pops
 and once with m minimum pops. The first completion preserves the rejected
 set. The second preserves the accepted set. The remaining labels are
-exactly the live set. This gives 22528n comparisons for all three sets,
+exactly the live set. This gives 15552n comparisons for all three sets,
 without asking for the pop order. [TwoHeap.linear](LinearMatroid/TwoResults.lean)
 proves this against an independent sorted-bag reference semantics,
 including oversubscribed batches.
@@ -165,18 +165,16 @@ starts from a list of subsets and lower and upper quotas. It constructs
 an input-local comparison tree that works for all assignments of natural
 weights. [TwoFamily.linear](LinearMatroid/TwoFlat.lean) takes a prescribed
 feasible size. [TwoFamily.maximum](LinearMatroid/TwoFlat.lean) first
-chooses the largest feasible size. Both give the 11264n bound and
+chooses the largest feasible size. Both give the 7776n bound and
 simultaneous optimality at every upper weight threshold.
 
-Lean uses a slightly different accounting for the same algorithm. It
-reserves two extra batches for internal side decisions when closing
-a path. Its [buffer proof](LinearMatroid/TwoBatch.lean) gives
-176h + 1408 ≤ 3n and hence 54h ≤ n. This suffices since
-3/4 + 27/(4·54) = 7/8. The explicit skeleton calculation above proves
-the stronger 64h ≤ n for the Python version. Lean implements deletion
+The [whole-tree proof](LinearMatroid/TwoBatch.lean) gives
+B(h+6) ≤ 18n. The choice B = 972 makes 54h ≤ n, which suffices since
+3/4 + 27/(4·54) = 7/8. The Python prototype retains its earlier block
+size of 1408 and separate skeleton accounting. Lean implements deletion
 on the original heap operations, cancelling a minimum pop along each
 removed label's path. The Python prototype recompiles the residual
-quota intervals. Both proofs use the original instance for the residual.
+quota intervals. Both use the original instance for the residual.
 
 The comparison model leaves all other work free. The Lean theorem does
 not certify Python source code, RAM time or a fast decision-tree compiler.
@@ -184,6 +182,6 @@ not certify Python source code, RAM time or a fast decision-tree compiler.
 Run `python3 -B check_two_sided.py` for brute-force subset comparisons,
 full versus batched outputs, certificates, residuals and recursive solves.
 Small blocks deliberately stress recursion with a fallback when no
-progress is made. The proved setting B = 1408 disables that fallback.
+progress is made. The default Python setting B = 1408 disables that fallback.
 The prototype uses recursive Python traversal, so very deep inputs may
 reach the interpreter's recursion limit.

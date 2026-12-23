@@ -5,9 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
-* **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 11,264n
+* **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 7,776n
   comparisons for [flat lists of laminar intervals](LinearMatroid/TwoFlat.lean)
-  and 22,528n for the [three final sets of a shy double-ended meldable
+  and 15,552n for the [three final sets of a shy double-ended meldable
   heap](LinearMatroid/TwoResults.lean). See the [proof guide](FORMAL.md#two-sided-quotas-and-double-ended-heaps),
   [path lemma](TWOPATH.md) and [Python prototype](two_sided.py).
 * **[Laminar matroids in Lean](FORMAL.md#from-a-family-of-sets-to-a-basis)** — a deterministic

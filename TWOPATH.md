@@ -8,19 +8,30 @@ successful, since empty requests can be eliminated using sizes alone.
 A min run and a max run with sufficient input may be interleaved in any
 order without changing the three output sets.
 
-**Lemma.** For a fixed positive integer B and n > B, a destructive
-meld tree on n labels can be replaced, using only local comparisons, by
-at most 22n/B batches with exactly the same rejected, accepted and live
-labels. The comparison budget is O(Bn), hence linear for fixed B.
-No comparison with the unknown input of a path chunk is needed.
+**Lean theorem.** For any positive integer B and n > B,
+[TwoHeap.batch_bags](LinearMatroid/TwoBatch.lean) produces a batched
+tree with the same labels and the same rejected, accepted and live bags.
+The worst-case comparison budget is Bn. For h output batches it proves
 
-[Two.summarize](LinearMatroid/TwoPath.lean) proves the six-batch path
-replacement in Lean, including construction of the groups below. The
-[whole-tree formalisation](LinearMatroid/TwoBatch.lean) keeps decisions
-internal to side subtrees in two additional batches. Its amortised
-accounting is described in the [proof guide](FORMAL.md#two-sided-quotas-and-double-ended-heaps).
+    B(h + 6) ≤ 18n.
+
+This implies the earlier bound h ≤ 22n/B. A batch counts once regardless
+of its pop counts. Binary melds alone cost no batches.
+
+For the path itself, start with
+[TwoHeap.path_bags](LinearMatroid/TwoPathBags.lean). The important
+quantifier order is that one summary is chosen **before** the incoming
+bag. It works for every bag of the given size and every priority assignment
+agreeing on the order of local labels. Priorities may tie. The label order
+breaks ties. The companion theorem `path_summary` permits any incoming
+tree, including prior rejections and acceptances. The conclusions use
+permutation equality separately for each of the three bags.
 
 ## Two extreme runs suffice
+
+[TwoEndpoints.interpolation](LinearMatroid/TwoEndpoints.lean) proves
+the reconstruction formula below. [Two.PathProof.response](LinearMatroid/TwoPath.lean)
+instantiates it with the actual operations.
 
 Consider a path with an incoming bag Q of known size s. Along the path,
 local items arrive at specified positions, and minimum and maximum pops
@@ -66,6 +77,12 @@ incoming Q. Taking successive differences in the actual strict key order
 gives the status of each individual label, including those of Q.
 
 ## Constructing the replacement
+
+[Two.PathProof.monotone and separated](LinearMatroid/TwoPathGroups.lean)
+derive the status ordering and X < Y from threshold jumps.
+[TwoPathHistogram](LinearMatroid/TwoPathHistogram.lean) counts the groups,
+[TwoPathSummary](LinearMatroid/TwoPathSummary.lean) proves the size bounds,
+and [Two.summarize](LinearMatroid/TwoPath.lean) assembles the replacement.
 
 At every stage the sorted low-run live vector is coordinatewise at most
 the sorted high-run vector. This holds initially and is preserved by
@@ -130,26 +147,35 @@ alternations of the two kinds of pops.
 
 ## The whole tree
 
-Binarise melds, regard an insertion as melding a singleton, and combine
-consecutive unary pops into two counts. Mark nodes with more than B
-leaves. This connected skeleton has t ≤ n/B terminals, each with at most
-2B leaves, and t−1 binary forks. Simulate each terminal exactly with
-at most three batches, one each for constant rejections, acceptances
-and live output. A fork costs one batch with no arrivals.
+[Two.binary](LinearMatroid/TwoBinary.lean) reduces the input to
+singletons, binary melds and pop batches. The proof in
+[TwoBatch](LinearMatroid/TwoBatch.lean) traverses this tree bottom up.
+A partially processed subtree with n labels consists of a closed base
+of h batches and a pending path with m side labels. Its invariant is
 
-Process each unary run bottom up, closing a chunk when its side subtrees
-first contribute at least B leaves. Each chunk contains at most 2B side
-leaves. There are at most n/B full chunks and at most 2t−1 short tails,
-including the root run. Simulate side subtrees locally, using only their
-live outputs as arrivals on the path. Apply the six-batch lemma. The
-number of batches is bounded by
+    B·h + 6m + 12B ≤ 18n.
 
-    3t + (t−1) + 6(n/B + 2t−1) ≤ 22n/B.
+The comparison budget so far is B(n−m). The pending labels have not
+yet been compared. There are at most B of them after trimming.
 
-Each label belongs to one local calculation, either in a terminal or as
-a side leaf. Comparing all pairs within each calculation costs at most
-Bn comparisons overall, and both extreme simulations use the same
-comparisons. Dummy items are represented by counts. The fixed-B
-comparison bound makes no assumption on the relative ordering of keys
-from different chunks. Replacement preserves the three outputs by
-induction from the leaves since each chunk works for every incoming bag.
+* A subtree with B < n ≤ 2B can start with all n labels pending and
+  an empty base. The invariant holds because n ≥ B.
+* A small side adds its entire size to m. A pop adds zero. Whenever
+  m exceeds B, close the path and reset m to zero. The extra six
+  batches cost at most 6B in the invariant, covered by the old 6m.
+* At a fork with two large children, close each child's path even
+  if short. Each child spends at most 6B of its 12B reserve.
+  Joining the two bases restores the 12B reserve at the parent.
+* At the root close once more. The unused 6B gives the stated bound.
+
+[Two.compressSix](LinearMatroid/TwoBuffer.lean) pools the decisions
+internal to side subtrees with the two detached batches already present
+in the path summary. No seventh or eighth batch is needed.
+[Two.queryBound](LinearMatroid/TwoLocal.lean) charges at most Bm
+comparisons per closure since m ≤ 2B. The same comparisons sort all
+fresh arrival lists in the resulting batches.
+
+[Two.batch_bound](LinearMatroid/TwoBatch.lean) gives equality at every
+threshold. [TwoHeap.same_of_eval](LinearMatroid/TwoPathBags.lean) recovers
+the labelled bags. Run `lake build` and `lake env lean Audit.lean` from
+the repository root to check the proofs and inspect their dependencies.

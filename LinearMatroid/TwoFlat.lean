@@ -7,8 +7,8 @@ open Offline Decision TwoExchange
 
 theorem linear (xs : IDs) (rs : List Rule) (k : Nat) (nd : xs.Nodup) (lam : Laminar xs rs)
     (feasible : ∃ a : Test, Allows rs (xs.filter a) ∧ (xs.filter a).length = k) :
-    ∃ c, localTo xs c ∧ depth c ≤ 11264*xs.length ∧ ∀ w, Best xs rs k w (execute w c) :=
-  of_solver 11264 Two.solve xs rs k nd lam feasible
+    ∃ c, localTo xs c ∧ depth c ≤ 7776*xs.length ∧ ∀ w, Best xs rs k w (execute w c) :=
+  of_solver 7776 Two.solve xs rs k nd lam feasible
 
 /-- Fixed-size feasible subsets, in arbitrary order. -/
 def Member (xs : IDs) (rs : List Rule) (k : Nat) (b : Bag) :=
@@ -89,7 +89,7 @@ theorem attainable_iff {xs : IDs} {rs : List Rule} {s : Tree} (nd : xs.Nodup)
 theorem maximum (xs : IDs) (rs : List Rule) (nd : xs.Nodup) (lam : Laminar xs rs)
     (feasible : ∃ k, Attainable xs rs k) :
     ∃ k, (∀ j, Attainable xs rs j → j ≤ k) ∧ ∃ c, localTo xs c ∧
-      depth c ≤ 11264*xs.length ∧ ∀ w, Best xs rs k w (execute w c) := by
+      depth c ≤ 7776*xs.length ∧ ∀ w, Best xs rs k w (execute w c) := by
   obtain ⟨k,a,h,e⟩ := feasible
   by_cases ne : xs = []
   · subst xs

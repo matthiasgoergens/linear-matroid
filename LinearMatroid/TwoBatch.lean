@@ -171,7 +171,7 @@ theorem batch_bound (B : Nat) (pos : 0 < B) (s : Tree) (nd : (ids s).Nodup)
 
 theorem batching : Batching := by
   intro s nd big
-  apply (batch_bound 1408 (by decide) s nd big).bind (m:=0)
+  apply (batch_bound 972 (by decide) s nd big).bind (m:=0)
   intro J _ hj
   apply Can.leaf
   rcases hj with a|⟨p,sp,pp,cp,ep⟩

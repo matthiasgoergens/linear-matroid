@@ -16,9 +16,9 @@ occurrences, including the ones that are subsequently deleted.
 
 | Theorem | Input | Conclusion |
 |---|---|---|
-| [TwoFamily.linear](LinearMatroid/TwoFlat.lean) | Nested or disjoint lower and upper bounds, feasible size k | Maximum weight k-set, depth at most 11264n |
-| [TwoFamily.maximum](LinearMatroid/TwoFlat.lean) | Same constraints, any feasible size | Maximum weight basis of largest feasible size, depth at most 11264n |
-| [TwoHeap.linear](LinearMatroid/TwoResults.lean) | Destructive melds with minima and maxima, arbitrary final size | Three final sets, combined depth at most 22528n |
+| [TwoFamily.linear](LinearMatroid/TwoFlat.lean) | Nested or disjoint lower and upper bounds, feasible size k | Maximum weight k-set, depth at most 7776n |
+| [TwoFamily.maximum](LinearMatroid/TwoFlat.lean) | Same constraints, any feasible size | Maximum weight basis of largest feasible size, depth at most 7776n |
+| [TwoHeap.linear](LinearMatroid/TwoResults.lean) | Destructive melds with minima and maxima, arbitrary final size | Three final sets, combined depth at most 15552n |
 | [Decision.offline](LinearMatroid/Decision.lean) | Arbitrary raw word, including unsuccessful pops | Both final bags, depth at most 4096n |
 | [Decision.meld](LinearMatroid/Decision.lean) | Tree of insert, pop, destructive meld | Both final bags, depth at most 65536n |
 | [Decision.selection](LinearMatroid/Single.lean) | Single quota k | Top min(k,n) elements, depth at most 65536n |
@@ -162,12 +162,12 @@ traces with pops on an empty heap.
 
 Start with [TwoFlat](LinearMatroid/TwoFlat.lean) and
 [TwoResults](LinearMatroid/TwoResults.lean). The following theorem
-charges at most 11264 comparisons per input label.
+charges at most 7776 comparisons per input label.
 
 ```lean
 theorem linear (xs : IDs) (rs : List Rule) (k : Nat) (nd : xs.Nodup) (lam : Laminar xs rs)
     (feasible : ∃ a : Test, Allows rs (xs.filter a) ∧ (xs.filter a).length = k) :
-    ∃ c, localTo xs c ∧ depth c ≤ 11264*xs.length ∧ ∀ w, Best xs rs k w (execute w c)
+    ∃ c, localTo xs c ∧ depth c ≤ 7776*xs.length ∧ ∀ w, Best xs rs k w (execute w c)
 ```
 
 Here each rule specifies a membership predicate and a natural interval.
@@ -212,15 +212,17 @@ to ordinary laminar upper quotas by setting all lower bounds to zero.
    to replace the whole path by at most six batches for every incoming bag.
 3. [TwoBinary](LinearMatroid/TwoBinary.lean) expands arbitrary arrival
    lists. [TwoLocal](LinearMatroid/TwoLocal.lean) charges one query per
-   unordered pair on chunks with at most 2816 labels and reuses the
-   order for every local decision. [TwoBuffer](LinearMatroid/TwoBuffer.lean)
-   allows two additional batches for internal side decisions.
+   unordered pair on chunks with at most 2B labels and reuses the
+   order for every local decision. [Two.compressSix](LinearMatroid/TwoBuffer.lean)
+   pools the side decisions into the two detached batches.
+   [TwoHeap.path_bags](LinearMatroid/TwoPathBags.lean) shows equality of
+   the three labelled bags for every incoming collection of the given size.
    With h closed batches and m pending labels, [TwoBatch](LinearMatroid/TwoBatch.lean)
-   maintains 176h + m + 2816 ≤ 3n. Closing consumes at most 8·176 = 1408
-   units, paid for by a full buffer or by half the reserve. A fork combines
-   the remaining reserves of its children. The final bound 54h ≤ n is
-   sufficient for the sample proof. The [written skeleton argument](TWOPATH.md)
-   uses a different count by pooling the detached batches.
+   maintains Bh + 6m + 12B ≤ 18n. Closing consumes at most 6B, paid for
+   by a full buffer or by half the reserve. A fork combines the remaining
+   reserves of its children. [TwoHeap.batch_bags](LinearMatroid/TwoBatch.lean)
+   proves B(h+6) ≤ 18n for any positive B < n within Bn comparisons.
+   Choosing B = 972 gives 54h ≤ n as required by the sampling proof.
 4. [TwoSampleBlock](LinearMatroid/TwoSampleBlock.lean) samples positions
    1, 5, 9, … and builds disjoint backward certificates.
    [TwoSampleLift](LinearMatroid/TwoSampleLift.lean) and
@@ -237,7 +239,7 @@ to ordinary laminar upper quotas by setting all lower bounds to zero.
    [TwoResults](LinearMatroid/TwoResults.lean) supplies the proved batching
    lemma and discharges the solver parameter of each compiler. Completing
    the root separately at both ends recovers all three sets via two trees.
-   Their total comparison depth is at most 22528n.
+   Their total comparison depth is at most 15552n.
 
 The [algorithm notes](TWO_SIDED.md) give the mathematical argument and
 describe how the Python prototype differs from the Lean construction.
