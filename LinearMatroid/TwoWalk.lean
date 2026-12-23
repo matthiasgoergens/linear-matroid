@@ -171,6 +171,15 @@ private theorem walk_spec (binary : Binary s) (nd : (ids s).Nodup)
         congr 1
         simp only [plus,Nat.add_comm]
 
+/-- When no path is pending, the materialised buffer already has
+the entire live count. This permits a cached count from the input. -/
+theorem walk_live (binary : Binary s) (nd : (ids s).Nodup)
+    (r : Represents (ids s) le w) (inj : injective w) (big : block < n s)
+    (e : (walk le s).path = .nil) : size (walk le s).base = size s := by
+  have a := (walk_spec binary nd r inj big).1.same 0
+  rw [e,feed] at a
+  rw [←size_eq (cheap w 0),a,size_eq]
+
 /-- Sizes of the materialised and pending parts of a recursive walk. -/
 theorem walk_limits (binary : Binary s) (nd : (ids s).Nodup)
     (r : Represents (ids s) le w) (inj : injective w) (big : block < n s) :
