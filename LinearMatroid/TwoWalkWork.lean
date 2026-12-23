@@ -274,7 +274,7 @@ variable {s : Tree} {le : Oracle} {w : Weight}
 theorem batchWork_spec (nd : (ids s).Nodup) (r : Represents (ids s) le w)
     (inj : injective w) (big : block < n s) :
     bounded le (binarize s) ∧ (labels (walk le (binarize s)).path).length ≤ block ∧
-    batchWork le s ≤ 10000000 * (mass s + 1)^3 := by
+    batchWork le s ≤ 18000 * (mass s + 1)^3 := by
   obtain ⟨bin,e,_⟩ := binarize_spec s
   have d : (ids (binarize s)).Nodup := by rwa [e]
   have rep : Represents (ids (binarize s)) le w := by rwa [e]
@@ -298,7 +298,7 @@ theorem batchWork_spec (nd : (ids s).Nodup) (r : Represents (ids s) le w)
 
 theorem batchWork_bound (nd : (ids s).Nodup) (r : Represents (ids s) le w)
     (inj : injective w) (big : block < n s) :
-    batchWork le s ≤ 10000000 * (mass s + 1)^3 :=
+    batchWork le s ≤ 18000 * (mass s + 1)^3 :=
   (batchWork_spec nd r inj big).2.2
 
 end LinearMatroid.Two.Direct

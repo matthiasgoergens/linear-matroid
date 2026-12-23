@@ -402,3 +402,5 @@ open LinearMatroid
 #print axioms Two.Direct.classify_polynomial
 #print axioms Two.Direct.quotas_polynomial
 #print axioms Two.Direct.flat_polynomial
+#print axioms Two.Direct.quartic
+#print axioms Two.Direct.flat_degree

@@ -10,7 +10,7 @@ namespace LinearMatroid.Two.Direct
 open Offline Comparison TwoHeap
 open TwoFamily (Rule Laminar Attainable Member buildTree)
 
-def polynomial (M : Nat) := Meter.total M (10000000*(M+1)^3)
+def polynomial (M : Nat) := Meter.total M (18000*(M+1)^3)
 
 def solveWork (s : Tree) (le : Oracle) := (Meter.execute batchWork s le).steps
 
@@ -96,5 +96,32 @@ theorem flat_polynomial {xs : IDs} {rs : List Rule} {k : Nat}
       exact rep.perm.nodup_iff.mpr nd
     · rw [TwoCompile.ids_fixed]
       exact fun x hx y hy => represents ord x (sub hx) y (sub hy)
+
+open Meter
+
+/-- Explicit degree certificates for the structural work polynomials. -/
+theorem quartic (m : Nat) : polynomial m ≤ 37000*(m+1)^4 := by
+  unfold polynomial total budget unitCost entry localCost probes
+  simp only [Nat.pow_succ,Nat.pow_zero,Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one,
+    Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
+  simp only [← Nat.mul_assoc]
+  omega
+
+theorem flat_degree (n r : Nat) :
+    flatPolynomial n r ≤ 90000000*((n+1)*(r+1))^4 := by
+  have front : TwoFamily.frontBound n r ≤ 100*((n+1)*(r+1))^4 := by
+    unfold TwoFamily.frontBound TwoFamily.treeBound TwoFamily.scans
+    simp only [Nat.pow_succ,Nat.pow_zero,Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one,
+      Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
+    simp only [← Nat.mul_assoc]
+    omega
+  have m : TwoFamily.massBound n r + 1 ≤ 7*((n+1)*(r+1)) := by
+    simp only [TwoFamily.massBound,TwoFamily.treeBound,Nat.add_mul,Nat.mul_add,
+      Nat.mul_one,Nat.one_mul,Nat.mul_assoc]
+    omega
+  have q := Nat.le_trans (quartic _) (Nat.mul_le_mul_left 37000 (Nat.pow_le_pow_left m 4))
+  rw [Nat.mul_pow] at q
+  unfold flatPolynomial
+  omega
 
 end LinearMatroid.Two.Direct
