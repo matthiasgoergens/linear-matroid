@@ -73,13 +73,13 @@ theorem Plan.join (P : Plan K s t pick g p) (Q : Plan K u v q h i)
 
 def fresh (xs : IDs) : Tree := .batch .nil xs 0 0
 
-private theorem eval_fresh (f : Test) (xs : IDs) :
+theorem eval_fresh (f : Test) (xs : IDs) :
     eval f (fresh xs) = ⟨xs.length,0,xs.countP f,0⟩ := by
   have := List.countP_le_length (p:=f) (l:=xs)
   simp only [fresh,eval,act,TwoEndpoints.Counts.mk.injEq]
   omega
 
-private theorem fresh_live {w : Weight} {x : Nat} {xs : IDs} (hx : x ∈ xs) :
+theorem fresh_live {w : Weight} {x : Nat} {xs : IDs} (hx : x ∈ xs) :
     (view (fresh xs) w x).live := by
   simp only [View.live,view,eval_fresh]
   have more (ys : IDs) : ys.countP (cheap w (w x)) ≤ ys.countP (cheap w (w x+1)) := by
@@ -119,14 +119,17 @@ private theorem rank_pop (s : Tree) (k j : Nat) (h : k ≤ size s) :
     rank (.batch s [] k j) = rank s + k := by
   simp [rank,eval,act,live_all,Nat.min_eq_left h]
 
-theorem Plan.trim (P : Plan K s t pick g p) (k j : Nat) (ok : k ≤ size s) :
-    ∃ t', Plan K (.batch s [] k j) t' pick g (p+1) := by
+def trimmed (s t : Tree) (k j : Nat) :=
+  Tree.batch t [] (k/4) (size t-k/4-(size s-k-j+3)/4)
+
+theorem Plan.trim_fixed (P : Plan K s t pick g p) (k j : Nat) (ok : k ≤ size s) :
+    Plan K (.batch s [] k j) (trimmed s t k j) pick g (p+1) := by
   let n := size s-k-j
   let m := size t-k/4-(n+3)/4
   have a := P.covers
   have cap : size t - k/4 - m = (size s - k - j + 3)/4 := by unfold m n; omega
   have fit : k/4 ≤ size t := by omega
-  refine ⟨.batch t [] (k/4) m,?_⟩
+  change Plan K _ (.batch t [] (k/4) m) _ _ _
   constructor
   · simpa only [ids,List.append_nil] using P.sub
   · simpa only [ids,List.append_nil] using P.high
@@ -145,7 +148,11 @@ theorem Plan.trim (P : Plan K s t pick g p) (k j : Nat) (ok : k ≤ size s) :
     obtain ⟨y,hy,by',xy,pr⟩ := P.link w hw inj b x hx
     refine ⟨y,List.mem_append_left _ hy,by',xy,pop pr xy (P.scale w hw) cap⟩
 
-private theorem normalize (s : Tree) (xs : IDs) (k j : Nat) (f : Test) :
+theorem Plan.trim (P : Plan K s t pick g p) (k j : Nat) (ok : k ≤ size s) :
+    ∃ t', Plan K (.batch s [] k j) t' pick g (p+1) := by
+  exact ⟨_,P.trim_fixed k j ok⟩
+
+theorem normalize (s : Tree) (xs : IDs) (k j : Nat) (f : Test) :
     eval f (.batch (.join s (fresh xs)) [] (min k (size s + xs.length)) j) =
     eval f (.batch s xs k j) := by
   have a := live_le f s
