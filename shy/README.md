@@ -15,6 +15,17 @@ for soft-heap approaches. This is a separate derivation. We have not
 established priority. It solves the offline application only. In particular
 it supplies no online reporting interface.
 
+See also the [bin variant](BINS.md), which uses one rounding rule and
+certifies at least r − 3h survivors across h bins.
+
+The [packet variant](PACKETS.md) uses rank 12 of 16 and a deletion
+counter. [Partition alternatives](PARTITION.md) covers quantiles, random
+pivots and the transition to arbitrary packets.
+
+The [Lean proof guide](../FORMAL.md) covers end-to-end comparison
+proofs for the raw-word and tree variants, and [SYNC.md](../SYNC.md)
+explains the online extension.
+
 ## The algorithm in one page
 
 Give each insertion a bit. A 1 inserts the item and grows the collection.

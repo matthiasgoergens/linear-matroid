@@ -5,9 +5,30 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Lower and upper quotas](TWO_SIDED.md)** — Lean proves 11,264n
+  comparisons for [flat lists of laminar intervals](LinearMatroid/TwoFlat.lean)
+  and 22,528n for the [three final sets of a shy double-ended meldable
+  heap](LinearMatroid/TwoResults.lean). See the [proof guide](FORMAL.md#two-sided-quotas-and-double-ended-heaps),
+  [path lemma](TWOPATH.md) and [Python prototype](two_sided.py).
+* **[Laminar matroids in Lean](FORMAL.md#from-a-family-of-sets-to-a-basis)** — a deterministic
+  bound of 65,536n weight comparisons from a list of nested or disjoint
+  quotas, with [exchange](LinearMatroid/Exchange.lean) and the selection
+  and shy-heap special cases.
+* **[Lean theorems and proof guide](FORMAL.md)** — linear comparison
+  trees for raw heap evaluation, destructive melds and hierarchical
+  quotas. Includes separate sorted-block and order-statistic proofs.
+* **[Online Sync Heap without soft heaps](SYNC.md)** — binomial rank
+  sweep, online analysis, [implementation](shy/sync_heap.py) and tests.
 * **[Elementary shy-heap evaluation](shy/README.md)** — deterministic linear
   time without soft heaps. Includes the proof, a comparison-only Python
   implementation, exact reference checks and Lean proofs of the core lemmas.
+* [Hierarchical quotas](LAMINAR.md) — deterministic linear comparisons
+  for laminar matroids via complementary packet certificates.
+* [Sparse local ranks](shy/SPARSE.md) — compression that provably leaves
+  some local deletion identities undecided.
+* [Arbitrary packets](shy/PACKETS.md) — deterministic compression with
+  two-sided rank certificates, plus [bin sampling](shy/BINS.md) and
+  [partial Quicksort alternatives](shy/PARTITION.md).
 * [Gabow experiments](gabow/README.md) — exhaustive binary verification
   through rank 7 and all complementary pairs in Larson’s rank-9 example.
 * [Open problems in the literature](OPEN_PROBLEMS.md) — comparison bounds,
@@ -60,6 +81,9 @@ of Mathlib or of the sibling project is required.
 
 | File | Main results in namespace `LinearMatroid` |
 | --- | --- |
+| [Decision.lean](LinearMatroid/Decision.lean) | `Decision.offline`, `Decision.meld`, `Decision.laminar` |
+| [PacketSolve.lean](LinearMatroid/PacketSolve.lean) | `LaminarPackets.tree_bound`, `Decision.packet_laminar` |
+| [Epochs.lean](LinearMatroid/Epochs.lean) | `Decision.observations`, `Decision.comparison_calls` |
 | [Shy.lean](LinearMatroid/Shy.lean) | `Shy.from_empty`, `Shy.scaled_scan`, `Shy.gap_lift` |
 | [ShySize.lean](LinearMatroid/ShySize.lean) | `Shy.lift_count`, `Shy.pass_bound`, `Shy.total_size` |
 | [Cover.lean](LinearMatroid/Cover.lean) | `Rank.smaller`, `restrict_take`, `greedy_rank`, `cover_safe`, `cover_bound` |
@@ -82,9 +106,10 @@ The [progress lemmas](LinearMatroid/Progress.lean) also check the local
 inequalities in the one-sided reduction. The complete algorithmic and
 expectation arguments are written proofs in [UPPER.md](UPPER.md).
 
-The development proves the certificate implications and counting arguments.
-It does not construct the tests, prove the greedy optimality theorem from
-Mathlib, implement duality, or build a comparison decision tree.
+The general-matroid reduction lemmas prove certificate implications and
+counting arguments. They leave test construction, generic greedy
+optimality and duality outside their scope. The [heap proofs](FORMAL.md)
+separately establish decision-tree bounds for the stated classes.
 `two_covers` takes coverage by the two greedy scans as a hypothesis.
 `resident_excess` assumes inclusion of hard deletions in reports.
 `barrier` assumes rank bounds, whose probabilistic existence proof is in
