@@ -451,3 +451,13 @@ open LinearMatroid
 #print axioms Ram.dagRank_steps
 #print axioms Ram.dag_correct
 #print axioms Ram.dagMaximum_correct
+#print axioms Two.Direct.children_contract
+#print axioms Ram.makeTable_machine
+#print axioms Ram.DenseTable.replace_spec
+#print axioms Ram.Fast.build_spec
+#print axioms Ram.Fast.stage_spec
+#print axioms Ram.Fast.iterate_spec
+#print axioms Ram.Fast.solve_correct
+#print axioms Ram.Fast.classify_correct
+#print axioms Ram.Fast.quotas_correct
+#print axioms Ram.Fast.maximum_correct
