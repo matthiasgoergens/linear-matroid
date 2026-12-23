@@ -123,8 +123,10 @@ continuation that isolates an antichain in the same way gives a lower
 bound, but a matroid may permit only a tiny fraction of these tests.
 And reducing a meld to known minor queries may itself take comparisons.
 
-**Open direction.** Which families of candidate sets can the other
-side of a matroid cut actually request? For a family of subset-maximum
+The [continuation theorem](CONTINUATIONS.md) identifies the family of
+minor queries and gives a graphic example involving connected-set maxima.
+
+**Open direction.** For a family of subset-maximum
 queries, the largest number of undominated candidates in an allowed
 query is a sufficient parameter. Can it stay small when global width is
 large? In a recursive algorithm the relevant budget is the sum of
