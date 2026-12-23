@@ -13,7 +13,7 @@ def flat (xs : IDs) (rs : List Rule) (k : Nat) (le : Oracle) : Work IDs :=
 
 variable {xs : IDs} {rs : List Rule} {k : Nat}
 
-private theorem validTree (nd : xs.Nodup) (ne : xs ≠ []) (lam : Laminar xs rs)
+theorem validTree (nd : xs.Nodup) (ne : xs ≠ []) (lam : Laminar xs rs)
     (f : Attainable xs rs k) : TwoFamily.Represents xs xs rs (buildTree xs rs) := by
   apply TwoFamily.buildTree_spec nd ne lam
   obtain ⟨a,h,_⟩ := f

@@ -391,3 +391,14 @@ open LinearMatroid
 #print axioms Two.Direct.order_spec
 #print axioms Two.Direct.local_order_tight
 #print axioms Two.Direct.local_order_affine
+#print axioms Two.Direct.Meter.execute_eq
+#print axioms Two.Direct.sample_mass_le
+#print axioms Two.Direct.WalkMeter.compact_charge
+#print axioms Two.Direct.batchWork_spec
+#print axioms Two.Direct.Meter.run_cap
+#print axioms TwoFamily.mass_fixed
+#print axioms TwoFamily.frontWork_le
+#print axioms Two.Direct.solve_polynomial
+#print axioms Two.Direct.classify_polynomial
+#print axioms Two.Direct.quotas_polynomial
+#print axioms Two.Direct.flat_polynomial
