@@ -43,10 +43,10 @@ private theorem factor {K : Worlds} {w : Weight} (hw : K w)
         bags,List.countP_append,List.countP_nil,List.length_nil,Counts.mk.injEq]
       omega
 
-private def isolate (r a : IDs) : Tree :=
+def isolate (r a : IDs) : Tree :=
   .join (.batch .nil r r.length 0) (.batch .nil a 0 a.length)
 
-private theorem isolated (r a : IDs) (f : Test) :
+theorem isolated (r a : IDs) (f : Test) :
     eval f (isolate r a) = detached f r a := by
   have h := List.countP_le_length (l:=r) (p:=f)
   simp [isolate,eval,plus,act,detached,bags,Nat.min_eq_right h,Nat.sub_eq_zero_of_le h]
@@ -78,7 +78,7 @@ private def WrapSummary (n : Nat) (v : Path) (s : Nat) (w : Weight) (r a : IDs) 
       pathEval (cheap z i) y (plus x (eval (cheap z i) d)) =
         plus (pathEval (cheap z i) v x) (detached (cheap z i) r a)
 
-private theorem path_shift (l : Path) (x : Counts) (f : Test) (r a : IDs) :
+theorem path_shift (l : Path) (x : Counts) (f : Test) (r a : IDs) :
     pathEval f l (plus x (detached f r a)) = plus (pathEval f l x) (detached f r a) := by
   induction l generalizing x with
   | nil => rfl

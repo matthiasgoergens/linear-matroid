@@ -52,7 +52,7 @@ theorem partition (w : Weight) (s : Tree) :
       exact (List.perm_append_comm.append_left _).append_left _
     exact (arrange p).trans old
 
-private theorem cheap_cnt (w : Weight) (t : Nat) (xs : IDs) :
+theorem cheap_cnt (w : Weight) (t : Nat) (xs : IDs) :
     xs.countP (cheap w t) = cnt w t xs := by
   unfold cnt
   induction xs with

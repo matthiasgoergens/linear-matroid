@@ -4,12 +4,12 @@ import LinearMatroid.TwoCompileHeap
 namespace LinearMatroid.TwoHeap
 open Offline Two Decision
 
-private theorem sorted_pairwise (w : Weight) (xs : IDs) :
+theorem sorted_pairwise (w : Weight) (xs : IDs) :
     (sorted w xs).Pairwise (fun x y => w x ≤ w y) :=
   (List.pairwise_mergeSort (le := fun x y => decide (w x ≤ w y))
     (by intros; simp_all; omega) (by intros; simp; omega) xs).imp (by simp)
 
-private theorem ordered_reference (s : Tree) (w v : Weight) (inj : injective w)
+theorem ordered_reference (s : Tree) (w v : Weight) (inj : injective w)
     (h : ∀ x ∈ ids s, ∀ y ∈ ids s, w x ≤ w y ↔ v x ≤ v y) :
     reference w s = reference v s := by
   induction s with
