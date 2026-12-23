@@ -67,21 +67,41 @@ private theorem one_side {root xs : IDs} {rs : List Rule} (sub : xs ⊆ root)
     simp [px] at nx
   rwa [List.countP_append,n,Nat.add_zero] at goal
 
-/-- Wrap a node in all the constraints supported on its entire ground.
-Vacuous or duplicate bounds need no normalisation. -/
-private theorem wrap (root xs : IDs) (rs : List Rule) (s : Tree) :
-    ∃ t, labels t = labels s ∧ ∀ b, Fits t b ↔ Fits s b ∧
+/-- Add each rule exactly at the node whose support equals the rule
+on the original ground list. Duplicates are harmless. -/
+private def wrap (root xs : IDs) (s : Tree) : List Rule → Tree
+  | [] => s
+  | r::rs =>
+    let t := wrap root xs s rs
+    if (root.all (fun z => !r.mem z || xs.contains z)) && xs.all r.mem then
+      .quota r.lo r.hi t
+    else t
+
+private theorem wrap_spec (root xs : IDs) (rs : List Rule) (s : Tree) :
+    let t := wrap root xs s rs
+    labels t = labels s ∧ ∀ b, Fits t b ↔ Fits s b ∧
       ∀ r ∈ rs, Covers root xs r → Whole xs r.mem → r.ok b.length := by
-  classical
   induction rs with
-  | nil => exact ⟨s,rfl,by simp⟩
+  | nil => exact ⟨rfl,by simp [wrap]⟩
   | cons r rs ih =>
-    obtain ⟨t,e,h⟩ := ih
-    by_cases c : Covers root xs r ∧ Whole xs r.mem
-    · refine ⟨.quota r.lo r.hi t,e,fun b => ?_⟩
+    obtain ⟨e,h⟩ := ih
+    have test : (root.all (fun z => !r.mem z || xs.contains z)) = true ↔ Covers root xs r := by
+      simp only [List.all_eq_true,Bool.or_eq_true,Bool.not_eq_true',List.contains_iff_mem,Covers]
+      grind
+    have both : ((root.all (fun z => !r.mem z || xs.contains z)) && xs.all r.mem) = true ↔
+        Covers root xs r ∧ Whole xs r.mem := by
+      rw [Bool.and_eq_true,test,List.all_eq_true]
+      rfl
+    simp only [wrap]
+    split
+    next yes =>
+      have c := both.mp yes
+      refine ⟨e,fun b => ?_⟩
       simp only [Fits,h,List.forall_mem_cons,c.1,c.2,true_implies,Rule.ok]
       grind
-    · refine ⟨t,e,fun b => ?_⟩
+    next no =>
+      have c := mt both.mpr no
+      refine ⟨e,fun b => ?_⟩
       rw [h,List.forall_mem_cons]
       grind
 
@@ -89,12 +109,12 @@ private theorem combine {root xs : IDs} {rs : List Rule} (sub : xs ⊆ root)
     (p : Test) (split : ∀ r ∈ rs, Whole xs r.mem ∨ Inside xs r.mem p ∨ Apart xs p r.mem)
     {a b : Tree} (A : Represents root (xs.filter p) rs a)
     (B : Represents root (xs.filter (fun x => !p x)) rs b) :
-    ∃ s, Represents root xs rs s := by
-  obtain ⟨s,eq,h⟩ := wrap root xs rs (.join a b)
-  have t : (labels s).Perm xs := by
+    Represents root xs rs (wrap root xs (.join a b) rs) := by
+  obtain ⟨eq,h⟩ := wrap_spec root xs rs (.join a b)
+  have t : (labels (wrap root xs (.join a b) rs)).Perm xs := by
     rw [eq]
     exact (A.perm.append B.perm).trans (List.filter_append_perm p xs)
-  refine ⟨s,t,?_,?_⟩
+  refine ⟨t,?_,?_⟩
   · intro ys hy r hr cov
     obtain ⟨⟨u,v,hu,hv,hp⟩,bound⟩ := (h ys).mp hy
     have il : u ⊆ xs.filter p := fun _ hx => A.perm.subset (sublabels hu hx)
@@ -144,21 +164,113 @@ open Family (Inside Whole Apart)
 def EmptyOK (root : IDs) (rs : List Rule) :=
   ∀ r ∈ rs, (∀ z ∈ root, r.mem z ≠ true) → r.ok 0
 
-theorem hierarchy {root : IDs} {rs : List Rule} (nd : root.Nodup) (ne : root ≠ [])
-    (lam : Laminar root rs) (empty : EmptyOK root rs) : ∃ s, Represents root root rs s := by
-  suffices h : ∀ xs : IDs, xs ⊆ root → xs.Nodup → xs ≠ [] → ∃ s, Represents root xs rs s from
-    h root (List.Subset.refl _) nd ne
-  intro xs sub n hx
-  induction xs using (measure List.length).wf.induction with
-  | h xs ih =>
+/-- Scan proper rules through x, retaining one of largest size on
+the current ground. The singleton is always a candidate. Only the
+membership field is used. Returning a rule keeps the recursive scan
+outside the compiled membership predicate. -/
+private def cut (xs : IDs) (x : Nat) : List Rule → Rule
+  | [] => ⟨fun z => decide (z = x), 0, 0⟩
+  | r::rs =>
+    let p := cut xs x rs
+    if r.mem x && !(xs.all r.mem) && decide (xs.countP p.mem < xs.countP r.mem) then
+      r
+    else p
+
+private theorem cut_max {xs : IDs} {x : Nat} (rs : List Rule)
+    (proper : ¬Whole xs (fun z => decide (z = x))) :
+    let p := (cut xs x rs).mem
+    p x = true ∧ ¬Whole xs p ∧
+    (p = (fun z => decide (z = x)) ∨ ∃ r ∈ rs, p = r.mem) ∧
+    ∀ r ∈ rs, r.mem x = true → ¬Whole xs r.mem → xs.countP r.mem ≤ xs.countP p := by
+  induction rs with
+  | nil => simp [cut,proper]
+  | cons r rs ih =>
+    obtain ⟨px,pr,src,h⟩ := ih
+    have src' : (cut xs x rs).mem = (fun z => decide (z = x)) ∨
+        ∃ q ∈ r::rs, (cut xs x rs).mem = q.mem := by
+      rcases src with a|⟨q,hq,b⟩
+      · exact .inl a
+      · exact .inr ⟨q,.tail _ hq,b⟩
+    simp only [cut,Bool.and_eq_true,Bool.not_eq_true',Bool.eq_false_iff,decide_eq_true_eq]
+    split
+    next yes =>
+      refine ⟨yes.1.1,mt List.all_eq_true.mpr yes.1.2,.inr ⟨r,.head _,rfl⟩,?_⟩
+      intro q hq qx qw
+      rcases List.mem_cons.mp hq with rfl|hq
+      · exact Nat.le_refl _
+      · exact Nat.le_trans (h q hq qx qw) (Nat.le_of_lt yes.2)
+    next no =>
+      refine ⟨px,pr,src',?_⟩
+      intro q hq qx qw
+      rcases List.mem_cons.mp hq with rfl|hq
+      · exact Nat.le_of_not_gt (fun gt => no ⟨⟨qx,mt List.all_eq_true.mp qw⟩,gt⟩)
+      · exact h q hq qx qw
+
+private theorem cut_spec {xs : IDs} {x : Nat} {rs : List Rule} (lam : Laminar xs rs)
+    (mem : x ∈ xs) (proper : ¬Whole xs (fun z => decide (z = x))) :
+    let p := (cut xs x rs).mem
+    0 < xs.countP p ∧ ¬Whole xs p ∧
+      ∀ r ∈ rs, Whole xs r.mem ∨ Inside xs r.mem p ∨ Apart xs p r.mem := by
+  obtain ⟨px,pr,src,h⟩ := cut_max rs proper
+  refine ⟨List.countP_pos_iff.mpr ⟨x,mem,px⟩,pr,?_⟩
+  intro r hr
+  have ok : Inside xs (cut xs x rs).mem r.mem ∨ Inside xs r.mem (cut xs x rs).mem ∨
+      Apart xs (cut xs x rs).mem r.mem := by
+    rcases src with sing|⟨q,hq,eq⟩
+    · rw [sing]
+      by_cases b : r.mem x = true
+      · exact .inl (by intro z _ e; simp at e; rwa [e])
+      · exact .inr (.inr (by intro z _ e; simp at e; rwa [e]))
+    · rw [eq]
+      exact lam q.upper (List.mem_map_of_mem hq) r.upper (List.mem_map_of_mem hr)
+  rcases ok with sub|done
+  · by_cases w : Whole xs r.mem
+    · exact .inl w
+    refine .inr (.inl ?_)
+    exact Classical.byContradiction fun bad =>
+      Nat.not_lt_of_ge (h r hr (sub x mem px) w) (Family.strict_count sub bad)
+  · exact .inr done
+
+/-- The fuel bounds the branch depth. Valid splits strictly shrink
+both children, so a nonempty valid input never takes a fallback. -/
+private def assemble (root : IDs) (rs : List Rule) : Nat → IDs → Tree
+  | 0, _ => .leaf 0
+  | _+1, [] => .leaf 0
+  | _+1, [x] => wrap root [x] (.leaf x) rs
+  | fuel+1, x::y::ys =>
+    let ground := x::y::ys
+    let p := (cut ground x rs).mem
+    let left := assemble root rs fuel (ground.filter p)
+    let right := assemble root rs fuel (ground.filter (fun z => !p z))
+    wrap root ground (.join left right) rs
+
+/-- Compile flat rules to a hierarchy using label and membership
+tests alone. For an empty ground the caller handles the empty answer
+separately, since a hierarchy must contain at least one leaf. -/
+def buildTree (xs : IDs) (rs : List Rule) : Tree := assemble xs rs xs.length xs
+
+theorem buildTree_spec {root : IDs} {rs : List Rule} (nd : root.Nodup) (ne : root ≠ [])
+    (lam : Laminar root rs) (empty : EmptyOK root rs) :
+    Represents root root rs (buildTree root rs) := by
+  suffices h : ∀ (fuel : Nat) (xs : IDs), xs.length ≤ fuel → xs ⊆ root →
+      xs.Nodup → xs ≠ [] → Represents root xs rs (assemble root rs fuel xs) from
+    h root.length root (Nat.le_refl _) (List.Subset.refl _) nd ne
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro xs len _ _ ne
+    exact (ne (List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero len))).elim
+  | succ fuel ih =>
+    intro xs len sub n hx
     cases xs with
     | nil => contradiction
     | cons x xs =>
       cases xs with
       | nil =>
-        obtain ⟨s,eq,h⟩ := wrap root [x] rs (.leaf x)
-        have t : (labels s).Perm [x] := by rw [eq]; rfl
-        refine ⟨s,t,?_,?_⟩
+        rw [assemble]
+        obtain ⟨eq,h⟩ := wrap_spec root [x] rs (.leaf x)
+        have t : (labels (wrap root [x] (.leaf x) rs)).Perm [x] := by rw [eq]; rfl
+        refine ⟨t,?_,?_⟩
         · intro ys hy r hr c
           obtain ⟨_,bound⟩ := (h _).mp hy
           by_cases m : r.mem x = true
@@ -187,21 +299,15 @@ theorem hierarchy {root : IDs} {rs : List Rule} (nd : root.Nodup) (ne : root ≠
       | cons y ys =>
         let ground := x::y::ys
         let a : Test := fun z => decide (z = x)
-        have pos : 0 < ground.countP a :=
-          List.countP_pos_iff.mpr ⟨x,by simp [ground],by simp [a]⟩
         have pr : ¬Whole ground a := by
           have nx := (List.nodup_cons.mp n).1
           intro h
           have := h y (by simp [ground])
           simp [a] at this
           simp [this] at nx
-        have ok : ∀ r ∈ rs.map Rule.upper,
-            Inside ground a r.mem ∨ Inside ground r.mem a ∨ Apart ground a r.mem := by
-          intro r _
-          by_cases b : r.mem x = true
-          · exact .inl (by intro z _ e; simp [a] at e; rwa [e])
-          · exact .inr (.inr (by intro z _ e; simp [a] at e; rwa [e]))
-        obtain ⟨p,hp,pn,hs⟩ := Family.cut (Family.restrict lam sub) a pos pr ok
+        have localLam : Laminar ground rs := Family.restrict lam sub
+        let p := (cut ground x rs).mem
+        obtain ⟨hp,pn,hs⟩ := cut_spec localLam (show x ∈ ground by simp [ground]) pr
         let u := ground.filter p
         let v := ground.filter (fun z => !p z)
         have hu : 0 < u.length := by rw [List.countP_eq_length_filter] at hp; exact hp
@@ -213,14 +319,19 @@ theorem hierarchy {root : IDs} {rs : List Rule} (nd : root.Nodup) (ne : root ≠
           cases h : p z
           · have : z ∈ v := List.mem_filter.mpr ⟨hz,by simp [h]⟩
             rw [he] at this; contradiction
-          · rfl
-        have len : u.length + v.length = ground.length := by
+          · exact h
+        have total : u.length + v.length = ground.length := by
           simpa only [List.length_append] using (List.filter_append_perm p ground).length_eq
-        obtain ⟨s,A⟩ := ih u (by change u.length < ground.length; omega)
-          (fun _ h => sub (List.mem_filter.mp h).1) (n.filter _) (List.length_pos_iff.mp hu)
-        obtain ⟨t,B⟩ := ih v (by change v.length < ground.length; omega)
-          (fun _ h => sub (List.mem_filter.mp h).1) (n.filter _) (List.length_pos_iff.mp hv)
-        exact combine sub p (fun r hr => hs r.upper (List.mem_map_of_mem hr)) A B
+        change ground.length ≤ fuel+1 at len
+        have A := ih u (by omega) (fun _ h => sub (List.mem_filter.mp h).1)
+          (n.filter _) (List.length_pos_iff.mp hu)
+        have B := ih v (by omega) (fun _ h => sub (List.mem_filter.mp h).1)
+          (n.filter _) (List.length_pos_iff.mp hv)
+        exact combine sub p hs A B
+
+theorem hierarchy {root : IDs} {rs : List Rule} (nd : root.Nodup) (ne : root ≠ [])
+    (lam : Laminar root rs) (empty : EmptyOK root rs) : ∃ s, Represents root root rs s :=
+  ⟨_,buildTree_spec nd ne lam empty⟩
 
 theorem root_iff {xs ys : IDs} {rs : List Rule} :
     Active xs xs rs ys ↔ Allows rs ys :=

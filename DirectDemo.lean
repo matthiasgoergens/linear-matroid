@@ -1,0 +1,40 @@
+import LinearMatroid.TwoFlatRun
+
+/-! Run with lake env lean -s 65536 DirectDemo.lean.
+The large example has two large children, a pending path and ties. -/
+open LinearMatroid Two Two.Direct
+
+def tiny : Tree :=
+  .batch (.join (.batch .nil [0,1] 1 0) (.batch .nil [2,3] 0 0)) [4] 1 1
+
+def keys (x : Nat) := [9,1,7,3,8][x]?.getD 0
+#eval classify tiny (fun i j => decide (keys i ≤ keys j))
+
+def side (start : Nat) : Tree :=
+  .batch .nil (List.range' start 1024) 180 90
+
+def forked : Tree :=
+  .batch (.join (side 0) (side 1024)) (List.range' 2048 24) 700 832
+
+def weights (x : Nat) := (173*x + 17) % 317
+def directExample := solve forked (fun i j => decide (weights i ≤ weights j))
+#eval (directExample.calls,directExample.val.length,directExample.val.take 10)
+
+-- Pick two labels. The first pair must contribute exactly one label.
+def team : TwoExchange.Tree :=
+  .join (.quota 1 1 (.join (.leaf 0) (.leaf 1))) (.join (.leaf 2) (.leaf 3))
+
+#eval (quotas team 2 (fun i j => decide (keys i ≤ keys j))).val
+
+-- The same constraints supplied as an unordered list of interval rules.
+def rules : List TwoFamily.Rule :=
+  [⟨fun _ => true,0,2⟩,⟨fun i => decide (i < 2),1,1⟩]
+
+def chosen (w : Nat → Int) :=
+  let xs := [0,1,2,3]
+  let k := largest xs rules
+  let result := flat xs rules k (fun i j => decide (w i ≤ w j))
+  (result.calls,result.val)
+
+#eval chosen (fun x => (keys x : Int) - 10)
+#eval chosen (fun _ => -1)

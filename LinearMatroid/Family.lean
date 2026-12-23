@@ -32,7 +32,7 @@ theorem restrict {xs ys : IDs} {rs : List Rule} (h : Laminar xs rs) (sub : ys �
   · exact .inr (.inl (fun x hx => w x (sub hx)))
   · exact .inr (.inr (fun x hx => w x (sub hx)))
 
-private theorem strict_count {xs : IDs} {a b : Test} (sub : Inside xs a b)
+theorem strict_count {xs : IDs} {a b : Test} (sub : Inside xs a b)
     (strict : ¬ Inside xs b a) : xs.countP a < xs.countP b := by
   induction xs with
   | nil => exact (strict (by simp [Inside])).elim

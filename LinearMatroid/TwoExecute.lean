@@ -8,7 +8,7 @@ open Offline Comparison TwoHeap
 def tie (le : Oracle) : Oracle := fun x y =>
   if x ≤ y then le x y else !le y x
 
-private theorem tie_spec {xs : IDs} {le : Oracle} {w : Weight} (r : Represents xs le w) :
+theorem tie_spec {xs : IDs} {le : Oracle} {w : Weight} (r : Represents xs le w) :
     Represents xs (tie le) (Decision.encode xs w) := by
   intro x hx y hy
   rw [Decision.ordered w hx hy,tie]
