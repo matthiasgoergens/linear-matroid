@@ -29,6 +29,8 @@ This is a research record, not a claim to have settled the literature.
 * **[Continuation queries](CONTINUATIONS.md)** — which contractions
   an outside block can request, connected-set maxima in a graph, and
   the limits of sorted-row selection.
+* **[Spoke summaries](SPOKES.md)** — graph Cartesian trees, paying for
+  the exterior and a tight preprocessing tradeoff on spiders.
 * **[DAG quotas](DAG.md)** — compatible splits still admit 35n queries.
   A single shared leaf can otherwise defeat every comparison-only solver.
 * **[Splits and shared heap views](SPLITS.md)** — rank-one splits force
