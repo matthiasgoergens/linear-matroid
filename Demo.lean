@@ -17,6 +17,11 @@ def demo (weights : List Nat) :=
 #eval demo [1,1,1,1,1]
 #check correct exampleTree (by decide)
 
+-- The program sees only pairwise answers. Here every key is negative.
+def signedKeys (x : Nat) : Int := [-1,-9,-3,-7,-2][x]?.getD 0
+def oracle : Comparison.Oracle := fun x y => decide (signedKeys x ≤ signedKeys y)
+#eval query (ids exampleTree) program oracle
+
 -- Label 7 is disclosed early. Marking the whole first group would be wrong.
 namespace Early
 open LinearMatroid.SoftOrder

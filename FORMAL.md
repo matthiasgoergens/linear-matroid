@@ -9,6 +9,46 @@ lake build
 lake env lean Audit.lean
 ```
 
+## Comparison model
+
+[Comparison.run](LinearMatroid/Comparison.lean) takes a fixed decision
+tree and a Boolean oracle `le x y` on occurrence labels. It returns a
+query count and a membership mask. Each internal node asks exactly one
+question. A leaf returns a fixed mask, with no oracle access.
+`Comparison.bound` bounds the count by tree depth even for inconsistent
+answers. `Decision.localTo` restricts both arguments of every question
+to input labels.
+
+[Comparison.upper and Comparison.intervals](LinearMatroid/ComparisonQuota.lean)
+choose one tree **before** quantifying over oracles. Their `Solves`
+conclusion requires only totality and transitivity on the ground list.
+Ties are allowed. For upper quotas the answer has maximum cardinality
+and dominates every independent set. For intervals it dominates every
+feasible set of the prescribed size. Dominance means that for every
+upward-closed test U the answer contains at least as many members of U
+as the competitor does. This includes every threshold cut, even for
+priorities without addition. The bounds are 65,536n and 7,776n queries
+respectively.
+
+The proof represents a label by the number of input labels at or below
+it. `Comparison.represents` proves that this preserves every answer.
+If U is upward closed, its members have rank strictly greater than the
+size of its complement and all other labels have rank at most that size.
+Thus the earlier natural-weight results imply dominance. The interpreter
+never computes these ranks.
+
+The separate `Scores` conclusion for the same tree allows signed integer
+weights. [Shifting](LinearMatroid/Signed.lean) by a common constant
+preserves comparisons and adds equal amounts to equal-size totals.
+This proves maximum sum among bases. With negative weights a smaller
+independent set can have a larger sum, as happens with the empty set and
+a single available element of weight −1. The older natural-weight
+theorem also compares sums against smaller independent sets.
+
+[TwoRun.query_correct](LinearMatroid/TwoRun.lean) connects the executable
+double-ended heap to the same oracle interpreter. The heap specification
+can use any representation of the answers, including the ranks above.
+
 ## Statements to inspect first
 
 All names below start with `LinearMatroid.`. Here n counts inserted
@@ -53,8 +93,8 @@ specifies a mask. No outside labels can be queried. Labels must distinguish
 insertions. To break equal priorities by insertion order use increasing
 labels. The encoding of strict priorities is a proof device. The decision
 tree never multiplies or inspects weights. The quota theorem removes the
-encoding before comparing objective values. For other totally ordered
-keys one can interpret comparisons via the ranks on this finite input.
+encoding before comparing objective values. The [comparison proof](#comparison-model) transports this result to
+arbitrary totally preordered keys on the finite input.
 
 [Quota.Optimal](LinearMatroid/Quota.lean) includes feasibility, maximum
 cardinality, maximum sum of the original natural priorities and simultaneous

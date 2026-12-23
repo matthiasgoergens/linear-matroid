@@ -345,3 +345,12 @@ open LinearMatroid
 #print axioms SoftOrder.sample_spec
 #print axioms SoftOrder.certify_spec
 #print axioms SoftOrder.certificates
+#print axioms Comparison.bound
+#print axioms Comparison.simulate
+#print axioms Comparison.represents
+#print axioms Comparison.dominance
+#print axioms Signed.ordered
+#print axioms Signed.sum_le
+#print axioms Comparison.upper
+#print axioms Comparison.intervals
+#print axioms TwoRun.query_correct

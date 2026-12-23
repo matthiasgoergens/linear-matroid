@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Comparison model](FORMAL.md#comparison-model)** — a Boolean oracle on
+  pairs of labels, a proved query count, and optimality for every weak
+  order. The same trees maximise signed integer sums among bases.
 * **[Soft heaps for the double-ended problem](SOFT_TWO.md)** — an alternative
   Lean proof using first reports from static soft min-heaps on unsorted
   batches, with a [Python implementation](soft_two.py).

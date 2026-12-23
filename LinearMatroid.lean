@@ -29,3 +29,4 @@ import LinearMatroid.TwoCompileMinor
 import LinearMatroid.SoftSolve
 import LinearMatroid.TwoRun
 import LinearMatroid.SoftRun
+import LinearMatroid.ComparisonQuota

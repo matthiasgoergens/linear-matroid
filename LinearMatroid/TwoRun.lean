@@ -1,10 +1,11 @@
+import LinearMatroid.Comparison
 import LinearMatroid.Synthesize
 import LinearMatroid.FiniteWeights
 import LinearMatroid.TwoInvariant
 import LinearMatroid.TwoResults
 
 /-! A runnable compiler for small instances. Synthesis depends only on the
-operation tree. Execution receives the actual weights and counts its queries. -/
+operation tree. Execution needs only an oracle and counts its queries. -/
 namespace LinearMatroid.TwoRun
 open Offline Decision Two TwoHeap Synthesize FiniteWeights
 
@@ -59,19 +60,17 @@ theorem compiled (s : Tree) (nd : (ids s).Nodup) (m : Bool) :
     unfold target
     rw [reference_congr s w v same]
 
-def counted (w : Weight) : Code → Nat × Test
-  | .answer a => (0,a)
-  | .ask x y l r =>
-    let p := if w x ≤ w y then counted w l else counted w r
-    (p.1+1,p.2)
+def counted (w : Weight) := Comparison.run (fun x y => decide (w x ≤ w y))
 
 theorem counted_spec (w : Weight) (c : Code) :
     (counted w c).1 ≤ depth c ∧ (counted w c).2 = execute w c := by
+  refine ⟨Comparison.bound _ _,?_⟩
+  unfold counted
   induction c with
-  | answer => exact ⟨Nat.le_refl _,rfl⟩
+  | answer => rfl
   | ask x y l r il ir =>
-    simp only [counted,execute,depth]
-    split <;> simp only [il.2,ir.2,and_true] <;> omega
+    simp only [Comparison.run,execute,decide_eq_true_eq]
+    split <;> assumption
 
 structure Program where
   low : Code
@@ -86,11 +85,37 @@ structure Result where
   accepted : IDs
   deriving Repr
 
-def run (xs : IDs) (p : Program) (w : Weight) : Result :=
-  let l := counted w p.low
-  let h := counted w p.high
+def query (xs : IDs) (p : Program) (le : Comparison.Oracle) : Result :=
+  let l := Comparison.run le p.low
+  let h := Comparison.run le p.high
   ⟨l.1 + h.1, xs.filter h.2, xs.filter (fun x => l.2 x && !h.2 x),
     xs.filter (fun x => !l.2 x)⟩
+
+def run (xs : IDs) (p : Program) (w : Weight) : Result :=
+  query xs p (fun x y => decide (w x ≤ w y))
+
+/-- Every numeric representation of the oracle gives the same three
+sets. Such a representation always exists for a weak order. -/
+theorem query_correct (s : Tree) (nd : (ids s).Nodup) (le : Comparison.Oracle)
+    (w : Weight) (rep : Comparison.Represents (ids s) le w) :
+    let out := query (ids s) (build s) le
+    let spec := reference (encode (ids s) w) s
+    out.comparisons ≤ 15552 * (ids s).length ∧
+    ∀ x ∈ ids s, (x ∈ out.rejected ↔ x ∈ spec.rejected) ∧
+      (x ∈ out.live ↔ x ∈ spec.live) ∧ (x ∈ out.accepted ↔ x ∈ spec.accepted) := by
+  obtain ⟨ll,dl,hl⟩ := compiled s nd true
+  obtain ⟨lh,dh,hh⟩ := compiled s nd false
+  have cl := Comparison.bound le (compileEnd s true)
+  have ch := Comparison.bound le (compileEnd s false)
+  constructor
+  · simp only [query,build]
+    unfold budget at dl dh
+    omega
+  intro x hx
+  obtain ⟨r,a,b⟩ := recover nd (strict _ _) (hl w) (hh w) x hx
+  simp only [query,build,Comparison.simulate ll rep,Comparison.simulate lh rep,
+    List.mem_filter,hx,true_and,Bool.and_eq_true,Bool.not_eq_true']
+  exact ⟨r,b,a⟩
 
 theorem correct (s : Tree) (nd : (ids s).Nodup) (w : Weight) :
     let out := run (ids s) (build s) w
@@ -98,17 +123,6 @@ theorem correct (s : Tree) (nd : (ids s).Nodup) (w : Weight) :
     out.comparisons ≤ 15552 * (ids s).length ∧
     ∀ x ∈ ids s, (x ∈ out.rejected ↔ x ∈ spec.rejected) ∧
       (x ∈ out.live ↔ x ∈ spec.live) ∧ (x ∈ out.accepted ↔ x ∈ spec.accepted) := by
-  obtain ⟨_,dl,hl⟩ := compiled s nd true
-  obtain ⟨_,dh,hh⟩ := compiled s nd false
-  obtain ⟨cl,el⟩ := counted_spec w (compileEnd s true)
-  obtain ⟨ch,eh⟩ := counted_spec w (compileEnd s false)
-  constructor
-  · simp only [run,build]
-    unfold budget at dl dh
-    omega
-  intro x hx
-  obtain ⟨r,a,b⟩ := recover nd (strict _ _) (hl w) (hh w) x hx
-  simp only [run,build,el,eh,List.mem_filter,hx,true_and,Bool.and_eq_true,Bool.not_eq_true']
-  exact ⟨r,b,a⟩
+  exact query_correct s nd _ w (fun _ _ _ _ => decide_eq_true_iff)
 
 end LinearMatroid.TwoRun
