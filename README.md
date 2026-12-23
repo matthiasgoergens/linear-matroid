@@ -77,10 +77,32 @@ This repository uses Lean 4.37.1 and its standard library only. From here run
 ```sh
 lake build
 lake env lean Audit.lean
+lake env lean Demo.lean
 ```
 
 The second command prints the axioms of the main results. No local checkout
 of Mathlib or of the sibling project is required.
+
+[Demo.lean](Demo.lean) runs two examples. Both proofs refer directly to
+the executable definitions.
+
+* [TwoRun.correct](LinearMatroid/TwoRun.lean) covers arbitrary operation
+  trees with distinct labels. Build the two completion programs once
+  without weights, then run them with any weights. For the five-label
+  example, weights `[9,1,7,3,8]` give minima `[1,3]`, survivors `[2,4]`
+  and maxima `[0]` in 14 comparisons. All equal weights take 12.
+  The 15,552n bound applies to queries on the supplied weights.
+  [Synthesis](LinearMatroid/Synthesize.lean) enumerates weak orders and
+  searches for comparison trees, so keep examples small. The recursive
+  solver proves search succeeds. The resulting trees may ask different
+  questions from that solver.
+* [SoftOrder.certificates](LinearMatroid/SoftRun.lean) implements the
+  [soft-heap](SOFT_TWO.md) grouping and scan directly. On a legal drain
+  that reports 7 together with 0, the representatives are 0 and 3.
+  Rejecting representative 0 marks only 0. The bound of 3n comparisons
+  covers grouping and scanning. The drain and the sample answer are
+  supplied separately. This example does not execute the full recursive
+  soft-heap solver.
 
 | File | Main results in namespace `LinearMatroid` |
 | --- | --- |

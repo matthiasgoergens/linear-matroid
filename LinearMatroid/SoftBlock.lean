@@ -14,7 +14,7 @@ structure Good (xs reps : IDs) (w : Weight) (e : Nat) : Prop where
   scale : ∀ t, xs.countP (cheap w t) ≤ 4*reps.countP (cheap w t)
   upper : ∀ t, 4*reps.countP (cheap w t) ≤ xs.countP (cheap w t)+e+3
 
-private structure Pack (ys reps : IDs) (w : Weight) : Prop where
+structure Pack (ys reps : IDs) (w : Weight) : Prop where
   sub : reps.Sublist ys
   high : 4*reps.length ≤ ys.length+3
   low : ys.length ≤ 4*reps.length
@@ -22,7 +22,7 @@ private structure Pack (ys reps : IDs) (w : Weight) : Prop where
   prefixBound : ∀ t n, (ys.drop n).countP (cheap w t) = 0 →
     4*reps.countP (cheap w t) ≤ n+3
 
-private theorem Pack.step {ys reps : IDs} {w : Weight} {x : Nat}
+theorem Pack.step {ys reps : IDs} {w : Weight} {x : Nat}
     (h : Pack (ys.drop 4) reps w) (hx : x ∈ ys.take 4)
     (lo : ∀ y ∈ ys.take 4, w x ≤ w y) : Pack ys (x::reps) w := by
   have le := List.length_pos_of_mem hx
@@ -105,7 +105,7 @@ private theorem pack (ys : IDs) (K : Worlds) (safe : ∀ w, K w → injective w)
         · exact (List.pairwise_cons.mp (o v (sub' _ hv))).1 y hy'
     · exact .leaf ⟨[],fun v hv => (ex ⟨v,hv⟩).elim⟩
 
-private theorem Pack.good {xs ys reps : IDs} {w : Weight} {e : Nat}
+theorem Pack.good {xs ys reps : IDs} {w : Weight} {e : Nat}
     (h : Pack ys reps w) (nd : xs.Nodup) (c : Covers xs ys w e) :
     Good xs (xs.filter (fun x => decide (x ∈ reps))) w e := by
   have p := c.1

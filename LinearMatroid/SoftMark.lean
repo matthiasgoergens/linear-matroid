@@ -51,7 +51,7 @@ private theorem below (xs : IDs) (z : Nat) (K : Worlds) :
       exact .leaf ⟨zs,fun w hw => by
         rw [List.filter_cons_of_neg (by simp [(sub w hw).2]),e w hw]⟩
 
-private theorem at_max {reps : IDs} {w : Weight} {a : Test} {z : Nat}
+theorem at_max {reps : IDs} {w : Weight} {a : Test} {z : Nat}
     (hz : z ∈ reps.filter a) (h : ∀ i ∈ reps.filter a, w i ≤ w z) (xs : IDs) :
     marks xs reps w a = xs.filter (fun x => decide (w x ≤ w z)) := by
   apply List.filter_congr

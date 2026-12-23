@@ -341,3 +341,7 @@ open LinearMatroid
 #print axioms TwoRun.counted_spec
 #print axioms TwoRun.compiled
 #print axioms TwoRun.correct
+#print axioms SoftOrder.groups_spec
+#print axioms SoftOrder.sample_spec
+#print axioms SoftOrder.certify_spec
+#print axioms SoftOrder.certificates

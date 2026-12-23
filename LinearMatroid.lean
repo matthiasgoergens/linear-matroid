@@ -28,3 +28,4 @@ import LinearMatroid.TwoFlat
 import LinearMatroid.TwoCompileMinor
 import LinearMatroid.SoftSolve
 import LinearMatroid.TwoRun
+import LinearMatroid.SoftRun
