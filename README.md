@@ -1,0 +1,92 @@
+# Linear comparisons for matroid optimisation
+
+Can every finite matroid be optimised using an expected linear number of
+element comparisons on every input? **Open in these notes.** We have neither
+a general algorithm nor a superlinear lower bound for unrestricted algorithms.
+This is a research record, not a claim to have settled the literature.
+
+* **[Elementary shy-heap evaluation](shy/README.md)** — deterministic linear
+  time without soft heaps. Includes the proof, a comparison-only Python
+  implementation, exact reference checks and Lean proofs of the core lemmas.
+* [Gabow experiments](gabow/README.md) — exhaustive binary verification
+  through rank 7 and all complementary pairs in Larson’s rank-9 example.
+* [Open problems in the literature](OPEN_PROBLEMS.md) — comparison bounds,
+  prescribed exchanges, cyclic orderings, basis packing and excluded minors.
+* [Open problem — Grace–van Zwam Hypothesis 4.2](HYPOTHESIS.md).
+  Prove or refute the structure conjecture, starting with the binary case.
+* [Minor-closed classes](MINORS.md) — reduction to k-connected members,
+  deterministic linear comparisons for regular matroids and bounded
+  branch-width, and a conditional extension to proper binary subclasses.
+* [Problem, reductions and bounds](THEORY.md) — verification, sampling,
+  two complementary bases, easy classes, and a lower bound per component.
+* [Superlinear bounds for local solvers](LOCAL.md) — even arbitrary
+  deductions from unordered local optima require Ω(n^{3/2}) participation
+  on the original matroids and Ω(n log n) with certified minor operations.
+  These are also comparison bounds for self-contained calls.
+* [Binary comparison lower bounds](BINARY.md) — proposed direct decision-tree
+  bounds of (2−o(1))n deterministic and (3/2−o(1))n Las Vegas comparisons.
+  These are written arguments, outside the Lean development.
+* [Positive results](UPPER.md) — a global pivot solves the binary examples.
+  One-sided certification plus sampling gives expected linear comparisons
+  for laminar matroids and trees of truncated direct sums of easy blocks.
+* [Heap evaluation and soft heaps](HEAPS.md) — Matthias Görgens's example,
+  his observable interface, and what a simpler implementation would need.
+* [Local certificates and their limits](COVERS.md) — a weighted overlap
+  bound and a binary family where even adaptive tests on half-size
+  restrictions certify only a vanishing fraction at linear participation.
+  Even on evolving certified minors, constant-fraction progress this way
+  requires Ω(n log n) participation.
+* [Existing Lean work](PRIOR.md) — where to find the separate heap solver,
+  matroid proofs and cost models in the sibling checkout.
+* [Lean declarations and trust boundary](#lean) below.
+
+The most useful distinction is between **finding** a certificate and
+**using** one. We know how to filter against any fixed candidate basis in
+expected linear comparisons. We can also combine many local filters safely.
+The missing step for unrestricted matroids is finding enough informative
+filters at small total cost.
+
+## Lean
+
+This repository uses Lean 4.37.1 and its standard library only. From here run
+
+```sh
+lake build
+lake env lean Audit.lean
+```
+
+The second command prints the axioms of the main results. No local checkout
+of Mathlib or of the sibling project is required.
+
+| File | Main results in namespace `LinearMatroid` |
+| --- | --- |
+| [Shy.lean](LinearMatroid/Shy.lean) | `Shy.from_empty`, `Shy.scaled_scan`, `Shy.gap_lift` |
+| [ShySize.lean](LinearMatroid/ShySize.lean) | `Shy.lift_count`, `Shy.pass_bound`, `Shy.total_size` |
+| [Cover.lean](LinearMatroid/Cover.lean) | `Rank.smaller`, `restrict_take`, `greedy_rank`, `cover_safe`, `cover_bound` |
+| [Reduction.lean](LinearMatroid/Reduction.lean) | `two_covers`, `total_size`, `resident_excess`, `credit_step` |
+| [Gabow.lean](LinearMatroid/Gabow.lean) | `Gabow.cut_iff`, `Gabow.checkCut_iff`, `Gabow.graded_search_iff` |
+| [Separation.lean](LinearMatroid/Separation.lean) | `split_loss`, `small_side`, `pass_cost`, `pass_quarter`, `both_passes`, `quotient_take` |
+| [SignProbe.lean](LinearMatroid/SignProbe.lean) | `Probe.mean_reads`, `reveal_growth`, `iter_growth` |
+| [Barrier.lean](LinearMatroid/Barrier.lean) | `rejection_bound`, `barrier`, `productive_step`, `progress_bound` |
+
+`Rank` takes the empty rank, unit increments and diminishing returns as
+hypotheses. On a finite ground these hold for the ordinary matroid rank.
+Masks are predicates. Read the input list as a permutation from heaviest
+to lightest, so the suffix at an occurrence consists of its cheaper rivals.
+`takeItem` is the rank-increment characterisation of greedy membership.
+The list is a specification device. Giving it to a real algorithm would
+give away the sorted order. Interpret counts as set sizes on duplicate-free
+lists. Repeated entries in a list of **tests** are allowed.
+
+The [progress lemmas](LinearMatroid/Progress.lean) also check the local
+inequalities in the one-sided reduction. The complete algorithmic and
+expectation arguments are written proofs in [UPPER.md](UPPER.md).
+
+The development proves the certificate implications and counting arguments.
+It does not construct the tests, prove the greedy optimality theorem from
+Mathlib, implement duality, or build a comparison decision tree.
+`two_covers` takes coverage by the two greedy scans as a hypothesis.
+`resident_excess` assumes inclusion of hard deletions in reports.
+`barrier` assumes rank bounds, whose probabilistic existence proof is in
+[COVERS.md](COVERS.md). These are ordinary theorem parameters, not postulates.
+No claim about Lean wall time follows from an abstract count.

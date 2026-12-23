@@ -1,0 +1,6 @@
+name = "linear_matroid"
+version = "0.1.0"
+defaultTargets = ["LinearMatroid"]
+
+[[lean_lib]]
+name = "LinearMatroid"
