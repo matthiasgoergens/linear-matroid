@@ -36,6 +36,12 @@ structural results to Lean. [QUOTIENTS.md](../QUOTIENTS.md) records
 extensions and open questions. [QuotaFrontier](../LinearMatroid/QuotaFrontier.lean)
 checks the greedy step under abstract prefix-rank hypotheses.
 
+## Online synchronisation
+
+[Section 9](meldsync.tex) extends the Sync Heap to destructive meld.
+[The implementation note](../MELD_SYNC.md) distinguishes the path and
+budget lemmas checked in Lean from the written amortisation proof.
+
 ## Companion results
 
 * [Sample and pruning](sample.tex) — [sample volume](../LinearMatroid/TwoEightPick.lean)
@@ -51,5 +57,5 @@ checks the greedy step under abstract prefix-rank hypotheses.
   [the model and proof boundary](../RAM.md). The text describes a reusable
   scratch array. The metered solver uses fresh address intervals.
 
-The formalisation was checked at revision f4d4a0f. Build and audit from
+Build and audit the current formalisation from
 the repository root with the commands in [RAM.md](../RAM.md).

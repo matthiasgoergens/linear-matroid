@@ -483,3 +483,6 @@ open LinearMatroid
 
 #print axioms LinearMatroid.MeldSync.correct
 #print axioms LinearMatroid.MeldSync.budget
+
+#print axioms LinearMatroid.PivotDepth.drop
+#print axioms LinearMatroid.PivotDepth.pivot_budget
