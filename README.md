@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Selection under Laminar Quotas in 35n Comparisons](paper/selection.pdf)**
+  — a self-contained paper with the algorithm, examples and proof.
+  [LaTeX sources and proof guide](paper/).
 * **[Executable elementary solver in Lean](DIRECT.md)** — the recursive
   [Python algorithm](two_sided.py) ported to Lean with correctness and
   a 35n comparison bound for basis selection. The [metered version](RAM.md)

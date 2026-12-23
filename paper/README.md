@@ -1,0 +1,34 @@
+# Selection under Laminar Quotas in 35n Comparisons
+
+[Read the anonymous manuscript](selection.pdf) or start with
+[the main LaTeX file](selection.tex). The proof is self-contained.
+The figure uses TikZ. References are included in the source.
+
+Build from this directory with Tectonic (tested with 0.17.0).
+
+~~~sh
+tectonic selection.tex
+~~~
+
+The draft follows the [SODA 2027 review format](https://www.siam.org/conferences-events/siam-conferences/soda27/submissions/).
+The submission deadline for that edition has passed. Check the intended
+venue's current rules and update the disclosure to reflect any further
+work before submitting. The PDF omits identifying links to this checkout.
+
+## Companion results
+
+* [Sample and pruning](sample.tex) — [sample volume](../LinearMatroid/TwoEightPick.lean)
+  and [pruning](../LinearMatroid/TwoDelete.lean). The text gives a direct
+  coupling proof of cancellation.
+* [Path compression](path.tex) — [extreme runs](../LinearMatroid/TwoEndpoints.lean)
+  and [six batches](../LinearMatroid/TwoPath.lean).
+* [Comparison accounting](accounting.tex) — [buffer invariant](../LinearMatroid/TwoWalk.lean)
+  and [batch count](../LinearMatroid/LinearShrink.lean). The paper counts
+  stretches between forks globally. Lean maintains the corresponding
+  reserves locally.
+* [Executable statements](../LinearMatroid/LinearRun.lean) — see
+  [the model and proof boundary](../RAM.md). The text describes a reusable
+  scratch array. The metered solver uses fresh address intervals.
+
+The formalisation was checked at revision f4d4a0f. Build and audit from
+the repository root with the commands in [RAM.md](../RAM.md).

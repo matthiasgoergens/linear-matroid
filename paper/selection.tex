@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{hyperref}
+\hypersetup{hidelinks,hypertexnames=false,pdftitle={Selection under Laminar Quotas in 35n Comparisons},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\Reject}{\mathop{\rm Reject}}
+
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\begin{titlepage}
+\vspace*{1.05in}
+\begin{center}
+{\LARGE\bfseries Selection under Laminar Quotas\\[6pt] in $35n$ Comparisons\par}
+\end{center}
+\vspace{.35in}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quotation}\noindent
+Given weighted leaves of a rooted tree, select exactly $k$ leaves of
+maximum total weight. Each subtree may impose both a lower and an upper
+bound on the number selected. We give a deterministic algorithm using
+at most $35n$ pairwise weight comparisons on $n$ leaves, independent of
+the height and degree of the tree. It also finds an optimal set of
+maximum feasible cardinality. Upper bounds alone give maximum-weight
+basis selection in a laminar matroid.
+
+We express the problem as evaluation of a tree of melds and silent
+deletions at either end of a priority queue. A path through this tree
+can be replaced by six batches without comparing its local items to
+any item in the incoming queue. Within each sorted batch, every eighth
+item serves two purposes. It represents the group to its right in a
+smaller instance, and its rejection there certifies the rejection of a
+group to its left in the full instance. These certificates survive
+arbitrary melds and intervening deletions of maxima. The algorithm
+uses elementary sorting of bounded blocks and two recursive calls. It
+also admits linear work on a word RAM for an explicit tree.
+\end{quotation}
+\end{titlepage}
+
+\section{Introduction}
+Selecting the best $k$ candidates takes linearly many comparisons.
+Suppose each candidate belongs to a lab, each lab to a department,
+and each department to a school. A department can require two places
+even when neither of its labs has a guaranteed place. A school can
+cap its share even when every department still has room. How many
+comparisons does selection take with arbitrarily many levels of such
+constraints?
+
+Let $E$ consist of $n$ labelled items. A family $\mathcal L\subseteq 2^E$
+is \emph{laminar} if any two members are disjoint or one contains the
+other. For integer bounds $\ell_D,u_D$ define
+\[
+ \mathcal F_k=\{S\subseteq E: |S|=k,\quad
+       \ell_D\le |S\cap D|\le u_D\text{ for every }D\in\mathcal L\}.
+\]
+One query asks whether $w(x)\le w(y)$ for two input labels. We count
+only such queries. The weights may be arbitrary reals, including ties.
+
+\begin{theorem}\label{thm:main}
+For any feasible $k$, a deterministic algorithm finds a maximum-weight
+member of $\mathcal F_k$ with at most $35n$ queries. The same bound
+holds if $k$ is to be the largest feasible size. Feasibility and the
+interval of attainable sizes require no queries.
+\end{theorem}
+
+In fact the answer simultaneously maximises the number selected above
+every weight threshold. The comparison bound is independent of the
+presentation of the family. Computing its inclusion tree is free in
+this model. For the separate time bound we take the tree as input.
+
+With only upper quotas the feasible sets form the independent sets of
+a laminar matroid~\cite{FO}. At maximum cardinality the theorem solves
+the maximum-weight basis problem. Lower quotas destroy heredity, but at
+any fixed feasible cardinality the sets still form the bases of a
+matroid, as we show below. Sorting and applying the greedy algorithm
+would spend $O(n\log n)$ comparisons. Already the single constraint
+$k=1$ requires $n-1$ comparisons in the worst case, since every item
+except the winner must lose a comparison on distinct keys.
+
+\paragraph{Why branching matters.}
+One can process the tree bottom up, discarding the smallest candidates
+to enforce upper bounds and committing the largest to meet lower
+bounds. The difficulty is the middle group. Its members must compete
+again at the next level. Repeatedly partitioning this middle group
+can revisit one item at every ancestor. Keeping it sorted can reveal
+far more than the answer requires. Our algorithm avoids both costs by
+asking a different question about that group. How does a long sequence
+of competitions act on \emph{any} incoming group of a known size?
+
+\paragraph{Two ideas.}
+First suppose we already have long sorted lists of arrivals. Selecting
+every eighth arrival produces a much smaller problem. The representative
+at position nine is the minimum of positions nine through sixteen. It
+allows us to bound how many items in this group fall below a threshold. If it loses,
+it is large enough to prove that positions two through nine also lose.
+The change of direction is important. A representative need never be
+near the median of either group. To make the inference hold through
+deletions at both ends, we round the number of minimum deletions down
+and the number of \emph{survivors} up.
+
+Now consider a tree in which each arrival list has length one.
+Sampling would retain everything. We group small side branches along a
+path and sort their items together. The main branch can carry an
+arbitrarily large heap. We evaluate the path twice, placing that heap
+first entirely above and then entirely below the local items. An
+interpolation argument recovers the path's effect for every intermediate
+order. Six batches realise that effect. This gives enough long lists
+in aggregate, including on a tree with no balance assumption.
+
+\paragraph{Related work.}
+Blum, Floyd, Pratt, Rivest and Tarjan~\cite{BFPRT} established
+deterministic linear selection by using representatives of small groups.
+Here the recursive sample returns a set of winners and losers subject
+to a hierarchy. There need not be a single separating pivot.
+For instance, a compulsory place in one lab may go to a candidate
+lighter than every rejected candidate in another.
+
+The one-ended, single-queue version is the heap evaluation problem of
+Berendsohn, Gorbachev and Kozma~\cite{BGK}. Their deterministic linear
+algorithm uses soft heaps~\cite{Chazelle}, and is part of a data
+structure that allows intermediate synchronisations. They credit an
+independent solution by G\"orgens~\cite{Go} for the associated
+unit-time scheduling problem. A related question on The Matroid
+Union~\cite{MU} asks for a simpler approach and illustrates the problem
+with weighted parentheses, which give a chain of quotas. We allow destructive melds and deletions
+at both ends, with a single observation at the end. In particular the
+result here does not provide the online synchronisation trade-off for
+meldable heaps. Kaplan, Kozma, Zamir and Zwick~\cite{KKZZ} also use
+soft heaps for selection. Their tree gives a partial order on keys. Ours gives a
+sequence of operations on each path.
+
+A broader formulation assigns each leaf a divisible or integral
+quantity. A subtree interval then bounds the flow through its incoming
+arc. Schoot Uiterkamp, Gerards and Hurink~\cite[Section 4.4]{SGH}
+describe the $O(n\log n)$ bound for linear objectives under laminar
+constraints via the tree algorithms of Orlin and Vaidyanathan~\cite{OV}.
+We exploit the restriction to a binary choice at each leaf.
+For dynamic laminar matroids, Henzinger, Liu, Vondr\'ak and
+Zheng~\cite[Section 5 of the full version]{HLVZ} maintain a maximum-weight
+independent set with logarithmic update time. Our input is static and
+only the final set must be reported.
+
+\section{Silent priority queues}\label{sec:heap}
+Break ties by increasing label. For distinct labels $x<y$, the strict
+key of $x$ precedes that of $y$ precisely when $w(x)\le w(y)$.
+If $x>y$, negate the answer to the reversed query. Thus each comparison
+of strict keys takes one query. All subsequent reversals reverse the
+whole order, including this tie breaker.
+
+An operation tree starts with empty heaps. A binary \emph{meld}
+consumes both inputs and takes the union of their live items. A unary
+\emph{batch} $(X,k,j)$ inserts a list $X$ of fresh labels, removes $k$
+minima and then removes $j$ maxima. Empty requests have no effect.
+Every label is inserted exactly once. Call the minima \emph{rejected},
+the maxima \emph{accepted}, and the labels still present \emph{live}.
+These names always refer to cumulative sets over the whole subtree.
+A tree is \emph{closed} when no live items remain. A bottom-up pass
+on sizes gives the successful pop counts. We may replace all requests
+by those counts before any transformation.
+
+\begin{theorem}\label{thm:heap}
+For a closed tree on $n$ labels one can find the rejected and accepted
+sets deterministically in at most $35n$ queries. For an arbitrary tree
+one can find all three sets in at most $70n$ queries.
+\end{theorem}
+
+The identities of individual pop results stay hidden. Asking for them
+would include sorting as the case of inserting all items and then
+deleting minima. For the second claim, complete the tree once by
+removing all live labels as maxima and once as minima. The first
+completion preserves the rejected set, the second the accepted set.
+Their complement in $E$ gives the live set.
+
+\subsection{Compiling quotas}
+Build the inclusion tree with a root $E$ and singleton leaves. Intersect
+duplicate bounds and handle empty sets directly. A leaf initially offers
+sizes $[0,1]$. At an internal node sum the children's lower and upper
+endpoints to obtain $[a,b]$. Intersect with the local constraint to
+obtain $[L,U]$. This works also for a constraint at a leaf. An empty
+intersection proves infeasibility. Otherwise all intermediate integer
+sizes occur, since integer intervals add without gaps. Intersect the root
+with $[k,k]$, choosing its attainable upper endpoint first if necessary.
+
+Insert each leaf once. At a node meld the child outputs and perform
+$b-U$ minimum pops and $L-a$ maximum pops. A leaf uses the same rule
+after its insertion with $a=0,b=1$. This produces a closed tree.
+
+\begin{lemma}\label{lem:compile}
+At each node, for every $i\in[L,U]$, the accepted items together with
+the $i-L$ largest live items form a feasible $i$-set that maximises
+the count in every upper segment of the strict key order.
+\end{lemma}
+\begin{proof}
+A single leaf satisfies the assertion. Before imposing a parent's
+constraint, fix any feasible allocation of $i$ places among the children.
+By induction each child can use its accepted items and a prefix of
+its live list in decreasing order. This dominates every competitor
+with that allocation at every cut. Of the $b-a$ live items, taking the
+$i-a$ largest globally dominates every choice of such prefixes and
+itself respects every prefix condition. Thus it works for all
+allocations at once. Tightening the interval commits the first $L-a$
+items of this decreasing list and discards the last $b-U$. This
+preserves exactly the claimed rule for all remaining sizes.
+\end{proof}
+
+Dominance implies coordinatewise dominance of the decreasing weight
+vectors of equal length, hence optimality even for negative weights.
+This reduces Theorem~\ref{thm:main} to Theorem~\ref{thm:heap}.
+
+\paragraph{Example.}
+Let one lab have weights $9,8,1$ and quota $[1,2]$, the other weights
+$7,6,5$ and quota $[0,2]$. The first lab rejects $1$, accepts $9$ and
+passes up $8$. The second rejects $5$ and passes up $7,6$. At size
+three the parent rejects $6$ and accepts $8,7$. A later change of the
+target to size two would still keep $9$ and would take just $8$ from
+the same live pool.
+
+\paragraph{The basis interpretation.}
+Given two feasible $k$-sets, match common labels to themselves. Match
+the remaining labels of opposite sets bottom up, pairing as many as
+possible at each node and passing the surplus to its parent. Every
+subtree exports surplus of just one colour and the root exports none.
+Exchanging any subset of matched pairs therefore changes each subtree
+count monotonically between its two original values. Both resulting
+sets are feasible. This proves strong base orderability and, in
+particular, the basis exchange axiom.
+
+\subsection{The recursive algorithm}
+Write $\Reject(T)$ for the rejected set of a closed tree. If the
+number of minimum pops is less than $n/2$, exchange the two successful
+pop counts in each batch and reverse the key order. Since the removed
+prefix and suffix of each sorted live list are disjoint, this exchanges
+the two final decision sets. Complement the answer on returning.
+Both calls inherit the current order.
+\smallskip
+\noindent\textbf{Procedure} $\Reject(T)$
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item If $n\le4096$, sort the labels and simulate using their ranks.
+\item Orient the tree as above. Compress it to $P$ with increasing arrival lists.
+\item Form the rounded sample $A$. Compute $D=\Reject(A)$.
+\item Mark the certificates of $D$ in $P$, obtaining $Z$. Prune $Z$
+from $P$ to obtain $B$.
+\item Return $Z\cup\Reject(B)$, complemented if this call reversed the order.
+\end{enumerate}
+To see why the recursion can save work, ignore rounding for a moment.
+The sample contains $n/8$ items. At least half the items in the full
+tree are rejected, so exact scaling gives at least $n/16$ rejections in the
+sample. If each certifies eight distinct rejections, the second call
+has at most $n/2$ items. This leaves $3n/8$ of slack. The next section
+bounds exactly how much of that slack is lost to rounding. Sections~\ref{sec:path}
+and~\ref{sec:account} show how to afford both the loss and the local sorts.
+
+\input{sample}
+\input{path}
+\input{accounting}
+\input{references}
+\end{document}

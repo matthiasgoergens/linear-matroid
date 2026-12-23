@@ -1,0 +1,163 @@
+\section{Paying for the comparisons}\label{sec:account}
+We now put the two constructions together. The term $119h$ in
+\eqref{eq:shrink} gives a price for producing a batch. If compression
+costs $c$ comparisons, the desired inductive bound follows from
+\[
+ c+35(a+b)\le c+\frac{35}{8}(5n+119h)\le 35n.
+\]
+Thus our target is
+\begin{equation}\label{eq:price}
+                 8c+4165h\le105n.
+\end{equation}
+We bound the left side by adding the contributions of individual
+blocks. Only the last short stretch of a
+path poses a problem, since it may cost six batches even if it
+introduces no labels.
+
+\subsection{Cutting the tree into blocks}
+Set $D=4096$. Expand each insertion list into singleton heaps joined
+by binary melds, followed by the original pop requests. The resulting
+tree has empty and singleton leaves, binary melds and unary pop nodes.
+Count the labels below each node. Starting at the root of a tree with
+$n>D$, use the following rules.
+\begin{itemize}
+\item At a meld with at most $2D$ labels, stop. Call the entire
+subtree a \emph{terminal}.
+\item At a larger meld with two children of size greater than $D$,
+continue in both children. Call this a \emph{fork}.
+\item At any other larger meld, continue in the unique child of size
+greater than $D$. Attach the other child to this step as a side tree.
+At a unary node continue in its child.
+\end{itemize}
+Each visited subtree has more than $D$ labels, so the rules are exhaustive.
+Suppress the one-child steps. With $L$ terminals the remaining full
+binary tree has $L-1$ forks. There are $2L-1$ stretches of one-child
+steps, allowing empty stretches and including the stretch above the
+highest fork or terminal.
+
+Process each stretch from bottom to top. Accumulate steps until their
+side trees contain \emph{more} than $D$ labels, then end a block and
+start afresh. Each such long block has at most $2D$ labels because a
+single side tree contributes at most $D$. Each stretch ends with at
+most one short block of size at most $D$. The terminals and these path
+blocks partition the labels.
+
+Sort each block separately by balanced merge sort. Evaluate a terminal
+using its local order. Reinsert its rejected and accepted sets in
+separate heaps, immediately removing them at their respective ends,
+then meld the empty outputs and insert its live set. This costs three
+batches. Apply Lemma~\ref{lem:six} to each path block, using the
+incoming size computed from the original tree. At a fork just meld the
+two outputs. No query crosses a block boundary. Each substitution
+preserves all three sets, so the resulting tree $P$ is equivalent for
+this input and every order consistent with the local sorts.
+
+\begin{lemma}\label{lem:bill}
+The procedure satisfies \eqref{eq:price} and $Dh\le15n$.
+\end{lemma}
+\begin{proof}
+For the batch count, assign each terminal two short blocks, leaving
+slots unused if necessary. A terminal together with these blocks
+emits at most $3+2\cdot6=15$ batches. A long block emits at most six.
+Every terminal and long block has more than $D$ labels.
+
+For the comparison count, let $s(t)$ bound the cost of sorting $t$
+labels. For $2^{p-1}<t\le2^p$, balanced merge sort gives
+\[
+              s(t)\le pt-2^p+1.
+\]
+Indeed, the leaves of its recursion tree have depths $p-1$ and $p$,
+with $2^p-t$ at the shallower depth. Sum the sizes of the internal
+nodes and subtract one for each of the $t-1$ merges. In particular
+$s(t)\le12t+1$ for $0\le t\le8192$, using $13t-8191$ in the top
+range and treating zero and one separately.
+
+For a block with $t$ labels emitting $h'$ batches, subtract the allowance
+$105t$ from its contribution $8s(t)+4165h'$. For a path block the difference is
+at most
+\[
+                8(12t+1)+6\cdot4165-105t=24998-9t.
+\]
+This is negative for a long block. For a terminal the difference is at
+most
+\[
+                8(13t-8191)+3\cdot4165-105t=-53033-t.
+\]
+Each terminal therefore covers two short blocks even if both have
+zero labels. Summing proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heap}]
+Induct on $n$. The base case sorts at most $4096$ labels and takes at
+most $12n$ queries. Otherwise compression preserves the orientation
+and the rejected set. By Lemma~\ref{lem:bill},
+$8a\le n+7h\le (1+105/4096)n$, so $a<n$. Induction gives the
+correct sample answer. Lemma~\ref{lem:sampling} certifies every mark,
+and now \eqref{eq:shrink} gives $a+b<n$ since $119\cdot15/4096<3$.
+Lemma~\ref{lem:prune} and induction on the second call recover exactly
+the remaining rejections. Undoing any
+reversal gives the answer. The total is at most $c+35(a+b)\le35n$
+by~\eqref{eq:price}. The two completions in Section~\ref{sec:heap}
+give the general case.
+\end{proof}
+
+\section{Implementation and scope}\label{sec:work}
+The comparison proof allows arbitrary computation between queries.
+Here we record why the same algorithm also admits linear work for
+an explicit tree. The key choice is to prune $P$ itself. Pruning
+the input tree instead would leave long paths of empty operations
+for the next call to traverse.
+
+\paragraph{Counting constructors.}
+Let $M$ count labels plus tree constructors, with one constructor for
+each empty leaf, meld and batch. In $P$ the number $J$ of melds satisfies
+$J+1\le h$. Indeed, a terminal uses one meld and three batches, a
+six-batch replacement adds two melds and six batches, and joining
+two trees satisfying the inequality preserves it. Keep the empty
+batches in these counts. There are $J+1$ empty leaves. Thus $B$ has
+at most $3h$ constructors, and $A$ at most $6h$ since each batch
+can add an empty leaf, an insertion batch and a meld. Consequently
+\[
+ M_A+M_B\le a+b+9h\le\frac{5n+191h}{8}
+       \le\frac{5n}{7}\le\frac{5M}{7}.
+\]
+The penultimate inequality uses Lemma~\ref{lem:bill}.
+
+\paragraph{Work per call.}
+Store subtree sizes once. Accumulate a path as a list of steps with
+a running count of local labels. At a block boundary scan only the
+pending steps and side trees, using Lemma~\ref{lem:six}. All local
+ranks and lists have bounded length, even on paths of unbounded
+length. Traverse trees with an output accumulator to avoid copying
+whole prefixes at melds. Sample construction, marking and cancellation
+each take a constant number of passes. Materialise the returning
+membership mask once per call and keep the current direction in one
+bit. This prevents a probe or a comparison from following a chain
+of recursive wrappers.
+
+On a word RAM use a constant-time comparison oracle, word-sized
+counts and direct addressing. For example, give labels dense indices
+at the leaves, keep one scratch bit per index and return lists. After
+each recursive call mark its returned list, scan the calling instance
+to use the marks, then clear the touched entries before reuse. Retain
+the first certificate list across the second call. This costs $O(M)$
+per invocation including output and $O(M)$ overall by geometric
+summation. Compiling a quota tree takes one bottom-up pass and produces
+linear size. This time claim excludes constructing the hierarchy from
+arbitrary subset predicates.
+
+\paragraph{Machine-checked companion.}
+An executable Lean 4 development proves the comparison bounds and
+output specifications, including ties. It also bounds explicit charges
+for list and tree operations in a version with fresh, zero-filled
+direct-address tables. Its table simulation uses balanced search trees.
+The charge theorem concerns a model with hand-priced operations and
+does not bound execution time of the Lean runtime. The proofs above
+are independent of the formalisation.
+
+\paragraph{Outlook.}
+The argument needs disjoint incoming heaps and a single path for
+each surviving label. It would be useful to characterise which other
+matroid presentations support both a bounded summary of an unknown
+input and a sample whose decisions certify disjoint groups. Even for
+a tree, the best possible leading comparison constant remains open.

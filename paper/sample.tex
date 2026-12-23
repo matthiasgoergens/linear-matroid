@@ -1,0 +1,169 @@
+\section{Sampling and pruning a sorted batch tree}\label{sec:sample}
+
+Let $P$ be a closed tree with $n$ labels and $h$ batches, with each
+arrival list sorted in increasing order. Write $d$ for its number of
+successful minimum pops and assume $2d\ge n$. We will make two recursive
+calls, the first on a sample $A$ and the second on a tree $B$ obtained
+by pruning $P$. Between the calls we use just the \emph{set} of labels
+rejected in $A$. In particular, we never have to locate the pop that
+rejected any given label.
+
+\paragraph{Two uses of a representative.}
+In each arrival list take the labels at positions $1,9,17,\ldots$ as
+representatives, numbering from one. A representative plays two roles.
+It is the minimum of the group starting at its position and extending
+up to the next representative, exclusive, or to the end of the list.
+This gives a bound on prefix counts. It is also the maximum of a
+different group, its \emph{certificate}, consisting of itself and the
+seven preceding labels in its list, or just itself for position one.
+For example, in a list of length $12$, position $9$ represents positions
+$9$ through $12$ for counting and certifies positions $2$ through $9$
+for rejection. All certificates in a list are disjoint (Figure~\ref{fig:groups}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.34in,y=.31in]
+\definecolor{ink}{RGB}{20,60,91}
+\definecolor{rust}{RGB}{148,58,16}
+\fill[ink!10] (8.5,0) rectangle (16.5,.5);
+\fill[rust!13] (1.5,-.5) rectangle (9.5,0);
+\foreach \i in {1,...,16} {
+ \draw[black!35] (\i-.5,-.5) rectangle (\i+.5,.5);
+ \node at (\i,0) {\i};
+}
+\draw[ink,very thick] (8.5,.68)--(8.5,.88)--(16.5,.88)--(16.5,.68);
+\node[ink] at (12.5,1.38) {counting group};
+\draw[rust,very thick] (1.5,-.68)--(1.5,-.88)--(9.5,-.88)--(9.5,-.68);
+\node[rust] at (5.5,-1.38) {rejection certificate};
+\draw[very thick] (8.5,-.5) rectangle (9.5,.5);
+\end{tikzpicture}
+\caption{Position nine is the minimum of one group and the maximum
+of the other. The two groups meet only at the representative.}
+\label{fig:groups}
+\end{figure}
+
+\paragraph{Rounding the schedule.}
+Construct $A$ from the leaves upwards, keeping every meld. At a batch
+$(X,k,j)$, meld the sampled child with a fresh heap of the representatives
+of $X$. Let $Q$ and $S$ be the full and sampled sizes just after arrivals.
+Set
+\[
+ K=\min(k,Q),\qquad N=\max(0,Q-K-j),\qquad
+ F=\lfloor K/8\rfloor,\qquad C=\lceil N/8\rceil .
+\]
+Pop $F$ minima and then $S-F-C$ maxima in the sample. Thus the second
+rounding decision specifies the \emph{remaining size}. This absorbs
+excess representatives introduced by rounding at earlier batches.
+All four parameters can be computed from sizes alone.
+
+\begin{lemma}\label{lem:sampling}
+The schedule is legal and $A$ is closed. Whenever a representative is
+rejected in $A$, every member of its certificate is rejected in $P$.
+\end{lemma}
+
+\begin{proof}
+For every initial segment of the strict priority order, let $q,p$ count
+its live members in the full and sampled heaps at a common boundary.
+We maintain $q\le 8p$. This holds for fresh arrivals because each group
+of at most eight contributes its minimum to the sample. Melds preserve
+the inequality by addition. In particular $Q\le 8S$, taking the whole
+order. Since $8F+N\le K+N\le Q$, we have $F+C\le S$. With $u_+=\max(0,u)$,
+the live counts after the batch satisfy
+\[
+ \min\{N,(q-K)_+\}\ \le\ 8\min\{C,(p-F)_+\}.
+\]
+Indeed, $q-K\le 8(p-F)$ and $N\le 8C$. This proves the invariant by
+induction. A zero full output size implies zero sample output size at
+each batch, and the same implication holds at melds. Hence $A$ is closed.
+
+Follow a representative $y$ from its arrival up to its rejection in $A$.
+At each batch where $y$ survives, take the initial segment \emph{strictly
+below} $y$. Just after the minimum pops the sample has $(p-F)_+<C$
+such labels, since $y$ is among the $C$ retained labels. The full heap
+therefore has at most $8(C-1)<N$ such labels at that point. Every live
+label at most $y$ then fits among the $N$ smallest, so none can be
+accepted by a maximum pop there.
+
+At the batch rejecting $y$, take instead the initial segment \emph{through}
+$y$. Now $p\le F$ before the pops, whence $q\le 8F\le K$. Every live
+member of this segment is rejected. Each certificate member arrived
+with $y$ and is at most $y$, so it was either rejected earlier or is
+rejected here.
+\end{proof}
+
+\paragraph{A rejection spread across two batches.}
+Insert keys $1,\ldots,24$, pop seven minima and eight maxima, then
+meld with a heap containing $25,\ldots,31$ and reject all sixteen
+live items. In the first batch the sample inserts $1,9,17$, pops no
+minima and keeps two items, $1,9$. The other branch contributes $25$.
+The final sample batch rejects $1,9$ and accepts $25$. Consider what
+the rejection of $9$ tells us. Its certificate is $2,\ldots,9$.
+Six of these items were already gone at the meld, and the last two
+are rejected at the root. A certificate only predicts the final
+status. Also, the sample acceptance of $25$ gives no guarantee at all
+about its full status.
+
+\paragraph{Cancelling minimum pops.}
+Mark the certificates of all representatives rejected by the recursive
+call on $A$. Delete the marked arrivals from $P$ and propagate a count
+of pending cancellations upwards. Start with zero at empty leaves and
+add the counts at melds. At a batch let $e$ be the incoming count plus
+the number of marked arrivals there. Replace $k$ by $(k-e)_+$, leave
+$j$ unchanged, and pass $(e-k)_+$ upwards. Call the resulting tree $B$.
+
+\begin{lemma}\label{lem:prune}
+For any set of marks contained in the rejected set of $P$, the tree $B$
+is closed and its rejected set consists of precisely the unmarked
+rejections of $P$.
+\end{lemma}
+
+\begin{proof}
+First erase a single rejected label $x$ and cancel the \emph{first}
+minimum request on its path from arrival to the root, which may occur
+well before the rejection of $x$. Compare the two executions one pop
+at a time. Until the cancelled request, the modified heap lacks only
+$x$. Indeed, each intervening maximum pop removes a common label above
+$x$, since $x$ survives until its rejection. Arrivals and melds add
+the same labels in both executions.
+
+If the cancelled request removes $x$ in the original execution, the
+heaps now agree. Otherwise it removes some $y<x$, and from now until
+the rejection of $x$ the two heaps have the forms
+\[
+                H\cup\{x\}\quad\text{and}\quad H\cup\{y\},
+                \qquad y<x,
+\]
+where $y$ has already been rejected in the original execution.
+A maximum pop still removes the same common label. A minimum pop
+removing a common label $z<x$ in the original execution either removes
+$z$ in both heaps or removes $y$ in the modified heap. In the latter
+case $z$ becomes the new displaced label in place of $y$. When the
+original execution finally rejects $x$, the modified one rejects the
+displaced label, and the heaps agree thereafter. This proves the
+claim for one erasure, including equality of all maximum-pop outputs.
+
+Consequently every other marked label remains rejected and we can
+repeat the operation in any order. At a batch with $e$ cancellations
+reaching it, exactly $\min(e,k)$ consume requests there and the rest
+continue upwards, independently of the order of erasure. These are
+exactly the counts in the single traversal constructing $B$.
+\end{proof}
+
+\paragraph{Volume of the two calls.}
+Write $a,b$ for the numbers of labels in $A,B$, respectively, $r$ for
+the number of sample rejections and $z$ for the number of marked labels.
+Each list rounds its sample size up at a cost of at most seven units
+after scaling. Each batch rounds its minimum count down with the same
+maximum loss. Each rejected representative certifies eight distinct
+labels except for the possible singleton at the start of each list.
+Thus
+\[
+       8a\le n+7h,\qquad 8r\ge d-7h,\qquad z\ge 8r-7h .
+\]
+Since $b=n-z$ and $2d\ge n$, we obtain
+\begin{equation}\label{eq:shrink}
+       8(a+b)\le 9n-8d+119h\le 5n+119h .
+\end{equation}
+Constructing the sample, marking certificates, and pruning require
+linear work in the size of $P$ with constant-time mask probes.
+None of these steps asks a priority question.

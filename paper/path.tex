@@ -1,0 +1,146 @@
+\section{Compressing a path with an unknown input}\label{sec:path}
+
+Consider a path up the operation tree. One heap enters at its lower
+end. At each step we may meld a side tree, insert new labels and pop
+at either end. Call all labels introduced by the path and its side
+trees \emph{local}. The entering heap can be much larger than the
+local input. We will use only its live size $m$.
+
+For example, insert one local key $x$ into an incoming pair and pop
+one minimum and one maximum. When the incoming pair lies above $x$,
+the minimum pop rejects $x$. When the pair lies below $x$, the maximum
+pop accepts $x$. When the pair straddles $x$, the key stays live.
+Thus even a label that disappears in both extreme runs can matter in
+the middle. The following lemma explains what information to preserve.
+
+\begin{lemma}[Six batches]\label{lem:six}
+Given $m$ and the order of the local labels, one can replace the path
+and all its side trees by at most six batches and binary melds.
+The replacement uses the same local labels, with each batch's
+arrivals in sorted order. It preserves the rejected, live and accepted
+sets simultaneously for every incoming heap of size $m$ and every
+interleaving of its keys with the local order.
+For a fixed bound on the number of local labels, construction takes
+linear work in the size of the path and its side trees, plus constant
+overhead, without further key comparisons.
+\end{lemma}
+
+\begin{proof}
+First evaluate each side tree separately. Keep its rejected and
+accepted labels aside and treat its live labels as arrivals at the
+meld. This leaves a sequence of batches. The live sizes are determined
+by $m$ and the operations, so we can discard unsuccessful pop requests.
+
+\paragraph{Interpolating between two runs.}
+In the \emph{high} run all $m$ incoming keys are above every local key,
+and in the \emph{low} run all are below every local key. Record the
+status of each local label and the number of incoming labels in each
+status in both runs. We first prove that these data suffice.
+
+Fix a cut in the total order and call the keys in its initial segment
+cheap. Hold fixed which local keys are cheap. Let $z$ of the $m$
+incoming keys be cheap. At any point let $R(z),H(z),A(z)$ count the
+cheap keys rejected on the path, currently live, and accepted on the
+path, respectively. Initially the triple is $(0,z,0)$. For a given
+operation prefix, form the sequence of differences of this triple as
+$z$ increases from $0$ to $m$ in unit steps. We claim that for some
+$r,h,a$ with $r+h+a=m$ the sequence consists of
+\[
+  r\text{ copies of }(1,0,0),\qquad
+  h\text{ copies of }(0,1,0),\qquad
+  a\text{ copies of }(0,0,1)
+\]
+in that order. Initially $h=m$. Insertions preserve the differences.
+A minimum pop transfers one unit from $H$ to $R$ precisely when
+$H(z)>0$. If the transfer occurs for every $z$ or for none, nothing
+changes in the differences. Otherwise $H(0)=0<H(m)$, and the transfer
+occurs exactly for $z>r$. This converts the first live increment to a
+rejection increment. A maximum pop transfers a unit from $H$ to $A$
+precisely when $H(z)$ equals the current live size. In the nonconstant
+case this happens exactly for $z\ge r+h$, converting the last live
+increment to an acceptance increment. This proves the claim.
+
+Consequently, even when $h=0$, we have
+\begin{align*}
+  R(z)&=R(0)+\min\{z,r\}, & r&=R(m)-R(0),\\
+  A(z)&=A(0)+\max\{0,z-(m-a)\}, & a&=A(m)-A(0).
+\end{align*}
+Conservation determines $H(z)$. At every cut of the local order the
+high run supplies the endpoint $z=0$ by excluding all incoming keys,
+and the low run supplies $z=m$ by including them all. Hence reproducing
+the recorded data suffices for every actual cut. Taking differences
+between consecutive cuts in the actual order recovers the status of
+each individual label, including each incoming label.
+
+\paragraph{The six possible transitions.}
+Throughout the two runs the sorted live vector of the low run is
+coordinatewise at most that of the high run. Inserting a common key
+preserves this relation, as does deleting the same extreme coordinate.
+Thus a local label can only move upwards in the order
+$\text{rejected}<\text{live}<\text{accepted}$ from the high run to
+the low run. Indeed, while it is present in both runs, if it is a
+minimum in the low run it is a minimum in the high run, and if it is a
+maximum in the high run it is a maximum in the low run. Apply this at
+the first pop removing it in either run.
+
+Write $C_R,C_H,C_A$ for the three classes whose status agrees in the
+two runs. The other classes, with high status first, are
+\[
+ X=(\text{rejected},\text{live}),\quad
+ Y=(\text{live},\text{accepted}),\quad
+ Z=(\text{rejected},\text{accepted}).
+\]
+Every $x\in X$ precedes every $y\in Y$ in key order. If $x$ arrives
+first or simultaneously, it is present when $y$ is popped as a maximum
+in the low run. Otherwise $y$ is present when $x$ is popped as a
+minimum in the high run.
+
+\paragraph{Realising the transitions.}
+Let $f$ count incoming rejections in the high run and $g$ incoming
+acceptances in the low run. The total numbers of each kind of pop
+agree across the two runs. Thus the low run rejects $f+|X|+|Z|$
+incoming labels, and the high run accepts $g+|Y|+|Z|$ incoming labels.
+Counting incoming labels in each run gives
+\[
+  W=m-f-g\ \ge\ |Z|+\max\{|X|,|Y|\}.
+\]
+Execute the following four batches in order on the entering heap.
+\[
+\begin{array}{c|c|cc}
+ & \text{arrivals}&\text{minimum pops}&\text{maximum pops}\\ \hline
+ 1 & \varnothing & f & g\\
+ 2 & Z & |Z| & |Z|\\
+ 3 & X\cup Y & |X| & |Y|\\
+ 4 & C_H & 0 & 0
+\end{array}
+\]
+After the first batch $W$ incoming labels remain. The second rejects
+$Z$ in the high run and accepts $Z$ in the low run. Its opposite pops
+use incoming labels, leaving $W-|Z|$ of them. By the inequality above
+and the separation of $X$ and $Y$, the third batch rejects $X$ and
+accepts incoming labels in the high run. In the low run it rejects
+incoming labels and accepts $Y$. The last batch leaves $C_H$ live.
+
+Two separate batches starting from empty reject all of $C_R$ and
+accept all of $C_A$, respectively. Include the decisions set aside
+from side trees in the corresponding batches. Meld their empty live
+outputs with the entering heap before the four displayed batches.
+This reproduces both extreme runs, proving the replacement correct.
+
+\paragraph{Construction cost.}
+The extreme incoming labels need never be enumerated. For a cut,
+suppose that immediately after the arrivals there are $u$ cheap live
+labels and $N$ live labels in total. For pop counts $k,j$, put
+$v=\max\{0,N-k-j\}$. The cheap rejection count increases by
+$\min\{k,u\}$, the new cheap live count is $\min\{v,\max\{0,u-k\}\}$,
+and the cheap acceptance count increases by $\max\{0,u-k-v\}$.
+Thus a scan using word counts handles a whole batch in constant time
+once its cheap arrivals are counted. Scan at the cuts before and after
+each local key for both endpoints. Differences give the local statuses,
+and the low run with no cheap local keys gives the incoming pop counts
+in that run, from which $f$ and $g$ follow. Each scan costs linear work
+in the path description. With bounded local size there are a bounded
+number of scans. Side evaluation also uses bounded work per node,
+and filtering the sorted local order produces sorted arrival lists.
+No step scans the incoming heap.
+\end{proof}
