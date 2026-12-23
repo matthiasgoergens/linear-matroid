@@ -25,12 +25,12 @@ private theorem row (K : Worlds) (x : Nat) (xs : IDs) :
       exact .leaf (fun w v hw hv => List.forall_mem_cons.mpr
         ⟨iff_of_false (sub w hw).2 (sub v hv).2,h w v hw hv⟩)
 
-theorem query (K : Worlds) (xs : IDs) (safe : ∀ w, K w → injective w)
-    (le : xs.length ≤ 2816) : Can K (fun J => Known J xs) (1408*xs.length) := by
+theorem queryBound (B : Nat) (K : Worlds) (xs : IDs) (safe : ∀ w, K w → injective w)
+    (le : xs.length ≤ 2*B) : Can K (fun J => Known J xs) (B*xs.length) := by
   suffices h : Can K (fun J => Known J xs) (xs.length*(xs.length-1)/2) by
     apply h.mono
-    have b := Nat.mul_le_mul_left xs.length (show xs.length-1 ≤ 2816 by omega)
-    rw [Nat.mul_comm xs.length 2816] at b
+    have b := Nat.mul_le_mul_left xs.length (show xs.length-1 ≤ 2*B by omega)
+    rw [Nat.mul_comm xs.length (2*B),Nat.mul_assoc] at b
     omega
   clear le
   induction xs generalizing K with
@@ -59,6 +59,10 @@ theorem query (K : Worlds) (xs : IDs) (safe : ∀ w, K w → injective w)
       specialize e i li
       omega
     · exact h w v hw hv i li j lj
+
+theorem query (K : Worlds) (xs : IDs) (safe : ∀ w, K w → injective w)
+    (le : xs.length ≤ 2816) : Can K (fun J => Known J xs) (1408*xs.length) :=
+  queryBound 1408 K xs safe le
 
 theorem arrange {K : Worlds} {xs : IDs} {w : Weight} (hw : K w) (a : Known K xs) :
     ∃ ys : IDs, ys.Perm xs ∧ ∀ v, K v → ys.Pairwise (fun i j => v i ≤ v j) := by
