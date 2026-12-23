@@ -475,3 +475,4 @@ open LinearMatroid
 #print axioms QuotaFrontier.greedy_step
 #print axioms StarSummary.separate
 #print axioms StarSummary.lower
+#print axioms Deferred.contract_outside

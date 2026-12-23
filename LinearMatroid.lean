@@ -48,3 +48,4 @@ import LinearMatroid.QuotaEight
 import LinearMatroid.QuotaLift
 import LinearMatroid.QuotaFrontier
 import LinearMatroid.StarSummary
+import LinearMatroid.Deferred
