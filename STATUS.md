@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Combining overlapping tight sets](MASK_LAYERS.md).** With k guesses
+about sets filled to rank, solve independently inside membership
+signatures. The loss is at most k times the total slack, improving
+to the total slack for two guesses. A rank calculation gives a
+sharper bound for the individual cuts.
+
 **[Menus of imperfect nominations](BLOCKER_MENU.md).** It suffices
 to list exp(O(n/log n)) bases with one having O(n) improving
 exchanges. More generally the rows can come from different bases.

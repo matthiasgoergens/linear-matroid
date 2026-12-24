@@ -972,3 +972,8 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockerMenu.packing
 #print axioms LinearMatroid.BlockerMenu.drift
 #print axioms LinearMatroid.BlockerMenu.wave
+#print axioms LinearMatroid.MaskLayers.step
+#print axioms LinearMatroid.MaskLayers.telescope
+#print axioms LinearMatroid.MaskLayers.insertBound
+#print axioms LinearMatroid.MaskLayers.sortedCost
+#print axioms LinearMatroid.MaskLayers.savings
