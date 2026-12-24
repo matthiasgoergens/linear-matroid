@@ -18,6 +18,10 @@ takes O(n + k log n) expected comparisons. The adversary can know the
 algorithm and the matroid, and can choose the moved labels after seeing
 the order. Thus even Θ(n/log n) such changes are tolerable.
 
+[Local order entropy](LOCAL_ENTROPY.md) charges interleavings only
+on the live labels. Independent uniform orders within k blocks give
+O(n + (∑ λ) log k) expected comparisons even with adversarial interleaving.
+
 ## The algorithm and the quantity we will encode
 
 Use the [lazy buffer algorithm](LAZY_PIVOTS.md) with an exact median
@@ -156,7 +160,7 @@ At depth j, earlier pivots have touched at most 2^j−1 bands. For
 2^j ≤ p/2 the untouched bands thus contribute at least n/2−2 active
 labels. The total volume is Ω(n log p), as is the comparison count
 for fresh partition scans. Comparing partners directly and dropping
-the largest minimum takes n−2 comparisons. The algorithm's dependence
+the largest minimum takes n−1 comparisons. The algorithm's dependence
 on entropy deficit can therefore be necessary for this *strategy*.
 
 ## Checks and scope

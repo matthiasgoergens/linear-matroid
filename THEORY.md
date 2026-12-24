@@ -16,6 +16,10 @@ uniform input orders on a fixed matroid.
 variant with O(n + log(n!) − H) expected comparisons for orders of
 entropy H, including uniform orders followed by adversarial edits.
 
+[Local order entropy](LOCAL_ENTROPY.md) charges interleavings only
+on the live labels. Independent uniform orders within k blocks give
+O(n + (∑ λ) log k) expected comparisons even with adversarial interleaving.
+
 ## Greedy facts used throughout
 
 For a strict order and L_x the elements lighter than x, the minimum basis B

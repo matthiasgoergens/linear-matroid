@@ -6,6 +6,10 @@ too much even in graphic matroids. These are mathematical arguments
 and a [tested prototype](check_boundary.py), with no priority claim
 or RAM bound. We charge comparisons of weights only.
 
+[Local order entropy](LOCAL_ENTROPY.md) charges interleavings only
+on the live labels. Independent uniform orders within k blocks give
+O(n + (∑ λ) log k) expected comparisons even with adversarial interleaving.
+
 ## 1. One traversal computes both endpoints
 
 Use decreasing greedy with a fixed tie breaker. Let T be a rooted
