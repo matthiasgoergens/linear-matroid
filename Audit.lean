@@ -995,3 +995,5 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskPrices.exactCell
 #print axioms LinearMatroid.MaskPrices.partialBound
 #print axioms LinearMatroid.MaskPrices.progress
+#print axioms LinearMatroid.MaskPrices.width
+#print axioms LinearMatroid.MaskPrices.capped

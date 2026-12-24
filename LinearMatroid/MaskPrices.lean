@@ -142,3 +142,31 @@ theorem progress (n d b saving moved small guesses err kept : Nat)
 
 end
 end LinearMatroid.MaskPrices
+
+namespace LinearMatroid.MaskPrices
+
+/-- Both scans include the last-position answer and lie inside the
+first-position answer. The union minus intersection is their bit cost. -/
+theorem width (first last union inter : Nat)
+    (u : union ≤ first) (i : last ≤ inter) :
+    union - inter ≤ first - last := by omega
+
+/-- (width, errors) per queried cell. Charge a threshold only to
+nonzero errors, then add every excess above the threshold. -/
+theorem capped (xs : List (Nat × Nat)) (t : Nat)
+    (ok : ∀ x ∈ xs, x.2 ≤ x.1) :
+    (xs.map Prod.snd).sum ≤
+      t * (xs.filter fun x => x.2 != 0).length +
+      (xs.map fun x => x.1 - t).sum := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    have h := ok a (by simp)
+    have k := ih (fun x hx => ok x (by simp [hx]))
+    by_cases z : a.2 = 0
+    · simp [z]
+      omega
+    · simp [z, Nat.mul_add]
+      omega
+
+end LinearMatroid.MaskPrices

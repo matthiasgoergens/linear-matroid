@@ -45,7 +45,7 @@ def check(rank, p, masks, rng):
         e = set().union(*blocks)
         r = lambda a: rank(prev | a)-rank(prev)
         def val(s):
-            return r(s)+r(e-s)
+            return r(s)+r(e-s)-r(e)
         left = set()
         while True:
             a = next((a for a in blocks if val(left^a)>val(left)),None)
@@ -63,13 +63,27 @@ def check(rank, p, masks, rng):
         for t in [F(1,2),F(1,3),F(1,5)]:
             frac = [((1-t)*len(a&b)+t*len(a&c))%1 for a in blocks]
             assert sum(u*(1-u) for u in frac) <= 2*s
+        widths = []
+        errors = 0
         for a in blocks:
             side = right if a <= left else left
             pred = solve(prev | side,a)
             assert a&b&c <= pred
+            first, last = solve(prev,a), solve(prev | (e-a),a)
+            assert last <= pred <= first and last <= (truth & a) <= first
+            widths.append(r(a)+r(e-a)-r(e))
+            errors += len(pred ^ (truth & a))
             if pred != truth & a:
                 assert len(a&b) != len(a&c)
                 failures.append(a)
+        top = sum(sorted(widths, reverse=True)[:12*s])
+        assert errors <= top and 2*val(left) <= top
+        cuts = [(val(set().union(*(a for a,i in zip(blocks,bits) if i))),
+                 -sum(bits)) for bits in product(range(2),repeat=len(blocks))]
+        best, negsize = max(cuts)
+        assert 2*best <= top and -negsize <= 12*s
+        assert top == min(12*s*t + sum(max(0,w-t) for w in widths)
+                          for t in [0]+widths)
     assert len(failures)+2*len(g-layered) <= 12*slack(g)
 
 

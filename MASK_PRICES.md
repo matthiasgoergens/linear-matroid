@@ -153,6 +153,52 @@ already has at most 4s misses. For cells of size at most b throughout,
 prediction. For unbounded cells this leaves a genuine gap to the
 [sharp factor two for real representations](MASK_REFINE.md).
 
+## Large cells and small cuts
+
+There is a sharper rank-only error budget. In one layer with ground
+E and local budget s, choose any collection of cells to predict.
+Write
+
+    w(C) = r(C) + r(E − C) − r(E).
+
+The number of wrong bits in this layer is at most **the sum of the
+12s largest widths w among the chosen cells**, using all if fewer.
+Add 2L once across layers as before. For a cell of a million labels
+and width two this charges at most two bits, even if its count changes.
+
+To see this, fix the actual internal order on C. Both prediction
+and layer truth contain the winners when C goes last and are
+contained in the winners when C goes first, by predecessor inclusion.
+The two extremes differ in exactly w(C) labels. Only the exceptional
+cells can contribute. Equivalently, for every integer t ≥ 0 we can
+charge
+
+    12s t + ∑_{chosen C} max(0, w(C) − t).
+
+Minimising gives the stated sum by choosing the 12s-th largest width
+when available and 12s positive, zero if too few, and the maximum
+width (or zero) if s is zero. Using large cells still requires solving
+their local minors. A small width alone does not pay for that work.
+
+**Cut consequence.** For any union R of cells, twice its connectivity
+is at most the sum of the 12s largest widths over all cells. Indeed
+the two stable orders used above change counts monotonically on each
+side. On R the count drops from r(R) to r(E) − r(E − R), and the
+opposite side gains the same amount. Each absolute change costs at
+most its cell width. This argument needs no local maximality.
+
+Moreover **some maximum cut has a side of at most 12s cells**.
+Choose a maximiser R with the fewest cells and put T = E − R.
+For every cell C in R, moving C across strictly decreases connectivity,
+so
+
+    r(R) − r(R − C) > r(T ∪ C) − r(T).
+
+The left side lower bounds its early count and the right side upper
+bounds its late count. Thus every cell on R changes count. Apply the
+cell count theorem. This gives a search over subsets of at most 12s
+cells for the exact cut value, entirely independent of weights.
+
 ## Sufficient condition for the general conjecture
 
 On every n-element matroid, prepare masks in expected O(n) comparisons.
@@ -180,7 +226,7 @@ in small cells, allowing the other cells to be arbitrarily large.
 [MaskPrices.lean](LinearMatroid/MaskPrices.lean) proves persistence
 under promotion, the exact count transfer, the finite product walk
 bound under coordinate flip invariance, the offset and variance
-arithmetic, and the cell and prediction budget calculations.
+arithmetic, and the cell, width, and prediction budget calculations.
 The minimisation, limiting argument, probability interpretation and
 composition of the algorithms are written proofs.
 [The Python test](check_mask_prices.py) enumerates ternary price
