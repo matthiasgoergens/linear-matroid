@@ -175,3 +175,4 @@ import LinearMatroid.AffineOrder
 import LinearMatroid.BucketAdvice
 import LinearMatroid.RunAdvice
 import LinearMatroid.GraphEntropy
+import LinearMatroid.StarEntropy

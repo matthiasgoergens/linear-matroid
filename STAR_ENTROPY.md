@@ -185,3 +185,14 @@ This still requires choosing the graphs. A basis has at most n bits
 of entropy, but the comparisons that would certify it depend on the
 unknown basis. The theorem does not permit choosing a graph using
 that hidden answer.
+
+## Formal scope
+
+[Lean](LinearMatroid/StarEntropy.lean) proves the overlap identity and
+thinning factor for arbitrary natural-valued scores using the exact
+product weights 225,15,15,1 for two masks. Common denominators give
+the rational identities and finite linearity extends them to real
+scores. Lean also checks the cost implication from the stated
+entropy inequalities, round accounting, volume bound and telescoping
+in common integer units. The entropy inequalities themselves, the
+algorithm and minimax are written proofs.

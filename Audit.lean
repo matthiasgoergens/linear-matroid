@@ -1071,3 +1071,9 @@ open LinearMatroid
 #print axioms LinearMatroid.GraphEntropy.budget
 #print axioms LinearMatroid.GraphEntropy.scripts
 #print axioms LinearMatroid.GraphEntropy.hit
+#print axioms LinearMatroid.StarEntropy.overlap
+#print axioms LinearMatroid.StarEntropy.sumOverlap
+#print axioms LinearMatroid.StarEntropy.splitCost
+#print axioms LinearMatroid.StarEntropy.roundCost
+#print axioms LinearMatroid.StarEntropy.volume
+#print axioms LinearMatroid.StarEntropy.telescope
