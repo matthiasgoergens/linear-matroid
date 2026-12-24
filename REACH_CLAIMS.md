@@ -1,5 +1,8 @@
 # Short proofs after a sparse graph of known comparisons
 
+**Update.** [Local sorting](LOCAL_SORT.md) handles direct conflicts
+in arbitrary sparse graphs, with a separate bound for short paths.
+
 **Theorem.** Let D be a directed acyclic graph of comparisons already
 known on n labels, oriented cheaper to dearer. Suppose its underlying
 undirected graph excludes a fixed clique as a minor. On **any matroid**

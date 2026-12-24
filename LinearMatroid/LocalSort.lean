@@ -139,3 +139,48 @@ theorem pack {A : Type} (pool : List V) (keys : List A) (part : A → V → Prop
 
 end
 end LinearMatroid.LocalSort
+
+namespace LinearMatroid.LocalSort
+open Classical ChainClaims
+noncomputable section
+variable {V A : Type}
+
+/-- Each row has a representative. Overlapping rows have comparable
+representatives. Keep a maximal antichain of maximal representatives,
+breaking ties by row index via deletion. -/
+theorem cover (keys : List A) (p : A → A → Prop)
+    (refl : ∀ i, p i i) (tr : ∀ i j k, p i j → p j k → p i k)
+    (row : A → V → Prop)
+    (cmp : ∀ i j y, row i y → row j y → p i j ∨ p j i) :
+    ∃ c : List A, c ⊆ keys ∧ (∀ i ∈ keys, ∃ j ∈ c, p i j) ∧
+      c.Pairwise (fun i j => ∀ y, row i y → ¬row j y) := by
+  induction keys with
+  | nil => exact ⟨[],by simp⟩
+  | cons x xs ih =>
+    obtain ⟨c,sub,hit,dis⟩ := ih
+    by_cases h : ∃ j ∈ c, p x j
+    · refine ⟨c,fun _ m => .tail _ (sub m),?_,dis⟩
+      intro i m
+      rcases List.mem_cons.mp m with rfl|u
+      · exact h
+      exact hit i u
+    let rest := c.filter fun j => decide (¬p j x)
+    refine ⟨x::rest,?_,?_,?_⟩
+    · intro i m
+      rcases List.mem_cons.mp m with rfl|u
+      · exact .head _
+      exact .tail _ (sub (List.mem_filter.mp u).1)
+    · intro i m
+      rcases List.mem_cons.mp m with rfl|u
+      · exact ⟨i,.head _,refl i⟩
+      obtain ⟨j,r,t⟩ := hit i u
+      by_cases e : p j x
+      · exact ⟨x,.head _,tr i j x t e⟩
+      exact ⟨j,.tail _ (List.mem_filter.mpr ⟨r,by simp [e]⟩),t⟩
+    · refine .cons ?_ (dis.sublist List.filter_sublist)
+      intro i m y a b
+      obtain ⟨u,v⟩ := List.mem_filter.mp m
+      exact (of_decide_eq_true v) ((cmp _ _ _ a b).resolve_left (fun e => h ⟨i,u,e⟩))
+
+end
+end LinearMatroid.LocalSort

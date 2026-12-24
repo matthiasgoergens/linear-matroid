@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Sorting selected neighbourhoods](LOCAL_SORT.md).** A linear
+shared list of direct conflicts suffices even with unrestricted
+graph minors. Bounded-length paths in a sparse graph give a cubic
+iterated-log overhead. Interval rows allow dense conflicts.
+
 **[Pooled proofs through graph minors](REACH_CLAIMS.md).** Short
 actual certificates suffice up to an arbitrarily small error fraction
 when the comparison graph excludes a fixed clique minor. The matroid

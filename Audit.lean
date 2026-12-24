@@ -1123,3 +1123,4 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalSort.requests
 #print axioms LinearMatroid.LocalSort.middle
 #print axioms LinearMatroid.LocalSort.pack
+#print axioms LinearMatroid.LocalSort.cover
