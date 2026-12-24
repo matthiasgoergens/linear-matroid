@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Changing reference bases](WITNESS_RUNS.md).** Winner and loser
+  predictions may use a fresh basis at every step. The error bound
+  counts runs of deletions on a hidden cover, or the rank released.
+  One binary example attains the bound with a single covered label.
+
 * **[Provisional exchanges](PIVOT_PLAN.md).** A plan predicts one
   winner per pair with at most three mistakes per vertex covering
   failed comparisons, even when many steps depend on that vertex.

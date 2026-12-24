@@ -750,3 +750,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotPlan.separated
 #print axioms LinearMatroid.PivotCost.forced
 #print axioms LinearMatroid.PivotCost.drift
+#print axioms LinearMatroid.WitnessRuns.release
+#print axioms LinearMatroid.WitnessRuns.unit
+#print axioms LinearMatroid.WitnessRuns.errors
+#print axioms LinearMatroid.WitnessRuns.winner
+#print axioms LinearMatroid.WitnessRuns.loser
