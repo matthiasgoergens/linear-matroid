@@ -31,6 +31,9 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Smallest paired extension](PAIR_ENVELOPE.md).** An n-element
+  matroid with largest paired minor size P embeds in exactly n−P pairs
+  at minimum. Arbitrary orders on paired matroids suffice in general.
 * **[Reciprocal exchanges](RECIPROCAL_WIDTH.md).** Median recursion
   takes O(n log(1+w)) comparisons for w disjoint optimal exchange
   intervals at most. Its worst possible interval count is exactly the

@@ -109,3 +109,4 @@ import LinearMatroid.UnequalRelease
 import LinearMatroid.MutualRelease
 import LinearMatroid.MutualBatch
 import LinearMatroid.ReciprocalWidth
+import LinearMatroid.PairEnvelope

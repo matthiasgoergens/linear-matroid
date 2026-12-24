@@ -730,3 +730,8 @@ open LinearMatroid
 #print axioms LinearMatroid.MutualBatch.insertBatch
 #print axioms LinearMatroid.ReciprocalWidth.inside
 #print axioms LinearMatroid.ReciprocalWidth.tail
+#print axioms LinearMatroid.PairEnvelope.pair
+#print axioms LinearMatroid.PairEnvelope.suffix
+#print axioms LinearMatroid.PairEnvelope.skip
+#print axioms LinearMatroid.PairEnvelope.keepPartner
+#print axioms LinearMatroid.PairEnvelope.lower
