@@ -1191,3 +1191,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixProbe.beforeHit
 #print axioms LinearMatroid.PrefixProbe.step
 #print axioms LinearMatroid.PrefixProbe.tolerant
+#print axioms LinearMatroid.RareProbe.tangent
+#print axioms LinearMatroid.RareProbe.visit
+#print axioms LinearMatroid.RareProbe.update
+#print axioms LinearMatroid.RareProbe.amortised
+#print axioms LinearMatroid.RareProbe.budget
