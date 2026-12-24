@@ -795,3 +795,6 @@ open LinearMatroid
 #print axioms LinearMatroid.TwoRanks.switch
 #print axioms LinearMatroid.TwoRanks.commute
 #print axioms LinearMatroid.TwoRanks.invariant
+#print axioms LinearMatroid.Frontier.ordered
+#print axioms LinearMatroid.Frontier.square
+#print axioms LinearMatroid.Frontier.witnesses

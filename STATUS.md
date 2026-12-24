@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[One selection per component](FRONTIER.md).** Equal rank increments
+  for coavailable labels within a possible-exchange component are
+  necessary and sufficient. The criterion extends the two-rank result
+  and gives a comparison test on mixed components.
+
 * **[Minimum of two ranks](TWO_RANKS.md).** Two unordered relaxed
   optima plus disjoint selections suffice if their ranks have pointwise
   minimum equal to the target rank. In particular two laminar families

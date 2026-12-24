@@ -124,3 +124,4 @@ import LinearMatroid.SplitCharge
 import LinearMatroid.AnchorChain
 import LinearMatroid.RunRepair
 import LinearMatroid.TwoRanks
+import LinearMatroid.Frontier
