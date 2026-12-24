@@ -583,3 +583,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ReportArea.bracket
 #print axioms LinearMatroid.ReportArea.identity
 #print axioms LinearMatroid.ReportArea.total_width
+#print axioms LinearMatroid.IdealExtension.extend
+#print axioms LinearMatroid.SwapComponents.diamond
+#print axioms LinearMatroid.SwapComponents.increment
+#print axioms LinearMatroid.SwapComponents.bounds
+#print axioms LinearMatroid.SwapComponents.decompose
