@@ -31,6 +31,9 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Undoing swaps](MUTUAL_RELEASE.md).** Expected unresolved edge
+  count equals a sampling factor times the expected number of reciprocal
+  swaps. Only those swaps need the quadratic bound at equal rates.
 * **[Unequal release](UNEQUAL_RELEASE.md).** A constant fraction of
   sampled rows surviving in expectation suffices when rows are sampled
   much more sparsely than outsiders. Low rank pays for the sample solve.

@@ -10,7 +10,7 @@ def check(cols, order, c, d):
     X = E - B
     sample = [set(i for i in E if mask >> i & 1) for mask in range(1 << n)]
     opt = [(B-S) | greedy(cols, B-S, (x for x in order if x in S)) for S in sample]
-    error = rows = cols_hit = edges = 0
+    error = rows = cols_hit = edges = mutual = dr = dx = 0
     for mask, S in enumerate(sample):
         F = opt[mask]
         improvement = {(b, x) for b in F for x in E-F
@@ -25,14 +25,25 @@ def check(cols, order, c, d):
         for b, x in left:
             assert x in X and b not in S and x not in S
             assert {y for y, z in improvement if z == x and y in S | {b}} == {b}
+            both = mask | (1 << b) | (1 << x)
+            assert opt[both] == (F-{b}) | {x}
+        pairs = {(b, x) for b in B-F for x in F-B
+                 if opt[mask ^ (1 << b)] == opt[mask ^ (1 << x)]}
+        for b, x in pairs:
+            assert opt[mask ^ (1 << b) ^ (1 << x)] == (F-{x}) | {b}
+        assert len({b for b, _ in pairs}) == len(pairs) == len({x for _, x in pairs})
         mass = c ** len(B-S) * d ** len(X-S)
         error += mass * len(F-B)
         rows += mass * len(B & changed)
         cols_hit += mass * len(H)
+        mutual += mass * len(pairs)
+        dr += mass * sum(len(F-B)-len(opt[mask ^ (1 << b)]-B) for b in B & S)
+        dx += mass * sum(len(F-B)-len(opt[mask ^ (1 << x)]-B) for x in X & S)
         edges += mass * len(left)
     assert rows == c * error
     assert cols_hit == d * error
-    assert edges <= c * cols_hit
+    assert edges == c * d * mutual
+    assert mutual <= min(dr, dx) <= max(dr, dx) <= error
     return len(sample)
 
 

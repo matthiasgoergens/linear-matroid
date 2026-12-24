@@ -106,3 +106,4 @@ import LinearMatroid.SharedSample
 import LinearMatroid.ImprovingCuts
 import LinearMatroid.FreeRows
 import LinearMatroid.UnequalRelease
+import LinearMatroid.MutualRelease

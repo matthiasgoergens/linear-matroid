@@ -722,3 +722,7 @@ open LinearMatroid
 #print axioms LinearMatroid.UnequalRelease.many
 #print axioms LinearMatroid.UnequalRelease.score
 #print axioms LinearMatroid.UnequalRelease.volume
+#print axioms LinearMatroid.MutualRelease.square
+#print axioms LinearMatroid.MutualRelease.matching
+#print axioms LinearMatroid.MutualRelease.identity
+#print axioms LinearMatroid.MutualRelease.distance
