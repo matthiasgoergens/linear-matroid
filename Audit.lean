@@ -577,3 +577,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseTree.sentinel
 #print axioms LinearMatroid.ReleaseTree.slack
 #print axioms LinearMatroid.DrainGreedy.deficit
+#print axioms LinearMatroid.LocalRepair.safe
+#print axioms LinearMatroid.LocalRepair.collision
+#print axioms LinearMatroid.LocalRepair.repair

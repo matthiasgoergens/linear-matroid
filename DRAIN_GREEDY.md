@@ -162,3 +162,6 @@ outside laminar slot systems is a separate algorithmic problem.
 The transcript characterisation, examples and scheduling reduction
 above are written proofs. No general linear solver follows from the
 global deficit bound alone.
+
+[Local repair](LOCAL_REPAIR.md) uses fundamental cocircuit minima to
+resolve the staircase and measures residual rank by duplicate choices.
