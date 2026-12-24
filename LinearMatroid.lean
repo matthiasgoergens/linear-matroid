@@ -202,3 +202,4 @@ import LinearMatroid.HiddenChain
 import LinearMatroid.ChainProbe
 import LinearMatroid.PrefixProbe
 import LinearMatroid.RareProbe
+import LinearMatroid.TableSample

@@ -1196,3 +1196,9 @@ open LinearMatroid
 #print axioms LinearMatroid.RareProbe.update
 #print axioms LinearMatroid.RareProbe.amortised
 #print axioms LinearMatroid.RareProbe.budget
+#print axioms LinearMatroid.TableSample.choose
+#print axioms LinearMatroid.TableSample.bucket
+#print axioms LinearMatroid.TableSample.emptyChild
+#print axioms LinearMatroid.TableSample.residual
+#print axioms LinearMatroid.TableSample.sampled
+#print axioms LinearMatroid.TableSample.filter
