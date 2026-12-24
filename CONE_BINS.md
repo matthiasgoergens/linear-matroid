@@ -1,5 +1,8 @@
 # Partition the endpoints, leave the targets alone
 
+**Update.** [A binary hierarchy](TREE_ESCAPE.md) shows why the
+budget for extra comparisons can matter at every scale.
+
 A sparse transcript can have many more reachable pairs than edges.
 [Random deletion](CONE_DELETION.md) charges a label once for every
 chain of proof endpoints reaching it. Here we can make most of those
