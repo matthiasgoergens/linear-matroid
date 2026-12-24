@@ -735,3 +735,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PairEnvelope.skip
 #print axioms LinearMatroid.PairEnvelope.keepPartner
 #print axioms LinearMatroid.PairEnvelope.lower
+#print axioms LinearMatroid.PairProjection.pivot
+#print axioms LinearMatroid.PairProjection.charge
+#print axioms LinearMatroid.PairProjection.width

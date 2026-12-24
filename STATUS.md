@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Projection union bound](PAIR_PROJECTION.md).** All projections
+  onto at most t rows together select at most tP distinct outsiders,
+  where P is the largest paired minor size. This bounds batch repair
+  for arbitrary representations and abstract matroids.
 * **[Smallest paired extension](PAIR_ENVELOPE.md).** An n-element
   matroid with largest paired minor size P embeds in exactly n−P pairs
   at minimum. Arbitrary orders on paired matroids suffice in general.

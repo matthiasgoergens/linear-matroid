@@ -1,6 +1,7 @@
 """Exhaustive checks of sparse witnesses and the two-row sorting example."""
 from itertools import combinations, permutations, product
 from check_boundary import greedy
+from check_pair_envelope import blocks
 
 
 def projected(cols, t, order):
@@ -43,10 +44,13 @@ def sorting(r):
 if __name__ == '__main__':
     count = 0
     for cols in product(range(8), repeat=3):
+        pairs, _ = blocks((1, 2, 4) + cols)
         for t in range(1, 4):
             for size in range(4):
                 for order in permutations(range(3), size):
-                    assert projected(cols, t, order) == firsts(cols, t, order)
+                    winners = projected(cols, t, order)
+                    assert winners == firsts(cols, t, order)
+                    assert len(winners) <= t * pairs
                     count += 1
     print(count, 'ordered restrictions passed')
     print(sorting(8), 'distinct projection tables')
