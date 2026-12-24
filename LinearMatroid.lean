@@ -144,3 +144,4 @@ import LinearMatroid.PinnedBits
 import LinearMatroid.RowSplit
 import LinearMatroid.TableRounds
 import LinearMatroid.TrieMessage
+import LinearMatroid.ShiftPairs

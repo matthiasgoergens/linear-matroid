@@ -890,3 +890,4 @@ open LinearMatroid
 #print axioms LinearMatroid.TrieMessage.merge
 #print axioms LinearMatroid.TrieMessage.capRule
 #print axioms LinearMatroid.TrieMessage.capped
+#print axioms LinearMatroid.ShiftPairs.batch

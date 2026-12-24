@@ -14,6 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Quadratic one-batch prediction](SHIFT_PAIRS.md).** Binary matroids
+on two bases can hide a translation matching. Even a free a-bit
+choice of batch can require Ω(n²/(a+1)) expected comparisons to
+predict a rank-sized set with at most n/96 expected misses.
+
 **[Two-row projections are table refinement](ROW_SPLIT.md).**
 Computing the union on arbitrary matroids reduces to the same
 problem on rational representations supplied as two bases.
