@@ -4,6 +4,8 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Binning proof endpoints](CONE_BINS.md)** — leave the targets
+  unclassified and bypass a bounded-radius grouping obstruction.
 * **[Random deletion of upsets](CONE_DELETION.md)** — recover a
   positive fraction of short wins with no hypothesis on loss proofs
   when most downsets meet boundedly many chains.

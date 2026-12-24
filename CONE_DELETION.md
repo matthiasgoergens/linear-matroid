@@ -1,5 +1,8 @@
 # Recovering just a positive fraction of short wins
 
+**Update.** [Partitioning just the endpoints](CONE_BINS.md) can
+remove most of the incidences without classifying the targets.
+
 After a comparison transcript P, suppose some winners have short
 proofs on the actual order. Nothing is promised about any loser,
 or about what happens in other completions. Can we recover those
