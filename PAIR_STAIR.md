@@ -19,6 +19,9 @@ some nested matroid, using the chain-of-upper-quotas convention below.
 Both unavoidable families themselves have linear algorithms. This is
 a classification for a particular parameter, not a hardness claim.
 
+[Lifting a paired minor](PAIR_TOWER.md) treats the case excluding D₂
+even when the staircase size is unbounded.
+
 ## What a long sequence supplies
 
 A slice is the restriction to a part after contracting all preceding

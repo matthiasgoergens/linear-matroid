@@ -4,6 +4,8 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Lifting paired minors](PAIR_TOWER.md)** — two nested quota problems
+  certify winners and losers in the original matroid.
 * **[Parallel pairs or a nested staircase](PAIR_STAIR.md)** — two
   unavoidable minors in a long paired sequence and a deterministic
   linear bound for classes excluding both patterns.

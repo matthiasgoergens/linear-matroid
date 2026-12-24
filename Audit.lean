@@ -845,3 +845,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PairStair.splitBatch
 #print axioms LinearMatroid.PairStair.double
 #print axioms LinearMatroid.PairStair.encode
+#print axioms LinearMatroid.PairTower.follow
+#print axioms LinearMatroid.PairTower.survives
+#print axioms LinearMatroid.PairTower.independent
+#print axioms LinearMatroid.PairTower.step
+#print axioms LinearMatroid.PairTower.exactRank
+#print axioms LinearMatroid.PairTower.winner

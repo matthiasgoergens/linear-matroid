@@ -14,6 +14,8 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Lifting paired minors](PAIR_TOWER.md).** Without a minor of two independent parallel pairs, two nested solves certify P winners and P losers in linear comparisons, where P is the height of the cyclic flats.
+
 **[Two unavoidable paired minors](PAIR_STAIR.md).** For arbitrary
 matroids, excluding both an h-pair nested staircase and a direct sum
 of t parallel pairs gives deterministic O(nht) comparisons. This
