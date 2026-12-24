@@ -99,6 +99,11 @@ dominated by the number of independent trials to R successes. This also
 bounds the sorting cost of the survivors for p = 1/2 by O(R log(R+1))
 in expectation, by the exponential upper tail beyond 4R trials.
 
+[Two-sided filtering](SAMPLE_CUT.md) leaves exactly E[λ(S)]/p
+labels undecided in expectation, independent of weight order. At half
+sampling the worst expected number classified is Θ(√n), attained
+on balanced uniform matroids.
+
 [Karger's thesis, §§11.2.2–3](https://people.csail.mit.edu/karger/Papers/thesis.pdf#page=200)
 gives the recursive refinement and its scheduling application. Dualise
 so the initial rank is s. Return immediately for s = 0. While the current
