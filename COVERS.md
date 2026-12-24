@@ -193,3 +193,6 @@ local certificates. A hard family would have to resist both. Another is
 a repair algorithm, given a basis differing from the optimum in k elements
 on either side, with O(n + k polylog n) comparisons. Knowing the distance
 does not identify which elements may be contracted.
+
+[Prediction repair](REPAIR.md) answers this last question affirmatively
+by sampling only the predicted losers and alternating dual directions.

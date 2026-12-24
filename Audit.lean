@@ -596,3 +596,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionLift.gain_exact
 #print axioms LinearMatroid.ProjectionLift.lift
 #print axioms LinearMatroid.ProjectionLift.reject
+#print axioms LinearMatroid.Repair.safe
+#print axioms LinearMatroid.Repair.inherit_error
+#print axioms LinearMatroid.Repair.bound
+#print axioms LinearMatroid.Repair.charge
