@@ -71,7 +71,19 @@ def check(order, oracle, rng):
     return len(packets), cost
 
 
+def packet_obstruction():
+    a, b, c, d, e, f = range(6)
+    cols = [4, 1, 4, 2, 3, 1]
+    pred = [set(), set(), {a}, {b, c}, {b}, {e}]
+    for s in subsets(range(6)):
+        if all(pred[x] <= s for x in s):
+            assert len(greedy(cols, (), s)) == min(3, 1+len(s & {a,c,e}), len(s-{c}))
+    assert set(greedy(cols, (), range(6))) == {a,b,d}
+    assert len(greedy(cols, (), [b,e,f])) == 2
+
+
 if __name__ == '__main__':
+    packet_obstruction()
     rng = Random(342)
     totals = [0, 0]
     for i in range(2000):

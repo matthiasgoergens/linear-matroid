@@ -85,3 +85,26 @@ colours if they have equal increments whenever available together.
 It checks that the enumerated list contains G. The probabilistic and
 asymptotic bounds above are mathematical deductions from the linked
 results. The test does not measure them.
+
+## Why the packet counts cannot simply be treated as clone counts
+
+Consider a parallel pair a,c in direct sum with a triangle b,d,e
+in which f is added parallel to b. Require a before c, both c and b
+before d, and b before e before f. On ideals the rank is
+
+    min(3, 1 + |I ∩ {a,c,e}|, |I − {c}|).
+
+Indeed on ideals the actual rank is the indicator of a plus the
+indicator of b plus the indicator of at least one of d,e. If d is
+present then a,b,c are present and all three terms are at least
+three. Without d, c requires a and f requires b,e. When f is absent
+the last term is exact, and when f is present either a is present
+and the root is exact or a,c are absent and the middle term is exact.
+
+The pairs {a,e} and {d,f} are monochromatic antichains for these
+three terms. In alphabetical order greedy picks a,b,d. Guessing the
+correct length one in each packet but taking the opposite labels
+would give b,e,f. Even the ideal {b,e,f} rejects that assignment by
+rank. Consequently one cannot replace unknown packet prefixes by
+arbitrary representatives of the right cardinality and then apply
+the exact-list argument. This example concerns modular terms on ideals.
