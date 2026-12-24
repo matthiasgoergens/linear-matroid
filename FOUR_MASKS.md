@@ -1,5 +1,9 @@
 # Four guesses in a fixed priority order
 
+**Update.** [Mask interpolation](MASK_INTERPOLATION.md) gives the additive
+bound for any number of masks in fixed lexicographic priority over every
+field, and a factor of two for arbitrary interleavings within a layer.
+
 For four arbitrary subsets of a matroid representable over **any field**,
 sort the labels stably by decreasing membership count and then by
 decreasing lexicographic signature. Fix any priority on the four bits.

@@ -1165,3 +1165,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FaceBudget.price
 #print axioms LinearMatroid.FaceBudget.split
 #print axioms LinearMatroid.FourMasks.certificate
+#print axioms LinearMatroid.MaskInterpolation.linear
+#print axioms LinearMatroid.MaskInterpolation.localize
+#print axioms LinearMatroid.MaskInterpolation.interpolate
+#print axioms LinearMatroid.MaskInterpolation.root

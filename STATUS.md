@@ -139,9 +139,9 @@ of the number of masks.
 
 **[Refining overlapping tight sets](MASK_REFINE.md).** Separate labels
 by membership in k guessed tight sets. Random bit priorities cost at
-most a logarithmic factor in total slack. Over the reals or complexes
-an orthogonal projection gives a factor of two for any cell order
-within each layer. A graphic example rules out factor one for arbitrary
+most a logarithmic factor in total slack. [Interpolation](MASK_INTERPOLATION.md)
+gives a factor of one for fixed lexicographic priorities and two for
+arbitrary interleavings within each layer over every field. A graphic example rules out factor one for arbitrary
 cell orders.
 
 **[Menus of imperfect nominations](BLOCKER_MENU.md).** It suffices

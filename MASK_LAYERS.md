@@ -1,5 +1,9 @@
 # Combining overlapping guesses about tight sets
 
+**Update.** [Mask interpolation](MASK_INTERPOLATION.md) gives the additive
+bound for any number of masks in fixed lexicographic priority over every
+field, and a factor of two for arbitrary interleavings within a layer.
+
 **Update.** [Random priorities](MASK_REFINE.md) improve the factor to
 logarithmic in general and an orthogonal projection gives a constant
 for real and complex representations. Three masks have an additive

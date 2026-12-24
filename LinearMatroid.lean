@@ -196,3 +196,4 @@ import LinearMatroid.LocalBlockers
 import LinearMatroid.GuardedCubes
 import LinearMatroid.FaceBudget
 import LinearMatroid.FourMasks
+import LinearMatroid.MaskInterpolation

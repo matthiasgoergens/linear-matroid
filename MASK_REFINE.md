@@ -1,5 +1,9 @@
 # Random priorities and a constant bound over the reals
 
+**Update.** [Mask interpolation](MASK_INTERPOLATION.md) gives the additive
+bound for any number of masks in fixed lexicographic priority over every
+field, and a factor of two for arbitrary interleavings within a layer.
+
 **Update.** [Gaussian comparison](GAUSSIAN_CUT.md) gives a square-root
 logarithmic factor for arbitrary matroids using local cut prediction.
 

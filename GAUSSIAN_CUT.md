@@ -1,5 +1,9 @@
 # Gaussian prices for overlapping tight-set guesses
 
+**Update.** [Mask interpolation](MASK_INTERPOLATION.md) gives the additive
+bound for any number of masks in fixed lexicographic priority over every
+field, and a factor of two for arbitrary interleavings within a layer.
+
 **Update.** [Transport](MASK_TRANSPORT.md) replaces the closest-pair
 requirement with an allowance for a matching of exceptional pairs.
 
