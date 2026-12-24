@@ -96,9 +96,15 @@ also caps worst-case cost while preserving the expected bound by Markov.
 
 ## Proof status
 
-[Repair.lean](LinearMatroid/Repair.lean) proves the missed-winner
-inequality for nested restrictions, filter safety, and the expected
+[Repair.lean](LinearMatroid/Repair.lean) proves both error
+inequalities for nested restrictions, exactness of the filtered restriction,
+and the expected
 survivor bound by explicitly summing biased coins for p = 1/(c+1).
 It also proves the arithmetic induction step after clearing denominators.
 The dual recursion, connection to the set maxima algorithm and asymptotic
 analysis are written proofs. There is no RAM bound here.
+
+[check_repair.py](check_repair.py) checks the recursive calls against
+greedy on 1,000 binary instances, including dependent predictions and
+deficient samples. It uses direct rank tests to check the logic, so it
+does not measure the comparison bound.

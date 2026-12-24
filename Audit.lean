@@ -600,3 +600,5 @@ open LinearMatroid
 #print axioms LinearMatroid.Repair.inherit_error
 #print axioms LinearMatroid.Repair.bound
 #print axioms LinearMatroid.Repair.charge
+#print axioms LinearMatroid.Repair.false_positives
+#print axioms LinearMatroid.Repair.finish

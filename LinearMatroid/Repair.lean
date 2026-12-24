@@ -163,3 +163,38 @@ theorem charge (D L n m k q a : Nat) (pos : 0 < D) (small : D ≤ L)
   simp only [← Nat.mul_assoc] at h u v w ⊢
   omega
 end LinearMatroid.Repair
+
+namespace LinearMatroid.Repair
+open Classical Freeze
+noncomputable section
+variable {α : Type}
+
+theorem false_positives (M : Rank α) (B A D : Mask α) (ba : Sub B A) (ad : Sub A D)
+    (xs : List α) :
+    tally (fun x t => B x ∧ ¬ takeItem M A x t) xs ≤
+      tally (fun x t => B x ∧ ¬ takeItem M D x t) xs := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x t ih =>
+    simp only [tally]
+    split
+    next e =>
+      have h : ¬ takeItem M D x t := fun u => e.2 (restrict_take ad (ba x e.1) u)
+      rw [ite_eq_left ⟨e.1,h⟩]
+      omega
+    next => omega
+
+/-- Solving the second restriction gives the original answer, position by
+position. K need only contain every outsider passing the filter. -/
+theorem finish (M : Rank α) (B S K : Mask α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (out : ∀ x t, (∃ a, xs = a ++ x::t) → keep M B S x t → K x)
+    (x : α) (t : List α) (atx : ∃ a, xs = a ++ x::t) :
+    takeItem M allItems x t ↔ takeItem M (join B K) x t := by
+  have h := LocalOrder.residual M xs full (fun _ => False) (join B K)
+    (fun y u e => ⟨False.elim, fun p => Or.imp_right (out y u e) (safe M B S y u p)⟩)
+    x t atx id
+  have eq (A : Mask α) : LocalOrder.pool (fun _ => False) A t = seen A t := by
+    funext y; simp [LocalOrder.pool]
+  simpa [LocalOrder.pick,eq,takeItem] using h
+end
+end LinearMatroid.Repair
