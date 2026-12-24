@@ -7,6 +7,11 @@ O(n log n). We have no superlinear lower bound for unrestricted
 algorithms. Except where time is explicit, structural work is free.
 No priority claim is intended.
 
+**[Bounded-degree preparation conjecture](SWAP_COMPONENTS.md#bounded-degree-preparation-conjecture).**
+Using expected O(n) comparisons, expose a constant fraction of labels
+with only a bounded number of possible exchange partners. This is
+equivalent to the main question even with progress only in expectation.
+
 ## Results to lead with
 
 | Problem | Result | Evidence and limits |

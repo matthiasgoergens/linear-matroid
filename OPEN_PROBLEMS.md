@@ -7,6 +7,10 @@ basis exchange. Dates below distinguish the start of a problem from the
 date of a more precise conjecture. The suggested experiments and
 implications for this project are our own unless attributed.
 
+Our own [bounded-degree preparation conjecture](SWAP_COMPONENTS.md#bounded-degree-preparation-conjecture)
+is a reformulation of the main optimisation question, separate from
+the literature problems below.
+
 | Problem | Vintage | Connection |
 | --- | --- | --- |
 | [Deterministic set maxima](#set-maxima) | 1980 problem | Exact exchange partners for binary matroids |

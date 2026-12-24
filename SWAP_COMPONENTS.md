@@ -183,14 +183,42 @@ For any history one may pay the smaller of the edge count and a sorting
 bound separately in every component, or hand a large component to
 another adaptive rule.
 
-There is an even weaker target for a [Borůvka step](PARTIAL_STEP.md).
-It suffices for O(n) comparisons to leave a constant fraction of labels
-of bounded degree, even deep inside one large component. Query just
-their incident edges, contract all winners among them and delete the
-losers. This settles a constant fraction of the ground set at linear
-cost. The remaining problem is an actual minor, so the same guarantee
-on all residual instances gives linear total comparisons. The constructed
-factors themselves need not lie in a minor-closed input class.
+## Bounded-degree preparation conjecture
+
+**For every matroid, using expected O(n) weight comparisons, reduce a
+constant fraction of the vertices of its possible-exchange graph to
+bounded degree.**
+
+More precisely, there are absolute constants c, δ > 0 and an integer
+d ≥ 0 such that for every known n-element matroid and every fixed strict
+weight order, an adaptive randomised procedure terminates almost surely
+after at most cn comparisons in expectation. On termination at least δn
+labels have degree at most d in the graph defined by the comparisons
+made so far. The expectation is over the procedure's coins. The labels
+may depend on the transcript. An already isolated label counts.
+Unweighted computation, including constructing the graph, is free.
+
+**Why this solves the main problem.** Query every edge incident to
+the low-degree labels, at most dn further comparisons. The [fixed-round
+theorem](#exact-final-round) settles all their memberships. Contract the
+winners and delete the losers in the original matroid. Start afresh on
+the residual minor of size at most (1−δ)n. Summing the geometric series
+gives at most (c+d)n/δ expected comparisons. This is a
+[Borůvka step](PARTIAL_STEP.md) even when the graph stays connected.
+
+It even suffices that the **expected number** of low-degree labels is at
+least δn on each fixed input. Conditional on the history, use fresh coins
+and apply that guarantee to the current minor. The expected remaining
+size after t rounds is at most n(1−δ)^t, so termination is almost sure
+and the same cost bound holds, even if some rounds make no progress.
+
+**Status.** Open for arbitrary matroids. With unrestricted preparation
+this is equivalent to expected linear-comparison optimisation. Conversely,
+an exact Las Vegas solver leaves every vertex isolated, since two orders
+consistent with its finished comparison transcript must give the same
+answer. The attraction of the conjecture is that a construction can
+stop much earlier. On the paired staircase every vertex can have degree
+one while no membership is fixed.
 
 For a fixed family of residual instances this target is equivalent up
 to constants to the existence of a linear-size final batch settling a
