@@ -783,3 +783,9 @@ open LinearMatroid
 #print axioms LinearMatroid.AnchorChain.same
 #print axioms LinearMatroid.AnchorChain.prune
 #print axioms LinearMatroid.AnchorChain.fork
+#print axioms LinearMatroid.RunRepair.append
+#print axioms LinearMatroid.RunRepair.constant
+#print axioms LinearMatroid.RunRepair.small
+#print axioms LinearMatroid.RunRepair.account
+#print axioms LinearMatroid.RunRepair.cost
+#print axioms LinearMatroid.RunRepair.noisy

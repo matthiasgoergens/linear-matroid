@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Switching solvers](RUN_REPAIR.md).** Median repair costs linear
+  comparisons times one plus the entropy of solver run lengths along
+  the true prefix order. Random pilot prefixes give a noisy variant.
+
 * **[Combining local solvers](ANCHOR_CHAIN.md).** Between anchors
   comparable with every cyclic flat, solve arbitrary disjoint factors
   independently, then combine their unordered answers in 35n comparisons.
