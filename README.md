@@ -4,6 +4,9 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Adaptive set extrema](GUARDED_CUBES.md)** — even exposing
+  short actual certificates on a positive fraction of labels needs
+  unbounded rounds at linear query cost on binary matroids.
 * **[Local chains and shared deletion](LOCAL_BLOCKERS.md)** — sort
   selected internal markers while handling arbitrary leaf endpoints.
 * **[A multiscale obstruction](TREE_ESCAPE.md)** — two binary bases

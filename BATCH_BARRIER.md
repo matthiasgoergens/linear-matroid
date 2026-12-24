@@ -1,5 +1,9 @@
 # Why a bounded number of comparison rounds cannot suffice
 
+**Update.** [Hiding subcubes behind guards](GUARDED_CUBES.md) extends
+the round bounds to arbitrary set minima and maxima, even for
+exposing short actual certificates.
+
 The [bounded-degree preparation conjecture](SWAP_COMPONENTS.md#bounded-degree-preparation-conjecture)
 asks for a constant fraction of labels with bounded degree in the
 possible-exchange graph. Here we show that **linear work requires
