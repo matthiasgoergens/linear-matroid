@@ -152,3 +152,7 @@ does not yet solve that piece.
 the density jump, size retention, the packing inequality and propagation
 from checkpoints to all prefixes. Bucket selection, matroid partition
 and the algorithmic composition are written proofs.
+
+[Simultaneous prefix repair](PREFIX_REPAIR.md) now solves **all** cases
+with bounded η in expected linear comparisons, and even the case where
+the sum of prefix excesses is O(N). The εN promise still permits more.

@@ -624,3 +624,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FlatPrefix.retain
 #print axioms LinearMatroid.FlatPrefix.packing
 #print axioms LinearMatroid.FlatPrefix.flat
+#print axioms LinearMatroid.PrefixRepair.spanning
+#print axioms LinearMatroid.PrefixRepair.crossing
+#print axioms LinearMatroid.PrefixRepair.gain
+#print axioms LinearMatroid.PrefixRepair.decay

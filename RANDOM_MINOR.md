@@ -120,3 +120,6 @@ which is a different possible starting point for a repair algorithm.
 
 [Random release and LP prices](RELEASE.md) studies the whole sequence
 of nested free sets, with a uniform upper bound and a laminar obstruction.
+
+[Parallel nominations](PREFIX_REPAIR.md) give deterministic additive
+progress at every deficient threshold without a recursive minor solve.

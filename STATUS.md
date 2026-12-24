@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Simultaneous prefix repair](PREFIX_REPAIR.md).** One batch of
+  nominations decreases every positive prefix deficit by at least one.
+  Expected linear comparisons suffice for linear total prefix deficit.
+
+
 * **[Nearly equal prefix ranks](FLAT_PREFIX.md).** It suffices to solve
   [noisy partial prediction](NOISY.md) on two bases when every weight
   prefix has rank within εn of half its size, for any fixed ε > 0.

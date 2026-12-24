@@ -111,3 +111,7 @@ and every ordering of their six labels.
 [Suspending nominees](NOMINATION.md) handles the other direction of
 the load bound. It suffices to find a basis with a constant fraction
 of rows each admitting only a bounded number of cheaper outsiders.
+
+[Replacing the heaviest row in every nomination group](PREFIX_REPAIR.md)
+gives a simultaneous legal exchange that decreases every positive
+prefix deficit, with no restriction on collisions.
