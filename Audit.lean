@@ -536,3 +536,8 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalOrder.width
 #print axioms LinearMatroid.LocalOrder.residual
 #print axioms LinearMatroid.VerifyOracle.lower
+#print axioms LinearMatroid.SampleCut.safe
+#print axioms LinearMatroid.SampleCut.sampled
+#print axioms LinearMatroid.SampleCut.own_coin
+#print axioms LinearMatroid.SampleCut.keep_identity
+#print axioms LinearMatroid.SampleCut.cut_identity
