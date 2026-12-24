@@ -203,3 +203,4 @@ import LinearMatroid.ChainProbe
 import LinearMatroid.PrefixProbe
 import LinearMatroid.RareProbe
 import LinearMatroid.TableSample
+import LinearMatroid.RowStars

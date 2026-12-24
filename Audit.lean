@@ -1202,3 +1202,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TableSample.residual
 #print axioms LinearMatroid.TableSample.sampled
 #print axioms LinearMatroid.TableSample.filter
+#print axioms LinearMatroid.RowStars.liftWin
+#print axioms LinearMatroid.RowStars.sound
+#print axioms LinearMatroid.RowStars.touch
+#print axioms LinearMatroid.RowStars.productBound
+#print axioms LinearMatroid.RowStars.coverage
