@@ -1023,3 +1023,12 @@ open LinearMatroid
 #print axioms LinearMatroid.HardSplits.information
 #print axioms LinearMatroid.HardSplits.intersection
 #print axioms LinearMatroid.HardSplits.average
+#print axioms LinearMatroid.ReleaseGap.expand
+#print axioms LinearMatroid.ReleaseGap.count
+#print axioms LinearMatroid.ReleaseGap.identity
+#print axioms LinearMatroid.ReleaseGap.refine
+#print axioms LinearMatroid.ReleaseGap.penalty
+#print axioms LinearMatroid.ReleaseGap.flip
+#print axioms LinearMatroid.ReleaseGap.advantage
+#print axioms LinearMatroid.ReleaseGap.transfer
+#print axioms LinearMatroid.ReleaseGap.amplify

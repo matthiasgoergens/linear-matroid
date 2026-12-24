@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Splitting a random minor](RELEASE_GAP.md).** Two endpoint rank
+defects bound the membership errors from splitting before a release,
+independently of the number of weight intervals. On a hypothetical
+hard sequence, even Karger filter decisions agree up to o(n) expected
+errors between the global and sliced computations.
+
 **[What every cheap split must preserve](HARD_SPLITS.md).** Failure
 of the conjecture would force a sequence of hard priors on which
 every cheap partition into local matroid problems with o(n) expected
