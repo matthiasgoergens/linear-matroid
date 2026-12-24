@@ -555,3 +555,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PartialStep.reject
 #print axioms LinearMatroid.PartialStep.cost
 #print axioms LinearMatroid.PartialStep.excess
+#print axioms LinearMatroid.Freeze.four
+#print axioms LinearMatroid.Freeze.count

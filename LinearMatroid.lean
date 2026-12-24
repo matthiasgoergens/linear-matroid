@@ -67,3 +67,4 @@ import LinearMatroid.SampleCut
 import LinearMatroid.HybridStair
 import LinearMatroid.PairFilter
 import LinearMatroid.PartialStep
+import LinearMatroid.Freeze

@@ -96,3 +96,6 @@ deterministic summation under their stated hypotheses. The partition
 theorem, duality, padding construction, reduction as a whole and randomised
 extension remain written arguments. The missing algorithmic step is
 finding the promised winners on two supplied bases with linear comparisons.
+
+[Random minors](RANDOM_MINOR.md) give a related guarantee for improving
+a candidate basis, with an explicit distinction from safe contraction.
