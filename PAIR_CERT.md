@@ -111,3 +111,62 @@ for arbitrary paired holes and proves the cover-size bound and hole
 test used in the reduction. [check_pair_cert.py](check_pair_cert.py)
 checks rank axioms and all sets of up to two additional true comparisons
 on small instances. The algorithmic bounds are mathematical arguments.
+
+## One list of representatives for every prefix
+
+The graph algorithm extends to arbitrary set families. In fact, before
+we even compare with the target, we can preserve the answer at **every**
+threshold using a single short list. The bound below is independent of
+the number and sizes of the sets.
+
+For a target with family H, make columns indexed by sets T of keys.
+The column for T is
+
+    C(T) = {v outside T : T ∪ {v} belongs to H}.
+
+Ignore empty columns. Write d for the maximum triangular length over
+the targets. For one target this is the greatest number of keys
+v₁,…,v_d with columns C₁,…,C_d such that v_i belongs to C_i but no
+earlier v_j belongs to C_i. The entire parameter is computable
+from unweighted data. It is bounded by the rank of any matrix
+with these nonzero positions over any field, by the triangular minor.
+
+**Algorithm.** For each target independently, take the cheapest key
+in the union of the remaining columns, append it to that target's
+list and discard every column containing it. Stop when none remain.
+In each round use one shared set minima call over all unfinished
+targets. The union, even of exponentially many columns, is just one
+unweighted set of keys per target.
+
+Each chosen key has a still-uncovered column witnessing its place
+in a triangular sequence. There are at most d rounds. More precisely
+the list consists of exactly the distinct column minima in increasing
+order, since a column is removed when its minimum is found. And the
+largest attainable number of distinct minima is exactly the triangular
+length. Put any witnessing sequence first in the given order to
+realise its minima. This is the same [separation test](PROJECTION_WIDTH.md)
+as for the union of projected greedy answers.
+
+**Replacement proof.** Start with any member A of H and any v in A
+outside the list. The column for A − v contains v. Its minimum is
+on the list, strictly cheaper than v and outside A − v. Replacing v
+by that minimum preserves membership in H. Repeat until the whole
+set lies on the list. No replacement increases any order statistic.
+In particular every cheap prefix containing an edge still contains
+an edge after restriction to representatives. Columns for subsequent
+steps can change, which is why the construction covers all columns.
+
+Given the ordered list, find its first prefix containing any member
+of H by free structural work. Its final key is the minimum possible
+maximum of a member of H. One comparison with the target now suffices.
+Handle an empty member or empty family separately. With n keys and
+m targets the cost is O((n+m)(1+d)) expected comparisons on every
+input by [set minima](THEORY.md#verification-and-sampling). Thus
+bounded triangular length gives an expected linear filter, including
+for higher certificate sizes. An unbounded matching already has
+unbounded triangular length, so the general pair case is still open.
+
+[EdgeMin.lean](LinearMatroid/EdgeMin.lean) proves triangular growth,
+preservation of the minimum of each covered column and replacement
+inside any downward-closed cheap set. [check_edge_min.py](check_edge_min.py)
+checks the distinct minima and every threshold on random families.

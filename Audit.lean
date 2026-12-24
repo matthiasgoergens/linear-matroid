@@ -949,3 +949,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PairCert.detect
 #print axioms LinearMatroid.PairCert.coverBound
 #print axioms LinearMatroid.PairCert.encode
+#print axioms LinearMatroid.EdgeMin.grow
+#print axioms LinearMatroid.EdgeMin.step
+#print axioms LinearMatroid.EdgeMin.replace
+#print axioms LinearMatroid.EdgeMin.compress

@@ -16,7 +16,9 @@ equivalent to the main question even with progress only in expectation.
 
 **[Two-comparison certificates](PAIR_CERT.md).** Finding them already
 encodes arbitrary graph threshold tests at rank six. Ordered targets
-or bounded triangular submatrices give linear bounds.
+or bounded triangular length give linear bounds. [Representative
+lists](PAIR_CERT.md#one-list-of-representatives-for-every-prefix)
+extend the latter to arbitrary set families.
 
 **[Finding every one-comparison certificate](REDIRECT.md).** Two batches
 of set extrema find all labels decidable by one additional true comparison
