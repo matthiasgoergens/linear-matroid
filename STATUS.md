@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Random release and sparse rows](FREE_ROWS.md).** It suffices to
+  choose a reference basis whose optimum after independent p-release
+  changes by O(p²n) exchanges at a sufficiently small constant scale.
+  A single sample solve exposes sparse rows after suspending few labels.
+  Finding such a basis on arbitrary two-basis inputs remains open.
 * **[Improving cuts](IMPROVING_CUTS.md).** Solve projected blocks of
   any reference basis independently. The number of mistakes is bounded
   by a maximum matching of crossing improvements. [Matrix completion](ORDERED_MATRIX.md)

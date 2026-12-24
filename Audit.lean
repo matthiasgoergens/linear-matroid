@@ -716,3 +716,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ImprovingCuts.lift
 #print axioms LinearMatroid.ImprovingCuts.fixed
 #print axioms LinearMatroid.ImprovingCuts.bridge
+#print axioms LinearMatroid.FreeRows.toggle
+#print axioms LinearMatroid.FreeRows.charge
+#print axioms LinearMatroid.FreeRows.column
