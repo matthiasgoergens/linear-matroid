@@ -789,3 +789,9 @@ open LinearMatroid
 #print axioms LinearMatroid.RunRepair.account
 #print axioms LinearMatroid.RunRepair.cost
 #print axioms LinearMatroid.RunRepair.noisy
+#print axioms LinearMatroid.TwoRanks.redWin
+#print axioms LinearMatroid.TwoRanks.noTie
+#print axioms LinearMatroid.TwoRanks.sameTag
+#print axioms LinearMatroid.TwoRanks.switch
+#print axioms LinearMatroid.TwoRanks.commute
+#print axioms LinearMatroid.TwoRanks.invariant

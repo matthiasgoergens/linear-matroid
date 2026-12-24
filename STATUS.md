@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Minimum of two ranks](TWO_RANKS.md).** Two unordered relaxed
+  optima plus disjoint selections suffice if their ranks have pointwise
+  minimum equal to the target rank. In particular two laminar families
+  covering the cyclic flats suffice, regardless of switching frequency.
+
 * **[Switching solvers](RUN_REPAIR.md).** Median repair costs linear
   comparisons times one plus the entropy of solver run lengths along
   the true prefix order. Random pilot prefixes give a noisy variant.
