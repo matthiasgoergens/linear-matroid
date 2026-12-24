@@ -182,3 +182,4 @@ import LinearMatroid.ExtremaPacking
 import LinearMatroid.HiddenExtrema
 import LinearMatroid.ShortCover
 import LinearMatroid.ChainBit
+import LinearMatroid.ChainClaims

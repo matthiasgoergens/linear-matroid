@@ -1103,3 +1103,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainBit.alternates
 #print axioms LinearMatroid.ChainBit.interval
 #print axioms LinearMatroid.ChainBit.depth
+#print axioms LinearMatroid.ChainClaims.histogram
+#print axioms LinearMatroid.ChainClaims.heavy
+#print axioms LinearMatroid.ChainClaims.budget
+#print axioms LinearMatroid.ChainClaims.settle
+#print axioms LinearMatroid.ChainClaims.shrink
