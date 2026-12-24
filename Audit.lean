@@ -1110,3 +1110,11 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainClaims.shrink
 #print axioms LinearMatroid.ChainClaims.skip
 #print axioms LinearMatroid.ChainClaims.skips
+#print axioms LinearMatroid.ReachMinor.boundary
+#print axioms LinearMatroid.ReachMinor.restrict
+#print axioms LinearMatroid.ReachMinor.branches
+#print axioms LinearMatroid.ReachMinor.shattered
+#print axioms LinearMatroid.PathClaims.through
+#print axioms LinearMatroid.PathClaims.window
+#print axioms LinearMatroid.PathClaims.last
+#print axioms LinearMatroid.PathClaims.via

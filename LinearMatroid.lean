@@ -183,3 +183,5 @@ import LinearMatroid.HiddenExtrema
 import LinearMatroid.ShortCover
 import LinearMatroid.ChainBit
 import LinearMatroid.ChainClaims
+import LinearMatroid.ReachMinor
+import LinearMatroid.PathClaims
