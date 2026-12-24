@@ -21,7 +21,7 @@ theorem vacuous {K : Worlds} {s : Tree} {n : Nat} (h : ¬ ∃ v, K v) :
     Can K (Exact s) n :=
   .leaf ⟨fun _ => false,fun v hv => (h ⟨v,hv⟩).elim⟩
 
-private theorem narrow {P K : Worlds} {goal : Target} {n : Nat}
+theorem narrow {P K : Worlds} {goal : Target} {n : Nat}
     (h : Can P goal n)
     (res : ∀ J L : Worlds, (∀ v, J v → L v) → goal L → goal J)
     (sub : ∀ v, K v → P v) : Can K goal n := by

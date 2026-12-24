@@ -523,3 +523,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalPivots.volume
 #print axioms LinearMatroid.LocalPivots.adaptive
 #print axioms LinearMatroid.LazyPivot.budget
+#print axioms LinearMatroid.Two.Descent.bounds
+#print axioms LinearMatroid.Two.Descent.descend
+#print axioms LinearMatroid.Two.Descent.quarter
+#print axioms LinearMatroid.Two.Descent.solve
