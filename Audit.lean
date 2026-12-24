@@ -1128,3 +1128,9 @@ open LinearMatroid
 #print axioms LinearMatroid.BandSweep.nearby
 #print axioms LinearMatroid.BandSweep.sweep
 #print axioms LinearMatroid.BandSweep.twoTests
+#print axioms LinearMatroid.PathHalving.Layers.forward
+#print axioms LinearMatroid.PathHalving.Layers.source
+#print axioms LinearMatroid.PathHalving.Layers.lift
+#print axioms LinearMatroid.PathHalving.bridgeValid
+#print axioms LinearMatroid.PathHalving.sampled
+#print axioms LinearMatroid.PathHalving.longPath

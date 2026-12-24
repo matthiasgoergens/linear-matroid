@@ -187,3 +187,4 @@ import LinearMatroid.ReachMinor
 import LinearMatroid.PathClaims
 import LinearMatroid.LocalSort
 import LinearMatroid.BandSweep
+import LinearMatroid.PathHalving
