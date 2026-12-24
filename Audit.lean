@@ -997,3 +997,10 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskPrices.progress
 #print axioms LinearMatroid.MaskPrices.width
 #print axioms LinearMatroid.MaskPrices.capped
+#print axioms LinearMatroid.CutDecay.budget
+#print axioms LinearMatroid.CutDecay.cover
+#print axioms LinearMatroid.CutDecay.permSum
+#print axioms LinearMatroid.CutDecay.twoCuts
+#print axioms LinearMatroid.CutDecay.diagonal
+#print axioms LinearMatroid.CutDecay.common
+#print axioms LinearMatroid.CutDecay.halve

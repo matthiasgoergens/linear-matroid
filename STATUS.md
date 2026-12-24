@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Halving cell connectivity](CUT_DECAY.md).** After a maximum cut,
+the maximum residual cut values after deletion and contraction sum
+to at most the original value, even maximising over which side to
+keep separately. A mask layer of budget s has a direct sum minor
+after removing O(s log(K+1)) cells by mixed deletions and contractions.
+
 **[Random mask prices](MASK_PRICES.md).** For arbitrary matroids
 the number of cells on which two bases have different counts is at
 most six times their combined mask slack. Solving only cells of size
