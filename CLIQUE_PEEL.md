@@ -138,3 +138,6 @@ queries meeting them all must have independence number at most r.
 availability and rank identities in `frontier` and `circuit`.
 [The checker](check_clique_peel.py) enumerates the initial conditional
 circuits and checks the charge and rank identities through every peel.
+
+[Mixing directions separately for each label](MIXED_PEEL.md) gives
+a sharper deterministic bound in terms of one-sided certificates.

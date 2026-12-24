@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Mixing directions label by label](MIXED_PEEL.md).** If L and W are
+the worst-case comparison certificate sizes for losing and winning,
+∑ min(L,W) comparisons suffice deterministically. A connected example
+has a linear mixed estimate and quadratic estimates in both separate
+directions.
+
 **[Connected neighbourhoods](SWAP_LINK.md).** The possible partners of
 each label form a connected graph if nonempty. Triangle-free instances
 reduce to disjoint pairs. A single decision costs at most the tree-depth

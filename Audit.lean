@@ -933,3 +933,11 @@ open LinearMatroid
 #print axioms LinearMatroid.SwapLink.matching
 #print axioms LinearMatroid.CliquePeel.frontier
 #print axioms LinearMatroid.CliquePeel.circuit
+#print axioms LinearMatroid.MixedPeel.minimal
+#print axioms LinearMatroid.MixedPeel.partner
+#print axioms LinearMatroid.MixedPeel.reject
+#print axioms LinearMatroid.MixedPeel.need
+#print axioms LinearMatroid.MixedPeel.charge
+#print axioms LinearMatroid.MixedPeel.independent
+#print axioms LinearMatroid.MixedPeel.retained
+#print axioms LinearMatroid.MixedPeel.persist

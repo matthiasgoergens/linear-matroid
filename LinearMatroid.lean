@@ -154,3 +154,4 @@ import LinearMatroid.LocalCut
 import LinearMatroid.WindowLoss
 import LinearMatroid.WindowGap
 import LinearMatroid.SwapLink
+import LinearMatroid.MixedPeel
