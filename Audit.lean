@@ -665,3 +665,10 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalSignal.drop
 #print axioms LinearMatroid.LocalSignal.reverse
 #print axioms LinearMatroid.LocalSignal.pair
+#print axioms LinearMatroid.HiddenPivot.same
+#print axioms LinearMatroid.HiddenPivot.cost
+#print axioms LinearMatroid.HiddenPivot.centre
+#print axioms LinearMatroid.HiddenPivot.square
+#print axioms LinearMatroid.HiddenPivot.rate
+#print axioms LinearMatroid.HiddenPivot.transcript
+#print axioms LinearMatroid.HiddenPivot.cover

@@ -105,3 +105,6 @@ bounds. The probability and greedy interpretations are written arguments.
 
 [Localising the comparison](LOCAL_SIGNAL.md) removes unrelated labels
 by charging the expected rank shortfall after outside winners are fixed.
+
+[An expensive pivot](HIDDEN_PIVOT.md) shows why the experiment needs
+to choose where to learn, even on a simple graph with two trees.
