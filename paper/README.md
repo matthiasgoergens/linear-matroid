@@ -1,12 +1,23 @@
-# Selection under Laminar Quotas in 35n Comparisons
+# Linear-Time Selection under Laminar Quotas
 
-[Read the anonymous manuscript](selection.pdf) or start with
-[the main LaTeX file](selection.tex). The proof is self-contained.
-The figure uses TikZ. References are included in the source.
+[Read the focused article](laminar.pdf) · [LaTeX entry point](laminar.tex)
 
+The first paper asks how to select under a hierarchy of quotas without
+sorting. The comparison theorem is the main result. The paper gives
+the tree implementation, five reductions and the online extension
+to destructive melds. The Sync Heap application uses the offline
+algorithm to evaluate every previously unobserved branch once.
+
+[The extended research draft](selection.pdf) includes the same proofs
+plus a section on quotient pairs and an outlook on alternating
+truncations. It is a working document, not a second submission.
+[Publication plan](PLAN.md)
+
+The two versions share the body of [selection.tex](selection.tex).
 Build from this directory with Tectonic (tested with 0.17.0).
 
 ~~~sh
+tectonic laminar.tex
 tectonic selection.tex
 ~~~
 
@@ -30,7 +41,7 @@ These tests exercise the Python prototype.
 
 ## Matroid structure
 
-[Section 8](structure.tex) characterises open heaps by Higgs lifts and
+[Section 8 of the extended draft](structure.tex) characterises open heaps by Higgs lifts and
 proves the block substitution theorem. [MELD.md](../MELD.md) maps the
 structural results to Lean. [QUOTIENTS.md](../QUOTIENTS.md) records
 extensions and open questions. [QuotaFrontier](../LinearMatroid/QuotaFrontier.lean)
@@ -38,7 +49,7 @@ checks the greedy step under abstract prefix-rank hypotheses.
 
 ## Online synchronisation
 
-[Section 9](meldsync.tex) extends the Sync Heap to destructive meld.
+[Section 8 of the article, Section 9 of the extended draft](meldsync.tex) extends the Sync Heap to destructive meld.
 [The implementation note](../MELD_SYNC.md) distinguishes the path and
 budget lemmas checked in Lean from the written amortisation proof.
 

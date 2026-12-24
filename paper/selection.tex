@@ -3,7 +3,13 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
 \usepackage{hyperref}
+\newif\iffocused
+\ifdefined\laminararticle\focusedtrue\fi
+\iffocused
+\hypersetup{hidelinks,hypertexnames=false,pdftitle={Linear-Time Selection under Laminar Quotas},pdfauthor={}}
+\else
 \hypersetup{hidelinks,hypertexnames=false,pdftitle={Selection under Laminar Quotas in 35n Comparisons},pdfauthor={}}
+\fi
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 
@@ -12,6 +18,9 @@
 \setlength{\emergencystretch}{1.2em}
 \raggedbottom
 \begin{document}
+\iffocused
+\input{laminar-title}
+\else
 \begin{titlepage}
 \vspace*{1.05in}
 \begin{center}
@@ -44,6 +53,7 @@ We also extend the online Sync Heap to destructive melds without
 increasing its asymptotic total time.
 \end{quotation}
 \end{titlepage}
+\fi
 
 \section{Introduction}
 Selecting the best $k$ candidates takes linearly many comparisons.
@@ -266,7 +276,12 @@ and~\ref{sec:account} show how to afford both the loss and the local sorts.
 \input{sample}
 \input{path}
 \input{accounting}
+\input{applications}
+\iffocused\else
+\input{structure}
+\fi
 \input{meldsync}
+\iffocused\else
 \clearpage
 \section{Outlook}
 Theorem~\ref{thm:blocks} charges for each block's two greedy bases once.
@@ -280,5 +295,6 @@ in reverse order. Can we recover the final partition in linear
 comparisons? A sampled rejection may now be undone. The proof of
 Lemma~\ref{lem:sampling} uses precisely the permanence of that decision.
 
+\fi
 \input{references}
 \end{document}

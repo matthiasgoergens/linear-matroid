@@ -1,0 +1,33 @@
+\begin{titlepage}
+\vspace*{1.05in}
+\begin{center}
+{\LARGE\bfseries Linear-Time Selection under Laminar Quotas\par}
+\end{center}
+\vspace{.35in}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quotation}\noindent
+Given a rooted tree with $n$ weighted leaves, select exactly $k$ leaves
+of maximum total weight. Each subtree may prescribe a minimum and a
+maximum number of selected leaves. We give a deterministic algorithm
+using at most $35n$ weight comparisons, independent of the height and
+branching of the tree. It takes linear time in the size of an explicit
+tree on a word RAM. With upper quotas alone and $k$ as large as
+possible, this finds a maximum-weight basis of a laminar matroid.
+
+A subtree passes its undecided leaves to its parent. We can discard
+the lightest leaves to enforce an upper quota and commit the heaviest
+to meet a lower quota, but a single undecided leaf may survive many
+such steps. We compress a path by evaluating it twice, with all
+incoming leaves first heavier and then lighter than the local leaves.
+Six batches reproduce its effect for every incoming order. Within
+sorted batches, regularly spaced representatives let us certify many
+final decisions by solving a smaller instance. The algorithm uses
+neither randomisation nor soft heaps.
+
+The same method extends the online Sync Heap to destructive meld.
+For $N$ operations including $d$ silent deletions of minima and $q$
+observations, the total time is $O(N+d\log(1+q))$. The key is to
+evaluate previously unobserved branches offline. Across the entire
+execution at most $2q$ paths require synchronisation.
+\end{quotation}
+\end{titlepage}
