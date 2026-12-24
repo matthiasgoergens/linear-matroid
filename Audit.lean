@@ -557,3 +557,4 @@ open LinearMatroid
 #print axioms LinearMatroid.PartialStep.excess
 #print axioms LinearMatroid.Freeze.four
 #print axioms LinearMatroid.Freeze.count
+#print axioms LinearMatroid.MatchedCut.bounds

@@ -199,3 +199,7 @@ and derivation from the paired rank condition above are written proofs.
 and samples through six pairs. [check_pair_filter.py](check_pair_filter.py)
 checks all binary unit triangular matrices of size four and all orders
 respecting the representative order.
+
+[When does a suitable pairing exist?](MATCHED_CUT.md) A unique perfect
+matching characterises the two-basis splits admitting a sample order
+that works for all outsider interleavings.
