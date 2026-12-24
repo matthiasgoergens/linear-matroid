@@ -1185,3 +1185,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainProbe.errors
 #print axioms LinearMatroid.ChainProbe.extreme
 #print axioms LinearMatroid.ChainProbe.matching
+#print axioms LinearMatroid.PrefixProbe.isolated
+#print axioms LinearMatroid.PrefixProbe.faithful
+#print axioms LinearMatroid.PrefixProbe.lost
+#print axioms LinearMatroid.PrefixProbe.beforeHit
+#print axioms LinearMatroid.PrefixProbe.step
+#print axioms LinearMatroid.PrefixProbe.tolerant
