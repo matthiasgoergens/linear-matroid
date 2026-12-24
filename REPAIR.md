@@ -16,7 +16,8 @@ Consequently a linear expected comparison algorithm producing a prediction
 with expected O(n / (log n (1 + log log n)²)) errors suffices for exact
 linear expected optimisation. Use fresh randomness in the repair. The
 prediction can be wrong on every run and need certify no individual label.
-Finding such a prediction in general remains open.
+With a fresh predictor on every minor, [constant error](PREDICT.md)
+already suffices. Finding such a predictor remains open.
 
 ## Sample just the predicted losers
 
@@ -98,8 +99,8 @@ also caps worst-case cost while preserving the expected bound by Markov.
 
 [Repair.lean](LinearMatroid/Repair.lean) proves both error
 inequalities for nested restrictions, exactness of the filtered restriction,
-and the expected
-survivor bound by explicitly summing biased coins for p = 1/(c+1).
+and the expected survivor bound by explicitly summing biased coins for
+p = 1/(c+1).
 It also proves the arithmetic induction step after clearing denominators.
 The dual recursion, connection to the set maxima algorithm and asymptotic
 analysis are written proofs. There is no RAM bound here.

@@ -23,6 +23,9 @@ O(n + (∑ λ) log k) expected comparisons even with adversarial interleaving.
 [Prediction repair](REPAIR.md) gives expected O(n + k log n (1 + log log n)²)
 comparisons given any basis missing k winners, without knowing k.
 
+[Constant-error prediction](PREDICT.md) suffices for a Las Vegas linear
+comparison bound if we can predict anew in each recursive call.
+
 ## Greedy facts used throughout
 
 For a strict order and L_x the elements lighter than x, the minimum basis B

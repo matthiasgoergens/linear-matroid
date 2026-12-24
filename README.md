@@ -4,6 +4,10 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Constant-error prediction suffices](PREDICT.md)** — a reduction for
+  arbitrary matroids, with [single-prediction repair](REPAIR.md) and a
+  [lower bound for fixed comparison rounds](BATCH_BARRIER.md).
+
 
 * **[Research status and next questions](STATUS.md)** — results, proof
   boundaries and progress on the named conjectures.

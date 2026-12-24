@@ -198,3 +198,34 @@ theorem finish (M : Rank α) (B S K : Mask α) (xs : List α) (full : ∀ x, x �
   simpa [LocalOrder.pick,eq,takeItem] using h
 end
 end LinearMatroid.Repair
+
+namespace LinearMatroid.Repair
+/-- Expected sizes, scaled by any common denominator. The first filter
+retains B plus u outsiders. Its sampled solve uses a dual sample of size
+t and a filtered dual problem of size v. The prediction has rank-many
+labels but need not be independent. -/
+theorem bootstrap (n b k s t u v : Nat) (orient : 2*b ≤ n)
+    (accuracy : 96*k ≤ n) (sample : 16*s + b ≤ n)
+    (dualSample : 3*t ≤ b+s) (outside : u ≤ 16*k)
+    (dualKeep : v ≤ 3*(s+k)) :
+    32*(t + v + (b+u)) ≤ 31*n := by
+  omega
+
+def shrink (n : Nat) : List Nat → Prop
+  | [] => True
+  | m::ms => 32*m ≤ 31*n ∧ shrink m ms
+
+/-- A bound for arbitrary finite truncations of the recursion tree.
+The frontier already includes the root in the first step. -/
+theorem geometric (levels : List Nat) (n : Nat)
+    (step : shrink n levels) :
+    n + levels.sum ≤ 32*n := by
+  induction levels generalizing n with
+  | nil => simp; omega
+  | cons m ms ih =>
+    rw [shrink] at step
+    have := ih m step.2
+    have := step.1
+    rw [List.sum_cons]
+    omega
+end LinearMatroid.Repair

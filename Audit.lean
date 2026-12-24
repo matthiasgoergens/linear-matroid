@@ -602,3 +602,5 @@ open LinearMatroid
 #print axioms LinearMatroid.Repair.charge
 #print axioms LinearMatroid.Repair.false_positives
 #print axioms LinearMatroid.Repair.finish
+#print axioms LinearMatroid.Repair.bootstrap
+#print axioms LinearMatroid.Repair.geometric
