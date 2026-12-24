@@ -127,3 +127,62 @@ flip search, lower bound and comparison accounting above are
 mathematical arguments. [check_local_cut.py](check_local_cut.py)
 checks all locally maximal cuts up to complement on random binary
 examples, including dual padding and exact completion.
+
+## After adaptive comparisons
+
+Suppose comparisons so far give a partial order. We may already have
+compared labels from different blocks. How much error is still inevitable
+if we stop here? Use **windows** in a possible increasing order.
+Each window consists of two consecutive lists A,B that can trade places,
+keeping their internal orders. Require disjoint windows. Unchanged
+stretches can be windows with B empty. All swaps can then be made
+simultaneously since the only changed comparisons are within windows.
+
+Let C denote the entire cheaper prefix before a window. Its contribution is
+
+    w(C,A,B) = r(C ∪ A) + r(C ∪ B) − r(C) − r(C ∪ A ∪ B).
+
+This is connectivity in the minor on the window after contracting C.
+Let W be the largest total contribution of any such sequence of windows.
+
+**Transcript bound.** Any fixed-size prediction of d labels has at
+least W/2 misses on some completion. The same holds in expectation
+for a random prediction based only on this transcript. To see it,
+pair a maximising completion with the one reversing all its windows.
+Across the two inputs, the optimum takes r(C ∪ A) − r(C) labels
+from A when A goes first and r(C ∪ B) − r(C) from B when B goes
+first. The prediction can cover at most its size in this window
+among these two disjoint demands. Sum and subtract d. The increments
+r(C ∪ A ∪ B) − r(C) telescope to d, leaving W misses across the
+two inputs. The two inputs are fixed independently of the prediction.
+[WindowLoss.lean](LinearMatroid/WindowLoss.lean) proves this inequality
+for arbitrary lists of window pairs, including the rank submodularity
+step. Being consistent with the transcript is a premise of the application.
+
+W is computable for free in our model. Use longest paths from the
+empty ideal to E in the following acyclic graph of down-closed sets.
+From C, add nonempty A ∪ B disjoint from C at the indicated cost
+when C ∪ A, C ∪ B and C ∪ A ∪ B are ideals and A,B are disjoint.
+These conditions permit both orders by taking linear extensions
+inside A and B. Conversely every reversible window gives such an edge.
+
+In particular W decreases weakly as we learn comparisons, and W = 0
+exactly when the answer is forced. Indeed, linear extensions are
+connected by adjacent incomparable swaps (bubble each desired next
+element to the front of the remaining list). Any swap changing the
+answer is a positive window of two singletons. A positive total in
+turn gives two different answers by the bound.
+
+For example, take m parallel pairs in direct sum, with both members
+of each pair known cheaper than all members of the next. A single
+reversible window gains at most one. The sum gains m. In the opposite
+direction, impose only a_i < b_j for all distinct indices i,j on
+pairs {a_i,b_i}. Every label is undecided, yet at most one b_i can
+win, since two reversals would form a cycle. Here W = 1. Each
+positive window has to put some a_i and b_i on opposite sides,
+and the cross inequalities forbid splitting two such pairs either
+in one reversible window or in separate windows.
+
+This is a bound on stopping at a given transcript. An adaptive
+algorithm can continue comparing. A comparison lower bound would
+also have to control how quickly the algorithm can reduce uncertainty.

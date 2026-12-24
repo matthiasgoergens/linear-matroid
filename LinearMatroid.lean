@@ -151,3 +151,4 @@ import LinearMatroid.ExtremaShadow
 import LinearMatroid.CrossContext
 import LinearMatroid.ContextMenu
 import LinearMatroid.LocalCut
+import LinearMatroid.WindowLoss

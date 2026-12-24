@@ -920,3 +920,5 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalCut.misses
 #print axioms LinearMatroid.LocalCut.orientation
 #print axioms LinearMatroid.LocalCut.choose
+#print axioms LinearMatroid.WindowLoss.lower
+#print axioms LinearMatroid.WindowLoss.equal_size
