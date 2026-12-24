@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Laminar relaxation](LAMINAR_SCREEN.md).** Rank quotas on a chain
+  give the exact maximum number of real winners in any target set
+  consistent with the relaxed answer. Bounded nullity of that answer
+  suffices for exact expected linear repair despite linear membership error.
+
 * **[Overlap of random projections](RELEASE_OVERLAP.md).** One sample
   solve and one batch of nominations expose many certified winners
   when independent projections overlap little. Nested filtering pays

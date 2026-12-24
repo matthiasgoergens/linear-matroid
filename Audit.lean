@@ -766,3 +766,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseOverlap.young
 #print axioms LinearMatroid.ReleaseOverlap.pool
 #print axioms LinearMatroid.TransversalNomination.nested
+#print axioms LinearMatroid.LaminarScreen.increment
+#print axioms LinearMatroid.LaminarScreen.bound
+#print axioms LinearMatroid.LaminarScreen.screen
+#print axioms LinearMatroid.LaminarScreen.deficit
