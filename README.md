@@ -4,6 +4,9 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[A sorting lower bound for fixed laminar projections](BRANCH_BARRIER.md)**
+  — binary examples requiring Ω(n log n) comparisons to determine the
+  individual projected answers, even with comparison sharing.
 * **[Largest safe nested quotas](CIRCUIT_QUOTA.md)** — an exact circuit
   test and shortest path algorithm for arbitrary ordered batches.
 * **[Lifting paired minors](PAIR_TOWER.md)** — two nested quota problems

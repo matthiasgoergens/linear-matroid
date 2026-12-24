@@ -14,6 +14,10 @@ zero and the size of the corresponding batch. The nested problem
 imposes |I ∩ Fᵢ| ≤ qᵢ. Normalisation loses nothing since we can use
 the actual nested ranks of the Fᵢ as quotas.
 
+[The branching obstruction](BRANCH_BARRIER.md) gives a lower bound
+even for many laminar projections with shared comparisons when the
+family is fixed before the weights are seen.
+
 ## A circuit gives both a constraint and a counterexample
 
 For every circuit C, let j be the last batch it meets. Impose

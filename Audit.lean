@@ -856,3 +856,11 @@ open LinearMatroid
 #print axioms LinearMatroid.CircuitQuota.greatest
 #print axioms LinearMatroid.CircuitQuota.obstruction
 #print axioms LinearMatroid.CircuitQuota.truncatedConnectivity
+#print axioms LinearMatroid.BranchBarrier.children
+#print axioms LinearMatroid.BranchBarrier.diminish
+#print axioms LinearMatroid.BranchBarrier.span
+#print axioms LinearMatroid.BranchBarrier.flat
+#print axioms LinearMatroid.BranchBarrier.privateInside
+#print axioms LinearMatroid.BranchBarrier.hasLeft
+#print axioms LinearMatroid.BranchBarrier.block
+#print axioms LinearMatroid.BranchBarrier.barrier

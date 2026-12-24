@@ -14,6 +14,13 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Sorting lower bound for fixed laminar projections](BRANCH_BARRIER.md).**
+On binary examples every safe laminar quotient on either side has
+rank O(n^(2/3)). Determining a fixed family's individual answers
+covering Ω(n) labels in expectation costs Ω(n log n) comparisons
+even on uniform orders and with comparison sharing. Adaptive choice
+of projections and computing only the union remain outside this bound.
+
 **[Largest safe nested quotas](CIRCUIT_QUOTA.md).** A shortest path
 calculation optimises all quotas simultaneously for any prescribed
 batches. This extends paired lifting to slices containing Dₜ₋₁ when
