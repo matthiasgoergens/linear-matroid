@@ -618,3 +618,9 @@ open LinearMatroid
 #print axioms LinearMatroid.Noisy.bootstrap
 #print axioms LinearMatroid.Noisy.delete_cost
 #print axioms LinearMatroid.Noisy.basis
+#print axioms LinearMatroid.FlatPrefix.lift
+#print axioms LinearMatroid.FlatPrefix.density
+#print axioms LinearMatroid.FlatPrefix.large
+#print axioms LinearMatroid.FlatPrefix.retain
+#print axioms LinearMatroid.FlatPrefix.packing
+#print axioms LinearMatroid.FlatPrefix.flat

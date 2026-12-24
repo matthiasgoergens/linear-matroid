@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Nearly equal prefix ranks](FLAT_PREFIX.md).** It suffices to solve
+  [noisy partial prediction](NOISY.md) on two bases when every weight
+  prefix has rank within εn of half its size, for any fixed ε > 0.
+
+
 * **[Constant-error prediction](PREDICT.md)** and **[suspended nominations](NOMINATION.md)**
   each suffice for the general linear bound. The second allows a basis
   with many mistakes if enough rows have few cheaper replacements.

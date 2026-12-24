@@ -116,3 +116,6 @@ directly, so the accumulated bound requires no formal duality assumption.
 It also proves the restoration error bound, score recurrence, trimming
 arithmetic and revised three-child budget. Padding, expected-cost
 composition and the application to set minima are written arguments.
+
+[Prefix reduction](FLAT_PREFIX.md) shows it suffices to solve this
+prediction problem under a strong order promise on two supplied bases.

@@ -99,3 +99,7 @@ finding the promised winners on two supplied bases with linear comparisons.
 
 [Random minors](RANDOM_MINOR.md) give a related guarantee for improving
 a candidate basis, with an explicit distinction from safe contraction.
+
+[Nearly equal prefix ranks](FLAT_PREFIX.md) further reduces this task
+to inputs where every cheap prefix has rank within an arbitrarily
+small constant times the ground size of half its cardinality.
