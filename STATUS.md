@@ -36,7 +36,8 @@ does not by itself prove that every oracle access was charged.
   [Seed sets](SEED_ORDER.md) characterise when the two predictions
   can be distinguished. [Sampling](DUEL_SAMPLE.md) gives a deterministic
   O(√(d log(ed))) comparison test at fixed error radius and distance d
-  between centres, for arbitrary matroids.
+  between centres, for arbitrary matroids. [Randomised trials](DUEL_RACE.md)
+  reduce this to O(√d) expected comparisons on every input.
 
 * **[Rare comparisons and short lists](RARE_SCALE.md).** A comparison
   can move many membership probabilities even when every adaptive

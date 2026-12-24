@@ -125,3 +125,6 @@ repair then suffices. We still need a way to generate a useful list.
 direction of the coloop identity needed here, the useful-row lower
 bound and the one-step potential inequality. The sampling, union bound,
 selection and comparison accounting above are mathematical proofs.
+
+[Choosing the cheap outsiders first](DUEL_RACE.md) reduces the expected
+comparison bound at fixed radius to O(√d) with certified retries.

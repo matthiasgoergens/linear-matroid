@@ -694,3 +694,5 @@ open LinearMatroid
 #print axioms LinearMatroid.DuelSample.strip
 #print axioms LinearMatroid.DuelSample.many
 #print axioms LinearMatroid.DuelSample.decay
+#print axioms LinearMatroid.DuelRace.certificate
+#print axioms LinearMatroid.DuelRace.count
