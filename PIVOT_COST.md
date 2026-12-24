@@ -105,3 +105,82 @@ Substitution gives the claimed lower bound, even with 2 in place of
 needed. For one block this gives a worst-input Ω(q log q) expected
 cost whenever the score guarantee and sublinear preparation hold
 on every input.
+
+## Connected examples with cross-block pivots
+
+The same asymptotic obstruction holds for **connected laminar
+matroids even under the [nearly equal prefix rank promise](FLAT_PREFIX.md)**.
+Pivots can now pair labels from different blocks. Here is a more
+general reason the two sorted lists survive.
+
+Suppose a block consists of clones (every permutation within it
+preserves the matroid), and its counts in all bases range over an
+interval of width w. Every prefix of pivots changes the initial basis
+by substituting all its incoming outsiders for its outgoing rows.
+This is a basis by lifting from the planned minor. Thus the cumulative
+numbers of incoming and outgoing labels in the block differ by at
+most w, at **every** time.
+
+Cut the block at any weight threshold. Let k be the smaller of the
+number of expensive rows and cheap outsiders. Let u rows and v
+outsiders in this block belong to the cover. If l rows leave the
+block, the first
+
+    max(0, min(k,l) − u − v − w)
+
+uncovered outgoing rows occur in descending weight order. Indeed,
+at the i-th such removal (one based), at most i+u rows have left
+and at most i+u+w outsiders have entered, including this pivot.
+Before the last of the displayed positions there must still be
+an uncovered expensive row and an uncovered cheap outsider afterwards.
+Both are in the test rectangle. All other remaining rows of the
+outgoing block are in Y by swapping them with the outgoing row,
+and all remaining outsiders of that block are in Z by exchanging
+within the block. Thus separation is impossible. Reciprocity orders
+this row against all subsequent uncovered rows **even if the incoming
+endpoint is covered**. The arithmetic is checked by
+`PivotCost.drift`.
+
+Interchanging incoming and outgoing gives the ascending list of
+uncovered outsiders, with l now counting incoming labels. Here Z
+contains the other outsiders by symmetry with the incoming label,
+and Y contains the rows by within-block exchange. These arguments
+work because permutations of still active clones fix all earlier
+contractions and deletions.
+
+### One unit of shared capacity
+
+Take h blocks of size 2r, q = hr, r ≥ 2. Give one block capacity
+r+1, all others capacity r, and the root capacity q. This admits two
+disjoint bases by halving every block. A set filling all block
+capacities is a circuit since deleting any label makes it independent.
+Any two labels can occur together in such a circuit, proving
+connectedness. Each basis leaves exactly one unit unused among the
+block capacities, hence w = 1.
+
+Put the blocks in fixed consecutive weight ranges with independent
+uniform orders inside. Every prefix P satisfies
+
+    0 ≤ 2 rank(P) − |P| ≤ r + 2.
+
+Indeed full blocks contribute at most two excess units in total
+and the partial block contributes at most r plus any extra capacity
+allowance, counted only once. Root truncation only lowers the upper
+bound. Taking h ≥ 1/ε suffices for the promise with N = 2q.
+
+Use the midpoint cut of each block and write lᵢ for outgoing counts.
+The incoming counts differ by at most one, so both sorted lists
+have length at least max(0, min(kᵢ,lᵢ) − cᵢ − 2). The lists can
+occupy different positions. Allowing two subsets of pivot positions
+costs 2q bits in the preceding leaf argument, giving
+
+    2 log r · (E ∑ᵢ min(kᵢ,lᵢ) − E c − 2h) ≤ E D + (2 + 2 log e) q.
+
+The early commitment calculation still applies. The row count in
+each block differs from r by at most one, so the conditional mean
+estimate for expensive rows changes by at most 1/2 and taking the
+minimum with cheap outsiders costs at most another one. Also
+lᵢ ≤ r+1, costing at most another 1/2 in the half-length bound.
+All extra losses total O(h). For fixed h and growing r we recover
+the same Ω(q log q) conclusion. This rules out relying on connected
+components and the prefix promise alone to rescue early commitment.

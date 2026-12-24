@@ -37,7 +37,8 @@ does not by itself prove that every oracle access was charged.
   All steps can be tested with one batch of set extrema.
   [Committing to the reference too early](PIVOT_COST.md) forces
   Ω(n log n) comparisons for positive linear plan score even on
-  a uniform matroid.
+  a uniform matroid, and even on connected laminar examples with
+  nearly equal prefix ranks.
 * **[Shuffle cuts](SHUFFLE_CUT.md).** One auxiliary optimum splits
   every interleaving of the same two colour orders into independent
   minors. An auxiliary basis missing k winners costs at most 2k

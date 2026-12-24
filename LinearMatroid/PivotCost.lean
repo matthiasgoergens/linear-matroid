@@ -111,4 +111,22 @@ theorem forced (hit : Pair → Bool) {k l c t : Nat} {ps : List Pair}
   · simp only [List.length_take]; omega
   · exact sorted (t := t) (erase hit h) (by omega) (by omega) (by omega)
 
+/-- Cross-block pivots. Count from either side of a block. At the
+i-th uncovered removal (zero based), a and b are cumulative removals
+including the current pivot on this side and the opposite side.
+The two counts may differ by w. If no reciprocal order is imposed,
+the separation rectangle requires one side to have run out of bad
+labels. The opposite endpoint need not be uncovered. -/
+theorem drift {k l u v w : Nat} (before : Nat → Nat → Prop)
+    (step : ∀ i j, i < j → j + u < l →
+      ∃ a b : Nat, a ≤ i + 1 + u ∧ b ≤ a + w ∧
+        (before i j ∨ k ≤ i + 1 + u ∨ k ≤ b + v))
+    (i j : Nat) (h : i < j) (hj : j < min k l - (u + v + w)) :
+    before i j := by
+  obtain ⟨a,b,ha,hb,test⟩ := step i j h (by omega)
+  rcases test with done | _ | _
+  · exact done
+  · omega
+  · omega
+
 end LinearMatroid.PivotCost
