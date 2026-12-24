@@ -593,3 +593,6 @@ open LinearMatroid
 #print axioms LinearMatroid.SwapComponents.factor_iff
 #print axioms LinearMatroid.SwapComponents.finest
 #print axioms LinearMatroid.SwapComponents.closed_iff_modular
+#print axioms LinearMatroid.ProjectionLift.gain_exact
+#print axioms LinearMatroid.ProjectionLift.lift
+#print axioms LinearMatroid.ProjectionLift.reject

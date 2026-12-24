@@ -201,3 +201,6 @@ a characterisation of the class it covers.
 
 [Partial two-basis reduction](PARTIAL_STEP.md) shows that certifying a
 constant fraction of the winners on two supplied bases also suffices.
+
+[Provisional projections](PROJECTION.md) give a rank-only lifting test
+for rejection certificates, inspired by the deterministic MST algorithm.

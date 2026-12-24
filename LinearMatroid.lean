@@ -80,3 +80,4 @@ import LinearMatroid.SwapComponents
 import LinearMatroid.SwapQueries
 import LinearMatroid.SwapFactors
 import LinearMatroid.SwapSeparator
+import LinearMatroid.ProjectionLift
