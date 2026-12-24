@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Agreement on adaptive batches of extrema](EXTREMA_PACKING.md).**
+A hard prior would hide linearly many disagreements while keeping
+each fixed bounded-round test of set minima and maxima exponentially
+likely to agree. A binary example limits single-query tests.
+
 **[Adaptive partner lists](ADAPTIVE_PACKING.md).** One coupling on
 a hard prior must hide linearly many exchanges from every tester
 using linear expected comparisons, even with exponentially long

@@ -1085,3 +1085,8 @@ open LinearMatroid
 #print axioms LinearMatroid.AdaptivePacking.missPow
 #print axioms LinearMatroid.AdaptivePacking.charge
 #print axioms LinearMatroid.AdaptivePacking.bound
+#print axioms LinearMatroid.ExtremaPacking.heights
+#print axioms LinearMatroid.ExtremaPacking.least
+#print axioms LinearMatroid.ExtremaPacking.support
+#print axioms LinearMatroid.ExtremaPacking.stable
+#print axioms LinearMatroid.ExtremaPacking.source

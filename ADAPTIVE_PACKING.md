@@ -1,5 +1,8 @@
 # Guessing exchange partners after adaptive comparisons
 
+**Update.** [Extrema packing](EXTREMA_PACKING.md) handles whole
+stars of inequalities and bounded rounds of set-minimum tests.
+
 [Exchange packing](EXCHANGE_PACKING.md) hides many disagreements
 from every fixed low-entropy graph. It also works after any one
 preparation chosen in advance. Here **one coupling resists all
