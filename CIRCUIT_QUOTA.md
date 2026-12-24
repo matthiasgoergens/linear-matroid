@@ -100,17 +100,45 @@ the original ground set. For larger t the witnesses need only occur
 inside their respective slices. They need not be independent of one
 another across slices.
 
-## What is still missing?
+## Even high connectivity does not guarantee a large quotient
 
 One nested quotient can be arbitrarily weak. In Dₛ, consider the very
 last nonempty batch. A pair ending there forces qₖ ≤ 1 by (1) at
 i = 0. The same holds in the dual. Splitting into components solves
-this example with s comparisons. We need to understand when to split
-and when to use a large quotient.
+this example with s comparisons.
+
+Here is a stronger obstruction. For s ≥ 3 and k ≥ 1 take s disjoint
+blocks of 2k labels. Give each block upper quota k and the root upper
+quota (s−1)k. This is a laminar matroid on 2sk labels. It satisfies
+
+    λ(X) = r(X) + r(E ∖ X) − r(E) ≥ min(k, |X|, |E ∖ X|).
+
+Indeed, before applying the root quota the two ranks sum to at least
+sk. If neither rank reaches the root quota we are done. Otherwise λ
+is the other rank, which is at least the minimum of k and the size
+of that side.
+
+Every label belongs to a circuit of size k+1 within its block. Every
+label also belongs to a cocircuit of size 3k+1. Take its whole block
+together with k+1 labels of another block. The complement has rank
+(s−1)k−1 and adding any missing label raises rank, so it is a
+hyperplane. Apply (1) at i = 0 to a circuit through a label in the
+last batch. **No choice of batches** can certify more than k primal
+winners or 3k dual winners by a single universally safe nested
+quotient in each direction. This includes arbitrary initial loops
+in the quotient by placing them in a zero-quota first batch.
+
+Taking s = k tending to infinity gives growing connectivity and
+at most a 2/k fraction certified together. Yet a single branching
+laminar solve is exact. Simply take the cheapest k of each block
+and the cheapest (s−1)k of their union. The obstruction concerns
+universally safe nested quotients, leaving adaptive projections and
+other uses of the answers open.
 
 [Lean](LinearMatroid/CircuitQuota.lean) checks the equivalence between
 (1) and safety expressed by (2) and circuit containment, and proves
-greatest feasible potentials from shortest distances. The rank
+greatest feasible potentials from shortest distances. It also checks
+the last-layer obstruction and the connectivity arithmetic. The rank
 interpretation, slice argument and graph construction are written
 proofs. [Python](circuit_quota.py) implements the optimiser.
 Run `python3 -B check_circuit_quota.py` to compare with exhaustive

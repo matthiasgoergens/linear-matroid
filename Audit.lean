@@ -854,3 +854,5 @@ open LinearMatroid
 #print axioms LinearMatroid.CircuitQuota.criterion
 #print axioms LinearMatroid.CircuitQuota.pathBound
 #print axioms LinearMatroid.CircuitQuota.greatest
+#print axioms LinearMatroid.CircuitQuota.obstruction
+#print axioms LinearMatroid.CircuitQuota.truncatedConnectivity

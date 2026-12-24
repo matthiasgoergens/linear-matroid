@@ -117,3 +117,44 @@ theorem greatest {edge : Nat → Nat → Nat → Prop} {dist : Nat → Nat}
     simpa [z] using pathBound h (reach j)
 
 end LinearMatroid.CircuitQuota
+
+namespace LinearMatroid.CircuitQuota
+open Classical
+noncomputable section
+variable {α : Type}
+
+/-- A small circuit at the final layer bounds every universally safe quota. -/
+theorem obstruction {layer : α → Nat} {q : Nat → Nat} {E : List α}
+    {circuit : Mask α → Prop} (all : ∀ x, x ∈ E)
+    (inc : ∀ i j, i ≤ j → q i ≤ q j) (zero : q 0 = 0)
+    (h : safe layer q E circuit) {x : α} (last : ∀ y, layer y ≤ layer x)
+    {C : Mask α} (hc : circuit C) (cx : C x) :
+    q (layer x) < sizeOfMask C E := by
+  have a : Sub (band layer C 0 (layer x)) C := fun _ e => e.1
+  have b := mono a E
+  by_cases pos : 0 < layer x
+  · have t := (criterion layer q E all inc circuit).mp h C hc x cx (fun y _ => last y) 0 pos
+    omega
+  · have p : 0 < sizeOfMask C E := by
+      have m := all x
+      clear h all b
+      induction E with
+      | nil => simp at m
+      | cons y ys ih =>
+        unfold sizeOfMask at *
+        rw [tally]
+        split
+        · omega
+        · rename_i n
+          rw [Nat.zero_add]
+          exact ih ((List.mem_cons.mp m).resolve_left (fun e => n (e ▸ cx)))
+    have : layer x = 0 := by omega
+    rw [this,zero]
+    exact p
+
+theorem truncatedConnectivity {a b r k x y : Nat}
+    (sum : r+k ≤ a+b) (cap : k ≤ r) (left : min k x ≤ a) (right : min k y ≤ b) :
+    r + min (min k x) y ≤ min a r + min b r := by omega
+
+end
+end LinearMatroid.CircuitQuota
