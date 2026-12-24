@@ -1,5 +1,8 @@
 # Halving the interaction between cells
 
+**Update.** [Gaussian comparison](GAUSSIAN_CUT.md) strengthens the
+harmonic estimate on initial connectivity for many masks.
+
 Partition a matroid into cells. Only unions of cells are allowed as
 cuts. Write K for the maximum of r(R)+r(T)−r(E) over complementary
 sides R,T. It measures the [price of ignoring interleaving](LOCAL_CUT.md).

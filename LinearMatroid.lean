@@ -169,3 +169,4 @@ import LinearMatroid.SquareRepair
 import LinearMatroid.HardSplits
 import LinearMatroid.ReleaseGap
 import LinearMatroid.ReleaseContext
+import LinearMatroid.GaussianCut

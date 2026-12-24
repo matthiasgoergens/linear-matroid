@@ -1036,3 +1036,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseContext.uniformLoss
 #print axioms LinearMatroid.ReleaseContext.combine
 #print axioms LinearMatroid.ReleaseContext.budget
+#print axioms LinearMatroid.GaussianCut.lattice
+#print axioms LinearMatroid.GaussianCut.compare

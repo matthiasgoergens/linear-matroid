@@ -1,5 +1,8 @@
 # Random priorities and a constant bound over the reals
 
+**Update.** [Gaussian comparison](GAUSSIAN_CUT.md) gives a square-root
+logarithmic factor for arbitrary matroids using local cut prediction.
+
 Keep the [mask layers notation](MASK_LAYERS.md). Each of k masks
 Aᵢ is a guess that the unknown optimum basis G fills it to rank.
 F is their total slack. Ordering labels by decreasing number of

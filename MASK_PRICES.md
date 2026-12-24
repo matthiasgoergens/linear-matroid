@@ -1,5 +1,9 @@
 # Random mask prices bound how many cells can disagree
 
+**Update.** [Gaussian prices](GAUSSIAN_CUT.md#unequal-masks-and-unequal-slacks)
+also bound the sum of absolute count changes using the slack and
+connectivity of each mask.
+
 Fix any matroid and any family of masks Aᵢ. Two labels belong to
 the same cell when they have identical membership bits. Write
 

@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Gaussian mask prices](GAUSSIAN_CUT.md).** For arbitrary matroids,
+the cost of splitting an equal-count layer into cells falls from a
+logarithmic factor to O(√log k) for k masks. A minimum signature
+distance of order log k gives a constant factor.
+
 **[One cut predicts every release](RELEASE_CONTEXT.md).** A single random
 cut gives a direct sum with expected worst release error at most 8K.
 The sufficient mean cut cost fraction is now any fixed κ < 1/324.
