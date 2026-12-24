@@ -985,3 +985,13 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskRefine.mono
 #print axioms LinearMatroid.MaskRefine.sep
 #print axioms LinearMatroid.MaskRefine.transport
+#print axioms LinearMatroid.MaskPrices.rise
+#print axioms LinearMatroid.MaskPrices.transfer
+#print axioms LinearMatroid.MaskPrices.calibrate
+#print axioms LinearMatroid.MaskPrices.endpoint
+#print axioms LinearMatroid.MaskPrices.sumLe
+#print axioms LinearMatroid.MaskPrices.replace
+#print axioms LinearMatroid.MaskPrices.combine
+#print axioms LinearMatroid.MaskPrices.exactCell
+#print axioms LinearMatroid.MaskPrices.partialBound
+#print axioms LinearMatroid.MaskPrices.progress

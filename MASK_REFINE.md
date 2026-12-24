@@ -38,6 +38,9 @@ most n/96 on every rank-at-most-half instance, spending expected O(n)
 comparisons. Use fresh priority coins and [prediction repair](PREDICT.md).
 We do not know how to supply such masks in general.
 
+For a bound independent of k on arbitrary matroids when predicting
+only small cells, see [random mask prices](MASK_PRICES.md).
+
 ## The accounting inside layers
 
 For masks on a matroid of rank r in which every label has exactly j
