@@ -47,25 +47,28 @@ def batches(t):
 
 
 class Local(Solver):
-    def solve(self, t, g=None, sign=1):
+    def solve(self, t, g=None, sign=1, *, recurse=False):
         assert t.live == 0
-        if g is None:
-            g = max(1, t.n.bit_length())
-        assert g > 0
+        h = batches(t)
+        width = max(1, t.n // (16*h)) if g is None else g
+        if width < 1 or (recurse and (g is None or g < 16)):
+            raise ValueError("recursive samples require a fixed group size >= 16")
         if 2*t.rejects < t.n:
-            return set(t.labels()) - self.solve(reverse(t), g, -sign)
+            return set(t.labels()) - self.solve(reverse(t), g, -sign, recurse=recurse)
 
         def rank(u):
             order = sorted(u.labels(), key=cmp_to_key(lambda x, y: sign*self.compare(x, y)))
             return dict(zip(order, range(len(order)))).__getitem__
 
-        h = batches(t)
-        if t.n < 16*g*h:
+        if t.n < 16*width*h:
             return set(evaluate(t, rank(t))[2])
         self.passes += 1
         cert = {}
-        small = sample(t, g, cmp_to_key(lambda x, y: sign*self.compare(x, y)), cert)
-        rejected = evaluate(small, rank(small))[0]
+        small = sample(t, width, cmp_to_key(lambda x, y: sign*self.compare(x, y)), cert)
+        if recurse:
+            rejected = set(cert) - self.solve(small, g, sign, recurse=True)
+        else:
+            rejected = evaluate(small, rank(small))[0]
         marked = {x for y in rejected for x in cert[y]}
-        assert g*small.n <= t.n + g*h and 8*len(marked) >= t.n
-        return self.solve(prune(t, marked), g, sign)
+        assert width*small.n <= t.n + width*h and 8*len(marked) >= t.n
+        return self.solve(prune(t, marked), g, sign, recurse=recurse)

@@ -78,3 +78,28 @@ theorem rounding (k n g : Nat) (pos : 0 < g) :
   omega
 
 end LinearMatroid.LocalPivots
+
+namespace LinearMatroid.LocalPivots
+
+/-- At most 33 representatives per batch on average, even as the
+problem shrinks. -/
+theorem adaptive {m h reps : Nat} (hh : 0 < h) (hm : 16*h ≤ m)
+    (sample : let g := m/(16*h); g*reps ≤ m + g*h) :
+    let g := m/(16*h)
+    1 ≤ g ∧ 16*(g*h) ≤ m ∧ reps ≤ 33*h := by
+  let g := m/(16*h)
+  change g*reps ≤ m + g*h at sample
+  have a : 1 ≤ g := (Nat.le_div_iff_mul_le (by omega : 0 < 16*h)).mpr (by omega)
+  have b : 16*(g*h) ≤ m := by
+    rw [Nat.mul_left_comm]
+    exact Nat.div_mul_le_self m (16*h)
+  have c : m < 16*(g*h) + 16*h := by
+    have z := (rounding m 0 (16*h) (by omega)).2.1
+    rw [Nat.mul_assoc 16, Nat.mul_comm h] at z
+    exact z
+  have d := Nat.mul_le_mul_right h a
+  refine ⟨a,b,Nat.le_of_mul_le_mul_left ?_ a⟩
+  rw [Nat.mul_left_comm g]
+  omega
+
+end LinearMatroid.LocalPivots

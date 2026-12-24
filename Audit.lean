@@ -521,3 +521,4 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalPivots.scale
 #print axioms LinearMatroid.LocalPivots.propagate
 #print axioms LinearMatroid.LocalPivots.volume
+#print axioms LinearMatroid.LocalPivots.adaptive

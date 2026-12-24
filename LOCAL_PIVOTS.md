@@ -111,16 +111,39 @@ The final sort sees fewer than 16gh labels. This proves the bound.
 For the last row the combined child population is at most
 (7/8 + 17/1600)m. With direct sorting below 1600h, **each** terminal
 problem costs O(size log(h+1)), so this variant immediately gives
-linearity for bounded h. The implementation uses sorting, even for
-g = 100. The thin-batch staircase has h proportional to n and falls
-straight into the final sort. Handling it by this method alone remains
-open.
+linearity for bounded h. Use `Local(weights).solve(t, 100, recurse=True)`
+for this version.
+
+## A better schedule when the batch count is known
+
+The default implementation adapts g as m decreases. Sort the residue
+once m < 16h. Otherwise use g = floor(m/(16h)). The same pass still
+marks at least m/8 items. Since g ≥ 1,
+
+    m < 16(g+1)h ≤ 32gh,
+
+so the sample has fewer than 33h items. A constant number of pivots
+per batch **on average** suffices, even when the batch sizes differ
+arbitrarily. We sort at most O(h log(2+n/h)) representatives in total,
+counting repetitions. The comparison bound is
+
+    O(n + h log(h+1) log(2+n/h)).
+
+In particular this is linear for h = O(n/(log n log log n)).
+To see it directly, put x = n/h and L = log(h+1). When x ≥ L²,
+L log(2+x) = O(x) since log(2+x) = O(√x). Otherwise log(2+x)
+is O(log(2+L)). Thus the bound is also
+
+    O(n + h log(h+1) log(2+log(h+1))).
+
+The thin-batch staircase has h proportional to n and falls straight
+into the final sort. Handling it by this method alone remains open.
 
 ## Evidence
 
 [LocalPivots.lean](LinearMatroid/LocalPivots.lean) checks variable-scale
 rounding, legality, threshold preservation, protection through a pop
-and the volume implication given the counting hypotheses. The entropy
+the volume implication given the counting hypotheses and the 33h bound. The entropy
 argument, group construction, tree induction and overall recurrence
 above are written proofs. [local_pivots.py](local_pivots.py) implements
 the deterministic sorted-sample algorithm and counts weight comparisons.

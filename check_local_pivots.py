@@ -42,6 +42,14 @@ def check():
         solver = Local(weights)
         assert solver.solve(t, g if i % 3 else None) == set(evaluate(t, key)[2])
         passes += solver.passes
+    for g in [16, 100]:
+        # Force a recursive pass inside the sample, even for 1% pivots.
+        n = 16*g*g
+        t = Node((), tuple(range(n)), n//2, n//2)
+        weights = [rng.randrange(n) for _ in range(n)]
+        solver = Local(weights)
+        assert solver.solve(t, g, recurse=True) == set(evaluate(t, key)[2])
+        assert solver.passes >= 2
     print('600 trees, 1200 certificate checks,', passes, 'pruning passes')
     assert passes > 0
 
