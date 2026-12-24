@@ -1069,3 +1069,5 @@ open LinearMatroid
 #print axioms LinearMatroid.GraphEntropy.halve
 #print axioms LinearMatroid.GraphEntropy.volume
 #print axioms LinearMatroid.GraphEntropy.budget
+#print axioms LinearMatroid.GraphEntropy.scripts
+#print axioms LinearMatroid.GraphEntropy.hit

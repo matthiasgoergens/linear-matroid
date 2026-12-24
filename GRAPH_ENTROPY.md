@@ -159,3 +159,67 @@ Choosing what to learn adaptively remains essential to this approach.
 summation of coordinate bounds, volume contraction and depth budget
 in integer units. The probabilistic and algorithmic arguments above
 are written proofs.
+
+## Adaptive requests with a pointwise guarantee
+
+A deterministic client can request a graph, inspect the certified
+directions, request another graph on different vertices, and so on.
+Allow ordinary pair comparisons between requests. Keep the internal
+work of a graph query private. Assume the client terminates on every
+order. Write V for the sum of the sizes of the vertex sets requested,
+counting repetitions, and C for the ordinary comparison count. Let N
+be the whole ground-set size.
+
+Before each graph request supply **any** distribution w on its answers
+as a function of the history. Write S for the sum of −log₂ w(answer)
+along the actual path. For each fixed d one implementation achieves,
+on **each input separately**, expected cost
+
+    O(C + (1 + 2^(-d) log₂(N+1)) V + d S).
+
+In particular the ordinary comparisons can steer the requests for
+free in the description length. The bound at d = 0 ignores S.
+
+**Proof.** At one request with v vertices, subtract a penalty
+K (v + 2^(-d) v log₂(v+1) + d log₂(1/w(answer))) from the cost
+of a tree on each order of positive answer mass. Here K is a common
+upper-bound constant in the theorem. Against any prior on these
+orders some exact tree has nonpositive expected penalised cost,
+since cross entropy dominates entropy. Finite minimax gives a mixture
+with nonpositive expected penalised cost on every such order at
+once. All trees are correct even off support. If d = 0 simply sort.
+Apply this separately at each history and sum. For fixed input the
+client sees a deterministic path regardless of internal random coins.
+
+For example a menu of L scripts can predict answers, with each script
+allowed to read the ordinary comparison outcomes so far. Start with
+equal weights and discard each script at its first incorrect graph
+prediction. If one survives, S ≤ log₂ L by telescoping the surviving
+fractions. Ordinary answers do not discard scripts. Equivalently, under
+a prior use the true posterior at each request. The expected S is then
+the sum of conditional answer entropies, which can be much smaller
+than the entropy of the whole transcript.
+
+## A smaller target than all large cliques
+
+Choose a target set U. For each x in U separately choose either the
+primal or the dual. In the chosen direction consider all circuits
+through x simultaneously available after some ideal, as in
+[mixed peeling](MIXED_PEEL.md). In the dual reverse the comparison
+order. It suffices that the comparisons made hit **some pair** in
+each such circuit larger than q. The pair need not involve x.
+
+Indeed any ideal of the refined order was an ideal before refinement,
+and its available set only shrinks. Restriction creates no circuits,
+so a surviving circuit was already on the list. Its members must
+still be incomparable, impossible for a hit circuit. Thus each
+target has one certificate cost at most q−1. Mixed peeling decides
+U in at most (q−1)N more comparisons.
+
+Consequently a sufficient per-minor goal for linear comparisons is
+to reach this condition for a constant fraction of the labels at
+constant q with V+C = O(N) and S = O(N/log log(N+4)). The client
+may switch directions or choose U after seeing the answers, provided
+the final condition holds. Contract the decided winners and delete
+the decided losers. The linear costs sum geometrically. Constructing
+such clients for all matroids remains open.

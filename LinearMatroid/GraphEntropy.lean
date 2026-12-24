@@ -51,4 +51,31 @@ theorem budget (n H children childH work l d : Nat)
   · rw [Nat.mul_comm 2 l, Nat.mul_assoc]
     exact Nat.mul_le_mul_left l shrink
 
+/-- A script starts with positive integer mass. Each forecast charges
+a whole number of bits rounded down. Intervening ordinary comparisons
+can affect the forecasts without changing the mass. -/
+inductive Forecast : Nat → Nat → Nat → Prop where
+  | stop (m : Nat) : Forecast m m 0
+  | step {m next last b s : Nat} (h : 2^b * next ≤ m)
+      (tail : Forecast next last s) : Forecast m last (b+s)
+
+theorem scripts {m last bits : Nat} (h : Forecast m last bits) :
+    2^bits * last ≤ m := by
+  induction h with
+  | stop => simp
+  | step h _ ih =>
+    rw [Nat.pow_add, Nat.mul_assoc]
+    exact Nat.le_trans (Nat.mul_le_mul_left _ ih) h
+
+/-- A circuit that is still available cannot contain a queried pair. -/
+theorem hit {α : Type} (old new : (α → Prop) → Prop)
+    (asked : α → α → Prop) (large : (α → Prop) → Prop)
+    (persist : ∀ C, new C → old C)
+    (cover : ∀ C, old C → large C → ∃ x y, C x ∧ C y ∧ asked x y)
+    (free : ∀ C, new C → ∀ x y, C x → C y → ¬ asked x y)
+    (C : α → Prop) (live : new C) : ¬ large C := by
+  intro h
+  obtain ⟨x,y,hx,hy,e⟩ := cover C (persist C live) h
+  exact free C live x y hx hy e
+
 end LinearMatroid.GraphEntropy
