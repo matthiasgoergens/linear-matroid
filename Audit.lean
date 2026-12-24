@@ -851,3 +851,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PairTower.step
 #print axioms LinearMatroid.PairTower.exactRank
 #print axioms LinearMatroid.PairTower.winner
+#print axioms LinearMatroid.CircuitQuota.criterion
+#print axioms LinearMatroid.CircuitQuota.pathBound
+#print axioms LinearMatroid.CircuitQuota.greatest

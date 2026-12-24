@@ -134,3 +134,4 @@ import LinearMatroid.BinarySpacer
 import LinearMatroid.FlatPacking
 import LinearMatroid.PairStair
 import LinearMatroid.PairTower
+import LinearMatroid.CircuitQuota

@@ -14,6 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Largest safe nested quotas](CIRCUIT_QUOTA.md).** A shortest path
+calculation optimises all quotas simultaneously for any prescribed
+batches. This extends paired lifting to slices containing Dₜ₋₁ when
+Dₜ is excluded.
+
 **[Lifting paired minors](PAIR_TOWER.md).** Without a minor of two independent parallel pairs, two nested solves certify P winners and P losers in linear comparisons, where P is the height of the cyclic flats.
 
 **[Two unavoidable paired minors](PAIR_STAIR.md).** For arbitrary

@@ -11,6 +11,9 @@ part might displace either member of a pair. We give it the chance
 to do so by solving a larger nested problem. Then we turn the whole
 construction upside down to find losers.
 
+[The circuit test](CIRCUIT_QUOTA.md) extends the certificate result to
+exclusion of Dₜ with Dₜ₋₁ witnesses in successive slices.
+
 ## Preparing the two problems
 
 In a paired minor the labels are pairs (aᵢ,bᵢ), each a parallel pair
