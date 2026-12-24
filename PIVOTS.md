@@ -5,6 +5,10 @@ separate randomised branch. Everything here concerns upper quotas,
 with a strict priority order after tie breaking. All bounds count
 weight comparisons.
 
+[Lazy pivot buffers](LAZY_PIVOTS.md) give an instance-sensitive
+bound for every matroid and at most 4n expected comparisons for
+uniform input orders on a fixed matroid.
+
 ## Four credits per incidence
 
 Let I be the sum of the sizes of the quota supports. Equivalently,

@@ -8,6 +8,10 @@ We want the **set** of basis elements. A Las Vegas bound is an expectation
 for every fixed input with an always correct answer. No RAM time bound
 follows from a comparison bound.
 
+[Lazy pivot buffers](LAZY_PIVOTS.md) give an instance-sensitive
+bound for every matroid and at most 4n expected comparisons for
+uniform input orders on a fixed matroid.
+
 ## Greedy facts used throughout
 
 For a strict order and L_x the elements lighter than x, the minimum basis B
