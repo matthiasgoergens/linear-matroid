@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Two-row projections in arbitrary matroids](TABLE_SAMPLE.md).**
+Sampling both rows and columns gives O(n (1+log* n)) expected
+comparisons for the exact union of all two-row projection answers.
+No bound on table dimension or linear rank is needed.
+
 **[Descending probes](RARE_PROBE.md).** For m = O(n) arbitrary
 lists and exp(O(m)) records, O(n + m(1+log* n)) expected comparisons
 suffice. All batched extrema together cost O(n). An integer potential

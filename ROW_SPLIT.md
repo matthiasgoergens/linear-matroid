@@ -1,5 +1,9 @@
 # What the union of two-row projections computes
 
+**Update.** [Sampling both sides](TABLE_SAMPLE.md) gives an exact
+O((r+m)(1+log* r)) expected comparison algorithm on arbitrary tables.
+The linear comparison question remains open.
+
 Here is a comparison problem without matroid terminology.
 
 * An r by m table has arbitrary symbols, with equality tests free.
