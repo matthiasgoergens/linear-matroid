@@ -652,3 +652,5 @@ open LinearMatroid
 #print axioms LinearMatroid.Posterior.rankSubmod
 #print axioms LinearMatroid.Posterior.clamp
 #print axioms LinearMatroid.Posterior.prefixScore
+#print axioms LinearMatroid.SlackPairs.pair
+#print axioms LinearMatroid.SlackPairs.barrier

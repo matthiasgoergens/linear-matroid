@@ -90,3 +90,4 @@ import LinearMatroid.BatchRepair
 import LinearMatroid.ProjectionWidth
 import LinearMatroid.UnionBarrier
 import LinearMatroid.Posterior
+import LinearMatroid.SlackPairs

@@ -148,3 +148,59 @@ and score identities, accounting over finite trees of experiments,
 rank submodularity and the submodular inequality for the local test.
 The probability interpretation, finite minimax step and invocation of
 the prediction algorithm are written arguments.
+
+## A limit of the slack lower bound
+
+Even searching every interval and local threshold, the **right side**
+of (2) divided by m need not reach a positive constant. In the example
+below a single comparison still meets (1). Thus a counterexample to
+the rank estimate does not refute the conjecture.
+
+On n = 2b labels in b pairs, allow independent sets of size at most b
+containing at most k complete pairs, with 1 ≤ k ≤ b/2. These rules
+give a matroid. For augmentation, if the smaller set already has k
+complete pairs it meets fewer pairs than the larger set, so take a
+label from a fresh pair. Otherwise any new label works. Picking one
+per pair gives a partition into two bases by taking the complement
+as well.
+
+Order the pairs uniformly at random, each pair consecutive with a
+fair independent orientation. Greedy takes both labels in the first
+k pairs, the cheaper in the next b−2k pairs and neither in the last k.
+Every marginal is 1/2 by symmetry. Comparing one fixed pair moves both
+its marginals by 1/2−k/b in absolute value. Its gain is therefore at
+least 2(1/2−k/b)².
+
+Write s(S) for the number of pairs split by S. The rank is the minimum
+of |S|, b, and the number of pairs met plus k, by taking one per pair
+before adding duplicates. Thus
+
+    2 f(S) = min(|S|, n−|S|, 2k+s(S)).
+
+Consider any interval C₀ ⊂ D and any R exposed as in (2). We have
+
+    s(R) ≤ s(C₀) + s(D) + 1.
+
+Indeed a newly split pair with neither endpoint set splitting it
+has both labels in D − C₀. At most one such pair straddles the local
+threshold. Also 2f is 1-Lipschitz per label by the rank formula.
+
+Suppose the doubled excess 2(f(R)−f(C₀)−f(D)) is positive. Neither
+the complement term for C₀ nor the size term for D can minimise,
+by nesting. If either endpoint uses the split-pair term, that endpoint
+has doubled slack at least 2k, so Lipschitz continuity from the other
+endpoint forces m > 2k. The doubled excess is at most one, by the
+split bound, s(C₀) ≤ |C₀| and s(D) ≤ n−|D|. Otherwise the two endpoint
+values sum to n−m, so positivity requires m > n/2 and the doubled
+excess is at most 2k+1 by the same split bound.
+
+Consequently the positive excess per local label is O(1/k + k/n),
+even pointwise. Take k of order √n. The issue is that (2) charges
+the entire endpoint slack, even when the two labels being compared
+are rarely affected by that slack. The left side for a single pair
+with k much smaller than b is close to 1/2.
+
+[SlackPairs.lean](LinearMatroid/SlackPairs.lean) verifies the per-pair
+split inequality and the numerical barrier from the rank formula and
+split counts. The matroid construction and distribution are written
+arguments.
