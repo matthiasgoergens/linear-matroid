@@ -690,3 +690,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SeedOrder.extend
 #print axioms LinearMatroid.SeedOrder.monotone
 #print axioms LinearMatroid.SeedOrder.tally_eq
+#print axioms LinearMatroid.DuelSample.increment
+#print axioms LinearMatroid.DuelSample.strip
+#print axioms LinearMatroid.DuelSample.many
+#print axioms LinearMatroid.DuelSample.decay

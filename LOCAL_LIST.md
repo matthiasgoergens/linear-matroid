@@ -155,3 +155,6 @@ for s from 2 through 32, exhausting the inspected orders through s = 4.
 
 [Seed sets and obstruction minima](SEED_ORDER.md) give an order-free
 criterion and a linear comparison test from fractional packing.
+
+[Sampling useful rows](DUEL_SAMPLE.md) bounds the required witness size
+for every pair of centres in every matroid.

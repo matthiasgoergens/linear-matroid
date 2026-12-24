@@ -97,3 +97,4 @@ import LinearMatroid.HiddenPivot
 import LinearMatroid.RareScale
 import LinearMatroid.LocalList
 import LinearMatroid.SeedOrder
+import LinearMatroid.DuelSample
