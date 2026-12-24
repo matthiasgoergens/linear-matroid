@@ -1057,3 +1057,10 @@ open LinearMatroid
 #print axioms LinearMatroid.BucketAdvice.discard
 #print axioms LinearMatroid.BucketAdvice.residual
 #print axioms LinearMatroid.BucketAdvice.gap
+#print axioms LinearMatroid.RunAdvice.four
+#print axioms LinearMatroid.RunAdvice.probe
+#print axioms LinearMatroid.RunAdvice.telescope
+#print axioms LinearMatroid.RunAdvice.forecast
+#print axioms LinearMatroid.RunAdvice.once
+#print axioms LinearMatroid.RunAdvice.miss
+#print axioms LinearMatroid.RunAdvice.layer

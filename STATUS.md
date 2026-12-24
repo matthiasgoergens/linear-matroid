@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Learning runs from advice](RUN_ADVICE.md).** Consecutive blocks
+with bounded forbidden witnesses cost O(n + H) expected comparisons
+when a correct block description has entropy H. This includes all
+cross-colour comparisons and breaking large possible-exchange cliques.
+
 **[Ordered buckets from unreliable advice](BUCKET_ADVICE.md).** A menu
 of exp(O(n)) ordered partitions with one within h label deletions
 gives certified buckets on all but 16h labels in expected linear

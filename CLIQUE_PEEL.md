@@ -1,5 +1,8 @@
 # Finding a loser by one maximum
 
+**Update.** [Run advice](RUN_ADVICE.md#application-to-arbitrary-matroids)
+gives an entropy bound for exposing blocks of bounded clique number.
+
 Let P be any comparisons already learned, closed under transitivity.
 The vertices of the [possible-exchange graph](SWAP_COMPONENTS.md) are
 the labels. An edge means that swapping the two when consecutive can

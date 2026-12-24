@@ -1,5 +1,8 @@
 # Learning ordered buckets from unreliable advice
 
+**Update.** [Run advice](RUN_ADVICE.md) permits arbitrary block sizes
+when the stopping rule has small forbidden witnesses.
+
 Suppose n labelled items have an unknown strict order. A proposal
 partitions them into an ordered list of buckets of size at most b.
 It says nothing about order inside a bucket. A proposal has error

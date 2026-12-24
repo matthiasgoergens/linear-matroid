@@ -173,3 +173,4 @@ import LinearMatroid.GaussianCut
 import LinearMatroid.MaskTransport
 import LinearMatroid.AffineOrder
 import LinearMatroid.BucketAdvice
+import LinearMatroid.RunAdvice
