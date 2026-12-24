@@ -50,8 +50,9 @@ checks the greedy step under abstract prefix-rank hypotheses.
 ## Online synchronisation
 
 [Section 8 of the article, Section 9 of the extended draft](meldsync.tex) extends the Sync Heap to destructive meld.
-[The implementation note](../MELD_SYNC.md) distinguishes the path and
-budget lemmas checked in Lean from the written amortisation proof.
+[The implementation note](../MELD_SYNC.md) maps the Lean proofs of
+buffering, forest maintenance, amortisation and the one-queue lower
+bound to the paper and explains the charged operation model.
 
 ## Companion results
 

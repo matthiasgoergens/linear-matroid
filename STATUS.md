@@ -14,7 +14,7 @@ No priority claim is intended.
 | [Laminar quotas](paper/selection.pdf) | Deterministic elementary selection in 35n comparisons, including lower and upper quotas at a feasible fixed size | Written proof and [executable Lean solver](DIRECT.md) with a proved oracle counter. The older [decision-tree result](FORMAL.md) for upper quotas has a larger constant. |
 | [Shy double-ended meldable heaps](TWO_SIDED.md) | All three final sets in 70n comparisons | Destructive melds, no order of deletions. [Soft-heap alternative](SOFT_TWO.md) uses first reports, with no lifetime corruption budget. |
 | [Total work](RAM.md) | Linear on explicit trees in the paper's RAM model | Lean bounds hand-assigned charges. Direct addressing is a modelling assumption. Building the tree from arbitrary predicates is separate. |
-| [Online Sync Heap](MELD_SYNC.md) | Destructive meld in O(n + d log(1+k)) total time for d silent delete-min requests and k observations | The [original paper](https://arxiv.org/pdf/2608.07134#page=4) suggests meld. Written proof, prototype and Lean path and accounting lemmas. No decrease-key or persistent sharing. |
+| [Online Sync Heap](MELD_SYNC.md) | Destructive meld in O(n + d log(1+k)) total time for d silent delete-min requests and k observations | The [original paper](https://arxiv.org/pdf/2608.07134#page=4) suggests meld. Lean verifies costed forest histories and a matching worst-case comparison family using zero melds. No decrease-key or persistent sharing. |
 | [DAGs](DAG.md) | Compatible splits reduce to the quota solver | Incompatible supports permit instances where the best sum cannot be inferred from element order. This is a worst-case obstruction, not a classification of individual quota assignments. |
 | [Random pivots](PIVOTS.md) | Tight Θ(n min(h, log n)) worst expected comparisons at depth at most h | For fresh uniform pivot scans. The balanced construction defeats both orientations. Lean verifies the accounting under structural hypotheses. |
 
@@ -72,8 +72,8 @@ including median constants, sparse paving and unavoidable minors.
 
 1. **Strengthen the central proof.** Derive a 35n comparison tree by
    construction, or use an abstract query interface that makes
-   uncharged weight access impossible. Also connect the online meld
-   path lemmas to a raw operation trace.
+   uncharged weight access impossible. For online meld, refine the costed forest
+   run into an executable array implementation.
 2. **Test a genuinely new class.** Start with the [two-heap
    problem](QUOTIENTS.md) for alternating truncation and dual
    truncation. With no arrivals a path collapses to three scalar

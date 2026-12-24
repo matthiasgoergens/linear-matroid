@@ -60,8 +60,9 @@ This is a research record, not a claim to have settled the literature.
 * **[Lean theorems and proof guide](FORMAL.md)** — linear comparison
   trees for raw heap evaluation, destructive melds and hierarchical
   quotas. Includes separate sorted-block and order-statistic proofs.
-* **[Online Sync Heap with destructive meld](MELD_SYNC.md)** — the same
-  amortised bound across multiple queues, using laminar evaluation.
+* **[Online Sync Heap with destructive meld](MELD_SYNC.md)** — O(n + d log(1+k))
+  across multiple queues. Lean checks the [costed runs](LinearMatroid/MeldQueues.lean)
+  and a [matching worst-case family](LinearMatroid/MeldTight.lean) on one queue.
 * **[Online Sync Heap without soft heaps](SYNC.md)** — binomial rank
   sweep, online analysis, [implementation](shy/sync_heap.py) and tests.
 * **[Elementary shy-heap evaluation](shy/README.md)** — a written linear-time

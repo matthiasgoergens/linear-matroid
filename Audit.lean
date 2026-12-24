@@ -513,3 +513,6 @@ open LinearMatroid
 #print axioms LinearMatroid.MeldTight.lower
 #print axioms LinearMatroid.MeldTight.sizes
 #print axioms LinearMatroid.MeldTight.matching
+#print axioms LinearMatroid.MeldTrace.cached
+#print axioms LinearMatroid.MeldTrace.output_size
+#print axioms LinearMatroid.MeldTrace.queues

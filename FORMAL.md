@@ -9,6 +9,9 @@ lake build
 lake env lean Audit.lean
 ```
 
+For online destructive meld, the [proof map](MELD_SYNC.md#lean-proof-map)
+also covers structural charges and the matching lower-bound family.
+
 ## Comparison model
 
 [Comparison.run](LinearMatroid/Comparison.lean) takes a fixed decision
