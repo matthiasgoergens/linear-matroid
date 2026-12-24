@@ -93,3 +93,7 @@ restriction, the three-child arithmetic (`bootstrap`) and finite geometric
 summation (`geometric`). The probabilistic recursion argument and
 composition with duality and the set maxima algorithm are written proofs.
 No predictor meeting the general hypothesis is known from this argument.
+
+[Hidden binary blocks](BATCH_BARRIER.md#even-prediction-needs-adaptive-comparisons)
+show that no fixed number of batches of linear total expected comparisons
+can meet the prediction target, even for two supplied disjoint bases.

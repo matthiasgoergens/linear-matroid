@@ -153,3 +153,53 @@ An exact Las Vegas solver leaves every label isolated since a remaining
 edge witnesses two possible answers to the same transcript. The bounds
 therefore apply with k = 0 and δ = 1. They leave open the possibility
 of linear comparisons with sufficiently many adaptive rounds.
+
+## Even prediction needs adaptive comparisons
+
+The distribution above makes the answer constant, so an uncertified
+predictor could succeed without comparisons. Change only the final
+blocks. The same fixed-R lower bound holds for the
+[constant-error prediction task](PREDICT.md), even with the allowed
+mistakes. This time the proof uses actual uncertainty in the answer.
+
+Take d_R = 1. Each terminal block has two indices S ⊂ T differing
+in one coordinate. Choose independently and uniformly between
+
+    a_T, a_S, b_T, b_S          and          a_T, b_T, a_S, b_S.
+
+All within-pair comparisons still give the same answers. The ordering
+of the blocks extends inclusion between blocks in the following sense.
+If U ⊆ W are in different blocks, at their first separating split the
+fixed coordinates put U's child first. Hence every proper subset of T
+except S is in an earlier block. Completed earlier blocks span exactly
+their coordinate subspace, since they form a downset and contain all
+their a columns. Modulo that subspace the four columns are
+
+    a_T = e_T,    a_S = e_S,    b_T = e_T + e_S,    b_S = e_S.
+
+Greedy takes a_T and whichever of a_S and b_T comes first. The two
+orders have identical effects on all subsequent blocks.
+
+Run the same exposure argument, marking a terminal block lost if it or
+any ancestor was discarded. The expected number Z of labels in lost
+blocks satisfies
+
+    E Z ≤ ∑ 2^(dᵢ₊₁+1) (dᵢ₊₁/dᵢ) E Qᵢ₊₁.
+
+Conditional on the exposed history and algorithm coins, each surviving
+block still has a fair hidden bit, even if the algorithm is told all
+block identities after the last batch. Whatever subset it predicts on
+the two alternatives, the expected symmetric difference on those two
+labels is one. Since the prediction and optimum have equal cardinality,
+the number k of missed winners is half their symmetric difference. Thus
+
+    E k ≥ (n − E Z)/8.
+
+A guarantee E k ≤ n/96 on every input forces E Z ≥ 11n/12. Using the
+same intermediate dimensions as in the fixed-R proof gives the same
+Ω(n log⁽ᴿ⁾ n) expected comparison bound. In fact any fixed error rate
+strictly below 1/8 suffices. For a linear budget use the previous
+log-star schedule down to a large constant dimension and add one final
+split to dimension one. Its coefficient is at most 4 divided by that
+large dimension. This again gives Ω(log* n) rounds, also in expectation
+by truncation (each truncated run costs at most n/2 extra misses).
