@@ -885,3 +885,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TableRounds.defaultExists
 #print axioms LinearMatroid.TableRounds.progress
 #print axioms LinearMatroid.TableRounds.decompose
+#print axioms LinearMatroid.TrieMessage.bestTwo
+#print axioms LinearMatroid.TrieMessage.bestOne
+#print axioms LinearMatroid.TrieMessage.merge
+#print axioms LinearMatroid.TrieMessage.capRule
+#print axioms LinearMatroid.TrieMessage.capped

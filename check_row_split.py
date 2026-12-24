@@ -59,11 +59,6 @@ def directions():
             assert refine(rows, order) & set(data) == {r+i for i in range(r) if i < (i ^ d)}
 
 
-if __name__ == '__main__':
-    print('abstract orders', abstract(), 'padded tables', reverse())
-    directions()
-
-
 def solve_tests():
     from row_split import split_solver
     rng = Random(903)
@@ -86,5 +81,41 @@ def solve_tests():
     print(tests, 'refinement tests')
 
 
+def mixed():
+    from row_split import split_solver, ordered_tree
+    rng = Random(704)
+    for _ in range(3000):
+        r, m = rng.randrange(1, 17), rng.randrange(0, 16)
+        cols = list(range(m))
+        cut = rng.randrange(m+1)
+        alpha = rng.randrange(1, 6)
+        rows = [[rng.randrange(2 if j < cut else alpha) for j in cols] for i in range(r)]
+        if rng.randrange(2):
+            rows[-1] = rows[0]
+        order = rng.sample(cols, m)
+        def least(batch):
+            return [min(s, key=order.index) for s in batch]
+        def greatest(s):
+            return max(s, key=order.index)
+        pivots = {}
+        basis = []
+        for j in order:
+            if j >= cut:
+                continue
+            v = sum(row[j] << i for i, row in enumerate(rows))
+            while v and v.bit_length() in pivots:
+                v ^= pivots[v.bit_length()]
+            if v:
+                pivots[v.bit_length()] = v
+                basis.append(j)
+        result, d, rounds = split_solver(rows, cols[cut:], least, greatest, ordered_tree(rows, basis))
+        assert result == refine(rows, order), (rows, order, basis, result)
+        assert rounds <= d
+    print('3000 mixed tables')
+
+
 if __name__ == '__main__':
+    print('abstract orders', abstract(), 'padded tables', reverse())
+    directions()
     solve_tests()
+    mixed()

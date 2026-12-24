@@ -18,8 +18,8 @@ equivalent to the main question even with progress only in expectation.
 Computing the union on arbitrary matroids reduces to the same
 problem on rational representations supplied as two bases.
 [Default nominations](TABLE_ROUNDS.md) give linear expected cost
-for bounded Littlestone dimension. A fixed
-list of pair witnesses can still force sorting.
+for bounded Littlestone dimension, also [mixed with low-rank
+columns](MIXED_TABLE.md). A fixed list of pair witnesses can still force sorting.
 
 **[Worst-order linear versus average-order sorting](SPARSE_NOISE.md).**
 The same binary matroids on two bases admit expected linear

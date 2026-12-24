@@ -80,7 +80,7 @@ def direct_pairs(mat, order, p):
     return out
 
 
-def split_solver(rows, columns, least, greatest):
+def split_solver(rows, columns, least, greatest, background=None):
     """Find the splitting columns using shared minima and maximum scans.
 
     least takes a list of nonempty sets and returns their minima in order.
@@ -118,6 +118,8 @@ def split_solver(rows, columns, least, greatest):
         jobs = []
         for cell in cells:
             if dimension(cell) == 0:
+                if background is not None:
+                    answer.update(background_reports(background(cell), dict.fromkeys(cell), greatest))
                 continue
             base = {x: default(cell, x) for x in columns}
             active = []
@@ -133,11 +135,13 @@ def split_solver(rows, columns, least, greatest):
         replies = iter(least(batch))
         cells = []
         for cell, active in jobs:
+            keys = dict.fromkeys(cell)
             groups = {}
             symbols = {}
             for i in active:
                 w = next(replies)
                 v = rows[i][w]
+                keys[i] = (w, v)
                 groups.setdefault((w, v), []).append(i)
                 symbols.setdefault(w, set()).add(v)
             chosen = set(symbols)
@@ -145,6 +149,84 @@ def split_solver(rows, columns, least, greatest):
                 last = greatest(chosen)
                 if len(symbols[last]) == 1:
                     chosen.remove(last)
+            if background is not None:
+                chosen = background_reports(background(cell), keys, greatest)
             answer.update(chosen)
             cells.extend(tuple(g) for g in groups.values() if len(g) > 1)
     return answer, depth, rounds
+
+
+def background_reports(tree, keys, greatest):
+    """Compute reports for one cell against a fixed background trie.
+
+    Nodes are (column, left, right), leaves are row indices. None means
+    infinity for a tie of identical rows or a missing nomination. A key
+    is either None or the pair (nominated column, actual symbol).
+    """
+    answer = set()
+    def later(a, b):
+        if a is None or b is None:
+            return None
+        return a if a == b else greatest({a, b})
+
+    def earlier(a, b):
+        return b if later(a, b) == a else a
+
+    def top(entries):
+        out = []
+        for key, t in entries:
+            if any(key == k and later(t, v) == v for k, v in out):
+                continue
+            out = [(k, v) for k, v in out if k != key]
+            pos = next((i for i, (_, v) in enumerate(out) if later(t, v) == t), len(out))
+            out.insert(pos, (key, t))
+            del out[2:]
+        return out
+
+    def cap(entries, t):
+        return [(k, earlier(v, t)) for k, v in entries]
+
+    saved = {}
+    def upward(node):
+        if isinstance(node, int):
+            key = keys[node]
+            return [(key, None if key is None else key[0])]
+        t, left, right = node
+        a, b = upward(left), upward(right)
+        if t is not None and later(t, a[0][1]) != t and later(t, b[0][1]) != t:
+            answer.add(t)
+        saved[id(node)] = a, b
+        return top(a+b)
+
+    def downward(node, incoming):
+        if isinstance(node, int):
+            key = keys[node]
+            if key is not None:
+                x = key[0]
+                if any(k != key and later(x, t) == t for k, t in incoming):
+                    answer.add(x)
+            return
+        t, left, right = node
+        a, b = saved[id(node)]
+        downward(left, top(incoming+cap(b, t)))
+        downward(right, top(incoming+cap(a, t)))
+
+    upward(tree)
+    downward(tree, [])
+    return answer
+
+
+def ordered_tree(rows, early_basis):
+    """A binary difference tree on a subset of rows, no weight queries."""
+    def build(cell):
+        if len(cell) == 1:
+            return cell[0]
+        for x in early_basis:
+            first = rows[cell[0]][x]
+            left = tuple(i for i in cell if rows[i][x] == first)
+            if len(left) < len(cell):
+                right = tuple(i for i in cell if rows[i][x] != first)
+                return x, build(left), build(right)
+        k = len(cell)//2
+        return None, build(cell[:k]), build(cell[k:])
+    return build

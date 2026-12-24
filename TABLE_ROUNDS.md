@@ -6,6 +6,9 @@ can be computed in expected O((r+m)(1+D)) comparisons** on every
 order. In particular the two-row projection union has an expected
 linear algorithm whenever the reduction produces bounded dimension.
 
+[Mixing in a background tree](MIXED_TABLE.md) also permits arbitrary
+additional columns of low linear rank.
+
 ## The structural parameter
 
 A nonempty group of rows has depth at least zero. It has depth at
