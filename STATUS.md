@@ -31,6 +31,14 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Many rank functions](SIGNATURE_PACKETS.md).** Given k auxiliary
+  optima with pointwise minimum rank equal to the target, the remaining
+  expected comparison cost is O(n (k + log log(n+2))). Packet lengths
+  encode an exact candidate among exponentially many.
+* **[Peeling cliques](CLIQUE_PEEL.md).** A minimal deficient ideal
+  gives one loser by a maximum over a clique of possible exchanges.
+  Bounded clique number suffices even with quadratic edge count.
+
 * **[One selection per component](FRONTIER.md).** Equal rank increments
   for coavailable labels within a possible-exchange component are
   necessary and sufficient. The criterion extends the two-rank result

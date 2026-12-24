@@ -798,3 +798,6 @@ open LinearMatroid
 #print axioms LinearMatroid.Frontier.ordered
 #print axioms LinearMatroid.Frontier.square
 #print axioms LinearMatroid.Frontier.witnesses
+#print axioms LinearMatroid.CliquePeel.single
+#print axioms LinearMatroid.CliquePeel.clique
+#print axioms LinearMatroid.CliquePeel.rejected
