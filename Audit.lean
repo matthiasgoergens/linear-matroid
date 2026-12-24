@@ -1164,3 +1164,4 @@ open LinearMatroid
 #print axioms LinearMatroid.FaceBudget.conditional
 #print axioms LinearMatroid.FaceBudget.price
 #print axioms LinearMatroid.FaceBudget.split
+#print axioms LinearMatroid.FourMasks.certificate

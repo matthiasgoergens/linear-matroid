@@ -31,8 +31,7 @@ projection for analysis only. Neither the representation nor any
 numerical computation is required by the algorithm.
 
 The stronger bound F for arbitrary within-layer cell orders fails
-already for four masks on a graph. The deterministic lexicographic
-question for k ≥ 4 remains open here.
+already for four masks on a graph. For [four masks](FOUR_MASKS.md) fixed lexicographic priority works over any field and for singleton signatures. The general case remains open here.
 
 These improve the prediction criterion in [mask layers](MASK_LAYERS.md).
 For example, in the unrestricted comparison conjecture it would suffice

@@ -30,7 +30,7 @@ exactly its labels, produces a basis H with
     |G − H| ≤ L + (k−1)S = F + (k−2)S.
 
 In particular **two guesses cost at most the sum of their errors**.
-For deterministic lexicographic priorities the question remains open here for four or more masks.
+For fixed lexicographic priorities [four masks](FOUR_MASKS.md) have an additive bound over any field and for singleton signatures. The general case remains open here.
 There are no independence, representation or optimality assumptions
 on how these sets were chosen. The inequality holds pointwise.
 
