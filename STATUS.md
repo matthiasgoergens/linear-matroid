@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Pooled proofs through graph minors](REACH_CLAIMS.md).** Short
+actual certificates suffice up to an arbitrarily small error fraction
+when the comparison graph excludes a fixed clique minor. The matroid
+is arbitrary. The proof samples both ends of directed paths.
+
 **[Pooled search on sorted chains](CHAIN_CLAIMS.md).** Deterministic
 linear comparisons answer a linear number of arbitrary monotone
 questions on constantly many sorted lists each. With incomplete

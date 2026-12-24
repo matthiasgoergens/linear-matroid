@@ -1118,3 +1118,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PathClaims.window
 #print axioms LinearMatroid.PathClaims.last
 #print axioms LinearMatroid.PathClaims.via
+#print axioms LinearMatroid.ReachMinor.survive
+#print axioms LinearMatroid.ReachMinor.density

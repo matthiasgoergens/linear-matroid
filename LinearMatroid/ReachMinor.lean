@@ -38,35 +38,35 @@ theorem restrict {x y : V} (p : Walk E x y) (S : V → Prop)
 
 /-- The two sides are connected even by directed walks to or from
 their respective roots. Distinct indices must have disjoint branches. -/
-structure Model (E : V → V → Prop) (s t : I → V) where
+structure Model (E : V → V → Prop) (s t : I → V) (keep : I → I → Prop) where
   L : I → V → Prop
   R : I → V → Prop
-  start : ∀ i, L i (s i)
-  finish : ∀ j, R j (t j)
+  start : ∀ i j, keep i j → L i (s i)
+  finish : ∀ i j, keep i j → R j (t j)
   left : ∀ i v, L i v → Walk (inside E (L i)) (s i) v
   right : ∀ j v, R j v → Walk (inside E (R j)) v (t j)
   ll : ∀ i j v, L i v → L j v → i = j
   rr : ∀ i j v, R i v → R j v → i = j
   lr : ∀ i j v, L i v → R j v → False
-  link : ∀ i j, ∃ a b, L i a ∧ E a b ∧ R j b
+  link : ∀ i j, keep i j → ∃ a b, L i a ∧ E a b ∧ R j b
 
-/-- For each pair take a crossing edge whose tail no other sampled
+/-- For each retained pair take a crossing edge whose tail no other sampled
 source reaches and whose head reaches no other sampled endpoint. -/
-theorem branches (s t : I → V) (W : V → Prop)
+theorem branches (s t : I → V) (keep : I → I → Prop) (W : V → Prop)
     (down : ∀ a b, Walk E a b → W b → W a)
-    (start : ∀ i, W (s i)) (finish : ∀ j, ¬ W (t j))
-    (cross : ∀ i j, ∃ a b, Walk E (s i) a ∧ W a ∧ E a b ∧ ¬ W b ∧ Walk E b (t j) ∧
-      (∀ k, Walk E (s k) a → k = i) ∧ (∀ k, Walk E b (t k) → k = j))
-    (base : I) : Nonempty (Model E s t) := by
+    (start : ∀ i, W (s i)) (finish : ∀ i j, keep i j → ¬ W (t j))
+    (cross : ∀ i j, keep i j → ∃ a b, Walk E (s i) a ∧ W a ∧ E a b ∧ ¬ W b ∧ Walk E b (t j) ∧
+      (∀ k, Walk E (s k) a → k = i) ∧ (∀ k, Walk E b (t k) → k = j)) :
+    Nonempty (Model E s t keep) := by
   let L := fun i a => W a ∧ Walk E (s i) a ∧ ∀ k, Walk E (s k) a → k = i
   let R := fun j b => ¬ W b ∧ Walk E b (t j) ∧ ∀ k, Walk E b (t k) → k = j
   refine ⟨⟨L,R,?_,?_,?_,?_,?_,?_,?_,?_⟩⟩
-  · intro i
-    obtain ⟨_,_,p,_,_,_,_,u,_⟩ := cross i base
+  · intro i j e
+    obtain ⟨_,_,p,_,_,_,_,u,_⟩ := cross i j e
     exact ⟨start i,.refl,fun k h => u k (h.trans p)⟩
-  · intro j
-    obtain ⟨_,_,_,_,_,_,q,_,v⟩ := cross base j
-    exact ⟨finish j,.refl,fun k h => v k (q.trans h)⟩
+  · intro i j e
+    obtain ⟨_,_,_,_,_,_,q,_,v⟩ := cross i j e
+    exact ⟨finish i j e,.refl,fun k h => v k (q.trans h)⟩
   · rintro i a ⟨w,p,u⟩
     exact restrict p _ fun v h k => ⟨down v a k w,h,fun j r => u j (r.trans k)⟩
   · rintro j b ⟨w,p,u⟩
@@ -74,8 +74,8 @@ theorem branches (s t : I → V) (W : V → Prop)
   · exact fun _ _ _ u v => v.2.2 _ u.2.1
   · exact fun _ _ _ u v => v.2.2 _ u.2.1
   · exact fun _ _ _ u v => v.1 u.1
-  · intro i j
-    obtain ⟨a,b,p,w,e,f,q,u,v⟩ := cross i j
+  · intro i j ok
+    obtain ⟨a,b,p,w,e,f,q,u,v⟩ := cross i j ok
     exact ⟨a,b,⟨w,p,u⟩,e,⟨f,q,v⟩⟩
 
 /-- Assign a vertex to the first marked vertex it can reach. -/
@@ -118,5 +118,34 @@ theorem shattered (t : Nat → V) (h : Nat)
     · intro k hk l
       have eq : k = i := (u k (by omega) ((Walk.step m e).trans l)).resolve_right (by omega)
       exact f (eq ▸ l)
+
+end LinearMatroid.ReachMinor
+
+namespace LinearMatroid.ReachMinor
+
+/-- Integer probability units. At most one endpoint event and t-1
+competitors on either side. -/
+theorem survive (t alpha delta good : Nat) (pos : 0 < t) (pd : 0 < delta)
+    (small : 4*t*delta ≤ alpha) (cover : alpha ≤ good + (2*t-1)*delta) :
+    alpha < 2*good := by
+  have := Nat.le_mul_of_pos_left delta pos
+  rw [Nat.sub_mul,Nat.one_mul,Nat.mul_assoc] at cover
+  rw [Nat.mul_assoc] at small
+  omega
+
+/-- If every sampled minor has at most 2Bt edges its expectation
+is too small, provided the survival rate exceeds alpha/2.
+The probability denominator is den. -/
+theorem density (t alpha den good B : Nat) (pos : 0 < t)
+    (large : 4*B*den ≤ t*alpha) (survival : alpha < 2*good) :
+    2*B*t*den < t*t*good := by
+  have h := Nat.mul_lt_mul_of_pos_left survival pos
+  rw [Nat.mul_left_comm] at h
+  have k : 2*B*den < t*good := by
+    rw [Nat.mul_assoc] at large ⊢
+    omega
+  have l := Nat.mul_lt_mul_of_pos_left k pos
+  rw [Nat.mul_left_comm,← Nat.mul_assoc (2*B),← Nat.mul_assoc t] at l
+  exact l
 
 end LinearMatroid.ReachMinor

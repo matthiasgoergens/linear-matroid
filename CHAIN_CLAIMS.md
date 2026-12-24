@@ -1,5 +1,9 @@
 # Pooling short proofs along sorted chains
 
+**Update.** [Sampling both ends of paths](REACH_CLAIMS.md) extends
+the test construction to comparison graphs excluding a fixed clique
+minor, including all planar comparison graphs.
+
 **Theorem.** There are n labels in an unknown strict order and m
 queries. For each query we have a target x, at most k known sorted
 lists of other labels, and an arbitrary monotone Boolean function
