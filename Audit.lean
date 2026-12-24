@@ -1153,3 +1153,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TreeEscape.obstruction
 #print axioms LinearMatroid.LocalBlockers.boundaries
 #print axioms LinearMatroid.LocalBlockers.residual
+#print axioms LinearMatroid.GuardedCubes.preserve
+#print axioms LinearMatroid.GuardedCubes.damaged
+#print axioms LinearMatroid.GuardedCubes.charge
+#print axioms LinearMatroid.GuardedCubes.witnesses
+#print axioms LinearMatroid.GuardedCubes.two
