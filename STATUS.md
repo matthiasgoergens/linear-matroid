@@ -14,11 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
-**[Combining overlapping tight sets](MASK_LAYERS.md).** With k guesses
-about sets filled to rank, solve independently inside membership
-signatures. The loss is at most k times the total slack, improving
-to the total slack for two guesses. A rank calculation gives a
-sharper bound for the individual cuts.
+**[Refining overlapping tight sets](MASK_REFINE.md).** Separate labels
+by membership in k guessed tight sets. Random bit priorities cost at
+most a logarithmic factor in total slack. Over the reals or complexes
+an orthogonal projection gives a factor of two for any cell order
+within each layer. A graphic example rules out factor one for arbitrary
+cell orders.
 
 **[Menus of imperfect nominations](BLOCKER_MENU.md).** It suffices
 to list exp(O(n/log n)) bases with one having O(n) improving

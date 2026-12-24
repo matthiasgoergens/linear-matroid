@@ -1,5 +1,10 @@
 # Combining overlapping guesses about tight sets
 
+**Update.** [Random priorities](MASK_REFINE.md) improve the factor to
+logarithmic in general and an orthogonal projection gives a constant
+for real and complex representations. Three masks have an additive
+deterministic bound. Four have one in expectation.
+
 Let G be the true greedy minimum basis and put
 
     f(A) = r(A) − |G ∩ A|.
@@ -25,7 +30,7 @@ exactly its labels, produces a basis H with
     |G − H| ≤ L + (k−1)S = F + (k−2)S.
 
 In particular **two guesses cost at most the sum of their errors**.
-We do not know whether F always suffices for larger families.
+For deterministic lexicographic priorities the question remains open here for four or more masks.
 There are no independence, representation or optimality assumptions
 on how these sets were chosen. The inequality holds pointwise.
 

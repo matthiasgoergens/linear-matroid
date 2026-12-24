@@ -977,3 +977,11 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskLayers.insertBound
 #print axioms LinearMatroid.MaskLayers.sortedCost
 #print axioms LinearMatroid.MaskLayers.savings
+#print axioms LinearMatroid.MaskRefine.rankBudget
+#print axioms LinearMatroid.MaskRefine.refine
+#print axioms LinearMatroid.MaskRefine.average
+#print axioms LinearMatroid.MaskRefine.three
+#print axioms LinearMatroid.MaskRefine.swap
+#print axioms LinearMatroid.MaskRefine.mono
+#print axioms LinearMatroid.MaskRefine.sep
+#print axioms LinearMatroid.MaskRefine.transport
