@@ -726,3 +726,7 @@ open LinearMatroid
 #print axioms LinearMatroid.MutualRelease.matching
 #print axioms LinearMatroid.MutualRelease.identity
 #print axioms LinearMatroid.MutualRelease.distance
+#print axioms LinearMatroid.MutualBatch.deleteBatch
+#print axioms LinearMatroid.MutualBatch.insertBatch
+#print axioms LinearMatroid.ReciprocalWidth.inside
+#print axioms LinearMatroid.ReciprocalWidth.tail

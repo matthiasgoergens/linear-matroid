@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Reciprocal exchanges](RECIPROCAL_WIDTH.md).** Median recursion
+  takes O(n log(1+w)) comparisons for w disjoint optimal exchange
+  intervals at most. Its worst possible interval count is exactly the
+  largest paired minor size. [Batch reciprocity](MUTUAL_BATCH.md)
+  extends random-release counting to all batch sizes.
 * **[Undoing swaps](MUTUAL_RELEASE.md).** Expected unresolved edge
   count equals a sampling factor times the expected number of reciprocal
   swaps. Only those swaps need the quadratic bound at equal rates.
