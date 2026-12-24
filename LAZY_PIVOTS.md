@@ -4,6 +4,10 @@ A static version of the buffered treap idea works for every matroid.
 It has an instance-sensitive bound and an especially short average-case
 proof. Only weight comparisons count. Break ties by label.
 
+For the streaming example that motivated this structure, see
+[prefix medians](PREFIX_MEDIANS.md). It bounds the lifetime comparison
+cost of an arrival by tracking future visits to old pivot intervals.
+
 ## The query that forces a buffer
 
 A buffer contains an unordered set S in a minor N. We want the minimum
