@@ -541,3 +541,9 @@ open LinearMatroid
 #print axioms LinearMatroid.SampleCut.own_coin
 #print axioms LinearMatroid.SampleCut.keep_identity
 #print axioms LinearMatroid.SampleCut.cut_identity
+#print axioms LinearMatroid.HybridStair.square
+#print axioms LinearMatroid.HybridStair.scaled_mean
+#print axioms LinearMatroid.HybridStair.initial
+#print axioms LinearMatroid.HybridStair.multiplier
+#print axioms LinearMatroid.HybridStair.budget
+#print axioms LinearMatroid.HybridStair.sample_budget
