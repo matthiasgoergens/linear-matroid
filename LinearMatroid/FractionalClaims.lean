@@ -80,3 +80,18 @@ theorem score (covered skipped bad w errors : Nat)
 
 end
 end LinearMatroid.FractionalClaims
+
+namespace LinearMatroid.FractionalClaims
+
+/-- Conditional winner coverage a, conditional fractional blocking c.
+s is the unconditional probability of skipping a covered win.
+tp and fp are unconditional true and false positive probabilities. -/
+theorem advantage (p a c s tp fp : Rat) (lo : 0 ≤ p) (hi : p ≤ 1)
+    (miss : p*a ≤ tp+s) (bad : fp ≤ (1-p)*(1-c)) (hs : 0 ≤ s) :
+    p*(1-p)*(a+c-1) ≤ tp - p*(tp+fp) + s := by
+  have := Rat.mul_le_mul_of_nonneg_left miss (show 0 ≤ 1-p by grind)
+  have := Rat.mul_le_mul_of_nonneg_left bad lo
+  have := Rat.mul_nonneg lo hs
+  grind
+
+end LinearMatroid.FractionalClaims

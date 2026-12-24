@@ -1138,3 +1138,4 @@ open LinearMatroid
 #print axioms LinearMatroid.FractionalClaims.average
 #print axioms LinearMatroid.FractionalClaims.fractional
 #print axioms LinearMatroid.FractionalClaims.score
+#print axioms LinearMatroid.FractionalClaims.advantage

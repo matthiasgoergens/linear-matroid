@@ -157,3 +157,69 @@ endpoint experiment replicate each row inversely to its length
 before applying the variable-length lemma with the original d.
 The menu algorithm, application of the path sweep, reduction and
 graphic example above are mathematical arguments.
+
+## A less demanding test using priors
+
+There is a way to dispense with the factor 96 entirely. Allow the
+preparation and the choice of claim families to depend on the input
+prior. For each label let p be its **initial** win probability and set
+
+* a = probability of a covered win conditional on winning,
+* c = probability of feasible fractional blocking conditional on losing.
+
+Include all preparation randomness and use arbitrary values in [0,1]
+for null conditioning events. Include fixed answers as successful.
+The following sum is sufficient if it is at least δn for some absolute
+δ > 0 under every prior with membership variance above n/192, using
+expected O(n) preparation comparisons and constant d,k:
+
+    ∑ₓ pₓ(1−pₓ) (aₓ + cₓ − 1).
+
+Indeed, write tp and fp for the probabilities of a true and false
+positive at one label, and s for the probability of skipping a covered
+win there. Then tp ≥ pa − s and fp ≤ (1−p)(1−c), so
+
+    tp − p(tp+fp) ≥ p(1−p)(a+c−1) − s.
+
+Summing costs at most εn in skips. With ε = δ/2 the set W has
+linear expected advantage over initial marginals. Apply the
+[posterior score argument](POSTERIOR.md#how-to-witness-progress-without-computing-the-posterior).
+This criterion applies to all matroids directly. For example when
+p = 1/2 throughout, 10% coverage of wins and 91% blocking of losses
+suffice. These are conditional rates, so they need not hold
+simultaneously on any individual order.
+
+### A necessary obstruction on hard priors
+
+On the [hard sequence](HARD_SPLITS.md) for a hypothetical negative
+answer, the sum of **positive parts** of these terms is o(n) for
+every such preparation. Indeed, suppress labels with negative terms
+by ignoring their predictions. Linear advantage on any subsequence
+would give linear squared movement there. Take ε arbitrarily small
+but fixed before passing to the limit. This works even if each
+label separately chooses its best rule for selecting a subfamily
+from the transcript, as long as d,k stay fixed. The
+comparisons needed to prepare the transcript must be shared.
+
+What must happen on the losing orders that escape? Finite minimax
+applied to the incidence matrix of cheap keys against listed claims
+gives an equivalent description of LP failure. There exists a
+distribution on the listed win claims such that **every** actual
+cheap key y satisfies
+
+    Pr[U contains a z ≤ₚ y] < 1/k.
+
+Each U must have some cheap endpoint since x loses. In particular
+one can choose at least ⌈k/d⌉ claims with pairwise disjoint nonempty
+sets of cheap endpoints. After j choices the probability of touching
+any of their at most jd cheap endpoints is at most jd/k by reflexivity
+and the union bound. This does not imply disjoint upsets.
+
+Thus if short wins are common, a hard prior must supply comparably
+frequent losses with this diffuse family of counterexamples, even
+after pruning the win claims. More precisely the sum of
+p(1−p) times the positive part of the difference between conditional
+win coverage and conditional LP failure tends to zero after division
+by n. [Lean](LinearMatroid/FractionalClaims.lean) checks the
+single-label advantage inequality. The probabilistic implications
+and minimax argument are written proofs.
