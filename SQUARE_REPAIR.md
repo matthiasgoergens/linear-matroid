@@ -1,0 +1,135 @@
+# Repairing a prediction with one shared random minor
+
+Let B be **any** predicted subset of an n-label matroid. It can be
+dependent and of the wrong size. Write G for the minimum basis and
+k = |B △ G|. For n ≥ 2 we can recover G exactly using
+
+    O(n + k log n (1 + log log n))
+
+expected weight comparisons on every order. The algorithm never needs
+k. This saves one factor of 1 + log log n over [alternating
+repair](REPAIR.md). For one prediction on the original input it
+suffices to have expected k = O(n/(log n (1 + log log n))) and
+expected linear preparation cost. For example, the [local cut](LOCAL_CUT.md)
+prediction with K misses and e local misses can simply be repaired at
+k ≤ 2(K+e). The local solvers need no guarantee on other minors.
+
+The idea is to solve one random minor and use it twice. Its unexpected
+winners are settled in one larger problem, its unexpected losers in
+another. The four recursive calls together pay for each kind of error
+at most twice in aggregate. Individual labels need not obey that bound.
+
+## Four corners
+
+Call B the rows and X = E − B the outsiders. For A ⊆ B and C ⊆ X write
+
+    F(A,C) = minimum basis on A ∪ C after contracting B − A.
+
+Only the free labels are returned. In particular an arbitrary dependent
+set can be contracted. We never assume the contracted labels themselves
+belong to a basis. Let S ⊆ B and T ⊆ X be independent Bernoulli samples
+of rate p. Compute the following corners in dependency order.
+
+    F₀ = F(S,T)  →  F₁ = F(B,T)
+         ↓               ↓
+    F₂ = F(S,X)  →  F₃ = F(B,X) = G
+
+A horizontal step releases rows. A vertical step restores outsiders.
+Each step gives both safe fixings and a bound on what remains to solve.
+
+**Restore outsiders.** With A fixed, the upper problem is a restriction
+of the lower. Test all outsiders against the upper optimum in the lower
+matroid. An outsider spanned by strictly cheaper upper winners loses
+below. Keep the rest. Also delete every row that lost above, since
+more competitors cannot restore it.
+
+**Release rows.** With C fixed, the left problem is a contraction of
+the right. Apply the same filter in the reversed dual of the right
+problem, using the complement of the left answer *inside its own
+ground*. All rows failing that filter win on the right. Contract them.
+Also contract every outsider that won on the left, since releasing
+rows only shrinks its greedy predecessor set.
+
+Each arrow uses [set extrema](THEORY.md#verification-and-sampling)
+and a scan in expected O(n) comparisons. Apply the filters in the
+indicated corner matroids before making extra fixings. For F₃ use
+both incoming sets of conclusions. They agree wherever they overlap
+since all are true of G. At each corner contract the certified winners,
+delete certified losers and recurse on the live labels with prediction
+B restricted to them. Add the fixed winners back to get the full corner
+answer. This is exact by induction, using sorting at height zero.
+
+## Where the error goes
+
+Write aᵢ = |Fᵢ − B| and bᵢ for the number of free rows absent from Fᵢ.
+Use a,b for the final corner, so k = a+b. The actual error counts
+of the four recursive calls are
+
+| corner | unexpected winners | unexpected losers |
+| --- | ---: | ---: |
+| 0 | a₀ | b₀ |
+| 1 | a₁ − a₀ | b₁ |
+| 2 | a₂ | b₂ − b₀ |
+| 3 | a − a₂ | b − b₁ |
+| total | a + a₁ | b + b₂ |
+
+Indeed, the filters only fix correctly predicted labels. The other
+fixings remove exactly the errors displayed as subtractions. For
+example, all a₀ unexpected winners are fixed at corner 1. They need
+not survive to the global answer.
+
+Restoring outsiders cannot decrease their winner count. Rank cannot
+drop and the number of winning rows cannot rise. This proves a₁ ≤ a.
+The reversed dual gives b₂ ≤ b. In the other direction old outsider
+winners persist on releasing rows and old row losers persist on
+restoring outsiders. Thus a₂ ≤ a and b₁ ≤ b as well. The table
+bounds total child errors by 2k **pointwise**.
+
+## Sizes and cost
+
+On a vertical arrow each outsider survives the filter independently
+of its own inclusion coin, in the sense that changing just this coin
+leaves its survival unchanged. The sampled basis spans each sampled
+prefix. Thus p times the expected survivor count equals the expected
+number of sampled outsider winners, at most a. Condition only on the
+row sample when needed. The dual argument on horizontal arrows gives
+at most b/p expected surviving rows per arrow. No independence between
+the four filter outputs is used.
+
+The first child has |S|+|T| labels. The next two together pay at most
+another |S|+|T| plus their incoming survivor counts. The last pays at
+most its two incoming survivor counts. Total expected child size is
+
+    m ≤ 2pn + 2k/p.
+
+Use the same scale sequence as in alternating repair. Fix
+L = 2 ceil(log₂ n) from the original input, D₀ = 2 and Dⱼ₊₁ = Dⱼ².
+Choose the least h with Dₕ ≥ L. At height j+1 set p = 1/(4Dⱼ).
+Use fresh samples inside each child. In units paying at most one
+per current label for all four filters and L/2 per sorted label,
+a height-j call of size N and error k costs in expectation at most
+
+    (2 + L/Dⱼ) N + cⱼ L k,      c₀ = 0,    cⱼ₊₁ = 2cⱼ + 24.
+
+The base case follows by mergesort. With D = Dⱼ < L, the next cost
+is at most
+
+    N + (2 + L/D)(N/(2D) + 8Dk) + 2cⱼ L k.
+
+The coefficient of N is at most 2 + L/D². The new error charge is
+at most 24Lk. Since cₕ = 24(2ʰ − 1) and 2ʰ = O(1 + log L), this
+proves the claim. As usual one can cap the cost by sorting on budget
+exhaustion at O(n log n) comparisons and apply Markov's inequality.
+
+## Checks
+
+[SquareRepair.lean](LinearMatroid/SquareRepair.lean) checks winner
+and loser persistence, cancellation over lists, the outside error
+bound for arbitrary predictions, and the size and cost recurrences.
+[Repair.lean](LinearMatroid/Repair.lean) supplies the biased filter
+bound. Duality, assembly of the four minors and asymptotic analysis
+are written arguments. [The reference check](check_square_repair.py)
+uses direct rank scans in place of fast set extrema. It checks all
+corner fixings, sizes, error totals and answers on 1,000 recursive
+binary and Vámos cases and all 8,192 prediction/sample choices across
+two six-label examples.

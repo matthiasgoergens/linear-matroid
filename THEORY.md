@@ -20,7 +20,7 @@ entropy H, including uniform orders followed by adversarial edits.
 on the live labels. Independent uniform orders within k blocks give
 O(n + (∑ λ) log k) expected comparisons even with adversarial interleaving.
 
-[Prediction repair](REPAIR.md) gives expected O(n + k log n (1 + log log n)²)
+[Prediction repair](SQUARE_REPAIR.md) gives expected O(n + k log n (1 + log log n))
 comparisons given any basis missing k winners, without knowing k.
 
 [Constant-error prediction](PREDICT.md) suffices for a Las Vegas linear

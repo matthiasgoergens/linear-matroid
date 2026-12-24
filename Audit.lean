@@ -1007,3 +1007,9 @@ open LinearMatroid
 #print axioms LinearMatroid.CutDecay.truncate
 #print axioms LinearMatroid.CutDecay.charge
 #print axioms LinearMatroid.CutDecay.tail
+#print axioms LinearMatroid.SquareRepair.release
+#print axioms LinearMatroid.SquareRepair.restore
+#print axioms LinearMatroid.SquareRepair.cancel
+#print axioms LinearMatroid.SquareRepair.outside
+#print axioms LinearMatroid.SquareRepair.size
+#print axioms LinearMatroid.SquareRepair.charge

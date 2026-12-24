@@ -14,6 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Shared sample repair](SQUARE_REPAIR.md).** Given any prediction
+with k wrong membership bits, exact recovery takes expected
+O(n + k log n (1 + log log n)) comparisons. One random minor supplies
+both filters and keeps the total child error at most 2k.
+
 **[Halving cell connectivity](CUT_DECAY.md).** After a maximum cut,
 the maximum residual cut values after deletion and contraction sum
 to at most the original value, even maximising over which side to

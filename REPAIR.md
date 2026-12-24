@@ -1,5 +1,8 @@
 # Repairing a prediction on an arbitrary matroid
 
+**Update.** [Shared sample repair](SQUARE_REPAIR.md) saves a factor of
+1 + log log n in the error term below.
+
 The [restriction-cover question](COVERS.md#what-survives-the-obstruction)
 asks whether one can repair a basis missing k winners in O(n + k polylog n)
 comparisons. **Yes.** For any proposed basis B, write G for the minimum

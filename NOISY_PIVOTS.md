@@ -22,10 +22,10 @@ For each positive integer b there is a predictor with
 
 Both guarantees hold for every fixed input with n ≥ 1. Only weight
 comparisons are charged. The predictor can return a dependent set of
-the wrong size. With fresh coins, [exact repair](REPAIR.md) always
+the wrong size. With fresh coins, [exact repair](SQUARE_REPAIR.md) always
 recovers the optimum for expected additional cost
 
-    O(n + n^(log₂(5)/b) e log n (1 + log log n)²)
+    O(n + n^(log₂(5)/b) e log n (1 + log log n))
 
 for n ≥ 2, with small cases treated directly. In particular for fixed
 q and **e = O(n^(1−δ)) for any fixed δ > 0**, choose b > log₂(5)/δ.

@@ -7,7 +7,7 @@ comparisons. The actual order may violate P. Let h be the fewest
 labels whose removal makes the remaining order agree with P.
 
 * On this instance we can find the exact optimum in expected
-  O(n + h log n (1 + log log n)²) comparisons for n ≥ 2.
+  O(n + h log n (1 + log log n)) comparisons for n ≥ 2.
   We need neither h nor the exceptional labels.
 * For the universal conjecture it suffices to prepare such a P
   with E h ≤ n/(96 · 1025) on every matroid of rank at most n/2
@@ -78,7 +78,7 @@ Hence the simulated basis misses at most |H| true winners.
 For the single-instance bound set p = 1. The private keys predict a
 basis for the transversal solve. Its optimum uses at most ν real keys
 since their assignments form a matching of inversions. Use
-[basis repair](REPAIR.md) on that prediction, then again on the
+[basis repair](SQUARE_REPAIR.md) on that prediction, then again on the
 simulated basis of the original matroid, which misses at most 2h.
 This gives the first bound.
 
