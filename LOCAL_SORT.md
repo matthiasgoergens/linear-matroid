@@ -1,5 +1,8 @@
 # Sorting selected neighbourhoods to find short proofs
 
+**Update.** [Combining thresholds](BAND_SWEEP.md) removes the
+iterated-log overhead below. Bounded paths now cost linear comparisons.
+
 **Theorem.** In [pooled certificate search](CHAIN_CLAIMS.md) let the
 opposite claims conflict through any fixed list of O(n) known
 inequalities, allowing equal endpoints as well. A single shared list
