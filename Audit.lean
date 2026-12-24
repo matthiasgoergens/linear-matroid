@@ -960,3 +960,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ThresholdCover.release
 #print axioms LinearMatroid.ThresholdCover.redirect
 #print axioms LinearMatroid.ThresholdCover.lost
+#print axioms LinearMatroid.OrderRepair.matchingCharge
+#print axioms LinearMatroid.OrderRepair.fixed
+#print axioms LinearMatroid.OrderRepair.block
+#print axioms LinearMatroid.OrderRepair.respects
+#print axioms LinearMatroid.OrderRepair.distance
+#print axioms LinearMatroid.OrderRepair.budget

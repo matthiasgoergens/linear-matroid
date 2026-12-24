@@ -159,3 +159,4 @@ import LinearMatroid.Redirect
 import LinearMatroid.PairCert
 import LinearMatroid.EdgeMin
 import LinearMatroid.ThresholdCover
+import LinearMatroid.OrderRepair

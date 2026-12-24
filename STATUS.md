@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Unreliable order promises](ORDER_REPAIR.md).** A linear solver
+for all extensions of a guessed partial order can be simulated after
+covering its inversions. A small expected fraction of exceptional
+labels or a list of exp(O(n/log n)) promises containing a true one
+suffices for the universal reduction.
+
 **[Covering the valid comparisons](THRESHOLD_COVER.md).** A sampled
 transversal solve gives a vertex cover and a prediction per reported
 row. The expected number of errors is bounded by the matching size
