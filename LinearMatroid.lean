@@ -89,3 +89,4 @@ import LinearMatroid.PrefixRepair
 import LinearMatroid.BatchRepair
 import LinearMatroid.ProjectionWidth
 import LinearMatroid.UnionBarrier
+import LinearMatroid.Posterior

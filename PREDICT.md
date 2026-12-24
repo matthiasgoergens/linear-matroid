@@ -101,3 +101,6 @@ can meet the prediction target, even for two supplied disjoint bases.
 [Noisy partial answers](NOISY.md) weaken the hypothesis to predictions
 on a constant fraction of the labels of two supplied bases, allowing
 abstentions and some errors.
+
+[Learning per comparison](POSTERIOR.md) further reduces the goal to
+any constant rate of posterior movement under uncertain distributions.

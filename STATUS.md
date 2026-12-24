@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Learning per comparison](POSTERIOR.md).** It suffices to get any
+  positive constant rate of squared change in membership probabilities
+  under diffuse priors. A local threshold test gives a necessary
+  condition on hard distributions at every scale.
+
 * **[Union lower bound](UNION_BARRIER.md).** Even a single bit about
   all projections can force sorting on a nested matroid. Computing
   their union with a small worst-case error allowance is also hard.

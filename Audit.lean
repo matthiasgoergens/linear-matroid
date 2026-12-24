@@ -643,3 +643,12 @@ open LinearMatroid
 #print axioms LinearMatroid.UnionBarrier.preserve
 #print axioms LinearMatroid.UnionBarrier.mixed
 #print axioms LinearMatroid.UnionBarrier.collision
+#print axioms LinearMatroid.Posterior.bounded
+#print axioms LinearMatroid.Posterior.drift
+#print axioms LinearMatroid.Posterior.score
+#print axioms LinearMatroid.Posterior.draw
+#print axioms LinearMatroid.Posterior.account
+#print axioms LinearMatroid.Posterior.combine
+#print axioms LinearMatroid.Posterior.rankSubmod
+#print axioms LinearMatroid.Posterior.clamp
+#print axioms LinearMatroid.Posterior.prefixScore
