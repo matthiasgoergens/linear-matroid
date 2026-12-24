@@ -1134,3 +1134,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PathHalving.bridgeValid
 #print axioms LinearMatroid.PathHalving.sampled
 #print axioms LinearMatroid.PathHalving.longPath
+#print axioms LinearMatroid.FractionalClaims.transpose
+#print axioms LinearMatroid.FractionalClaims.average
+#print axioms LinearMatroid.FractionalClaims.fractional
+#print axioms LinearMatroid.FractionalClaims.score
