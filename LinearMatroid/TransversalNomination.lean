@@ -74,5 +74,12 @@ theorem score (q d b g w f h e : Nat) (coverage : g ≤ w + f + b*h)
   have := Nat.mul_le_mul_left (4*d*96) restore
   grind
 
+/-- With inverse rank fraction b and L = t+1, bound both the
+nomination loss and the total charged recursive volume. -/
+theorem nested (b L d : Nat) (levels : 1 ≤ L) (pos : 0 < b) (large : 1024*d*L ≤ b) :
+    4*d*97 ≤ b ∧ 233*b + 240*16*L*d < 240*b := by
+  have := Nat.mul_le_mul_left (1024*d) levels
+  grind
+
 end
 end LinearMatroid.TransversalNomination

@@ -765,3 +765,4 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseOverlap.absorb
 #print axioms LinearMatroid.ReleaseOverlap.young
 #print axioms LinearMatroid.ReleaseOverlap.pool
+#print axioms LinearMatroid.TransversalNomination.nested

@@ -118,6 +118,29 @@ than its parent. Generate the mathematical call tree with exact answers
 and fresh coins first. Geometric decay of expected total size implies
 almost sure finiteness and expected linear work in comparisons.
 
+### Improved allowance for blockers
+
+[Nested filtering](RELEASE_OVERLAP.md#paying-for-the-exact-projection)
+improves the dependence on d. Let t be the least positive integer
+with 2^t ≥ 1024d(t+1), set p = 2^(−t) and now take a = p/C.
+The same result holds with the same hypotheses on g and H at this
+new a. In particular, when the expected number of distinct targets
+is at least a fraction ρ = 1/d of q, the allowed expected blocker
+count aq/(4d) is of order
+
+    ρ² q / (C log(2/ρ)).
+
+Indeed minimality puts 2^t below 2048dt, and t = Θ(log(2d)).
+The expected auxiliary rank is at most pq and 97p ≤ 1/(4d), so
+the previous score proof still gives δ = 1/(2d). With t nested
+half samples the expected total child size of this auxiliary solve
+is at most 2(t+1)pq. The combined ratio is at most
+
+    233/240 + 8(t+1)p/δ ≤ 233/240 + 1/64 < 1.
+
+This improves the earlier cubic dependence on ρ. It uses only the
+low-rank filtering calculation, with no overlap hypothesis.
+
 ## Verification
 
 [TransversalNomination.lean](LinearMatroid/TransversalNomination.lean)
