@@ -1,5 +1,9 @@
 # Random mask prices bound how many cells can disagree
 
+**Update.** [Zeros-first refinement](ZERO_FIRST.md) proves the additive
+bound and K ≤ 2s for every matroid. It orders equal-count signatures
+with zeros first, reversing the previous bit convention.
+
 **Update.** [Gaussian prices](GAUSSIAN_CUT.md#unequal-masks-and-unequal-slacks)
 also bound the sum of absolute count changes using the slack and
 connectivity of each mask.

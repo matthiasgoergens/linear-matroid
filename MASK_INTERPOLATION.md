@@ -1,5 +1,9 @@
 # An additive error bound over every field
 
+**Update.** [Zeros-first refinement](ZERO_FIRST.md) proves the additive
+bound and K ≤ 2s for every matroid. It orders equal-count signatures
+with zeros first, reversing the previous bit convention.
+
 Fix any number of subsets Aᵢ of the ground set, called masks. Suppose
 G is the greedy basis for the unknown weight order, with ties resolved.
 We guess that G fills each Aᵢ to rank. The total error of these guesses is

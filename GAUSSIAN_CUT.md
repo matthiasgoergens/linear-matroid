@@ -1,5 +1,9 @@
 # Gaussian prices for overlapping tight-set guesses
 
+**Update.** [Zeros-first refinement](ZERO_FIRST.md) proves the additive
+bound and K ≤ 2s for every matroid. It orders equal-count signatures
+with zeros first, reversing the previous bit convention.
+
 **Update.** [Mask interpolation](MASK_INTERPOLATION.md) gives the additive
 bound for any number of masks in fixed lexicographic priority over every
 field, and a factor of two for arbitrary interleavings within a layer.

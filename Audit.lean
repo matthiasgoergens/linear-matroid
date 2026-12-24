@@ -1169,3 +1169,7 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskInterpolation.localize
 #print axioms LinearMatroid.MaskInterpolation.interpolate
 #print axioms LinearMatroid.MaskInterpolation.root
+#print axioms LinearMatroid.ZeroFirst.moves
+#print axioms LinearMatroid.ZeroFirst.layer
+#print axioms LinearMatroid.ZeroFirst.stages
+#print axioms LinearMatroid.ZeroFirst.additive

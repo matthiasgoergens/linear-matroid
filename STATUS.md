@@ -137,12 +137,13 @@ most six times their combined mask slack. Solving only cells of size
 at most b gives at most 2L + 12b S wrong membership bits, independently
 of the number of masks.
 
-**[Refining overlapping tight sets](MASK_REFINE.md).** Separate labels
-by membership in k guessed tight sets. Random bit priorities cost at
-most a logarithmic factor in total slack. [Interpolation](MASK_INTERPOLATION.md)
-gives a factor of one for fixed lexicographic priorities and two for
-arbitrary interleavings within each layer over every field. A graphic example rules out factor one for arbitrary
-cell orders.
+**[Additive refinement for every matroid](ZERO_FIRST.md).** Group by
+decreasing membership count and break ties lexicographically with
+zeros first. One solve per cell gives a basis missing at most the
+sum of the guessed slacks. [Lean](LinearMatroid/ZeroFirst.lean)
+proves the bound for the recursive cell scans. This gives K ≤ 2s
+in each layer. [Interpolation](MASK_INTERPOLATION.md) also allows
+ones first over any field. Good cheap guesses remain the obstacle.
 
 **[Menus of imperfect nominations](BLOCKER_MENU.md).** It suffices
 to list exp(O(n/log n)) bases with one having O(n) improving

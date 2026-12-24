@@ -1,5 +1,9 @@
 # Halving the interaction between cells
 
+**Update.** [Zeros-first refinement](ZERO_FIRST.md) proves the additive
+bound and K ≤ 2s for every matroid. It orders equal-count signatures
+with zeros first, reversing the previous bit convention.
+
 **Update.** [Gaussian comparison](GAUSSIAN_CUT.md) strengthens the
 harmonic estimate on initial connectivity for many masks.
 
