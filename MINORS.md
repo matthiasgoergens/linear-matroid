@@ -89,6 +89,9 @@ minors. Separations alone cannot be its source of hardness.
 
 ## Unconditional applications
 
+[Binary packing](BINARY_SPACERS.md) extends the regular case below to
+excluding fixed direct sums of Fano planes and of dual Fano planes.
+
 * **Regular matroids.** [Seymour's decomposition theorem](https://doi.org/10.1016/0095-8956(80)90075-1)
   splits regular matroids by 1-, 2- and 3-sums into graphic, cographic
   and ten-element exceptional pieces. In particular a large 4-connected

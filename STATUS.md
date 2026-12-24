@@ -14,6 +14,14 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Repeated binary obstructions](BINARY_SPACERS.md).** Linear comparison
+bounds for binary classes excluding individual minors extend to excluding
+their direct sum. In particular, deterministic linear comparisons suffice
+when both a fixed direct sum of Fano planes and a fixed direct sum of
+dual Fano planes are excluded. The argument uses the regular solver
+and a binary packing lemma. Lean checks the local elimination algebra
+and recursion tail.
+
 | Problem | Result | Evidence and limits |
 |---|---|---|
 | [Combining k ranks](CHAIN_PIVOTS.md) | Deterministic O(kn) additional comparisons given k auxiliary greedy bases whose rank functions have pointwise minimum equal to the target rank | Includes cyclic flats covered by k laminar families. Written proof, Python implementation and Lean cost lemmas. |

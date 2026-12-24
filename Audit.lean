@@ -826,3 +826,11 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketFreeze.pairCharge
 #print axioms LinearMatroid.PacketFreeze.exitCharge
 #print axioms LinearMatroid.PacketFreeze.stable
+#print axioms LinearMatroid.BinarySpacer.twice
+#print axioms LinearMatroid.BinarySpacer.square
+#print axioms LinearMatroid.BinarySpacer.killed
+#print axioms LinearMatroid.BinarySpacer.repeatPair
+#print axioms LinearMatroid.BinarySpacer.proper
+#print axioms LinearMatroid.BinarySpacer.pathEq
+#print axioms LinearMatroid.BinarySpacer.pathEntry
+#print axioms LinearMatroid.BinarySpacer.tail
