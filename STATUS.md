@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Probing unsorted lists](PREFIX_PROBE.md).** Search public lists
+for prefixes with at most d exceptions, covering safe forecasts from
+an exponential menu. Shared sequence intervals give a linear bound.
+Arbitrary lists cost O(n s log(2+s)) for s = 1 + log* n. The matroid
+application still needs enough exchanges in the forecast prefixes.
+
 **[Sorted subsets predict membership](CHAIN_PROBE.md).** Given any
 sorted subset C, bn further comparisons leave at most 4n/b membership
 disagreements on C between any two completions. A hard prior must hide
