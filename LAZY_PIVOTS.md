@@ -8,6 +8,10 @@ For the streaming example that motivated this structure, see
 [prefix medians](PREFIX_MEDIANS.md). It bounds the lifetime comparison
 cost of an arrival by tracking future visits to old pivot intervals.
 
+[Order entropy](ORDER_ENTROPY.md) gives a deterministic median-pivot
+variant with O(n + log(n!) − H) expected comparisons for orders of
+entropy H, including uniform orders followed by adversarial edits.
+
 ## The query that forces a buffer
 
 A buffer contains an unordered set S in a minor N. We want the minimum

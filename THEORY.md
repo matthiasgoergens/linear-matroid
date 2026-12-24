@@ -12,6 +12,10 @@ follows from a comparison bound.
 bound for every matroid and at most 4n expected comparisons for
 uniform input orders on a fixed matroid.
 
+[Order entropy](ORDER_ENTROPY.md) gives a deterministic median-pivot
+variant with O(n + log(n!) − H) expected comparisons for orders of
+entropy H, including uniform orders followed by adversarial edits.
+
 ## Greedy facts used throughout
 
 For a strict order and L_x the elements lighter than x, the minimum basis B
