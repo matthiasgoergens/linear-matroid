@@ -941,3 +941,7 @@ open LinearMatroid
 #print axioms LinearMatroid.MixedPeel.independent
 #print axioms LinearMatroid.MixedPeel.retained
 #print axioms LinearMatroid.MixedPeel.persist
+#print axioms LinearMatroid.Redirect.incident
+#print axioms LinearMatroid.Redirect.redirect
+#print axioms LinearMatroid.Redirect.sound
+#print axioms LinearMatroid.Redirect.single

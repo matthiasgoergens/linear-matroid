@@ -14,6 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Finding every one-comparison certificate](REDIRECT.md).** Two batches
+of set extrema find all labels decidable by one additional true comparison
+on the actual input. A directed cycle test gives the exact worst-case
+progress from the transcript.
+
 **[Mixing directions label by label](MIXED_PEEL.md).** If L and W are
 the worst-case comparison certificate sizes for losing and winning,
 ∑ min(L,W) comparisons suffice deterministically. A connected example

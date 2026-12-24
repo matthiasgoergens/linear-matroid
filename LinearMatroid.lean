@@ -155,3 +155,4 @@ import LinearMatroid.WindowLoss
 import LinearMatroid.WindowGap
 import LinearMatroid.SwapLink
 import LinearMatroid.MixedPeel
+import LinearMatroid.Redirect

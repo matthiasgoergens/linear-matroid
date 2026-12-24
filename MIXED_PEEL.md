@@ -158,3 +158,7 @@ mathematical arguments. [The checker](check_mixed_peel.py) compares
 both width definitions, checks refinements and runs the mixed
 algorithm on random binary and Vámos instances. It checks the
 connected example separately at m = 2,3.
+
+[Redirecting certificates](REDIRECT.md) finds all labels with a
+one-comparison certificate on the actual completion in expected O(n)
+comparisons, even if no small minimal prefix exists.
