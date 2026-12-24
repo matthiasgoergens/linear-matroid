@@ -185,6 +185,9 @@ another adaptive rule.
 
 ## Bounded-degree preparation conjecture
 
+[The round lower bound](BATCH_BARRIER.md) shows that any such preparation
+requires unbounded adaptivity, even for binary matroids supplied as two bases.
+
 **For every matroid, using expected O(n) weight comparisons, reduce a
 constant fraction of the vertices of its possible-exchange graph to
 bounded degree.**
