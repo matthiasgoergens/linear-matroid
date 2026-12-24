@@ -115,3 +115,6 @@ The cost, cycle criterion and examples are mathematical proofs.
 [check_redirect.py](check_redirect.py) exhausts every completion and
 every single comparison of small random binary instances and checks
 the exact worst-case count by target deletion.
+
+[Allowing k comparisons](PAIR_CERT.md) is equivalent to a threshold
+problem on arbitrary hypergraphs, even at bounded matroid rank.

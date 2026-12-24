@@ -14,6 +14,10 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Two-comparison certificates](PAIR_CERT.md).** Finding them already
+encodes arbitrary graph threshold tests at rank six. Ordered targets
+or bounded triangular submatrices give linear bounds.
+
 **[Finding every one-comparison certificate](REDIRECT.md).** Two batches
 of set extrema find all labels decidable by one additional true comparison
 on the actual input. A directed cycle test gives the exact worst-case

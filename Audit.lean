@@ -945,3 +945,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Redirect.redirect
 #print axioms LinearMatroid.Redirect.sound
 #print axioms LinearMatroid.Redirect.single
+#print axioms LinearMatroid.PairCert.matroid
+#print axioms LinearMatroid.PairCert.detect
+#print axioms LinearMatroid.PairCert.coverBound
+#print axioms LinearMatroid.PairCert.encode
