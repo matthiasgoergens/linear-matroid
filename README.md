@@ -4,6 +4,8 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Local chains and shared deletion](LOCAL_BLOCKERS.md)** — sort
+  selected internal markers while handling arbitrary leaf endpoints.
 * **[A multiscale obstruction](TREE_ESCAPE.md)** — two binary bases
   where even n^c extra comparisons for fixed c < 1 leave a linear
   number of targets without fractional blockers.

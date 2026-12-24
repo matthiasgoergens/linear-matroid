@@ -1,5 +1,8 @@
 # How many extra comparisons can fractional blocking need?
 
+**Update.** [Combining local chains and shared deletion](LOCAL_BLOCKERS.md)
+handles arbitrary short claims mixing internal sibling groups and leaves.
+
 The [deletion argument](CONE_DELETION.md) requires a way to keep
 overlap small. Can we simply drop that condition, perhaps after
 a few extra comparisons? Even on binary matroids supplied as two

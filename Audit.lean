@@ -1151,3 +1151,5 @@ open LinearMatroid
 #print axioms LinearMatroid.TreeEscape.separate
 #print axioms LinearMatroid.TreeEscape.confined
 #print axioms LinearMatroid.TreeEscape.obstruction
+#print axioms LinearMatroid.LocalBlockers.boundaries
+#print axioms LinearMatroid.LocalBlockers.residual
