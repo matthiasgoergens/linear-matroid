@@ -538,3 +538,66 @@ theorem sweep_rebuild (f : Forest) (c : Canonical f) (nd : (contents f).Nodup) (
   exact ⟨rs,h,good,p.nodup_iff.mpr n,⟨p,r.2⟩,p.trans r.1.symm,e⟩
 
 end LinearMatroid.MeldForest
+
+namespace LinearMatroid.MeldForest
+open Sync
+
+/-- Number of link-history constructors inspected, stopping at each
+unmarked root. Charge an unmarked piece or a marked singleton at each leaf. -/
+def visits (m : Nat → Bool) : Tree → Nat
+  | .leaf _ => 1
+  | .fork a b => if m (root a) then 1 + visits m a + visits m b else 1
+
+private theorem visit_tree (m : Nat → Bool) (a : Tree) :
+    visits m a + 1 ≤ 2 * ((boundary m a).length + (bag a).countP m) := by
+  induction a with
+  | leaf x => cases h : m x <;> simp [visits,boundary,bag,h]
+  | fork a b l r =>
+    cases h : m (root a) <;>
+      simp [visits,boundary,bag,h,List.countP_append] <;> omega
+
+private theorem visit_all (m : Nat → Bool) (f : Forest) :
+    (f.map (visits m)).sum + f.length ≤
+      2 * ((pieces m f).length + (contents f).countP m) := by
+  induction f with
+  | nil => simp [contents,pieces]
+  | cons a f ih =>
+    have := visit_tree m a
+    simp only [pieces,List.flatMap_cons,List.length_append,List.map_cons,List.sum_cons,
+      List.length_cons,contents_cons,List.countP_append] at *
+    omega
+
+def visitCount (f : Forest) (d : Bag) :=
+  if d = [] then 0 else (f.map (visits (fun x => decide (x ∈ d)))).sum
+
+theorem visit_bound {f : Forest} (c : Canonical f) (nd : (contents f).Nodup)
+    {d : Bag} {b : Nat} (sol : d.Perm (cut (contents f) b).deleted) :
+    visitCount f d ≤ f.length + 6 * charge (contents f).length d.length := by
+  unfold visitCount
+  split
+  · omega
+  next ne =>
+    obtain ⟨eq,n,_⟩ := marked nd sol
+    have len := sol.length_eq
+    simp only [cut,List.length_take,List.length_mergeSort] at len
+    rw [←len] at n
+    have num := pieces_bound (down d) c.1
+      (show 0 < (contents f).countP (below d) by rw [n]; exact List.length_pos_iff.mpr ne)
+    have v := visit_all (below d) f
+    have congr (a : Tree) (e : ∀ x ∈ bag a, below d x = decide (x ∈ d)) :
+        visits (below d) a = visits (fun x => decide (x ∈ d)) a := by
+      induction a with
+      | leaf => rfl
+      | fork a b l r =>
+        obtain ⟨el,er⟩ := List.forall_mem_append.mp e
+        rw [visits,visits,el _ (root_mem a),l el,r er]
+    have ee := List.map_congr_left (l:=f) (f:=visits (below d))
+      (g:=visits (fun x => decide (x ∈ d)))
+      (fun a ha => congr a (fun x hx => eq x (List.mem_flatMap.mpr ⟨a,ha,hx⟩)))
+    rw [ee,n] at v
+    rw [n] at num
+    have u : d.length ≤ charge (contents f).length d.length := by
+      unfold charge; rw [Nat.mul_add,Nat.mul_one]; omega
+    omega
+
+end LinearMatroid.MeldForest

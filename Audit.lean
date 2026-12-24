@@ -492,3 +492,24 @@ open LinearMatroid
 
 #print axioms LinearMatroid.PivotTree.stays_positive
 #print axioms LinearMatroid.PivotTree.topLevels_lower
+
+#print axioms LinearMatroid.MeldTrace.correct
+#print axioms LinearMatroid.MeldTrace.fast_fresh
+#print axioms LinearMatroid.MeldTrace.unique_tasks
+#print axioms LinearMatroid.MeldTrace.bounds
+#print axioms LinearMatroid.MeldTrace.linear_inputs
+#print axioms LinearMatroid.MeldTrace.all_widths
+#print axioms LinearMatroid.MeldTrace.amortised
+#print axioms LinearMatroid.MeldTrace.process_ok
+#print axioms LinearMatroid.MeldTrace.online
+#print axioms LinearMatroid.MeldForest.layout
+#print axioms LinearMatroid.MeldForest.sweep_rebuild
+#print axioms LinearMatroid.MeldForest.visit_bound
+#print axioms LinearMatroid.MeldForest.meld_price
+#print axioms LinearMatroid.MeldForest.cache_roots
+#print axioms LinearMatroid.MeldCosts.total_bound
+#print axioms LinearMatroid.MeldLower.lower
+#print axioms LinearMatroid.MeldBlocks.lower
+#print axioms LinearMatroid.MeldTight.lower
+#print axioms LinearMatroid.MeldTight.sizes
+#print axioms LinearMatroid.MeldTight.matching

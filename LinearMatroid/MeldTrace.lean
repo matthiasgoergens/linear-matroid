@@ -1,7 +1,7 @@
 import LinearMatroid.MeldSync
 import LinearMatroid.MeldCosts
 import LinearMatroid.TwoExecute
-import LinearMatroid.TwoInvariant
+import LinearMatroid.MeldFresh
 
 /-! Histories use linear ownership: each meld consumes its two inputs.
 Reports are in syntax order. Independent branches may be interleaved by
@@ -32,10 +32,6 @@ def reports : Program → List Bag
   | .edit p _ => reports p
   | .meld p q => reports p ++ reports q
   | .ask p q => reports p ++ [(read q (exactState p)).1]
-
-def fresh (t : Two.Tree) : Contents :=
-  let b := TwoHeap.reference id t
-  ⟨b.live,b.rejected⟩
 
 def extend (t : Two.Tree) : Sync.Mod → Two.Tree
   | .ins x => .batch t [x] 0 0
@@ -88,7 +84,7 @@ def add : Buffer → Sync.Mod → Buffer
   | .path s ops, op => .path s (ops ++ [op])
 
 noncomputable def flush : Buffer → Contents
-  | .newTree t => fresh t
+  | .newTree t => arrive t
   | .path s ops =>
     finish s (synchronise Decision.evaluate cut s.live ops) []
 
@@ -104,7 +100,7 @@ private theorem carry (ops : Ops) (s : Contents) (extra : Bag) :
 
 theorem flush_ok (a : Buffer) : Same (flush a) (meaning a) := by
   cases a with
-  | newTree => exact same_refl _
+  | newTree t => exact arrive_ok t
   | path s ops =>
     have h := sync_correct (batch:=cut) Decision.evaluate_correct
       (fun _ _ _ => same_refl _) s.live ops
@@ -114,8 +110,8 @@ theorem flush_ok (a : Buffer) : Same (flush a) (meaning a) := by
     exact ⟨h.1,by simpa [flush,finish,run] using h.2.append_right s.deleted⟩
 
 def attach (s : Contents) (ops : Ops) (t : Two.Tree) : Buffer :=
-  .path ⟨s.live,s.deleted ++ (fresh t).deleted⟩
-    (ops ++ (fresh t).live.map Sync.Mod.ins)
+  .path ⟨s.live,s.deleted ++ (arrive t).deleted⟩
+    (ops ++ (arrive t).live.map Sync.Mod.ins)
 
 noncomputable def combine : Buffer → Buffer → Buffer
   | .newTree a, .newTree b => .newTree (.join a b)
@@ -136,7 +132,7 @@ private theorem push (xs : Bag) (s : Contents) :
 theorem attach_ok (s : Contents) (ops : Ops) (t : Two.Tree) :
     Same (meaning (attach s ops t)) (join (ops.foldl step s) (fresh t)) := by
   rw [attach,meaning,List.foldl_append,carry]
-  exact push _ _
+  exact chain (push _ _) (together (same_refl (ops.foldl step s)) (arrive_ok t))
 
 theorem combine_ok (a b : Buffer) :
     Same (meaning (combine a b)) (join (meaning a) (meaning b)) := by
