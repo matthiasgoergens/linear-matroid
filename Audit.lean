@@ -1139,3 +1139,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FractionalClaims.fractional
 #print axioms LinearMatroid.FractionalClaims.score
 #print axioms LinearMatroid.FractionalClaims.advantage
+#print axioms LinearMatroid.ConeDeletion.charge
+#print axioms LinearMatroid.ConeDeletion.promote
+#print axioms LinearMatroid.ConeDeletion.pack
+#print axioms LinearMatroid.ConeDeletion.budget
