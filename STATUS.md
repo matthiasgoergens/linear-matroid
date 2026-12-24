@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Arbitrary paths after linear preparation](PATH_HALVING.md).**
+On every matroid and after any linear comparison transcript, bounded
+actual certificate length suffices for exact expected linear search
+under the promise. Without a promise we can limit errors to the
+number of long proofs plus an arbitrarily small fixed fraction.
+
 **[Two tests per sweep step](BAND_SWEEP.md).** Bounded-length
 paths in any sparse comparison graph now suffice for linear
 comparisons with short claims. This includes conflicts represented

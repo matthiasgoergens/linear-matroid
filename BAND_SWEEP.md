@@ -1,5 +1,8 @@
 # Two tests per step remove the iterated logarithm
 
+**Update.** [Path halving](PATH_HALVING.md) removes the path-length
+restriction by changing the comparison graph between levels.
+
 Let D be a graph of known strict weight comparisons on n labels,
 oriented cheaper to dearer. Break ties by label. Put
 

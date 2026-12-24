@@ -1,5 +1,9 @@
 # Finding every available one-comparison certificate
 
+**Update.** [Path halving](PATH_HALVING.md) predicts membership
+from bounded-length actual proofs after any linear transcript.
+It need not identify the labels having short proofs.
+
 Fix the matroid, comparisons P and a hidden strict completion. A label
 is live if the comparisons so far permit both outcomes. We minimise.
 Unweighted work, including exhaustive searches, is free.
