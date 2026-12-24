@@ -869,3 +869,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ThinPaths.reports
 #print axioms LinearMatroid.QuotaCut.criterion
 #print axioms LinearMatroid.QuotaCut.cut
+#print axioms LinearMatroid.StopUnion.subadd
+#print axioms LinearMatroid.StopUnion.merge
+#print axioms LinearMatroid.StopUnion.common
+#print axioms LinearMatroid.StopUnion.escape

@@ -29,6 +29,10 @@ has a linear expectation](ORDER_ENTROPY.md).
 
 [Here is the exact cap optimiser](BRANCH_QUOTA.md) for a specified tree.
 
+[The extension to advice and grouped answers](MENU_BARRIER.md)
+allows the weights to influence the plan and the algorithm to
+report only a union for each group.
+
 ## A sparse binary presentation
 
 Let d grow through multiples of four and put m = 65536 d³, n = 2m.

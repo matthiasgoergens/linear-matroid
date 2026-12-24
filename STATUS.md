@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Advice and grouped answers](MENU_BARRIER.md).** Let h be the bits
+choosing the projection plan plus log₂ of the largest group size
+plus ceil(log₂ n). For any sublinear h, determining just the union
+per group with linear expected coverage costs Ω(n log(n/h)) on
+binary examples under uniform random orders.
+
 **[Sorting lower bound for fixed laminar projections](BRANCH_BARRIER.md).**
 On binary examples every safe laminar quotient on either side has
 rank O(n^(2/3)). Determining a fixed family's individual answers

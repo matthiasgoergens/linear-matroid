@@ -138,3 +138,4 @@ import LinearMatroid.CircuitQuota
 import LinearMatroid.BranchBarrier
 import LinearMatroid.ThinPaths
 import LinearMatroid.QuotaCut
+import LinearMatroid.StopUnion
