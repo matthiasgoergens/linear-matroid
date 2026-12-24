@@ -915,3 +915,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ContextMenu.amgm
 #print axioms LinearMatroid.ContextMenu.update
 #print axioms LinearMatroid.ContextMenu.tilt
+#print axioms LinearMatroid.LocalCut.bound
+#print axioms LinearMatroid.LocalCut.recover
+#print axioms LinearMatroid.LocalCut.misses
+#print axioms LinearMatroid.LocalCut.orientation
+#print axioms LinearMatroid.LocalCut.choose
