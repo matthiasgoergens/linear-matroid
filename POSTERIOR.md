@@ -208,3 +208,7 @@ arguments.
 [Single-comparison tests](PIVOT_GAIN.md) relate expected predecessor
 slack to the best comparison at a pivot, including a bound computable
 just from membership marginals and pairwise order probabilities.
+
+[Learning with a short list](RARE_SCALE.md) gives a sufficient condition
+on the mass of likely bases and separates squared movement from the
+information rate about the entire answer.

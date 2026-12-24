@@ -672,3 +672,14 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenPivot.rate
 #print axioms LinearMatroid.HiddenPivot.transcript
 #print axioms LinearMatroid.HiddenPivot.cover
+#print axioms LinearMatroid.RareScale.fits
+#print axioms LinearMatroid.RareScale.window
+#print axioms LinearMatroid.RareScale.grid
+#print axioms LinearMatroid.RareScale.series
+#print axioms LinearMatroid.RareScale.rare
+#print axioms LinearMatroid.RareScale.charge
+#print axioms LinearMatroid.RareScale.total
+#print axioms LinearMatroid.RareScale.near
+#print axioms LinearMatroid.RareScale.shift
+#print axioms LinearMatroid.RareScale.distance
+#print axioms LinearMatroid.RareScale.duel

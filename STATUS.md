@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Rare comparisons and short lists](RARE_SCALE.md).** A comparison
+  can move many membership probabilities even when every adaptive
+  experiment learns few bits per comparison. A linear list carrying
+  constant probability mass suffices for progress on any matroid.
+
 * **[Learning per comparison](POSTERIOR.md).** It suffices to get any
   positive constant rate of squared change in membership probabilities
   under diffuse priors. A local threshold test gives a necessary
