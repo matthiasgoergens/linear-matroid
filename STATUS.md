@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Short proofs and a two-chain obstruction](SHORT_COVER.md).**
+Shared tests compress to one batch costing O(n(1+d)) expected
+comparisons for total opposing list length d. Two comparisons of
+advice per outcome alone still permit a logarithmic adaptive
+set-extrema lower bound for a single graphic target.
+
 **[Hiding exchanges from adaptive extrema](HIDDEN_EXTREMA.md).**
 A binary example needs Θ(log n) set minima or maxima to distinguish
 orders that differ on linearly many winners in expectation. Revealing

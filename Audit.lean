@@ -1098,3 +1098,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ShortCover.compress
 #print axioms LinearMatroid.ShortCover.batch
 #print axioms LinearMatroid.ShortCover.predict
+#print axioms LinearMatroid.ChainBit.odd
+#print axioms LinearMatroid.ChainBit.even
+#print axioms LinearMatroid.ChainBit.alternates
+#print axioms LinearMatroid.ChainBit.interval
+#print axioms LinearMatroid.ChainBit.depth
