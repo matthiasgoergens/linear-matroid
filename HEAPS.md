@@ -212,3 +212,6 @@ The question of simplifying the online heap remains separate.
    adaptive restrictions and certified minors. A static one-sided solver
    suffices for optimisation by duality. It need not also implement the
    online batch interface. [Small restrictions alone have a limitation](COVERS.md).
+
+[One-sided progress on two bases](PARTIAL_STEP.md) turns the report
+excess into a residual rank and isolates a sufficient general primitive.

@@ -198,3 +198,6 @@ changes. Thus a monotone chain exists for *every* order. Efficient
 maintenance for even one order is a different question. A promising
 presentation must come with a proof that every matroid has one, or with
 a characterisation of the class it covers.
+
+[Partial two-basis reduction](PARTIAL_STEP.md) shows that certifying a
+constant fraction of the winners on two supplied bases also suffices.

@@ -548,3 +548,10 @@ open LinearMatroid
 #print axioms LinearMatroid.HybridStair.budget
 #print axioms LinearMatroid.HybridStair.sample_budget
 #print axioms LinearMatroid.PairFilter.threshold
+#print axioms LinearMatroid.PartialStep.outside
+#print axioms LinearMatroid.PartialStep.inside
+#print axioms LinearMatroid.PartialStep.large
+#print axioms LinearMatroid.PartialStep.lift
+#print axioms LinearMatroid.PartialStep.reject
+#print axioms LinearMatroid.PartialStep.cost
+#print axioms LinearMatroid.PartialStep.excess
