@@ -151,3 +151,6 @@ exchange proof, probability, entropy and algorithmic composition are
 written arguments. [check_rare_scale.py](check_rare_scale.py) checks
 the distribution for d = 4 and 8, including greedy by direct quota
 tests and every comparison at d = 4.
+
+[Lists of approximate bases](LOCAL_LIST.md) extend elimination to
+Hamming balls when there are small distinguishing sets.

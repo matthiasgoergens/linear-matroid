@@ -683,3 +683,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RareScale.shift
 #print axioms LinearMatroid.RareScale.distance
 #print axioms LinearMatroid.RareScale.duel
+#print axioms LinearMatroid.LocalList.bound
+#print axioms LinearMatroid.LocalList.only_local
+#print axioms LinearMatroid.LocalList.attain

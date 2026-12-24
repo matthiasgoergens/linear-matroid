@@ -95,3 +95,4 @@ import LinearMatroid.PivotGain
 import LinearMatroid.LocalSignal
 import LinearMatroid.HiddenPivot
 import LinearMatroid.RareScale
+import LinearMatroid.LocalList
