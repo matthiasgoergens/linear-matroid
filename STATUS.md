@@ -14,6 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Inversion matching](INVERSION_MATCH.md).** For any two weight
+orders Lean pairs the lost winners bijectively with gained winners
+that reverse their order. Few pairs crossing a small neighbourhood
+give a sufficient condition for informative local comparisons.
+
 **[Quadratic one-batch prediction](SHIFT_PAIRS.md).** Binary matroids
 on two bases can hide a translation matching. Even a free a-bit
 choice of batch can require Ω(n²/(a+1)) expected comparisons to

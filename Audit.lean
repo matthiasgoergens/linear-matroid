@@ -891,3 +891,6 @@ open LinearMatroid
 #print axioms LinearMatroid.TrieMessage.capRule
 #print axioms LinearMatroid.TrieMessage.capped
 #print axioms LinearMatroid.ShiftPairs.batch
+#print axioms LinearMatroid.InversionMatch.matching
+#print axioms LinearMatroid.InversionMatch.reversePair
+#print axioms LinearMatroid.InversionMatch.inversion
