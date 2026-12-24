@@ -1,5 +1,8 @@
 # Keeping packet errors from multiplying
 
+**Update.** [Freezing detected inversions](PACKET_FREEZE.md) gives
+exact expected O(n + e log² n) comparisons for fixed q.
+
 Use the [noisy chain pivot](NOISY_PIVOTS.md) setting. We know a partial
 order and a partition into antichains called packets. Layer i contains
 packets of size in [2^i,2^(i+1)) and has width at most q 2^(i+1).

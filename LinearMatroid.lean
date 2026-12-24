@@ -129,3 +129,4 @@ import LinearMatroid.CliquePeel
 import LinearMatroid.ChainPivots
 import LinearMatroid.NoisyPacket
 import LinearMatroid.Taper
+import LinearMatroid.PacketFreeze

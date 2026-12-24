@@ -820,3 +820,9 @@ open LinearMatroid
 #print axioms LinearMatroid.Taper.crossing
 #print axioms LinearMatroid.Taper.step
 #print axioms LinearMatroid.Taper.amortise
+#print axioms LinearMatroid.PacketFreeze.partition
+#print axioms LinearMatroid.PacketFreeze.missCharge
+#print axioms LinearMatroid.PacketFreeze.doubleCharge
+#print axioms LinearMatroid.PacketFreeze.pairCharge
+#print axioms LinearMatroid.PacketFreeze.exitCharge
+#print axioms LinearMatroid.PacketFreeze.stable

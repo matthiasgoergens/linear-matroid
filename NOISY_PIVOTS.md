@@ -1,5 +1,8 @@
 # Chain pivots with hidden exceptions
 
+**Update.** [Freezing detected inversions](PACKET_FREEZE.md) gives
+exact expected O(n + e log² n) comparisons for fixed q.
+
 A [chain pivot](CHAIN_PIVOTS.md) can certify a whole part of an
 antichain when its winners form a prefix. What if only approximately
 true, on the actual order alone?

@@ -32,6 +32,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Frozen inversions](PACKET_FREEZE.md).** Exact expected O(n + e log² n)
+  comparisons after one bounded-width-factor packet preparation with
+  e hidden exceptions. This supersedes the following two bounds. Lean
+  checks the probe counts and local potential update.
+
 * **[Tapered packet votes](TAPER.md).** With bounded layer width factor
   and O(n/log³ n) hidden exceptions, exact expected O(n(1 + log log log n))
   comparisons after preparation. The live error potential pays for
