@@ -60,6 +60,9 @@ This is a research record, not a claim to have settled the literature.
 * **[Lean theorems and proof guide](FORMAL.md)** — linear comparison
   trees for raw heap evaluation, destructive melds and hierarchical
   quotas. Includes separate sorted-block and order-statistic proofs.
+* **[Sparse samples for arbitrary two-ended trees](DESCENT.md)** —
+  an O(n^(1/3)) terminal sample certifies at least a quarter of the labels.
+  [Lean comparison proof](LinearMatroid/Descent.lean).
 * **[Online Sync Heap with destructive meld](MELD_SYNC.md)** — O(n + d log(1+k))
   across multiple queues. Lean checks the [costed runs](LinearMatroid/MeldQueues.lean)
   and a [matching worst-case family](LinearMatroid/MeldTight.lean) on one queue.

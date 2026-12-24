@@ -137,12 +137,14 @@ is O(log(2+L)). Thus the bound is also
     O(n + h log(h+1) log(2+log(h+1))).
 
 The thin-batch staircase has h proportional to n and falls straight
-into the final sort. Handling it by this method alone remains open.
+into the final sort. [Iterated sampling](DESCENT.md) handles arbitrary
+trees using exact block summaries. The same note gives an alternative
+that removes pop rounding but can leave too many distinct representatives.
 
 ## Evidence
 
 [LocalPivots.lean](LinearMatroid/LocalPivots.lean) checks variable-scale
-rounding, legality, threshold preservation, protection through a pop
+rounding, legality, threshold preservation, protection through a pop,
 the volume implication given the counting hypotheses and the 33h bound. The entropy
 argument, group construction, tree induction and overall recurrence
 above are written proofs. [local_pivots.py](local_pivots.py) implements

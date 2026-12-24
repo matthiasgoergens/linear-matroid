@@ -527,3 +527,4 @@ open LinearMatroid
 #print axioms LinearMatroid.Two.Descent.descend
 #print axioms LinearMatroid.Two.Descent.quarter
 #print axioms LinearMatroid.Two.Descent.solve
+#print axioms LinearMatroid.Two.Weighted.one_copy
