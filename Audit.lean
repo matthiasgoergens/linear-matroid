@@ -1124,3 +1124,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalSort.middle
 #print axioms LinearMatroid.LocalSort.pack
 #print axioms LinearMatroid.LocalSort.cover
+#print axioms LinearMatroid.BandSweep.high
+#print axioms LinearMatroid.BandSweep.nearby
+#print axioms LinearMatroid.BandSweep.sweep
+#print axioms LinearMatroid.BandSweep.twoTests
