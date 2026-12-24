@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Descending probes](RARE_PROBE.md).** For m = O(n) arbitrary
+lists and exp(O(m)) records, O(n + m(1+log* n)) expected comparisons
+suffice. All batched extrema together cost O(n). An integer potential
+charges both the failed probes and the lost forecasts.
+
 **[Probing unsorted lists](PREFIX_PROBE.md).** Search public lists
 for prefixes with at most d exceptions, covering safe forecasts from
 an exponential menu. Shared sequence intervals give a linear bound.

@@ -1,5 +1,9 @@
 # Searching unsorted lists for useful exchange comparisons
 
+**Update.** [Descending probes](RARE_PROBE.md) reduce the arbitrary
+list bound to O(n (1+log* n)) when m = Θ(n), with a sharper bound
+for smaller menus and fewer lists.
+
 Suppose the neighbours worth checking for each element tend to come
 early in a list we can write down from the matroid. The list order
 need have **no connection with weight order**. How can we stop at the
