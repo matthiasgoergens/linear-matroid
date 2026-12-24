@@ -1,5 +1,9 @@
 # Combining two rank functions without sorting
 
+[Chain pivots](CHAIN_PIVOTS.md) extend the linear bound to every
+fixed number of rank functions. The two-function case below gives
+the stronger reduction to disjoint selections.
+
 **Theorem.** Suppose M, N₁ and N₂ are matroids on the same labels and
 
     r_M(S) = min(r₁(S), r₂(S))    for every S.

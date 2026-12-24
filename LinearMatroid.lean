@@ -126,3 +126,4 @@ import LinearMatroid.RunRepair
 import LinearMatroid.TwoRanks
 import LinearMatroid.Frontier
 import LinearMatroid.CliquePeel
+import LinearMatroid.ChainPivots

@@ -801,3 +801,12 @@ open LinearMatroid
 #print axioms LinearMatroid.CliquePeel.single
 #print axioms LinearMatroid.CliquePeel.clique
 #print axioms LinearMatroid.CliquePeel.rejected
+#print axioms LinearMatroid.ChainPivots.hit
+#print axioms LinearMatroid.ChainPivots.accumulate
+#print axioms LinearMatroid.ChainPivots.progress
+#print axioms LinearMatroid.ChainPivots.thinPivots
+#print axioms LinearMatroid.ChainPivots.thinChains
+#print axioms LinearMatroid.ChainPivots.copies
+#print axioms LinearMatroid.ChainPivots.sumLayers
+#print axioms LinearMatroid.ChainPivots.layer
+#print axioms LinearMatroid.ChainPivots.roundCost

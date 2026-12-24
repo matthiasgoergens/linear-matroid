@@ -16,6 +16,7 @@ equivalent to the main question even with progress only in expectation.
 
 | Problem | Result | Evidence and limits |
 |---|---|---|
+| [Combining k ranks](CHAIN_PIVOTS.md) | Deterministic O(kn) additional comparisons given k auxiliary greedy bases whose rank functions have pointwise minimum equal to the target rank | Includes cyclic flats covered by k laminar families. Written proof, Python implementation and Lean cost lemmas. |
 | [Laminar quotas](paper/selection.pdf) | Deterministic elementary selection in 35n comparisons, including lower and upper quotas at a feasible fixed size | Written proof and [executable Lean solver](DIRECT.md) with a proved oracle counter. The older [decision-tree result](FORMAL.md) for upper quotas has a larger constant. |
 | [Shy double-ended meldable heaps](TWO_SIDED.md) | All three final sets in 70n comparisons | Destructive melds, no order of deletions. [Soft-heap alternative](SOFT_TWO.md) uses first reports, with no lifetime corruption budget. |
 | [Total work](RAM.md) | Linear on explicit trees in the paper's RAM model | Lean bounds hand-assigned charges. Direct addressing is a modelling assumption. Building the tree from arbitrary predicates is separate. |
@@ -31,6 +32,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Chain pivots](CHAIN_PIVOTS.md).** If every antichain has a
+  subset of relative size 1/q on which winners always form a prefix,
+  O(n (1 + log q)) deterministic comparisons suffice. In particular
+  this removes the logarithmic overhead from the next result.
 * **[Many rank functions](SIGNATURE_PACKETS.md).** Given k auxiliary
   optima with pointwise minimum rank equal to the target, the remaining
   expected comparison cost is O(n (k + log log(n+2))). Packet lengths

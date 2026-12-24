@@ -1,5 +1,10 @@
 # Many rank functions in nearly linear comparisons
 
+**Update.** [Chain pivots](CHAIN_PIVOTS.md) now give deterministic
+O(n (1 + log q)) comparisons under the same hypotheses. The earlier
+list construction and the counterexample below remain useful for
+comparing approaches.
+
 Fix a partial order P of learned comparisons. For each ideal I write
 d(x,I) for the rank increase on adding an available label x. Suppose
 we know a colouring with q colours such that simultaneously available
