@@ -65,3 +65,4 @@ import LinearMatroid.LocalOrder
 import LinearMatroid.VerifyOracle
 import LinearMatroid.SampleCut
 import LinearMatroid.HybridStair
+import LinearMatroid.PairFilter

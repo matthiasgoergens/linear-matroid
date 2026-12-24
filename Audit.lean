@@ -547,3 +547,4 @@ open LinearMatroid
 #print axioms LinearMatroid.HybridStair.multiplier
 #print axioms LinearMatroid.HybridStair.budget
 #print axioms LinearMatroid.HybridStair.sample_budget
+#print axioms LinearMatroid.PairFilter.threshold
