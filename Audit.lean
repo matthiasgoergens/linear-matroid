@@ -864,3 +864,6 @@ open LinearMatroid
 #print axioms LinearMatroid.BranchBarrier.hasLeft
 #print axioms LinearMatroid.BranchBarrier.block
 #print axioms LinearMatroid.BranchBarrier.barrier
+#print axioms LinearMatroid.ThinPaths.aggregate
+#print axioms LinearMatroid.ThinPaths.tailBound
+#print axioms LinearMatroid.ThinPaths.reports

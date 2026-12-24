@@ -86,8 +86,7 @@ In particular, a nonempty T contains a left label. These conclusions
 apply even if some labels of Cᵧ were dropped as loops or lie in
 different blocks.
 
-Take H empty, a flat since we removed loops. If B contains a left
-labels, its rank is at most a since every right label is spanned
+Take H empty, a flat since we removed loops. Writing a for the number of left labels in B, its rank is at most a since every right label is spanned
 by the left ones by local cyclicity. When a ≤ d², private neighbours
 give |B| ≥ da/2. Otherwise |B| > d² and rank is at most d. In either
 case d rank(Q_B) ≤ 2|B|. Sum over blocks to prove the first bound.
@@ -163,6 +162,47 @@ independent coins and average the inequalities before choosing the
 side. A binary comparison transcript is a prefix code for its leaf,
 and Y is determined there, proving the claimed comparison bound.
 
+## A counting proof with a tail bound
+
+For every fixed δ > 0, the probability of covering at least δn
+labels **and** spending fewer than cδ n log₂ n comparisons tends
+to zero, for a sufficiently small positive constant cδ. Thus if
+coverage is guaranteed, the lower bound holds with high probability.
+Here is a proof without entropy.
+
+Use ε = δ/8 and b = floor(√d). For fixed Y and prefix P with m′
+remaining labels, keep D(P,Y) if P is good and b|D| ≤ m′. Otherwise
+replace D by the empty list. Call a position a hit when its next
+label belongs to this shortened list.
+
+For the **actual** random report, conditional on any good prefix,
+E|D(P,Y)| ≤ m′/d by the fixed witness bound. Markov gives probability
+at most b/d that the list is too long. Thus the expected number of
+positions lost to long lists is at most nb/d, with no independence
+assumption. With probability 1−o(1) fewer than δn/8 positions are
+lost this way and all prefixes from ceil(εn) onwards are good.
+Apply this argument separately in both directions. If total coverage
+is at least δn, one side covers at least δn/2 positions and hence
+has at least k = floor(δn/5) hits for all sufficiently large n.
+
+Now **freeze** a proposed report Y. Its lists give a test on the
+permutation tree with at most m′/b marked children out of m′ at
+every node. At most 2ⁿ n! / bᵏ permutations have at least k hits.
+Indeed, assign each path weight b raised to its number of hits.
+The outgoing multipliers at a node sum to at most 2m′. Induction
+bounds total weight by 2ⁿ n!, proving the count. This step does
+not assume a frozen report is typical or correct on these paths.
+
+For fixed coins at most 2ᴸ reports can occur within L comparisons.
+Union bounding over them and the two directions gives
+
+    Pr[coverage ≥ δn and comparisons ≤ L] ≤ o(1) + 2^(L+n+1) / b^k.
+
+Since log₂ b is asymptotic to (log₂ n)/6, one can take
+L = floor((δ/60)n log₂ n). All bounds are uniform in the coins.
+This also implies the expectation version since coverage never
+exceeds n.
+
 ## The output requirement matters
 
 For every cocircuit D take the rank-one projection on D with loops
@@ -188,6 +228,8 @@ their size bound, the expansion implication and their cyclicity in the
 tree, `barrier` proves d times rank is at most twice the leaf count.
 It derives the descent through large caps and the local rank and
 private-neighbour bounds. The flat lemma also covers nonempty flats
-for the random prefix argument. The expander existence proof, binary
+for the random prefix argument. [ThinPaths.lean](LinearMatroid/ThinPaths.lean)
+checks the permutation count and its sum over at most 2ᴸ reports
+using induction on remaining positions. The expander existence proof, binary
 representation, reduction to the tree hypotheses, probability and
 information bounds are written proofs.

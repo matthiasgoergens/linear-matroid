@@ -136,3 +136,4 @@ import LinearMatroid.PairStair
 import LinearMatroid.PairTower
 import LinearMatroid.CircuitQuota
 import LinearMatroid.BranchBarrier
+import LinearMatroid.ThinPaths
