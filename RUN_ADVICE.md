@@ -1,5 +1,8 @@
 # Learning just enough order to break up large exchanges
 
+For arbitrary subsets of pairs see [graph entropy](GRAPH_ENTROPY.md).
+That bound has an extra log log factor on the entropy term.
+
 Let a known family of forbidden sets on n labels have sizes between
 2 and d. Call a set good if it contains no forbidden set. We want
 to partition the actual strict weight order into **consecutive good

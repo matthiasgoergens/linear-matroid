@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Learning arbitrary edge directions](GRAPH_ENTROPY.md).** Joint
+entropy H of any requested comparisons gives an expected bound of
+O(n + H log log(n+4)). This allows arbitrary sets of edges hitting
+large possible-exchange cliques.
+
 **[Learning runs from advice](RUN_ADVICE.md).** Consecutive blocks
 with bounded forbidden witnesses cost O(n + H) expected comparisons
 when a correct block description has entropy H. This includes all

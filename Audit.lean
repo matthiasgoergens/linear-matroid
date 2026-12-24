@@ -1064,3 +1064,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RunAdvice.once
 #print axioms LinearMatroid.RunAdvice.miss
 #print axioms LinearMatroid.RunAdvice.layer
+#print axioms LinearMatroid.GraphEntropy.leaveOneOut
+#print axioms LinearMatroid.GraphEntropy.split
+#print axioms LinearMatroid.GraphEntropy.halve
+#print axioms LinearMatroid.GraphEntropy.volume
+#print axioms LinearMatroid.GraphEntropy.budget
