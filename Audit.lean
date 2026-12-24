@@ -558,3 +558,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Freeze.four
 #print axioms LinearMatroid.Freeze.count
 #print axioms LinearMatroid.MatchedCut.bounds
+#print axioms LinearMatroid.Release.exitOrder
+#print axioms LinearMatroid.Release.shortage
+#print axioms LinearMatroid.Release.checkpoint
+#print axioms LinearMatroid.Release.band

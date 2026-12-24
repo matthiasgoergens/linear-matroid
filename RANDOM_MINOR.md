@@ -117,3 +117,6 @@ identify a single specified safe contraction. The frozen labels may be
 wrong. The [one-sided Borůvka target](PARTIAL_STEP.md) asks for certified
 membership. Here we get quantitative improvement of an arbitrary basis,
 which is a different possible starting point for a repair algorithm.
+
+[Random release and LP prices](RELEASE.md) studies the whole sequence
+of nested free sets, with a uniform upper bound and a laminar obstruction.
