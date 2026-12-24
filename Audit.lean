@@ -535,3 +535,4 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalOrder.sandwich
 #print axioms LinearMatroid.LocalOrder.width
 #print axioms LinearMatroid.LocalOrder.residual
+#print axioms LinearMatroid.VerifyOracle.lower
