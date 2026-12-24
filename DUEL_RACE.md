@@ -87,3 +87,6 @@ can vary. Take D a common multiple of the possible counts and 2,
 repeating each option equally often at each state. The application
 of this abstract bound to the two samplers and the overall comparison
 analysis are written proofs.
+
+[Batching the first race](DUEL_BATCH.md) lets O(n) predictions share
+the same linear budget at fixed radius.

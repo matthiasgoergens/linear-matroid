@@ -696,3 +696,8 @@ open LinearMatroid
 #print axioms LinearMatroid.DuelSample.decay
 #print axioms LinearMatroid.DuelRace.certificate
 #print axioms LinearMatroid.DuelRace.count
+#print axioms LinearMatroid.DuelBatch.round_size
+#print axioms LinearMatroid.DuelBatch.amortise
+#print axioms LinearMatroid.DuelBatch.retry
+#print axioms LinearMatroid.DuelBatch.loss
+#print axioms LinearMatroid.DuelBatch.buckets

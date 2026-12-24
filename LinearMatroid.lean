@@ -99,3 +99,4 @@ import LinearMatroid.LocalList
 import LinearMatroid.SeedOrder
 import LinearMatroid.DuelSample
 import LinearMatroid.DuelRace
+import LinearMatroid.DuelBatch

@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Batched duels](DUEL_BATCH.md).** For every matroid a list of L bases
+  with one within k exchanges of optimal yields a prediction within 9k
+  in O(n + L(k+1) log(k+2)) expected comparisons. Thus O(n) candidates
+  suffice at fixed radius, including exact repair under this promise.
+
 * **[Approximate lists](LOCAL_LIST.md).** Two projected matroids give
   exact minimum errors consistent with a local comparison order.
   [Seed sets](SEED_ORDER.md) characterise when the two predictions
