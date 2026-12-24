@@ -834,3 +834,10 @@ open LinearMatroid
 #print axioms LinearMatroid.BinarySpacer.pathEq
 #print axioms LinearMatroid.BinarySpacer.pathEntry
 #print axioms LinearMatroid.BinarySpacer.tail
+#print axioms LinearMatroid.FlatPacking.expansion
+#print axioms LinearMatroid.FlatPacking.falling
+#print axioms LinearMatroid.FlatPacking.subsetEq
+#print axioms LinearMatroid.FlatPacking.separate
+#print axioms LinearMatroid.FlatPacking.preserve
+#print axioms LinearMatroid.FlatPacking.plateau
+#print axioms LinearMatroid.FlatPacking.pack

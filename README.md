@@ -4,6 +4,9 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Packing ordered minors by repeating a flat](FLAT_PACKING.md)** —
+  a rank proof extending the direct-sum result to all minor-closed
+  classes excluding a fixed long line or its dual.
 * **[Excluding direct sums in binary matroids](BINARY_SPACERS.md)** — how
   two intervening blocks remove a dimension of interaction, extending
   the regular-matroid comparison bound to repeated Fano obstructions.

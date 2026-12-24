@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Packing by a repeated flat](FLAT_PACKING.md).** Excluding direct sums
+preserves linear comparison bounds within any minor-closed class excluding
+a fixed long line or its dual. This includes every fixed finite field.
+The proof uses rank alone and gives explicit bounds. Lean checks the
+one-step split and simultaneous preservation of a left slice.
+
 **[Repeated binary obstructions](BINARY_SPACERS.md).** Linear comparison
 bounds for binary classes excluding individual minors extend to excluding
 their direct sum. In particular, deterministic linear comparisons suffice

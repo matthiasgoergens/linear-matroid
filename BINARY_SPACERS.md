@@ -1,5 +1,9 @@
 # Excluding repeated minors in binary matroid optimisation
 
+**Update.** [A shorter rank proof](FLAT_PACKING.md) works over every
+fixed finite field and more generally under a long-line exclusion.
+It avoids Ramsey extraction and gives explicit bounds.
+
 **Theorem.** Fix a finite list of nonempty binary matroids
 N₁,…,Nₖ. Suppose linear comparison algorithms are available for each
 class of binary matroids avoiding Nᵢ as a minor. Then linear comparisons
