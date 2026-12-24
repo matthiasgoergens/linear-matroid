@@ -719,3 +719,6 @@ open LinearMatroid
 #print axioms LinearMatroid.FreeRows.toggle
 #print axioms LinearMatroid.FreeRows.charge
 #print axioms LinearMatroid.FreeRows.column
+#print axioms LinearMatroid.UnequalRelease.many
+#print axioms LinearMatroid.UnequalRelease.score
+#print axioms LinearMatroid.UnequalRelease.volume

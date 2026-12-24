@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Unequal release](UNEQUAL_RELEASE.md).** A constant fraction of
+  sampled rows surviving in expectation suffices when rows are sampled
+  much more sparsely than outsiders. Low rank pays for the sample solve.
+  This can work even when 95% of sampled rows change.
 * **[Random release and sparse rows](FREE_ROWS.md).** It suffices to
   choose a reference basis whose optimum after independent p-release
   changes by O(p²n) exchanges at a sufficiently small constant scale.

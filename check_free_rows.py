@@ -3,7 +3,7 @@ from random import Random
 from check_boundary import greedy
 
 
-def check(cols, order, c):
+def check(cols, order, c, d):
     n = len(cols)
     E = set(range(n))
     B = greedy(cols, (), range(n))
@@ -25,12 +25,13 @@ def check(cols, order, c):
         for b, x in left:
             assert x in X and b not in S and x not in S
             assert {y for y, z in improvement if z == x and y in S | {b}} == {b}
-        mass = c ** (n-len(S))
+        mass = c ** len(B-S) * d ** len(X-S)
         error += mass * len(F-B)
         rows += mass * len(B & changed)
         cols_hit += mass * len(H)
         edges += mass * len(left)
-    assert rows == cols_hit == c * error
+    assert rows == c * error
+    assert cols_hit == d * error
     assert edges <= c * cols_hit
     return len(sample)
 
@@ -41,5 +42,5 @@ if __name__ == '__main__':
     for n in range(1, 11):
         for _ in range(80):
             cols = [rng.randrange(1 << (1+n//2)) for _ in range(n)]
-            total += check(cols, rng.sample(range(n), n), rng.randrange(1, 12))
+            total += check(cols, rng.sample(range(n), n), rng.randrange(1, 12), rng.randrange(12))
     print(f'Checked {total} release sets on 800 binary instances')
