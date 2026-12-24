@@ -204,3 +204,4 @@ import LinearMatroid.PrefixProbe
 import LinearMatroid.RareProbe
 import LinearMatroid.TableSample
 import LinearMatroid.RowStars
+import LinearMatroid.SplitForest

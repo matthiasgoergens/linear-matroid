@@ -1209,3 +1209,9 @@ open LinearMatroid
 #print axioms LinearMatroid.RowStars.coverage
 #print axioms LinearMatroid.RowStars.record
 #print axioms LinearMatroid.RowStars.truncated
+#print axioms LinearMatroid.SplitForest.fixed
+#print axioms LinearMatroid.SplitForest.intermediate
+#print axioms LinearMatroid.SplitForest.connected
+#print axioms LinearMatroid.SplitForest.split
+#print axioms LinearMatroid.SplitForest.difference
+#print axioms LinearMatroid.SplitForest.distinctCharges
