@@ -770,3 +770,8 @@ open LinearMatroid
 #print axioms LinearMatroid.LaminarScreen.bound
 #print axioms LinearMatroid.LaminarScreen.screen
 #print axioms LinearMatroid.LaminarScreen.deficit
+#print axioms LinearMatroid.CyclicSplit.agree
+#print axioms LinearMatroid.CyclicSplit.closure
+#print axioms LinearMatroid.CyclicSplit.lift
+#print axioms LinearMatroid.CyclicSplit.gap
+#print axioms LinearMatroid.CyclicSplit.uniqueViolation

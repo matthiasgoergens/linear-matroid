@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[First failure of a relaxation](CYCLIC_SPLIT.md).** Deterministic
+  O((1+h)n) comparisons when the cyclic flats omitted by a laminar
+  family have inclusion height h. Each failure permanently settles
+  a whole flat. The bound extends to rank gaps of other relaxations.
+
 * **[Laminar relaxation](LAMINAR_SCREEN.md).** Rank quotas on a chain
   give the exact maximum number of real winners in any target set
   consistent with the relaxed answer. Bounded nullity of that answer
