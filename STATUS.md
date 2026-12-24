@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[One fixed batch of set extrema costs sorting](EXTREMA_SHADOW.md).**
+Even approximate prediction on binary matroids can require Ω(n log n)
+comparisons when decoding from predetermined set extrema, individual
+verification flags or ordered prefixes. The report computation can
+share comparisons and adapt freely.
+
 **[Adaptive thresholds for large lists](THRESHOLD_LIST.md).** One
 sorted sample plus adaptive outsider comparisons handles lists of
 exp(O(n/log n)) possible optima in linear comparisons to any fixed

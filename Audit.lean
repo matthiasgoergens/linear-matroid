@@ -899,3 +899,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ThresholdList.witnesses
 #print axioms LinearMatroid.ThresholdList.laplace
 #print axioms LinearMatroid.ThresholdList.coverage
+#print axioms LinearMatroid.ExtremaShadow.exposed
+#print axioms LinearMatroid.ExtremaShadow.decode
+#print axioms LinearMatroid.ExtremaShadow.transfer
+#print axioms LinearMatroid.ExtremaShadow.coupled
+#print axioms LinearMatroid.ExtremaShadow.masses
+#print axioms LinearMatroid.ExtremaShadow.density

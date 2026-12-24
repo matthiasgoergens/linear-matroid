@@ -147,3 +147,4 @@ import LinearMatroid.TrieMessage
 import LinearMatroid.ShiftPairs
 import LinearMatroid.InversionMatch
 import LinearMatroid.ThresholdList
+import LinearMatroid.ExtremaShadow
