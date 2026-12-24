@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Batch prefix repair](BATCH_REPAIR.md).** A shared sampling filter
+  handles even exponentially many projections. Combining the primal
+  and reversed dual improves every prefix by up to t units in one
+  batch. The cost depends on the union of projected answers.
+
 * **[Simultaneous prefix repair](PREFIX_REPAIR.md).** One batch of
   nominations decreases every positive prefix deficit by at least one.
   Expected linear comparisons suffice for linear total prefix deficit.

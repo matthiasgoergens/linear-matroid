@@ -110,3 +110,6 @@ set extrema are written arguments. [check_prefix_repair.py](check_prefix_repair.
 checks the update on all 368,640 ordered binary instances [I|A] for
 three-by-three A and on 500 larger examples. It uses direct scans
 rather than the comparison-efficient set extrema algorithm.
+
+[Batch repair](BATCH_REPAIR.md) gives a t-unit update when the projected
+answers overlap enough to make their union cheap to sort.

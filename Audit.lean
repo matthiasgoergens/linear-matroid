@@ -628,3 +628,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixRepair.crossing
 #print axioms LinearMatroid.PrefixRepair.gain
 #print axioms LinearMatroid.PrefixRepair.decay
+#print axioms LinearMatroid.BatchRepair.identity
+#print axioms LinearMatroid.BatchRepair.safe
+#print axioms LinearMatroid.BatchRepair.witness
+#print axioms LinearMatroid.BatchRepair.progress
+#print axioms LinearMatroid.BatchRepair.joint
+#print axioms LinearMatroid.BatchRepair.spans
