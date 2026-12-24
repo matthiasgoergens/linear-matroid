@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Improving cuts](IMPROVING_CUTS.md).** Solve projected blocks of
+  any reference basis independently. The number of mistakes is bounded
+  by a maximum matching of crossing improvements. [Matrix completion](ORDERED_MATRIX.md)
+  extends this to comparisons between represented matroids.
+
 * **[One sorted sample](SHARED_SAMPLE.md).** With expected linear
   comparisons one can select from exp(O(n/log² n)) approximate
   predictions of radius O(n/log² n) to any fixed positive error

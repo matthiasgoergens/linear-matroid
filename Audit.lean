@@ -712,3 +712,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SharedSample.depends
 #print axioms LinearMatroid.SharedSample.thin
 #print axioms LinearMatroid.SharedSample.laplace
+#print axioms LinearMatroid.ImprovingCuts.close
+#print axioms LinearMatroid.ImprovingCuts.lift
+#print axioms LinearMatroid.ImprovingCuts.fixed
+#print axioms LinearMatroid.ImprovingCuts.bridge
