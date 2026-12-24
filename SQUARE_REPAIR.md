@@ -121,11 +121,66 @@ at most 24Lk. Since cₕ = 24(2ʰ − 1) and 2ʰ = O(1 + log L), this
 proves the claim. As usual one can cap the cost by sorting on budget
 exhaustion at O(n log n) comparisons and apply Markov's inequality.
 
+## Fresh predictions allow more errors
+
+Suppose every minor admits an expected linear comparison algorithm
+that predicts a subset with an expected fraction of wrong membership
+bits bounded by a fixed constant
+
+    δ < 3 − 2√2 ≈ 0.085786.
+
+**Then exact Las Vegas optimisation takes expected linear comparisons.**
+This includes rank-sized guesses with expected misses at most n/24,
+since each miss gives two wrong bits. The [previous sufficient
+condition](PREDICT.md) was n/96 misses. The new condition still
+needs a predictor, and this is open in general.
+
+Use a single square per node and get a fresh prediction on each
+recursive call. Conditional on the parent and its prediction, let
+v ≤ 1/2 be the outsider sample rate. Count just the live outsider
+labels across children.
+
+* The two upper corners have 2|T| − a₀ live outsiders in total.
+* The lower corners receive the two vertical survivor lists. At the
+  last corner we also fix a₂ outsider winners. They all occur on
+  its survivor list because they win globally.
+
+Thus the expected number of live outsider labels is exactly
+
+    2v |X| + E[(1/v − 1)a₀ + a₁/v − a₂]
+      ≤ 2v |X| + (2/v − 2)a.
+
+Here a₀ ≤ a₂ and a₀,a₁ ≤ a. The coefficient 1/v − 2 remaining
+on a₀ is nonnegative. Dualising gives the row bound
+2u |B| + (2/u − 2)b for an independent row rate u ≤ 1/2.
+Different rates may be useful for asymmetric errors. Each rate must
+be chosen before drawing the samples. The estimate does not require
+knowing the errors.
+
+Set both rates to p. Averaging over predictions, expected total
+child size is at most
+
+    [2p + (2/p − 2)δ] n.
+
+At p = 1 − 1/√2 this factor is strictly below one under the stated
+condition. A nearby fixed rational rate works by continuity. For
+instance p = 2/7 gives factor 4/7 + 5δ, at most 83/84 for n/24
+misses.
+
+As in the [prediction recursion](PREDICT.md), define all descendant
+inputs using the mathematical answers and independent randomness,
+before executing the four dependent solves. Conditional contraction
+makes the total expected size summable over depths, hence there are
+almost surely finitely many nonempty calls. Skip empty calls. On
+each finite tree the four-corner proof gives exactness. Expected
+local comparison costs sum to O(n).
+
 ## Checks
 
 [SquareRepair.lean](LinearMatroid/SquareRepair.lean) checks winner
 and loser persistence, cancellation over lists, the outside error
-bound for arbitrary predictions, and the size and cost recurrences.
+bound for arbitrary predictions, and the size and cost recurrences,
+including the refined directional charge and the rational-rate margin.
 [Repair.lean](LinearMatroid/Repair.lean) supplies the biased filter
 bound. Duality, assembly of the four minors and asymptotic analysis
 are written arguments. [The reference check](check_square_repair.py)

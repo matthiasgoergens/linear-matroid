@@ -1013,3 +1013,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SquareRepair.outside
 #print axioms LinearMatroid.SquareRepair.size
 #print axioms LinearMatroid.SquareRepair.charge
+#print axioms LinearMatroid.SquareRepair.direction
+#print axioms LinearMatroid.SquareRepair.fresh

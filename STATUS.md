@@ -17,7 +17,9 @@ equivalent to the main question even with progress only in expectation.
 **[Shared sample repair](SQUARE_REPAIR.md).** Given any prediction
 with k wrong membership bits, exact recovery takes expected
 O(n + k log n (1 + log log n)) comparisons. One random minor supplies
-both filters and keeps the total child error at most 2k.
+both filters and keeps the total child error at most 2k. With fresh
+predictions, n/24 expected misses for a rank-sized guess suffice
+for exact expected linear comparisons.
 
 **[Halving cell connectivity](CUT_DECAY.md).** After a maximum cut,
 the maximum residual cut values after deletion and contraction sum

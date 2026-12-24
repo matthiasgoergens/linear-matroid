@@ -51,7 +51,8 @@ def repair(rank, order, rows, samples):
     h = solve(s,outside,set(),(s&f)|u)
     w, z = row_filter(outside,h), out_filter(rows,g)
     result = solve(rows,outside,(rows-w)|(h&outside),(w&g)|(z-h))
-    assert sum(sizes) <= 2*len(s|t)+sum(map(len,(v,u,w,z)))
+    assert (sum(sizes)+len(f&t)+len(s-f)+len(rows-g)+len(h&outside)
+            == 2*len(s|t)+sum(map(len,(v,u,w,z))))
     assert sum(x for x,y in errors) == len(truth-rows)+len(g-rows) <= 2*len(truth-rows)
     assert sum(y for x,y in errors) == len(rows-truth)+len(s-h) <= 2*len(rows-truth)
     return result

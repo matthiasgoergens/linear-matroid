@@ -95,4 +95,28 @@ theorem charge (D L n m k q a : Nat) (pos : 0 < D) (small : D ≤ L)
   simp only [Nat.add_mul,Nat.mul_add,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] at h u v w ⊢
   simp only [← Nat.mul_assoc] at h u v w ⊢
   omega
+/-- Refined size bound in one direction. For example x is p times the expected outsider sample size,
+sample rate p/q at most one half, errors a at the root and i,j,h
+at corners 0,1,2. m counts all live outsider labels across children.
+Inputs are expectations scaled to a common integer denominator. -/
+theorem direction (x p q a i j h m : Nat)
+    (rate : 2*p ≤ q) (shared : i ≤ h) (first : i ≤ a) (last : j ≤ a)
+    (identity : p*(m+i+h) = 2*x + q*(i+j)) :
+    p*m + 2*p*a ≤ 2*x + 2*q*a := by
+  have := Nat.mul_le_mul_left p shared
+  have := Nat.mul_le_mul_left q last
+  have gap := Nat.mul_le_mul_right (a-i) rate
+  have := Nat.mul_le_mul_right a rate
+  have := Nat.mul_le_mul_right i rate
+  have z := Nat.mul_le_mul_left (2*p) first
+  have y := Nat.mul_le_mul_left q first
+  rw [Nat.mul_sub, Nat.mul_sub] at gap
+  simp only [Nat.mul_add, Nat.mul_assoc] at *
+  omega
+
+/-- Rate 2/7. k is the expected number of wrong membership bits.
+A positive linear margin in 3n - 35k implies geometric decay. -/
+theorem fresh (n k m gap : Nat) (bound : 7*m ≤ 4*n + 35*k)
+    (quality : 35*k + gap ≤ 3*n) : 7*m + gap ≤ 7*n := by omega
+
 end LinearMatroid.SquareRepair

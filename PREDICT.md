@@ -1,5 +1,9 @@
 # Constant-error prediction suffices for exact matroid optimisation
 
+**Update.** [Sharing one sampled minor](SQUARE_REPAIR.md#fresh-predictions-allow-more-errors)
+relaxes the n/96 condition below to n/24. The original constants
+remain useful for reductions that budget extra recursive calls.
+
 **Theorem.** The following are equivalent in the weight comparison model
 with free unweighted computation. Expectations are for each fixed input.
 Use a strict order, breaking ties consistently.
