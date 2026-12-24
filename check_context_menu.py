@@ -15,7 +15,7 @@ class Cut:
     thresholds: dict
 
 
-def plan(cols, rng, order, sample):
+def plan(cols, rng, order, sample, tilt):
     n = len(cols)
     basis = greedy(cols, (), rng.sample(order, n))
     count = rng.randint(1, min(4, n))
@@ -38,6 +38,15 @@ def plan(cols, rng, order, sample):
         norm = sum(raw.values())
         assert 1 <= norm <= Fraction(4, 3)
         live = {d: v/norm for d, v in raw.items()}
+        if tilt is not None:
+            base = 1 / (1 - tilt / 2)
+            prior = live
+            live = {d: w / base**len(d - center) for d, w in prior.items()}
+            live[frozenset(center)] += 1 - sum(live.values())
+            assert sum(w * base**len(d-center) for d, w in live.items()) <= 2
+            for d in live:
+                assert live[d] * base**len(d-center) >= prior[d]
+                assert base**len(answer-center) / base**len(answer-d) <= base**len(d-center)
         thresholds = {}
         for d in raw:
             row = [-1]*n
@@ -51,12 +60,12 @@ def plan(cols, rng, order, sample):
     return cuts
 
 
-def trial(cols, rng, p, tau):
+def trial(cols, rng, p, tau, tilt=False):
     n = len(cols)
     order = rng.sample(range(n), n)
     position = {x: i for i, x in enumerate(order)}
     sample = [x for x in order if rng.random() < p]
-    plans = [plan(cols, rng, order, sample) for _ in range(rng.randint(1, 4))]
+    plans = [plan(cols, rng, order, sample, p if tilt else None) for _ in range(rng.randint(1, 4))]
     num = len(plans)
     h = log(num) + min(sum(-log(c.live[c.answer]) for c in cuts)/len(cuts)
                        for cuts in plans)
@@ -128,3 +137,10 @@ if __name__ == '__main__':
         hits += removed
         capped += caps
     print(f'500 menus passed with {total} cuts, {probes} probes, {hits} successful probes and {capped} caps')
+
+    for _ in range(250):
+        n = rng.randint(2, 9)
+        r = rng.randint(1, n-1)
+        cols = [1 << j for j in range(r)] + [rng.randrange(1 << r) for j in range(n-r)]
+        trial(cols, rng, Fraction(rng.randint(1, 8), 8), Fraction(1, 128), tilt=True)
+    print('250 tilted menus passed with exact moment checks')

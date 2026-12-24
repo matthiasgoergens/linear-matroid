@@ -18,7 +18,10 @@ equivalent to the main question even with progress only in expectation.
 sample tests exp(O(n/log n)) plans, each with arbitrarily many cuts.
 The expected comparison cost is linear if one plan has mean cut cost
 O(n/(log n log log n)). The returned plan can have arbitrarily small
-constant expected cost as a fraction of n.
+constant expected cost as a fraction of n. [A cut entropy
+criterion](CUT_ENTROPY.md) permits linear cut costs and achieves
+additive εn accuracy when the plan and a random cut answer together
+take O(n/log n) bits to describe.
 
 **[Random cuts choose local contractions](CROSS_CONTEXT.md).** For
 any basis and block partition, two cut solves and one minor per

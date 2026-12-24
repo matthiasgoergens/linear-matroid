@@ -88,4 +88,31 @@ theorem update {h : Nat} (s : Tree h) (v : valid s) (P w cap : Rat)
     rw [ite_eq_right e]
     exact ⟨lt,lower,upper⟩
 
+/-- If the loss is 1-Lipschitz and the guessed answer is d exchanges
+away, the sampled violation bound pays for the tilt. Take a = 1-p/2
+and b = 1/a. The variable m is the mean of 2^(-violations). -/
+theorem tilt (a b m : Rat) (ha : 0 ≤ a) (hb : 1 ≤ b) (cancel : b*a = 1)
+    (truth guess d : Nat) (lip : truth ≤ guess + d) (moment : m ≤ a^d) :
+    b^truth * m ≤ b^guess := by
+  have pos : 0 ≤ b := by grind
+  have up : b^truth ≤ b^(guess+d) := by
+    generalize guess + d = n at lip ⊢
+    induction lip with
+    | refl => exact Rat.le_refl
+    | @step n h ih =>
+      rw [Rat.pow_succ]
+      have := Rat.mul_le_mul_of_nonneg_left hb (Rat.pow_nonneg (n := n) pos)
+      grind
+  have e : b^(guess+d) * a^d = b^guess := by
+    clear lip moment up
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      rw [Nat.add_succ, Rat.pow_succ, Rat.pow_succ a]
+      calc
+        _ = (b^(guess+d) * a^d) * (b*a) := by grind
+        _ = _ := by rw [cancel,ih,Rat.mul_one]
+  exact Rat.le_trans (Rat.mul_le_mul_of_nonneg_left moment (Rat.pow_nonneg pos))
+    (e ▸ Rat.mul_le_mul_of_nonneg_right up (Rat.pow_nonneg ha))
+
 end LinearMatroid.ContextMenu
