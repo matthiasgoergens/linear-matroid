@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Nominations behind unknown blockers](TRANSVERSAL_NOMINATION.md).**
+  Sampling rows and solving one low-rank transversal matroid uncovers
+  many distinct minima when deleting a small hidden set would do so.
+  Flat complements may come from arbitrary unrelated bases.
+
 * **[Changing reference bases](WITNESS_RUNS.md).** Winner and loser
   predictions may use a fresh basis at every step. The error bound
   counts runs of deletions on a hidden cover, or the rank released.

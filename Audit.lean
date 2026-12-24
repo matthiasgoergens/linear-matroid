@@ -755,3 +755,8 @@ open LinearMatroid
 #print axioms LinearMatroid.WitnessRuns.errors
 #print axioms LinearMatroid.WitnessRuns.winner
 #print axioms LinearMatroid.WitnessRuns.loser
+#print axioms LinearMatroid.TransversalNomination.newTarget
+#print axioms LinearMatroid.TransversalNomination.occupied
+#print axioms LinearMatroid.TransversalNomination.insertMass
+#print axioms LinearMatroid.TransversalNomination.coverage
+#print axioms LinearMatroid.TransversalNomination.score
