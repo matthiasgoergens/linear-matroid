@@ -75,3 +75,4 @@ import LinearMatroid.PriceBand
 import LinearMatroid.ReleaseTree
 import LinearMatroid.DrainGreedy
 import LinearMatroid.LocalRepair
+import LinearMatroid.ReportArea

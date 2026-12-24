@@ -580,3 +580,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalRepair.safe
 #print axioms LinearMatroid.LocalRepair.collision
 #print axioms LinearMatroid.LocalRepair.repair
+#print axioms LinearMatroid.ReportArea.bracket
+#print axioms LinearMatroid.ReportArea.identity
+#print axioms LinearMatroid.ReportArea.total_width
