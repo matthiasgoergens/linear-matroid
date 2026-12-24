@@ -4,6 +4,8 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Fractional countertests](FRACTIONAL_CLAIMS.md)** — positive
+  coverage of short wins suffices if losses block them fractionally.
 * **[Two-row projection unions](ROW_SPLIT.md)** — an equivalent
   table problem and a lower bound for fixed witness lists.
 * **[A separation on the same binary matroids](SPARSE_NOISE.md)** —

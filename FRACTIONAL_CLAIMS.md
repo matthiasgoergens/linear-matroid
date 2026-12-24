@@ -1,0 +1,159 @@
+# Short proofs on just one side
+
+A comparison can put an entire downset below a target. Instead of
+counting how many such downsets certify a loss, we can ask how well
+a random one contradicts proposed wins. **Only the win side needs
+a short description.** There is no need to encode any of the
+distributions witnessing losses.
+
+## A concrete preparation target
+
+Use a strict order, minimise, and let P be any transcript of m comparisons
+on n ≥ 1 labels. Write z ≤ₚ y for reachability, including equality.
+Handle fixed answers directly. At each live x list all feasible win
+claims U of length at most d, for a fixed positive d. A claim guarantees
+a win if all its labels are dearer than x. This includes all short
+comparison proofs by [redirection](REDIRECT.md). We may also use any
+subfamily selected from P.
+
+Count two quantities on the actual input.
+
+* g counts winners with a satisfied listed claim, including known winners.
+* b counts losers for which the following linear program is infeasible,
+  omitting known losers. For a fixed integer k ≥ 1, put a probability
+  distribution on labels y actually cheaper than x, such that for
+  **each** listed U,
+
+      Pr[there is a z in U with z ≤ₚ y] ≥ 1/k.
+
+  With no listed claims the condition is automatic.
+
+**Theorem.** For any fixed ε > 0, in expected
+O_{d,k,ε}(n log₂(2+m/n)) further comparisons on each order we can
+output W missing at most εn of those g winners and containing at most
+b losers. The algorithm knows neither g nor b. It does not test LP
+feasibility on the actual order. In particular if b = 0 there are
+no false positives, even if most winners have no short proof.
+
+Thus it suffices on every required two-basis instance to prepare P
+in expected linear comparisons and have
+
+    E[g − 96b] ≥ δn
+
+for an absolute δ > 0. Take ε = δ/2 and apply [noisy partial
+answers](NOISY.md), since |W| − 96|W − G| ≥ g − εn − 96b.
+One may reverse the order and dualise. The construction of such
+preparations for arbitrary matroids remains open.
+
+Any actual loss proof of length at most k gives a feasible distribution.
+Redirect it to cheaper endpoints and sample uniformly. Every win
+claim conflicts with some endpoint by reachability. But it suffices
+to hit the **listed** win claims fractionally. For example if every
+loser has such a short proof we only need a positive fraction of
+short wins, however long the other win proofs are.
+
+## Why only one side pays for a description
+
+Record for each target its cheapest satisfied win claim, or a blank
+if none is satisfied. Minimise the sum of powers of two with the
+cheapest key getting the largest power, so on nonblanks this minimises
+over all listed claims. With distinct labels in each claim the
+[histogram argument](CHAIN_CLAIMS.md#how-to-count-the-possibilities)
+bounds the number of records by
+
+    N ≤ 2ⁿ binom(n+dn,n).
+
+Use all records from extensions of P. In particular the actual
+record is present. Blanks include **both** uncovered winners and
+losers. Start with unit weights. At target x do the following.
+
+1. If at most ρ = 2^(−a) of the weight is nonblank here, omit x
+   from W, multiply the weights of the blank records by ρ, and move on.
+2. Otherwise sample a nonblank record by weight and a uniform
+   endpoint z of its claim, giving a distribution μ. Call y heavy if
+   μ{z : z ≤ₚ y} ≥ α = 1/(dk).
+3. Use the reversed [path sweep](PATH_HALVING.md#what-the-search-needs)
+   with threshold α. It asks at most 8/α comparisons with x.
+   On a pass all heavy y are dearer than x. Put x in W and move on.
+   On a failure a nominee at or below x has at least α/4 of the
+   endpoint mass known at or below it. Discard all records thereby
+   contradicted and retry this target. Equality to x is free to test.
+
+In step 3 a failure removes at least ρα/4 of total record weight.
+The actual record cannot be removed. On a loser with a feasible LP,
+sample y independently from its distribution. For every claim in
+the pool, the probability of z ≤ₚ y is at least 1/(dk), since a
+hit contains at least one of at most d endpoints. Averaging over
+the pool gives a **cheap heavy y**, excluding a pass. This proves
+the false positive bound.
+
+With s omissions, t of them actual blanks, and f failures,
+
+    ρᵗ ≤ N (2ρ)ˢ (1−ρα/4)ᶠ.
+
+Hence (a−1)(s−t) ≤ log₂ N + t. Choose a constant integer a ≥ 2
+large enough that s−t ≤ εn. Also f = O_{d,k,ε}(n).
+This proves the recall and cost bounds, including a single shared
+path preparation. No independence assumption on the hidden order
+was used.
+
+## Long claims on both sides
+
+More generally supply a known menu of at most exp(Cn) records. Each
+entry is blank or a distribution on keys claimed to be dearer than x.
+On the actual order require one record whose nonblank entries are
+supported entirely on dearer keys and cover g winners. For each
+loser except b allow a distribution on cheaper keys y such that
+for **every** nonblank entry ν at this target,
+
+    Pr[z ≤ₚ y] ≥ α,    z drawn from ν independently of y.
+
+The same conclusion holds for constant α > 0 and C. Simply mix the
+entry distributions in step 2. A false claim at even one support
+point still invalidates the whole record. No length bound is needed.
+For example one may index records by bases B. At x in B one may use
+any distribution on its fundamental cocircuit minus x, or keys
+known above those labels. At the true basis all those assertions
+hold. Obtaining enough conflict with actual losses is the hard part.
+
+### A graphic separation
+
+Fix l ≥ 2. Index rows and columns separately by the l-subsets of
+{1,…,2l}. Form internally disjoint paths between two vertices, one
+path per row A, with one edge e(A,B) per column B in series. Add a
+direct edge x between the terminals. Add bridge edges z_i, u_A, v_B and y_j
+on fresh leaves. The known comparisons are just
+
+    z_i < u_A for i in A,    u_A < e(A,B) < v_B,    v_B < y_j for j in B.
+
+Every z_i is below every y_j by transitivity. With r rows
+there are only 2r² + 2lr comparisons for at least r² edges.
+
+Consider two promised cases, all z above x or all y below x.
+In the first case x wins because no path precedes it. In the second
+it loses because every path does. One win entry uniform on the z's
+and one loss distribution uniform on the y's have conflict probability
+one. In fact comparing x to one z distinguishes the promised cases.
+
+Yet certifying **either answer against all extensions of P** takes
+at least l+1 new comparisons. By redirection, a win proof must put
+an upset above x meeting every row. Each z_i covers the rows
+containing i, each u_A or path edge covers only its row,
+and v_B and y_j cover none. At most l choices cannot cover all rows. Replace
+each single-row choice by any index in that row, then choose a row
+avoiding the chosen indices. Dually a loss proof needs a downset
+containing an entire row. At most l choices leave a column untouched
+by the same argument. Conversely l+1 distinct indices suffice on
+either promised side. This separation concerns one target, not a
+hard family for optimisation.
+
+## Formal scope
+
+[FractionalClaims.lean](LinearMatroid/FractionalClaims.lean) proves
+the double counting for arbitrary rational distributions represented
+by repetitions, including the conversion from hits on variable-length
+claims to heavy endpoints, and the score inequality. For the uniform
+endpoint experiment replicate each row inversely to its length
+before applying the variable-length lemma with the original d.
+The menu algorithm, application of the path sweep, reduction and
+graphic example above are mathematical arguments.

@@ -1,5 +1,8 @@
 # Short certificates after any linear comparison transcript
 
+**Update.** [Fractional countertests](FRACTIONAL_CLAIMS.md) allow
+long opposite proofs and require short wins on only a positive fraction.
+
 **Theorem.** Fix d ≥ 1 and ε > 0. On a known n-label matroid let P
 be any transcript of m weight comparisons. Count a label as easy
 if on the actual order there exist at most d further true comparisons
