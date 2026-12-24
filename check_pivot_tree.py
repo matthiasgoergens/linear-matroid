@@ -1,8 +1,8 @@
-"""Run against quick.py on the randomised branch. See PIVOTS.md."""
+"""Check first hits for the reference pivot solver. See PIVOTS.md."""
 import random
 from itertools import product
 
-import quick
+import pivot_scan as quick
 
 
 def family(height):

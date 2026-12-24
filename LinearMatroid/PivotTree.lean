@@ -86,3 +86,65 @@ theorem lower (h : Nat) (bs : List Batch)
   omega
 
 end LinearMatroid.PivotTree
+
+namespace LinearMatroid.PivotTree
+
+/-- Each ancestor adds a sibling of capacity b, two private labels and
+one quota slot. The count outside the untouched subtree can exceed
+the increase in quota by at most the number of ancestors. -/
+def ancestorCap (c : Nat) : List Nat → Nat
+  | [] => c
+  | b :: bs => ancestorCap c bs + b + 1
+
+def outside : List Nat → Nat
+  | [] => 0
+  | b :: bs => outside bs + b + 2
+
+theorem slack (c : Nat) (bs : List Nat) :
+    ancestorCap c bs + bs.length = c + outside bs := by
+  induction bs with
+  | nil => rfl
+  | cons b bs ih => rw [ancestorCap, List.length_cons, outside]; omega
+
+theorem cap_height (j : Nat) : j ≤ cap j := by
+  induction j with
+  | zero => decide
+  | succ j ih => rw [cap]; omega
+
+theorem stays_positive (j used : Nat) (bs : List Nat)
+    (top : bs.length < j) (independent : used ≤ outside bs) :
+    used < ancestorCap (cap j) bs := by
+  have := slack (cap j) bs
+  have := cap_height j
+  omega
+
+/-- Only bill the first k levels. -/
+def topLevels : Nat → Nat → List Nat
+  | 0, _ => []
+  | _+1, 0 => []
+  | k+1, j+1 => size (j+1) :: (topLevels k j ++ topLevels k j)
+
+theorem topLevels_mass (k h : Nat) (fit : k ≤ h) :
+    k * size h ≤ 2 * (topLevels k h).sum := by
+  induction k generalizing h with
+  | zero => simp
+  | succ k ih =>
+    cases h with
+    | zero => omega
+    | succ h =>
+      have bound := ih h (by omega)
+      have large := (binding h).2
+      have := cap_height h
+      rw [topLevels, List.sum_cons, List.sum_append, Nat.succ_mul, size,
+          Nat.mul_add, Nat.mul_left_comm k 2]
+      omega
+
+theorem topLevels_lower (h k : Nat) (bs : List Batch) (fit : k ≤ h)
+    (cover : (bs.flatMap Batch.hits).Perm (topLevels k h)) :
+    k * size h ≤ 4 * bill bs := by
+  have a := budget bs
+  rw [perm_sum cover] at a
+  have := topLevels_mass k h fit
+  omega
+
+end LinearMatroid.PivotTree

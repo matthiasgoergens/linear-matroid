@@ -489,3 +489,6 @@ open LinearMatroid
 
 #print axioms LinearMatroid.PivotTree.binding
 #print axioms LinearMatroid.PivotTree.lower
+
+#print axioms LinearMatroid.PivotTree.stays_positive
+#print axioms LinearMatroid.PivotTree.topLevels_lower

@@ -203,9 +203,75 @@ first-pivot argument establishing these hypotheses for the algorithm,
 the expectation estimates and the multiple-pivot extension are written
 proofs.
 
-[check_pivot_tree.py](check_pivot_tree.py) instruments the separate
-randomised branch's quick.py (tested at b37dbf4). Point PYTHONPATH
-at the directory containing that module and run python3 -B
-check_pivot_tree.py. It checks the intact-support invariant at each
+[check_pivot_tree.py](check_pivot_tree.py) instruments the standalone
+[reference pivot solver](pivot_scan.py). Run `python3 -B check_pivot_tree.py`. It checks the intact-support invariant at each
 first hit, coverage, the answer, actual scan counts and the inequality.
 Median and extreme pivot choices are supplied for free in these tests.
+
+## Reversing the staircase
+
+Use the same rule at every node of a chain or a complete binary tree.
+Each node adds two private labels and deletes one minimum. Forward
+priority is descending postorder (children first). Reverse priority
+reverses the entire list. Capacities stay fixed.
+
+**Reversing a chain makes a single global threshold sufficient.**
+For m nodes the top m items satisfy every prefix quota i, since
+at most max(0,2i−m) are in the first i pairs. Thus they form a basis.
+
+More generally, whenever the heaviest r items of a rank-r instance
+are a basis, the uniform pivot solver takes at most 4n comparisons in
+expectation. A split after j items gives a free heavy part if j ≤ r
+and a rank-zero light part if j ≥ r. For j = n the lightest pivot
+is simply removed in a binding component. The surviving problem
+inherits a feasible heaviest basis by restriction or contraction.
+Removing loops and coloops preserves the property, as does passing
+to each direct summand, since the basis restricts to a basis there.
+Thus the total remaining population is at most max(j,n−j). Apply
+the [four-credit sum](LinearMatroid/PivotDepth.lean) to population
+in place of incidence count, using t = n−j. For an input promised
+to satisfy this property, plain linear selection also suffices.
+
+**Both orientations of the balanced tree require Ω(nh) fresh scan
+comparisons.** In fact any priority order in which every subtree is
+an interval works. Consider an untouched subtree v of height j and
+depth d, counting edges from the root. Let c be its quota. For any
+ancestor u at distance a ≤ d, write B for the sum of the capacities
+of the sibling subtrees along that path. Then
+
+    quota(u) = c + B + a,
+    independent elements in u outside v ≤ B + 2a.
+
+Consequently u retains positive capacity whenever c > d, even if
+both private items of every ancestor precede v. The first-hit proof
+above applies to all such v. We need only the top ceil(h/2) levels.
+There j = h−d > d and c = 2^j−1 ≥ j. Each level contributes at
+least n/2 incidences. Charging just those levels as before gives
+
+    C ≥ n ceil(h/2) / 4 ≥ nh/8.
+
+[PivotTree.lean](LinearMatroid/PivotTree.lean) proves the ancestor
+arithmetic and the truncated charge under the same nested-cover
+hypothesis. The interpretation in terms of independent sets and
+the recursion is a written argument.
+
+### Reproducible experiment
+
+Run `python3 -B check_orientations.py`. Entries are mean weight
+comparisons per label for 30 seeded uniform-pivot runs per cell.
+The tests compare every answer to independent bottom-up truncation
+and check that the required supports are intact at their first hit.
+
+| Labels | Chain forward | Chain reverse | Binary forward | Binary reverse |
+|---:|---:|---:|---:|---:|
+| 14 | 2.714 | 2.071 | 2.105 | 2.338 |
+| 62 | 5.435 | 3.068 | 3.941 | 3.844 |
+| 254 | 8.136 | 3.178 | 5.250 | 5.273 |
+| 1,022 | 10.783 | 3.154 | 6.733 | 6.638 |
+| 4,094 | 13.572 | 3.420 | 8.090 | 8.005 |
+
+The standalone solver reproduced the figures obtained with quick.py
+at b37dbf4 on the separate randomised branch. The timing of structural
+operations is outside this experiment. Nothing in the lower bound
+prevents using comparisons across scans or certifying a proposed
+answer before the first scan.
