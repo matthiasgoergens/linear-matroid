@@ -29,8 +29,17 @@ def check(order, oracle, rng):
                     edges.add(frozenset((x, y)))
         return edges, bad
 
-    g = scan(rank.__getitem__, frozenset(), order)
     ideals = close()
+    # Largest circuit visible among labels available at a single ideal.
+    width = dict.fromkeys(e, 1)
+    for base in ideals:
+        front = {x for x in e-base if pred[x] <= base}
+        for t in subsets(front):
+            if (t and rank[base|t] == rank[base] + len(t)-1
+                    and all(rank[(base|t)-{x}] == rank[base|t] for x in t)):
+                for x in t:
+                    width[x] = max(width[x], len(t))
+    g = scan(rank.__getitem__, frozenset(), order)
     edges, bad = graph(ideals)
     omega = max(len(s) for s in rank if all(frozenset(t) in edges for t in combinations(s, 2)))
     # Small test packet sizes so that both steps run on small instances.
@@ -61,6 +70,8 @@ def check(order, oracle, rng):
         new, _ = graph(ideals)
         assert new <= edges
         assert all(frozenset(t) in new for t in combinations(top, 2))
+        assert all(rank[s-u]+len(u) == rank[s]+1 for u in subsets(top) if u)
+        assert all(len(top) <= width[x] for x in top)
         x = max(top, key=order.index)
         assert x not in g
         cost += len(top)-1
@@ -68,6 +79,7 @@ def check(order, oracle, rng):
         lost.add(x)
         ideals = close()
     assert e-lost == g and cost <= (omega-1)*len(lost)
+    assert cost <= sum(width[x]-1 for x in lost)
     return len(packets), cost
 
 

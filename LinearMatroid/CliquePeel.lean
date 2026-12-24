@@ -81,3 +81,47 @@ theorem rejected (f : First M p A K w) {x : α} (hx : top p A x)
   omega
 
 end LinearMatroid.CliquePeel
+
+namespace LinearMatroid.CliquePeel
+open Classical SwapComponents
+variable {α : Type} {M : Rank α} {p : α → α → Prop}
+    {A K : Mask α} {w : Mask α → Nat}
+
+/-- Remove any list of distinct maximal elements. -/
+def strip (A : Mask α) (xs : List α) : Mask α := fun v => A v ∧ v ∉ xs
+
+theorem frontier (f : First M p A K w) (xs : List α)
+    (nd : xs.Nodup) (tops : ∀ t ∈ xs, top p A t) :
+    ideal p (strip A xs) ∧ (∀ t ∈ xs, avail p (strip A xs) t) ∧
+      w (strip A xs) + xs.length = w A := by
+  induction xs with
+  | nil =>
+    rw [show strip A [] = A by funext v; simp [strip]]
+    simp [f.down]
+  | cons y ys ih =>
+    obtain ⟨n,d⟩ := List.nodup_cons.mp nd
+    obtain ⟨i,a,c⟩ := ih d (fun t m => tops t (by simp [m]))
+    have hy := tops y (by simp)
+    have ty : top p (strip A ys) y :=
+      ⟨⟨hy.1,n⟩,fun t v => hy.2 t v.1⟩
+    have eq : strip A (y::ys) = erase (strip A ys) y := by
+      funext v; simp [strip,erase]; grind
+    have count := f.count _ y ty.1
+    rw [ite_eq_right (single f hy).1] at count
+    refine ⟨eq.symm ▸ remove i ty,?_,by rw [eq,List.length_cons]; omega⟩
+    intro t m
+    exact ⟨fun u => u.2 m,fun v e =>
+      ⟨f.down v t e (tops t m).1,fun k => (tops v k).2 t (tops t m).1 e⟩⟩
+
+/-- The full frontier is one circuit after contracting the remainder.
+Its rank deficit disappears on deleting any nonempty sublist. -/
+theorem circuit (f : First M p A K w) (xs : List α) (ne : xs ≠ [])
+    (nd : xs.Nodup) (tops : ∀ t ∈ xs, top p A t) :
+    M.r (strip A xs) + xs.length = M.r A + 1 := by
+  obtain ⟨i,_,c⟩ := frontier f xs nd tops
+  obtain ⟨t,m⟩ := List.exists_mem_of_ne_nil xs ne
+  have h := tops t m
+  have e := f.exactBelow _ i (fun _ u => u.1) ⟨t,h.1,fun u => u.2 m⟩
+  rw [e,c,(single f h).2.2]
+
+end LinearMatroid.CliquePeel

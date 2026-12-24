@@ -931,3 +931,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SwapLink.witness
 #print axioms LinearMatroid.SwapLink.connected
 #print axioms LinearMatroid.SwapLink.matching
+#print axioms LinearMatroid.CliquePeel.frontier
+#print axioms LinearMatroid.CliquePeel.circuit

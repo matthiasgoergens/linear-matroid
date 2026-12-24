@@ -77,3 +77,64 @@ removal claims and the rejection from minimal-ideal count hypotheses.
 Existence, iteration and the comparison bound are written proofs.
 [The checker](check_clique_peel.py) enumerates all ideals on small
 instances and checks each clique, each removal and the total charge.
+
+## Charging a single simultaneous circuit
+
+There is a sharper bound that can exploit a comparison transcript
+even when the graph has very large cliques. For every ideal I let
+
+    N_I = (M/I) restricted to the labels available immediately after I.
+
+Define c(x) as the largest size of a circuit through x in any N_I,
+or 1 if there is none. These are unweighted quantities. With G the
+true minimum basis, the above algorithm costs at most
+
+    ∑_{x outside G} (c(x) − 1).
+
+A bound known before seeing G follows by maximising the sum over
+cobases. One can also use the analogous bound for the dual in the
+reversed transcript, choosing the direction with the better guarantee.
+In particular a bounded **average** c suffices for linear comparisons.
+
+**Proof.** At a peel let A be the first deficient ideal and T all
+its maxima. Removing any nonempty U ⊆ T gives a proper ideal, and
+none of the removed labels are marked. Thus
+
+    r(A − U) = r(A) + 1 − |U|.
+
+Put I = A − T. Every member of T is available after I. The formula
+says that T has rank |T|−1 in N_I and every proper subset is
+independent. Hence T itself is a circuit, including the possible
+singleton case. This is stronger than the pairwise clique test.
+Adding comparisons can only remove ideals and shrink their available
+sets. Every new circuit under consideration was already present
+at the same ideal in the original transcript. Charge the |T|−1
+comparisons to the newly marked loser. Each loser is charged once.
+
+Every circuit here induces a clique, by taking the remaining circuit
+members first to witness each edge. The converse size bound can fail
+arbitrarily badly. For example take the cycle matroid of the complete
+bipartite graph K_(2,m) with no comparisons, m ≥ 2. Every pair of
+edges lies on a four-cycle, so the clique number is 2m. Every circuit
+in every minor has size at most four, since a circuit of a contraction
+lifts to a circuit by adding contracted elements. Thus even the
+primal rule costs at most 3(m−1) comparisons. More generally this
+extends the bounded-circuit argument to conditional circuits at the
+frontiers of a partial order.
+
+**A preparation test.** For each circuit of size greater than b in
+any N_I, require that at least two of its labels become comparable.
+It suffices to choose a graph of queries containing a pair inside
+each such circuit. Another option is to sort overlapping subsets
+with total sorting cost O(n), requiring that some subset meet each
+large circuit at least twice. The property survives arbitrary query
+outcomes. Then peeling costs at most (b−1)(n−r). For example one
+may sort all labels with c(x) > b when there are O(n/log n) of them.
+The test alone cannot handle all matroids. With no comparisons in
+U(r,n), b < r+1, every r+1 labels form a circuit. A graph of direct
+queries meeting them all must have independence number at most r.
+
+[Lean](LinearMatroid/CliquePeel.lean) proves the simultaneous
+availability and rank identities in `frontier` and `circuit`.
+[The checker](check_clique_peel.py) enumerates the initial conditional
+circuits and checks the charge and rank identities through every peel.

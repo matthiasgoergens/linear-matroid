@@ -80,3 +80,6 @@ Solve those labels, contract the winners and delete the losers.
 Earlier answers only shrink the later graphs, and the instance sizes
 decrease geometrically. A general procedure for the preparation
 is still missing.
+
+[Simultaneous circuits](CLIQUE_PEEL.md#charging-a-single-simultaneous-circuit)
+can give linear complexity even when the links are complete graphs.
