@@ -966,3 +966,9 @@ open LinearMatroid
 #print axioms LinearMatroid.OrderRepair.respects
 #print axioms LinearMatroid.OrderRepair.distance
 #print axioms LinearMatroid.OrderRepair.budget
+#print axioms LinearMatroid.BlockerMenu.forced
+#print axioms LinearMatroid.BlockerMenu.persists
+#print axioms LinearMatroid.BlockerMenu.misses
+#print axioms LinearMatroid.BlockerMenu.packing
+#print axioms LinearMatroid.BlockerMenu.drift
+#print axioms LinearMatroid.BlockerMenu.wave

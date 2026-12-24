@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Menus of imperfect nominations](BLOCKER_MENU.md).** It suffices
+to list exp(O(n/log n)) bases with one having O(n) improving
+exchanges. More generally the rows can come from different bases.
+A noisy threshold scan and one sampled transversal solve handle
+unknown blockers even if every proposed minimum is wrong.
+
 **[Unreliable order promises](ORDER_REPAIR.md).** A linear solver
 for all extensions of a guessed partial order can be simulated after
 covering its inversions. A small expected fraction of exceptional
