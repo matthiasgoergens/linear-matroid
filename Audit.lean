@@ -1215,3 +1215,8 @@ open LinearMatroid
 #print axioms LinearMatroid.SplitForest.split
 #print axioms LinearMatroid.SplitForest.difference
 #print axioms LinearMatroid.SplitForest.distinctCharges
+#print axioms LinearMatroid.LabelFilter.raises
+#print axioms LinearMatroid.LabelFilter.safe
+#print axioms LinearMatroid.LabelFilter.sampledBound
+#print axioms LinearMatroid.LabelFilter.survivors
+#print axioms LinearMatroid.LabelFilter.budget
