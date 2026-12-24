@@ -745,3 +745,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ShuffleCut.crossing
 #print axioms LinearMatroid.ShuffleCut.lift
 #print axioms LinearMatroid.ShuffleCut.patch
+#print axioms LinearMatroid.PivotPlan.tail
+#print axioms LinearMatroid.PivotPlan.errors
+#print axioms LinearMatroid.PivotPlan.separated

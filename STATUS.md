@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Provisional exchanges](PIVOT_PLAN.md).** A plan predicts one
+  winner per pair with at most three mistakes per vertex covering
+  failed comparisons, even when many steps depend on that vertex.
+  All steps can be tested with one batch of set extrema.
 * **[Shuffle cuts](SHUFFLE_CUT.md).** One auxiliary optimum splits
   every interleaving of the same two colour orders into independent
   minors. An auxiliary basis missing k winners costs at most 2k

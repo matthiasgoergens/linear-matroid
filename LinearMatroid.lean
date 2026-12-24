@@ -113,3 +113,4 @@ import LinearMatroid.PairEnvelope
 import LinearMatroid.PairProjection
 import LinearMatroid.RankProfile
 import LinearMatroid.ShuffleCut
+import LinearMatroid.PivotPlan
