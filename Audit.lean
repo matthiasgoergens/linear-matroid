@@ -576,3 +576,4 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseTree.capacity
 #print axioms LinearMatroid.ReleaseTree.sentinel
 #print axioms LinearMatroid.ReleaseTree.slack
+#print axioms LinearMatroid.DrainGreedy.deficit

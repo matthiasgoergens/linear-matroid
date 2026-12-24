@@ -138,3 +138,7 @@ With e = 1 one may report the largest label alongside the first minimum,
 flatten it first, report each remaining minimum in turn and end with an
 empty report. The largest label moves n−1 positions. This distinction
 is why the certification scan checks original keys.
+
+[Greedy after a global drain](DRAIN_GREEDY.md) gives an all-matroid
+deficit bound, exact batch certificates and a slot-based interpretation
+of the nested algorithm.
