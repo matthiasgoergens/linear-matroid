@@ -4,6 +4,9 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[A separation on the same binary matroids](SPARSE_NOISE.md)** —
+  expected linear optimisation on every input and a sorting lower
+  bound for grouped projection reports even on random inputs.
 * **[Choosing and grouping laminar projections](MENU_BARRIER.md)**
   — even sublinear advice and large groups can require superlinear
   comparisons for partial optimisation.

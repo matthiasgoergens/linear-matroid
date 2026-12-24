@@ -31,6 +31,10 @@ choose the plan. The result also covers arbitrary interleaving if
 the list of possible final plans fits the same budget. It does not
 bound unrestricted adaptation or recovering only the final basis.
 
+[A simultaneous separation](SPARSE_NOISE.md) gives examples for
+the polynomial-gap regime with an unrestricted linear expected
+comparison bound on every weight order.
+
 ## Why small exceptional sets matter
 
 Use the [binary graph construction](BRANCH_BARRIER.md#a-sparse-binary-presentation)

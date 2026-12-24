@@ -14,6 +14,13 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Worst-order linear versus average-order sorting](SPARSE_NOISE.md).**
+The same binary matroids on two bases admit expected linear
+optimisation on every order yet require Ω(n log n) comparisons
+for grouped projection reports on random orders, even with
+n^(1−ε) bits choosing the plan. A sparse perturbation lemma for
+arbitrary binary matrices supplies the upper bound.
+
 **[Advice and grouped answers](MENU_BARRIER.md).** Let h be the bits
 choosing the projection plan plus log₂ of the largest group size
 plus ceil(log₂ n). For any sublinear h, determining just the union

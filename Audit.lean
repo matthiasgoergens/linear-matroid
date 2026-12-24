@@ -877,3 +877,5 @@ open LinearMatroid
 #print axioms LinearMatroid.BinaryDiagonal.unique
 #print axioms LinearMatroid.BinaryDiagonal.chooseBit
 #print axioms LinearMatroid.BinaryDiagonal.complete
+#print axioms LinearMatroid.PinnedBits.point
+#print axioms LinearMatroid.PinnedBits.productBound
