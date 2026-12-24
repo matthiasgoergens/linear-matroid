@@ -516,3 +516,8 @@ open LinearMatroid
 #print axioms LinearMatroid.MeldTrace.cached
 #print axioms LinearMatroid.MeldTrace.output_size
 #print axioms LinearMatroid.MeldTrace.queues
+#print axioms LinearMatroid.LocalPivots.rounding
+#print axioms LinearMatroid.LocalPivots.legal
+#print axioms LinearMatroid.LocalPivots.scale
+#print axioms LinearMatroid.LocalPivots.propagate
+#print axioms LinearMatroid.LocalPivots.volume

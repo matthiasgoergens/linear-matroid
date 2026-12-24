@@ -55,3 +55,4 @@ import LinearMatroid.PivotDepth
 import LinearMatroid.PivotTree
 import LinearMatroid.MeldTight
 import LinearMatroid.MeldQueues
+import LinearMatroid.LocalPivots

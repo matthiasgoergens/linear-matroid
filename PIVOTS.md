@@ -63,6 +63,10 @@ worst-input expectation guarantee.
 
 ## Staircases and several pivots
 
+For growing sample sizes see [sorting a small sample](LOCAL_PIVOTS.md).
+It gives a lower bound for identifying all gaps and a local alternative
+that leaves most gap indices unknown.
+
 Let level i contain two items, both heavier than either item at
 level i+1. Prefix i has quota i. There are m levels and n = 2m items.
 Consider algorithms that cut the priority order at up to p pivots,
