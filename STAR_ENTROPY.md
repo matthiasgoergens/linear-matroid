@@ -1,5 +1,8 @@
 # Learning any graph of comparisons in O(n + H)
 
+**Application.** [Exchange packing](EXCHANGE_PACKING.md) gives a
+dual test for whether a cheap graph can predict the optimum.
+
 A known graph on n labels is oriented by a hidden strict order. Write X
 for the vector of requested directions, H for its joint entropy in bits
 under a known prior. Arbitrary pairs may be compared. Structural and

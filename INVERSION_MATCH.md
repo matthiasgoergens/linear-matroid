@@ -1,5 +1,8 @@
 # Pairing the differences between two optimum bases
 
+**Update.** [A Hall argument](EXCHANGE_PACKING.md#a-feasible-inversion-matching)
+gives a different matching with exchange feasibility at the first basis.
+
 **Update.** [Partial inversion matchings](MASK_TRANSPORT.md#when-the-pairs-must-reverse-order)
 can respect block boundaries at a cost in unmatched labels.
 

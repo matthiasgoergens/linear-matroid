@@ -1077,3 +1077,8 @@ open LinearMatroid
 #print axioms LinearMatroid.StarEntropy.roundCost
 #print axioms LinearMatroid.StarEntropy.volume
 #print axioms LinearMatroid.StarEntropy.telescope
+#print axioms LinearMatroid.ExchangePacking.neighbor
+#print axioms LinearMatroid.ExchangePacking.hall
+#print axioms LinearMatroid.ExchangePacking.count
+#print axioms LinearMatroid.ExchangePacking.cover
+#print axioms LinearMatroid.ExchangePacking.avoid

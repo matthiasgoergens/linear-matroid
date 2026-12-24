@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Packing feasible exchanges](EXCHANGE_PACKING.md).** A hard prior
+would admit two coupled orders with linearly many different winners,
+yet every low-entropy comparison graph catches few of their matched
+exchanges. Lists of possible partners must be exponentially large
+in the graph budget per label.
+
 **[Graph directions at entropy cost](STAR_ENTROPY.md).** For arbitrary
 requested comparisons of joint entropy H we now get O(n + H) expected
 comparisons. This allows exp(O(n)) adaptive scripts per minor.
