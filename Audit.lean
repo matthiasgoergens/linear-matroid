@@ -592,3 +592,4 @@ open LinearMatroid
 #print axioms LinearMatroid.SwapComponents.sufficient
 #print axioms LinearMatroid.SwapComponents.factor_iff
 #print axioms LinearMatroid.SwapComponents.finest
+#print axioms LinearMatroid.SwapComponents.closed_iff_modular

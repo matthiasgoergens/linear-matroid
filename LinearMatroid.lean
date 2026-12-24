@@ -79,3 +79,4 @@ import LinearMatroid.ReportArea
 import LinearMatroid.SwapComponents
 import LinearMatroid.SwapQueries
 import LinearMatroid.SwapFactors
+import LinearMatroid.SwapSeparator
