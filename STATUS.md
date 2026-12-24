@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Overlap of random projections](RELEASE_OVERLAP.md).** One sample
+  solve and one batch of nominations expose many certified winners
+  when independent projections overlap little. Nested filtering pays
+  for the sample with O(p log(1/p) n) expected recursive size.
+
 * **[Nominations behind unknown blockers](TRANSVERSAL_NOMINATION.md).**
   Sampling rows and solving one low-rank transversal matroid uncovers
   many distinct minima when deleting a small hidden set would do so.

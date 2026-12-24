@@ -760,3 +760,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TransversalNomination.insertMass
 #print axioms LinearMatroid.TransversalNomination.coverage
 #print axioms LinearMatroid.TransversalNomination.score
+#print axioms LinearMatroid.ReleaseOverlap.spectral
+#print axioms LinearMatroid.ReleaseOverlap.cap
+#print axioms LinearMatroid.ReleaseOverlap.absorb
+#print axioms LinearMatroid.ReleaseOverlap.young
+#print axioms LinearMatroid.ReleaseOverlap.pool
