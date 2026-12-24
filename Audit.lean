@@ -707,3 +707,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RecordRate.transfer
 #print axioms LinearMatroid.RecordRate.cap
 #print axioms LinearMatroid.RecordRate.combine
+#print axioms LinearMatroid.SharedSample.rows
+#print axioms LinearMatroid.SharedSample.columns
+#print axioms LinearMatroid.SharedSample.depends
+#print axioms LinearMatroid.SharedSample.thin
+#print axioms LinearMatroid.SharedSample.laplace

@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[One sorted sample](SHARED_SAMPLE.md).** With expected linear
+  comparisons one can select from exp(O(n/log² n)) approximate
+  predictions of radius O(n/log² n) to any fixed positive error
+  fraction. This rules out low answer entropy on hard priors.
+
 * **[Hardest priors](RECORD_RATE.md).** On a counterexample sequence,
   O(n) comparisons plus exact calls of total size o(n) cannot even
   produce a list of L bases hitting radius k with constant probability
