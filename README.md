@@ -14,8 +14,8 @@ This is a research record, not a claim to have settled the literature.
   proves **linear total charged work** for operation trees and quota
   trees, including empty operations. Try [LinearDemo.lean](LinearDemo.lean).
   Flat rules and compatible DAG inputs have separate polynomial bounds.
-* **[Random pivoting](PIVOTS.md)** — four expected comparisons per
-  quota incidence and a staircase obstruction for fresh partition scans.
+* **[Random pivoting](PIVOTS.md)** — tight worst-case expected bound
+  Θ(n min(h, log n)) for depth h, with a balanced binary counterexample.
 * **[Dual melds and Higgs lifts](MELD.md)** — an open heap represents
   a quotient pair. Two finite obstructions separate the quota class
   from closure under ordinary truncations.

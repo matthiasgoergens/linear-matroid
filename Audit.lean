@@ -486,3 +486,6 @@ open LinearMatroid
 
 #print axioms LinearMatroid.PivotDepth.drop
 #print axioms LinearMatroid.PivotDepth.pivot_budget
+
+#print axioms LinearMatroid.PivotTree.binding
+#print axioms LinearMatroid.PivotTree.lower

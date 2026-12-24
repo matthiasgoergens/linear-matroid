@@ -100,3 +100,112 @@ either certify the whole staircase order or fail, in which case one
 can fall back to a general solver. On the staircase all subsequent
 pivot partitions are free. A lower bound for arbitrary pivot selection
 with comparison reuse therefore cannot follow from this input alone.
+
+## Balanced trees make the depth dependence tight
+
+**Theorem.** For n ≥ 2 and h ≥ 1, the worst expected number of
+comparisons of the uniform single-pivot solver above on forests
+of depth at most h is
+
+    Θ(n min(h, log₂ n)).
+
+In particular O(n log(1+h)) fails even on balanced binary trees.
+This is a restriction on how we partition components. The elementary
+[offline algorithm](DIRECT.md) still uses at most 35n comparisons.
+
+**Construction.** Take a complete binary tree with h levels of quota
+nodes. Give every node two private labels. In decreasing priority
+order traverse the left subtree, the right subtree, then the two
+private labels. A node's capacity is the number of nodes in its
+subtree, equivalently the sum of its children's capacities plus one.
+The size of a height-j subtree is s_j = 2(2^j−1).
+
+Each quota binds by exactly one label. Greedy takes the heavier
+private label at each node. Both children fill their capacities and
+the parent has room for exactly one more. Every ancestor has room for
+the whole selected subtree since even the sum of its children's
+capacities is strictly below its own. Swapping the priorities of any
+private pair exchanges its winner, without affecting other winners.
+
+**First pivot inside a subtree.** Until the first pivot in a given
+subtree, its whole support stays together in one component.
+
+* Initially every node binds and has positive capacity. An outside
+  pivot sends the entire support to one side because it is an interval
+  of the priority order. Removing a lightest outside pivot also leaves
+  it intact. Contracting outside winners cannot change any capacity
+  inside the subtree.
+* No ancestor that is still present can become a zero quota above the
+  untouched subtree. Deductions come from earlier ranges, hence only
+  from preceding sibling subtrees along the ancestor path. All private
+  labels of ancestors occur later. Winners already deducted form part
+  of a globally independent set by greedy correctness. Their number
+  is at most the sum of those sibling capacities, leaving at least
+  the intact subtree's capacity plus one per intervening parent.
+* Thus normalisation cannot delete the support as loops. Its own
+  quotas still bind by the unchanged bottom-up computation. Erasing
+  any slack ancestors leaves the support together under its own root
+  or a higher kept node. None of its labels becomes unconstrained.
+
+The recursion terminates with no undecided components, so every
+subtree must eventually have a first pivot. This argument assumes the
+stated normalisation and recursion, without an early fallback.
+
+**A deterministic charge.** Bill the size of each subtree to the scan
+containing its first pivot. Several bills can land on one scan, but
+they all contain the same pivot. They are therefore nested. If the
+scan has width s, the largest bill is at most s. Below a bill of size
+r, the next is at most (r−2)/2. The sum is at most 2(s−1), by induction
+starting with a leaf of size two. The scan costs s−1 comparisons.
+
+Writing I for the sum of all subtree sizes and n = s_h, the two
+children give I_h = n + 2 I_{h−1} with I_0 = 0. Hence
+
+    2C ≥ I = h(n+2) − n,
+
+where C counts weight comparisons in the scans. In particular even an oracle that tells us the
+best pivot cannot avoid Ω(nh) comparisons if we scan every time.
+For h = 1 the bound gives exactly n/2 comparisons.
+
+**All sizes.** Use height j = min(h, floor(log₂(n/2+1))) and as
+many disjoint copies as fit. They cover at least half the labels.
+Any remainder can be free. Since j is of order min(h,log n), the
+lower bound follows, including j = 1.
+
+For the upper bound combine the incidence estimate with the usual
+random splitting argument. Follow a fixed label. At every scan of
+size s ≥ 2, with conditional probability at least 1/4 the number
+of strictly lighter labels is between s/4 and 3s/4 inclusive. If
+the label survives, its next component then has size at most 3s/4.
+All other steps decrease size too. The expected wait for each such
+shrink or termination is at most four scans by a geometric tail bound.
+After O(log n) shrinks the label is finished. Sum over labels, charging
+at most one comparison per participating label per scan.
+
+**Several pivots.** If up to p pivots partition a component into
+consecutive ranges and singleton pivots, every untouched support
+still goes wholesale to one range unless hit. In one width-s scan
+the newly hit supports form at most p descending chains. Group
+these supports by distance d below their respective largest newly
+hit supports. Each group totals at most s by disjointness, and at
+most ps/2^d since at most p supports occur at that distance. Sum
+the first ceil(log₂ p) levels and the geometric tail. This gives
+at most s(ceil(log₂ p)+2) per scan and a lower bound of
+Ω(I/log(1+p)) whenever a fresh scan costs at least s−1 comparisons.
+The comparison reuse caveat from the staircase still applies.
+
+### What has been checked
+
+[PivotTree.lean](LinearMatroid/PivotTree.lean) verifies the rank
+recurrence, exact support sum, and single-pivot lower bound given a
+list of scans with nested bills covering the supports once. The
+first-pivot argument establishing these hypotheses for the algorithm,
+the expectation estimates and the multiple-pivot extension are written
+proofs.
+
+[check_pivot_tree.py](check_pivot_tree.py) instruments the separate
+randomised branch's quick.py (tested at b37dbf4). Point PYTHONPATH
+at the directory containing that module and run python3 -B
+check_pivot_tree.py. It checks the intact-support invariant at each
+first hit, coverage, the answer, actual scan counts and the inequality.
+Median and extreme pivot choices are supplied for free in these tests.
