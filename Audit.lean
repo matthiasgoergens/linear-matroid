@@ -1094,3 +1094,7 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenExtrema.distinct
 #print axioms LinearMatroid.HiddenExtrema.recover
 #print axioms LinearMatroid.HiddenExtrema.leaves
+#print axioms LinearMatroid.ShortCover.mass
+#print axioms LinearMatroid.ShortCover.compress
+#print axioms LinearMatroid.ShortCover.batch
+#print axioms LinearMatroid.ShortCover.predict

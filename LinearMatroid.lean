@@ -180,3 +180,4 @@ import LinearMatroid.ExchangePacking
 import LinearMatroid.AdaptivePacking
 import LinearMatroid.ExtremaPacking
 import LinearMatroid.HiddenExtrema
+import LinearMatroid.ShortCover
