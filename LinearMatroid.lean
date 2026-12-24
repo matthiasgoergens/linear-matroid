@@ -198,3 +198,4 @@ import LinearMatroid.FaceBudget
 import LinearMatroid.FourMasks
 import LinearMatroid.MaskInterpolation
 import LinearMatroid.ZeroFirst
+import LinearMatroid.HiddenChain

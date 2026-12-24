@@ -1173,3 +1173,10 @@ open LinearMatroid
 #print axioms LinearMatroid.ZeroFirst.layer
 #print axioms LinearMatroid.ZeroFirst.stages
 #print axioms LinearMatroid.ZeroFirst.additive
+#print axioms LinearMatroid.HiddenChain.boost
+#print axioms LinearMatroid.HiddenChain.ticket
+#print axioms LinearMatroid.HiddenChain.charge
+#print axioms LinearMatroid.HiddenChain.backwards
+#print axioms LinearMatroid.HiddenChain.decreasing
+#print axioms LinearMatroid.HiddenChain.band
+#print axioms LinearMatroid.HiddenChain.tail

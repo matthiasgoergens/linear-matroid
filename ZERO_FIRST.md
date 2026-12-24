@@ -1,5 +1,8 @@
 # Additive refinement for every matroid
 
+**Update.** [Hidden subsequences](HIDDEN_CHAIN.md) allow advice to
+order just the winners, or just the errors of a reference prediction.
+
 Suppose we have k guesses about the greedy minimum basis G. Each guess
 is a set Aᵢ of labels that we hope G fills to rank. The guesses may
 overlap arbitrarily. Count a repeated guess with its multiplicity.

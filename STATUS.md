@@ -1,5 +1,12 @@
 # Research status, 25 December 2026
 
+**[Hidden ordered corrections](HIDDEN_CHAIN.md).** A menu of exp(O(n))
+ordered subsequences suffices for linear comparison prediction if
+one correctly orders the mistakes of a reference set. No membership
+information about the hidden list is needed. On a hard sequence even
+the order of the true winners given their identities must have entropy
+Ω(Rn) at record rate R.
+
 **[Arbitrary paths after linear preparation](PATH_HALVING.md).**
 On every matroid and after any linear comparison transcript, bounded
 actual certificate length suffices for exact expected linear search

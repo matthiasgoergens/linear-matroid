@@ -1,5 +1,8 @@
 # What a cheap split must preserve on the hardest inputs
 
+**Update.** [Hidden subsequences](HIDDEN_CHAIN.md) allow advice to
+order just the winners, or just the errors of a reference prediction.
+
 Suppose the universal expected linear comparison conjecture fails.
 Then there are matroids and distributions on their strict orders,
 of sizes n tending to infinity, with the following property.

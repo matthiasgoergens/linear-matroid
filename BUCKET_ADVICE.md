@@ -1,5 +1,8 @@
 # Learning ordered buckets from unreliable advice
 
+**Update.** [Hidden subsequences](HIDDEN_CHAIN.md) allow advice to
+order just the winners, or just the errors of a reference prediction.
+
 **Update.** [Run advice](RUN_ADVICE.md) permits arbitrary block sizes
 when the stopping rule has small forbidden witnesses.
 
