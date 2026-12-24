@@ -26,6 +26,14 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Residual components](SWAP_COMPONENTS.md).** After any partial order,
+  possible adjacent exchanges specify exactly which comparisons a fixed
+  final round needs. Each component admits a matroid rank reproducing
+  greedy on every compatible order. Lean proves the rank construction
+  and both comparison implications. Computing the graph and new ranks
+  can require exponential unweighted work. A target for [local
+  drains](DRAIN_GREEDY.md) is to expose many bounded-degree labels.
+
 * **Reduction.** [Verification](THEORY.md) and filtering against a
   supplied candidate take expected linear comparisons by set maxima.
   Sampling, duality and the reduction to two disjoint bases isolate
