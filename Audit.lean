@@ -1120,3 +1120,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PathClaims.via
 #print axioms LinearMatroid.ReachMinor.survive
 #print axioms LinearMatroid.ReachMinor.density
+#print axioms LinearMatroid.LocalSort.requests
+#print axioms LinearMatroid.LocalSort.middle
+#print axioms LinearMatroid.LocalSort.pack

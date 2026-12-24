@@ -185,3 +185,4 @@ import LinearMatroid.ChainBit
 import LinearMatroid.ChainClaims
 import LinearMatroid.ReachMinor
 import LinearMatroid.PathClaims
+import LinearMatroid.LocalSort
