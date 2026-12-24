@@ -1,0 +1,121 @@
+import LinearMatroid.LocalOrder
+
+/-! Restore exceptions to a projected collection of distinct nominations.
+The contraction C is provisional, with no assumptions on its weights. -/
+namespace LinearMatroid.Nomination
+open Classical LocalOrder
+noncomputable section
+variable {α : Type}
+
+def outside (C : Mask α) : Mask α := fun x => ¬ C x
+def allowed (C H : Mask α) : Mask α := fun x => ¬ C x ∧ ¬ H x
+def core (W H : Mask α) : Mask α := fun x => W x ∨ H x
+
+/-- A nominated winner has a hyperplane containing the provisional
+contraction and all cheaper competitors except the suspended labels. -/
+def witness (M : Rank α) (C H : Mask α) (x : α) (t : List α) :=
+  allowed C H x ∧ ∃ F : Mask α, Sub C F ∧ Sub (seen (allowed C H) t) F ∧
+    M.r F < M.r (add x F)
+
+theorem projected (M : Rank α) (C H : Mask α) (x : α) (t : List α)
+    (h : witness M C H x t) : pick M C (allowed C H) x t := by
+  obtain ⟨ok,F,a,b,c⟩ := h
+  exact ⟨ok, Rank.smaller (fun y e => e.elim (a y) (b y)) c⟩
+
+theorem pool_full (C : Mask α) (xs : List α) (full : ∀ x, x ∈ xs) :
+    pool C (outside C) xs = allItems := by
+  funext x
+  simp [pool,seen,full,outside,allItems]
+  exact Classical.em _
+
+theorem pool_bound (M : Rank α) (C A : Mask α) (xs : List α) (full : ∀ x, x ∈ xs) :
+    M.r C + tally (pick M C A) xs ≤ M.r allItems := by
+  rw [total]
+  have q := total M (pool C A xs) allItems xs
+  rw [show pool (pool C A xs) allItems xs = allItems by
+    funext x; simp [pool,seen,allItems,full]] at q
+  omega
+
+/-- If W fills the projected rank, solving only W plus exceptions
+gives the entire projected optimum, whose winners lift globally. -/
+theorem restore (M : Rank α) (C H W : Mask α) (xs : List α)
+    (full : ∀ x, x ∈ xs) (disj : Sub (core W H) (outside C))
+    (fills : M.r C + sizeOfMask W xs = M.r allItems)
+    (wins : ∀ x t, (∃ a, xs = a ++ x::t) → W x → witness M C H x t)
+    (x : α) (t : List α) (pos : ∃ a, xs = a ++ x::t) :
+    (pick M C (outside C) x t ↔ pick M C (core W H) x t) ∧
+    (pick M C (core W H) x t → takeItem M allItems x t) := by
+  have eq : ∀ y u, (∃ a, xs = a ++ y::u) →
+      (W y ↔ pick M C (allowed C H) y u) :=
+    exact_at (P := fun y _ => W y)
+      (fun y u p h => projected M C H y u (wins y u p h)) (by
+        have := pool_bound M C (allowed C H) xs full
+        unfold sizeOfMask at fills
+        omega)
+  have sub (y : α) (u : List α) (p : ∃ a, xs = a ++ y::u)
+      (h : pick M C (outside C) y u) : pick M C (core W H) y u := by
+    refine ⟨?_,Rank.smaller (fun z e => e.imp_right (fun f => ⟨f.1,disj z f.2⟩)) h.2⟩
+    by_cases b : H y
+    · exact .inr b
+    exact .inl ((eq y u p).mpr ⟨⟨h.1,b⟩,
+      Rank.smaller (fun _ e => e.imp_right (fun f => ⟨f.1,f.2.1⟩)) h.2⟩)
+  have same := exact_at sub (by
+    have a := total M C (outside C) xs
+    rw [pool_full C xs full] at a
+    have := pool_bound M C (core W H) xs full
+    omega) x t pos
+  refine ⟨same,fun h => ⟨trivial,Rank.smaller ?_ (same.mpr h).2⟩⟩
+  intro y hy
+  by_cases b : C y
+  · exact .inl b
+  exact .inr ⟨hy.1,b⟩
+
+/-- Expected sizes after clearing denominators. We charge a recursive
+half-sample in the dual of the core, then the residual original problem. -/
+theorem savings (n w h s v residual : Nat)
+    (small : 4*h ≤ w) (sample : 2*s ≤ w+h) (filter : v ≤ 2*h)
+    (lift : residual + (w+h) ≤ n+v) :
+    8*(s+residual) + w ≤ 8*n := by omega
+
+end
+end LinearMatroid.Nomination
+
+namespace LinearMatroid.Nomination
+/-- Choose the round maximising w - 3h. Suspended labels accumulate
+only from earlier nominations. -/
+theorem amplify (h w : Nat → Nat) (d budget : Nat) (start : h 0 = 0)
+    (step : ∀ j, j < d → h (j+1) ≤ h j + w j)
+    (score : ∀ j, j ≤ d → w j ≤ 3*h j + budget) :
+    w d ≤ 4^d * budget := by
+  have bound (i : Nat) (le : i ≤ d) : 3*h i + budget ≤ 4^i * budget := by
+    induction i with
+    | zero => simp [start]
+    | succ i ih =>
+      have := step i le
+      have := score i (by omega)
+      specialize ih (by omega)
+      rw [Nat.pow_succ,Nat.mul_comm (4^i),Nat.mul_assoc]
+      omega
+  exact Nat.le_trans (score d (by omega)) (bound d (by omega))
+
+theorem net (n w h s v residual gain : Nat)
+    (score : gain + 3*h ≤ w) (sample : 2*s ≤ w+h) (filter : v ≤ 2*h)
+    (lift : residual + (w+h) ≤ n+v) :
+    2*(s+residual) + gain ≤ 2*n := by omega
+
+/-- d earlier rounds excluding fresh improving outsiders exhaust every
+row with at most d such outsiders. -/
+theorem exhausted {α : Type} (bad : List α) (past : List α)
+    (nd : past.Nodup) (len : bad.length ≤ past.length)
+    (sub : ∀ x ∈ past, x ∈ bad) (x : α) (fresh : x ∉ past) : x ∉ bad := by
+  intro hx
+  have a : (x::past).Nodup := List.nodup_cons.mpr ⟨fresh,nd⟩
+  have b : x::past ⊆ bad := by
+    intro y hy
+    rcases List.mem_cons.mp hy with rfl|e
+    · exact hx
+    exact sub y e
+  have := a.length_le_of_subset b
+  simp only [List.length_cons] at this
+  omega
+end LinearMatroid.Nomination

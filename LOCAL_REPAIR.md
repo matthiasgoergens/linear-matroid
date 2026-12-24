@@ -107,3 +107,7 @@ local bound one. The quantitative counting and application to drains
 are written proofs. [check_local_repair.py](check_local_repair.py)
 enumerates all binary representations [I|A] with A three by three
 and every ordering of their six labels.
+
+[Suspending nominees](NOMINATION.md) handles the other direction of
+the load bound. It suffices to find a basis with a constant fraction
+of rows each admitting only a bounded number of cheaper outsiders.

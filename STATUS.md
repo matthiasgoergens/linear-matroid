@@ -31,6 +31,13 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Constant-error prediction](PREDICT.md)** and **[suspended nominations](NOMINATION.md)**
+  each suffice for the general linear bound. The second allows a basis
+  with many mistakes if enough rows have few cheaper replacements.
+  [Fixed-round algorithms](BATCH_BARRIER.md) cannot even achieve the
+  prediction target in linear comparisons on all binary matroids.
+
+
 * **[Residual components](SWAP_COMPONENTS.md).** After any partial order,
   possible adjacent exchanges specify exactly which comparisons a fixed
   final round needs. Each component admits a matroid rank reproducing

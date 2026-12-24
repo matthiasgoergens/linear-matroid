@@ -86,7 +86,7 @@ variable {α : Type}
 
 /-- If a greedy subsequence contains another and has no more jumps,
 their decisions agree at every position. -/
-private theorem exact_at {P Q : α → List α → Prop} {xs : List α}
+theorem exact_at {P Q : α → List α → Prop} {xs : List α}
     (sub : ∀ x t, (∃ a, xs = a ++ x::t) → P x t → Q x t)
     (le : tally Q xs ≤ tally P xs) :
     ∀ x t, (∃ a, xs = a ++ x::t) → (P x t ↔ Q x t) := by

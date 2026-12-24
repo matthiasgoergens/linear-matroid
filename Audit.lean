@@ -604,3 +604,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Repair.finish
 #print axioms LinearMatroid.Repair.bootstrap
 #print axioms LinearMatroid.Repair.geometric
+#print axioms LinearMatroid.Nomination.restore
+#print axioms LinearMatroid.Nomination.net
+#print axioms LinearMatroid.Nomination.amplify
+#print axioms LinearMatroid.Nomination.exhausted
