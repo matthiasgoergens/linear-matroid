@@ -162,3 +162,24 @@ theorem shrink (pool : List α) (hit : α → Prop) (d n : Nat)
 
 end
 end LinearMatroid.ChainClaims
+
+namespace LinearMatroid.ChainClaims
+
+/-- Integer weights after rescaling by S at skips. The surviving true
+record grows by S at every skipped nonblank. -/
+theorem skip (blank other S : Nat) (rare : S*other ≤ blank+other) :
+    blank + S*other ≤ 2*(blank+other) := by omega
+
+theorem skips {b s t k : Nat} (ht : t ≤ s)
+    (mass : (2^b)^(s-t) ≤ (2:Nat)^k * 2^s) :
+    (b-1)*(s-t) ≤ k+t := by
+  rw [← Nat.pow_mul,← Nat.pow_add] at mass
+  have le : b*(s-t) ≤ k+s := by
+    by_cases h : b*(s-t) ≤ k+s
+    · exact h
+    exact False.elim ((Nat.not_lt_of_ge mass)
+      (Nat.pow_lt_pow_right (by decide) (by omega)))
+  rw [Nat.sub_mul,Nat.one_mul]
+  omega
+
+end LinearMatroid.ChainClaims

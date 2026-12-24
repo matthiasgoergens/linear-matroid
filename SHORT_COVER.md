@@ -1,5 +1,9 @@
 # Predicting from short proofs without finding them
 
+**Update.** [Pooling across queries](CHAIN_CLAIMS.md) overcomes
+the single-target obstruction for any fixed number of chains per
+query, even when different targets use different chains.
+
 Minimise in a strict order. Only comparisons cost anything. A label may
 have a short proof on the actual input even though it has long proofs
 on other inputs. We want to be right on all the easy labels, without

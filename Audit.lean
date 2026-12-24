@@ -1108,3 +1108,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainClaims.budget
 #print axioms LinearMatroid.ChainClaims.settle
 #print axioms LinearMatroid.ChainClaims.shrink
+#print axioms LinearMatroid.ChainClaims.skip
+#print axioms LinearMatroid.ChainClaims.skips

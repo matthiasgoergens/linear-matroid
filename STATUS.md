@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Pooled search on sorted chains](CHAIN_CLAIMS.md).** Deterministic
+linear comparisons answer a linear number of arbitrary monotone
+questions on constantly many sorted lists each. With incomplete
+proofs we can limit extra mistakes to any fixed positive fraction.
+
 **[Short proofs and a two-chain obstruction](SHORT_COVER.md).**
 Shared tests compress to one batch costing O(n(1+d)) expected
 comparisons for total opposing list length d. Two comparisons of
