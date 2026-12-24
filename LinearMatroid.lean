@@ -171,3 +171,4 @@ import LinearMatroid.ReleaseGap
 import LinearMatroid.ReleaseContext
 import LinearMatroid.GaussianCut
 import LinearMatroid.MaskTransport
+import LinearMatroid.AffineOrder

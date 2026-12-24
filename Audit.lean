@@ -1043,3 +1043,9 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskTransport.transport
 #print axioms LinearMatroid.MaskTransport.exceptions
 #print axioms LinearMatroid.MaskTransport.discard
+#print axioms LinearMatroid.AffineOrder.greedy
+#print axioms LinearMatroid.AffineOrder.read
+#print axioms LinearMatroid.AffineOrder.overlap
+#print axioms LinearMatroid.AffineOrder.row
+#print axioms LinearMatroid.AffineOrder.event
+#print axioms LinearMatroid.AffineOrder.outside

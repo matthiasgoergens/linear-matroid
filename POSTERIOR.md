@@ -1,5 +1,8 @@
 # How much do we need to learn per comparison?
 
+**Update.** [Affine orders](AFFINE_ORDER.md) rule out all bounded-depth
+experiments as a universal way of establishing the conjecture.
+
 [Prediction and repair](PREDICT.md) suffice for exact optimisation.
 Here we reduce the required prediction to **any positive constant
 rate of learning**, allowing the algorithm to choose the scale. This

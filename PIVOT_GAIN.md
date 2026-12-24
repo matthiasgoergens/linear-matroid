@@ -1,5 +1,8 @@
 # A single comparison as a test of a prior
 
+**Update.** [Affine orders](AFFINE_ORDER.md) give diffuse binary
+examples where every single comparison has vanishing gain.
+
 The [posterior reduction](POSTERIOR.md) asks for an experiment with a
 positive constant rate of squared movement in membership probabilities.
 Here are sufficient conditions using **one comparison**. They work for

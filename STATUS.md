@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[A depth barrier for posterior learning](AFFINE_ORDER.md).** A binary
+example with fair membership bits needs (1+o(1)) log₂ log₂ n depth
+for a constant learning rate. Exact recovery on these promised orders
+costs (1+o(1)) log₂² n comparisons.
+
 **[Transport between two bases](MASK_TRANSPORT.md).** Gaussian prices
 pay for a whole pairing of the disagreements. This allows poorly
 separated labels in the local cut algorithm.
