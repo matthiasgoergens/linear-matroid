@@ -32,6 +32,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Tapered packet votes](TAPER.md).** With bounded layer width factor
+  and O(n/log³ n) hidden exceptions, exact expected O(n(1 + log log log n))
+  comparisons after preparation. The live error potential pays for
+  crossing mistakes. Lean checks the local accounting.
+
 * **[Chain pivots with hidden exceptions](NOISY_PIVOTS.md).** The
   packet prefixes only have to approximate the actual optimum. With
   bounded width relative to packet size and O(n^(1−δ)) unknown wrong

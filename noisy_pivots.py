@@ -17,7 +17,30 @@ def fit(sample, winning):
             sample[cut] if cut < len(sample) else None)
 
 
-def predict(pred, color, rank, cheaper, rng, stride=1, trace=None):
+def taper(sample, winning, packet, before, k, rng, yes, no):
+    """Full blocks end at every kth sample. Only unanimous blocks vote."""
+    blocks = []
+    prev = set()
+    for end in range(k, len(sample)+1, k):
+        x = sample[end-1]
+        prefix = (before[x] & packet) | {x}
+        votes = {z in winning for z in sample[end-k:end]}
+        blocks.append((votes.pop() if len(votes) == 1 else None, prefix-prev))
+        prev = prefix
+    for bit, out in [(True, yes), (False, no)]:
+        run = 0
+        for vote, labels in (reversed(blocks) if bit else blocks):
+            if vote is not bit:
+                run = 0
+                continue
+            # A loser block needs a losing left boundary as well.
+            # Suppress just the first block of each loser run.
+            if (bit or run) and rng.randrange(1 << max(0, k-run)) == 0:
+                out.update(labels)
+            run += 1
+
+
+def predict(pred, color, rank, cheaper, rng, stride=1, trace=None, block=0):
     """pred contains all strict predecessors of each integer label."""
     if stride < 1:
         raise ValueError('stride must be positive')
@@ -28,7 +51,7 @@ def predict(pred, color, rank, cheaper, rng, stride=1, trace=None):
     layer, packets = layers(live, pred, color)
     paths = {i: dilworth(items, pred)[1] for i, items in layer.items()}
     qbits = (len(set(color.values()))-1).bit_length()
-    stride = max(stride, 1+qbits)
+    stride = max(stride, 1+qbits, (block**2).bit_length())
     start = max(layer)//stride*stride
     for j in range(start, -1, -stride):
         pivots = []
@@ -65,6 +88,9 @@ def predict(pred, color, rank, cheaper, rng, stride=1, trace=None):
         yes, no = set(), set()
         for sample in groups.values():
             packet = packets[sample[0]] & live
+            if block:
+                taper(sample, winning, packet, before, block, rng, yes, no)
+                continue
             last, first = fit(sample, winning)
             if last is not None:
                 yes.update(packet & before[last])

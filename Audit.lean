@@ -816,3 +816,7 @@ open LinearMatroid
 #print axioms LinearMatroid.NoisyPacket.transfer
 #print axioms LinearMatroid.NoisyPacket.growth
 #print axioms LinearMatroid.NoisyPacket.sensitivity
+#print axioms LinearMatroid.Taper.fullBlock
+#print axioms LinearMatroid.Taper.crossing
+#print axioms LinearMatroid.Taper.step
+#print axioms LinearMatroid.Taper.amortise

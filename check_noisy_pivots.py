@@ -8,7 +8,7 @@ from check_repair import repair
 from noisy_pivots import predict
 
 
-def check(order, pred, color, rank, stride, rng, stats):
+def check(order, pred, color, rank, stride, rng, stats, block=0):
     pos = {x: i for i, x in enumerate(order)}
     ground = set(order)
     groups, packets = layers(ground, pred, color)
@@ -43,7 +43,7 @@ def check(order, pred, color, rank, stride, rng, stats):
     def cheaper(x, y):
         calls.append(1)
         return pos[x] < pos[y]
-    guess = predict(pred, color, rank, cheaper, rng, stride, trace)
+    guess = predict(pred, color, rank, cheaper, rng, stride, trace, block)
     assert guess == fixed
     if g == target:
         assert guess == g
@@ -72,6 +72,7 @@ if __name__ == '__main__':
         color = {x: rng.randrange(1+i%3) for x in order}
         rank = vamos if i%5 == 0 else lambda s: len(greedy(cols, (), s))
         check(order, pred, color, rank, 1+i%3, rng, stats)
+        check(order, pred, color, rank, 1, Random(i), stats, 1+i%2)
     print('binary and Vamos', dict(stats))
     stats = Counter()
     for i in range(50):
@@ -85,4 +86,5 @@ if __name__ == '__main__':
         loops = set(rng.sample(order, i%8))
         rank = lambda s: min(60, len(s-loops))
         check(order, pred, dict.fromkeys(order, 0), rank, 1+i%3, rng, stats)
+        check(order, pred, dict.fromkeys(order, 0), rank, 1, Random(i), stats, 2)
     print('multiscale', dict(stats))
