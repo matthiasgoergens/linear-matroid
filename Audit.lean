@@ -571,3 +571,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceBand.envelope
 #print axioms LinearMatroid.PriceBand.possible
 #print axioms LinearMatroid.PriceBand.exactCuts
+#print axioms LinearMatroid.ReleaseTree.project
+#print axioms LinearMatroid.ReleaseTree.repair
+#print axioms LinearMatroid.ReleaseTree.capacity
+#print axioms LinearMatroid.ReleaseTree.sentinel
+#print axioms LinearMatroid.ReleaseTree.slack

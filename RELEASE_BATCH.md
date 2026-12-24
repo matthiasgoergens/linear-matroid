@@ -139,3 +139,7 @@ proof are written arguments. [check_release_batch.py](check_release_batch.py)
 implements the recursion and checks random binary instances using a
 sorting oracle for static solves. It tests input volume and correctness,
 without claiming that sorting gives a linear static solver.
+
+[A branching version](RELEASE_TREE.md) asks for a frozen-minor answer
+at every tree node and gives a linear expected bound for random grouping
+of bounded-size branches under one root.
