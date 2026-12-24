@@ -84,3 +84,7 @@ the pointwise endpoint identity, independence from the label's own
 coin, and both expectation identities for half sampling as sums over
 all subsets. It uses only the rank axioms and distinct labels. The
 general probability and extremal calculations here are written proofs.
+
+[Adaptive switching on staircases](HYBRID_STAIR.md) shows why fresh
+half-samples and pivot scans can stall together, and how a paired
+sample escapes the bound.

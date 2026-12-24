@@ -283,3 +283,7 @@ at b37dbf4 on the separate randomised branch. The timing of structural
 operations is outside this experiment. Nothing in the lower bound
 prevents using comparisons across scans or certifying a proposed
 answer before the first scan.
+
+[Adaptive switching on staircases](HYBRID_STAIR.md) shows why fresh
+half-samples and pivot scans can stall together, and how a paired
+sample escapes the bound.
