@@ -1,5 +1,9 @@
 # How much randomness does matroid greedy need?
 
+**Update.** [Bucket advice](BUCKET_ADVICE.md#combining-low-and-high-entropy)
+lets us pay entropy at a coarse scale and entropy deficit within
+the resulting intervals.
+
 Fix a known matroid M on n labelled elements, n ≥ 1. Let Π be the
 strict order of its weights, drawn from any distribution. All logarithms
 are binary. Define the entropy deficit

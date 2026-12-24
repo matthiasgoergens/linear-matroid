@@ -1,5 +1,8 @@
 # Using a solver with an unreliable order promise
 
+**Update.** [Ordered buckets](BUCKET_ADVICE.md) allow exp(O(n))
+proposals and arbitrary exceptional labels for that family of promises.
+
 Fix an n-element matroid and its actual strict weight order. Suppose
 we have a strict partial order P and an algorithm that finds the
 minimum basis for **every linear extension of P** in expected O(n)

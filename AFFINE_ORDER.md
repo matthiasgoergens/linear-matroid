@@ -1,5 +1,8 @@
 # Why a useful batch can need log log n comparisons
 
+**Update.** [Unreliable bucket advice](BUCKET_ADVICE.md) also handles
+orders close to the affine family with explicit omissions.
+
 In the [posterior formulation](POSTERIOR.md), can we always make
 progress by choosing a good comparison? What about an adaptive
 experiment of bounded depth? **Both fail on binary matroids.**

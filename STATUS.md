@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Ordered buckets from unreliable advice](BUCKET_ADVICE.md).** A menu
+of exp(O(n)) ordered partitions with one within h label deletions
+gives certified buckets on all but 16h labels in expected linear
+comparisons. Exact quantiles also combine low coarse-order entropy
+with high internal entropy on arbitrary matroids.
+
 **[A depth barrier for posterior learning](AFFINE_ORDER.md).** A binary
 example with fair membership bits needs (1+o(1)) log₂ log₂ n depth
 for a constant learning rate. Exact recovery on these promised orders

@@ -1049,3 +1049,11 @@ open LinearMatroid
 #print axioms LinearMatroid.AffineOrder.row
 #print axioms LinearMatroid.AffineOrder.event
 #print axioms LinearMatroid.AffineOrder.outside
+#print axioms LinearMatroid.BucketAdvice.slot
+#print axioms LinearMatroid.BucketAdvice.balanced
+#print axioms LinearMatroid.BucketAdvice.shrink
+#print axioms LinearMatroid.BucketAdvice.collisions
+#print axioms LinearMatroid.BucketAdvice.deficient
+#print axioms LinearMatroid.BucketAdvice.discard
+#print axioms LinearMatroid.BucketAdvice.residual
+#print axioms LinearMatroid.BucketAdvice.gap
