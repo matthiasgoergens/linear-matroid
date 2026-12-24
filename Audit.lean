@@ -608,3 +608,4 @@ open LinearMatroid
 #print axioms LinearMatroid.Nomination.net
 #print axioms LinearMatroid.Nomination.amplify
 #print axioms LinearMatroid.Nomination.exhausted
+#print axioms LinearMatroid.Nomination.obstruction

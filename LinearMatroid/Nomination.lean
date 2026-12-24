@@ -119,3 +119,16 @@ theorem exhausted {α : Type} (bad : List α) (past : List α)
   simp only [List.length_cons] at this
   omega
 end LinearMatroid.Nomination
+
+namespace LinearMatroid.Nomination
+/-- In a rank-three quotient of the Vamos matroid every union of
+three legs has rank three. The deficit propagates from each leg to
+supersets. These facts and submodularity rule out three simultaneous
+proper images AC, BC, AD. -/
+theorem obstruction (a b c d ab ac ad bc bd cd : Nat)
+    (hac : ac ≤ 2) (hbc : bc ≤ 2) (had : ad ≤ 2)
+    (meetA : a+3 ≤ ac+ad) (meetC : c+3 ≤ ac+bc)
+    (upAB : ab ≤ a+1) (meetB : b+3 ≤ ab+bc)
+    (upBD : bd ≤ b+1) (meetD : d+3 ≤ bd+ad)
+    (disjoint : cd ≤ c+d) (spans : 3 ≤ cd) : False := by omega
+end LinearMatroid.Nomination

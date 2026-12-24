@@ -122,3 +122,9 @@ lifting from the hyperplane witnesses and rank count, exhaustion of a
 bounded list, the score recurrence and the net saving. The choice of
 representatives from a basis, set minima implementation and probabilistic
 composition are written arguments. No RAM bound is claimed.
+
+[Mixed rows](ROWS.md) gives a more flexible target for represented
+matroids and a Vámos obstruction to extending that projection directly.
+[check_nomination.py](check_nomination.py) checks all dual samples in
+7,680 ordered binary examples with a three-row identity basis and two
+outsiders, plus larger random instances and mixed binary projections.
