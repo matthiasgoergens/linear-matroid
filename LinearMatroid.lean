@@ -71,3 +71,4 @@ import LinearMatroid.Freeze
 import LinearMatroid.MatchedCut
 import LinearMatroid.Release
 import LinearMatroid.ReleaseBatch
+import LinearMatroid.PriceBand

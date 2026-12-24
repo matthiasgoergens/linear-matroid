@@ -187,3 +187,6 @@ algorithmic and LP arguments are written proofs.
 
 [Batching releases](RELEASE_BATCH.md) gives tight laminar bounds for
 logarithmic and fixed-fraction growth schedules.
+
+[Guaranteed price bands](PRICE_BANDS.md) separates LP nonuniqueness
+from uncertainty due to incomplete comparisons.

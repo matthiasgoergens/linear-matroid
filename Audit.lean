@@ -566,3 +566,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseBatch.compressed
 #print axioms LinearMatroid.ReleaseBatch.lastOrder
 #print axioms LinearMatroid.ReleaseBatch.losses
+#print axioms LinearMatroid.PriceBand.project
+#print axioms LinearMatroid.PriceBand.monotone
+#print axioms LinearMatroid.PriceBand.envelope
+#print axioms LinearMatroid.PriceBand.possible
+#print axioms LinearMatroid.PriceBand.exactCuts
