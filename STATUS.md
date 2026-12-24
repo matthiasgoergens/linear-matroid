@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Covering the valid comparisons](THRESHOLD_COVER.md).** A sampled
+transversal solve gives a vertex cover and a prediction per reported
+row. The expected number of errors is bounded by the matching size
+on wrong rows divided by the sampling probability. This permits
+guessed predecessor sets with a small cover of incorrect inequalities.
+
 **[Two-comparison certificates](PAIR_CERT.md).** Finding them already
 encodes arbitrary graph threshold tests at rank six. Ordered targets
 or bounded triangular length give linear bounds. [Representative

@@ -953,3 +953,10 @@ open LinearMatroid
 #print axioms LinearMatroid.EdgeMin.step
 #print axioms LinearMatroid.EdgeMin.replace
 #print axioms LinearMatroid.EdgeMin.compress
+#print axioms LinearMatroid.ThresholdCover.load
+#print axioms LinearMatroid.ThresholdCover.bound
+#print axioms LinearMatroid.ThresholdCover.many
+#print axioms LinearMatroid.ThresholdCover.fallback
+#print axioms LinearMatroid.ThresholdCover.release
+#print axioms LinearMatroid.ThresholdCover.redirect
+#print axioms LinearMatroid.ThresholdCover.lost

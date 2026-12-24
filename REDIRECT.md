@@ -118,3 +118,6 @@ the exact worst-case count by target deletion.
 
 [Allowing k comparisons](PAIR_CERT.md) is equivalent to a threshold
 problem on arbitrary hypergraphs, even at bounded matroid rank.
+
+[Unreliable predecessor sets](THRESHOLD_COVER.md) can still support
+prediction when incorrect inequalities have a small vertex cover.
