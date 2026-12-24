@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Hardest priors](RECORD_RATE.md).** On a counterexample sequence,
+  O(n) comparisons plus exact calls of total size o(n) cannot even
+  produce a list of L bases hitting radius k with constant probability
+  when L(k+1) = o(n). This combines posterior learning with repair.
+
 * **[Tree-structured candidate families](CHOICE_TREE.md).** One sorted
   list of at most s−1 deciding labels per node with s states can handle
   exponentially many candidates. With all bases this summary must

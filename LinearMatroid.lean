@@ -101,3 +101,4 @@ import LinearMatroid.DuelSample
 import LinearMatroid.DuelRace
 import LinearMatroid.DuelBatch
 import LinearMatroid.ChoiceTree
+import LinearMatroid.RecordRate

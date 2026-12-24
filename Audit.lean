@@ -703,3 +703,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DuelBatch.buckets
 #print axioms LinearMatroid.ChoiceTree.width
 #print axioms LinearMatroid.ChoiceTree.inherit_first
+#print axioms LinearMatroid.RecordRate.bootstrap
+#print axioms LinearMatroid.RecordRate.transfer
+#print axioms LinearMatroid.RecordRate.cap
+#print axioms LinearMatroid.RecordRate.combine
