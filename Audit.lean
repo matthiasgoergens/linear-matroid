@@ -616,3 +616,5 @@ open LinearMatroid
 #print axioms LinearMatroid.Noisy.accumulate
 #print axioms LinearMatroid.Noisy.trim
 #print axioms LinearMatroid.Noisy.bootstrap
+#print axioms LinearMatroid.Noisy.delete_cost
+#print axioms LinearMatroid.Noisy.basis

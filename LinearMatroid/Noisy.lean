@@ -87,17 +87,52 @@ theorem discard (M : Rank α) (C A W R : Mask α) (xs : List α) :
     simp only [mistakes,tally,join] at ih ⊢
     grind
 
-/-- A noisy pass guessing winners. Contracting a set that is independent
-in the current minor charges only its actual false positives. -/
+/-- A deletion can create at most as many new greedy winners as the
+number of true winners it discards. Charge any final prediction R. -/
+theorem delete_cost (M : Rank α) (C A W R : Mask α) (xs : List α) :
+    mistakes R (pick M C A) xs ≤
+      mistakes W (fun x t => ¬ pick M C A x t) xs +
+      mistakes R (pick M C (fun x => A x ∧ ¬ W x)) xs := by
+  let D : Mask α := fun x => A x ∧ ¬ W x
+  have cnt (ys : List α) :
+      mistakes R (pick M C A) ys + tally (pick M C A) ys ≤
+      mistakes W (fun x t => ¬ pick M C A x t) ys +
+      mistakes R (pick M C D) ys + tally (pick M C D) ys := by
+    induction ys with
+    | nil => exact Nat.le_refl _
+    | cons x t ih =>
+      have sub (h : pick M C A x t) (nw : ¬ W x) : pick M C D x t :=
+        ⟨⟨h.1,nw⟩,Rank.smaller (fun _ e => e.imp_right (fun z => ⟨z.1,z.2.1⟩)) h.2⟩
+      simp only [mistakes,tally] at ih ⊢
+      grind
+  have a := total M C A xs
+  have b := total M C D xs
+  have le := total M (pool C D xs) A xs
+  have eq : pool (pool C D xs) A xs = pool C A xs := by
+    funext y
+    simp only [pool,seen,D]
+    grind
+  rw [eq] at le
+  change _ ≤ _ + mistakes R (pick M C D) xs
+  have := cnt xs
+  omega
+
+/-- Each step guesses either an independent set of winners or a
+coindependent set of losers. C has been contracted, A is still live. -/
 inductive Pass (M : Rank α) (xs : List α) :
     Mask α → Mask α → Mask α → Nat → Prop
   | stop {C A : Mask α} (empty : ∀ x, ¬ A x) :
       Pass M xs C A (fun _ => False) 0
-  | step {C A W R : Mask α} {cost : Nat}
+  | contract {C A W R : Mask α} {cost : Nat}
       (live : Sub W A)
       (indep : M.r (join C W) = M.r C + sizeOfMask W xs)
       (next : Pass M xs (join C W) (fun x => A x ∧ ¬ W x) R cost) :
       Pass M xs C A (join W R) (mistakes W (pick M C A) xs + cost)
+  | delete {C A W R : Mask α} {cost : Nat}
+      (live : Sub W A)
+      (spans : M.r (join C (fun x => A x ∧ ¬ W x)) = M.r (join C A))
+      (next : Pass M xs C (fun x => A x ∧ ¬ W x) R cost) :
+      Pass M xs C A R (mistakes W (fun x t => ¬ pick M C A x t) xs + cost)
 
 theorem accumulate {M : Rank α} {xs : List α} {C A B : Mask α} {cost : Nat}
     (run : Pass M xs C A B cost) :
@@ -106,8 +141,46 @@ theorem accumulate {M : Rank α} {xs : List α} {C A B : Mask α} {cost : Nat}
   | stop =>
     unfold mistakes
     induction xs <;> simp_all [tally]
-  | step live indep next ih =>
+  | contract live indep next ih =>
     exact Nat.le_trans (force _ _ _ _ _ _) (Nat.add_le_add_left ih _)
+  | delete live spans next ih =>
+    exact Nat.le_trans (delete_cost _ _ _ _ _ _) (Nat.add_le_add_left ih _)
+
+/-- Both spanning and independence of the prediction, in rank form. -/
+theorem basis {M : Rank α} {xs : List α} {C A B : Mask α} {cost : Nat}
+    (run : Pass M xs C A B cost) :
+    Sub B A ∧ M.r (join C B) = M.r (join C A) ∧
+    M.r (join C B) = M.r C + sizeOfMask B xs := by
+  induction run with
+  | @stop C A empty =>
+    have e : A = fun _ => False := by funext x; simp [empty]
+    have z : sizeOfMask (fun _ => False) xs = 0 := by
+      unfold sizeOfMask
+      induction xs <;> simp_all [tally]
+    simp [e,z,Sub,show join C (fun _ => False) = C by funext x; simp [join]]
+  | @contract C A W R cost live indep next ih =>
+    obtain ⟨ra,span,size⟩ := ih
+    have eq : join C (join W R) = join (join C W) R := by
+      funext x; simp [join,or_assoc]
+    have full : join (join C W) (fun x => A x ∧ ¬ W x) = join C A := by
+      funext x
+      have := live x
+      simp only [join]
+      grind
+    have addSize : sizeOfMask (join W R) xs = sizeOfMask W xs + sizeOfMask R xs := by
+      clear next indep size
+      unfold sizeOfMask
+      induction xs with
+      | nil => rfl
+      | cons x t ih =>
+        have := ra x
+        simp only [tally,join] at ih ⊢
+        grind
+    refine ⟨fun x h => h.elim (live x) (fun a => (ra x a).1),?_,?_⟩
+    · rw [eq,span,full]
+    · rw [eq,size,indep,addSize,Nat.add_assoc]
+  | delete live spans next ih =>
+    exact ⟨fun x h => (ih.1 x h).1,ih.2.1.trans spans,ih.2.2⟩
 
 end
 end LinearMatroid.Noisy

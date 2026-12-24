@@ -49,8 +49,8 @@ are harmless. These bounds follow first for finite truncations and then
 by monotone convergence. The [three-child prediction argument](PREDICT.md#the-three-sizes)
 still works at n/95 in place of n/96. Its expected size factor is at
 most 37/48 + 19/95 = 233/240 < 1. It yields an exact solver using
-fresh predictions throughout its own recursion. The guesses made in one pass are never inherited as
-constraints by that exact solver.
+fresh predictions throughout its own recursion. The guesses made in
+one pass are never inherited as constraints by that exact solver.
 
 ## Two supplied bases suffice
 
@@ -109,8 +109,10 @@ This implication alone supplies no algorithm to find them cheaply.
 
 ## Formal scope
 
-[Noisy.lean](LinearMatroid/Noisy.lean) proves the one-step inclusion
-bounds in both polarities, accumulation along a contraction pass, the
-restoration error bound and the score recurrence. Padding, changing
-polarities, expected-cost composition and the application to set minima
-are written arguments.
+[Noisy.lean](LinearMatroid/Noisy.lean) proves that a finite pass mixing
+contractions and deletions returns a basis and bounds its false positives
+by the sum of the local mistakes. Both steps use the primal rank function
+directly, so the accumulated bound requires no formal duality assumption.
+It also proves the restoration error bound, score recurrence, trimming
+arithmetic and revised three-child budget. Padding, expected-cost
+composition and the application to set minima are written arguments.
