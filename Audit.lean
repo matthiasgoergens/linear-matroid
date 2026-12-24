@@ -686,3 +686,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalList.bound
 #print axioms LinearMatroid.LocalList.only_local
 #print axioms LinearMatroid.LocalList.attain
+#print axioms LinearMatroid.SeedOrder.necessary
+#print axioms LinearMatroid.SeedOrder.extend
+#print axioms LinearMatroid.SeedOrder.monotone
+#print axioms LinearMatroid.SeedOrder.tally_eq

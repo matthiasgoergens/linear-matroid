@@ -152,3 +152,6 @@ comparison budgets and examples are written proofs.
 [check_local_list.py](check_local_list.py) compares the formula against
 20,864 exact minima over completions and verifies the binary construction
 for s from 2 through 32, exhausting the inspected orders through s = 4.
+
+[Seed sets and obstruction minima](SEED_ORDER.md) give an order-free
+criterion and a linear comparison test from fractional packing.

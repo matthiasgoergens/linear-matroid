@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Approximate lists](LOCAL_LIST.md).** Two projected matroids give
+  exact minimum errors consistent with a local comparison order.
+  [Seed sets](SEED_ORDER.md) characterise when the two predictions
+  can be distinguished. A fractional packing gives a linear test.
+
 * **[Rare comparisons and short lists](RARE_SCALE.md).** A comparison
   can move many membership probabilities even when every adaptive
   experiment learns few bits per comparison. A linear list carrying
