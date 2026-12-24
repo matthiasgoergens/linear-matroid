@@ -152,3 +152,4 @@ import LinearMatroid.CrossContext
 import LinearMatroid.ContextMenu
 import LinearMatroid.LocalCut
 import LinearMatroid.WindowLoss
+import LinearMatroid.WindowGap

@@ -186,3 +186,6 @@ in one reversible window or in separate windows.
 This is a bound on stopping at a given transcript. An adaptive
 algorithm can continue comparing. A comparison lower bound would
 also have to control how quickly the algorithm can reduce uncertainty.
+
+[Hierarchical parallel pairs](WINDOW_GAP.md) show that this window
+bound can underestimate minimax prediction loss by an unbounded factor.

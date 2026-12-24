@@ -18,7 +18,8 @@ equivalent to the main question even with progress only in expectation.
 the best worst-input expected prediction error using only within-block
 comparisons is between K/2 and K, where K is maximum connectivity
 over unions of blocks. A locally maximal cut and one minor solve per
-block suffice for the upper bound.
+block suffice for the upper bound. After adaptive comparisons,
+[disjoint windows can miss nested uncertainty](WINDOW_GAP.md).
 
 **[Searching many block partitions](CONTEXT_MENU.md).** One sorted
 sample tests exp(O(n/log n)) plans, each with arbitrarily many cuts.

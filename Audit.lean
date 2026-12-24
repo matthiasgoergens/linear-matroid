@@ -922,3 +922,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalCut.choose
 #print axioms LinearMatroid.WindowLoss.lower
 #print axioms LinearMatroid.WindowLoss.equal_size
+#print axioms LinearMatroid.WindowGap.trapped
+#print axioms LinearMatroid.WindowGap.rows
+#print axioms LinearMatroid.WindowGap.gap
