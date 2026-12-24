@@ -191,3 +191,4 @@ import LinearMatroid.PathHalving
 import LinearMatroid.FractionalClaims
 import LinearMatroid.ConeDeletion
 import LinearMatroid.ConeBins
+import LinearMatroid.TreeEscape

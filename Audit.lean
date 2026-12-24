@@ -1146,3 +1146,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ConeBins.extend
 #print axioms LinearMatroid.ConeBins.localPromotion
 #print axioms LinearMatroid.ConeBins.volume
+#print axioms LinearMatroid.TreeEscape.triangular
+#print axioms LinearMatroid.TreeEscape.privatePivot
+#print axioms LinearMatroid.TreeEscape.separate
+#print axioms LinearMatroid.TreeEscape.confined
+#print axioms LinearMatroid.TreeEscape.obstruction
