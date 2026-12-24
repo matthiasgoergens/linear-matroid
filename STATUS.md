@@ -14,10 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
-
 **[Two-row projections are table refinement](ROW_SPLIT.md).**
 Computing the union on arbitrary matroids reduces to the same
-problem on rational representations supplied as two bases. A fixed
+problem on rational representations supplied as two bases.
+[Default nominations](TABLE_ROUNDS.md) give linear expected cost
+for bounded Littlestone dimension. A fixed
 list of pair witnesses can still force sorting.
 
 **[Worst-order linear versus average-order sorting](SPARSE_NOISE.md).**

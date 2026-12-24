@@ -881,3 +881,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PinnedBits.productBound
 #print axioms LinearMatroid.RowSplit.different
 #print axioms LinearMatroid.RowSplit.second
+#print axioms LinearMatroid.TableRounds.subset
+#print axioms LinearMatroid.TableRounds.defaultExists
+#print axioms LinearMatroid.TableRounds.progress
+#print axioms LinearMatroid.TableRounds.decompose

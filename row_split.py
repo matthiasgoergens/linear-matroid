@@ -78,3 +78,73 @@ def direct_pairs(mat, order, p):
                 out.add(x)
                 break
     return out
+
+
+def split_solver(rows, columns, least, greatest):
+    """Find the splitting columns using shared minima and maximum scans.
+
+    least takes a list of nonempty sets and returns their minima in order.
+    greatest takes one nonempty set. The dimension calculation is free
+    structural work in the comparison model.
+    """
+    from functools import lru_cache
+
+    columns = tuple(columns)
+
+    def fibres(cell, x):
+        by_value = {}
+        for i in cell:
+            by_value.setdefault(rows[i][x], []).append(i)
+        return [tuple(group) for group in by_value.values()]
+
+    @lru_cache(None)
+    def dimension(cell):
+        best = 0
+        for x in columns:
+            parts = fibres(cell, x)
+            if len(parts) > 1:
+                best = max(best, 1+sorted(map(dimension, parts))[-2])
+        return best
+
+    def default(cell, x):
+        return rows[max(fibres(cell, x), key=dimension)[0]][x]
+
+    cells = [tuple(range(len(rows)))] if rows else []
+    depth = dimension(cells[0]) if cells else 0
+    answer = set()
+    rounds = 0
+    while cells:
+        batch = []
+        jobs = []
+        for cell in cells:
+            if dimension(cell) == 0:
+                continue
+            base = {x: default(cell, x) for x in columns}
+            active = []
+            for i in cell:
+                diff = {x for x in columns if rows[i][x] != base[x]}
+                if diff:
+                    active.append(i)
+                    batch.append(diff)
+            jobs.append((cell, active))
+        if not batch:
+            break
+        rounds += 1
+        replies = iter(least(batch))
+        cells = []
+        for cell, active in jobs:
+            groups = {}
+            symbols = {}
+            for i in active:
+                w = next(replies)
+                v = rows[i][w]
+                groups.setdefault((w, v), []).append(i)
+                symbols.setdefault(w, set()).add(v)
+            chosen = set(symbols)
+            if len(active) == len(cell):
+                last = greatest(chosen)
+                if len(symbols[last]) == 1:
+                    chosen.remove(last)
+            answer.update(chosen)
+            cells.extend(tuple(g) for g in groups.values() if len(g) > 1)
+    return answer, depth, rounds

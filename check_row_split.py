@@ -62,3 +62,29 @@ def directions():
 if __name__ == '__main__':
     print('abstract orders', abstract(), 'padded tables', reverse())
     directions()
+
+
+def solve_tests():
+    from row_split import split_solver
+    rng = Random(903)
+    tests = 0
+    for _ in range(3000):
+        r, m = rng.randrange(0, 15), rng.randrange(0, 15)
+        cols = list(range(m))
+        alpha = rng.randrange(1, 8)
+        rows = [[rng.randrange(alpha) for x in cols] for i in range(r)]
+        order = rng.sample(cols, m)
+        def least(batch):
+            assert len(batch) <= r
+            return [min(s, key=order.index) for s in batch]
+        def greatest(s):
+            return max(s, key=order.index)
+        result, d, rounds = split_solver(rows, cols, least, greatest)
+        assert result == refine(rows, order)
+        assert rounds <= d and (r == 0 or (1 << d) <= r)
+        tests += 1
+    print(tests, 'refinement tests')
+
+
+if __name__ == '__main__':
+    solve_tests()

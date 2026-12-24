@@ -26,6 +26,9 @@ case](UNION_BARRIER.md). We have no general linear solver for either
 problem. The linear size refers to rows plus columns or ground-set
 labels. The explicit table may take quadratic space.
 
+[Default nominations](TABLE_ROUNDS.md) give an expected linear
+algorithm for bounded Littlestone dimension.
+
 ## From projections to one table
 
 Write B for the reference basis, T for the outside labels and M for
