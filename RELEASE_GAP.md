@@ -1,5 +1,8 @@
 # Splitting before or after a random minor
 
+**Update.** [A uniform reference basis](FACE_BUDGET.md) gives
+simultaneous control over adversarial releases on hard priors.
+
 Fix a strict weight order. Take C ⊆ U. Contract C, delete everything
 outside U, and find the minimum basis **on the free labels** U − C.
 Call it F. No independence or spanning assumption is needed. For a
