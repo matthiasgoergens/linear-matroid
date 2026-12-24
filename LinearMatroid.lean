@@ -153,3 +153,4 @@ import LinearMatroid.ContextMenu
 import LinearMatroid.LocalCut
 import LinearMatroid.WindowLoss
 import LinearMatroid.WindowGap
+import LinearMatroid.SwapLink

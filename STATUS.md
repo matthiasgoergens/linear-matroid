@@ -14,6 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Connected neighbourhoods](SWAP_LINK.md).** The possible partners of
+each label form a connected graph if nonempty. Triangle-free instances
+reduce to disjoint pairs. A single decision costs at most the tree-depth
+of its neighbourhood.
+
 **[Ignoring interleavings](LOCAL_CUT.md).** For a fixed block partition,
 the best worst-input expected prediction error using only within-block
 comparisons is between K/2 and K, where K is maximum connectivity

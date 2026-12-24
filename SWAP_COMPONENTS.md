@@ -257,3 +257,6 @@ description and separates the two partitions on wheels.
 all remaining pair orientations through seven spokes. The wheel family,
 the graph interpretation of modular separators and the bounded
 branch-width preparation in Section 5 have written proofs.
+
+[Connected neighbourhoods](SWAP_LINK.md) give a matching theorem
+and a tree-depth bound for deciding one label.

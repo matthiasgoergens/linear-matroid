@@ -925,3 +925,9 @@ open LinearMatroid
 #print axioms LinearMatroid.WindowGap.trapped
 #print axioms LinearMatroid.WindowGap.rows
 #print axioms LinearMatroid.WindowGap.gap
+#print axioms LinearMatroid.SwapLink.triangle
+#print axioms LinearMatroid.SwapLink.last
+#print axioms LinearMatroid.SwapLink.extend
+#print axioms LinearMatroid.SwapLink.witness
+#print axioms LinearMatroid.SwapLink.connected
+#print axioms LinearMatroid.SwapLink.matching
