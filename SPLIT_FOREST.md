@@ -1,5 +1,10 @@
 # Two spanning forests find the splitting columns
 
+**Update.** [Sampling labels](LABEL_FILTER.md) improves the forest
+cost to expected O(n+v) comparisons for n labels and v vertices.
+[Short path certificates](PATH_WITNESS.md) limit graphs chosen
+after comparison batches.
+
 On the [balanced tree](ROW_STARS.md), even an ideal one-row sample
 exposes only logarithmically many winners. We can find **the entire
 union of pair answers** in linear comparisons for every priority order

@@ -206,3 +206,4 @@ import LinearMatroid.TableSample
 import LinearMatroid.RowStars
 import LinearMatroid.SplitForest
 import LinearMatroid.LabelFilter
+import LinearMatroid.PathWitness

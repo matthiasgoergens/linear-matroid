@@ -1,5 +1,12 @@
 # Research status, 25 December 2026
 
+**[Repeated labels](LABEL_FILTER.md).** For a multigraph or frame
+matrix with n weight labels and rank r, expected O(n+r) comparisons
+find the canonical optimum, regardless of the number of occurrences.
+[Adaptive terminal graphs](PATH_WITNESS.md) on O(n) vertices can
+therefore be dense. Preparing them to report a positive fraction
+still requires unbounded rounds of linear-budget set extrema.
+
 **[Two spanning forests](SPLIT_FOREST.md).** Linear comparisons
 recover all pair winners for bounded-alphabet tables whose split
 crossing graphs have bounded degeneracy. This includes the balanced

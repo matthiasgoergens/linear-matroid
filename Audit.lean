@@ -1220,3 +1220,5 @@ open LinearMatroid
 #print axioms LinearMatroid.LabelFilter.sampledBound
 #print axioms LinearMatroid.LabelFilter.survivors
 #print axioms LinearMatroid.LabelFilter.budget
+#print axioms LinearMatroid.PathWitness.certify
+#print axioms LinearMatroid.PathWitness.pieces
