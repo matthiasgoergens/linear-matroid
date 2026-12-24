@@ -1038,3 +1038,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseContext.budget
 #print axioms LinearMatroid.GaussianCut.lattice
 #print axioms LinearMatroid.GaussianCut.compare
+#print axioms LinearMatroid.MaskTransport.minimum
+#print axioms LinearMatroid.MaskTransport.extend
+#print axioms LinearMatroid.MaskTransport.transport
+#print axioms LinearMatroid.MaskTransport.exceptions
+#print axioms LinearMatroid.MaskTransport.discard

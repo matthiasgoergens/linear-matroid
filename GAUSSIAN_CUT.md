@@ -1,5 +1,8 @@
 # Gaussian prices for overlapping tight-set guesses
 
+**Update.** [Transport](MASK_TRANSPORT.md) replaces the closest-pair
+requirement with an allowance for a matching of exceptional pairs.
+
 Suppose each label belongs to exactly j of k masks Aᵢ. Put labels
 with identical membership bits in one cell. Let
 

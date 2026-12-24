@@ -1,5 +1,8 @@
 # Pairing the differences between two optimum bases
 
+**Update.** [Partial inversion matchings](MASK_TRANSPORT.md#when-the-pairs-must-reverse-order)
+can respect block boundaries at a cost in unmatched labels.
+
 **Theorem.** Take any two strict orders P and Q of the same matroid,
 with greedy minimum bases G and H. There is a bijection from G−H
 to H−G such that every matched pair x → z satisfies

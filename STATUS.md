@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[Transport between two bases](MASK_TRANSPORT.md).** Gaussian prices
+pay for a whole pairing of the disagreements. This allows poorly
+separated labels in the local cut algorithm.
+
 **[Gaussian mask prices](GAUSSIAN_CUT.md).** For arbitrary matroids,
 the cost of splitting an equal-count layer into cells falls from a
 logarithmic factor to O(√log k) for k masks. A minimum signature
