@@ -184,3 +184,6 @@ single-exit hypotheses, and a uniform band inequality. The probabilistic,
 algorithmic and LP arguments are written proofs.
 [check_release.py](check_release.py) checks the two-slot gadget for all
 24 bases and 40,320 orders with one fixed cost ordering up to symmetry.
+
+[Batching releases](RELEASE_BATCH.md) gives tight laminar bounds for
+logarithmic and fixed-fraction growth schedules.

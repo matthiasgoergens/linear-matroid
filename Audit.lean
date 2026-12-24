@@ -562,3 +562,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Release.shortage
 #print axioms LinearMatroid.Release.checkpoint
 #print axioms LinearMatroid.Release.band
+#print axioms LinearMatroid.ReleaseBatch.sandwich
+#print axioms LinearMatroid.ReleaseBatch.compressed
+#print axioms LinearMatroid.ReleaseBatch.lastOrder
+#print axioms LinearMatroid.ReleaseBatch.losses
