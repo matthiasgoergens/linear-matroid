@@ -60,3 +60,4 @@ import LinearMatroid.LazyPivot
 import LinearMatroid.Descent
 import LinearMatroid.WeightedPivots
 import LinearMatroid.GapCode
+import LinearMatroid.OrderEquality

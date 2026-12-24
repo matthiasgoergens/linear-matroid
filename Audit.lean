@@ -531,3 +531,4 @@ open LinearMatroid
 #print axioms LinearMatroid.GapCode.length
 #print axioms LinearMatroid.GapCode.prefix_free
 #print axioms LinearMatroid.GapCode.recover
+#print axioms LinearMatroid.OrderEquality.lower

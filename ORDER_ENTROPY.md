@@ -168,3 +168,8 @@ checks exchange thresholds against direct prefix closure, and the
 deterministic volume bound on 8,640 small binary orders and 63 paired
 examples. The matroid argument, entropy inequalities and cost proof
 above are written mathematics. These are comparison bounds only.
+
+[What happens under a promise?](ORDER_PROMISES.md) explains why
+entropy sensitivity and monotonicity of decision-tree depth alone
+do not establish a worst-case linear bound, and isolates a possible
+role for the exchange inequalities.
