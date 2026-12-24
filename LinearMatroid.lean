@@ -78,3 +78,4 @@ import LinearMatroid.LocalRepair
 import LinearMatroid.ReportArea
 import LinearMatroid.SwapComponents
 import LinearMatroid.SwapQueries
+import LinearMatroid.SwapFactors
