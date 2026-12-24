@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Shuffle cuts](SHUFFLE_CUT.md).** One auxiliary optimum splits
+  every interleaving of the same two colour orders into independent
+  minors. An auxiliary basis missing k winners costs at most 2k
+  target mistakes. This processes rectangles without listing pairs.
 * **[Rectangular rank matching](RANK_PROFILE.md).** Matching outsiders
   to rows by prefix ranks gives a parallel algorithm using expected
   O(n(1+h)) comparisons for improving pairs of nesting depth h. Every

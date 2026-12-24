@@ -112,3 +112,4 @@ import LinearMatroid.ReciprocalWidth
 import LinearMatroid.PairEnvelope
 import LinearMatroid.PairProjection
 import LinearMatroid.RankProfile
+import LinearMatroid.ShuffleCut

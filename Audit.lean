@@ -742,3 +742,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RankProfile.pivot
 #print axioms LinearMatroid.RankProfile.parallel_over
 #print axioms LinearMatroid.RankProfile.persist
+#print axioms LinearMatroid.ShuffleCut.crossing
+#print axioms LinearMatroid.ShuffleCut.lift
+#print axioms LinearMatroid.ShuffleCut.patch
