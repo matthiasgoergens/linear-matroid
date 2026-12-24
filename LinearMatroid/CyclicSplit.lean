@@ -105,5 +105,27 @@ theorem uniqueViolation (a b u i ra rb ru ri : Nat)
     (unionBound : u ≤ ru) (interBound : i ≤ ri) (viol : ra < a) : b ≤ rb := by
   omega
 
+/-- The selected prefix S (including the contracted basis) witnesses
+a gap on D, the cyclic core of the flat F of the original prefix.
+c counts the coloops removed from F. -/
+theorem coreGap (M N : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (S D F : Mask α) (sub : Sub S F) (c : Nat)
+    (failure : M.r F < N.r S)
+    (exactRank : M.r F = M.r D + c) (unit : N.r F ≤ N.r D + c) :
+    M.r D < N.r D := by
+  have := rankMono N xs full sub
+  omega
+
+/-- An earlier witness is spanned by the later contracted prefix K.
+The later pivot x survived loop removal, so its witness is different. -/
+theorem separate (M : Rank α) (P K D W : Mask α) (x : α)
+    (earlier : Sub P K) (span : ∀ y, D y → M.r (add y P) = M.r P)
+    (active : M.r K < M.r (add x K)) (mem : W x) : D ≠ W := by
+  intro e
+  subst W
+  have := Rank.smaller earlier active
+  rw [span x mem] at this
+  omega
+
 end
 end LinearMatroid.CyclicSplit

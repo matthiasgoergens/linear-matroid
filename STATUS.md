@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Median repair](MEDIAN_REPAIR.md).** Improves the height dependence
+  to O(n log(h+2)). Only distinct rank gaps on cyclic cores of actual
+  prefix closures need count. Neither the prefix order nor h is required.
+
 * **[First failure of a relaxation](CYCLIC_SPLIT.md).** Deterministic
   O((1+h)n) comparisons when the cyclic flats omitted by a laminar
   family have inclusion height h. Each failure permanently settles

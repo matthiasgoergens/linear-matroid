@@ -775,3 +775,6 @@ open LinearMatroid
 #print axioms LinearMatroid.CyclicSplit.lift
 #print axioms LinearMatroid.CyclicSplit.gap
 #print axioms LinearMatroid.CyclicSplit.uniqueViolation
+#print axioms LinearMatroid.SplitCharge.logarithmic
+#print axioms LinearMatroid.CyclicSplit.coreGap
+#print axioms LinearMatroid.CyclicSplit.separate

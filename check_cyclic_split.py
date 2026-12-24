@@ -90,6 +90,54 @@ def instance(n, oracle):
     empty = frozenset()
     _, cyclic = minor(ground, empty)
 
+    def median(order, quotas):
+        # Compute global witnesses independently of the algorithm.
+        def core(p):
+            flat = frozenset(a for a in ground if table[p | {a}] == table[p])
+            return frozenset(a for a in flat if table[flat - {a}] == table[flat])
+
+        witnesses = set()
+        for j in range(1, len(order)+1):
+            p = frozenset(order[:j])
+            d = core(p)
+            if d and d not in quotas:
+                assert d in cyclic and all(z <= d for z in witnesses)
+                witnesses.add(d)
+
+        def visit(k, items):
+            active = [a for a in items if table[k | {a}] > table[k]]
+            # Use an arbitrary basis, independent of the order of k.
+            base = set()
+            for a in sorted(k):
+                if table[frozenset(base | {a})] > len(base):
+                    base.add(a)
+            h = set()
+            witness = None
+            cap = table[k | frozenset(active)] - table[k]
+            for a in active:
+                if len(h) == cap:
+                    break
+                if all(len((base | h) & x) < table[x] for x in quotas if a in x):
+                    h.add(a)
+                    if witness is None and table[k | h] < table[k] + len(h):
+                        p = frozenset(order[:order.index(a)+1])
+                        witness = core(p)
+                        assert witness in witnesses and a in witness
+            assert len(h) == cap
+            if witness is None:
+                return h, set(), 0
+            mid = len(active)//2
+            assert mid > 0
+            cut = items.index(active[mid])
+            l, u, s = visit(k, items[:cut])
+            r, v, t = visit(k | frozenset(items[:cut]), items[cut:])
+            assert not u & v
+            return l | r, u | v | {witness}, len(active)+s+t
+
+        result, _, work = visit(empty, list(order))
+        assert work <= (len(witnesses).bit_length()+6)*len(order)
+        return result
+
     def check(order, rng, stats):
         candidates = sorted(cyclic, key=lambda x: (len(x), sorted(x)))
         if rng is not None:
@@ -98,7 +146,8 @@ def instance(n, oracle):
         for x in candidates:
             if rng is not None and rng.randrange(2) and all(not x & y or x <= y or y <= x for y in quotas):
                 quotas.add(x)
-        _, d = solve(order, ground, empty, quotas)
+        answer, d = solve(order, ground, empty, quotas)
+        assert median(order, quotas) == answer
         stats['cases'] += 1
         stats['max_depth'] = max(stats['max_depth'], d)
         if height(cyclic-quotas) <= 1:
