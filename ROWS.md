@@ -89,3 +89,8 @@ open the possibility of a different lifting method that only needs
 to preserve some greedy decisions. [Lean](LinearMatroid/Nomination.lean)
 checks the rank contradiction given the indicated inequalities.
 The representation and coverage argument above is a written proof.
+
+[Noisy partial predictions](NOISY.md) now bypass this obstruction for
+the comparison problem. The same coverage hypothesis suffices on
+arbitrary matroids, even just on two supplied bases. This uses several
+prediction steps before exact repair.

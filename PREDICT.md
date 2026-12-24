@@ -97,3 +97,7 @@ No predictor meeting the general hypothesis is known from this argument.
 [Hidden binary blocks](BATCH_BARRIER.md#even-prediction-needs-adaptive-comparisons)
 show that no fixed number of batches of linear total expected comparisons
 can meet the prediction target, even for two supplied disjoint bases.
+
+[Noisy partial answers](NOISY.md) weaken the hypothesis to predictions
+on a constant fraction of the labels of two supplied bases, allowing
+abstentions and some errors.

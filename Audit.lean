@@ -609,3 +609,10 @@ open LinearMatroid
 #print axioms LinearMatroid.Nomination.amplify
 #print axioms LinearMatroid.Nomination.exhausted
 #print axioms LinearMatroid.Nomination.obstruction
+#print axioms LinearMatroid.Noisy.force
+#print axioms LinearMatroid.Noisy.discard
+#print axioms LinearMatroid.Noisy.suspended
+#print axioms LinearMatroid.Noisy.score
+#print axioms LinearMatroid.Noisy.accumulate
+#print axioms LinearMatroid.Noisy.trim
+#print axioms LinearMatroid.Noisy.bootstrap

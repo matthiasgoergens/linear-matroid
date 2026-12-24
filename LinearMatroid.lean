@@ -83,3 +83,4 @@ import LinearMatroid.SwapSeparator
 import LinearMatroid.ProjectionLift
 import LinearMatroid.Repair
 import LinearMatroid.Nomination
+import LinearMatroid.Noisy
