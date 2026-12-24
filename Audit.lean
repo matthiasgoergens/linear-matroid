@@ -654,3 +654,9 @@ open LinearMatroid
 #print axioms LinearMatroid.Posterior.prefixScore
 #print axioms LinearMatroid.SlackPairs.pair
 #print axioms LinearMatroid.SlackPairs.barrier
+#print axioms LinearMatroid.PivotGain.signal
+#print axioms LinearMatroid.PivotGain.rare
+#print axioms LinearMatroid.PivotGain.predecessor
+#print axioms LinearMatroid.PivotGain.sumSignal
+#print axioms LinearMatroid.PivotGain.find
+#print axioms LinearMatroid.PivotGain.profile

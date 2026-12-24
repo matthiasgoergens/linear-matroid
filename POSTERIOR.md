@@ -204,3 +204,7 @@ with k much smaller than b is close to 1/2.
 split inequality and the numerical barrier from the rank formula and
 split counts. The matroid construction and distribution are written
 arguments.
+
+[Single-comparison tests](PIVOT_GAIN.md) relate expected predecessor
+slack to the best comparison at a pivot, including a bound computable
+just from membership marginals and pairwise order probabilities.
