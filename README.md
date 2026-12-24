@@ -4,6 +4,9 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+* **[Random deletion of upsets](CONE_DELETION.md)** — recover a
+  positive fraction of short wins with no hypothesis on loss proofs
+  when most downsets meet boundedly many chains.
 * **[Fractional countertests](FRACTIONAL_CLAIMS.md)** — positive
   coverage of short wins suffices if losses block them fractionally.
 * **[Two-row projection unions](ROW_SPLIT.md)** — an equivalent

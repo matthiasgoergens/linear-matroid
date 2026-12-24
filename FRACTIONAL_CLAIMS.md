@@ -1,5 +1,8 @@
 # Short proofs on just one side
 
+**Update.** [Deleting upsets](CONE_DELETION.md) bounds the number
+of escaping losers using only the incidence of chains in downsets.
+
 A comparison can put an entire downset below a target. Instead of
 counting how many such downsets certify a loss, we can ask how well
 a random one contradicts proposed wins. **Only the win side needs
