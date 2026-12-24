@@ -199,3 +199,4 @@ import LinearMatroid.FourMasks
 import LinearMatroid.MaskInterpolation
 import LinearMatroid.ZeroFirst
 import LinearMatroid.HiddenChain
+import LinearMatroid.ChainProbe

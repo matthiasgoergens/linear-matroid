@@ -1180,3 +1180,8 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenChain.decreasing
 #print axioms LinearMatroid.HiddenChain.band
 #print axioms LinearMatroid.HiddenChain.tail
+#print axioms LinearMatroid.ChainProbe.probe
+#print axioms LinearMatroid.ChainProbe.budget
+#print axioms LinearMatroid.ChainProbe.errors
+#print axioms LinearMatroid.ChainProbe.extreme
+#print axioms LinearMatroid.ChainProbe.matching
