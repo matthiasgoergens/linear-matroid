@@ -1015,3 +1015,11 @@ open LinearMatroid
 #print axioms LinearMatroid.SquareRepair.charge
 #print axioms LinearMatroid.SquareRepair.direction
 #print axioms LinearMatroid.SquareRepair.fresh
+#print axioms LinearMatroid.HardSplits.tangent
+#print axioms LinearMatroid.HardSplits.dispersion
+#print axioms LinearMatroid.HardSplits.drift
+#print axioms LinearMatroid.HardSplits.repair
+#print axioms LinearMatroid.HardSplits.record
+#print axioms LinearMatroid.HardSplits.information
+#print axioms LinearMatroid.HardSplits.intersection
+#print axioms LinearMatroid.HardSplits.average

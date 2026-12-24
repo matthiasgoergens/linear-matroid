@@ -166,3 +166,4 @@ import LinearMatroid.MaskRefine
 import LinearMatroid.MaskPrices
 import LinearMatroid.CutDecay
 import LinearMatroid.SquareRepair
+import LinearMatroid.HardSplits

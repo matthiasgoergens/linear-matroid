@@ -1,5 +1,8 @@
 # What would the hardest priors have to look like?
 
+For a complementary argument allowing disjoint subproblems of total
+size n, see [hard splits](HARD_SPLITS.md).
+
 The [posterior reduction](POSTERIOR.md) and [repair](REPAIR.md) can
 be used together without paying a sorting bound on the repair frontier.
 We get a stronger target for arbitrary matroids.

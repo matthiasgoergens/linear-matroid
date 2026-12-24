@@ -14,6 +14,14 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[What every cheap split must preserve](HARD_SPLITS.md).** Failure
+of the conjecture would force a sequence of hard priors on which
+every cheap partition into local matroid problems with o(n) expected
+bit errors preserves rank density, answer entropy density and the
+distribution of membership probabilities. Disjoint unions of blocks
+share only o(n) bits about their answers given the preparation.
+This yields a test using pivot probabilities alone.
+
 **[Shared sample repair](SQUARE_REPAIR.md).** Given any prediction
 with k wrong membership bits, exact recovery takes expected
 O(n + k log n (1 + log log n)) comparisons. One random minor supplies
