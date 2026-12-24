@@ -105,7 +105,9 @@ l in expected O(q) comparisons with
 
 for an absolute δ > 0. Then [noisy prediction](NOISY.md) gives an
 exact Las Vegas linear comparison algorithm for arbitrary matroids.
-This leaves open how to find good plans cheaply.
+This leaves open how to find good plans cheaply. The reference
+basis must be free to depend on comparisons. [Even uniform blocks
+can force sorting](PIVOT_COST.md) if we commit too early.
 
 One can even offer a menu of L plans of length at least δq each.
 It suffices that the best cover has expected size O(n/log n) and

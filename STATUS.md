@@ -35,6 +35,9 @@ does not by itself prove that every oracle access was charged.
   winner per pair with at most three mistakes per vertex covering
   failed comparisons, even when many steps depend on that vertex.
   All steps can be tested with one batch of set extrema.
+  [Committing to the reference too early](PIVOT_COST.md) forces
+  Ω(n log n) comparisons for positive linear plan score even on
+  a uniform matroid.
 * **[Shuffle cuts](SHUFFLE_CUT.md).** One auxiliary optimum splits
   every interleaving of the same two colour orders into independent
   minors. An auxiliary basis missing k winners costs at most 2k

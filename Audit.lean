@@ -748,3 +748,4 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotPlan.tail
 #print axioms LinearMatroid.PivotPlan.errors
 #print axioms LinearMatroid.PivotPlan.separated
+#print axioms LinearMatroid.PivotCost.forced
