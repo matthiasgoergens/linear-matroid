@@ -660,3 +660,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotGain.sumSignal
 #print axioms LinearMatroid.PivotGain.find
 #print axioms LinearMatroid.PivotGain.profile
+#print axioms LinearMatroid.LocalSignal.residual
+#print axioms LinearMatroid.LocalSignal.pivot
+#print axioms LinearMatroid.LocalSignal.drop
+#print axioms LinearMatroid.LocalSignal.reverse
+#print axioms LinearMatroid.LocalSignal.pair

@@ -102,3 +102,6 @@ components can only add to the gain.
 and variance algebra, rare-event bound, predecessor inequality,
 finite sum and witness extraction and combination of the two basis
 bounds. The probability and greedy interpretations are written arguments.
+
+[Localising the comparison](LOCAL_SIGNAL.md) removes unrelated labels
+by charging the expected rank shortfall after outside winners are fixed.

@@ -92,3 +92,4 @@ import LinearMatroid.UnionBarrier
 import LinearMatroid.Posterior
 import LinearMatroid.SlackPairs
 import LinearMatroid.PivotGain
+import LinearMatroid.LocalSignal
