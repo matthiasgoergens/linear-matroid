@@ -16,6 +16,9 @@ The construction uses t proportional to n. Direct sums give an
 Ω(n log t) obstruction for growing odd t on laminar matroids. It
 leaves open the case of two-row projections.
 
+[The two-row problem](ROW_SPLIT.md) is equivalent to finding which
+columns refine a row partition, even on nonrepresentable matroids.
+
 ## What this rules out
 
 U is the **unique smallest** set of outsiders preserving all the

@@ -1,4 +1,4 @@
-# Research status, 24 December 2026
+# Research status, 25 December 2026
 
 **Main question.** Can we find a minimum basis of every known
 matroid in expected O(n) weight comparisons on every input?
@@ -13,6 +13,12 @@ with only a bounded number of possible exchange partners. This is
 equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
+
+
+**[Two-row projections are table refinement](ROW_SPLIT.md).**
+Computing the union on arbitrary matroids reduces to the same
+problem on rational representations supplied as two bases. A fixed
+list of pair witnesses can still force sorting.
 
 **[Worst-order linear versus average-order sorting](SPARSE_NOISE.md).**
 The same binary matroids on two bases admit expected linear

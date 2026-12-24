@@ -879,3 +879,5 @@ open LinearMatroid
 #print axioms LinearMatroid.BinaryDiagonal.complete
 #print axioms LinearMatroid.PinnedBits.point
 #print axioms LinearMatroid.PinnedBits.productBound
+#print axioms LinearMatroid.RowSplit.different
+#print axioms LinearMatroid.RowSplit.second

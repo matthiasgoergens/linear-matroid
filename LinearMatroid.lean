@@ -141,3 +141,4 @@ import LinearMatroid.QuotaCut
 import LinearMatroid.StopUnion
 import LinearMatroid.BinaryDiagonal
 import LinearMatroid.PinnedBits
+import LinearMatroid.RowSplit

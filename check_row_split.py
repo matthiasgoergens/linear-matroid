@@ -1,0 +1,64 @@
+"""Exhaust the small abstract cases and check the reverse padding."""
+from itertools import combinations, permutations
+from random import Random
+from check_pair_tower import families, E, SUB
+from check_batch_repair import scan
+from row_split import projected, padded, direct_pairs, refine
+
+
+def abstract():
+    count = 0
+    for bases in families():
+        rank = {s: max(len(s & b) for b in bases) for s in SUB}.__getitem__
+        for b in bases:
+            for order in permutations(E-b):
+                expect = set().union(*(scan(rank, b-set(j), order)
+                                       for j in combinations(b, 2)))
+                assert projected(rank, b, order) == expect
+                count += 1
+    return count
+
+
+def nonsingular(mat, p):
+    a = [row.copy() for row in mat]
+    for i in range(len(a)):
+        j = next(j for j in range(i, len(a)) if a[j][i] % p)
+        a[i], a[j] = a[j], a[i]
+        inv = pow(a[i][i], -1, p)
+        for j in range(i+1, len(a)):
+            t = a[j][i]*inv % p
+            a[j] = [(x-t*y) % p for x, y in zip(a[j], a[i])]
+
+
+def reverse():
+    rng = Random(42)
+    count = 0
+    for p in (2, 5):
+        for _ in range(500):
+            cols = list(range(rng.randrange(1, 12)))
+            rows = [{c: rng.randrange(p) for c in cols} for _ in range(rng.randrange(1, 12))]
+            a, early, late = padded(rows, cols)
+            nonsingular(a, p)
+            rng.shuffle(cols)
+            actual = direct_pairs(a, early+[len(early)+x for x in cols]+late, p)
+            assert {x for x in cols if len(early)+x in actual} == refine(rows, cols)
+            count += 1
+    return count
+
+
+def directions():
+    for k in range(2, 7):
+        r = 1 << k
+        forms = list(range(1, r))
+        data = list(range(r, 2*r))
+        rows = [{x: (i & x).bit_count() % 2 for x in forms} |
+                {x: int(x-r == i) for x in data} for i in range(r)]
+        for d in forms:
+            early = [x for x in forms if (x & d).bit_count() % 2 == 0]
+            order = early+data+[x for x in forms if x not in early]
+            assert refine(rows, order) & set(data) == {r+i for i in range(r) if i < (i ^ d)}
+
+
+if __name__ == '__main__':
+    print('abstract orders', abstract(), 'padded tables', reverse())
+    directions()

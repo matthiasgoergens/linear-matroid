@@ -4,6 +4,9 @@
 to many matroid problems. Its sampling algorithm computes each answer.
 This distinction matters even for graphic matroids.
 
+[Row partition refinement](ROW_SPLIT.md) characterises the union
+for t = 2, including a reduction back to two disjoint bases.
+
 ## A table that sorts
 
 Take a path of r edges as the supplied basis B. Double each of the
