@@ -634,3 +634,6 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchRepair.progress
 #print axioms LinearMatroid.BatchRepair.joint
 #print axioms LinearMatroid.BatchRepair.spans
+#print axioms LinearMatroid.ProjectionWidth.extract
+#print axioms LinearMatroid.ProjectionWidth.realise
+#print axioms LinearMatroid.ProjectionWidth.criterion

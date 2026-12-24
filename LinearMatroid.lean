@@ -87,3 +87,4 @@ import LinearMatroid.Noisy
 import LinearMatroid.FlatPrefix
 import LinearMatroid.PrefixRepair
 import LinearMatroid.BatchRepair
+import LinearMatroid.ProjectionWidth

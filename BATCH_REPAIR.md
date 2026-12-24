@@ -153,3 +153,7 @@ The representation of the dual, sorting cost and implementation of the
 set maxima calls are written arguments. [check_batch_repair.py](check_batch_repair.py)
 tests the recursive filter and every prefix on 15,360 ordered binary
 batches and 1,000 Vámos batches. The tests evaluate set maxima by scans.
+
+[Projection width](PROJECTION_WIDTH.md) gives an order-independent
+criterion and a graphic example where computing the individual answers
+forces sorting even though their union is known without comparisons.
