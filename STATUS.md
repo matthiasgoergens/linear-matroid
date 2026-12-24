@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Two spanning forests](SPLIT_FOREST.md).** Linear comparisons
+recover all pair winners for bounded-alphabet tables whose split
+crossing graphs have bounded degeneracy. This includes the balanced
+tree. Any fixed universally sound terminal graph needs quadratic
+size to report a linear fraction on the median selection problem.
+
 **[Sampling one endpoint](ROW_STARS.md).** A single projection and
 one nomination batch cover every two-row witness touching the sample.
 On a hardest prior, even adaptively chosen samples face a logarithmic
