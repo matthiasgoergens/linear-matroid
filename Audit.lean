@@ -588,3 +588,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SwapComponents.increment
 #print axioms LinearMatroid.SwapComponents.bounds
 #print axioms LinearMatroid.SwapComponents.decompose
+#print axioms LinearMatroid.SwapComponents.necessary
+#print axioms LinearMatroid.SwapComponents.sufficient
