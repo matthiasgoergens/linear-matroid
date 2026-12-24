@@ -810,3 +810,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainPivots.sumLayers
 #print axioms LinearMatroid.ChainPivots.layer
 #print axioms LinearMatroid.ChainPivots.roundCost
+#print axioms LinearMatroid.NoisyPacket.waiting
+#print axioms LinearMatroid.NoisyPacket.fit
+#print axioms LinearMatroid.NoisyPacket.overshoot
+#print axioms LinearMatroid.NoisyPacket.transfer
+#print axioms LinearMatroid.NoisyPacket.growth
+#print axioms LinearMatroid.NoisyPacket.sensitivity

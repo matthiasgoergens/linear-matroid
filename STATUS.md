@@ -32,6 +32,12 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Chain pivots with hidden exceptions](NOISY_PIVOTS.md).** The
+  packet prefixes only have to approximate the actual optimum. With
+  bounded width relative to packet size and O(n^(1−δ)) unknown wrong
+  bits for any fixed δ > 0, sampling whole chains and repairing gives
+  exact expected linear comparisons.
+
 * **[Chain pivots](CHAIN_PIVOTS.md).** If every antichain has a
   subset of relative size 1/q on which winners always form a prefix,
   O(n (1 + log q)) deterministic comparisons suffice. In particular

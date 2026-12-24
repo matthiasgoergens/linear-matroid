@@ -130,6 +130,10 @@ proves the bound even if the number of rounds is large.
 
 ## Remaining question
 
+[Noisy pivots](NOISY_PIVOTS.md) allow a polynomially sublinear number
+of hidden exceptions on the actual order with exact expected linear
+comparisons for bounded q.
+
 For arbitrary matroids a sufficient goal is to learn, in O(n) expected
 comparisons, an order for which every antichain has a packet of at least
 a fixed fraction of its size. The bound also works with bounded expected
