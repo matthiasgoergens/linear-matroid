@@ -81,7 +81,8 @@ def check(rank, p, masks, rng):
         cuts = [(val(set().union(*(a for a,i in zip(blocks,bits) if i))),
                  -sum(bits)) for bits in product(range(2),repeat=len(blocks))]
         best, negsize = max(cuts)
-        assert 2*best <= top and -negsize <= 12*s
+        assert 2*best <= top and -negsize <= min(best,12*s)
+        assert best <= sum(2*s//i for i in range(1,min(k,2*s)+1))
         assert top == min(12*s*t + sum(max(0,w-t) for w in widths)
                           for t in [0]+widths)
     assert len(failures)+2*len(g-layered) <= 12*slack(g)

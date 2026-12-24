@@ -1004,3 +1004,6 @@ open LinearMatroid
 #print axioms LinearMatroid.CutDecay.diagonal
 #print axioms LinearMatroid.CutDecay.common
 #print axioms LinearMatroid.CutDecay.halve
+#print axioms LinearMatroid.CutDecay.truncate
+#print axioms LinearMatroid.CutDecay.charge
+#print axioms LinearMatroid.CutDecay.tail

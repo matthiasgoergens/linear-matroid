@@ -82,4 +82,40 @@ theorem common (a b c d k : Nat) (ac : a+c ≤ k) (bd : b+d ≤ k)
 
 theorem halve (a b k : Nat) (bound : a+b ≤ k) : 2 * min a b ≤ k := by omega
 
+/-- Sum of integer harmonic charges, ignoring all zero terms. -/
+def bill (b : Nat) : Nat → Nat
+  | 0 => 0
+  | i+1 => bill b i + b / (i+1)
+
+theorem truncate (b i : Nat) : bill b i = bill b (min b i) := by
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    by_cases h : b ≤ i
+    · rw [Nat.min_eq_left (by omega : b ≤ i+1), bill, ih,
+        Nat.min_eq_left h, Nat.div_eq_of_lt (by omega : b < i+1), Nat.add_zero]
+    · rw [Nat.min_eq_right (by omega : i+1 ≤ b)]
+
+/-- At a step with i+1 bits the minimum combined movement costs at
+most floor(b/(i+1)), even if the two bases disagree on all labels. -/
+theorem charge (b i step rest : Nat) (small : step*(i+1) ≤ b)
+    (tail : rest ≤ bill b i) : step + rest ≤ bill b (i+1) := by
+  have := (Nat.le_div_iff_mul_le (by omega : 0 < i+1)).mpr small
+  rw [bill]
+  omega
+
+/-- Once the remaining value is small, remove at most that value
+in cells per round and sum the geometric tail. -/
+theorem tail (ks : List Nat) (k : Nat)
+    (dec : List.Pairwise (fun x y => 2*y ≤ x) (k::ks)) :
+    (k::ks).sum ≤ 2*k := by
+  induction ks generalizing k with
+  | nil => simp; omega
+  | cons a xs ih =>
+    obtain ⟨h,t⟩ := List.pairwise_cons.mp dec
+    have := h a (by simp)
+    have := ih a t
+    rw [List.sum_cons]
+    omega
+
 end LinearMatroid.CutDecay

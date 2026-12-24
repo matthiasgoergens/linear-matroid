@@ -88,6 +88,48 @@ For a circuit of size n with singleton masks, s = K = 1 yet every
 proper restriction is free. Contracting one element leaves a smaller
 circuit for n ≥ 3, whereas deleting it immediately gives a direct sum.
 
+## Removing the dependence on K
+
+In fact the number of cells removed is **O(s log log(s+3))**,
+independently of both the number of masks and the sizes of the cells.
+Here are the two improvements.
+
+First, for m masks the maximum connectivity in a layer satisfies
+
+    K ≤ ∑_{i=1}^{min(m,2s)} floor(2s/i).
+
+Take two orders with opposite sides of a maximum cut first, preserving
+the order within each side. Their greedy bases differ by K winners.
+Refine both orders by the same sequence of bits, stably splitting
+each current slice into ones followed by zeros. When i bits remain,
+try each of them as the next split and count the sum of the two
+basis movements, measured in missed winners.
+
+The total of these i costs is at most 2s. Indeed, work in each
+slice after contracting its predecessors. The cost for one order
+and one bit is exactly the slack of that bit in the slice. Each
+already used bit is constant on the slice and has zero slack.
+The total slack over all bits is independent of the basis since
+the original signatures all have the same weight. Summing the slice
+budgets gives at most s by the [slice inequality](MASK_REFINE.md).
+The two scans have the same slice sets and the same contracted
+predecessor sets. Thus we may pick a bit costing at most floor(2s/i).
+After all splits the orders agree even inside cells. The triangle
+inequality proves the bound. This proof chooses bits using both
+orders for analysis only. In particular all steps with i > 2s
+are free.
+
+Second, the smallest side of a maximum cut has at most K cells.
+As in the [strict flip argument](MASK_PRICES.md), every cell on
+this side loses at least one winner when moved with its entire side
+from first to last. The losses sum to K. So with residual value k
+we can remove at most min(k,12s) cells per step.
+
+For s positive, initially K ≤ 2s(1 + ln(2s)). After at most
+ceil(log₂(1 + ln(2s))) halvings the residual is at most 2s. Charge
+12s cells per round until then and at most 4s in total afterwards
+by the geometric series. If s is zero the initial bound gives K = 0.
+
 ## What this buys for optimisation
 
 The direction has a literal interpretation in greedy order. Move the
@@ -111,7 +153,8 @@ would be needed for an exact linear algorithm.
 
 [CutDecay.lean](LinearMatroid/CutDecay.lean) verifies the two rank
 budgets, subadditivity on arbitrary block lists, the diagonal estimate
-from diminishing returns inequalities and the common direction bound.
+from diminishing returns inequalities and the common direction bound. It also checks the integer harmonic
+charge, truncation and geometric tail.
 The minor interpretation, iteration and mask application are written
 arguments. [The test](check_cut_decay.py) checks the sharp example and
 all cuts on 500 binary and Vámos partitions, including local maxima.
