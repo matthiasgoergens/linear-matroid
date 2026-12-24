@@ -1,0 +1,87 @@
+# Research status, 24 December 2026
+
+**Main question.** Can we find a minimum basis of every known
+matroid in expected O(n) weight comparisons on every input?
+Still open here, including for binary matroids. Sorting gives
+O(n log n). We have no superlinear lower bound for unrestricted
+algorithms. Except where time is explicit, structural work is free.
+No priority claim is intended.
+
+## Results to lead with
+
+| Problem | Result | Evidence and limits |
+|---|---|---|
+| [Laminar quotas](paper/selection.pdf) | Deterministic elementary selection in 35n comparisons, including lower and upper quotas at a feasible fixed size | Written proof and [executable Lean solver](DIRECT.md) with a proved oracle counter. The older [decision-tree result](FORMAL.md) for upper quotas has a larger constant. |
+| [Shy double-ended meldable heaps](TWO_SIDED.md) | All three final sets in 70n comparisons | Destructive melds, no order of deletions. [Soft-heap alternative](SOFT_TWO.md) uses first reports, with no lifetime corruption budget. |
+| [Total work](RAM.md) | Linear on explicit trees in the paper's RAM model | Lean bounds hand-assigned charges. Direct addressing is a modelling assumption. Building the tree from arbitrary predicates is separate. |
+| [Online Sync Heap](MELD_SYNC.md) | Destructive meld in O(n + d log(1+k)) total time for d silent delete-min requests and k observations | The [original paper](https://arxiv.org/pdf/2608.07134#page=4) suggests meld. Written proof, prototype and Lean path and accounting lemmas. No decrease-key or persistent sharing. |
+| [DAGs](DAG.md) | Compatible splits reduce to the quota solver | Incompatible supports permit instances where the best sum cannot be inferred from element order. This is a worst-case obstruction, not a classification of individual quota assignments. |
+| [Random pivots](PIVOTS.md) | Tight Θ(n min(h, log n)) worst expected comparisons at depth at most h | For fresh uniform pivot scans. The balanced construction defeats both orientations. Lean verifies the accounting under structural hypotheses. |
+
+The fourth independent review examined revision 64d785a, before online
+meld and the pivot results. It checked statements, counters on examples
+and builds, and explicitly excluded the manuscript and priority. Its
+main caveat applies to the current solver too. An instrumented count
+does not by itself prove that every oracle access was charged.
+
+## Towards arbitrary matroids
+
+* **Reduction.** [Verification](THEORY.md) and filtering against a
+  supplied candidate take expected linear comparisons by set maxima.
+  Sampling, duality and the reduction to two disjoint bases isolate
+  balanced instances. Discovering useful candidates cheaply remains
+  the bottleneck.
+* **Structure.** The [separation argument](MINORS.md) reduces a
+  minor-closed class to its highly connected members. Written
+  applications include bounded branch-width and, using the
+  [deterministic MST preprint](https://arxiv.org/abs/2611.31187),
+  regular matroids. Extending this route to every proper minor-closed
+  binary subclass depends on [Grace–van Zwam 4.2](HYPOTHESIS.md).
+  Even that would leave the class of all binary matroids.
+* **Composition.** [Interchangeable slots](PORTS.md) permit graphic
+  and quota nodes in the same tree. Linear local solvers cost
+  O(n + sum of interface sizes). Lean covers rank and marginal
+  lemmas. A long path can forward the same large set repeatedly.
+* **What a summary must preserve.** [Continuation minors](CONTINUATIONS.md)
+  specify the internal decisions required after a cut. For
+  [spokes](SPOKES.md) connected-set maxima suffice and we can also
+  pay for discovering the exterior decisions. A general method for
+  controlling both costs is missing.
+* **Lower bounds.** The proposed [binary bounds](BINARY.md) approach
+  2n deterministic and 1.5n zero-error expected comparisons. They
+  are written research arguments. Superlinear bounds concern
+  [restricted local solvers](LOCAL.md), [premature ordering](BOUNDARY.md)
+  or particular scan rules. The same local obstruction examples
+  [admit a linear expected algorithm](UPPER.md) once a global
+  comparison partition is allowed.
+
+## Named problems
+
+No general resolution of the following is claimed. See the
+[dated literature notes](OPEN_PROBLEMS.md) for further problems,
+including median constants, sparse paving and unavoidable minors.
+
+| Question | Progress here |
+|---|---|
+| [Gabow's prescribed exchanges](gabow/README.md) | Exhaustive binary computation through rank seven and all 2,784 unordered complementary pairs in Larson's rank-nine example. The bad first swap was already illustrated by Gabow in 1974. Lean covers abstract reachability certificates, not the enumeration. |
+| [Deterministic set maxima](OPEN_PROBLEMS.md#set-maxima) | Equivalent to listing all best fundamental exchange partners, even for binary matroids. Finding one optimum basis need not reveal that list. |
+| [Cyclic orderability](OPEN_PROBLEMS.md#cyclic) and [Rota](OPEN_PROBLEMS.md#rota) | Related structural questions. No general solution or linear comparison reduction here. |
+| [Grace–van Zwam 4.2](HYPOTHESIS.md) | A precise conditional implication for optimisation and a proposed binary counterexample criterion. The known vertical-connectivity counterexample addresses a different hypothesis. |
+
+## Next experiments, in priority order
+
+1. **Strengthen the central proof.** Derive a 35n comparison tree by
+   construction, or use an abstract query interface that makes
+   uncharged weight access impossible. Also connect the online meld
+   path lemmas to a raw operation trace.
+2. **Test a genuinely new class.** Start with the [two-heap
+   problem](QUOTIENTS.md) for alternating truncation and dual
+   truncation. With no arrivals a path collapses to three scalar
+   bounds. Try to compress paths with side arrivals while preserving
+   every prefix count. This tests whether repeated interface costs
+   can be avoided when rejections cease to be permanent.
+3. **Keep the simplicity question distinct.** A short randomised
+   algorithm or a simpler online first-report soft heap would still
+   be useful. Test both staircase orientations and comparison reuse.
+   The deterministic elementary solver already establishes linearity
+   for laminar inputs.

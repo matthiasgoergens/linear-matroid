@@ -5,6 +5,8 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Research status and next questions](STATUS.md)** — results, proof
+  boundaries and progress on the named conjectures.
 * **[Selection under Laminar Quotas in 35n Comparisons](paper/selection.pdf)**
   — a self-contained paper with the algorithm, examples and proof.
   [LaTeX sources and proof guide](paper/).
