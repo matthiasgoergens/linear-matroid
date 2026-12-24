@@ -778,3 +778,8 @@ open LinearMatroid
 #print axioms LinearMatroid.SplitCharge.logarithmic
 #print axioms LinearMatroid.CyclicSplit.coreGap
 #print axioms LinearMatroid.CyclicSplit.separate
+#print axioms LinearMatroid.AnchorChain.change
+#print axioms LinearMatroid.AnchorChain.compile
+#print axioms LinearMatroid.AnchorChain.same
+#print axioms LinearMatroid.AnchorChain.prune
+#print axioms LinearMatroid.AnchorChain.fork

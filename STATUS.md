@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Combining local solvers](ANCHOR_CHAIN.md).** Between anchors
+  comparable with every cyclic flat, solve arbitrary disjoint factors
+  independently, then combine their unordered answers in 35n comparisons.
+  One selection per block can prune competing chains of cyclic flats.
+
 * **[Median repair](MEDIAN_REPAIR.md).** Improves the height dependence
   to O(n log(h+2)). Only distinct rank gaps on cyclic cores of actual
   prefix closures need count. Neither the prefix order nor h is required.
