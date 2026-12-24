@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Adaptive thresholds for large lists](THRESHOLD_LIST.md).** One
+sorted sample plus adaptive outsider comparisons handles lists of
+exp(O(n/log n)) possible optima in linear comparisons to any fixed
+error fraction. A failing sequence of record priors would require
+optimum entropy ω(n/log n).
+
 **[Inversion matching](INVERSION_MATCH.md).** For any two weight
 orders Lean pairs the lost winners bijectively with gained winners
 that reverse their order. Few pairs crossing a small neighbourhood

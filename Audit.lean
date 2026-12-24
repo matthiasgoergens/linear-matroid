@@ -894,3 +894,8 @@ open LinearMatroid
 #print axioms LinearMatroid.InversionMatch.matching
 #print axioms LinearMatroid.InversionMatch.reversePair
 #print axioms LinearMatroid.InversionMatch.inversion
+#print axioms LinearMatroid.ThresholdList.initial
+#print axioms LinearMatroid.ThresholdList.sound
+#print axioms LinearMatroid.ThresholdList.witnesses
+#print axioms LinearMatroid.ThresholdList.laplace
+#print axioms LinearMatroid.ThresholdList.coverage
