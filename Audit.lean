@@ -905,3 +905,10 @@ open LinearMatroid
 #print axioms LinearMatroid.ExtremaShadow.coupled
 #print axioms LinearMatroid.ExtremaShadow.masses
 #print axioms LinearMatroid.ExtremaShadow.density
+#print axioms LinearMatroid.CrossContext.charge
+#print axioms LinearMatroid.CrossContext.leakage
+#print axioms LinearMatroid.CrossContext.lift
+#print axioms LinearMatroid.CrossContext.overlap
+#print axioms LinearMatroid.CrossContext.average
+#print axioms LinearMatroid.CrossContext.side
+#print axioms LinearMatroid.CrossContext.budget

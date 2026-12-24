@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Random cuts choose local contractions](CROSS_CONTEXT.md).** For
+any basis and block partition, two cut solves and one minor per
+block give at most 8K expected misses, where K counts expected
+exchanges across a random directed cut. The cut solves fit the
+linear comparison recursion for K ≤ n/4096.
+
 **[One fixed batch of set extrema costs sorting](EXTREMA_SHADOW.md).**
 Even approximate prediction on binary matroids can require Ω(n log n)
 comparisons when decoding from predetermined set extrema, individual
