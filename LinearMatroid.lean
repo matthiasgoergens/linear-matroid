@@ -61,3 +61,4 @@ import LinearMatroid.Descent
 import LinearMatroid.WeightedPivots
 import LinearMatroid.GapCode
 import LinearMatroid.OrderEquality
+import LinearMatroid.LocalOrder
