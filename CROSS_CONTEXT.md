@@ -1,5 +1,9 @@
 # Learning how blocks interact from a random cut
 
+**Update.** [One cut suffices](RELEASE_CONTEXT.md) and the bound now
+holds simultaneously for all releases from B. The two-cut proof below
+provides the toggle estimate used in the stronger result.
+
 Start with **any basis B and any partition into blocks** of an
 arbitrary matroid. Can we solve one local problem per block and
 combine the answers? Using B unchanged outside each block can make

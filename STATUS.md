@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[One cut predicts every release](RELEASE_CONTEXT.md).** A single random
+cut gives a direct sum with expected worst release error at most 8K.
+The sufficient mean cut cost fraction is now any fixed κ < 1/324.
+
 **Main question.** Can we find a minimum basis of every known
 matroid in expected O(n) weight comparisons on every input?
 Still open here, including for binary matroids. Sorting gives

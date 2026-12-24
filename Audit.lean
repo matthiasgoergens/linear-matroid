@@ -1032,3 +1032,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseGap.advantage
 #print axioms LinearMatroid.ReleaseGap.transfer
 #print axioms LinearMatroid.ReleaseGap.amplify
+#print axioms LinearMatroid.ReleaseContext.shrink
+#print axioms LinearMatroid.ReleaseContext.uniformLoss
+#print axioms LinearMatroid.ReleaseContext.combine
+#print axioms LinearMatroid.ReleaseContext.budget
