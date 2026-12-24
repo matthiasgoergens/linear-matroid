@@ -18,6 +18,9 @@ the actual nested ranks of the Fᵢ as quotas.
 even for many laminar projections with shared comparisons when the
 family is fixed before the weights are seen.
 
+[Optimising branching quotas](BRANCH_QUOTA.md) gives an exact search
+when the batches form a tree. A greatest vector need no longer exist.
+
 ## A circuit gives both a constraint and a counterexample
 
 For every circuit C, let j be the last batch it meets. Impose

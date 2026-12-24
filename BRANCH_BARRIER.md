@@ -27,6 +27,8 @@ do not suffice in this model. It also separates the model from
 unrestricted optimisation on random orders, where [median recursion
 has a linear expectation](ORDER_ENTROPY.md).
 
+[Here is the exact cap optimiser](BRANCH_QUOTA.md) for a specified tree.
+
 ## A sparse binary presentation
 
 Let d grow through multiples of four and put m = 65536 d³, n = 2m.

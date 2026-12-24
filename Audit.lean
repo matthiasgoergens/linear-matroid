@@ -867,3 +867,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ThinPaths.aggregate
 #print axioms LinearMatroid.ThinPaths.tailBound
 #print axioms LinearMatroid.ThinPaths.reports
+#print axioms LinearMatroid.QuotaCut.criterion
+#print axioms LinearMatroid.QuotaCut.cut
