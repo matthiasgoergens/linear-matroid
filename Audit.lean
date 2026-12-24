@@ -1090,3 +1090,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ExtremaPacking.support
 #print axioms LinearMatroid.ExtremaPacking.stable
 #print axioms LinearMatroid.ExtremaPacking.source
+#print axioms LinearMatroid.HiddenExtrema.count
+#print axioms LinearMatroid.HiddenExtrema.distinct
+#print axioms LinearMatroid.HiddenExtrema.recover
+#print axioms LinearMatroid.HiddenExtrema.leaves

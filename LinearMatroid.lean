@@ -179,3 +179,4 @@ import LinearMatroid.StarEntropy
 import LinearMatroid.ExchangePacking
 import LinearMatroid.AdaptivePacking
 import LinearMatroid.ExtremaPacking
+import LinearMatroid.HiddenExtrema

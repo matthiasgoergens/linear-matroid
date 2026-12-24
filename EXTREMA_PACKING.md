@@ -1,5 +1,8 @@
 # Hiding exchanges from whole set-minimum queries
 
+**Update.** [Individual padding labels](HIDDEN_EXTREMA.md) extend
+the lower bound to adaptive tests, with a sharp logarithmic query cost.
+
 [Adaptive partner lists](ADAPTIVE_PACKING.md) let a tester propose
 individual pairs after seeing comparisons. Here a single query
 can check a centre against **every** label in a set. We can even

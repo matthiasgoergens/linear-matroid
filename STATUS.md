@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Hiding exchanges from adaptive extrema](HIDDEN_EXTREMA.md).**
+A binary example needs Θ(log n) set minima or maxima to distinguish
+orders that differ on linearly many winners in expectation. Revealing
+the hidden shift cuts this to one comparison.
+
 **[Agreement on adaptive batches of extrema](EXTREMA_PACKING.md).**
 A hard prior would hide linearly many disagreements while keeping
 each fixed bounded-round test of set minima and maxima exponentially
