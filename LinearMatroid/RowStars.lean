@@ -64,4 +64,24 @@ theorem coverage (ps : List Rat) (hp : ∀ p ∈ ps, 0 ≤ p ∧ p ≤ 1) :
   · have : min (1 : Rat) ps.sum ≤ 1 := by grind
     have := Rat.mul_nonneg (show 0 ≤ ps.sum - 1 by grind) b
     grind
+
+/-- If a completed experiment is charged at the record rate for its
+children and the residual minor, local work pays for the surplus. -/
+theorem record {R n C W D : Rat}
+    (optimal : R*n ≤ C + R*W + R*(n-D)) :
+    R * (D-W) ≤ C := by grind
+
+/-- Scaled form of (4). M is expected truncated endpoint mass and
+p is the uniform sampling probability. No division or limit needed. -/
+theorem truncated {R n C W D p M t q : Rat}
+    (rate : 0 ≤ R)
+    (optimal : R*n ≤ C + R*W + R*(n-D))
+    (children : W ≤ p*n + 2*t*p*q)
+    (covered : p*M ≤ 2*D) :
+    R*p*(M - 2*n - 4*t*q) ≤ 2*C := by
+  have := record optimal
+  have gap : p*(M - 2*n - 4*t*q) ≤ 2*(D-W) := by grind
+  have := Rat.mul_le_mul_of_nonneg_left gap rate
+  grind
+
 end LinearMatroid.RowStars

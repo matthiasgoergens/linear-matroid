@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Sampling one endpoint](ROW_STARS.md).** A single projection and
+one nomination batch cover every two-row witness touching the sample.
+On a hardest prior, even adaptively chosen samples face a logarithmic
+coverage bound. Balanced and comb trees separate the two behaviours.
+
 **[Two-row projections in arbitrary matroids](TABLE_SAMPLE.md).**
 Sampling both rows and columns gives O(n (1+log* n)) expected
 comparisons for the exact union of all two-row projection answers.

@@ -1207,3 +1207,5 @@ open LinearMatroid
 #print axioms LinearMatroid.RowStars.touch
 #print axioms LinearMatroid.RowStars.productBound
 #print axioms LinearMatroid.RowStars.coverage
+#print axioms LinearMatroid.RowStars.record
+#print axioms LinearMatroid.RowStars.truncated
