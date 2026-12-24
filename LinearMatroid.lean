@@ -177,3 +177,4 @@ import LinearMatroid.RunAdvice
 import LinearMatroid.GraphEntropy
 import LinearMatroid.StarEntropy
 import LinearMatroid.ExchangePacking
+import LinearMatroid.AdaptivePacking

@@ -1082,3 +1082,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ExchangePacking.count
 #print axioms LinearMatroid.ExchangePacking.cover
 #print axioms LinearMatroid.ExchangePacking.avoid
+#print axioms LinearMatroid.AdaptivePacking.missPow
+#print axioms LinearMatroid.AdaptivePacking.charge
+#print axioms LinearMatroid.AdaptivePacking.bound

@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Adaptive partner lists](ADAPTIVE_PACKING.md).** One coupling on
+a hard prior must hide linearly many exchanges from every tester
+using linear expected comparisons, even with exponentially long
+partner lists in the record rate.
+
 **[Packing feasible exchanges](EXCHANGE_PACKING.md).** A hard prior
 would admit two coupled orders with linearly many different winners,
 yet every low-entropy comparison graph catches few of their matched

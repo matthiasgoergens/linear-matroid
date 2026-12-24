@@ -1,5 +1,8 @@
 # How widely must the disagreements spread?
 
+**Update.** [Adaptive packing](ADAPTIVE_PACKING.md) makes one
+coupling resist all inexpensive adaptive list algorithms at once.
+
 A basis can be checked once we know which comparisons matter. The
 [graph entropy theorem](STAR_ENTROPY.md) lets us learn many possible
 checks together. Here is a dual way to look for such a graph.
