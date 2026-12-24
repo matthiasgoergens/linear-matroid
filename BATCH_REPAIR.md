@@ -157,3 +157,6 @@ batches and 1,000 Vámos batches. The tests evaluate set maxima by scans.
 [Projection width](PROJECTION_WIDTH.md) gives an order-independent
 criterion and a graphic example where computing the individual answers
 forces sorting even though their union is known without comparisons.
+
+[Union lower bound](UNION_BARRIER.md) shows why finding the smallest
+set satisfying the clipping lemma can itself require sorting.

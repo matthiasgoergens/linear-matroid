@@ -637,3 +637,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionWidth.extract
 #print axioms LinearMatroid.ProjectionWidth.realise
 #print axioms LinearMatroid.ProjectionWidth.criterion
+#print axioms LinearMatroid.UnionBarrier.necessary
+#print axioms LinearMatroid.UnionBarrier.sufficient
+#print axioms LinearMatroid.UnionBarrier.fill
+#print axioms LinearMatroid.UnionBarrier.preserve
+#print axioms LinearMatroid.UnionBarrier.mixed
+#print axioms LinearMatroid.UnionBarrier.collision

@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Union lower bound](UNION_BARRIER.md).** Even a single bit about
+  all projections can force sorting on a nested matroid. Computing
+  their union with a small worst-case error allowance is also hard.
+
 * **[Batch prefix repair](BATCH_REPAIR.md).** A shared sampling filter
   handles even exponentially many projections. Combining the primal
   and reversed dual improves every prefix by up to t units in one

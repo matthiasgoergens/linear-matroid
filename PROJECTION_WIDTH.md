@@ -103,3 +103,6 @@ and probability estimates are written proofs. Run
 `python3 -B check_projection_width.py` to check the sparse description
 on all 24,576 ordered restrictions with t = 1,2,3 of all three-by-three
 binary matrices and distinguish all 5,040 permutation tables at r = 8.
+
+[Even the union can force sorting](UNION_BARRIER.md) on another
+family with growing projection size, already on nested matroids.
