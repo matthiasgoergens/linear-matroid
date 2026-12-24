@@ -1,5 +1,8 @@
 # Learning the directions of an arbitrary graph
 
+**Update.** [Keeping failed searches](STAR_ENTROPY.md) removes the
+log log factor throughout, including for adaptive requests.
+
 We know a graph on n labels. A hidden strict order directs every edge
 from cheaper to dearer. Comparisons between **any** labels are allowed.
 We want the direction of every edge. In particular a correct answer

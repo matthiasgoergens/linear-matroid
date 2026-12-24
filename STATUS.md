@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[Graph directions at entropy cost](STAR_ENTROPY.md).** For arbitrary
+requested comparisons of joint entropy H we now get O(n + H) expected
+comparisons. This allows exp(O(n)) adaptive scripts per minor.
+
 **[Learning arbitrary edge directions](GRAPH_ENTROPY.md).** Joint
 entropy H of any requested comparisons gives an expected bound of
 O(n + H log log(n+4)). This allows arbitrary sets of edges hitting
