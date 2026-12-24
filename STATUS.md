@@ -31,6 +31,10 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Rectangular rank matching](RANK_PROFILE.md).** Matching outsiders
+  to rows by prefix ranks gives a parallel algorithm using expected
+  O(n(1+h)) comparisons for improving pairs of nesting depth h. Every
+  round settles its exchanged endpoints permanently.
 * **[Projection union bound](PAIR_PROJECTION.md).** All projections
   onto at most t rows together select at most tP distinct outsiders,
   where P is the largest paired minor size. This bounds batch repair

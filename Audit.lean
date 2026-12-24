@@ -738,3 +738,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PairProjection.pivot
 #print axioms LinearMatroid.PairProjection.charge
 #print axioms LinearMatroid.PairProjection.width
+#print axioms LinearMatroid.RankProfile.monotone
+#print axioms LinearMatroid.RankProfile.pivot
+#print axioms LinearMatroid.RankProfile.parallel_over
+#print axioms LinearMatroid.RankProfile.persist
