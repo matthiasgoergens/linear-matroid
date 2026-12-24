@@ -873,3 +873,7 @@ open LinearMatroid
 #print axioms LinearMatroid.StopUnion.merge
 #print axioms LinearMatroid.StopUnion.common
 #print axioms LinearMatroid.StopUnion.escape
+#print axioms LinearMatroid.BinaryDiagonal.linear
+#print axioms LinearMatroid.BinaryDiagonal.unique
+#print axioms LinearMatroid.BinaryDiagonal.chooseBit
+#print axioms LinearMatroid.BinaryDiagonal.complete

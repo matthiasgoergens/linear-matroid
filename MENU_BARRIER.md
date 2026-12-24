@@ -50,11 +50,33 @@ For d > 4 this increases with u. Substituting m/(65536d) bounds
 the base by O(d exp(−c d)) for an absolute c > 0. Summation on both
 sides proves existence. Use Boolean incidence when matchings overlap.
 
+## Supplying two disjoint bases
+
+We can insist the two halves of the input are bases. Index both
+sides by 1,…,m. After forming the incidence matrix, choose its
+diagonal bits so that the matrix is nonsingular. To extend an
+already nonsingular principal block by one row and column, a
+kernel vector with new coordinate zero must be zero. With new
+coordinate one, the old equations determine at most one vector
+of old coordinates. At most one choice of the new diagonal bit
+satisfies the new equation on this vector. Choose the other bit.
+
+This changes at most one edge at each vertex. A set of u labels
+can therefore lose at most u private neighbours, on either side.
+The graph we actually use has degree at most d+1 and at least
+du/2 − u ≥ du/3 private neighbours for u ≤ w. Use d+1 as the block
+rank threshold throughout. The representation [I | A] now comes
+with the two bases for free. The same adjustment in the original
+[fixed-family proof](BRANCH_BARRIER.md) preserves its asymptotic
+bounds.
+
+## The common exceptional region
+
 For a primal prefix P₀ of length p call it good if it hits a private
 neighbour of every left set of size k through w. The failure
 probability is at most
 
-    Σ_{u=k}^w [ (em/u) exp(−pd/(2n)) ]^u = o(1)
+    Σ_{u=k}^w [ (em/u) exp(−pd/(3n)) ]^u = o(1)
 
 since m/u ≤ d² and p d/n ≥ √d. We deliberately make no demand on
 smaller sets. Apply the same argument to the reverse dual prefix.
@@ -69,12 +91,12 @@ Let Z be the union of **all** stopping sets disjoint from P₀ with
 fewer than k left labels. It too has fewer than k left labels. If
 successively adding such sets first reached k, the union at that
 step would have fewer than 2k left labels, in the forbidden interval.
-Consequently |Z| ≤ (d+1)k = o(n). This one exceptional set is common
+Consequently |Z| ≤ (d+2)k = o(n). This one exceptional set is common
 to every tree in every plan.
 
 Recall the [block decomposition](BRANCH_BARRIER.md#how-a-small-circuit-passes-through-a-quota-tree).
-Each projection, after dropping loops, splits at caps above d into
-blocks of local rank at most d. A global winner must win in its
+Each projection, after dropping loops, splits at caps above d+1 into
+blocks of local rank at most d+1. A global winner must win in its
 block. The complement inside a block of any local flat is a stopping
 set. Hence a block flat containing its part of P₀ but missing a
 specified label x outside Z must miss **more than w labels**.
@@ -92,8 +114,8 @@ such prefix, if a chosen group actually reports its x, then x occurs
 within the next t positions. To prove it, consider a single projection
 in that group. If x wins later than t, the closure in its block of the
 labels up to that window's end omits x. This flat contains the block
-prefix and misses more than w labels. The block has at most (n+1)^d
-flats, by specifying a basis padded to length d. For each candidate
+prefix and misses more than w labels. The block has at most (n+1)^(d+1)
+flats, by specifying a basis padded to length d+1. For each candidate
 flat containing the prefix in the block, a uniform continuation avoids
 its complement for t steps with probability at most exp(−tw/n).
 If fewer than t positions remain there is nothing to prove.
@@ -104,7 +126,7 @@ is uniform. We never condition on the plan actually selected. The
 total failure probability in addition to bad initial prefixes is at
 most
 
-    2 n² 2^(a+g) (n+1)^d exp(−tw/n) = o(1).
+    2 n² 2^(a+g) (n+1)^(d+1) exp(−tw/n) = o(1).
 
 Indeed tw/n = Ω(n^(1/4) h^(3/4)), which dominates h and d log n.
 For the latter ratio use √(nh)/log n → ∞. The number of groups in a
@@ -141,6 +163,41 @@ to zero. All estimates are uniform in the independent random coins.
 Expected coverage at least 2δn gives coverage at least δn with
 probability at least δ, proving the expected bound.
 
+## Even when all prefix ranks stay close to half
+
+For any fixed ε > 0 the same lower bound holds on a distribution
+satisfying the [flat prefix promise](FLAT_PREFIX.md). In this
+variant the order is random **within** consecutive components.
+Take a fixed number u ≥ 1/ε of equally sized hard examples in
+direct sum. Use the total advice and grouping budgets in constructing
+each example. The total size N is u times the component size n, so
+h = o(n) and log(n/h) is asymptotic to log(N/h). Use independent
+uniform orders in the components, concatenated in a known sequence.
+Every completed component contributes zero to 2r(P) − |P|. The
+current one contributes between zero and n ≤ εN by the two bases
+and its size.
+
+Fix the orders of the other components. A projection on the whole
+ground set induces one on the current component by contracting the
+earlier components and deleting the later ones, in the relevant
+polarity. To see that it remains laminar, fix a greedy basis of
+the earlier part in the projection. Subtract its counts from each
+cap and restrict the sets to the component. Independence with these
+residual caps means exactly independence together with the fixed
+basis. Greedy selects the same component labels as in the global
+projection. Since the actual component optimum is independent of
+the other orders, this local projection is safe for every component
+order. Here even global safety only on the concatenated orders
+suffices. Group unions restrict by intersection.
+
+A simulation on a single component answers all comparisons outside
+it or across its boundary for free. It needs only comparisons
+internal to the component. Apply the coverage tail bound conditional
+on the other orders, then average. With u fixed a union bound over
+components shows that covering a constant fraction of all labels
+with too few comparisons still has probability o(1). This variant
+does not claim a uniform order on the entire direct sum.
+
 ## Where the scale ends
 
 Either budget alone can reach linear size and bypass the obstruction.
@@ -153,6 +210,8 @@ These examples concern the information available to choose the
 plan or hide individual answers. Neither supplies a worst-order
 linear algorithm.
 
+[BinaryDiagonal.lean](LinearMatroid/BinaryDiagonal.lean) proves the
+diagonal completion with a trivial-kernel specification over GF(2).
 [StopUnion.lean](LinearMatroid/StopUnion.lean) proves closure of the
 small exceptional family under union and the resulting common
 flat-complement bound from the hitting hypothesis. The tree descent
