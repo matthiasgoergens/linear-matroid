@@ -83,6 +83,11 @@ best exchange per outside nonloop. Reverse order and dualise for replacements
 of inside elements. Even binary representations [I | A] realise arbitrary
 set systems as supports of fundamental circuits with the outside item removed.
 
+[What failed verifications reveal](VERIFY_ORACLE.md) gives a sharp
+restriction on using these reports alone. On U(r,2r), classifying k
+labels takes exactly ceil(k/2) deterministic reports in the worst case,
+even with adaptive candidates and both best-partner lists.
+
 **Karger's sampling lemma.** Sample elements independently with probability
 p and solve the sampled restriction to obtain F. Keep all elements not
 spanned by strictly lighter members of F, including F itself. No optimum
