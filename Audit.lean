@@ -1143,3 +1143,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ConeDeletion.promote
 #print axioms LinearMatroid.ConeDeletion.pack
 #print axioms LinearMatroid.ConeDeletion.budget
+#print axioms LinearMatroid.ConeBins.extend
+#print axioms LinearMatroid.ConeBins.localPromotion
+#print axioms LinearMatroid.ConeBins.volume
