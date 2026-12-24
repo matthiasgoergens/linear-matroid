@@ -22,6 +22,18 @@ online amortisation. Check related work, author information, disclosure
 and the chosen venue's requirements. The earlier code review did not
 review this manuscript.
 
+## Second paper — Which Comparisons Still Matter for Matroid Optimisation?
+
+[Manuscript](components.pdf) · [Source](components.tex)
+
+The short note separates the fixed-round question from the local
+factorisation theorem. Keep the wheel example. It distinguishes the
+finest computational partition from the ordered decomposition of
+Srinivasan. The submodular extension construction is classical.
+Before submission, check broader prior work on ordered matroids,
+submodular systems and comparison complexity, arrange an independent
+reading, and confirm authorship and disclosure. No venue is selected.
+
 ## What might make another paper
 
 These are research questions with a test for when to start drafting.

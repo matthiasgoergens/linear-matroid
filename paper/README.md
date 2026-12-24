@@ -1,3 +1,12 @@
+# Which Comparisons Still Matter for Matroid Optimisation?
+
+[Read the standalone manuscript](components.pdf) · [LaTeX](components.tex) ·
+[Proof guide](../SWAP_COMPONENTS.md)
+
+Build with `tectonic components.tex`. This second paper treats comparison
+histories, the finest local partition and its relation to ordered matroid
+connectivity. It is independent of the quota paper.
+
 # Linear-Time Selection under Laminar Quotas
 
 [Read the focused article](laminar.pdf) · [LaTeX entry point](laminar.tex)

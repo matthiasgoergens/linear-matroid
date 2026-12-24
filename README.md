@@ -29,9 +29,9 @@ This is a research record, not a claim to have settled the literature.
 * **[Live elements across cuts](BOUNDARY.md)** — a comparison bound
   for all matroids, two-basis residuals over finite fields, and a sorting
   obstruction even for graphic matroids.
-* **[Which comparisons still matter?](SWAP_COMPONENTS.md)** — exact
+* **[Which comparisons still matter?](paper/components.pdf)** — exact
   fixed-round comparisons and a decomposition into independent matroid
-  problems after a partial order, with Lean proofs.
+  problems after a partial order. [Proof guide and Lean links](SWAP_COMPONENTS.md).
 * **[Deferred comparisons](DEFERRED.md)** — how the width of a partial
   order determines the exact number of internal comparisons needed
   after a two-star summary.

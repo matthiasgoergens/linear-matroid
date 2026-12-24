@@ -1,5 +1,7 @@
 # Which pairs can still change the optimum?
 
+[Standalone paper](paper/components.pdf) · [LaTeX source](paper/components.tex)
+
 Suppose we know a matroid M and some comparisons P, closed under
 transitivity. We minimise in an unknown strict order extending P.
 No candidate basis is supplied or needed. All unweighted computation
@@ -203,3 +205,24 @@ An open design problem is how to choose a cheap collection of local
 comparisons or opposing drains that creates many low-degree labels, or
 reveals a profitable weight cut when the graph stays
 dense. No such universal preparation is established here.
+
+
+## From ranks to the finest partition
+
+[SwapFactors.lean](LinearMatroid/SwapFactors.lean) now connects the rank
+construction to connected components. The theorem `factor_iff` allows
+any partition encoded by a colour map. The theorem `finest` constructs
+local ranks for the connectivity classes and proves that even arbitrary
+local decision rules cannot split them.
+
+The extension formula is classical, see McDiarmid (1973) and Oxley,
+*Matroid Theory*, second edition, Proposition 11.1.11. For comparison
+with [Srinivasan's ordered decomposition](https://www.math.iitb.ac.in/~mks/notes/ccom.pdf),
+[SwapSeparator.lean](LinearMatroid/SwapSeparator.lean) proves that an ideal
+is modular against all ideals exactly when no swap edge crosses it.
+Section 4 of the paper derives the strongly connected component
+description and separates the two partitions on wheels.
+[Wheel checks](check_swap_wheels.py) exercise the ideal lattice and
+all remaining pair orientations through seven spokes. The wheel family,
+the graph interpretation of modular separators and the bounded
+branch-width preparation in Section 5 have written proofs.

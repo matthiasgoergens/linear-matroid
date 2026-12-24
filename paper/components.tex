@@ -1,0 +1,385 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Comparisons Still Matter for Matroid Optimisation?},pdfauthor={}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\G}{\Gamma}
+\newcommand{\id}{\mathcal I}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\Dx}{\Delta}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Which Comparisons Still Matter\\[3pt] for Matroid Optimisation?\par}
+\end{center}
+\begin{abstract}
+A comparison algorithm has learned a partial order on the elements
+of a matroid. Which parts of the minimum basis can now be computed
+independently? Join two elements if interchanging them in adjacent
+positions of some consistent order changes the answer. We show that
+the connected components give the finest partition permitting independent
+decisions. Each part can itself be solved by ordinary matroid greedy
+using just the internal order. The edges also describe exactly the queries
+required to finish in a single nonadaptive round, even if only designated
+memberships are wanted. Adding precedence arcs to the graph and taking
+strongly connected components recovers the ordered decomposition
+of Srinivasan. On graphic matroids the two partitions can differ by an
+arbitrarily large factor in the number of parts. For bounded branch-width,
+one linear batch fixed before seeing any weights determines at least
+half the memberships.
+\end{abstract}
+
+\section{Two comparisons on a triangle with a doubled edge}
+
+Consider a minimum spanning tree problem on a triangle. Two sides are
+$x,b$ and the remaining side consists of parallel edges $y,d$.
+Suppose we already know $b<y$ and $x<d$, writing $<$ for increasing
+weight. Compare $x$ with $y$ and $b$ with $d$, taking the cheaper
+member of each pair. This always gives the optimum. For instance, if
+$y<x$, then $b<y<x<d$ and we take $b,y$. If $d<b$ the symmetric
+argument applies. Otherwise we take $x,b$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.87, every node/.style={font=\small}]
+\draw (0,0) -- node[left] {$x$} (1.3,1.65) -- node[right] {$b$} (2.6,0)
+-- node[above] {$y$} (0,0) to[bend right=28] node[below] {$d$} (2.6,0);
+\foreach \p in {(0,0),(1.3,1.65),(2.6,0)} \fill \p circle (2.2pt);
+\begin{scope}[xshift=5cm]
+\foreach \n/\a/\b in {x/0/1.55,y/0/0,b/2.4/1.55,d/2.4/0}
+\node[draw,circle,inner sep=2pt] (\n) at (\a,\b) {$\n$};
+\draw[very thick] (x)--(y) (b)--(d);
+\draw[dashed,->] (x)--(d);
+\draw[dashed,->] (b)--(y);
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\draw[very thick] (0,1.05)--(.65,1.05) node[right]{still needed};
+\draw[dashed,->] (0,.5)--(.65,.5) node[right]{already known};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Neither pair can be placed first while respecting both known comparisons.
+Nor can the two hypothetical choices $y,d$ occur together. The independence
+here is computational. Each pair can determine its own output without
+seeing the other pair's answer. This distinction matters even when we
+know how to solve ordinary minors. Freezing $d$ as an outside winner
+because it wins in the order $x,d,b,y$ makes $y$ a loop, yet $y$ wins
+in the order $b,y,x,d$.
+
+\section{The remaining queries}
+
+Let $M$ be a finite matroid of rank function $r$ on $E$, and let $P$
+be the strict partial order given by the transitive closure of all known
+comparisons. We consider all linear extensions of $P$. We assume strict
+keys, breaking ties consistently. For an extension $\pi$, let
+$\opt(\pi)$ be the greedy minimum basis. Write $\id$ for the ideals
+of $P$, the sets that can occur as prefixes. A label $x$ is
+\emph{available} at $S\in\id$ if $x\notin S$ and every predecessor of
+$x$ is in $S$. Write $S+x=S\cup\{x\}$ and
+$\Dx_x(S)=r(S+x)-r(S)$. Greedy accepts $x$ after $S$ exactly when
+$\Dx_x(S)=1$.
+
+Define an undirected graph $\G$ on $E$. Join distinct $x,y$ if both are
+available at some ideal $S$ and
+\begin{equation}\label{strict}
+ r(S+x)+r(S+y)>r(S)+r(S+x+y).
+\end{equation}
+The unit rank increments imply that $x,y$ are parallel nonloops in
+$M/S$. Equivalently, the two possible next orders give different
+winners. With no known comparisons, the graph is a clique on each
+matroid component. Indeed any circuit through $x,y$ supplies a witness
+by contracting its other elements, and distinct direct summands have
+zero mixed rank difference. Adding comparisons can only remove edges.
+
+\begin{thm}\label{batch}
+Fix a set $T$ of labels whose membership in $\opt(\pi)$ is requested.
+A fixed batch of comparisons suffices on all linear extensions if and only
+if it contains every edge of $\G$ incident to $T$.
+\end{thm}
+
+\begin{proof}
+For necessity take an incident edge $xy$ with $x\in T$ and a witness
+$S$. Put a linear extension of $S$ first, then $x,y$, then a linear
+extension of the remainder. Swapping $x,y$ preserves all other comparisons
+and reverses membership of $x$.
+
+For sufficiency fix $x\in T$. Suppose two possible prefixes $A,J$
+immediately before $x$ agree on which neighbours of $x$ are present.
+Remove a maximal member $y$ of $A\setminus J$ from $A$. It is maximal
+in $A$ since $J$ is an ideal. It cannot precede $x$ in $P$, since then
+it would belong to $J$. Thus $x,y$ are both available at $A-y$.
+As $xy$ is absent, submodularity and failure of~\eqref{strict} give
+$\Dx_x(A-y)=\Dx_x(A)$. Repeat down to $A\cap J$ and do the same from
+$J$. The two decisions agree. The queried edges give exactly the
+neighbour information used in this argument.
+\end{proof}
+
+The theorem is about a batch chosen before seeing its answers. For a loopless
+rank-one matroid the initial graph is complete,
+whereas an adaptive minimum search uses only $|E|-1$ comparisons.
+We count weight comparisons throughout. Even enumeration of all ideals
+to construct $\G$ is free in this model.
+
+\section{Independent optimisation on the components}
+
+Call a partition $\mathcal C$ \emph{local} if $\opt(\pi)\cap C$ depends
+only on the restriction $\pi|_C$ for each $C\in\mathcal C$. We ask
+whether these local functions are themselves matroid optimisation
+problems.
+
+\begin{thm}\label{main}
+The following conditions on a partition $\mathcal C$ are equivalent.
+\begin{enumerate}
+\item The partition is local.
+\item No edge of $\G$ joins different parts.
+\item Each part $C$ admits an ordinary matroid $N_C$ on $C$ such that
+for every extension $\pi$ of $P$, greedy on $N_C$ in order $\pi|_C$
+returns $\opt(\pi)\cap C$.
+\end{enumerate}
+Consequently the connected components of $\G$ give the unique finest
+local partition.
+\end{thm}
+
+The adjacent orders witnessing a crossing edge have identical internal
+orders on all parts and different outputs. This proves $1\Rightarrow2$.
+The implication $3\Rightarrow1$ is immediate. For the construction
+in $2\Rightarrow3$, fix a part $C$ with no crossing edge.
+
+\begin{lem}\label{integrate}
+For $I\in\id$, scan $I$ in any linear extension of its induced order.
+The number $f(I)$ of accepted elements in $C$ is independent of the
+extension. For $x$ available at $I$,
+\[
+ f(I+x)-f(I)=1_{x\in C}\Dx_x(I).
+\]
+Moreover for all ideals $I,J$,
+\begin{align}
+ f(I\cup J)+f(I\cap J)&\le f(I)+f(J),\label{sub}\\
+ f(I)&\le f(J)+|(I\cap C)\setminus J|.\label{lip}
+\end{align}
+\end{lem}
+
+\begin{proof}
+Consider swapping two adjacent incomparable elements. The greedy
+decisions after them see the same prefix set. If both elements lie in
+$C$, their total contribution is the rank difference across both
+steps. If neither belongs to $C$, they contribute zero. If exactly
+one belongs to $C$, equality holds in the submodular inequality at
+this pair by the no-crossing hypothesis. Its contribution is unchanged.
+These swaps connect all extensions, as one can move the first element
+of a desired extension to the front and continue on the suffix.
+Appending $x$ gives the increment formula.
+
+Add the elements of $I\setminus J$ in the same legal order starting
+once from $I\cap J$ and once from $J$. Diminishing returns gives
+\eqref{sub}. The total increase in the first walk is at most
+$|(I\cap C)\setminus J|$. Since $f$ is monotone, this gives~\eqref{lip}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Apply the classical submodular rank construction of McDiarmid
+\cite{mcdiarmid,oxley} on the ideal lattice and restrict to $C$. Explicitly,
+for $A\subseteq C$ put
+\begin{equation}\label{extension}
+ r_C(A)=\min_{J\in\id}\bigl(f(J)+|A\setminus J|\bigr).
+\end{equation}
+We include the argument. This integer function vanishes at the empty
+set and increases by zero or one when a label is added. If $I,J$
+minimise for $A,D$, respectively, use $I\cup J$ and $I\cap J$ as
+witnesses for $A\cup D$ and $A\cap D$. Apply~\eqref{sub} and sum the
+elementwise inequality
+\[
+ |(A\cup D)\setminus(I\cup J)|+|(A\cap D)\setminus(I\cap J)|
+ \le |A\setminus I|+|D\setminus J|.
+\]
+This gives submodularity, hence a matroid rank. By~\eqref{lip},
+$r_C(I\cap C)=f(I)$ for every ideal $I$, with equality witnessed
+by $J=I$ in~\eqref{extension}. At the step for $x\in C$ after global
+prefix $I$, the local prefix is precisely $I\cap C$. Lemma~\ref{integrate}
+now gives the same greedy decision. The component partition has no
+crossing edge and refines every partition with that property.
+\end{proof}
+
+There is a canonical choice here. Any realising matroid on $C$ must
+have rank $f(I)$ on $I\cap C$, by taking an extension beginning with
+$I$ and counting decisions. Its rank at $A$ is therefore at most
+$f(I)+|A\setminus I|$ for every $I$. Thus~\eqref{extension} is the
+pointwise largest realising rank. No representation or minor promise
+for this matroid is required.
+
+\section{Relation to ordered matroid connectivity}
+
+Restriction of $r$ to $\id$ gives an ordered matroid in the sense of
+Srinivasan \cite[Theorem 2]{srinivasan}. His Proposition 14 characterises
+separators as ideals $B$ satisfying
+\begin{equation}\label{mod}
+ r(B)+r(J)=r(B\cup J)+r(B\cap J)\qquad(J\in\id).
+\end{equation}
+His Theorem 16 obtains the ordered decomposition from successive
+differences along a maximal chain of separators. This requires that
+the parts can be ordered with each initial union an ideal.
+
+\begin{thm}\label{scc}
+An ideal $B$ satisfies~\eqref{mod} exactly when no edge of $\G$ crosses
+$B$. Replace every edge of $\G$ by both directed arcs and add all
+precedence arcs $x\to y$ for $x<_P y$. The strongly connected components
+of the resulting digraph are the parts of the ordered decomposition.
+\end{thm}
+
+\begin{proof}
+If no edge crosses, apply Theorem~\ref{main} to $B$ and its complement,
+omitting empty parts. On ideals the rank is the sum of the ranks on
+the two projections, giving~\eqref{mod}. Conversely suppose~\eqref{mod}
+holds and $x\in B$, $y\notin B$ are available after $S$. Express
+$r(J)$ by~\eqref{mod} at $S,S+x,S+y,S+x+y$. The union term is
+unaffected by adding $x$, the intersection term by adding $y$.
+Thus the mixed difference vanishes, ruling out~\eqref{strict}.
+
+Separators are consequently precisely the sets with no incoming arc
+from their complement. These are the ideals of the acyclic graph of
+strongly connected components, ordered by reachability. A maximal chain
+adds one component at a time.
+\end{proof}
+
+\paragraph{An unbounded separation on wheels.}
+Take a hub with $m\ge3$ spokes $x_i$ and a rim edge $y_i$ joining
+vertices $i$ and $i+1$, with cyclic indices. Suppose we know
+$x_{i+1}<_P y_i$ for every $i$, with no further constraints.
+Each ideal has rank equal to the number of pairs $\{x_i,y_i\}$ that
+it meets. Indeed if $y_i$ is present then $x_{i+1}$ is present, so the
+two edges together connect vertex $i$ to the hub. Conversely if the
+pair is absent then $y_{i-1}$ is absent as well, leaving vertex $i$
+isolated. Every nonisolated rim vertex is therefore in the hub component.
+
+Thus greedy takes the first member of each pair. Each pair is an edge of
+$\G$, witnessed by the prefix $\{x_{i+1}\}$. No other edge can occur
+by Theorem~\ref{main}. The precedence arcs between the $m$ pairs form
+a directed cycle, so the ordered decomposition has one part.
+Exactly $m$ further comparisons suffice, and even adaptive binary
+comparison trees need worst-case depth at least $m$. To see this,
+every choice of one winner per pair except choosing all rim edges is
+possible. Prescribing the winning orientation on each pair together
+with the given precedences orients a single undirected cycle. The only
+directed cycle occurs when every rim edge wins. The remaining $2^m-1$
+choices admit linear extensions and require distinct leaves.
+
+\section{What counts as progress?}
+
+The decomposition distinguishes a fixed answer from a cheap remaining
+decision. In the wheel example no membership is fixed, yet one comparison
+per pair suffices. More generally, a component of size two must consist
+of an edge. Its witness shows that the local rank is one and that either
+label can win. Thus the factor is the two-element rank-one uniform
+matroid. Isolated vertices have fixed membership.
+
+\begin{cor}\label{progress}
+Suppose that, on every residual minor of size $n$, a preparation costing
+at most $cn$ comparisons leaves at least $\delta n$ vertices of degree
+at most $d$ in $\G$, for fixed $c,d$ and $\delta>0$. Then the optimum
+can be found in at most $(c+d)n/\delta$ comparisons.
+\end{cor}
+\begin{proof}
+Query the edges incident to these vertices. By Theorem~\ref{batch}
+their decisions are fixed. Contract the winners and delete the losers
+in the original minor. Its optimum respects both fixings, so every
+better completion would lift to a better original basis. The size falls
+by a factor at most $1-\delta$. Sum the geometric series.
+\end{proof}
+
+For example, given $\delta n$ disjoint circuits of bounded size, find
+the maximum of each circuit. Every such maximum is excluded in every
+extension, so is isolated. The dual argument fixes cocircuit minima.
+Disjointness is sufficient and can be weakened to bounded participation.
+The remaining graph can still have large cliques.
+
+An unrestricted preparation can of course solve the problem itself.
+For a sharper interpretation, suppose that after a given preparation
+one fixed batch of $cn$ comparisons suffices to decide $\delta n$
+labels designated before the batch. By Theorem~\ref{batch}, the sum of
+their degrees is at most $2cn$, so at least half have degree at most
+$4c/\delta$. Thus the degree condition captures exactly this kind of
+finishing step up to constants. Finding a useful preparation for
+general matroids remains open.
+
+\subsection*{A single preparation round for bounded branch-width}
+
+There is a stricter version of the question in which the preparation
+itself must be a single batch chosen without weights. Write
+$\lambda(A)=r(A)+r(E\setminus A)-r(E)$. Suppose a subcubic tree with
+leaves $E$ has $\lambda\le w$ across each edge cut, where $w\ge1$ is an
+integer. This is bounded branch-width up to the convention of adding one.
+
+\begin{thm}
+At most $4w|E|$ comparisons fixed in advance suffice to isolate at
+least half the labels of $\G$, for every weight order.
+\end{thm}
+\begin{proof}
+Put $L=4w$. Subdivide an edge to root the tree, treating a singleton
+separately. Work bottom up. Whenever the remaining part below a nonroot
+node contains at least $L$ leaves, cut its parent edge and remove that
+part. Each removed piece has fewer than $2L$ labels since each child
+passed up fewer than $L$. The root remainder also has fewer than $2L$.
+There are at most $|E|/L$ cuts. Each piece's label set $A$ is the
+intersection of the sides facing it at its incident cuts. Connectivity
+is symmetric, nonnegative and submodular by the rank axioms. Hence
+$\lambda(A)$ is at most $w$ times the number of incident cuts, and
+\[
+ \sum_A\lambda(A)\le 2w |E|/L=|E|/2.
+\]
+Empty pieces contribute zero.
+
+Query all pairs within each piece, using fewer than $L$ comparisons
+per label on average. For each $A$ run greedy in this known internal
+order both in the restriction to $A$ and after contracting its complement.
+Call the answers $U_A$ and $F_A$ respectively. For every compatible
+extension the actual answer in $A$ lies between $F_A$ and $U_A$ by
+inclusion. Indeed the earlier labels outside $A$ in the greedy test
+lie between none and all of the complement, so diminishing returns
+applies. The two endpoint answers differ by exactly
+$|U_A|-|F_A|=\lambda(A)$. All other memberships are fixed and hence
+isolated by Theorem~\ref{batch}. Summing proves the claim.
+\end{proof}
+
+The comparisons can be fixed even when the tree is found by exhaustive
+search. The result bounds comparisons, not the cost of finding the tree.
+For fixed $w$, iteration on the remaining minors gives a linear total.
+Deleting a label cannot increase the connectivity of an induced cut:
+the drop in the rank of the side containing the label is at least the
+drop in total rank. Contraction follows by duality. Prune empty leaves
+and suppress degree-two vertices in the tree.
+
+
+\paragraph{Proof companion.}
+A Lean formalisation in the finite rank model proves the two comparison
+implications, the construction and finest-partition assertion of
+Theorem~\ref{main}, and the equivalence between~\eqref{mod} and the
+absence of crossing edges for an ideal. It uses rank increments on ideals
+and an explicit minimum over ideals. The graph-theoretic translation to
+strong connectivity, examples and complexity consequences above are
+written arguments.
+
+\section*{Acknowledgements}
+AI tools assisted with developing and checking proofs, writing the Lean
+formalisation, testing examples, searching the literature and preparing
+the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{mcdiarmid}
+C.~J.~H. McDiarmid.
+\href{https://doi.org/10.1112/blms/5.1.18}{Independence structures and submodular functions}.
+\emph{Bulletin of the London Mathematical Society} 5 (1973), 18--20.
+\bibitem{oxley}
+J. Oxley.
+\emph{Matroid Theory}, second edition.
+Oxford University Press, 2011. Proposition 11.1.11.
+\bibitem{srinivasan}
+M.~K. Srinivasan.
+\href{https://www.math.iitb.ac.in/~mks/notes/ccom.pdf}{Circuits and connectivity in ordered matroids}.
+Manuscript, 1990. Theorem 2, Proposition 14 and Theorem 16.
+\end{thebibliography}
+\end{document}
