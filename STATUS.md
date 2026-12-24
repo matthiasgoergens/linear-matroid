@@ -31,6 +31,11 @@ does not by itself prove that every oracle access was charged.
 
 ## Towards arbitrary matroids
 
+* **[Tree-structured candidate families](CHOICE_TREE.md).** One sorted
+  list of at most s−1 deciding labels per node with s states can handle
+  exponentially many candidates. With all bases this summary must
+  include the entire live set at every cut.
+
 * **[Batched duels](DUEL_BATCH.md).** For every matroid a list of L bases
   with one within k exchanges of optimal yields a prediction within 9k
   in O(n + L(k+1) log(k+2)) expected comparisons. Thus O(n) candidates

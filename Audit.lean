@@ -701,3 +701,5 @@ open LinearMatroid
 #print axioms LinearMatroid.DuelBatch.retry
 #print axioms LinearMatroid.DuelBatch.loss
 #print axioms LinearMatroid.DuelBatch.buckets
+#print axioms LinearMatroid.ChoiceTree.width
+#print axioms LinearMatroid.ChoiceTree.inherit_first
