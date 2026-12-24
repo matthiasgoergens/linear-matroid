@@ -59,3 +59,4 @@ import LinearMatroid.LocalPivots
 import LinearMatroid.LazyPivot
 import LinearMatroid.Descent
 import LinearMatroid.WeightedPivots
+import LinearMatroid.GapCode

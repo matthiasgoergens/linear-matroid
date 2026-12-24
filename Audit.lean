@@ -528,3 +528,6 @@ open LinearMatroid
 #print axioms LinearMatroid.Two.Descent.quarter
 #print axioms LinearMatroid.Two.Descent.solve
 #print axioms LinearMatroid.Two.Weighted.one_copy
+#print axioms LinearMatroid.GapCode.length
+#print axioms LinearMatroid.GapCode.prefix_free
+#print axioms LinearMatroid.GapCode.recover
