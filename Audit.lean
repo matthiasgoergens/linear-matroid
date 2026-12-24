@@ -1158,3 +1158,9 @@ open LinearMatroid
 #print axioms LinearMatroid.GuardedCubes.charge
 #print axioms LinearMatroid.GuardedCubes.witnesses
 #print axioms LinearMatroid.GuardedCubes.two
+#print axioms LinearMatroid.FaceBudget.mono
+#print axioms LinearMatroid.FaceBudget.sandwich
+#print axioms LinearMatroid.FaceBudget.allReleases
+#print axioms LinearMatroid.FaceBudget.conditional
+#print axioms LinearMatroid.FaceBudget.price
+#print axioms LinearMatroid.FaceBudget.split
