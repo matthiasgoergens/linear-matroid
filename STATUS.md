@@ -14,6 +14,12 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Searching many block partitions](CONTEXT_MENU.md).** One sorted
+sample tests exp(O(n/log n)) plans, each with arbitrarily many cuts.
+The expected comparison cost is linear if one plan has mean cut cost
+O(n/(log n log log n)). The returned plan can have arbitrarily small
+constant expected cost as a fraction of n.
+
 **[Random cuts choose local contractions](CROSS_CONTEXT.md).** For
 any basis and block partition, two cut solves and one minor per
 block give at most 8K expected misses, where K counts expected

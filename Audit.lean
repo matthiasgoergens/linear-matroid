@@ -912,3 +912,5 @@ open LinearMatroid
 #print axioms LinearMatroid.CrossContext.average
 #print axioms LinearMatroid.CrossContext.side
 #print axioms LinearMatroid.CrossContext.budget
+#print axioms LinearMatroid.ContextMenu.amgm
+#print axioms LinearMatroid.ContextMenu.update

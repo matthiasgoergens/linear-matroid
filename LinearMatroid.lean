@@ -149,3 +149,4 @@ import LinearMatroid.InversionMatch
 import LinearMatroid.ThresholdList
 import LinearMatroid.ExtremaShadow
 import LinearMatroid.CrossContext
+import LinearMatroid.ContextMenu
