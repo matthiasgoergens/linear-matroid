@@ -1,5 +1,12 @@
 # Research status, 25 December 2026
 
+**[Sorted subsets predict membership](CHAIN_PROBE.md).** Given any
+sorted subset C, bn further comparisons leave at most 4n/b membership
+disagreements on C between any two completions. A hard prior must hide
+the order of every linear-sized subsequence even selected in hindsight.
+Different sorted lists per label also work under an exchange coverage
+condition.
+
 **[Hidden ordered corrections](HIDDEN_CHAIN.md).** A menu of exp(O(n))
 ordered subsequences suffices for linear comparison prediction if
 one correctly orders the mistakes of a reference set. No membership
