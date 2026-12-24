@@ -14,6 +14,11 @@ equivalent to the main question even with progress only in expectation.
 
 ## Results to lead with
 
+**[Two unavoidable paired minors](PAIR_STAIR.md).** For arbitrary
+matroids, excluding both an h-pair nested staircase and a direct sum
+of t parallel pairs gives deterministic O(nht) comparisons. This
+characterises bounded paired size on minor-closed classes.
+
 **[Packing by a repeated flat](FLAT_PACKING.md).** Excluding direct sums
 preserves linear comparison bounds within any minor-closed class excluding
 a fixed long line or its dual. This includes every fixed finite field.

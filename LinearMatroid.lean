@@ -132,3 +132,4 @@ import LinearMatroid.Taper
 import LinearMatroid.PacketFreeze
 import LinearMatroid.BinarySpacer
 import LinearMatroid.FlatPacking
+import LinearMatroid.PairStair

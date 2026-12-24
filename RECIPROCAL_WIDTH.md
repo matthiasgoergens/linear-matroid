@@ -1,5 +1,8 @@
 # Reciprocal exchanges control median selection
 
+**Update.** [The two-pattern theorem](PAIR_STAIR.md) characterises
+bounded paired size on minor-closed classes without any field assumption.
+
 Fix a strict increasing order and let G be the optimum. Draw an edge
 from winner x to loser b when G−x+b is a basis. All edges go forward.
 Associate to each edge the closed interval from x to b in this order.

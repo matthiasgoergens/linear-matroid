@@ -841,3 +841,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FlatPacking.preserve
 #print axioms LinearMatroid.FlatPacking.plateau
 #print axioms LinearMatroid.FlatPacking.pack
+#print axioms LinearMatroid.PairStair.flatBatch
+#print axioms LinearMatroid.PairStair.splitBatch
+#print axioms LinearMatroid.PairStair.double
+#print axioms LinearMatroid.PairStair.encode

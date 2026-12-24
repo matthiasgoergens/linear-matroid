@@ -1,5 +1,8 @@
 # Packing ordered minors by repeating a flat
 
+**Update.** [The two-pattern theorem](PAIR_STAIR.md) characterises
+bounded paired size on minor-closed classes without any field assumption.
+
 **Theorem.** Fix ℓ ≥ 3. In any minor-closed class with no line
 U(2,ℓ) as a minor, linear comparison bounds for excluding N₁, …, Nₜ
 separately extend to excluding their direct sum. The same holds with
