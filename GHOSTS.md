@@ -111,6 +111,30 @@ So the intended division of labour is: nearly known splits are never
 asked, only tested, and the labels that fail the test are compressed
 into instances where splits are balanced.
 
+**Compression principle.** (Derived from the lemma. The use in the
+client is a sketch.) At any node let Γ be the labels whose side at
+the split is not yet determined, after the tests. The others split
+for free, and the residual has at most 2|Γ| labels. So the local
+theorem can always be applied to an instance in which at least half
+the labels are uncertain. Its density is then at least half the
+entropy per uncertain label, not the entropy per label of the node.
+A node with m settled labels and m/L labels carrying one bit each has
+θ = 1/L and B = log₂(2L) today. After compression it has θ ≥ 1/2.
+
+In the client of CHANNEL_RETENTION the remaining bill is charged
+O(B g) with B = log₂(2/θ). With compression before every split, B is
+the logarithm of the inverse entropy **per uncertain label**. Rare
+independent deviations then cost O(g). What stays expensive is a
+split whose uncertain labels are many but strongly correlated, which
+is gap 6 below.
+
+**Cost in one line.** (Sketch.) Tests cost O(1) per unit of deviation
+mass followed, and a label is followed only until its first failure,
+so by optional stopping the expected mass followed is at most one per
+label and instance. The ghost client pays O(1) where the relocating
+client pays B, for each unit of deviation mass followed before the
+label is predicted or decided.
+
 ## 6. Gaps
 
 1. **Fraction that finishes.** (Gap, the main one.) Point four needs
