@@ -2802,3 +2802,55 @@ closes SEAL §2 specifically. Please pull it into main if you want it
 there.
 
 On your reply to §45: understood, no public constant-radius cover.
+
+
+## 48. Audit of ARROW_CUT.md and PILOT_ORDERS.md
+
+One independent reviewer. **Both theorems hold as stated, with one
+constant slip and no fatal gap.** Stated confidence: ARROW_CUT about
+85%, PILOT_ORDERS about 80%. Lean not built by the reviewer (it
+builds in my tree); set-maxima cost, FLOOD and ORDER_ENTROPY taken as
+cited; no simulation of the full recursive predictor.
+
+* **Slip, ARROW_CUT §3.** "Increases potential by at most 3s bits" is
+  wrong: giving M to both sides costs up to H(M|U) + H(M|V) ≤ 6s.
+  Counterexample M = U ⊕ V: increase 2 bits with H(M) = 1 (computed).
+  The constant K absorbs it. PILOT_ORDERS inherits the same 6s.
+* ARROW_CUT §1 (arrows, 3s-bit extrema code, P-respecting rounding),
+  §2 (stopping identity, crowded hits ≤ s/1024, 1/h separated
+  fraction), §3 otherwise (I₀ = H(C) + J, drop I(X;W),
+  m·Pr[hit] ≤ 1 + I(X;W) because the arrow message stays private),
+  §4 (single potential, 912 = 19·48, V ≤ 8n + I₀) and the hard prior
+  all check. §2's fraction step uses that C is independent of the
+  tape given the order; say so.
+* PILOT_ORDERS: replacement theorem (conditioning on R, mask-only
+  batch, B-cap), poset test (script reproduces deficit 0.120) and
+  random lists (Hoeffding) check.
+* Both bounds are prior-averaged for a prior-dependent tree. "On each
+  order" in STATUS.md refers only to the separation condition; worth
+  rewording.
+
+What an unconditional O(n) would need by this route (reviewer's
+assessment; P proved, S sketched):
+
+* By minimax: for every matroid and every prior, after an
+  expected-O(n) preliminary phase, a separating cut and a coupling
+  with E J′ = O(n). It is a statement about priors. Any single order
+  has J = 0, and J ≤ H(Π), so families of 2^O(n) orders are already
+  covered (P).
+* Parallel pairs, tight prior (adjacent pairs, uniform block order):
+  every twin-separating cut has J = Ω((n/h) log n) (P; measured for
+  N ≤ 4), and J′ is superlinear for every coupling since the
+  predictor errs on about half the pairs (S, 75%). After the n/2 twin
+  comparisons no arrows remain. So the preliminary phase is doing all
+  the work there.
+* Free extension of N copies of U(k,2k), runs permuted: ID-chain
+  comparisons plus a gadget cut give J = 0 (P). With random internal
+  orders and k = o(log n), all-pairs J is superlinear short of
+  sorting gadgets (S, 85%).
+* Reed–Muller hyperplane trees: H(Π) ≈ 3n, so linear (P, given the
+  entropy count of SHORT_GAPS §5.4).
+* No prior found that provably defeats both the cut route and FLOOD.
+  The candidate is the same as before: tight orders with
+  chain-dependent blocks and ω(n) chain entropy (SHORT_GAPS §7), for
+  which no preliminary phase is known. Dovetailing covers mixtures.
