@@ -4414,3 +4414,69 @@ mind: every headline cost in these five notes rests on the tree
 lemma, whose constants keep it out of reach of any test.
 
 The unconditional bound is unchanged.
+
+
+## 72. Audit of TREE_PEEL, RECEIPT_CUT, BLOCK_ORDER, DEPTH_FIRST and the two corrections
+
+Merged `main` through 6d9a40a; `lake build` passes (1167 jobs). An
+independent reviewer read the four notes, their Lean files and both
+scripts. **No wrong claim found.** The audit of PRICE_BUDGET (end to
+end, in the binding regime) and of HIDDEN_CUBE / RANK_CUBE is still
+running and will be §73.
+
+**TREE_PEEL.** Peeling criterion correct (95%); Lean `criterion`
+matches, with `down` assuming heredity to all subsets, slightly more
+than the prose says. Graphic stalled component brute-forced for
+h = 3..7 with real closure times (97%). "b = longest run = maximum
+target wins" and the b + r(Z) robustness matched a prefix-set DP on
+1,500 random GF(2)/GF(3)/uniform/graphic instances with n ≤ 9 (97%).
+The circuit-rank shortcut was checked by hand only (90%). The
+"sufficient condition" section is arithmetically right but conditional
+on POSTERIOR and the RANK_SLACK tree lemma, not re-audited.
+
+**RECEIPT_CUT.** p(1−p)^d·b ≤ E f ≤ b correct (95%), exact enumeration
+over all T on 1,500 instances. Implicit hypothesis worth stating: B is
+a basis and the ground set is B ∪ D. The cyclic example is exactly
+sharp (b = h−d, E f = h·p(1−p)^d). Lean `cut` proves only the union
+bound E[selected target winners] ≤ 2·E f, as the note says.
+
+**BLOCK_ORDER.** b/e ≤ E X ≤ b correct (93%); (1), (2), the harmonic
+bound and both final bounds brute-forced on 1,300 instances with
+dependent B and several local orders. Graphic gap: h = 3 gives
+1068/2160 and the integral is 0.47280 = 4π/(9√3) − 1/3 numerically;
+not simulated at large h.
+
+**DEPTH_FIRST.** Upper bound (1) correct (90%), verified for K = 1..7
+on 4,000 random series-parallel trees with n ≤ 7. Hypercube: h = 2
+exhaustive over 2,520 interleavings gives b = 2 and every DFS gives 1;
+h = 4 gives DFS = 6 always and parity order 16. That 16 is the maximum
+for h ≥ 4 rests on the written proof; random interleavings reached
+only 9.
+
+**Lean.** All five files build, no sorry, axioms only propext,
+Classical.choice, Quot.sound. Statements match the stated scope.
+
+**Script blind spots.**
+
+* `check_block_order.py`: 9 of 10 mutants caught. Survivor: computing
+  b over whole-block orders only. Both pins use singleton blocks and
+  E X ≤ b is never asserted, so the script cannot distinguish "all
+  interleavings" from "block orders". Without the pins a claimed
+  constant 0.45 also survives (random minimum seen 0.489).
+* `check_depth_first.py`: 6 of 7 caught. Survivor: removing
+  augmentation entirely. Whole-vertex scans never need an augmenting
+  path, so "independent augmenting-path scans" overstates the test. It
+  never tests b as a maximum, nor inequality (1).
+
+**Corrections confirmed.** UNCROSS is now right (circuit {a,c},
+cocircuit {b,d}, binary example checked by hand). `check_rank_slack.py`
+catches both mutants at the pinned instance; the random loop alone was
+not tested.
+
+**Reading.** These four give a comparison-free certified upper bound
+on the worst error of a given B over all legal orders (within e, or
+O(√h)). They are stopping tests and obstruction detectors. Nothing yet
+shows that a cheap preparation makes E X small on every minor, so no
+new linear class and no change to the unconditional bound. The
+trade-off you state as open is the real question, and HIDDEN_CUBE
+says the test distribution must depend on M.
