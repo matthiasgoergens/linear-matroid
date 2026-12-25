@@ -425,3 +425,4 @@ import LinearMatroid.UnsortedAnchors
 import LinearMatroid.BatchMaximum
 import LinearMatroid.BatchGraph
 import LinearMatroid.FanoBatch
+import LinearMatroid.BatchIntervals

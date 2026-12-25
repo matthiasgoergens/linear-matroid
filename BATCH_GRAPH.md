@@ -1,5 +1,8 @@
 # Which pairs of bases fit in one independent batch?
 
+[Unanswered queries](BATCH_INTERVALS.md) have a separate interval
+test that works without guessing the directions.
+
 There is an exact graph test. It gives a way to rule out large
 [batch gains](UNSORTED_ANCHORS.md) without ruling out either endpoint
 basis. It also resolves the question of equality with VC dimension.

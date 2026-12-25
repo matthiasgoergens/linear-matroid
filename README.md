@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Before seeing the answers](BATCH_INTERVALS.md), a fixed comparison
+graph must hit certain interval overlap graphs to prevent large
+batch gains. A linear nonadaptive budget fails even for the median,
+and a binary family forces unboundedly many adaptive rounds.
+
 [The batch graph](BATCH_GRAPH.md) tests whether one independent
 batch can take basis A to basis B. The Fano matroid separates
 maximum batch gain from VC dimension, although sublinearity of

@@ -1207,3 +1207,10 @@ iff P union E(A) union (P composed with E(B)) is acyclic. A single
 comparison can create a two-cycle for either outcome. Can we use
 this to kill all large gains cheaply? D and VC dimension are
 sublinear together by counting unsorted anchor predictions.
+
+BATCH_INTERVALS.md tests whether some orientation of a fixed query
+graph allows a batch A to B. In the minor on their differences
+X,W, order X and draw each w from its first B-partner to its last
+A-partner. Every queried pair needs disjoint intervals. A perfect
+matching always fits inside them. The clean four-label blocks in
+BATCH_BARRIER also force linear D for any bounded-round linear prep.
