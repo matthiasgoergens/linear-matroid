@@ -131,6 +131,32 @@ One may repeat the example in independent blocks of size Θ(B)
 with packets already under the cap. It illustrates input dependence,
 not a lower bound on other algorithms.
 
+## Why not charge just the actual prefix error?
+
+Keep exactly the same matroid and packets. Interleave the true
+order as a₁,b₁,a₂,b₂,…,aₘ,bₘ. Again e₀ = 0. At sample rate
+q = 1/D, write I and J for the last sampled indices through i
+in A and B respectively, using zero if absent. They are independent
+and identically distributed. Whenever I > J, bᵢ has the earlier
+clock and wins its pair, irrespective of the public IDs. Thus
+
+    Pr[bᵢ wins] ≥ (1 − Pr[I=J])/2,
+    Pr[I=J] = (1−q)^(2i) + q(1−(1−q)^(2i))/(2−q).
+
+For i ≥ D ≥ 2 the collision probability is at most exp(−2)+1/3,
+so each such B wins with probability greater than 1/4. Returning
+prefixes by the predicted counts misses exactly as many A labels
+as the proxy awarded to B. For m ≥ 2D the expected misses exceed
+m/8. Repeating disjoint copies keeps packet sizes within the cap
+and the error linear even as D grows.
+
+This defeats the single-sample count predictor using these packets
+and empty R. The matroid itself is trivial. Comparing the two labels
+in each pair first adds enough information to R that every proxy
+gets all pairs right. The difference between the two examples is
+the interleaving, invisible in the real winner bits even given both
+within-packet orders.
+
 ## Verification
 
 [PacketFlip.lean](LinearMatroid/PacketFlip.lean) proves restoration

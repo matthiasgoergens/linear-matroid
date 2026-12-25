@@ -1295,3 +1295,6 @@ inversion. At most two preimages per pair, with distinct witnessed
 pairs disjoint at each outcome. Fixed strides 2^j(L+h-j) allow this
 counting without bias. Expected misses ≤ εn+e₀+2Σ E eⱼ on the actual
 rounded orders. This saves log H under the old uniform hypothesis.
+Interleaved parallel pairs in PACKET_FLIP.md also show e₀ = 0
+alone cannot justify this predictor. Independent rounding of the
+two packets yields linear misses even with arbitrary public IDs.

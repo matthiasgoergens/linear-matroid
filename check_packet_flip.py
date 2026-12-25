@@ -86,7 +86,28 @@ def check(cols, ids, pred, rows, F):
     return stats
 
 
+def interleaved():
+    # Integer masses with denominator D^(2i). Check both extreme tie orders.
+    for D in (2, 3, 4):
+        i = 2*D
+        mass = [0, 0]
+        collision = 0
+        for mask in range(1 << (2*i)):
+            weight = (D-1)**(2*i-mask.bit_count())
+            a = max([0]+[k+1 for k in range(i) if mask >> (2*k) & 1])
+            b = max([0]+[k+1 for k in range(i) if mask >> (2*k+1) & 1])
+            collision += weight*(a == b)
+            mass[0] += weight*(a > b)
+            mass[1] += weight*(a > b or a == b == 0)
+        den = D**(2*i)
+        zero = (D-1)**(2*i)
+        assert (collision-zero)*(2*D-1) == den-zero
+        assert 2*mass[0] == den-collision
+        assert 4*min(mass) > den
+
+
 if __name__ == '__main__':
+    interleaved()
     # Parallel 0 and 1, coloop 2. Pair (1,2) is bad whenever 2 survives,
     # but a strict proxy inversion requires both 1 and 2 to survive.
     sharp = check([3, 3, 2], [2, 1, 0], [{0}, {1}, {2}],
