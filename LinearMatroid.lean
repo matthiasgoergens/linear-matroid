@@ -453,3 +453,6 @@ import LinearMatroid.BlockConflicts
 import LinearMatroid.BlockSandwich
 import LinearMatroid.BlockCredit
 import LinearMatroid.GapQueries
+import LinearMatroid.PacketSplice
+import LinearMatroid.PacketAnchors
+import LinearMatroid.PacketFlip

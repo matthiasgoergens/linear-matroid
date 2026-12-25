@@ -1270,3 +1270,31 @@ transcript every L-circuit / Q-cocircuit intersection must induce a
 graph without isolates. This can take just a matching even if both
 exact fixed-round tasks need cliques. Adaptive selection still needed
 for uniform endpoints.
+
+PACKET_SPLICE.md: inject proxy winners into preceding chunks. Can
+witness many bad transfers in ONE extension by raising targets to
+real times with topological closure. This gives misses ≤ n/b+p+c e
+for p packets, b chunks, c transfer colours, worst-extension prefix
+error e. Also transfers Q wins to L wins across different endpoint
+matroids, with no colouring needed if exact. The two sparse filters
+have an overlap of known ambiguous labels outside both grounds.
+
+PACKET_ANCHORS.md removes the packet colouring assumption. With
+B ~ log log n, H ~ log B, O(n/B) packets and at most e bit changes
+to packet prefixes in EVERY extension, predict with εn+O(e H log H)
+expected misses in linear expected comparisons. Sample only once
+at rate Θ(1/B), use joint forest on timestamp groups to recover
+proxy packet counts, select local prefixes. Hidden fair thinning
+stages compare successive counts. Colour distinct blocking times,
+not labels. Exact packets also get O(n+p B log B) expected solves.
+
+PACKET_FLIP.md strengthens PACKET_ANCHORS. Conditional on the fine
+sample, force the fine maximiser of a target's pool back into the
+coarse sample. A separated bad pair then witnesses a strict packet
+inversion. At most two preimages per pair, with distinct witnessed
+pairs disjoint at each outcome. Fixed strides 2^j(L+h-j) allow this
+counting without bias. Expected misses ≤ εn+e₀+2Σ E eⱼ on the actual
+rounded orders. This saves log H under the old uniform hypothesis.
+Interleaved parallel pairs in PACKET_FLIP.md also show e₀ = 0
+alone cannot justify this predictor. Independent rounding of the
+two packets yields linear misses even with arbitrary public IDs.

@@ -1,5 +1,8 @@
 # Comparing just enough to get between two bases
 
+[Simultaneous packet witnesses](PACKET_SPLICE.md) allow changing
+exceptions and transfers between two different endpoint matroids.
+
 [Ordered blocks](BLOCK_CREDIT.md) and [open heaps](QUOTIENTS.md)
 both give the following local problem. On the same m labels we have
 two matroids Q and L with nested cheap-first greedy winners
