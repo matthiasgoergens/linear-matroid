@@ -1253,3 +1253,20 @@ block that absorbed more than b times its original population.
 Only u/b original sample labels are skipped. The entire skipped
 block can still be contracted as a set in all later local problems.
 No recursive splitting needed. Residual size ≤ u + (u+3n)/b.
+
+BLOCK_CREDIT.md now gives residual (1+5/D)u with O(Du) comparisons
+after block maxima. Fake ID order suffices to count block gaps,
+so trimming leaves ≤ 2u variable bits. Absorbed pins pay for larger
+gaps, allowing geometrically decreasing probe depth. This permits
+local blocks ≤ twice the original size cap. Still need to address
+the cost of both local families and the initial block order.
+
+GAP_QUERIES.md: any mask between greedy Q and L gives disjoint
+auxiliary problems of total rank g, the endpoint gap. Half sampling
+and keeping survivors saves (m−4g)/2 recursive volume. A fixed query
+graph suffices for such a mask exactly when each x hits every legal
+prefix difference B−A where Q wins at A and L loses at B. At empty
+transcript every L-circuit / Q-cocircuit intersection must induce a
+graph without isolates. This can take just a matching even if both
+exact fixed-round tasks need cliques. Adaptive selection still needed
+for uniform endpoints.
