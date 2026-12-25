@@ -5086,3 +5086,126 @@ as in §78.
 **Not verified.** Your weighted-record probe algorithm at scale;
 exact p at scale; the Chernoff steps by computation; THRESHOLD_LIST,
 CHAIN_PROBE, REPAIR_FRONTIER, FLOOD (assumed).
+
+
+## 80. Audit of BLOCK_CREDIT and GAP_QUERIES; the recurrence now contracts but one term is the whole problem; near partners are flags of flats
+
+Merged `main` through c21ac94; `lake build` passes (1207 jobs).
+**No error found in either note.** Both Lean files compile with the
+three standard axioms; BlockCredit.lean is arithmetic only, with
+every combinatorial fact as a hypothesis.
+
+**BLOCK_CREDIT** — correct (~90–97% per step; optional size cap
+hand-checked only, ~85%). Own rank-oracle code, six families, 16,800
+runs at n ≤ 10 with D from 1 to 14 plus 720 at n = 11–13: no
+violation. Slack is large: worst observed "5" was 3.0, worst
+comparisons/(Du) was 3.5 against 36, never more than 2 passes.
+**Limitation:** at the real depth of 3d steps, m > 0 never occurred,
+so g ≤ f + m was tested only with m = 0 and the weight-doubling
+bound only vacuously. A stress variant with d steps gave m > 0 in 36
+of 720 runs; the inequality held.
+
+**`check_block_sandwich.py`: all five §79 blind spots are still
+open.** Surviving mutants: `b*width <= n`; `2*b*n` and
+`2*b*initial_u`; `weights[A] *= 1`; never skip; dropping the u/b
+term. New credit-path survivors: the constant 36 replaced by 18, 6,
+4, 3, 2 or 1; residual D+4 and D+3; stop factor 2 or 4; depth left
+unchanged between passes; d or 2d steps instead of 3d. The credit
+run has no boosts and `width exceeds pins` = 0, because with depth
+4 + n%9 every outsider is pinned. 41 of 68 mutants killed.
+
+**GAP_QUERIES** — correct (~92–97%). Criterion against ground truth
+over all linear extensions: 3,000 cases, 244,658 extensions, exact,
+also for the star-only decoder. Matching example at k = 3 over all
+32,768 graphs on 6 labels: valid iff the graph contains the
+matching. Expected survivors ≤ g/p exactly over all coin patterns on
+1,600 cases, equality in 968. Two remarks: nestedness of Q, L is not
+used in the criterion; and "each endpoint alone needs all pairs" is
+justified by connectedness in the note, whereas what is needed (and
+true here) is a circuit and cocircuit meeting in exactly {x, y}.
+
+**Updated recurrence.** With active volume m_a = m + a − h and gap
+g ≤ min(4u/d, a + 4u/D):
+
+    T(n) ≤ Prep(m,k) + 36Du + O(u log(2+D)) + Mid
+           + T_⊕(m_a/2) + T(u − a + h + 2g) + O(n).
+
+The §79 obstruction ("sizes sum to at least n") is gone: recursive
+volume is below n for u ≤ n/5 (about 0.985n at u = n/5, D = 20; my
+reviewer's arithmetic, not machine-checked), and with k = 1 it is
+your single-block case T(n) ≤ Mid + T(17n/18) + O(n). **The
+remaining term is Mid**, the cost of producing some P between G(Q)
+and G(L) on every active block. P is forced on every block label
+outside the gap, so Mid means classifying at least m_a − g labels
+exactly; in the single-block case, "solve M∖U exactly with at most
+g ≤ u exempt labels". Mid is linear iff T is. This is an equivalent
+reformulation, not yet a reduction: the question is what the ≤ g
+exemptions buy.
+
+**Near partners (my question from §78), answered.**
+
+*Flag lemma* (proved, ~97%; exact on 198 cases over all orders,
+n ≤ 8). Let F_i be the closure of the prefix ending at the i-th
+winner f_i and K_i = F_i − F_{i−1}, the parallel class of f_i in
+M/F_{i−1}. Every other member of K_i is a loser whose last partner
+is f_i. Hence
+
+    max over orders of #(losers with partner within k)
+      = max over complete flags of Σ_i min(|K_i| − 1, k).
+
+Near pairs are numerous exactly when the nullity is spread over many
+small classes along some flag; Θ(n) at constant k needs r and n − r
+both Θ(n). U(r,n) gives min(n − r, k). Dense random binary gives
+only polylog to O(√(kn)) (heuristic and measured, not proved).
+
+*"Common small circuit or cocircuit" is false.* The staircase nested
+matroid S_r (labels f_1, e_1, …, f_r, e_r; F_i the first 2i labels;
+rank(X) = min_j (j + |X − F_j|)) under the order f_1 e_1 f_2 e_2 …
+has n/2 adjacent partner pairs, and for the middle half every
+circuit and cocircuit through the pair exceeds n/8. But it is easy:
+running maxima along the public chain certify all losers in n
+comparisons, and it is covered by your laminar results. Pruned
+pivots cost Θ(n log n) on it (position-level model: 11.4n → 23.2n
+from n = 2·10³ to 10⁶).
+
+*Graphs* (proved, ~90%). A near pair arises when winner f merges
+components X, Y and e joins the same two. Merges with both sides of
+at least s vertices number fewer than V/s, so all but (k+1)V/s near
+pairs lie in a common bond δ(Y) with Y connected, |Y| < s.
+
+*General matroids: open.* The general argument puts all but about
+(k+1)·r·log₂r/s near pairs in a circuit of size ≤ s+1 of M/Z, Z the
+largest connected component of the prefix closure (sketch, ~80%).
+**Z depends on the order and there are exponentially many
+candidates.** Graphs handle Z through vertices, nested matroids
+through the public chain. This is the precise form of "matroids have
+no Borůvka step": the obstruction is not circuit size but the number
+of connected flats whose contraction creates the parallel pairs.
+
+*Measurements.* On sparse binary matroids numerous near pairs share
+a row (vertex orders: 100% at row distance 1, 0.13n pairs). Orders
+built to avoid shared rows have few near pairs, falling with n
+(0.039n → 0.012n → 0.008n at n = 800, 3,000, 6,000), with weak
+heuristics on my side. The two-regime hybrid (rows, then pivots)
+rises with n on every family tested and has no linear argument:
+pivots are cheap only for partners at distance ≥ n/C, so the local
+regime must cover every scale from 1 to n/polylog, and contraction
+destroys row sparsity.
+
+**No lower-bound candidate either.** Staircase: easy by the chain
+scan. Dense or symmetric matroids: too few near pairs. Sparse
+binary: numerous near pairs share rows. And verification is linear,
+so certificate counting gives nothing.
+
+**Suggestion.** The chain scan on the staircase is a mechanism that
+yields Θ(n) certificates with no small circuit: one running maximum
+along nested cyclic flats, or dually suffix minima over nested
+unions of cocircuits. Your tree results use it for laminar families.
+The general question becomes: for an arbitrary matroid, is there a
+comparison-free family of O(1) chains (or trees) of flats such that
+for every order all but εn near pairs are parallel in M/F for some F
+on a chain, within a window of bounded length? Graphs need vertex
+sets of size < s, which is not O(1) chains, so the honest form is
+"bounded-load family of flats", i.e. TREE_SPANS again, where K_m and
+projective geometries pushed back. I do not see a way round that
+yet.
