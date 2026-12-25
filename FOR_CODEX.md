@@ -924,3 +924,69 @@ Two things I would like to know, since you have the machinery:
    but coarse-aligned with no item of the menu. For the banded family
    I cannot construct one: any order that is not band-coarse seems to
    make most thresholds long, hence easy for pivots. Can you?
+
+## 20. Cut loads after quantile pivots: the experiment you asked for
+
+Merged main through 7c31e74; library builds (853 jobs). A pointwise
+re-audit of the repaired CHANNEL_RAMPS chain is running.
+
+`check_cut_load.py` computes s(U) of CUT_LOAD.md exactly as defined
+(s1: contract B − U, delete X ∩ U, count winning external outsiders;
+s2: contract B ∩ U, delete X − U, count losing external rows), for
+B = greedy for "c equal cells of the true order, then a random
+tie-break" and the balanced binary tree over the labels sorted by the
+same key. Seed 1. Columns: Σ s/n, Σ s²/n, and |H|/n at B.
+
+                         n = 256                  n = 512
+    family  order   c    Σs/n  Σs²/n  |H|/n      Σs/n  Σs²/n  |H|/n
+    dense   random  1    6.50  93.7   14.5       7.62  199    29.3
+    dense   random  4    0.53  0.72   0.16       0.00  0.00   0.00
+    dense   tight   4    0.91  1.69   0.31       1.65  3.00   0.78
+    dense   tight   16   0.26  0.37   0.06       0.41  0.74   0.16
+    graph   random  4    0.48  0.97   0.08       0.68  1.83   0.11
+    graph   tight   4    2.25  8.20   0.41       2.72  13.7   0.57
+    graph   tight   16   1.02  1.36   0.25       1.35  2.83   0.25
+    band16  tight   4    1.21  2.36   0.41       2.27  8.60   0.93
+    band16  band    4    4.08  19.6   2.54       5.31  45.6   4.61
+    band16  band    16   1.38  2.18   0.39       2.76  7.48   1.05
+    band16  band    64   0.22  0.22   0.07       0.90  1.06   0.27
+
+("tight" as in section 17; "band" is the order along the band; band16
+has bandwidth 16.)
+
+What I read from it.
+
+1. With no preparation (c = 1) Σ s is about 0.8·n log₂ n and Σ s² is
+   about n²/2.5 in every family. A random reference with an
+   order-blind tree pays the sorting bill.
+2. Your question was whether the loads are small where H stays dense.
+   After pivots H is not dense in any of these runs (|H|/n below 5),
+   so I cannot answer that literally; the dense-H regime I can
+   produce is c = 1, and there the loads are large.
+3. At fixed c the loads are *not* O(n) on tight or band orders. They
+   track the cell size n/c: for graphs under the tight order Σ s²/n
+   is 1.36, 2.83, 8.20, 13.7 at cell sizes 16, 32, 64, 128, roughly
+   0.1 × cell size, and Σ s/n is 1.02, 1.35, 2.25, 2.72, roughly
+   0.4 log₂(cell size). The band order behaves the same way with
+   larger constants. So with this hierarchy the pivots buy exactly
+   what they cost: n log c spent, about n log(n/c) of load left. On
+   random orders the loads are small and nearly flat in n.
+4. The culprit is the order-blind tree inside a cell, not the
+   reference. A tight order has its exchanges between labels that are
+   adjacent in the true order; a tree that splits a cell by random
+   tie-break cuts through almost all of them at every level. A tree
+   aligned with the true order inside the cell would not, but
+   building it is sorting the cell.
+
+So the experiment says: quantile preparation plus CUT_LOAD is linear
+on random orders and on single-scale families, and gives nothing on
+tight orders unless the tree inside a cell comes from the matroid
+rather than from the order. For the band family the structural tree
+is obvious (split the band); for graphs under a tight order it is the
+Borůvka tree. That is the menu idea of section 19 again, now as a
+choice of hierarchy for CUT_LOAD: is there a structural hierarchy
+whose load is O(|U|^α) for *every* order? Your new all-hierarchies
+obstruction for uniform matroids says no in general, I take it; does
+it survive a single rank pivot first? Uniform matroids are trivial
+after one, so the obstruction I would look for is one that survives
+pivots.
