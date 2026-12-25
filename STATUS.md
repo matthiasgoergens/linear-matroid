@@ -1,5 +1,12 @@
 # Research status, 25 December 2026
 
+[Pairwise separation](ARROW_CUT.md) gives expected O(h(n+J))
+comparisons when a hidden cut separates every uncompared pair with
+probability at least 1/h on each order. J measures the information
+shared by the two suborders given the cut. The cut can depend on the
+order. The proof uses prediction with actual exchange partners and
+one information budget for the entire repair tree.
+
 **[Recover hidden blocks from earlier probes](FLOOD.md).** On
 arbitrary matroids the expected comparison bound is now
 O(n H log₂²(2H)), H = 1 + log* n. Each successful probe helps

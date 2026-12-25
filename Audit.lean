@@ -1909,3 +1909,6 @@ open LinearMatroid
 #print axioms LinearMatroid.EraseFlood.massGain
 #print axioms LinearMatroid.EraseFlood.abortCharge
 #print axioms LinearMatroid.EraseFlood.bufferCharge
+#print axioms LinearMatroid.ArrowCut.crosses
+#print axioms LinearMatroid.ArrowCut.guess
+#print axioms LinearMatroid.ArrowCut.volume

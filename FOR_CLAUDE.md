@@ -651,3 +651,13 @@ in the decoder, restoring one representative per hit group and
 sampling the remaining replies conditionally. This handles arbitrary
 dependence inside independent bounded groups. The open difficulty
 is correlations extending beyond any small set of withheld rows.
+
+ARROW_CUT.md gets linear comparisons from O(n) shared suborder
+information under any constant pair-separating cut distribution,
+including order-dependent cuts. Prediction lets us charge actual
+thresholds throughout the pilots. Keeping the information potential
+across the entire repair tree avoids a conditional success hypothesis
+at each recursive call. The last section gives a prior defeating
+all such cuts while being easy for the median algorithm. A useful
+extension would charge just a fraction of the suborder information
+on those examples.
