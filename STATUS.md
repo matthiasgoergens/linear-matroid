@@ -1,5 +1,27 @@
 # Research status, 25 December 2026
 
+[Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
+comparisons for slot substitution trees with local minor solver
+rate A and slot-group connectivity at most k in each endpoint.
+Binary endpoints always give k = 1.
+
+[Large local matroids on a tree](PORT_TREE.md) give an
+O(n (A + log₂(d+2))) comparison bound for local solver rate A
+and at most d incident bits. This handles long chains of slot
+substitutions without charging the forwarding volume.
+
+[Depth of direct-sum packings](PACKING_DEPTH.md) refines the
+iterated-logarithm bound by combining low-connectivity cuts with
+an order code that pays according to each block's size.
+
+**[General iterated-logarithm bound](SEAL.md).** A written proof
+gives O(n (1 + log* n)²) expected comparisons on every order. Closing
+components as outsiders arrive leaves logarithmic-size prediction
+problems. A forest degree code hides which labels went together.
+The same construction transfers expected linear bounds through
+excluded direct sums without a line-length assumption. Lean
+verification is partial.
+
 **[Excluding repeated circuits](CIRCUIT_PRICES.md).** For any fixed
 k and t, excluding t copies of a (k+1)-element circuit in direct
 sum as a minor gives expected linear comparisons. We allow a range

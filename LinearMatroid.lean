@@ -359,3 +359,12 @@ import LinearMatroid.CutTail
 import LinearMatroid.MatchingAdvice
 import LinearMatroid.PriceChain
 import LinearMatroid.CircuitPrices
+import LinearMatroid.PivotTags
+import LinearMatroid.Seal
+import LinearMatroid.GapTree
+import LinearMatroid.SealGlue
+import LinearMatroid.SpanBarrier
+import LinearMatroid.PackingDepth
+import LinearMatroid.PortTree
+import LinearMatroid.SelectiveMeld
+import LinearMatroid.PortBranch

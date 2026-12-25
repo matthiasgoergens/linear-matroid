@@ -1,5 +1,15 @@
 # Passing unordered candidates between matroids
 
+[Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
+comparisons for slot substitution trees with local minor solver
+rate A and slot-group connectivity at most k in each endpoint.
+Binary endpoints always give k = 1.
+
+[Large local matroids on a tree](PORT_TREE.md) give an
+O(n (A + log₂(d+2))) comparison bound for local solver rate A
+and at most d incident bits. This handles long chains of slot
+substitutions without charging the forwarding volume.
+
 A graph can offer a whole set of edges to a quota tree. Can the
 quota tree in turn feed a graph? Here is a sufficient condition,
 including a way to measure how much the repeated handoffs cost.
@@ -113,8 +123,9 @@ This is linear in n whenever the total number of slots is O(n).
 For example charge each outgoing batch to at least as many private
 labels at its sender. This permits unbounded depth and unbounded
 individual gaps. A long chain forwarding the same large batch does
-not satisfy that accounting. Whether it admits a cheaper general
-algorithm remains open here.
+not satisfy that accounting. The [tree algorithm](PORT_TREE.md)
+removes this difficulty for bounded branching when the same
+local rate applies to endpoint minors.
 
 ## A separation and a large cut
 

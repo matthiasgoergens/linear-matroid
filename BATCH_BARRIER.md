@@ -1,5 +1,9 @@
 # Why a bounded number of comparison rounds cannot suffice
 
+[A cube mixture](CUBE_ENTROPY.md) defeats every fixed graph with
+linear orientation entropy even conditional on the answer, while
+adaptive optimisation costs linear comparisons on average.
+
 **Update.** [Hiding subcubes behind guards](GUARDED_CUBES.md) extends
 the round bounds to arbitrary set minima and maxima, even for
 exposing short actual certificates.

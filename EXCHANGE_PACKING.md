@@ -1,5 +1,9 @@
 # How widely must the disagreements spread?
 
+[A cube mixture](CUBE_ENTROPY.md) defeats every fixed graph with
+linear orientation entropy even conditional on the answer, while
+adaptive optimisation costs linear comparisons on average.
+
 **Update.** [Adaptive packing](ADAPTIVE_PACKING.md) makes one
 coupling resist all inexpensive adaptive list algorithms at once.
 

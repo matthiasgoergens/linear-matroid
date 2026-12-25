@@ -1,5 +1,9 @@
 # How much does it cost to ignore the interleaving?
 
+[Depth of direct-sum packings](PACKING_DEPTH.md) refines the
+iterated-logarithm bound by combining low-connectivity cuts with
+an order code that pays according to each block's size.
+
 Fix an arbitrary matroid M on n labels, with rank function r and
 rank d = r(E). Partition E into blocks. We want to predict d labels,
 scored by the number of true minimum basis elements missing.

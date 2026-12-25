@@ -1,7 +1,7 @@
 """Small-instance checks of PRICE_CHAIN.md. Only ask() drives searches."""
 from bisect import bisect_right
 from itertools import permutations, combinations
-from math import factorial
+from math import comb
 from random import Random
 
 from check_batch_repair import scan, vamos
@@ -59,10 +59,11 @@ def solve(order, prices, arrival, b, audit=None):
         return False
 
     C = []
-    records = {(p, ()): 1 for p in L}
-    d, denom = 0, 1
+    cat = [comb(2*i, i)//(i+1) for i in range(n+1)]
+    assert cat[n] <= 4**n
+    records = {(p, ()): cat[n] for p in L}
+    d = 0
     bad = set()
-    mult = factorial(n)
     for step, x in enumerate(arrival, 1):
         pre = tuple(pos[c] for c in C)
         W = sum(records.values())
@@ -87,7 +88,7 @@ def solve(order, prices, arrival, b, audit=None):
             else:
                 lo = hi = z
         if lo == hi:
-            # Multiply all masses by n! to avoid rational arithmetic.
+            # Group tree records by ranks. All shapes in a gap have equal mass.
             i = marks[lo]
             new = {}
             for (p, ranks), w in records.items():
@@ -95,9 +96,11 @@ def solve(order, prices, arrival, b, audit=None):
                 g = ends[i+1]-ends[i]-1
                 if p == truth and ranks == pre:
                     assert g >= 1
-                    denom *= g
+                assert not g or w % cat[g] == 0
                 for r in range(ends[i]+1, ends[i+1]):
-                    new[p, ranks[:i]+(r,)+ranks[i:]] = w*mult//g
+                    copies = cat[r-ends[i]-1]*cat[ends[i+1]-r-1]
+                    new[p, ranks[:i]+(r,)+ranks[i:]] = w//cat[g]*copies
+            assert sum(new.values()) <= W
             records = new
             C.insert(i, x)
         else:
@@ -110,9 +113,9 @@ def solve(order, prices, arrival, b, audit=None):
                 bad.add(x)
                 d += 1
         actual = tuple(pos[c] for c in C)
-        assert records[truth, actual] * denom >= F**d * mult**len(C)
-        assert sum(records.values()) <= len(L)*2**step*mult**len(C)
-    assert F**d <= denom*len(L)*2**n
+        assert records[truth, actual] >= F**d
+        assert sum(records.values()) <= len(L)*2**step*cat[n]
+    assert F**d <= cat[n]*len(L)*2**n
 
     rows = {(p, ranks): 1 for p in L
             for ranks in combinations(range(1, n+1), len(C))}

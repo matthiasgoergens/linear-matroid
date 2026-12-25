@@ -1,5 +1,9 @@
 # A range of prices per label excludes repeated circuits
 
+**Update.** [Closing components](SEAL.md) gives a general
+O(n (1 + log* n)²) expected comparison bound and a transfer for
+excluded direct sums without line bounds.
+
 Let Cₛ be the matroid of a single s-element circuit, U(s−1,s).
 Fix k,t ≥ 1. Suppose M has no minor equal to the direct sum of
 t copies of Cₖ₊₁. Then **expected linear comparisons suffice to
@@ -211,6 +215,6 @@ proof](PRICE_CHAIN.md#checks-and-formal-scope) and
 all orders of three six-element binary matroids and the Vámos
 matroid for k = 1, 2, 3. It tests the counts, the interval choices
 and rank formula, then runs the price searches and nominations
-900 times. In 761 runs the candidate basis differed from the
-true one. In 29 runs the minimum exception set was nonempty.
+900 times. In 755 runs the candidate basis differed from the
+true one. In 33 runs the minimum exception set was nonempty.
 Projection and restoration are checked by direct greedy scans.
