@@ -145,3 +145,21 @@ inclusions give the witness, the simultaneous sweep and connectivity
 bound, and the rank arithmetic for removing an element and terminating.
 Translating brackets to the sweep, choosing independent representatives
 and assembling the minor are written proofs.
+
+## Sharpness and checks
+
+The conclusion cannot require a [triangular paired minor](RECIPROCAL_WIDTH.md#exactly-which-minor-controls-the-worst-order).
+Take U(k,2k) with k extra loops as chain separators. The k true
+winners have whole-line brackets and precede all separators. Alternate
+separators with the k losers, giving each loser its own open gap.
+All k losers are free over their guaranteed predecessors, yet already
+blocked below their gaps. This attains (1) with W the winners.
+All minors are uniform up to loops, so a paired minor has size at
+most one. In particular, the two-basis parameter in this note differs
+from the paired parameter controlling median recursion.
+
+[Direct enumeration](check_bracket_loss.py) checks all disjoint
+failed subfamilies of 5,000 random small binary systems and two
+explicit instances. It tests every separating cut and searches
+for representatives and contractions by brute force. This run
+included 66 subfamilies mixing lower and upper failures.
