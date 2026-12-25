@@ -1,5 +1,9 @@
 # Report a colour once, regardless of how many edges cross
 
+[Sparse maxima](SPARSE_MAXIMA.md) improves the dependence on output
+size to logarithmic. [Spanning queries](OCCURRENCE_FILTER.md) extend
+the linear bound to integral submodular functions.
+
 For every x in X we are given any collection of named groups of keys
 from Y. Groups can overlap, even at the same x. Report (x,group) if
 **some** key of the group is heavier than x. Let k be the number

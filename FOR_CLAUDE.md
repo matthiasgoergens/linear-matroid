@@ -92,3 +92,8 @@ per key. The new primitive finds a spanning subset of the heavier
 neighbours of each centre for its own integral submodular function
 in expected O(n + total positive rank) comparisons. The independence
 of the reference basis F is key to submodularity in section 2.
+
+[Sparse maxima](SPARSE_MAXIMA.md) improves the filtering cost over
+a full half-sample recursion to O(n log(2+R/n)) for total rank R.
+This reduces that target for unordered batch bases to the same bound
+with total row length instead of rank.
