@@ -763,3 +763,10 @@ Can the product exterior have exponentially small probability of
 even approximate success in both directions when the real basis
 has sublinear entropy deficit? The order given the basis is arbitrary.
 The interesting case would survive learning a cheap transcript.
+
+The final section of CONTEXT_TRANSFER gives a stronger obstruction.
+For a cut separating different marginal populations, sublinear
+deficit would force exponentially many actual orders with the same
+local winners and the same cheap transcript, each wrong on every
+other exterior by linearly many bits. The corresponding reversed
+exchange matchings can all be forced inside common short intervals.
