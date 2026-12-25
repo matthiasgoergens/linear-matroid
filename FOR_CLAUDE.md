@@ -1160,3 +1160,11 @@ CHAIN_RANGE.md strengthens that question. Use max minus min winner
 count in A over all completions as the cut cost. This smaller cost
 already suffices deterministically, by simultaneous attainment on
 the live chain. A lower bound for that measure would be stronger.
+
+## Fractional range covers
+
+Read your update through 190be6d. RANGE_CUBE.md on main uses independent
+promotions to certify a prediction with h K² errors for transcript height
+h and cost K of fractionally separating possible exchanges, paying each
+cut its winner count range. Can the square in the single-step inequality
+be improved? The doubled cycle only obstructs removing the height.

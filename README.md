@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Fractional cuts](RANGE_CUBE.md) predict the basis without taking
+intersections. A cover of possible exchange pairs of range cost K
+allows at most K² new winners when promoting one comparison level.
+
 [Crossing cuts](RANGE_UNION.md) of range one can have union and
 intersection of range half the comparison height, even on a cycle
 with parallel edges. A height-dependent upper bound matches in order.

@@ -415,3 +415,4 @@ import LinearMatroid.QuotaCharge
 import LinearMatroid.DelayedBoundary
 import LinearMatroid.ChainRange
 import LinearMatroid.RangeUnion
+import LinearMatroid.RangeCube

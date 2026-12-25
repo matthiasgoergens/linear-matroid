@@ -2225,3 +2225,9 @@ open LinearMatroid
 #print axioms LinearMatroid.RangeUnion.bound
 #print axioms LinearMatroid.RangeUnion.total
 #print axioms LinearMatroid.RangeUnion.height
+#print axioms LinearMatroid.RangeCube.lawful
+#print axioms LinearMatroid.RangeCube.selected
+#print axioms LinearMatroid.RangeCube.displaced
+#print axioms LinearMatroid.RangeCube.energy
+#print axioms LinearMatroid.RangeCube.second
+#print axioms LinearMatroid.RangeCube.square
