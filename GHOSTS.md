@@ -246,6 +246,43 @@ confidence about 75%. Not written out as a proof.)
   m in the proof counts nonzero rows or variance. This supports the
   compression principle of section 5 without the ghost lemma.
 
+**The flags are a prefix of a modified order.** (Derived. This
+replaces case P and does not need the chain theorem.) At a node v
+let σ̂ be the true order of v with every ghost of v moved, stably,
+after all natives of v. Then
+
+* the natives of v form a prefix Â of σ̂, and Â is exactly what the
+  tests reveal;
+* the minimum basis Ĝ of σ̂ meets the natives in G(N_v ∖ Γ_v), the
+  target of the natives' run, and a ghost in Ĝ is a true winner;
+* any comparison inside a block is available. Two natives or two
+  ghosts compare as in the true order, and a ghost follows every
+  native.
+
+So the single-prefix local theorem of CHANNEL_RAMPS and
+CHANNEL_RETENTION applies verbatim to the node with the law of σ̂ and
+the prefix Â. Each tested label fails with probability about ε, so
+T̂ ≈ V_F log₂(1/ε) and, counting only uncertain labels, B̂ = O(log₂(1/ε)),
+a constant. With ĝ the variance of membership in Ĝ explained by the
+flags:
+
+    ĝ ≤ c′ V_F   ⟹   Ω(V_F) labels predicted from the flags alone,
+                     few errors, comparisons inside small blocks.
+
+No ghost is relocated. This is the prediction step that 5a lacked,
+for the target G(N ∖ Γ) of the natives' run.
+
+**What is still missing for the count.** (Gap.) The other branch,
+ĝ > c′V_F, has to be charged to a variance budget. But the target
+moves. Each jump deletes new ghosts and changes the natives' answer
+on up to λ(Γ_new) labels, which can raise the potential by as much as
+the jump gains when c′ < 1. With the cap of 5a the expected number of
+failures per label and round is below 0.29, so the damage per round
+is bounded, but that alone does not bound the number of rounds. What
+is needed is an account of the jumps where a constant fraction of the
+ghosts displace natives. Those natives are the set K. They are not
+decided by the round and reappear in the residual.
+
 Case I-b is the one the displaced pairs and both examples of
 CHANNEL_MARGINAL fall into when a ghost's partner is also a ghost,
 and case I-a when it is not.
