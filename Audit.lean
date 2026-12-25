@@ -1330,3 +1330,6 @@ open LinearMatroid
 #print axioms Bracket.covered
 #print axioms Bracket.attempts
 #print axioms Bracket.bill
+#print axioms Bracket.score
+#print axioms Bracket.unique_block
+#print axioms Bracket.packet

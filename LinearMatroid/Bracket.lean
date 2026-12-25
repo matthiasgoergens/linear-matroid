@@ -57,3 +57,25 @@ theorem bill (n tries rounds informative comparisons : Nat)
     comparisons ≤ 23 * n + 16 * informative := by omega
 
 end LinearMatroid.Bracket
+
+namespace LinearMatroid.Bracket
+
+/-- Fix one residue class of blocks. Count the labels forecast before x.
+Remove later false positives and restore earlier false negatives. -/
+theorem score (before inside after missed withinVotes laterVotes votes : Nat)
+    (loss : missed ≤ before) (gain : laterVotes ≤ after)
+    (own : withinVotes < inside)
+    (count : votes = before - missed + withinVotes + laterVotes) :
+    before ≤ votes + missed - laterVotes ∧
+    votes + missed - laterVotes < before + inside ∧
+    votes + missed - laterVotes < before + inside + after := by omega
+
+theorem unique_block (p m q s : Nat) (sep : p + m ≤ q)
+    (left : s < p + m) (right : q ≤ s) : False := by omega
+
+/-- The total of the two counters over a colour counts each
+cross-block upset twice. Unary packets include two terminators. -/
+theorem packet (n missed later errors : Nat) (hm : missed = errors)
+    (hl : later = errors) : 2*n + missed + later = 2*(n+errors) := by omega
+
+end LinearMatroid.Bracket

@@ -154,3 +154,62 @@ for nonempty inputs.
 step, the two-piece and support lemmas, and the accounting implications
 in common integer units. The posterior, entropy, minimax and matroid
 arguments here are written proofs.
+
+## Pair forecasts can even contain cycles
+
+Here is an alternative target for the general conjecture. Supply a
+tournament T on the labels, predicting which of each pair comes first.
+No transitivity is required. Call a pair hard if the closed interval
+between its endpoints fails G in the actual order. Write d(x) for the
+number of wrong predictions on hard pairs incident to x.
+
+For any known distribution w over tournaments, expected comparisons
+on each order are at most
+
+    O(n + log₂(1/w(T)) + ∑_x log₂(1+d(x)))
+
+for every T of positive mass. The output is again a certified passing
+partition. In particular, even quadratically many errors on easy
+intervals are free. A linear number of errors on hard intervals suffices,
+as does concentrating all such edges within n/log n labels. The
+algorithm is given neither the hard pairs nor any error budget.
+
+**Proof.** For encoding only, start with singletons and merge adjacent
+blocks whenever their union passes. In the resulting partition every
+two adjacent blocks have a failing union. Send the ordered sizes in
+unary and each label's block index modulo three, costing O(n) bits.
+
+Work separately in each colour. Any two distinct blocks of this
+colour have at least two intervening adjacent blocks. Thus every
+cross-block pair within the colour is hard by heredity. This is
+why three colours work.
+
+For x let s be the number of same-colour labels predicted before x.
+The decoder already knows s. Suppose x's block has size m and p labels
+precede that block in its colour. Send two counters for x.
+
+* u counts labels in earlier blocks of the colour predicted after x.
+* v counts labels in later blocks of the colour predicted before x.
+
+Then s + u − v is p plus the number of votes before x **inside** its
+block, so lies in [p,p+m). These disjoint integer ranges are known
+from the sizes, hence identify the block exactly. Both counters are
+at most d(x). Encode each z by the binary length of z+1 in unary
+followed by its bits. This proves the bound by mixing the resulting
+partition codes with weights w(T) and applying the theorem above.
+Even unary counters alone cost just two terminators per label and
+two bits per same-colour cross-block mistake.
+
+In fact a single signed correction moving s to the nearest integer in
+the right range suffices. Opposite errors can cancel. The algorithm
+does not have to find a tournament or evaluate its accuracy.
+
+Conversely, a valid ordered partition gives a tournament with zero
+hard mistakes by ordering across blocks and breaking internal ties
+arbitrarily. Thus for **linear description length** this is an
+equivalent target. One can now try to build forecasts from unweighted
+structure without deciding where the cuts go. This equivalence does
+not say that all linear comparison algorithms yield short partitions.
+
+Lean checks the score range, separation and unary arithmetic in
+`Bracket.score`, `Bracket.unique_block` and `Bracket.packet`.
