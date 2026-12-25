@@ -1405,3 +1405,8 @@ open LinearMatroid
 #print axioms PacketShift.transfer
 #print axioms PacketShift.shift
 #print axioms PacketShift.shrink
+#print axioms MenuFilter.ownCoin
+#print axioms MenuFilter.sampled
+#print axioms MenuFilter.threshold
+#print axioms MenuFilter.preserve
+#print axioms MenuFilter.determined

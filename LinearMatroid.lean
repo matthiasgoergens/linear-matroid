@@ -238,3 +238,4 @@ import LinearMatroid.CappedMerge
 import LinearMatroid.TableSampleRank
 import LinearMatroid.TableProbes
 import LinearMatroid.PacketShift
+import LinearMatroid.MenuFilter

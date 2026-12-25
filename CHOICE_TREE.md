@@ -1,5 +1,8 @@
 # Choosing among exponentially many candidate bases
 
+See [menu filtering](MENU_FILTER.md) for a complementary result using
+affine dimension or functional dependence.
+
 Suppose a family of sets is presented on a binary tree whose leaves
 are the n labels, one per leaf. Each node has finitely many states.
 A leaf state specifies whether to take the label. Each internal state

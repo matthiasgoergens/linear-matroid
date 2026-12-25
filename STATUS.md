@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[Filtering a menu of candidate bases](MENU_FILTER.md).** Linear expected
+comparisons suffice at affine dimension O(n / (log n log log n)) over
+any field. A sampling profile also handles nonlinear dependencies.
+
 **[Advancing packets](PACKET_SHIFT.md).** One partition into p groups
 with the prefix property gives O(n + p log p log log log p) deterministic
 comparisons. Sorted groups need O(n + p log p).

@@ -5,6 +5,8 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Menus of candidate bases](MENU_FILTER.md)** — learn the first
+  disagreements, with a bound in terms of affine dimension.
 * **[Advancing packets](PACKET_SHIFT.md)** — a deterministic bound
   from one partition into groups with the prefix property.
 * **[Growing interfaces](TABLE_PROBES.md)** — deterministic O(n log(k+2))
