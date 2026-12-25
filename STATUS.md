@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Partner pairs](PARTNER_PAIRS.md) turn nearly certain synthetic
+partners into real comparisons. If almost all labels can be paired
+with total probability deficit o(n), taking the cheaper member
+predicts all but o(n) membership bits in expectation.
+
 [Calibrated random priorities](CALIBRATED.md) reproduce any given
 basis marginals. A bounded potential pays for changes in the graph
 of threshold partners even when every priority offset is recalculated

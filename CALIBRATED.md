@@ -1,5 +1,8 @@
 # A random reference basis with exactly the right marginals
 
+[Partner pairs](PARTNER_PAIRS.md) give a partial answer to the
+persistence question below when partner probabilities approach one.
+
 Fix a prior on the unknown strict order of an n-element matroid M.
 Let G be the minimum basis and p its vector of inclusion probabilities.
 All the statements below work for **any** mixture of bases with these

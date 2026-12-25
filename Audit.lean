@@ -1933,3 +1933,10 @@ open LinearMatroid
 #print axioms LinearMatroid.Calibrated.cube
 #print axioms LinearMatroid.Calibrated.move
 #print axioms LinearMatroid.Calibrated.bill
+#print axioms LinearMatroid.PartnerPairs.reinsert
+#print axioms LinearMatroid.PartnerPairs.delay
+#print axioms LinearMatroid.PartnerPairs.centred
+#print axioms LinearMatroid.PartnerPairs.bill
+#print axioms LinearMatroid.PartnerPairs.grid
+#print axioms LinearMatroid.PartnerPairs.replaceConstant
+#print axioms LinearMatroid.PartnerPairs.reveal

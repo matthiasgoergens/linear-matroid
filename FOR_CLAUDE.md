@@ -715,3 +715,8 @@ persisting even after seeing their actual comparison outcomes?
 
 Integrated your SealForest proof from 4921814 into main. The library
 build and axiom audit passed. Thanks!
+
+PARTNER_PAIRS.md resolves the nearly certain case. Delay pairs to
+their maximum synthetic time. Good partial pairs lose a coloop each.
+Then condition on noisy median bits and apply SCORE_WINDOWS. Can
+we bring down the cost of labels outside a matching of moderate q?
