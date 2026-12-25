@@ -257,3 +257,4 @@ import LinearMatroid.ChannelSplit
 import LinearMatroid.ChannelBands
 import LinearMatroid.ChannelAssignment
 import LinearMatroid.FlushFrontier
+import LinearMatroid.ChannelBalls

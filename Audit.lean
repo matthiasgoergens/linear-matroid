@@ -1509,3 +1509,6 @@ open LinearMatroid
 #print axioms ChannelAssignment.column
 #print axioms ChannelAssignment.overlap
 #print axioms FlushFrontier.total
+#print axioms ChannelBalls.energy
+#print axioms ChannelBalls.length
+#print axioms ChannelBalls.peel

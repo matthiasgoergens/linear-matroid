@@ -170,6 +170,12 @@ O(b³ g) bits each. Their sum costs O(nb³) by total variance.
 The other nodes and sorting still cost O(nb). Simulation, minimax
 and exact repair give the stated result.
 
+## Further direction
+
+[Peeling expanding balls](CHANNEL_BALLS.md) removes the spatial
+logarithm for a fixed posterior. Carrying that improvement through
+time would give a single log-log factor.
+
 ## Verification scope
 
 [Lean](LinearMatroid/ChannelAssignment.lean) checks the dyadic mass
