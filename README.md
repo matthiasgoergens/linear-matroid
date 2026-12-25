@@ -5,13 +5,32 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-**[General expected comparison bound](CHANNEL_RAMPS.md).** For every
+**[Elementary general comparison bound](SPLIT_CODE.md).** One exchange
+forest describes all levels of a binary search. A deterministic search
+over possible transcripts gives O(n log log n) expected comparisons
+for every matroid and input order, with randomness only in sampling
+anchors. The enumeration can be exponential. Lean covers selected lemmas.
+
+**[A matching lower bound for reporting all splits](CUT_BARRIER.md).**
+Even adaptive interval cuts down to size n^α for fixed 0 < α < 1
+can force Ω(n log log n) comparisons on nested and outerplanar graphic
+matroids. The optimum can be public and n/24 labels can be removed
+individually for free.
+
+**[Earlier general expected comparison bound](CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in
 O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 [noisy prefix observations](CHANNEL_SPLIT.md) and [adaptive stopping paths](STOPPED_PATHS.md).
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Exchange forests and singleton coverage](CONTACT_FOREST.md)** —
+  sample each label with constant probability. No pair needs to
+  survive together, and each projection can have a different grouping.
+  A minimum spanning forest of the exchange graph costs 4n bits.
+* **[Hidden projections of adaptive transcripts](MASKED_TRANSCRIPT.md)**
+  — recover only the requested answers seen by a mask, with earlier
+  answers available. This permits copy layouts on random subsets.
 * **[Monotone copy layouts](MONOTONE_SLOTS.md)** — linear expected
   comparisons for arbitrarily many copies of a shuffle with varying
   multiplicities and monotone occurrence rows. A short index prefix

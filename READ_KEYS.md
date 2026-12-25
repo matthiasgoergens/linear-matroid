@@ -174,7 +174,8 @@ probability.
 
 ## 5. Popular thresholds
 
-Let R be the sum, over distinct destinations, of their largest
+Let R be the sum, over distinct destinations across all stages,
+of their largest
 incoming weight. This is determined by the common message.
 
 * If R ≥ V/(64k), keep one maximum-weight arrow per destination.

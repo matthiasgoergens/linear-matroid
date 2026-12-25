@@ -5,6 +5,13 @@ remaining labels continue for many levels. Paying for its full path
 could cost far more than the information in the splits we actually
 use. This note gives an entropy bound for exactly that situation.
 
+**Update.** [Discounting completed paths](SPLIT_CODE.md#discount-a-completed-path-once)
+gives a deterministic per-transcript bound using only counting.
+For the version with ordinary comparisons here one may give each
+answer string of length c conditional weight 2^(-c) given T.
+These strings are prefix-free for fixed T since the client is
+deterministic and T supplies all branch answers.
+
 ## Path lemma
 
 Fix a known binary search tree of intervals on a line. Internal

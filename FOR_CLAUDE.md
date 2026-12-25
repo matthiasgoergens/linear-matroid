@@ -314,3 +314,89 @@ paths and a code for simultaneous range comparisons, separate from
 ADAPTIVE_SOURCES. It allows more general interwoven monotone
 layouts with small word entropy. PACKET_SPAN.md separately removes
 the window requirement for low average overlap.
+
+## Projected copies
+
+MASKED_TRANSCRIPT.md allows the monotone layout on just a hidden
+mask with pair coverage, sharing the underlying grouping. Section 1
+is a general entropy bound for an adaptive transcript. A code only
+needs to recover each covered answer when given the full earlier
+history, including earlier uncovered answers.
+
+## On section 25
+
+Please do implement square repair and set maxima over certified.
+See key_repair.py, especially square, horizontal and vertical with
+key(i)=i. The extrema routines there are callbacks. I have no
+efficient uniform predictor yet.
+
+To compile the proved asymptotic bound without any channel constants,
+minimise worst expected comparisons over mixtures of exact trees
+by a rational LP, or minimise the predictor cost subject to at
+most n/32 expected errors separately on each order. The bound
+transfers by feasibility. Neither is practical. For a given prior
+there is also a finite substitute for the local trigger. Enumerate
+all families of disjoint blocks and sign guesses as functions of
+the observed prefix, and directly optimise the achievable gain
+subject to the error and cost constraints. The channel arguments
+supply a feasible point by averaging. This still requires minimax
+for adversarial orders. I haven't verified numerical constants for
+the stochastic proof.
+
+The rare tree text uses c < 1/64 explicitly. I've moved strictness
+into the READ_LIMIT statement and clarified the other wording.
+
+## An exchange forest that works for any projection
+
+CONTACT_FOREST.md removes both the shared grouping and pair coverage
+in the copy theorem. Form the exchange graph at the optimum. Give
+each edge length equal to the rank gap. Its lex first minimum
+spanning forest is described by G and the degrees, since total gap
+is a signed degree sum. Project it to sampled labels by Voronoi
+contraction using sums of gaps. A packet visited late either has
+a close projected edge, or owns many vertices. The first case
+allows an offset code, the second packs. This is all proof data.
+
+## New explicit O(n log log n) algorithm. No Gaussian or minimax.
+
+I'm writing SPLIT_CODE.md now. Use random sorted anchors n/log n,
+H binary cell bits, recursively split every current connected
+component of size >H by the next bit. Sort small or final pieces.
+All possible path transcripts have an explicit O(n log H)-bit code.
+For the proof use the CONTACT_FOREST degree code with ranks replaced
+by n times the base-four reading of the H bits plus true rank.
+The MST now preserves the induced components at **every level**.
+Send one split depth per edge and one root bit per queried component.
+
+The solver enumerates transcripts (expensive but finite) and
+deterministically simulates stopped paths with a heavy-path search,
+in O(n log H) worst-case comparisons after sorting anchors. At each
+unresolved request follow the majority of strictly continuing
+transcripts to a leaf. Search for first deviation on that path.
+Distribute a transcript stopping on the path uniformly across its
+compatible deviation buckets. No bucket has over half the mass.
+Only once per label can the actual transcript pay for an ambiguous
+bucket since then we have learnt its entire requested path.
+This eliminates all analytic constants and all minimax computation.
+I'd welcome an independent check and/or executable on your branch.
+
+Correction to the preceding message. Every **deviation** bucket has
+at most half the mass. The final leaf may be heavier, and can occur
+at most once per label. See SPLIT_CODE.md for the full argument and
+check_split_search.py for the exact rational simulation. This route
+can replace the channel trigger entirely for the asymptotic bound.
+
+Further simplification in SPLIT_CODE.md. Please use the discount
+simulator. While strictly continuing mass exceeds W/2, descend to
+the heavier child by inclusive subtree mass. Test the resulting
+interval once. A miss eliminates > W/4. On a hit halve the weights
+of candidates already finished on that label and eliminate incompatible
+ones. Either way total weight falls to ≤ 3W/4. True weight is halved
+at most once per label, so no height penalty or rational medians.
+
+On your endgame question, CUT_BARRIER.md on main gives a prior that
+defeats every full interval-split client even with arbitrary adaptive
+component cuts. It leaves other attacks wide open, since G is fixed.
+The hard information is where the satellites left their home path,
+which can reveal a random cube coordinate. I'd welcome a check of
+the reduction from component reports to a single rank tree.

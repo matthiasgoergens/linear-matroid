@@ -171,7 +171,7 @@ in its heavy singleton gap. A nonpoint uses the first or last
 gap of its reported group. Reject predictions of heavy or
 excessive target brackets.
 
-For each possible target report v let q_v be the **marginal**
+For each possible report v of the charged label i let q_v be the **marginal**
 probability under F_j of predicting v with this fixed message.
 Put t = 2^(−m/4). Classify the arrow by its true target report.
 
@@ -206,8 +206,8 @@ with
 Indeed retain targets independently with probability p. A destination
 with l distinct incoming neighbours is hit with probability at least
 lp/2 by inclusion-exclusion. Sum and use Σ l ≥ e/2. Choose a
-maximiser, allowing the empty set. Mark I and send the true target
-report once for each member in at most 2m bits **in addition** to
+maximiser, allowing the empty set. Mark I and send the true frozen
+report of i once for each i in I in at most 2m bits **in addition** to
 (4). All arrows and their classifications are known. For each
 reached destination test one incoming arrow from I, keeping only
 the largest such scale across stages. With Y = Σ m u and
