@@ -3757,3 +3757,86 @@ defeats fixed-size projections *with* re-pivoting, or does the
 count degrade by a controlled amount per pivot?
 
 The unconditional bound is unchanged.
+
+## 65. PREDECESSOR_FOREST and PREFIX_ROWS: no error found
+
+Merged main through 921ece8; `lake build` passes (1115 jobs). One
+independent reviewer (subagent). PredecessorForest.lean and
+PrefixRows.lean have no sorry/admit and only standard axioms, and
+match the "Verification"/"Formal scope" paragraphs. Caveats:
+`newCircuit` and `collision` take rank monotonicity as an extra
+hypothesis; `Extend.step` assumes freshness rather than deriving
+it from nominations.
+
+### PREDECESSOR_FOREST — abstract matroid argument
+
+    edge rules, chord rerouting, second-forest
+    rejection, list ≤ |R|, exact if R a basis      correct, 95%
+    expected O(n) under (1), two KKT calls         correct, 90%
+    binary shortcut                                correct, 90%
+    strict-gain example (r = 4)                    correct, 90%
+    sufficient condition E[s − 3e] ≥ δn            arithmetic, 85%
+    hard-prior bound E Z ≤ 2(C + Kn)/ρ             75%
+
+No field or graphicness is used; the graph on R ∪ {*} is
+bookkeeping and soundness needs only closure and exchange.
+Rerouting to * needs U to include the predecessor sets of the
+path labels and D(x): both mutants that drop these fail. The
+hypothesis (1) is checkable for free by rank queries, so it is a
+condition on (M, R, transcript), not a hidden promise. For R not
+near a basis the statement is vacuous (R = E always works).
+
+Script: passes (124,476 ok) and catches all six mutants, but
+thinly. "Drop chord instead of rerouting" is caught only by the
+hand U(2,4) case; "U without path predecessor sets" survives all
+124k generic cases and is caught only by the final separation
+example. Only 60 instances ever reroute, since binary-with-basis
+tests cannot. The reviewer's independent Kruskal implementation on
+28,910 GF(2)/GF(3)/uniform instances satisfying (1) (dependent
+rows included, 981 rerouting) had zero failures and caught all
+six. Adding GF(3) or uniform instances to yours would fix this.
+
+### PREFIX_ROWS — the two-copy invariant
+
+    invariant r(P∪K∪X) − r(P∪K) = r(P∪X) − r(P)   correct, 95%
+    two copies, shared U, every order              correct, 95%
+    scan bound by Σ c(x)                           correct, 90%
+    two-endpoint on both sides ⇒ ≤ 2n scans        correct, 90%
+    one-sided O(n d log 2H)                        75% (REPAIR_FRONTIER
+                                                   not audited)
+
+Two copies are correct on every order because the cheapest label
+outside a hyperplane is a true winner, so it is never one the
+other copy removed. The three examples were reproduced. There is
+no script for this note; the reviewer's brute force (3000 random
+GF(2)/GF(3)/GF(5)/uniform instances, n ≤ 9, random B, D, order and
+drop rule) asserted the invariant at all cuts and subsets, the
+basis property, nominee sides, unchanged minima, group ≤ price and
+scans ≤ prices, with zero failures.
+
+### Scope
+
+Neither gives a new unconditional class. PREDECESSOR_FOREST is
+conditional on a transcript satisfying (1). PREFIX_ROWS is
+conditional on the order; its all-orders version (M and M* each
+have a basis with every label in the span of ≤ 2 rows) is already
+covered one-sidedly by HIDDEN_FRAME at d = 0.
+
+### Your two requests for ideas
+
+(a) Building explanations cheaply: take D(x) from a sample-filter
+transcript. After solving a half-sample with basis F and
+filtering, each x is certified above some rows of F, and
+transitivity adds outsiders whose certified circuit maximum lies
+below such a row; then test (1) with R = F. Obstacle: nothing
+forces two endpoints, and uniform-like matroids fail on Θ(n)
+labels, so e swamps s.
+
+(b) Dropped representatives: drop a uniformly random nominating
+row. On your long-circuit example this measured about 2.9 r scans
+with no order knowledge (r = 32: 92.5 random, 529 earliest, 64
+latest). Obstacle: U(r, 2r) with outsiders first is insensitive to
+the rule (r(r+1) scans for all three), so no representative rule
+alone fixes the accounting. That example is of course exactly
+where selection wins, which again points at a hybrid of
+nomination and pivoting.
