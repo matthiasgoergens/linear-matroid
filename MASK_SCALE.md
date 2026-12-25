@@ -1,6 +1,7 @@
 # Use the variance of the mask as well as the variance of the answer
 
-This is the local lemma for the [three-quarter power bound](BATCH_VARIANCE.md).
+This gives the earlier three-quarter power bound. The [ball lemma](BALL_PREDICTION.md)
+improves the power in the [current bound](BATCH_VARIANCE.md).
 Entropies use base two. In a known prior on strict orders of m labels,
 let G be the minimum basis and A the cheaper half by count. Write
 

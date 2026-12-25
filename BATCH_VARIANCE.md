@@ -3,23 +3,24 @@
 **Theorem (written proof).** For every matroid on n labels a Las
 Vegas algorithm finds a minimum basis with expected comparison cost
 
-    O(n L^(3/4)),       L = 1 + log₂ n,
+    O(n L^(2/3) (log₂(2L))^(5/3)),       L = 1 + log₂ n,
 
 on every input. Break ties by public ID. All structural searches
 are free. The algorithm uses minimax on comparison trees and has
 no claimed efficient RAM implementation.
 
-Two ideas remove the log-log factors from the earlier argument.
-[Choosing a scale for the mask](MASK_SCALE.md) exploits low variance
-of the mask bits. Postponing repair allows an error budget proportional
-to the number of labels taken out of the recursion.
+The [random completion](COUNT_NOISE.md) charges for fluctuations
+in block counts. The [ball prediction lemma](BALL_PREDICTION.md)
+turns this into a cubic variance threshold, improving the earlier
+[fourth-power approach](MASK_SCALE.md). Postponing repair lets us
+spend errors in proportion to the number of labels removed.
 
 ## 1. Induct on an approximate answer
 
 For any prior on strict orders let pᵢ be the membership probabilities
 of the true optimum. Put
 
-    W = n + ∑ pᵢ(1−pᵢ),     F(L) = L^(3/4),     δ = 1/64.
+    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = L^(2/3) b^(5/3),     δ = 1/64.
 
 We prove by strong induction on n that for every such prior a predictor
 returns a subset with at most δn expected wrong membership bits and
@@ -36,7 +37,7 @@ zero can use any finite fallback.
 
 ## 2. Learn exactly as many levels as the entropy allows
 
-Let k = ⌈L^(1/4)⌉. Bisect the true order by count, and let T_j
+Let k = ⌈L^(1/3)/b^(5/3)⌉. Bisect the true order by count, and let T_j
 be the ordered label sets at depth j, determining all earlier sets.
 Stop at the first d ≤ k with H(T_d) ≥ n, or at k if none exists.
 The depth is a deterministic function of the prior. Since each
@@ -74,21 +75,21 @@ nodes below include expectation over T_j. The chain rule gives
 Discard nodes with θ < 1/(4k) from this accounting, losing at most
 n/4 entropy. Call a remaining node informative if
 
-    g ≥ c m θ⁴,
+    g ≥ c m θ³ / (log₂(2/θ))⁵,
 
-where c is the small constant from [the scale lemma](MASK_SCALE.md).
+where c is the small constant from [the scale lemma](BALL_PREDICTION.md).
 
 **Informative nodes carry at least n/4 bits.** The entropy cutoff gives
 
-    ∑ g ≥ Ω(n/k³)
+    ∑ g ≥ Ω(n/(k² b⁵))
 
-over these nodes, since θ⁴ ≥ θ/(4k)³ on each one. Learning T_{j+1}
+over these nodes, since θ³ ≥ θ/(4k)² and log₂(2/θ)=O(b) on each. Learning T_{j+1}
 instead of just a local A can only increase the expected squared
 change conditional on T_j. The node coordinates at a level are
 disjoint. The total variance drop on learning T_d therefore pays
 the entire sum by telescoping along the nested information T_j.
 Learn just T_d and predict on all its slices conditionally. The saving
-is Ω(C F(L)n/k³) = Ω(Cn), again against O(n) overhead. The errors
+is Ω(C F(L)n/(k² b⁵)) = Ω(Cn), again against O(n) overhead. The errors
 add over the slices. No intermediate transcripts need to be reproduced.
 
 **Otherwise** the remaining noninformative nodes carry at least n/2
@@ -98,10 +99,10 @@ pieces. On these selected nodes use the following procedure.
 
 ## 4. Spend errors only on labels that leave the recursion
 
-At a selected node apply the [scale lemma](MASK_SCALE.md). Pay O(m)
+At a selected node apply the [scale lemma](BALL_PREDICTION.md). Pay O(m b)
 to choose between an exact split and a partial prediction. For a
 split recurse on the two halves under their conditional priors.
-For a partial prediction sort the small blocks, fix their u labels
+For a partial prediction sort the small blocks, fix the u selected labels
 to their predicted memberships and predict on the remaining minor,
 conditioning on the state and the small answers.
 
@@ -115,15 +116,14 @@ including when j=0 and the selected node is the entire input.
 By total variance and the Lipschitz bound, the expected sum of
 child potentials is at most the node potential minus (1−δ) E u.
 Indeed removing u coordinates saves at least u, and switching to
-the residual optimum costs at most δu on average. The sort cost
-O(u log(2k)) fits within half this saving in comparison units for
-large n. Across the selected level,
+the residual optimum costs at most δu on average. Across the selected level,
 
-    ∑ E u ≥ Ω(∑ E[m θ^(3/2)]) ≥ Ω(n/k^(3/2)),
+    ∑ E u ≥ Ω(∑ E[m θ^(3/2)/b²]) ≥ Ω(n/(k^(3/2) b²)),
 
 using θ ≥ 1/(4k) and the entropy mass of that level. Thus the
-net saving before paying for selection and T_j is at least
-Ω(C F(L)n/k^(3/2)), more than enough for their O(n) cost.
+saving is at least Ω(C F(L)n/(k^(3/2) b²)). Since
+F(L)/(k^(3/2) b³) tends to infinity, this pays even the O(nb)
+total cost of sorting the balls, selecting the halves and learning T_j.
 
 All constants in the overhead are independent of C. Choose the
 size threshold large enough for the asymptotic estimates, then C
@@ -156,15 +156,15 @@ fresh randomness. The tree is almost surely finite and on every
 finite tree the returned basis is exact. Monotonicity of F gives
 O(n F(L)) expected comparisons in total.
 
-The general linear bound remains open. The fourth power in the
-informative-node threshold still costs a factor k³.
+The general linear bound remains open. The cubic variance threshold
+still costs a factor k² in combining informative nodes.
 
 ## Checks
 
-[MaskScale](LinearMatroid/MaskScale.lean) checks the skip code,
-forecast, deferred errors and final contraction.
-[MaskEntropy](LinearMatroid/MaskEntropy.lean) proves the mixed forecast
-inequality given the one-step inequalities and the fourth-power cutoff.
+[CountNoise](LinearMatroid/CountNoise.lean) checks the fluctuation
+charge, distance-weighted boundary bound, signed gap and cubic cutoff.
+[MaskScale](LinearMatroid/MaskScale.lean) checks the deferred error
+and final contraction arithmetic.
 [ScoreWindows](LinearMatroid/ScoreWindows.lean) checks the cut, price
 and one-fixing inequalities. [SquareRepair](LinearMatroid/SquareRepair.lean)
 covers the shared-sample accounting. The full probabilistic argument,

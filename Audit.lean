@@ -1465,3 +1465,7 @@ open LinearMatroid
 #print axioms MaskScale.forecast
 #print axioms MaskScale.defer
 #print axioms MaskScale.fresh
+#print axioms CountNoise.dispersion
+#print axioms CountNoise.boundary
+#print axioms CountNoise.signed_gap
+#print axioms CountNoise.cubic_cutoff

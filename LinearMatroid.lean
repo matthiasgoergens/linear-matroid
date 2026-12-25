@@ -247,3 +247,4 @@ import LinearMatroid.MaskEntropy
 import LinearMatroid.Donor
 import LinearMatroid.ScoreWindows
 import LinearMatroid.MaskScale
+import LinearMatroid.CountNoise

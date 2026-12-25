@@ -8,7 +8,7 @@ from check_batch_repair import scan, vamos
 from check_circuit_birth import binary
 
 
-def check(rank, rng):
+def check(rank, rng, varying=False):
     order = list(range(8))
     rng.shuffle(order)
     G = scan(rank, set(), order)
@@ -16,8 +16,9 @@ def check(rank, rng):
     blocks = [set(range(i, 8, count)) for i in range(count)]
     c = [rng.randrange(-4, 5) for _ in order]
     w = [rng.randrange(5) for _ in blocks]
-    lo = [v-w[x % count] for x, v in enumerate(c)]
-    hi = [v+w[x % count] for x, v in enumerate(c)]
+    w = [rng.randrange(5) if varying else w[x % count] for x in range(8)]
+    lo = [v-w[x] for x, v in enumerate(c)]
+    hi = [v+w[x] for x, v in enumerate(c)]
     signs = list(product((False, True), repeat=count))
     prefixes = dict.fromkeys(signs, 0)
     fragments = {}
@@ -60,23 +61,23 @@ def check(rank, rng):
     # once across offsets. All membership rules are constant on [z,z+1).
     fixed, guess = set(), set()
     total = 0
-    for d, width in enumerate(w):
+    for x, width in enumerate(w):
         if not width:
             continue
         keep = rng.randrange(2*width)
         for offset in range(2*width):
-            seen, chosen = set(), set()
+            hits = 0
             for z in range(min(lo), max(hi)):
                 if z % (2*width) == offset:
-                    active, local = fragments[d,z]
-                    assert seen.isdisjoint(active)
-                    seen |= active
-                    chosen |= local
-            assert seen == blocks[d]
-            total += len((chosen ^ G) & seen)
-            if offset == keep:
-                fixed |= seen
-                guess |= chosen
+                    active, local = fragments[x % count,z]
+                    if x in active:
+                        hits += 1
+                        total += x in (G ^ local)
+                        if offset == keep:
+                            fixed.add(x)
+                            if x in local:
+                                guess.add(x)
+            assert hits == 1
     assert total == integral
     rest = scan(rank, guess, [x for x in order if x not in fixed])
     assert len(rest ^ (G-fixed)) <= len(guess ^ (G & fixed))
@@ -86,6 +87,6 @@ def check(rank, rng):
 if __name__ == '__main__':
     rng = Random(743)
     trials = [check(vamos if i%2 else binary([rng.randrange(16) for _ in range(8)]),
-                    rng) for i in range(500)]
+                    rng, varying=i>=500) for i in range(1000)]
     print(len(trials), 'instances,', sum(c for _,c in trials),
           'positive cuts,', sum(e for e,_ in trials), 'integrated errors')
