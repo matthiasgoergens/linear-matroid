@@ -275,3 +275,4 @@ import LinearMatroid.StableMatching
 import LinearMatroid.HalfGroups
 import LinearMatroid.ProjectedPriors
 import LinearMatroid.ScanTotals
+import LinearMatroid.BatchBases

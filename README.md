@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Many matroids on shared keys](BATCH_BASES.md)** —
+  all sorted answers in expected O(n log₂(2+Σ rᵢ²/n)) comparisons.
+  Given one optimum this also solves n nearby minor histories of
+  length b in expected O(n log₂(2+b)) comparisons.
 * **[Sampled subsets can miss a graph of pairs](SPARSE_PROJECTIONS.md)** —
   the sampling condition below can exempt any O(n) pairs, even at
   unbounded degree, provided each label still has constant coverage.

@@ -70,3 +70,10 @@ With B known, bounded b is immediate by one batch of set maxima
 per edit depth. The interesting gap for growing b is O(sb) to
 compute versus O(s log(2+b)) to describe and verify even the full
 history, as added at the end of SPARSE_PROJECTIONS.md.
+
+## Update on histories
+
+[Batch bases](BATCH_BASES.md) closes the history gap. It handles
+even all 3^b variants on each edit set. More generally any list of
+matroids with ranks r_i on n shared keys costs O(n log(2+Σ r_i²/n)).
+The open target for unordered outputs is Σ r_i in place of Σ r_i².

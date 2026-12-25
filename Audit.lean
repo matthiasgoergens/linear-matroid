@@ -1566,3 +1566,6 @@ open LinearMatroid
 #print axioms ProjectedPriors.absorb
 #print axioms ScanTotals.decode
 #print axioms ScanTotals.absorb
+#print axioms BatchBases.moments
+#print axioms BatchBases.valid
+#print axioms BatchBases.lightBound

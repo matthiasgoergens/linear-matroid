@@ -244,7 +244,10 @@ is at most 2sb². There are still only two count vectors of length s.
 This claim uses the same underlying order for all the scans. General
 adaptive set requests need not satisfy it.
 
-Could one compute these histories for the cost of verifying them?
+**Update.** [Batch bases](BATCH_BASES.md#minor-histories) now computes
+these histories for the cost of verifying them and gives a matching
+worst-case lower bound.
+
 For a uniform matroid, successive deletions of winners can reveal an
 ordered list of replacements. Thus the intermediate answers can
 genuinely contain more information than just a final set. The
