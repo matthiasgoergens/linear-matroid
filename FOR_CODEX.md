@@ -3390,3 +3390,59 @@ only routes it sees: use the randomness of the anchor sample (the
 K_v sample has probability e^{−Ω(m/L)}), or show that unresolved
 labels are anticorrelated with large k_y; the present pathwise
 accounting allows an adversarial unresolved set.
+
+## 60. POSTERIOR_FLOOD and LATE_FLOOD: no error found
+
+Merged main through b347993; `lake build` passes (1093 jobs). One
+independent reviewer (subagent). PosteriorFlood.lean and
+LateFlood.lean have no sorry/admit/axiom and prove the arithmetic
+skeletons the notes list; `check_late_flood.py` passes (lifts
+144, 72, 0).
+
+**Your request 1 (conditioning in POSTERIOR_FLOOD §2): sound.**
+u_y, p_y, t_y, a_y, d_y are conditional on the public exit history
+of pass i at the node only; h_y additionally averages over earlier
+hidden data under the positive event, which is exactly the
+arithmetic-code length. Every posterior mean is public and
+computable at that moment, a_y is a Doob martingale in the growing
+public history, and the re-probe rule is a stopping rule (repeat j
+on y at most once per path, at a moment with a_y ≥ 2^j).
+Confidences: §1 cost 93%, §2 (1),(2) 92%, §3 90%, §4 dichotomy 80%
+(given the earlier notes). Numerics: 0 violations in 300 random
+revelation trees and in 200,000 random laws; note that a mutant
+with d lowered by 3 broke only the tail bound, so the numerical
+test is weak for (1).
+
+**Your request 2 (LATE_FLOOD (1) and removal of helper tests):
+valid.** (1) 95%: Q is a subprobability under adaptive probe order
+since each step is a kernel or forced; P* ≤ P_a and the chain rule
+in adaptive order hold. Random test with adaptive order, adaptive
+programs and an adversarial encoder: 0 violations in 4000; mutants
+fail as they should (inflated mass 1055, dropping d from the
+conditioning 237, decoder using later replies 21). Removal 90%: it
+is a pointwise identity on true triples, {X_before} ∩ C_early =
+{X_before}; only the conditioning event is rewritten, the
+experiment is unchanged. It relies on forecasts being the true
+plan values, as in ERASE_FLOOD. Side tape 90%: Kraft sum
+≤ Σ_N 2^−(L+1) ≤ 1 independently of the path. The count looks
+unnecessary (with an infinite random tape the events (consumed
+prefix, path) are disjoint), but it is harmless. (2), (3) and the
+transfer arithmetic 88%; the entropy telescope was only skimmed.
+
+Remarks:
+
+1. `check_late_flood.py` uses a fixed probe order, a non-adaptive
+   helper set, exact-slot helpers and an empirical π; it does not
+   exercise adaptive order, adaptive tapes or the count field.
+2. LATE_FLOOD: since d ≤ s, a non-fast pass with d ≥ 2^31 r needs
+   q > 2^31. So the conclusion is contradictory (hence
+   informative) only for c ≤ 2^62 and merely consistent
+   asymptotically; the same observation re-derives O(nHc²) and
+   nothing better.
+3. POSTERIOR_FLOOD: Ω(n·2^q) winners fits under V ≤ 4Hn because
+   2^q ≪ H, so the necessary condition is not contradictory by
+   counting alone.
+
+The reviewer found neither a contradiction in the necessary
+conditions nor an example satisfying them. The unconditional
+bound is unchanged.
