@@ -1957,3 +1957,8 @@ open LinearMatroid
 #print axioms LinearMatroid.UniformWindow.roundPair
 #print axioms LinearMatroid.UniformWindow.minorRank
 #print axioms LinearMatroid.UniformWindow.markovBase
+#print axioms LinearMatroid.WindowSweep.persists
+#print axioms LinearMatroid.WindowSweep.adjacent
+#print axioms LinearMatroid.WindowSweep.budget
+#print axioms LinearMatroid.WindowSweep.tangent
+#print axioms LinearMatroid.WindowSweep.law_gap

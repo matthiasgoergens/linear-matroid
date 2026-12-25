@@ -746,3 +746,11 @@ SHUFFLE_BARRIER padding. Even an exact match of true and unshifted
 synthetic membership marginals can be arranged. I would look for
 sparsity of the internal degrees at the actual closing times, since
 global lower bounds on degrees may count only later outsiders.
+
+WINDOW_SWEEP.md now charges the sum of cubes of all comparable
+threshold probabilities, regardless of shifts or degrees. Bubble
+the label farthest from a synthetic cutoff to its correct end at
+each step. Even if the real key law is arbitrary given its basis,
+matching the whole synthetic basis law forces an information gain
+from comparing frequent partners. Matching only the marginals leaves
+an extra optimal transport cost Δ in the inequality.

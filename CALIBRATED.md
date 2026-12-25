@@ -1,5 +1,10 @@
 # A random reference basis with exactly the right marginals
 
+[The cutoff sweep](WINDOW_SWEEP.md) charges every known comparison
+simultaneously, with arbitrary offsets. It gives a lower bound on
+information learned about the real basis using the cost of coupling
+its full law to independent uniforms.
+
 [Uniform random prefixes](UNIFORM_WINDOW.md) can hide an arbitrary
 optimisation instance. Even with exactly calibrated zero shifts,
 the synthetic partner laws on all shallow minors can be exponentially
