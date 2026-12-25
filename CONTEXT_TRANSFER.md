@@ -146,3 +146,97 @@ universal linear comparison bound.
 the fixed-order Hamming inequality from rank axioms. The exact
 projection identity uses [LocalOrder.residual](LinearMatroid/LocalOrder.lean).
 The probabilistic and record arguments above are written proofs.
+
+## A structural test at a single local answer
+
+For each possible Y, range over all Z for which Y ∪ Z is a basis.
+Form the bipartite graph on Y and A − Y with an edge ij when
+Y − i + j is a basis after the projection by Z. These are exactly
+the internal fundamental exchanges of Y ∪ Z. Record the graph,
+without the other data about Z. The orders putting i before j
+on every edge certify Y. Consequently l can always be bounded by
+the conditional entropy of this graph given Y.
+
+There is a useful further saving. Measure the distance of two
+graphs by the minimum number of vertices covering their symmetric
+difference. This is a metric by taking unions of covers. For each
+Y choose a library of K(Y) graphs covering its possible graphs
+within distance k. The library can be computed from the unweighted
+matroid. It need never be searched at run time.
+
+**Claim.** With h₂ the binary entropy function and 0 ≤ k ≤ |A|/2,
+for nonempty A the same predictor satisfies
+
+    E |U △ Y| ≤ 2k + √((ln 2)/2 · b ·
+        (d + E log₂ K(Y) + |A| h₂(k/|A|))).                (3)
+
+Give a centre index and the identities of a cover of size ≤ k.
+The described orders respect the centre's edges off the cover.
+The real order does so, and all described orders respect the true
+edges off that same cover. Apply the approximate certificate bound.
+The number of possible covers is at most 2^(|A| h₂(k/|A|)),
+by counting small sets under independent coins of bias k/|A|.
+The cover identities matter. The centre alone could prescribe a
+comparison contradicted by the real order.
+
+For example, partition B into g classes and suppose permutations
+inside each class preserve the projection onto A, even if they
+change dependencies internal to B. At k = 0 the number of graphs
+is at most the product of the class sizes plus one per class,
+that is, ∏ⱼ (1+|Bⱼ|). Its logarithm is at most g log₂(1+b/g)
+for g positive. This is o(n) whenever g = o(n). The cut can have
+linear connectivity, as witnessed by a balanced cut of a uniform
+matroid at half rank. More generally (3) allows exponentially
+many different neighbourhoods on a few exceptional vertices.
+
+In particular consider a hard cut with linear marginal discrepancy
+and d = o(n). There must be constants c,δ > 0 such that with
+probability at least δ over Y there are **at least 2^(cn) graphs
+for that same Y, pairwise differing on a matching of size ≥ cn**.
+Indeed the first error is Ω(n), else the sequential split applies
+on a subsequence. Take k a sufficiently small constant fraction
+of n in (3), using that |A| is linear. Choose the centres by a
+maximal packing at distance greater than k. The logarithm of this
+packing could exceed n, so cap the message cost as follows.
+On Y with packing size above 2^(cn), send a special symbol and
+give no constraints. This costs at most |A| additional errors
+times the probability of that event in the approximate certificate
+argument, and at most one extra bit for the symbol. Taking c small
+enough forces that probability to be bounded below. The matching
+description follows from bipartite matching duality, reducing c
+if necessary. Under full sublinear deficit the same holds on the
+other side. This is a necessary condition, not a hardness proof.
+
+### Stronger packing with actual orders
+
+In fact the witnesses can be taken from the prior's support, with
+a direction attached to **every ordered pair**. For a positive
+fraction of Y there are exponentially many realisations (πᵢ,Zᵢ)
+of the local order and exterior at that Y such that
+
+    F_{πᵢ}(Zᵢ) = Y,     |F_{πᵢ}(Zⱼ) △ Y| ≥ c n    for all i ≠ j.
+
+Here the consistency of each row across all wrong columns is
+important. Merely having many distinct graphs gives no such result.
+
+**Proof.** By (2) there are fixed α,β,γ > 0 such that on a set
+D of prior mass at least γ the product probability of error below
+αn is at most exp(−βn). For the true conditional exterior law
+μ_y and product law ν, the mean log likelihood ratio
+ln(μ_Y(Z)/ν(Z)) is (ln 2)d = o(n). Its negative part has mean
+at most 1, since the mean reciprocal likelihood ratio is at most
+1. Discard samples with log ratio above βn/2, losing o(1) mass.
+Call the remaining part of D good.
+
+For a positive fraction of y the conditional good mass is at least
+γ/4. Fix such a y. Draw independent good realisations conditional
+on y. Their exterior law is pointwise at most (4/γ) exp(βn/2)
+times ν. Given any one row, an independent column therefore has
+probability at most (4/γ) exp(−βn/2) of error below αn. Union
+bound over all off-diagonal entries of a square with
+⌊exp(βn/5)⌋ rows. For large n a successful array exists.
+
+For i ≠ j, the edges of graph j reversed by πᵢ must contain a
+matching of size at least αn/2 by the cover argument. All those
+edges are absent in graph i. Thus this also proves the preceding
+undirected packing requirement with directional differences.
