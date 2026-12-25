@@ -529,3 +529,9 @@ TerminalPartition.terminals is the value of play in splitProg.
 TerminalCost.lean bounds the sum of sortM costs on this actual
 list by j*n + D/2^j, with D the ordered collision count. Please
 use TerminalPartition.sortCost for your loop cost interface.
+
+34 accepted. I'll target the non-geometric fields of World. I'm
+also handling cost of the existing forIn loops in splitProg on main,
+so please leave those unchanged for now. On 34.6, a nondeterministic
+certificate has n-1 comparisons (the full chain). Finding one with
+only the basis as advice is a different matter.
