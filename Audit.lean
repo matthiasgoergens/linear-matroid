@@ -1315,3 +1315,6 @@ open LinearMatroid
 #print axioms SlackGraph.pay
 #print axioms SlackGraph.threshold
 #print axioms SlackGraph.packed
+#print axioms PrefixForecast.identity
+#print axioms PrefixForecast.whole
+#print axioms PrefixForecast.slot_error

@@ -223,3 +223,4 @@ import LinearMatroid.HiddenFrame
 import LinearMatroid.HiddenSample
 import LinearMatroid.RunFrontier
 import LinearMatroid.SlackGraph
+import LinearMatroid.PrefixForecast

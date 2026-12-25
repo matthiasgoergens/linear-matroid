@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Predicting positions among pivots](PREFIX_FORECAST.md).** An online
+rank forecast pays for sorting pivots and locating every label. Small
+independent rounding deficit and small prefix excess allow a growing
+number of balanced slices in linear expected comparisons.
+
 **[Pairing before seeing weights](SLACK_GRAPH.md).** One weighted graph
 respects every rank slack in both directions. Its mass is at least
 the expected rank deficit of independent rounding. This yields

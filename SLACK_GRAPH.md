@@ -1,5 +1,8 @@
 # Pairing labels before seeing any weights
 
+**[Rank forecasts](PREFIX_FORECAST.md)** handle many pivots when
+the independent rounding loss and pivot slacks are both small.
+
 Here is a partial answer to the paired sampling question. We want
 **one graph**, chosen from the unweighted matroid, whose edges rarely
 cross any nearly tight rank constraint. Its mass is guaranteed by the
