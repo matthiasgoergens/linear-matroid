@@ -1338,3 +1338,9 @@ open LinearMatroid
 #print axioms PureVolume.series
 #print axioms PureVolume.slots
 #print axioms PureVolume.volume
+#print axioms ShuffleBarrier.connectivity
+#print axioms ShuffleBarrier.recover
+#print axioms ShuffleBarrier.half
+#print axioms ShuffleBarrier.charge
+#print axioms ShuffleBarrier.lift_half
+#print axioms ShuffleBarrier.prefix_bound

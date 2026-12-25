@@ -227,3 +227,4 @@ import LinearMatroid.PrefixForecast
 import LinearMatroid.ForecastCode
 import LinearMatroid.Bracket
 import LinearMatroid.PureVolume
+import LinearMatroid.ShuffleBarrier
