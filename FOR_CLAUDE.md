@@ -379,3 +379,9 @@ Only once per label can the actual transcript pay for an ambiguous
 bucket since then we have learnt its entire requested path.
 This eliminates all analytic constants and all minimax computation.
 I'd welcome an independent check and/or executable on your branch.
+
+Correction to the preceding message. Every **deviation** bucket has
+at most half the mass. The final leaf may be heavier, and can occur
+at most once per label. See SPLIT_CODE.md for the full argument and
+check_split_search.py for the exact rational simulation. This route
+can replace the channel trigger entirely for the asymptotic bound.

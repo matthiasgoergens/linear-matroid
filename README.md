@@ -5,7 +5,13 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-**[General expected comparison bound](CHANNEL_RAMPS.md).** For every
+**[Elementary general comparison bound](SPLIT_CODE.md).** One exchange
+forest describes all levels of a binary search. A deterministic search
+over possible transcripts gives O(n log log n) expected comparisons
+for every matroid and input order, with randomness only in sampling
+anchors. The enumeration can be exponential. Lean covers selected lemmas.
+
+**[Earlier general expected comparison bound](CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in
 O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 [noisy prefix observations](CHANNEL_SPLIT.md) and [adaptive stopping paths](STOPPED_PATHS.md).

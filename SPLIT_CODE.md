@@ -1,0 +1,190 @@
+# One forest for every split
+
+**Theorem.** On every finite matroid and every fixed weight order an
+always correct algorithm finds a minimum basis in expected
+O(n log₂(2 + log₂ n)) weight comparisons. Only the choice of a
+sample is random. Break ties by public ID throughout.
+
+This gives an elementary alternative to [the channel argument](CHANNEL_RAMPS.md).
+All matroid operations and computation on hypothetical orders are
+free here. The solver can enumerate exponentially many objects.
+
+Think of binary searches for the positions of all labels among
+sorted anchors. Stop searching each label when its matroid component
+becomes small. A single forest describes which labels stay together
+at every resolution. Each edge needs just its time of separation.
+We can then buy many consecutive answers in one interval search.
+Even if we overshoot a stopping point, we pay for that uncertainty
+at most once per label.
+
+## The client
+
+Take n ≥ 2, L = ⌈log₂(n+1)⌉, k = ⌊n/L⌋, H = ⌈log₂(k+1)⌉.
+Sort k distinct anchors. Write R(x) for the number of anchors at
+or before x, an H-bit word, most significant bit first. Testing
+R(x) ≥ j costs at most one comparison with anchor j (one-based),
+including trivial cases outside the range. Testing interval membership
+and identifying the side of a miss costs at most two.
+
+Start with the whole matroid. At depth d split the current minor
+into connected components using only the matroid. Process them in
+order of minimum ID.
+
+* At d = H or component size ≤ H, put the component aside.
+* Otherwise request bit d (zero-based) for each member in ID order.
+  Recurse at depth d+1 on the restriction to the zero side, then
+  on the contraction of the zero side, ignoring empty sides.
+
+Every current set shares its first d bits. The zero side precedes
+the one side, so greedy factors through these two minors.
+Components are direct summands. After finishing all requests, sort
+each set put aside and run greedy in its minor. Their union is the
+answer. Postponing sorts keeps requests deterministic given earlier
+answers and public information.
+
+## Counting transcripts
+
+Fix even a badly chosen sorted sample. The transcript T is the list
+of requested bits, equivalently one stopped prefix per label. We
+claim there are at most 2^B choices, where
+
+    B = 5n + n ⌈log₂(H+1)⌉.
+
+Here is a description given the true order. The solver never receives
+it. Let G be the greedy basis. Join x in G to y outside G whenever
+replacing x by y gives a basis. Every such x precedes y. Use the
+increasing potential
+
+    q(x) = n · (the H bits of R(x) read in base four) + position(x),
+
+with positions starting at zero. Take the lexicographically first
+minimum spanning forest F for costs q(y)−q(x), with public edge order.
+
+Send G as a bit vector and degrees in F in unary with delimiters.
+This costs at most 4n bits including padding. The decoder takes the
+first spanning forest with these degrees in the graph determined
+by G. Indeed the cost is the sum of degree times q outside G minus
+the corresponding sum inside G. Every forest with those degrees
+ties. See [exchange forests](CONTACT_FOREST.md).
+
+For every d, all edges internal to a d-bit prefix are cheaper than
+all edges between different d-bit prefixes. With t = H−d, the suffix
+contributes at most A = n(4^t−1)/3. Internal gaps are at most A+n−1.
+Crossing gaps are at least n·4^t−A+1 since the rank term increases.
+The strict inequality holds even at t = 0. Thus F restricted to each
+prefix spans exactly the components there. Otherwise an internal
+edge connecting two forest pieces would have a path in F containing
+a costlier crossing edge, contradicting minimality by exchange.
+
+Why do these induced graphs describe the actual minors? At a cut
+with earlier part U and later part V, G∩U spans U. On U a swap
+preserves its basis exactly when it preserves G, since every basis
+of U has the same closure and extends by G∩V. On V this is the
+definition of contraction using G∩U. Direct sums simply separate
+the graph. The fundamental exchange graph for any basis gives
+the matroid components. Indeed its edges lie on fundamental circuits,
+and each graph component is spanned by its own basis labels, so the
+ranks sum to the full rank. Inductively the client at depth d sees
+whole components of the prefix graphs. Different parent components
+cannot reconnect under further restriction. Stopping a whole
+component early has no effect on its siblings.
+
+For each forest edge send the common prefix length in 0,…,H.
+At depth d keep edges of length ≥ d. Within each queried component
+send the next bit of the smallest ID. Propagate it along the tree,
+flipping exactly on edges of length d. This recovers both sides
+and hence all subsequent calls. There are at most n/(H+1) queried
+components per depth, so n root bits suffice even counting unary
+cuts. Pad each field to its budget. This proves the claim.
+
+## Turning the count into comparisons
+
+The next argument works for any deterministic client requesting
+successive bits of the labels' words. Keep one unit of weight per
+distinct feasible transcript. For example, enumerate hypothetical
+orders consistent with the sorted anchors, run the client on each,
+and deduplicate. Alternatively decode B-bit strings and replay the
+client, discarding malformed traces. Feasibility of prefix bounds
+just requires consistency of order inequalities with the anchors.
+Neither method consults any further actual weights.
+
+Cache a prefix per label, initially empty. Give the client only the
+requested bit, dropping transcripts inconsistent with public answers.
+If the cache suffices this is free. Otherwise the client has reached
+the end of the cached prefix v for x. All surviving transcripts now
+prescribe a strictly longer prefix for x extending v.
+
+From v walk to depth H, at each node following the heavier child
+among candidates whose prescribed prefix for x **strictly continues**
+from this node. Break ties publicly, even when both masses vanish.
+Partition extensions of v into the sibling subtrees left behind
+(one per possible first deviation) and the final leaf. These ≤ H+1
+buckets are intervals when sorted by value.
+
+Distribute each candidate's weight uniformly among the buckets
+intersecting its prescribed prefix cylinder. A prescribed prefix
+off the path forces one bucket. A stop on the path permits the
+remaining buckets from there through the leaf.
+
+Every **deviation** bucket has at most half the total weight W.
+Among candidates strictly continuing at its branch at most half
+by weight take that deviation. Candidates stopping on the path
+at or above that branch contribute at most half their weight each,
+since they have at least two choices. All other contributions vanish.
+The final leaf may be heavier.
+
+Locate the actual bucket by testing a weighted median bucket, then
+recursing on the appropriate side on a miss. Each miss at least
+halves the remaining mass. Retain only the shares allocated to the
+bucket found, of total weight V. Cache its defining prefix through
+the deviation bit inclusive, or the entire word for the leaf.
+The true transcript always has positive weight, so zero-mass
+intervals can be skipped. Rational arithmetic suffices.
+
+If the true transcript ever splits its weight among multiple buckets,
+its prescribed prefix ends on the path at or before the branch
+found (or before the final leaf). The cache now answers **every**
+remaining request for x. Consequently the true transcript still has
+weight at least (H+1)^(-n) at the end. Each such loss is paid only
+once per label, regardless of how many times others are queried.
+
+The sum of log₂(W/V) over searches is at most B+n log₂(H+1) by
+telescoping, including any free filtering. It bounds both the total
+number of median misses and the number of deviation outcomes.
+There are at most n final-leaf outcomes. Including the successful
+test in each search gives at most
+
+    4(B+n log₂(H+1)) + 2n
+
+comparisons for the whole transcript on **every** input and sample.
+
+## Paying for the terminal sorts
+
+Choose the anchors uniformly without replacement. Sorting them costs
+O(k log₂(k+1)) = O(n). For any fixed x, a label j positions away
+has the same R only if the j positions after the earlier label up
+to and including the later one avoid the sample. This has probability
+at most (1−k/n)^j. Thus the expected size of x's cell is at most
+1+2n/k. Its terminal set has size at most H plus its cell size.
+Merge sort charges at most ⌈log₂ s⌉ per label in a set of size s
+on average. By concavity of log the expected total is at most
+
+    n (1 + log₂(H + 1 + 2n/k)) = O(n log₂(2L)).
+
+No independence between the stopping decision and cell size is used.
+
+## What remains
+
+The split times alone have a budget of n⌈log₂(H+1)⌉ bits. The
+simulator also allows a factor H+1 of ambiguity per label. Improving
+just the terminal sorts would leave both losses. A natural next
+test is to encode only those separations that still matter to a
+large child, allowing several small pieces to finish together.
+
+[Lean](LinearMatroid/SplitCode.lean) checks the suffix bound, gap
+inequality, propagation, half-mass arithmetic and multiplicative
+accounting step. [Degree decoding](LinearMatroid/ContactForest.lean)
+is separate. The full theorem above is a written proof.
+[Decoder tests](check_split_code.py) compare against direct minor
+computations. [Search tests](check_split_search.py) exercise the
+simulator separately with exact rational weights.

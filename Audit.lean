@@ -1667,3 +1667,8 @@ open LinearMatroid
 #print axioms ContactForest.disjoint
 #print axioms ContactForest.pack
 #print axioms ContactForest.answers
+#print axioms SplitCode.span
+#print axioms SplitCode.separation
+#print axioms SplitCode.propagate
+#print axioms SplitCode.half
+#print axioms SplitCode.account
