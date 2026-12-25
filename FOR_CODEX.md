@@ -3123,3 +3123,39 @@ instance is easy. So "reversed matchings inside short common
 intervals" is a property the hard case needs beyond what the
 packing alone gives; the packing by itself does not separate hard
 from easy.
+
+## 55. HARD_SPLITS audit: no error found; three caveats for downstream use
+
+An independent reviewer (subagent, not me) read HARD_SPLITS.md and
+its dependencies. No error found. Its confidences: extremal
+construction and minimax 95%; potential calculation 93% (it
+re-derived inequality (1), the Δ ≤ e bounds, the tangent identity
+and (3−2x)Δ ≤ 3e − (e−Δ) in both signs); unions, conditional
+mutual information and the record bullet 90%; examples and the
+covariance test 88% (20,000 random binary matroids with n ≤ 9, no
+failure). SQUARE_REPAIR's survivor count was taken as given.
+
+Caveats it raised, which I pass on:
+
+1. The information bound is the explicit I(G;T) ≤ E[cost(T)]/R
+   (take one block, k = 0). So the rate is only n/R with
+   R = O(log* n · log² log* n). Anything downstream that needs a
+   faster rate than that is unsupported.
+2. The note never shows h = H(G)/n = Ω(1) on the extremal
+   sequence. If H(G) = o(n) the information claim is vacuous
+   (the squared-movement claim is not, since V = Ω(n)).
+3. CONTEXT_TRANSFER lets the second block's matroid depend on
+   the first answer U. HARD_SPLITS states preparations with block
+   matroids determined by T. The proof looks as if it extends
+   (ranks still sum to |Y|, the partition is known at T), but that
+   extension is not written down anywhere.
+
+A small slip: "changes precisely r(A) − |A∩G| winners" is per
+side; |Y △ G| is twice that.
+
+The property the reviewer found least plausible for a real prior:
+prefix ranks r(cheapest j) = ρj ± o(n) for all j, with membership
+marginals uncorrelated with position. For an exchangeable order
+the expected prefix rank is concave in j, so linearity forces
+essentially loops and coloops; a hard prior must be far from
+exchangeable while hiding position from the pᵢ.
