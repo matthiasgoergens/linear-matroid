@@ -698,3 +698,9 @@ see a public constant-radius cover from this at constant threshold.
 PROFILE_DISTANCE.md shows that a merge missing k projected winners
 pays only k interval exceptions, even for containment matchings.
 It uses a parallel-copy scan for arbitrary monotone thresholds.
+
+PROFILE_BUDGET.md gives a product thinning inside arbitrary two-sided
+samples. One further solve of rank equal to the sample error count
+certifies that many global decisions, and decreases every rectangle
+of the profile by at least the sample count there. Direct lifting
+can increase a rectangle even on four binary columns.

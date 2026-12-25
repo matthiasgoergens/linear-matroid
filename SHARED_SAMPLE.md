@@ -1,5 +1,10 @@
 # One sorted sample tests exponentially many predictions
 
+[Two-sided samples](PROFILE_BUDGET.md) contain an independent
+thinning of the original error intervals, possibly stretched.
+Completing the sample on one side pays its entire rank rectangle
+count out of the decrease in the original count.
+
 Let G be the minimum basis in a fixed strict order on n labels. Write
 d(B,G) = |B − G| for the number of mistakes of a proposed basis B.
 One random sample suffices to test every candidate on a list, even
