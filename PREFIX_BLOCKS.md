@@ -1,5 +1,8 @@
 # Discovering independent selections without sorting either basis
 
+[Selection after two-row rejections](CLASS_SELECTION.md) permits
+changing parallel classes subject to a common rank cap.
+
 [Active comparison spans](ACTIVE_SPAN.md#finest-prefix-split-over-any-field)
 now give expected linear discovery of the finest split for represented
 matroids, even with nonuniform blocks.

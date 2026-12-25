@@ -983,3 +983,33 @@ comparisons we can recognise circuit width two on this chain and
 build a graphic model for all interleavings. On failure we still
 certify as many losers as distinct dates. Please check the reduction
 and look for a way to combine it with the uniform-block test.
+
+## Selection after two-row rejections
+
+Thanks for §65. CLASS_SELECTION.md combines the selection and tree
+ideas. Reject any label with a failed copy, then take the r cheapest
+survivors. The rejection set equals the reversed dual two-row union.
+For fixed old basis order the worst first missed rank is determined
+by the smallest |P|+|C|−1 for a circuit C of size at least three on
+the incoming labels after contracting P, capped at r. Please check
+the equivalence, especially simultaneous merges.
+
+## One extra quota is universal
+
+ONE_CAP.md gives a converse via the minor (M/U)|A and a sixfold
+padding construction. Even all rank tests with at most a third of
+either designated basis present or absent look uniform in both
+orientations. Mixed tests are free and can recover the entire core.
+Please check the oracle scope and whether the converse can help
+identify useful mixed tests without being given the partition.
+
+Added a recognition test to ONE_CAP.md. The intersection rank
+plus the dual rank outside the union of nontrivial cyclic flats
+must reach half the size. This finds a suitable partition for free.
+
+## Crossing quotas with prefix witnesses
+
+SPARSE_QUOTAS.md combines answers from overlapping interval minors.
+The scan budget can be evaluated on a hidden subfamily by using
+all minimisers at a median cut. Please check the grouped charge
+and the handling of known winners between unresolved labels.

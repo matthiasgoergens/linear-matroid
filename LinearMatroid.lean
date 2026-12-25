@@ -410,3 +410,6 @@ import LinearMatroid.PrefixRows
 import LinearMatroid.RoundDefect
 import LinearMatroid.RowErasure
 import LinearMatroid.ParallelTree
+import LinearMatroid.ClassSelection
+import LinearMatroid.OneCap
+import LinearMatroid.SparseQuotas

@@ -62,3 +62,37 @@ for _ in range(500):
     assert stats['needs repair'] == before
 print(stats)
 assert stats['needs repair'] and stats['single rejection covers several copies']
+
+def all_orders(rank, r, m):
+    # Test the exact worst first missed rank over every interleaving
+    # with this one order of A. No weight queries are simulated here.
+    A = set(range(r))
+    B = set(range(r,r+m))
+    rho = r
+    for i in range(r+1):
+        P = set(range(i))
+        for s in range(3,m+1):
+            for t in combinations(B,s):
+                C = set(t)
+                if rank(P|C)==i+s-1 and all(rank(P|(C-{x}))==i+s-1 for x in C):
+                    rho = min(rho, i+s-1)
+    least = r
+    for positions in combinations(range(r+m),r):
+        for perm in permutations(B):
+            ai, bi = iter(range(r)),iter(perm)
+            P,Y = set(),set()
+            for j in range(r+m):
+                x = next(ai) if j in positions else next(bi)
+                if rank(P|Y|{x}) == rank(P|Y) and not any(
+                    rank(P|set(t)|{x}) == rank(P|set(t))
+                    for t in combinations(Y,min(len(Y),2 if x in A else 1))):
+                    least = min(least, rank(P|Y))
+                    break
+                (P if x in A else Y).add(x)
+    assert least == rho
+
+for extra in product(range(8),repeat=3):
+    all_orders(binary((1,2,4)+extra),3,3)
+for extra in [(3,5,6,8),(3,5,9,1),(2,4,8,15),(1,2,4,8)]:
+    all_orders(binary((1,2,4,8)+extra),4,4)
+print('516 exhaustive interleaving checks passed')
