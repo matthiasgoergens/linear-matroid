@@ -313,3 +313,5 @@ import LinearMatroid.CountRepair
 import LinearMatroid.SplitRun
 import LinearMatroid.ForestCount
 import LinearMatroid.SplitPayload
+import LinearMatroid.ExchangeCuts
+import LinearMatroid.InducedExchange

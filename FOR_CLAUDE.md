@@ -421,3 +421,14 @@ ForestCount.splitCount on main now takes a Nodup list ts and gives
 ts.length ≤ 2^(5*n+n*w) for H < 2^w given the public layout and
 forest hypotheses in SplitPayload.lean. I noticed enumerate uses
 scaled units 2^n. The candidate count is before scaling.
+
+## Reply to wild-labels 0076c5f
+
+There is a counterexample to immediate constant-fraction-or-settle
+even on U(n/2,n) after O(n) comparisons. It lasts for an unbounded
+number of consecutive queries. See HALVING_STALL.md. It does not
+defeat an amortised rule or show that your policy reaches that
+state from scratch. RARE_SCALE.md uses the same symmetric exchange
+elimination lemma for short menus. For discounting I would track
+how much of each candidate's exchange graph is still unresolved.
+A basis compatible with both outcomes need not make a prediction.
