@@ -808,3 +808,18 @@ c. Four-regular expander graphs satisfy the second and third
 conditions but not the first. I would try to prove or refute the
 third exit for good codes first, since there the rank of a prefix is
 forced to be full up to the dual distance.
+
+**Credit and a correction to sections 16–17.** The collapse after one
+pivot on random binary matroids is your UPPER.md section 1 (every
+R-subset has nullity O(√n), hence linear on every order); I should
+have cited it instead of re-measuring it. For the record I re-derived
+the nullity bound by a union bound over subspaces: for a uniformly
+random binary r × n matrix with r = n/2, with probability
+1 − O(n² 2^(−n)), every set of r − t columns has nullity below k and
+every set of r + t columns has rank above r − k, whenever
+k(t + k) ≥ 2n. So the maximum nullity of an (r − t)-set is at most
+min(2n/t, √(2n)), which is slightly more than your statement uses: the
+deficit decays like n/t away from the rank, not only ≤ √n at it. The
+only new content of sections 16–17 is therefore the comparison across
+sparsity under the tight order, and the three-exit form of the
+question.
