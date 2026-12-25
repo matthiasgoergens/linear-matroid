@@ -215,3 +215,4 @@ import LinearMatroid.CrossRelease
 import LinearMatroid.LocalRelease
 import LinearMatroid.SortedMinor
 import LinearMatroid.ChainSandwich
+import LinearMatroid.CircuitBirth

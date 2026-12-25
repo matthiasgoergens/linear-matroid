@@ -1264,3 +1264,10 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainSandwich.sandwich
 #print axioms LinearMatroid.ChainSandwich.uncertainty
 #print axioms LinearMatroid.ChainSandwich.volume
+#print axioms LinearMatroid.CircuitBirth.rotate
+#print axioms LinearMatroid.CircuitBirth.prune
+#print axioms LinearMatroid.CircuitBirth.split
+#print axioms LinearMatroid.CircuitBirth.birth
+#print axioms LinearMatroid.CircuitBirth.drop
+#print axioms LinearMatroid.CircuitBirth.batchLoss
+#print axioms LinearMatroid.CircuitBirth.partners
