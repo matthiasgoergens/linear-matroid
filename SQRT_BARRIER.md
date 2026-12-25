@@ -25,7 +25,8 @@ a Las Vegas expectation on every input. Write L = 1 + log₂ n.
 * Section 4 rewrites the entropy bill as a slack bill and shows it is
   O(n) for exchangeable priors. Section 5 lists two natural-looking
   tight examples that turn out not to be tight, and one conjecture
-  that is false.
+  that is false. Section 6 says what the slack counts and what a
+  prior with superlinear total slack would have to look like.
 
 ## 1. Harvesting every level inside the induction (superseded)
 
@@ -233,13 +234,81 @@ unit at every scale.
   resolve, and 2/log t errors per bit to ignore. The path lemma makes
   this unnecessary.
 
-## 6. What I would do next
+## 6. What the slack counts, and what a tight prior must look like
+
+This continues section 4. The target is the total slack ∑ s over the
+tree, since the split entropy of all failing nodes is O(∑ s).
+
+**Deficiency identity.** (Derived.) At a node condition on the history
+and let σ′ be an independent order from the same conditional law, with
+lower half A′. Write G(σ|A′) for the greedy basis of A′ in the node
+minor under the true order σ. Then
+
+    s = E [rank(A′) − |G ∩ A′|] = E |G(σ|A′) ∖ G|.
+
+The first equality is the exchangeability of σ and σ′. The second
+holds because G ∩ A′ is contained in G(σ|A′). So the slack counts the
+labels of a resampled lower half that lose in the node but would win
+if the other resampled half were deleted.
+
+**Separation happens once.** (Derived for a fixed partner, sketch in
+general.) For fixed order of the others, a label i wins iff it
+precedes its threshold element κ(i), the last element of the earliest
+prefix of the others that spans i. Given the buckets at depth j, the
+bucket of κ(i) is structural. Label i is undecided exactly while that
+bucket is its own. When κ(i) is a fixed partner, as for parallel
+pairs with a symmetric conditional law, the own-bit covariance at a
+node equals a quarter of the conditional probability that the two
+separate there. It sums to at most 1/4 per label over the whole tree.
+
+**Bias cancels inside a block.** (Sketch.) While i and κ(i) are
+undecided they have the same position bits. If i ends below κ(i)
+then κ(i) loses. A prior that makes i more likely to end below κ(i)
+when their common path is low raises the covariance of i and lowers
+that of κ(i) by the same amount. The majority pair of section 5 is
+the extreme case. So drift of win probabilities along shared bits
+does not create slack. Slack needs the winner **count** of a half to
+respond to the split.
+
+**The tight shape is a density walk.** (Derived as a consistency
+check, not as an existence proof.) When the mask law is symmetric
+under complement, s = E λ(A)/2 for the connectivity λ of the cut in
+the node minor. A node with slack θm passes winner density ρ + 2θ to
+its lower half and ρ − 2θ to its upper half. With θ ≈ 1/√L the
+density performs a walk of step 2θ and saturates after about L levels,
+using exactly the available variance. Nothing in the rank budget
+forbids this. Hence a counterexample to ∑ s = O(n) must be
+
+> a matroid and a prior in which, for Ω(L) levels, each node is nearly
+> a direct sum of its two halves with coupling λ ≈ m/√L, for
+> 2^(m/√L) different balanced cuts of that node.
+
+Two families that cannot do it. (Derived.)
+
+* Exchangeable orders of fixed units. Coupling inside a node of
+  relative size 2^(−j) decays like 2^(−j), as in section 4.
+* Generic subspaces, one of dimension q per packet, in a common space.
+  Coupling at a node is the rank deficit. The lower child is then free
+  and only the all-upper path stays nontrivial, as for uniform
+  matroids. The total slack is O(n).
+
+A fixed structural hierarchy with one fair flip per node does have the
+right couplings but only n bits of order entropy, so it is solved by
+sorting. The open case needs many admissible cuts per node **and**
+couplings that survive contraction of everything earlier. I do not
+know whether that is possible. A proof that it is not would give
+∑ s = O(n) and, through the transfer theorem, O(n log log n).
+
+## 7. What I would do next
 
 1. Check section 3 against the actual constants in RANDOM_EPOCH and
    GROWING_BALLS. If it holds, state the local hypothesis with the
    redundancy profile and rerun the Hölder step.
 2. Try the relaxed slack hypothesis s ≤ cP/(j+1)⁴ for growing blocks
    with the inside/outside split. This would dispose of packets.
-3. Decide the boxed question about parity-like masks. A first test is
-   whether a lower half can be parity-like at two consecutive levels
-   for one matroid, using the slack identity of section 4.
+3. Decide the two boxed questions. They are the same obstruction seen
+   from the mask (section 3) and from the matroid (section 6). The
+   cleanest target is ∑ s = O(n) over the split tree for every prior.
+   A first test is a search over small binary matroids for a node
+   with many balanced cuts of small positive connectivity whose two
+   child minors again have such cuts.
