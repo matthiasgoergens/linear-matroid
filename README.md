@@ -9,6 +9,8 @@ This is a research record, not a claim to have settled the literature.
 gives O(n (1 + log* n)²) expected comparisons on every order. Closing
 components as outsiders arrive leaves logarithmic-size prediction
 problems. A forest degree code hides which labels went together.
+[Binary tree shapes](PRICE_CHAIN.md#2-the-rank-bill-is-linear-even-for-adaptive-retention)
+make prediction deterministic. The exact repair still uses randomness.
 The same construction transfers expected linear bounds through
 excluded direct sums without a line-length assumption. Lean
 verification is partial.

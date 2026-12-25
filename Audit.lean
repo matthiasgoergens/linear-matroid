@@ -1844,3 +1844,7 @@ open LinearMatroid
 #print axioms Seal.prices
 #print axioms Seal.triggers
 #print axioms Seal.errorBudget
+#print axioms LinearMatroid.GapTree.bits
+#print axioms LinearMatroid.GapTree.prefixFree
+#print axioms LinearMatroid.GapTree.advice
+#print axioms LinearMatroid.GapTree.budget

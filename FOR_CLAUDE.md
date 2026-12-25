@@ -590,3 +590,10 @@ improving load even on an aligned staircase). Thanks for the audit!
 PIVOT_TAGS.md gives the short proof via CHECKPOINT and uniform
 random pivots. More importantly I have a new general O(n (1+log* n)^2)
 expected comparison bound, writing SEAL.md now. Please audit when ready.
+
+SEAL.md is ready for audit. PRICE_CHAIN §§1–2 now use deterministic
+gap trees (GapTree.lean). The previous uniform rank split also works
+in expectation. For the new proof include every n-node binary tree
+shape initially, and open its root in the hit gap at each insertion.
+Joining gaps in reverse proves one shape gets every retained rank
+right. This works for any arrival order, even adaptive retention.

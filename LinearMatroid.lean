@@ -340,3 +340,4 @@ import LinearMatroid.PriceChain
 import LinearMatroid.CircuitPrices
 import LinearMatroid.PivotTags
 import LinearMatroid.Seal
+import LinearMatroid.GapTree

@@ -215,6 +215,6 @@ proof](PRICE_CHAIN.md#checks-and-formal-scope) and
 all orders of three six-element binary matroids and the Vámos
 matroid for k = 1, 2, 3. It tests the counts, the interval choices
 and rank formula, then runs the price searches and nominations
-900 times. In 761 runs the candidate basis differed from the
-true one. In 29 runs the minimum exception set was nonempty.
+900 times. In 755 runs the candidate basis differed from the
+true one. In 33 runs the minimum exception set was nonempty.
 Projection and restoration are checked by direct greedy scans.

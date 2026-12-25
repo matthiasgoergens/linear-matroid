@@ -13,7 +13,7 @@ This gives no efficient overall running time.
 The main step costs O(bn) comparisons. It produces disjoint ordinary
 minor problems of size at most ⌈log₂ n⌉ plus a small number of fixed
 decisions. Solving the problems exactly would give a prediction with
-O(n/b + n/log n) expected errors. We can instead predict recursively,
+O(n/b + n/log n) errors in the worst case. We can instead predict recursively,
 adding the errors across levels.
 
 The same construction gives a [transfer for excluded direct sums](#6-excluding-a-direct-sum)
@@ -112,7 +112,7 @@ to the letter used for a basis element. We need its intermediate
 edge guarantee. In O(bn) comparisons it produces a partial order P
 such that, at the true hidden partition, **all crossing edges are
 certified in their forward direction except those incident to a
-set Z of expected size at most 102n/b**. This uses (88n+2 log₂ L)/b
+set Z of size at most 21n/b**. This uses (7n+2 log₂ L)/b
 there. Only the endpoint inequalities for the edges of interest
 enter the proof.
 
@@ -128,7 +128,7 @@ triggers and sets Z minimising |Z| subject to the following tests.
 * Every crossing exchange at A with both endpoints outside Z is
   certified by P, insider before outsider.
 
-The hidden witness proves feasibility and the same expected bound
+The hidden witness proves feasibility and the same worst-case bound
 on the minimum |Z|. The choice need not be consistent with the
 true optimum. We never receive the true price vector.
 
@@ -161,16 +161,17 @@ m above 2^1024, and sort smaller instances directly. This large
 constant is only for a simple error budget. Let H = 1+log* n
 and keep b = 32768 H fixed throughout this prediction. There are
 at most H splitting levels by the power-tower definition of log*.
-Each level has total size at most n. Fresh coins give expected
-total cover cost in (1) at most 102n/32768.
+Each level has total size at most n. The deterministic gap tree
+in [the price search](PRICE_CHAIN.md) gives total cover cost
+in (1) at most 21n/32768. The older 102n/32768 budget also suffices.
 
 Charge the trigger term uniformly to each current label at rate
 1/(a+1). Down any path the successive a values more than halve
 until stopping. Hence the total trigger charge is at most 2n/1024.
-The combined expected misses are below n/96, even with the weaker
+The combined worst-case misses are below n/96, even with the weaker
 2|Z| bound. Comparisons cost O(nH²), including all terminal sorting.
 
-Apply [prediction and repair](PREDICT.md) on every recursive exact
+Only now do we need randomness. Apply [prediction and repair](PREDICT.md) on every recursive exact
 call, reversing the dual when necessary. That argument needs only
 rank-sized predictions and an expectation bound on each fixed order.
 The expected total size of its three children is at most 31/32
@@ -233,8 +234,8 @@ For thresholds 1, 2 and 3 it tries all forests of the indicated
 degrees, checks the decoded partition and every crossing price,
 then runs 960 searches. Candidate search uses just the publicly
 enumerated menu of plans, which is sufficient since it includes the
-true plan. In 778 searches the chosen basis differed from the true
-one. In 597 the prediction missed at least one winner. The checker
+true plan. In 774 searches the chosen basis differed from the true
+one. In 593 the prediction missed at least one winner. The checker
 verifies the loss bound with exact child solves by direct scans.
 These small thresholds exercise the mechanism, not the asymptotic
 choice of parameters.

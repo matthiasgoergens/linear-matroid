@@ -35,9 +35,9 @@ its price. See the [LP dual](PRICE_BANDS.md). No comparisons to
 numerical ranks are available.
 
 Given a public menu of L vectors including one satisfying (1),
-we can predict a basis H with
+we can deterministically predict a basis H with
 
-    E |G − H| ≤ εn
+    |G − H| ≤ εn
 
 using O((n + log₂ L)/ε) comparisons for any 0 < ε < 1.
 A menu of size exp(O(n)) on each minor and its dual therefore
@@ -47,10 +47,13 @@ It need not specify which labels win.
 
 ## 1. Insert only at forecast slots
 
-Process the labels in uniformly random arrival order. Maintain
-a certified sorted chain C, initially empty. A record consists
-of a price proposal and a hypothesis for the true ranks of **only
-the retained labels**. Start each proposal with mass 1/L.
+Process the labels in any public order. Maintain a certified sorted
+chain C, initially empty. Start one record for each price proposal
+and each ordered binary tree shape with n internal nodes. All start
+with unit mass. Initially the whole tree belongs to the one empty
+slot in C. During the algorithm the record assigns absolute ranks
+to retained labels and keeps one subtree per gap. Its number of
+internal nodes equals the number of unused ranks in that gap.
 
 At arrival x each record forecasts slot j equal to the number of
 retained ranks at most p(x). The true insertion slot i counts the
@@ -61,10 +64,11 @@ chain member. Set F = 2^b for a positive integer b.
   There are fewer than F marks. Binary search the marked slots to
   see if i is one of them. Testing equality and the direction of a
   miss needs at most two comparisons to chain neighbours.
-* On a hit insert x there. Split every record uniformly among the
-  possible integer ranks for x strictly between the hypothesised
-  neighbour ranks (use sentinels 0 and n+1). Discard records with
-  no possible rank.
+* On a hit insert x there. In each record expose the root of
+  the tree for slot i. Discard the record if this is a leaf.
+  Otherwise assign x the rank immediately after the ranks of the
+  left subtree within the gap. Replace the tree by its two subtrees,
+  left then right. The record keeps its mass.
 * On a miss leave x out. Multiply by F the mass of every record
   whose forecast is in the open interval between the two consecutive
   search marks containing i.
@@ -78,12 +82,12 @@ has mass at most total mass / F. Use exterior sentinels beyond
 both ends. Thus the total mass grows by at most a factor two per
 arrival, and we spend O(b) comparisons per arrival.
 
-Fix a true proposal and follow its unique branch with correct ranks.
-Let D count omitted labels with i = j at their arrival. Each such
-omission boosts that branch. If g is the number of rank choices
-on a true insertion, the branch mass gives
+Fix a true proposal. Section 2 shows that some initial tree
+predicts every retained rank correctly. Let D count omitted labels
+with i = j for that record at arrival. Each such omission boosts
+it by F. The initial number of records is at most L·2^(2n+1), so
 
-    bD ≤ n + log₂ L + ∑ insertions log₂ g.                      (2)
+    bD ≤ 3n + 1 + log₂ L.                                     (2)
 
 Afterwards, for **every omitted label except these D**, a retained
 label separates it from its price. This is permanent. If x was
@@ -93,21 +97,28 @@ us ignore the actual location of x for the rest of the search.
 
 ## 2. The rank bill is linear even for adaptive retention
 
-Fix the input. Consider **any** subset retained in arrival order.
-For a power of two a ≤ n, partition true ranks into consecutive
-blocks of a positions. If g ≥ 2a when x is retained, on one side
-of x the nearest earlier retained rank is at distance greater
-than a, including sentinels. Thus x is a new minimum or maximum
-among the retained members of its block.
+Take the actual run, including all its adaptive choices. At the
+end fill each gap by any tree with one internal node for each
+unused rank. Undo insertions from last to first. Undoing x joins
+the trees immediately to its left and right under a fresh root.
+That root has exactly the right in-order position for x. Misses
+change nothing. We end with one tree of size n.
 
-In each block those minima form a decreasing subsequence of the
-original random arrivals, and the maxima an increasing one.
-This is a pathwise bound, even if the subset is chosen in hindsight.
-Either longest length has expectation at most 6√a by the
-[union bound](HIDDEN_CHAIN.md#bounding-omissions). Hence the
-expected number of insertions with g ≥ 2a is at most 24n/√a.
-Use log₂ g ≤ 1 + ∑_{a dyadic} 1[g ≥ 2a]. Summing the geometric
-series gives E ∑ log₂ g ≤ 84n. No actual rank was queried.
+Replay this tree forward. At each insertion its root in the
+selected gap supplies the actual rank. The run itself already
+included this record among all the others. Choosing it in hindsight
+does not change a single mark. This is why no random arrival order
+or independence assumption is needed.
+
+Write one bit per node in preorder, distinguishing a leaf from an
+internal node with two ordered children. There are n+1 leaves and
+decoding is unique. This proves the count used in (2).
+
+In an implementation, group records with the same proposal and
+retained ranks. In a gap of size g the possible shapes still have
+equal mass since no probe ever inspected their interior. Splitting
+into sizes l and r therefore has fraction Cat(l)·Cat(r)/Cat(g),
+where Cat is the Catalan sequence counting these trees.
 
 ## 3. Probe the final chain once
 
@@ -134,7 +145,7 @@ Since j(b) ≤ j(y), the exchange cannot be reversed.
 
 The [inversion matching](EXCHANGE_PACKING.md#a-feasible-inversion-matching)
 pairs all of G−H with H−G by disjoint reversed exchanges of G.
-Thus |G−H| ≤ D+R. Taking b = ⌈(88 + 2 log₂(L)/n)/ε⌉ suffices
+Thus |G−H| ≤ D+R. Taking b = ⌈(7 + 2 log₂(L)/n)/ε⌉ suffices
 for n positive, by (2). If the menu misses (1) on edges covered
 by k labels, simply add k to the error bound. One may also start
 after any comparison preparation and ignore already certified edges.
@@ -213,8 +224,10 @@ induced matchings.
 antichain gives diagonal exchanges and distinct mates, proves
 parallelism and the exact minor rank formula on every query set,
 and checks the slot separator, chain inequality, large-gap extreme
-and mass accounting implications. The random subsequence estimate,
-searches, menu count and composition into an exact solver remain
+and mass accounting implications. [GapTree.lean](LinearMatroid/GapTree.lean)
+proves the tree encoding length, prefix decoding, compatibility
+with every legal gap history and the combined budget given the
+mass inequalities. The searches, price menu count and composition into an exact solver remain
 written proofs. The earlier [repair](PREDICT.md) and
 [exchange matching](EXCHANGE_PACKING.md) notes describe their own
 Lean scope.
@@ -222,7 +235,7 @@ Lean scope.
 [The executable check](check_price_chain.py) enumerates orders to
 construct the price menu for two binary examples and the Vámos
 matroid, then runs 1,080 searches at three probe depths. It tracks
-integer masses by rescaling, checks that counts identify the selected
+integer masses by counting tree shapes, checks that counts identify the selected
 neighbours and that available choices give independent pairs, and
 tests the final edge inequalities by transitive closure. The check
 uses true ranks only for menu enumeration, comparisons and audits.
