@@ -1,5 +1,8 @@
 # Earlier reports can replace the path to the trigger
 
+[Sequential bins](NESTED_REPORTS.md) give strict nesting at both
+ends and geometric decay of the number of possible dates.
+
 In [witness paths](WITNESS_CLOCK.md) the decoder follows a path from
 a residual to its own trigger. Here the path can end at an earlier
 report, even one about a different block. All three decoders below

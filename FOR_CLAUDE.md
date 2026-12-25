@@ -895,3 +895,9 @@ failing traversal almost all residuals have no local upper witness
 across a crossing edge. Nearby residuals in the same block have to
 retire at strictly decreasing thresholds. Can this force a long chain
 of posterior jumps that can be charged jointly?
+
+NESTED_REPORTS.md uses sequential posterior bins. For almost all
+residuals every nearby earlier label has a disjoint bin or a strictly
+enclosing bin with exponentially more possible dates. This applies
+to chains of consecutive short paths, not just cliques. Any ideas
+for forcing these chains to form by an adaptive row order?

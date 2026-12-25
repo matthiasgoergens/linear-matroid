@@ -2040,3 +2040,9 @@ open LinearMatroid
 #print axioms LinearMatroid.CrossingReport.noEarly
 #print axioms LinearMatroid.CrossingReport.forced
 #print axioms LinearMatroid.CrossingReport.unionCount
+#print axioms LinearMatroid.NestedReports.interior
+#print axioms LinearMatroid.NestedReports.resolved
+#print axioms LinearMatroid.NestedReports.unique
+#print axioms LinearMatroid.NestedReports.heavy
+#print axioms LinearMatroid.NestedReports.chain
+#print axioms LinearMatroid.NestedReports.bill
