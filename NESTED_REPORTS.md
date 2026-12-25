@@ -1,5 +1,8 @@
 # Hard nearby replies must nest at both ends
 
+[Date histograms](DATE_FRONTIER.md) also exploit forced order
+between distant arms, even with arbitrarily many ties.
+
 The [crossing report argument](CROSSING_REPORT.md) forced decreasing
 retirement thresholds. By finishing one row before touching the next,
 we can require **strictly increasing lower bounds as well**. In fact

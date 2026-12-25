@@ -901,3 +901,11 @@ residuals every nearby earlier label has a disjoint bin or a strictly
 enclosing bin with exponentially more possible dates. This applies
 to chains of consecutive short paths, not just cliques. Any ideas
 for forcing these chains to form by an adaptive row order?
+
+DATE_FRONTIER.md uses a new coding lemma. Given a date histogram,
+the assignment costs O(log w) bits per element if each antichain
+meets w distinct dates, even with unbounded ties. Almost all hard
+residuals must pack into large families of separated induced arms
+at different dates with one common pilot cut. Their relative dates
+must be reversible pairwise on compatible orders. Any structural
+approach to ruling out such packings on a record prior?
