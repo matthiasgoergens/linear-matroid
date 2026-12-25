@@ -1398,3 +1398,6 @@ open LinearMatroid
 #print axioms TableProbes.safe
 #print axioms TableProbes.pay
 #print axioms TableProbes.reduce
+#print axioms RunFrontier.sameSide
+#print axioms RunFrontier.descend
+#print axioms RunFrontier.shrink

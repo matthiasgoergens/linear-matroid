@@ -45,6 +45,26 @@ by strict weights. Internal edges need only be retained in a local
 MSF. This proves the usual candidate containment, one contraction at a
 time, with no assertion that growth edges are globally optimal.
 
+### A cut proof of the same reduction
+
+Fix any edge e of the current MSF. Removing it from that forest
+gives a cut across which it is uniquely lightest. If flagged, save
+it. If internal, restrict the cut to the piece. It still witnesses
+membership in the local MSF. Otherwise we need the cut after
+contraction.
+
+Look only at unflagged boundary edges of weight at most w(e),
+including e itself if applicable. Their inside endpoints all lie on
+one side of the cut. Indeed, paths between them have maximum weight
+at most w(e) and cannot use e, which is noninternal. Thus each path
+is strictly cheaper and cannot cross the cut. Colour the whole piece
+with this common side, choosing arbitrarily if the list is empty.
+This preserves both endpoint colours of every unflagged noninternal
+edge of weight at most w(e), including edges entirely outside the
+piece. The cut descends to the contraction and still certifies e.
+This is the argument formalised in `RunFrontier.descend`, given the
+cheaper paths. It also works in disconnected residual graphs.
+
 ## The run construction
 
 A run is a sorted list of groups. A group carries an upper bound called
@@ -153,10 +173,19 @@ tree outputs only selected edges. Thus sparse pieces do not incur an
 r² initialization cost apiece.
 
 The candidate graph contains the true MST. Two exact Borůvka rounds
-on it contract to at most n/4 vertices unless done. The retained
-forests plus residual tree span the connected input, so contracting
-n−n' edges leaves at most n'−1+m/16 edges after discarding loops.
-Since n ≤ m+1 this gives geometric shrinkage. All bounds here concern
+on it contract to at most n/4 vertices unless done. The **whole candidate graph** spans by MST
+containment. Thus if work remains, contracting n−n' edges leaves
+at most n'−1+m/16 edges after discarding loops. Since n ≤ m+1
+and 4n' ≤ n, this is at most 5m/16.
+
+The forests alone need not span. For example, take a star with 64
+edges weighted 1 through 64, and attach 64 further leaves to the
+neighbour at weight 2. At limit 64 that neighbour starts dead.
+Grow from the centre and take 2 first from the pair (1,2). The
+search immediately stops. Edge 1 is a flagged bridge, so the
+forests alone miss its leaf. This example is a regression test.
+
+All bounds here concern
 total work, including graph scans, on a RAM with word-size addresses.
 
 ## Eliminating even the run structure at execution time
@@ -201,7 +230,8 @@ MSF tables. Small n can use a fixed base case.
 
 [Lean](LinearMatroid/RunFrontier.lean) proves the survivor threshold
 argument on traces, the local crossing and budget inequalities, and the
-path induction given the competition inequalities. The implementation
+path induction given the competition inequalities. It also checks
+the cut recolouring step and the final 5m/16 arithmetic. The implementation
 invariants, graph reduction and RAM bound above are mathematical proofs,
 not end-to-end Lean theorems. [Reference checks](check_run_frontier.py)
 use slow scans and Kruskal to isolate the candidate containment test.

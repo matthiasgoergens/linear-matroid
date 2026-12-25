@@ -83,3 +83,53 @@ theorem path_bound (dist B : Nat → Nat → Nat)
       simp only [Nat.min_eq_left ip, Nat.max_eq_right ip] at step
       omega
 end LinearMatroid.RunFrontier
+
+namespace LinearMatroid.RunFrontier
+variable {V : Type}
+
+/-- A walk using only edges cheaper than the candidate. -/
+inductive Light (edge : V → V → Prop) : V → V → Prop
+| nil (x) : Light edge x x
+| cons {x y z} : edge x y → Light edge y z → Light edge x z
+
+theorem sameSide {edge : V → V → Prop} (cut : V → Bool)
+    (cheap : ∀ x y, edge x y → cut x = cut y)
+    {x y} (h : Light edge x y) : cut x = cut y := by
+  induction h with
+  | nil => rfl
+  | cons e _ ih => exact (cheap _ _ e).trans ih
+
+/-- Contract one piece. For the retained edges no heavier than the
+candidate, orient boundary edges outwards. The path condition connects
+any two such inside endpoints by cheaper edges. Recolour the whole
+piece without changing any endpoint colour of any noninternal edge
+in this prefix. Thus the candidate's winning cut descends. -/
+theorem descend (piece cut : V → Bool) (edge early : V → V → Prop)
+    (cheap : ∀ x y, edge x y → cut x = cut y)
+    (orient : ∀ x y, early x y → piece y = false)
+    (paths : ∀ x y u v, early x y → early u v →
+      piece x = true → piece u = true → Light edge x u) :
+    ∃ c : V → Bool, (∀ x y, piece x = true → piece y = true → c x = c y) ∧
+      ∀ x y, early x y → c x = cut x ∧ c y = cut y := by
+  have common : ∃ b : Bool, ∀ x y, early x y → piece x = true → b = cut x := by
+    by_cases h : ∃ x y, early x y ∧ piece x = true
+    · obtain ⟨x,y,p,i⟩ := h
+      exact ⟨cut x, fun u v q j => sameSide cut cheap (paths x y u v p q i j)⟩
+    · exact ⟨false, fun x y p i => False.elim (h ⟨x,y,p,i⟩)⟩
+  obtain ⟨b,h⟩ := common
+  refine ⟨fun x => if piece x then b else cut x, ?_, ?_⟩
+  · intro x y i j
+    simp [i,j]
+  · intro x y p
+    cases hx : piece x with
+    | false => simp [hx,orient x y p]
+    | true => simp [hx,orient x y p,h x y p hx]
+
+/-- Only the entire candidate graph must span. No connectivity
+assumption about the residual forest is needed. -/
+theorem shrink (m n kept flags n' m' : Nat)
+    (connected : n ≤ m+1) (forest : kept+1 ≤ n)
+    (few : 16*flags ≤ m) (rounds : 4*n' ≤ n)
+    (contract : m'+n ≤ kept+flags+n') :
+    16*m' ≤ 5*m := by omega
+end LinearMatroid.RunFrontier

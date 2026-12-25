@@ -67,7 +67,7 @@ def forest(edges, ends, labels):
             answer.add(e)
     return answer
 
-def check(n, ends, limit, exact):
+def check(n, ends, limit, exact, bridge=False):
     adj = [[] for _ in range(n)]
     for e, (a,b) in enumerate(ends):
         adj[a].append(e)
@@ -88,6 +88,9 @@ def check(n, ends, limit, exact):
                 a,b = ends[e]
                 if e not in exceptions and (a not in live or b not in live):
                     q.add(e)
+            if bridge and start == 0:
+                # Take 2 before 1 in the first pair.
+                q.levels[3][0][-1][1].reverse()
             while True:
                 e = q.pop()
                 if e is None:
@@ -99,22 +102,25 @@ def check(n, ends, limit, exact):
             if e is None:
                 break
             if v in dead:
-                keep.add(e)
                 target = labels[v]
                 break
             live.add(v)
+        local = live | {target}
         for v in live:
             for e in adj[v]:
                 a,b = ends[e]
-                if a in live and b in live:
+                if e not in exceptions and labels[a] in local and labels[b] in local:
                     inside.add(e)
-        keep.update(forest(inside, ends, range(n)))
+        keep.update(forest(inside, ends, labels))
         exceptions.update(q.audit() - inside)
         dead.update(live)
         for v in live:
             labels[v] = target
     edges = set(range(len(ends)))
     candidate = keep | exceptions | forest(edges-exceptions, ends, labels)
+    if bridge:
+        assert exceptions == {0}
+        assert len(forest(candidate - exceptions, ends, range(n))) == n-2
     assert forest(edges, ends, range(n)) <= candidate, (n,limit,exact,ends,labels,keep,exceptions,forest(edges,ends,range(n))-candidate)
     return len(exceptions)
 
@@ -129,6 +135,9 @@ if __name__ == '__main__':
     for x in [5, 13, 14, 15]:
         q.add(x)
     assert q.pop() == 2 and q.audit() == {5}
+    # Root 0 has degree 64. Vertex 2 is dead with degree 65.
+    star = [(0,i) for i in range(1,65)] + [(2,i) for i in range(65,129)]
+    check(129, star, 64, 2, bridge=True)
     rng = Random(245)
     total = 0
     for i in range(3000):
