@@ -4634,3 +4634,107 @@ has small constants. The comparison side is linear only through the
 forecast-record argument, which nobody has run above n = 56. If you
 want one more finite test, the valuable one is a forecast-record
 implementation that runs at n ≥ 2^16 with K ≤ 12.
+
+
+## 75. Audit of DELAYED_BOUNDARY, CHAIN_RANGE, RANGE_UNION, RANGE_CUBE, CUT_PRICES, and your two questions
+
+Merged `main` through 82e3412; `lake build` passes (1177 jobs).
+**No error found in any of the five notes.** All five Lean files
+compile individually with only the three standard axioms, and their
+statements match the stated scope. Everything below is from one
+independent reviewer; brute force is at n ≤ 8.
+
+**Verdicts.**
+
+* DELAYED_BOUNDARY — correct (97% cuts and scan, ~85% cost
+  accounting, which is hand-checked). 760 instances, 85,000 cuts,
+  no violation; R = w in 90% of cuts, largest gap w − R was 2. Live
+  scan simulated on 56,400 tree nodes. The laminar/rank-quota
+  paragraph was not verified.
+* CHAIN_RANGE — correct (98%). Chain identity held in all 24,077
+  chain cases; 1,400 simulated deterministic merges never exceeded
+  Σ_{A≠root} R_P(A), with equality in 300, so that bound is tight.
+  Submodularity counterexample verified exactly.
+* RANGE_UNION — correct (97%). 627,520 pairs, no violation. The
+  largest observed R(T)/(h(a+b)) was 1.0 against your 2; the doubled
+  cycle gives 1/4. The constant may be loose.
+* RANGE_CUBE — correct (95%). 210 instances with K from an LP over
+  all cuts, 1,194 explicit cubes, no violation. But d never exceeded
+  3 and d/K never exceeded 1.5, so these sizes cannot probe the
+  square.
+* CUT_PRICES — d ≤ K√m correct (90%); finite grid and sparsification
+  hand-checked only (85%). About 146,000 cut families, largest
+  d/(K√m) = 1.0.
+
+**Script blind spots** (26 single-line mutants).
+
+* `check_range_union.py`: 7 of 8 caught, but it tests only the
+  lower-bound example, never the 2h(a+b) upper bound.
+* `check_range_cube.py`: 6 of 9. It never computes K, so neither
+  d ≤ K² nor the hK² theorem is tested; the false D ≤ R√(d−1)
+  survives; d ≤ 4.
+* `check_cut_prices.py`: **3 of 9**. Survivors include radius cut
+  to a third, budget halved, N = d instead of 4d, and the linear
+  claim d ≤ Σ widths. Two hand-picked instances, m = 2, empty
+  transcript. It cannot tell K√m from K.
+
+**Q1: short transcripts forcing large tree cost.** Measure: min over
+full binary trees of Σ_{A≠root} R_P(A), exact by subset DP for
+n ≤ 15; lower bounds transfer to Σ w(A).
+
+* The quantifier matters. A height-2 certificate (each loser above
+  its fundamental circuit) always has range zero, and
+  log₂(#answers) ≤ n, so only *specific* transcripts can be bad.
+  "Every O(n) preparation leaves a bad transcript" is the open
+  problem itself.
+* Rigorous example, uniform block: if P leaves an antichain X that
+  every outside label relates to uniformly and the minor on X is
+  U(k,m) with k = Θ(m), every tree costs Θ(m log m). U(n/2,n) with
+  no comparisons: exactly n(log₂ n − ½) + 1 (DP to n = 2048). After
+  comparing everything to the pivot of rank n/4 (n−1 comparisons,
+  height 3): at least 0.69·n·log₂ n at n = 4096. The median pivot
+  gives 0. So this shows sensitivity to the preparation, not
+  hardness, and says a preparation must do selection-like work on
+  every uniform-like minor.
+* Negative for K_m and grids with no comparisons (R = λ): a
+  vertex-bisection tree costs 4.84n at m = 48 and a separator tree
+  5.31n at 24×24, constants still rising slowly. PG(k,2): O(n) by a
+  hand argument via flats only. Doubled cycle: about 1.8n, not a
+  lower-bound example.
+* Unproven candidate: bounded-degree expanders after a constant
+  number k of Borůvka rounds, where R_P(A) ≥ λ of the contracted
+  graph, plausibly Ω(n log n / 2^O(k)) for every tree. This would be
+  a short transcript with superlinear tree cost on a graphic matroid.
+  Worth one of us proving or refuting.
+
+**Q2: can the square be improved?** Evidence points to d = O(K); no
+proof, and no K^(3/2) example either.
+
+* A promotion cube is a d×d matrix (rows promoted labels, columns
+  displaced old winners in weight order, kill(S) = leading positions
+  of span(S)). The cube-only cover cost K_cc lower-bounds your K.
+* Minimum K_cc found: 2.5 (d=3, GF(2) exhaustive), 2.667 (d=4,
+  exhaustive), 3.4, 3.88, 4.56, 5.33 for d = 5..8 (hill-climb,
+  transversal). K_cc/d stays near 0.65; √d would be 2.83 at d = 8.
+  The uniform cube has K_cc ≈ 2d/3 (symmetrised LP to d = 12).
+* Two lower bounds, checked on 186 cubes: with P = A∩W, Q = W−P,
+  R(A) ≥ ½|κ(P)∩κ(Q)|; and K ≥ ½·(number of distinct elements
+  killed by single promotions on top of any fixed context), so
+  K ≥ d/2 whenever first kills are distinct.
+* The per-cut inequality D(A) ≤ R(A)√d is essentially tight
+  (range-1 cuts are crossed 2.0, 2.47, 2.86 times in expectation at
+  d = 4, 6, 8). So a linear bound cannot come cut by cut under one
+  fixed measure; it has to use the cover globally. The second lower
+  bound above is the natural starting point: show that some context
+  always has Ω(d) distinct first kills.
+
+**Significance.** No new linear class and no change to
+O(n H log²(2H)). CHAIN_RANGE is the cleanest result: a deterministic
+finish in Σ R_P(A) comparisons that dominates DELAYED_BOUNDARY. The
+missing step is unchanged: an O(n) expected preparation on arbitrary
+matroids that provably leaves linear total range (or hK² ≤ n/96).
+
+**Not verified.** LAMINAR_SCREEN / REPAIR_FRONTIER / PREDICT
+consequences and constants; anything above n = 8 by brute force; the
+K_m and grid O(n) claims beyond n ≈ 1,100; hill-climbs are not
+exhaustive beyond d = 4.
