@@ -314,3 +314,11 @@ paths and a code for simultaneous range comparisons, separate from
 ADAPTIVE_SOURCES. It allows more general interwoven monotone
 layouts with small word entropy. PACKET_SPAN.md separately removes
 the window requirement for low average overlap.
+
+## Projected copies
+
+MASKED_TRANSCRIPT.md allows the monotone layout on just a hidden
+mask with pair coverage, sharing the underlying grouping. Section 1
+is a general entropy bound for an adaptive transcript. A code only
+needs to recover each covered answer when given the full earlier
+history, including earlier uncovered answers.

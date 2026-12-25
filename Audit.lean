@@ -1655,3 +1655,6 @@ open LinearMatroid
 #print axioms MonotoneSlots.unique
 #print axioms MonotoneSlots.crossing
 #print axioms MonotoneSlots.compression
+#print axioms MaskedTranscript.sum
+#print axioms MaskedTranscript.shorten
+#print axioms MaskedTranscript.stages
