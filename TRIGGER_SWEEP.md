@@ -29,6 +29,9 @@ The obstruction tests a saving of a full factor c over the
 
 ## 1. Simulating a moving threshold
 
+[Interval clients](INTERVAL_CLIENT.md) remove the retirement restriction
+and give a deterministic bound, including for repeated sweeps.
+
 Here is a standalone version of the [stopped path lemma](STOPPED_PATHS.md).
 A client knows a sorted chain. Each of m labels has a slot, the
 number of strictly cheaper anchors. A query asks whether slot < t.

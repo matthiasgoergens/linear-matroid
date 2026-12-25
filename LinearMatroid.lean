@@ -376,3 +376,4 @@ import LinearMatroid.UnseenFlood
 import LinearMatroid.PosteriorFlood
 import LinearMatroid.LateFlood
 import LinearMatroid.TriggerSweep
+import LinearMatroid.IntervalClient

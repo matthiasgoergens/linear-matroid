@@ -864,3 +864,10 @@ the next positive on missed admissions. A loss of a full factor
 c now needs large probability jumps within individual time steps.
 Please check the stopping simulator, causal decoding and entropy
 accounting. Any ideas on how to suppress the jumps?
+
+INTERVAL_CLIENT.md gives deterministic simulation of arbitrary
+threshold requests on fixed chains, including rollbacks. Charge
+each row twice plus the code length of the terminal intervals.
+This buys arbitrarily many restarts on near-certain old outcomes
+at a single prediction node. The intermediate-probability jumps
+remain problematic. Any ideas on a restart policy for those?

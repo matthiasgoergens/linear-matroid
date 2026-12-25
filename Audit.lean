@@ -2009,3 +2009,11 @@ open LinearMatroid
 #print axioms LinearMatroid.TriggerSweep.batch
 #print axioms LinearMatroid.TriggerSweep.jump
 #print axioms LinearMatroid.TriggerSweep.accuracy
+#print axioms LinearMatroid.IntervalClient.done
+#print axioms LinearMatroid.IntervalClient.cover
+#print axioms LinearMatroid.IntervalClient.bill
+#print axioms LinearMatroid.IntervalClient.replay
+#print axioms LinearMatroid.IntervalClient.pivot
+#print axioms LinearMatroid.IntervalClient.contraction
+#print axioms LinearMatroid.IntervalClient.settle
+#print axioms LinearMatroid.IntervalClient.budget
