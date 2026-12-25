@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Adaptive selection](BATCH_UPDATES.md) updates each surviving batch
+by one rectangle of arcs. Sorting a sublinear set of anchors alone
+leaves linear batch gain on connected simple cubic graphs.
+
 [Before seeing the answers](BATCH_INTERVALS.md), a fixed comparison
 graph must hit certain interval overlap graphs to prevent large
 batch gains. A linear nonadaptive budget fails even for the median,

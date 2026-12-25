@@ -426,3 +426,4 @@ import LinearMatroid.BatchMaximum
 import LinearMatroid.BatchGraph
 import LinearMatroid.FanoBatch
 import LinearMatroid.BatchIntervals
+import LinearMatroid.BatchUpdates

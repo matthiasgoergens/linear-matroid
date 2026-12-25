@@ -2262,3 +2262,6 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchIntervals.sufficient
 #print axioms LinearMatroid.BatchIntervals.inside
 #print axioms LinearMatroid.BatchIntervals.matching
+#print axioms LinearMatroid.BatchUpdates.shortcut
+#print axioms LinearMatroid.BatchUpdates.survives
+#print axioms LinearMatroid.BatchUpdates.update
