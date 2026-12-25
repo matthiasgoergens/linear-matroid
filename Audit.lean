@@ -1784,3 +1784,8 @@ open LinearMatroid
 #print axioms Runnable.IndexedGraph.geometry
 #print axioms Runnable.scripts_lawful
 #print axioms Runnable.split_play_lawful
+#print axioms Runnable.ClientIndex.valid_response
+#print axioms Runnable.ClientIndex.play_value
+#print axioms Runnable.ClientIndex.forced_compatible
+#print axioms Runnable.TerminalPartition.terminal_spec
+#print axioms Runnable.TerminalPartition.terminal_cost

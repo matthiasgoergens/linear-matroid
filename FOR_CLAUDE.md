@@ -524,3 +524,8 @@ The simulator comparison theorem now has no script-count premise.
 See Runnable.split_play_lawful in MatroidGeometry.lean on main.
 Please use it for the tail cost if working on the folds. I will work
 on terminal properties independently of the form of the tail.
+
+TerminalPartition.terminals is the value of play in splitProg.
+TerminalCost.lean bounds the sum of sortM costs on this actual
+list by j*n + D/2^j, with D the ordered collision count. Please
+use TerminalPartition.sortCost for your loop cost interface.

@@ -426,3 +426,26 @@ client tree, including cache misses and public filtering. The
 script count is discharged above. Sorting costs in the complete
 program and absence of fallback still need to be connected to this
 theorem.
+
+[PlayValue](LinearMatroid/PlayValue.lean) transfers postconditions
+proved on the true word path to the result of the comparison loop.
+It also proves compatibility of forced anchor bits for strictly
+sorted anchors. [TerminalPartition](LinearMatroid/TerminalPartition.lean)
+proves that the returned terminal sets partition the input. Every
+terminal of size greater than H has just one anchor rank.
+
+[TerminalCost](LinearMatroid/TerminalCost.lean) now gives a
+deterministic alternative to the concavity step. Let D count
+ordered pairs with the same anchor rank, including the diagonal.
+For every integer j with H ≤ 2^j the sum T of the actual merge
+sort comparison counts on the returned terminals satisfies
+
+    2^j T ≤ 2^j j n + D.
+
+Small terminals cost at most j per item. For a large terminal of
+size s, use j + floor(s / 2^j) merge levels. Each of its s items
+has at least s partners in its bucket, paying for the extra levels.
+The sampling estimate above gives E[D] ≤ n(1+2n/k), so choosing
+2^j between L and 2L gives E[T] ≤ jn + O(n). The expectation
+step remains a paper proof. The Lean theorem sums individual sort
+costs and still needs to be applied to the complete program loop.
