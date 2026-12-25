@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[One projection predicts many](CROSS_RELEASE.md).** One training
+solve and the two-row search miss at most a cubic fraction of the
+union rank in expectation at small test bias. A common filter charges
+for total misses across a random partition of the rows.
+
 **[Two extra releases](PAIR_ENERGY.md).** After one exact random
 projection the pair solver covers all three-row witnesses touching
 the sample. A second-moment overlap criterion for arbitrary matroids

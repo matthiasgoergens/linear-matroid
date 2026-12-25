@@ -1,5 +1,10 @@
 # Repairing t units of every prefix deficit in one batch
 
+**[One projection predicts many](CROSS_RELEASE.md).** One training
+solve and the two-row search miss at most a cubic fraction of the
+union rank in expectation at small test bias. A common filter charges
+for total misses across a random partition of the rows.
+
 Let B be any basis of M, T its complement and t ≥ 1. Use a strict
 increasing weight order and write d(P) = r(P) − |P ∩ B| for each cheap
 prefix P.

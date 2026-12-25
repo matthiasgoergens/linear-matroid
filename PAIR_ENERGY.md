@@ -1,5 +1,10 @@
 # How much can two extra releases reveal?
 
+**[One projection predicts many](CROSS_RELEASE.md).** One training
+solve and the two-row search miss at most a cubic fraction of the
+union rank in expectation at small test bias. A common filter charges
+for total misses across a random partition of the rows.
+
 Fix any rank-q matroid, a reference basis B and a strict cheap-first
 order. Independently release each row of B with probability p in (0,1).
 Call the released set S. Let F(S) be the free greedy winners after
