@@ -346,3 +346,4 @@ import LinearMatroid.SpanBarrier
 import LinearMatroid.PackingDepth
 import LinearMatroid.PortTree
 import LinearMatroid.SelectiveMeld
+import LinearMatroid.PortBranch

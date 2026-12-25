@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
+comparisons for slot substitution trees with local minor solver
+rate A and slot-group connectivity at most k in each endpoint.
+Binary endpoints always give k = 1.
+
 [Large local matroids on a tree](PORT_TREE.md) give an
 O(n (A + log₂(d+2))) comparison bound for local solver rate A
 and at most d incident bits. This handles long chains of slot

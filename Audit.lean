@@ -1871,3 +1871,10 @@ open LinearMatroid
 #print axioms LinearMatroid.SelectiveMeld.charge
 #print axioms LinearMatroid.SelectiveMeld.cheapCount
 #print axioms LinearMatroid.SelectiveMeld.dual
+#print axioms LinearMatroid.PortBranch.downStep
+#print axioms LinearMatroid.PortBranch.upStep
+#print axioms LinearMatroid.PortBranch.project
+#print axioms LinearMatroid.PortBranch.residual
+#print axioms LinearMatroid.PortBranch.fork
+#print axioms LinearMatroid.PortBranch.shrink
+#print axioms LinearMatroid.PortBranch.narrow

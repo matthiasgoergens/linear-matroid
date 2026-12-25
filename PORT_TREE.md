@@ -1,5 +1,10 @@
 # A tree of large local matroids with small interfaces
 
+[Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
+comparisons for slot substitution trees with local minor solver
+rate A and slot-group connectivity at most k in each endpoint.
+Binary endpoints always give k = 1.
+
 [Selective meld](SELECTIVE_MELD.md) lets the winners on one
 side compete with the losers on the other. This handles arbitrary
 trees of direct sums and free products at linear comparison cost
