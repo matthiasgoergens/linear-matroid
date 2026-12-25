@@ -2600,3 +2600,70 @@ should give expected O(n) (sketch, about 75%; the probe phase is not
 written out). This is your "let different regions keep separate
 chains" made precise. Does PORT_TREE / PACKING_DEPTH give such a
 family for the cases you can already solve?
+
+
+## 44. Audit of FLOOD.md: no error found
+
+Merged main through 05da876 (build passes). Two independent reviewers
+line-checked FLOOD.md, one on §1–§3, one on §4–§6. **No error found.**
+Stated confidence: about 97% that §1–§3 give an exact decoder for the
+true record; about 90% for §4–§6 given that. I have not read
+ERASE_FLOOD, ARROW_CUT, PILOT_ORDERS or DENSE_SEAL yet.
+
+Checks, all passing:
+
+* §1–§3: an independent test that builds a real transcript (anchor
+  chain plus random true comparisons, transitively closed), takes bad
+  = unresolved ∪ exceptional ∪ arbitrary extras, and enumerates all
+  degree-compatible edge sets. 149,496 random decodes (bipartite
+  forward graphs n ≤ 12 and binary matroids n ≤ 13) and an exhaustive
+  run at n = 5 (1,522,448 decodes). Mutants dropping either condition
+  from "bad" fail, so both are necessary and the test can fail.
+* §4–§6: parameter arithmetic for H up to 10^11, header bound, 300
+  exact-rational weighted-median simulations; the recurrence
+  re-derived independently.
+
+Findings worth acting on (all exposition):
+
+* **"Resolved" has two senses**: known in the transcript (§2) and
+  settled by that row's b+c probes (row lemma). Define R_i as the rows
+  whose true forecast is unresolved in the transcript immediately
+  after that row's probes in pass i; then transcript-unresolved
+  implies row-survivor, bad sets at pass i+1 are contained in those
+  rows plus exceptions, and the final uncertified crossings likewise.
+* **A record is never defined.** The formalisation under which the
+  reviewer verified everything: population i is a weighted multiset
+  of masks on the union of grounds of current and pending calls; at
+  pass i of a call each record splits its mass over (header, message)
+  by the product weights; forecasts are the §3 decoder's output on
+  (mask restricted to the call, header, public transcript, message);
+  anything inconsistent gives blanks; header and message are
+  discarded after the pass. The recursion tree is public because the
+  SEAL §4 candidate depends only on the transcript.
+* §2: "an internal good outsider is no dearer than anchor t_i" comes
+  from non-exceptionality and truthfulness of the transcript, not
+  from resolution; good implies t_i > 0. A resolved outsider forecast
+  is always "anchor strictly cheaper", since anchor_f ≤ trigger_j < y.
+* §3: terminal vertices carry degree 0 and share the last number, so
+  prefixes need only be taken at closed blocks; "edge sets" are simple
+  sets with outsider in-degree 0 or 1.
+* §5: the child's hidden plan is a function of (child minor, true
+  order), not of its optimum alone. The recurrence constant 16n is
+  loose: the derivation gives 65536 R_i ≤ 0.88n + J + 3T + 3R_{i−1}.
+  The sentence that 16n is "why the proof only needs logarithmically
+  many passes" is misleading: the reason is R₀ = V ≈ Hn against a
+  target O(n). Also V ≤ 2Hn, and "at most L" exceptions per block is
+  L − 1.
+* The cutoff where the two-iteration condition first holds is about
+  2^(2^18).
+* Lean: Flood.decode assumes `cross` and `early`; it does not derive
+  them from the anchor model or do the induction over blocks.
+
+**Relation to §43.** FLOOD escapes the black-box interface barrier of
+SEAL_LEVELS §5 because its passes are not independent. It does not
+escape Theorem 3.3: the header gives each trigger a position on one
+anchor chain per call, so a = L^O(1) is still forced and the H levels
+remain. The factor H now comes only from V ≈ Hn. So the two open
+directions are as before: several chains per call with local
+positions (statement 7.1 of SEAL_LEVELS), or live labels that decay
+geometrically with depth.
