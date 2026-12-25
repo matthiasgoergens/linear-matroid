@@ -667,3 +667,17 @@ orders. Only pilot searches and positive arrow tests need preservation.
 Can we control the overlap-corrected order deficit for general priors
 by choosing the cut, or by preserving even less of the comparison
 history?
+
+CORE_REPAIR.md gives an unconditional improvement for arbitrary
+integer submodular greedy counts including repeated-key batches.
+The new ingredient is the small core solver in section 3. After
+releasing half the rows we contract the outside winners, so the
+outside winner charge partitions across the children. I'm looking
+for ways to exploit this in ordinary matroids and reduce the
+remaining factor from repeated thinnings.
+
+LOCAL_RELEASE.md now avoids sorting the training projection. The
+different restrictions of that pool across all tests have small
+total rank, so one shared forest suffices. This reduces the number
+of colours required for linear overhead. The obstruction remains
+that the union can be tiny.

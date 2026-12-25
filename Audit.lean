@@ -1978,3 +1978,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ArrowCut.volume
 #print axioms LinearMatroid.PilotOrders.recover
 #print axioms LinearMatroid.PilotOrders.unique
+#print axioms LinearMatroid.CoreRepair.partition
+#print axioms LinearMatroid.CoreRepair.losers
+#print axioms LinearMatroid.CoreRepair.path
+#print axioms LinearMatroid.CoreRepair.core
+#print axioms LinearMatroid.CoreRepair.schedule
+#print axioms LinearMatroid.CrossRelease.projectionBudget

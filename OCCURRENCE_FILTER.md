@@ -1,5 +1,11 @@
 # Filter individual occurrences in an arbitrary matroid
 
+[Releasing a small core](CORE_REPAIR.md) improves repeated-key
+count repair to O(n + k H log₂²(2H) (1 + log₂ b)) expected
+comparisons, where k is the total absolute count error,
+H = 1 + log* n and b = ⌈log₂(2 + log₂(n+1))⌉. New outside winners
+are charged once along a path of samples.
+
 [Count repair](COUNT_REPAIR.md) now handles arbitrary repeated keys
 and charges net errors in predicted win counts across the whole family.
 

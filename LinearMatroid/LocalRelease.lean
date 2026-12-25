@@ -77,3 +77,21 @@ theorem compression (M : Rank α) (B C P : Mask α) (x : α) (tail rows : List �
 
 end
 end LinearMatroid.CrossRelease
+
+namespace LinearMatroid.CrossRelease
+
+/-- Clear expectations by a common denominator. D is the reciprocal
+training rate, b the forest rate, f the count repair rate. -/
+theorem projectionBudget (n q c k b f D m : Nat)
+    (size : q ≤ n) (forest : b ≤ D) (repair : f ≤ D)
+    (training : D*c = q) (cubeBound : m^2*k ≤ D^2*(2*q))
+    (many : D^2*f ≤ m^2) (pos : 0 < D) :
+    (n + f*c) + (b*c + q) + (n + f*k) ≤ 7*n := by
+  have h₁ := Nat.mul_le_mul_right c forest
+  have h₂ := Nat.mul_le_mul_right c repair
+  have h₃ := Nat.le_trans (Nat.mul_le_mul_right k many) cubeBound
+  rw [Nat.mul_assoc] at h₃
+  have h₄ := Nat.le_of_mul_le_mul_left h₃ (Nat.pow_pos pos)
+  omega
+
+end LinearMatroid.CrossRelease

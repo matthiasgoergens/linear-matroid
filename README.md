@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Releasing a small core](CORE_REPAIR.md) improves repeated-key
+count repair to O(n + k H log₂²(2H) (1 + log₂ b)) expected
+comparisons, where k is the total absolute count error,
+H = 1 + log* n and b = ⌈log₂(2 + log₂(n+1))⌉. New outside winners
+are charged once along a path of samples.
+
 [Replacement orders](PILOT_ORDERS.md) only need to preserve pilot
 answers and the bracket tests on their exchange partners. This
 can reduce the shared information from superlinear to linear
