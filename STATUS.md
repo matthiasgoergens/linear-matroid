@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Submodular tables on trees](TABLE_RANK.md).** Deterministic linear
+comparisons for bounded interfaces, including any fixed number of
+ordered heaps with adjacent transfers. A strictly submodular bias
+makes every sampled winner safe.
+
 **[Dense merges with a small quota defect](CAPPED_MERGE.md).** Use
 the two-heap solver to predict from an entire tree of approximate
 merges and repair with progressively finer trees. Each merge can

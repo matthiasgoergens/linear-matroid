@@ -235,3 +235,4 @@ import LinearMatroid.ScaleRepair
 import LinearMatroid.TwoHeapPath
 import LinearMatroid.TwoHeapRound
 import LinearMatroid.CappedMerge
+import LinearMatroid.TableSampleRank

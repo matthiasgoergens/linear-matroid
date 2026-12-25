@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[A fixed number of heaps](TABLE_RANK.md)** — a tree of submodular
+  rank tables gives deterministic linear comparisons with a bounded
+  number of auxiliary bits per edge.
 * **[Two heaps with transfers](TWO_HEAPS.md)** — deterministic linear
   comparisons through arbitrary alternations of direct sums, truncations
   and dual truncations above disjoint leaf solvers. Includes a

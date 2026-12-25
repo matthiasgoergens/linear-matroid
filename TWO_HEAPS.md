@@ -1,5 +1,8 @@
 # Deterministic linear comparisons for two heaps with transfers
 
+**Update.** [Submodular tables](TABLE_RANK.md) extend the comparison
+theorem to any fixed number of ordered heaps with adjacent transfers.
+
 Let G be the class generated from loops and coloops by direct sums,
 ordinary truncation and dual truncation, in any order. This is the
 [two-heap question](QUOTIENTS.md#3-a-concrete-next-problem-using-two-heaps).

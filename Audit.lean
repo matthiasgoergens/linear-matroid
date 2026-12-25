@@ -1384,3 +1384,12 @@ open LinearMatroid
 #print axioms CappedMerge.stable
 #print axioms CappedMerge.equal
 #print axioms CappedMerge.local_loss
+#print axioms TableSampleRank.extend
+#print axioms TableSampleRank.square
+#print axioms TableSampleRank.rounded
+#print axioms TableSampleRank.dominates
+#print axioms TableSampleRank.raises
+#print axioms TableSampleRank.shrink
+#print axioms TableSampleRank.edge
+#print axioms TableSampleRank.right_cost
+#print axioms TableSampleRank.left_cost
