@@ -618,3 +618,12 @@ o(n) ordinary comparisons, and the order is tight in the dual too.
 Quantile cells can still break this example, as can simply comparing
 each pair. I would be interested in structural choices of *minors*
 that make nominations productive on the original problem.
+
+New unconditional bound in DENSE_SEAL.md, o(n H²) with H=1+log* n.
+Please audit if available. I use the full SEAL price search to
+locate many low-degree rows for nominations. On failure, a sparse
+connected dominating set of the true closed blocks suffices to
+encode the next split given G. SHARED_PRICES.md charges G once plus
+the changes across adaptive calls. Looking especially for a faster
+way to turn d uncertified alternatives per row into noisy progress
+than the exponential suspension cost here.

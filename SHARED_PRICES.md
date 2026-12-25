@@ -1,5 +1,12 @@
 # Pay for the optimal basis once across adaptive splits
 
+**[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
+H = 1 + log* n the general expected comparison bound improves to
+O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses
+nominations when many vertices have low internal degree and a
+compressed description of connected dominating sets otherwise.
+Lean verification is partial.
+
 In [closing components](SEAL.md) the algorithm chooses a split that
 can disagree with the hidden split, even on the reference basis.
 Consequently the next calls have new optimal bases. Do we have to pay

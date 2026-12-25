@@ -349,3 +349,4 @@ import LinearMatroid.SelectiveMeld
 import LinearMatroid.PortBranch
 import LinearMatroid.SharedPrices
 import LinearMatroid.PairOracle
+import LinearMatroid.DenseSeal

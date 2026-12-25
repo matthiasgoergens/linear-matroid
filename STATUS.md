@@ -1,5 +1,12 @@
 # Research status, 25 December 2026
 
+**[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
+H = 1 + log* n the general expected comparison bound improves to
+O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses
+nominations when many vertices have low internal degree and a
+compressed description of connected dominating sets otherwise.
+Lean verification is partial.
+
 [Adaptive basis nominations](PAIR_ORACLE.md) can require Θ(n)
 oracle calls even when each returns all row minima, on tight orders
 in both polarities. Ordinary comparisons solve the example in linear
@@ -7,8 +14,8 @@ time.
 
 [Sharing basis descriptions](SHARED_PRICES.md) pays for the optimum
 once across adaptive splits. With H = 1 + log* n, sparse internal
-landmarks give O(n H log₂(2H)) expected comparisons. The general
-bound remains O(n H²).
+landmarks give O(n H log₂(2H)) expected comparisons. The earlier general
+bound was O(n H²).
 
 [Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
 comparisons for slot substitution trees with local minor solver

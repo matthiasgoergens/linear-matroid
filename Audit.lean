@@ -1891,3 +1891,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PairOracle.orientation
 #print axioms LinearMatroid.PairOracle.damage
 #print axioms LinearMatroid.PairOracle.prefixCert
+#print axioms LinearMatroid.DenseSeal.growth
+#print axioms LinearMatroid.DenseSeal.profit
+#print axioms LinearMatroid.DenseSeal.firstHit
+#print axioms LinearMatroid.DenseSeal.recover
+#print axioms LinearMatroid.DenseSeal.extras
+#print axioms LinearMatroid.DenseSeal.volume
+#print axioms LinearMatroid.DenseSeal.finalBudget

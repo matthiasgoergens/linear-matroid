@@ -1,9 +1,16 @@
 # Closing a component when it grows too large
 
+**[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
+H = 1 + log* n the general expected comparison bound improves to
+O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses
+nominations when many vertices have low internal degree and a
+compressed description of connected dominating sets otherwise.
+Lean verification is partial.
+
 [Sharing basis descriptions](SHARED_PRICES.md) pays for the optimum
 once across adaptive splits. With H = 1 + log* n, sparse internal
-landmarks give O(n H log₂(2H)) expected comparisons. The general
-bound remains O(n H²).
+landmarks give O(n H log₂(2H)) expected comparisons. The earlier general
+bound was O(n H²).
 
 [Depth of direct-sum packings](PACKING_DEPTH.md) refines the
 iterated-logarithm bound by combining low-connectivity cuts with

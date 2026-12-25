@@ -5,6 +5,13 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+**[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
+H = 1 + log* n the general expected comparison bound improves to
+O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses
+nominations when many vertices have low internal degree and a
+compressed description of connected dominating sets otherwise.
+Lean verification is partial.
+
 **[General iterated-logarithm bound](SEAL.md).** A written proof
 gives O(n (1 + log* n)²) expected comparisons on every order. Closing
 components as outsiders arrive leaves logarithmic-size prediction
