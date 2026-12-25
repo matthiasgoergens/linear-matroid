@@ -1115,3 +1115,9 @@ PRICE_BUDGET.md improves the bound to 32n/L + 480n/K, starting
 capacity two at size L, with O(n/δ) comparisons. For n = 10,000,
 L=4096 and K=14 work at δ=1/96 via exact chain insertion. The
 shifted pack checks are in check_tree_prices.py.
+
+BLOCK_ORDER.md gives a universal distribution for disjoint chains of
+nested requests. Randomly permute the chains, serving each internally
+in increasing prerequisite order. The expected target count is at
+least 1/e of the worst attainable over all interleavings. It also
+works for fixed within-block orders with any rank-sized prediction.
