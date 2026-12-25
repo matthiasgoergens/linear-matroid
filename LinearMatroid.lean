@@ -232,3 +232,5 @@ import LinearMatroid.Checkpoint
 import LinearMatroid.HiddenHierarchy
 import LinearMatroid.PacketTree
 import LinearMatroid.ScaleRepair
+import LinearMatroid.TwoHeapPath
+import LinearMatroid.TwoHeapRound

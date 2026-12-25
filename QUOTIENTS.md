@@ -1,5 +1,9 @@
 # From open heaps to matroid quotients
 
+**Update.** [Two heaps with transfers](TWO_HEAPS.md) resolves the
+path and representative questions in Section 3 and gives a
+deterministic linear comparison bound for the class G.
+
 [The paper, Section 8](paper/structure.tex) gives the structural theorem
 and the reduction below. [MELD.md](MELD.md) records the two closure
 counterexamples and the correction to the earlier twelve-element example.

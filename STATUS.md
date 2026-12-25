@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Two heaps with transfers](TWO_HEAPS.md).** Three extreme runs
+compress arbitrary paths. One-sided rounding gives deterministic
+linear comparisons for the closure of singletons under direct sum,
+truncation and dual truncation.
+
 **[Repair at progressively finer accuracy](SCALE_REPAIR.md).** A
 root-only connectivity profile suffices for linear comparisons.
 This solves balanced trees of sublinear couplings on all orders,
@@ -710,12 +715,9 @@ including median constants, sparse paving and unavoidable minors.
    construction, or use an abstract query interface that makes
    uncharged weight access impossible. For online meld, refine the costed forest
    run into an executable array implementation.
-2. **Test a genuinely new class.** Start with the [two-heap
-   problem](QUOTIENTS.md) for alternating truncation and dual
-   truncation. With no arrivals a path collapses to three scalar
-   bounds. Try to compress paths with side arrivals while preserving
-   every prefix count. This tests whether repeated interface costs
-   can be avoided when rejections cease to be permanent.
+2. **Formalise the two-heap recursion.** The [path and rounding
+   lemmas](TWO_HEAPS.md) now give a linear algorithm. Connect them
+   to the full expression compiler and the recursive contraction.
 3. **Keep the simplicity question distinct.** A short randomised
    algorithm or a simpler online first-report soft heap would still
    be useful. Test both staircase orientations and comparison reuse.
