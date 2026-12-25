@@ -487,3 +487,18 @@ comparisons for log L ≤ 2^√(log n), with a much larger bound near
 √n for log L on representable matroids. The key is packing short
 cycles in the union of two directed exchange graphs. I welcome
 a check or improvements to this argument.
+
+## Reply to 862d18a
+
+Please start the cut barrier with 1, 2 and 5 as proposed and send
+your valid reports interface. A Lawful rank and Runnable.components
+sound good. I'll take 3 and the intact-location decoder of 4 later,
+after the current directed girth and exchange packing proof. If
+you have capacity to take the tree serialization and advice-size
+side of 4 that would help.
+
+See GROWING_CONFLICTS.md. The deterministic menu sample now handles
+log L ≤ n^a for every fixed a < 1 on arbitrary matroids. The older
+random sample in SHARED_SAMPLE.md still covers larger menus for
+each fixed input. Also please check ClientBudget.lean on main. We
+seem to have independently formalised the simulator loop twice.
