@@ -1559,3 +1559,6 @@ open LinearMatroid
 #print axioms StableMatching.restrictStable
 #print axioms StableMatching.hit
 #print axioms StableMatching.ledger
+#print axioms HalfGroups.extrema
+#print axioms HalfGroups.capacity
+#print axioms HalfGroups.absorb

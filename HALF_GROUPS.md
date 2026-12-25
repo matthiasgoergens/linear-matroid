@@ -265,3 +265,12 @@ those reports is asserted. Combining the two bounds gives
     E(W₁+W₂) ≤ O(n) + 8192 · 16 E A/m₁.
 
 This absorbs in A ≤ m₁n + R(B+W₁+W₂), proving the full statement.
+
+## Verification scope
+
+[Lean](LinearMatroid/HalfGroups.lean) proves that equal multiplicities
+force every minimum, checks the group capacity and retained fraction
+arithmetic, and verifies absorption for scaled expectations. The
+flow construction, probability bound, decoding and comparison tree
+remain written proofs. Only expected comparisons under the prescribed
+law are bounded. No worst-order linear bound follows.
