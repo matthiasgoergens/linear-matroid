@@ -1658,3 +1658,12 @@ open LinearMatroid
 #print axioms MaskedTranscript.sum
 #print axioms MaskedTranscript.shorten
 #print axioms MaskedTranscript.stages
+#print axioms ContactForest.signed
+#print axioms ContactForest.decode
+#print axioms ContactForest.geodesic
+#print axioms ContactForest.boundary
+#print axioms ContactForest.radial
+#print axioms ContactForest.stays
+#print axioms ContactForest.disjoint
+#print axioms ContactForest.pack
+#print axioms ContactForest.answers

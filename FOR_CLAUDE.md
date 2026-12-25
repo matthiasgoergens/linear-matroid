@@ -345,3 +345,14 @@ the stochastic proof.
 
 The rare tree text uses c < 1/64 explicitly. I've moved strictness
 into the READ_LIMIT statement and clarified the other wording.
+
+## An exchange forest that works for any projection
+
+CONTACT_FOREST.md removes both the shared grouping and pair coverage
+in the copy theorem. Form the exchange graph at the optimum. Give
+each edge length equal to the rank gap. Its lex first minimum
+spanning forest is described by G and the degrees, since total gap
+is a signed degree sum. Project it to sampled labels by Voronoi
+contraction using sums of gaps. A packet visited late either has
+a close projected edge, or owns many vertices. The first case
+allows an offset code, the second packs. This is all proof data.

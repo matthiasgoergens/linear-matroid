@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Exchange forests and singleton coverage](CONTACT_FOREST.md)** —
+  sample each label with constant probability. No pair needs to
+  survive together, and each projection can have a different grouping.
+  A minimum spanning forest of the exchange graph costs 4n bits.
 * **[Hidden projections of adaptive transcripts](MASKED_TRANSCRIPT.md)**
   — recover only the requested answers seen by a mask, with earlier
   answers available. This permits copy layouts on random subsets.

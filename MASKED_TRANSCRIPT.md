@@ -1,5 +1,8 @@
 # Recovering an adaptive transcript from hidden projections
 
+[Exchange forests](CONTACT_FOREST.md) remove both pair coverage and
+the common grouping assumption in the application below.
+
 A mask may hide most of the answers and depend on the input.
 A different mask could even lead to a completely different way of
 compressing the answers it sees. We can still bound the entropy
