@@ -1919,3 +1919,4 @@ open LinearMatroid
 #print axioms LinearMatroid.CoreRepair.path
 #print axioms LinearMatroid.CoreRepair.core
 #print axioms LinearMatroid.CoreRepair.schedule
+#print axioms LinearMatroid.CrossRelease.projectionBudget

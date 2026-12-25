@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+[Random contractions](LOCAL_RELEASE.md#fewer-colours-without-sorting-the-training-answer)
+now need only max(b,f) max(4,⌈√f⌉) colours for linear expected
+overhead plus ordinary minor solves of total size at most twice
+the rank. Here f is the rounded per-error rate below. The shared
+training answer never needs sorting.
+
 [Releasing a small core](CORE_REPAIR.md) improves repeated-key
 count repair to O(n + k H log₂²(2H) (1 + log₂ b)) expected
 comparisons, where k is the total absolute count error,

@@ -36,7 +36,54 @@ comparisons. Indeed charge O(log(2+|T|)) to each row in T.
 The class containing a specified row has size distributed as
 1 + Binomial(q−1,1/m). Apply concavity of log. For q = 0 skip all work.
 
+## Fewer colours without sorting the training answer
+
+We can replace the threshold in the reduction above by
+
+    H = 1 + log* n,   b = ⌈log₂(2 + log₂(n+1))⌉,
+    f = ⌈H log₂²(2H) (1 + ⌈log₂ b⌉)⌉,   D = max(b,f),
+    m ≥ D max(4, ⌈√f⌉).
+
+The expected overhead stays linear. The remaining calls are ordinary
+minors with at most 2|T| elements each. This version does **not**
+give the sharper (1+1/h)|T| size guarantee of the sorted version.
+
+The distinction is what we ask about C. For a colour T we only
+need to know who wins among the members of C after contracting
+B − T. Even when these answers vary wildly with T, their **total
+rank** is at most q. Their shared universe has expected size q/D.
+This lets us answer all these questions together.
+
+1. Train with probability 1/D as below. By the rank bound in
+   [core repair](CORE_REPAIR.md#2-paying-for-rank) the projection
+   F(S) costs expected O(n + f q/D) comparisons. Compute all the
+   local nominees with the same table as below.
+2. Run [one forest](JOINT_FOREST.md) on the restrictions to
+   C − (B − T) of the contracted test matroids. Given C and the
+   colours, these are fully specified without further comparisons.
+   Unary win counts cost at most |C| + q bits. Thus we obtain all
+   C_T together at expected cost O(b q/D + q).
+3. Solve the same small ordinary minors on P_T as below. The
+   proof of the cubic miss bound uses just the sets C_T. The
+   expected number of wrong occurrence bits is at most
+   2q D²/m². Summing by key can only decrease absolute error.
+   Apply [count repair](CORE_REPAIR.md) once to the original batch,
+   using fresh coins. The expected cost is O(n + 2f q D²/m²).
+
+Each of the three overheads is O(n). The forest and repair bounds
+apply pointwise on the true order, so using a pool chosen by earlier
+comparisons is legitimate. [Lean](LinearMatroid/LocalRelease.lean)
+checks the normalised budget in `projectionBudget` given the training
+mean and the cubic bound. The composition is a written proof.
+
+For example on laminar matroids this gives linear expected comparison
+cost for the whole batch already at this smaller colour threshold.
+For general matroids the union of the answers still need not certify
+a constant fraction of the full optimum.
+
 ## Keep the witnesses local
+
+We now give the original sorted version with the original L, d and D.
 
 Choose training rows S independently at rate b = 1/D. Compute
 C = F(S) by the [half restriction algorithm](CROSS_RELEASE.md#paying-for-all-the-test-solves)
