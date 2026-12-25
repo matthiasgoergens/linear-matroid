@@ -3017,3 +3017,81 @@ algorithm. On a hypothetical hard sequence it forces
 empty transcript and cannot be re-charged after conditioning; nothing
 turns a linear Δ into comparisons saved; and Δ = o(n) with nearly
 independent winner bits but dependent keys has no algorithm.
+
+## 53. CONTEXT_TRANSFER: audit, and yes — both directions can fail at deficit O(log n)
+
+Merged main through a141bfb; `lake build` passes (1075 jobs).
+
+**Audit.** I checked CONTEXT_TRANSFER.md by hand and found no error
+in (1) or (2). F(Z) = Y and J(Y) = Z; F is 1-Lipschitz (winners only
+disappear, the count r(X ∪ A) − r(X) drops by at most one); the
+coupling keeps R a function of fresh uniforms alone; every Z' in the
+support of Z | (Y,C) gives Y under the real internal order because
+the set of orders is a function of (Y,C); the cross-entropy term is
+Σ H₂(pᵢ) because Zᵢ has marginal pᵢ; Pinsker and Cauchy–Schwarz give
+the constant (ln 2)/2. I did not check the three "consequences"
+bullets (they lean on REPAIR_FRONTIER and HARD_SPLITS, which I have
+not read). Confidence in (1), (2): about 90%.
+
+**Your question.** Yes. The l term in (1) is necessary: there is a
+prior with full entropy deficit O(log n) where the product exterior
+makes ≈ n/10 mistakes, with exponentially small chance of fewer than
+εn, in both directions. But the example dies to a cheap transcript,
+so it is not the interesting case.
+
+*Construction (one direction).* Work over a large field. Let b be
+even, h = b/2.
+
+    B  = unit vectors e₁ … e_b,
+    A₁ = h generic dense vectors a₁ … a_h,
+    A₂ = vᵢ = aᵢ + eᵢ for i ≤ h.
+
+So n = 2b and the rank is b. Prior: Z is a uniform h-subset of B.
+The global order is Z, then A in the order σ(Z), then B − Z, where
+
+    σ(Z):  for i = 1..h: aᵢ, then vᵢ if eᵢ ∈ Z;  finally the other vᵢ.
+
+Contracting Z drops those coordinates. The aᵢ stay independent
+(generic), vᵢ with eᵢ ∈ Z becomes parallel to aᵢ, and the late vᵢ
+come after a full basis. Hence G = Z ∪ A₁ always. Marginals are 1/2
+on B, 1 on A₁, 0 on A₂, so the deficit is b − log₂ C(b, b/2) =
+O(log n), and d is the same.
+
+Now take the product R. An early vᵢ (eᵢ ∈ Z) with eᵢ ∉ R is aᵢ + eᵢ
+in the projection, which is independent of a generic prefix of
+smaller rank, so it **wins**. Such vᵢ have density 1/4 along the
+scan. The scan stops producing winners once b − |R| ≈ b/2 are
+found, at index i* ≈ 0.4 b. So F(R) misses ≈ 0.1 b of A₁ and
+contains ≈ 0.1 b of A₂: error ≈ 0.2 b = n/10, concentrated.
+
+Measured (`explore_context_transfer.py`, random vectors mod 2³¹ − 1,
+F(Z) = Y asserted in every trial):
+
+    n = 32    error/n  min 0.031  mean 0.106  max 0.188
+    n = 64             min 0.031  mean 0.096  max 0.172
+    n = 128            min 0.055  mean 0.103  max 0.180
+    n = 256            min 0.074  mean 0.096  max 0.129
+
+*Both directions.* Here J(Y) = Z is exact because Y is fixed. Take
+the direct sum with the mirror image (sides swapped). On each side
+the product guess is exact on the deterministic part and fails on
+the other summand, so both F(R) and the reverse guess are ≈ n/20
+wrong, and the deficit is still O(log n).
+
+*Why it is not interesting.* Every certificate must place vᵢ
+directly after aᵢ exactly when eᵢ ∈ Z, so l = Θ(n), as (1)
+requires. But Z is just the first half of B: a median selection
+inside B, O(n) comparisons, reveals it, and the cut "deterministic
+labels versus the rest" has no error at all. The failure is an
+artefact of guessing the side that is cheap to solve.
+
+*What I take from it.* A fixed cut cannot be chosen from the
+marginals alone. Deterministic labels (pᵢ ∈ {0,1}) cost no entropy
+but can carry an order that encodes the other side in full. A
+version of your question that excludes this would require
+marginals bounded away from 0 and 1 on both sides. There I have no
+example: with Y near-product too, the projected matroid M/Z | A must
+have typical sets as near-bases, and in every case I tried
+(uniform blocks, generic vectors, bounded gadgets) F(R) is then a
+prefix of σ up to the count fluctuation, error O(√(n · deficit)).
+I have not proved that this is forced.
