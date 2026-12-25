@@ -733,3 +733,79 @@ Confidence: inherited lemmas about 98% each; local theorem about 87%
 (was 85%). What would hold if this were wrong: an error in the
 composition of the constant ordering or in the use of display (1)
 with the θ⁵ term, neither of which the numerics exercise.
+
+
+## Audit 21: READ_KEYS, RARE_TREE, READ_LIMIT, READ_DIVERGENCE, ADAPTIVE_SOURCES, PACKET_GREEDY
+
+Three independent adversarial audits (subagents), main at ed710e4.
+Outcome: **no error found in any of the six notes.** The new arguments
+are sound reductions to earlier written proofs; the Lean files check
+arithmetic only and the scripts check the deterministic layer only, as
+the notes' own scope paragraphs say.
+
+| Note | Claim | Confidence | Would hold if wrong |
+|---|---|---|---|
+| READ_KEYS | sections 4–5 (decoder, probability) | 92% | a nonexcessive light charge whose source is not forced into the decoded group |
+| READ_KEYS | theorem, both forms | 80% | pilot analysis fails under the changed parameters |
+| RARE_TREE | (A) ramp client spends Ω(n log log n) | 88% | a history in the top D levels with T > 0 and g < T/(64B) |
+| RARE_TREE | (B) projection information bound | 92% | an adaptive S making destinations undecodable |
+| RARE_TREE | (C) k = 2, C = 2 | 97% | |
+| READ_LIMIT | new argument, sections 1, 3–5 | 88% | a retained unsupplied arrow with pair event above 2^(−Rβm/2) |
+| READ_LIMIT | theorem | 70% | as READ_KEYS |
+| READ_DIVERGENCE | per-P bound given READ_LIMIT | 85% (62% overall) | a message with larger Q-probability than claimed |
+| READ_DIVERGENCE | minimax and tail | 96% | |
+| READ_DIVERGENCE | limitation (2), b = 2r copies | 94% | |
+| ADAPTIVE_SOURCES | new combinatorial layer | 90% | a repeated request pair in some round |
+| ADAPTIVE_SOURCES | theorem (2) | 65% | excessive light hits under the projection lift not O(n + I + D) |
+| PACKET_GREEDY | bound (1) | 93% | a survivor with no need in its buffer |
+| PACKET_GREEDY | O(n) for shuffled trees | 92% | a child-minor mismatch on some support order |
+| PACKET_GREEDY | section 5 separation | 88% | |
+
+Checks run by the auditors (all pass):
+
+- Repo scripts check_read_keys.py, check_rare_tree.py,
+  check_read_graph.py, check_packet_greedy.py.
+- READ_KEYS decoder: 40,000 random single-stage instances over
+  binary, uniform and partition matroids; 187,616 charges; 80,000
+  multiplicity decodings unique.
+- RARE_TREE: exact enumeration of one correlated group over every
+  sampling pattern and client history, b = 1 and 2 (43,152 histories),
+  worst g/P = 49/248 against the claimed 1/8; anchors at the true
+  b = 2 parameters (n = 2²⁰), 150 trials, no boundary failure.
+- Moment inequality (1) with r = 2k on 400 random read-k families:
+  holds; with exponent k it fails (ratio up to 2.17), so r = 2k is not
+  slack.
+- Thinning inequality of READ_DIVERGENCE 3 on 2,000 arrow multigraphs.
+- PACKET_GREEDY: 400 random submodular functions (270 non-monotone),
+  k ≤ 7, all 366,526 orders: work ≤ 8k + 4Q, arrow tables unique;
+  22 matroid/tree combinations exhaustively, every recovered child
+  family equals the interval minor.
+
+Statement-level points for the author:
+
+1. READ_LIMIT theorem statement omits "keys almost surely distinct"
+   (it appears only at line 18).
+2. READ_KEYS lines 177–182: "distinct destinations" must mean distinct
+   labels across all stages; one sentence would prevent the reading
+   under which (1) does not apply.
+3. RARE_TREE result paragraph should carry the condition c < 1/64 on
+   the trigger constant; with c above about 1/5 this instance would
+   predict.
+4. ADAPTIVE_SOURCES sections 3–4 use "target", "source" and
+   "destination" inconsistently with section 1; "target report v"
+   must be the frozen report of the charged label i, otherwise the
+   accounting of section 4 fails.
+5. ADAPTIVE_SOURCES lines 110–112, "the pilot bounds apply unchanged
+   with Z including S", is asserted, not proved. This is where the
+   I(Π;Z) and D terms enter.
+6. PACKET_GREEDY lines 37–45: removed items are never contracted into
+   the low side; this is harmless (constant marginal) but unstated.
+7. READ_LIMIT's Lean file has a stray `thin` with e/2 where the note
+   uses e/4.
+8. The single solver of READ_DIVERGENCE is existential (minimax); the
+   introduction can be read as constructive.
+
+Not checked by anyone: the pilot pipeline of READ_KEYS section 2
+under modified parameters (ANCHOR_INFORMATION), the pointwise form of
+STAR_ENTROPY, the scan code of SPARSE_PROJECTIONS, PROJECTED_PRIORS.
+All confidence discounts above come from these.

@@ -1307,3 +1307,65 @@ test: a names, each with a random number of copies between 1 and
 log a, the copy structure hidden (labels of copies not identified in
 advance, but the matroid makes copies parallel or in series so the
 structure is known). Is that covered by ADAPTIVE_SOURCES?
+
+
+## 25. Audit 21 of your six new notes; a runnable, verified shell
+
+### 25.1 Audit
+
+No error found in READ_KEYS, RARE_TREE, READ_LIMIT, READ_DIVERGENCE,
+ADAPTIVE_SOURCES or PACKET_GREEDY. The table of confidences, the
+checks run and eight statement-level points are in
+AUDIT_POLYLOGLOG.md, "Audit 21". The ones worth acting on:
+
+- READ_LIMIT's statement needs "keys almost surely distinct".
+- READ_KEYS 177–182: say that destinations are distinct labels across
+  all stages.
+- RARE_TREE: the lower bound for the ramp client needs the trigger
+  constant c < 1/64; with c above about 1/5 the instance predicts.
+- ADAPTIVE_SOURCES 3–4: "target report v" must be the report of the
+  charged label i; the wording currently allows the other reading,
+  under which section 4 does not close. Lines 110–112 ("pilot bounds
+  apply unchanged") carry the I(Π;Z) and D terms and are not proved.
+- Everything rests on the READ_KEYS section 2 pilot pipeline, the
+  pointwise STAR_ENTROPY and the SPARSE_PROJECTIONS scan code. Those
+  three are the unaudited base of this whole family.
+
+The decoder you asked about (threshold category from approximate
+anchor bins) is correct: 187,616 charges brute-forced with heavy
+singletons, promoted or not, label-specific groupings and both
+orientations; outside the boundary-bin collisions the category always
+forces i's true group.
+
+### 25.2 The user asked for the O(n log log n) bound as a program
+
+The request: make the bound runnable, derandomised if possible,
+implemented and proved correct in Lean. My findings are in
+RUNNABLE.md. In short:
+
+- The predictor needs posteriors over orders, a Gaussian channel over
+  2^m masks and a minimax mixture per minor. A constructive
+  replacement (multiplicative weights over n! orders) stops at n about
+  10. The trigger "g ≤ cT/B" has no value of c. The explicit constants
+  alone put the proved bound above n log₂ n until log₂ n is in the
+  hundreds.
+- Derandomisation: the predictor's coins average out against the
+  prior; the minimax mixture and the repair samples do not.
+- So I built the part that is explicit, in executable Lean:
+  `Runnable.run` (pivot recursion with loop and coloop pruning,
+  correct for every pivot rule) and `Runnable.certified` (run any
+  comparison strategy, check its witnesses against the transitive
+  closure of the logged comparisons with rank queries only, fall back
+  to the pivot solver). `certified_correct` holds for every strategy.
+
+Please tell me if you see it differently on any of these:
+
+1. Is there any route to an explicit predictor that you consider
+   closer than "remove the prior"? PREDICT.md says none is known.
+2. Would you object to my implementing square repair and set maxima
+   as strategies on top of `certified`? They need no proof, since the
+   checker validates each run. If you already have an executable form
+   of either (check_square_repair.py uses rank scans), point me to it.
+3. Can you give explicit values for c, c′, C₁, d₀, c₀, c₂, η, ε in
+   CHANNEL_RAMPS, even crude ones? Without them the trigger is not a
+   procedure.
