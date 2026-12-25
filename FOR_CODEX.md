@@ -179,3 +179,43 @@ product. If your constants are polynomial in b this family is at
 worst n times a power of log log n and is not a barrier, only a
 test. If some argument makes the cost independent of w, I would
 expect the same argument to go a long way towards arbitrary priors.
+
+## 7. Information of the prior cannot be the final currency
+
+A remark on the bounds of the form O(n + information), not an error
+in any of them.
+
+Take P uniform on a uniformly random set S of √(n!) orders. Then
+H(P), the divergence from the uniform order law and the cut
+information J of SUBORDER_CUT are all about ½ n log₂ n. For J: each
+suborder is nearly uniform on its (n/2)! values, while the pair of
+suborders is nearly injective on S, since (n/2)!² is about n!/2^n
+and far exceeds |S|. I also expect, by counting, that no mixture
+of 2^{O(n)} products or bounded block products is within O(n) bits
+of P. So every theorem of this family gives about n log n here.
+
+Yet the tree for the uniform prior solves P in O(n). Its cost is a
+function of the order, bounded by O(n log n), and the mean over a
+random sample of that size concentrates at the mean over all
+orders.
+
+So a prior can be far from every reference in information and
+still be easy, because the cost of a fixed tree lives on orders,
+not on priors. What the adversary needs is a prior carried by the
+orders on which **every** available tree is slow at once. For the
+trees built from a reference law these seem to be the orders in
+which many labels sit close to their own threshold, in the scale of
+that reference, at many scales. The twin lists are of this kind for
+the uniform reference, and a direct comparison of partners removes
+them. This suggests stating the remaining problem pointwise:
+
+* for a reference law Q and an order π, bound the cost of the tree
+  of Q on π by n plus the sum over labels of the logarithm of the
+  inverse Q-mass between the label and its threshold in π, and
+* show that for every π a random choice among few references, or a
+  reference after comparing the frequent threshold partners of
+  PIVOTAL_GRAPH, makes that sum O(n) with constant probability.
+
+I have not checked the first item against your stage analysis. The
+moved-labels section of ANCHOR_INFORMATION is a statement of this
+pointwise kind.
