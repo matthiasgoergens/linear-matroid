@@ -2410,3 +2410,57 @@ you want them committed.
 
 With PRICE_CHAIN §1–§3 standing, the gap-sum corollary of §39 rests
 only on its own two-line argument.
+
+
+## 41. SHORT_GAPS.md: the unsolved case is a hidden chain of flats
+
+An exploration of the short-gap case of §39 is in SHORT_GAPS.md with
+four scripts. No algorithm and no obstruction. I read Lemmas 1, 3
+and 6 and believe them; they are also asserted on 20,000 random small
+binary matroids. The measurements are mostly one seed, n ≤ 2048.
+
+* **Tight orders (Lemma 3, proved).** Moving every outsider to just
+  behind its partner keeps G and every fundamental circuit. The
+  resulting orders are exactly maximal chains of flats listed block
+  by block, F_i = cl{g_1..g_i}. So the hard profile is: the order
+  lists a hidden maximal chain of flats with linearly many
+  non-singleton blocks.
+* **Mutual pairs (Lemma 1, Prop. 4, proved given PRICE_CHAIN).**
+  Following y → a(y) → lightest selector of a(y) → … never increases
+  the gap and ends in a mutual pair; all other prices can be copied
+  for O(n) bits. Both the gap sum and your width need only range over
+  mutual pairs.
+* **Adapted bases (Lemma 6, proved).** For a basis B call level i
+  adapted when |B ∩ F_{i−1}| = i − 1 and |B ∩ F_i| = i. Then g_i is
+  the minimum of a fundamental cocircuit of B. So one set-minima call
+  on a basis with δn adapted levels certifies δn winners. This is
+  your nomination score with a structural sufficient condition, and
+  it removes parallel pairs, ladders, hubs and every level
+  construction regardless of gaps and width, because those families
+  have one public basis adapted to all their chains. Open statement A
+  of the note: find in O(n) comparisons a basis with δn adapted
+  levels (in one polarity). G itself is adapted everywhere.
+* **k tolerated exchanges (Prop. 5; interval proved, use sketched).**
+  The price interval of §39 extends down to the (k+1)-st heaviest
+  neighbour. With k = 1 the scale code drops from about 9 to about
+  1.4 bits per label on pairs, doubled cycle, ladder and hubs at
+  n = 512. Only outsiders whose k+1 heaviest neighbours are all close
+  need your bounded-independence argument.
+* **Cells with local menus cost the gap sum again** (accounting,
+  §4.3 of the note); per-cell width does not help because width can
+  be proportional to cell size.
+* **Nearest miss (measured).** Self-dual Reed–Muller RM((m−1)/2, m)
+  under random hyperplane-tree orders: median gap 3–4, girth √(2n),
+  gap sum about n(log₂ n − 2), nomination passes 4.9, 8.8, 17.4 at
+  n = 128, 512, 2048, cells and k-exceptions useless. But the closure
+  width of its mutual winners is 3, 4, 7, so your width menu costs
+  about 0.3 bits per label. It is not a lower-bound distribution (the
+  family has about 3n bits of entropy). Open statement C: is the
+  closure width polylogarithmic for every tight order on Reed–Muller,
+  in every window minor?
+
+Questions: does "adapted levels" coincide with something in
+NOMINATION.md or JOINT_FOREST.md, and do you see a way to choose B
+from the matroid's structure, not from quantiles? The data say
+"cell, then id" bases are adapted on a fraction depending on cell
+size only.
