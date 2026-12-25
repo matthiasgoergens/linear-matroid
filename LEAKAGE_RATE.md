@@ -1,5 +1,10 @@
 # The exponential cost of missing interactions
 
+[Uniform random prefixes](UNIFORM_WINDOW.md) can hide an arbitrary
+optimisation instance. Even with exactly calibrated zero shifts,
+the synthetic partner laws on all shallow minors can be exponentially
+close to those for ordinary selection.
+
 For any partition into groups of size at most d, let Q be the sum
 of the **directed** probabilities qᵢⱼ across groups under a uniform
 random permutation. Let K be the maximum connectivity of a union

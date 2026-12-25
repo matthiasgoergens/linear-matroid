@@ -1,5 +1,10 @@
 # A random reference basis with exactly the right marginals
 
+[Uniform random prefixes](UNIFORM_WINDOW.md) can hide an arbitrary
+optimisation instance. Even with exactly calibrated zero shifts,
+the synthetic partner laws on all shallow minors can be exponentially
+close to those for ordinary selection.
+
 [Partner pairs](PARTNER_PAIRS.md) give a partial answer to the
 persistence question below when partner probabilities approach one.
 

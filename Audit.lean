@@ -1949,3 +1949,11 @@ open LinearMatroid
 #print axioms LinearMatroid.LeakageRate.cut
 #print axioms LinearMatroid.LeakageRate.pivotal
 #print axioms LinearMatroid.LeakageRate.factorSix
+#print axioms LinearMatroid.UniformWindow.nearPrefix
+#print axioms LinearMatroid.UniformWindow.tails
+#print axioms LinearMatroid.UniformWindow.force_core
+#print axioms LinearMatroid.UniformWindow.correction
+#print axioms LinearMatroid.UniformWindow.enough
+#print axioms LinearMatroid.UniformWindow.roundPair
+#print axioms LinearMatroid.UniformWindow.minorRank
+#print axioms LinearMatroid.UniformWindow.markovBase
