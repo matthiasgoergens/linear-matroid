@@ -1777,3 +1777,10 @@ open LinearMatroid
 #print axioms Runnable.ClientGeometry.clientRun
 #print axioms Runnable.ClientGeometry.model
 #print axioms Runnable.ClientGeometry.comparison_bound
+#print axioms Runnable.ExchangeCuts.componentMinor
+#print axioms Runnable.ExchangeCuts.orderedBasis
+#print axioms SplitCode.bitOrder
+#print axioms Runnable.IndexedGraph.inputs
+#print axioms Runnable.IndexedGraph.geometry
+#print axioms Runnable.scripts_lawful
+#print axioms Runnable.split_play_lawful

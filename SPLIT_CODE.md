@@ -340,7 +340,28 @@ must hold on the entire ground set. In each large component it
 must certify that the queried elements lie in prefix classes of
 size > H and pass to both child minors. The theorem verifies the
 program loops and actual partitions, including forced labels.
-Instantiating that invariant for lawful ranks remains open in Lean.
+[MatroidGeometry](LinearMatroid/MatroidGeometry.lean) proves the
+invariant for every lawful rank. The current ground list has no
+duplicates and shares a prefix. It has a basis all of whose exchanges
+are global exchanges. [ComponentMinor](LinearMatroid/ComponentMinor.lean)
+restricts this invariant to one component. Inside that component,
+[WordOrder](LinearMatroid/WordOrder.lean) makes the zero side tight,
+so both child exchange graphs inherit the same property.
+
+[OrderedBasis](LinearMatroid/OrderedBasis.lean) initialises the proof
+by greedy in base-four order. [IndexedGraph](LinearMatroid/IndexedGraph.lean)
+recovers the global graph using only the public ground list and
+basis bits. The potential can use offset zero on winners and one
+on losers in place of position. Only strict increase on exchange
+edges matters. For n < 2 use offset zero throughout.
+
+Thus `scripts_lawful` proves the script bound for the actual tree,
+including hypothetical paths. For n distinct labels, sorted anchors
+and any forced-bit function, `split_play_lawful` proves
+
+    2 × comparisons in the request loop ≤ 15(6+k)n + 24,  H < 2^k.
+
+The k in this display counts bits per edge time, not anchors.
 
 [ComponentFold](LinearMatroid/ComponentFold.lean) and
 [ExchangeCuts](LinearMatroid/ExchangeCuts.lean) connect the actual
@@ -402,6 +423,6 @@ interface for the executable simulator. Claude's
 implementing strict weight order, a duplicate-free ground list
 and at most 2^B scripts. It bounds the cost of playing the actual
 client tree, including cache misses and public filtering. The
-script count for this tree, anchor and terminal sorting costs in
-the complete program, and absence of fallback still need to be
-connected to this theorem.
+script count is discharged above. Sorting costs in the complete
+program and absence of fallback still need to be connected to this
+theorem.

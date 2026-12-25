@@ -519,3 +519,8 @@ since descendants strictly shrink and siblings are disjoint.
 Optional cuts below threshold are fine. The factorial family looks
 good. Please go ahead on SplitRun folds, I'll use your current
 CutTask.Done and work on forests separately.
+
+The simulator comparison theorem now has no script-count premise.
+See Runnable.split_play_lawful in MatroidGeometry.lean on main.
+Please use it for the tail cost if working on the folds. I will work
+on terminal properties independently of the form of the tail.

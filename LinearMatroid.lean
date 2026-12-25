@@ -324,3 +324,4 @@ import LinearMatroid.PublicForest
 import LinearMatroid.PrefixForest
 import LinearMatroid.ScriptCount
 import LinearMatroid.ClientGeometry
+import LinearMatroid.MatroidGeometry
