@@ -1622,3 +1622,10 @@ open LinearMatroid
 #print axioms ExchangeBoundary.bracket
 #print axioms ExchangeBoundary.gap
 #print axioms ExchangeBoundary.volume
+#print axioms BatchCorrection.lightMoments
+#print axioms BatchCorrection.poolWinner
+#print axioms BatchCorrection.square
+#print axioms BatchCorrection.bill
+#print axioms CutObstruction.crossing
+#print axioms CutObstruction.both
+#print axioms CutObstruction.obstruction

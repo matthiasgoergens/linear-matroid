@@ -1,5 +1,8 @@
 # Repairing a prediction with one shared random minor
 
+[Batch correction](BATCH_CORRECTION.md) uses just two arrows for
+many predictions sharing one weight order.
+
 [Changing the terminal solver](REPAIR_FRONTIER.md) improves the single-use
 bound to O(n + k b log₂(2b)) with b = 1 + log₂(1 + log₂ n).
 

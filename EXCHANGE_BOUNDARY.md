@@ -1,5 +1,8 @@
 # Two local solves certify decisions through every larger release
 
+[Cut loads](CUT_LOAD.md) compress the external lists to cross-only
+winners when a hierarchy is available.
+
 Fix any matroid, a reference basis B and the true strict weight
 order, cheap first. Build a bipartite graph H on all labels. Join
 b in B to x outside B when B−b+x is a basis **and x is cheaper**.

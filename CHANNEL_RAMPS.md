@@ -168,13 +168,35 @@ the known prefix. In particular no later covariance is queried.
 
 ## 5. Global time in the comparison model
 
-Use [the stopped-path client](STOPPED_PATHS.md) with b=log₂(2L).
+From [stopped paths](STOPPED_PATHS.md) reuse only the client, its
+two budgets and the path lemma. We give the transfer for this
+different local hypothesis directly. Put b=log₂(2L), δ=1/64.
+After learning a split use section 4 when θ ≥ 1/L and g ≤ cT/B,
+and otherwise continue without predictions. Its mean errors are
+at most δ E u/2 conditionally on the preceding client transcript,
+averaging over the split. Hence the same one-fixing argument gives
+δn mean final bit errors. The budgets are Σ E m = O(nL) and
+Σ E g ≤ n/4 + δn/2.
 Below θ=1/L split entropies sum to O(n) in expectation. Above
 that threshold B≤b. If g>c T/B the split costs O(bg) bits, giving
 O(nb) by the variance budget. Otherwise T≤O(b E u), so these
 splits and local sorting cost O(nb) in expectation by disjointness.
-Leaf sorting also costs O(nb). The unchanged error bound, path
-simulation, minimax and exact repair give the theorem.
+Leaf sorting also costs O(nb). The path lemma therefore gives a predictor
+of mean comparison cost at most K n b for each prior, for a common K.
+
+For this fixed matroid the finite comparison game has loss
+
+    comparisons / (K log₂(2L)) + wrong bits / δ.
+
+Prune repeated comparisons, so only finitely many deterministic
+trees with mask outputs are needed. Each prior has mean loss at
+most 2n against its predictor. Finite minimax gives a mixture with
+mean loss at most 2n separately on each order. Its expected errors
+are therefore at most n/32. Use a fresh mixture on every minor in
+[exact square repair](BATCH_VARIANCE.md#5-convert-to-an-exact-worst-input-algorithm).
+The expected sum of child sizes is at most n/2 + 8n/32 = 3n/4.
+Summing over generations with the nondecreasing factor log₂(2L)
+proves the claim.
 
 [A stronger retention estimate](CHANNEL_RETENTION.md) pays all
 prediction splits in linear total entropy and replaces sorting by

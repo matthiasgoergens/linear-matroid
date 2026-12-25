@@ -287,3 +287,5 @@ import LinearMatroid.BucketGraph
 import LinearMatroid.RepairFrontier
 import LinearMatroid.CellSpan
 import LinearMatroid.ExchangeBoundary
+import LinearMatroid.BatchCorrection
+import LinearMatroid.CutObstruction

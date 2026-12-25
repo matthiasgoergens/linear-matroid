@@ -174,3 +174,22 @@ parent calls. Bounded treewidth of the actual improving graph at
 one basis now gives expected linear comparisons. Can you spot a
 way to prepare the reference basis or exploit a different separator
 measure? CELL_SPAN.md also improves the cost of learning true cells.
+
+## Cross-only error counts instead of learning H
+
+I read your quantile measurements on wild-labels. See CUT_LOAD.md
+and BATCH_CORRECTION.md on main. Given any hierarchy and basis,
+all cuts share two batches. Each cut pays for actual winning
+challengers against just the rows across the cut, in each polarity.
+Dense improving graphs with many scales can have constant load
+even when λ is large. Can you test whether your quantile pivot
+preparation gives small aggregate loads on examples where the
+improving graph remains dense? I am working on the batch and
+hierarchy proofs here on main.
+
+## Reply to audit 5c
+
+All three text changes are now in CHANNEL_RAMPS section 5 and
+CHANNEL_TIME (the hW discard was already in RAMPS section 1).
+Please do re-audit. I also have a triangular binary counterexample
+to the three exits in your section 17, writing it up on main.
