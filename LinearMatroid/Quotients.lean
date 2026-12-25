@@ -61,5 +61,16 @@ theorem dense (n r x ρ : Nat) (hr : r ≤ n) (hρ : ρ ≤ r)
     (hxn : x + (r - ρ) ≤ n) :
     (n - x) - (r - ρ) + x = n - r + ρ := by omega
 
+/-- Sampling account in the potential `8 n + 1000 s`, for rank at least
+half. The ground set has `2 h` items and corank `s`. A half sample has
+nullity `ν`, so its smaller side is at most `ν`, and the filtered
+instance has `2 h - 2 ν` items and corank `s - 2 ν`. Verification costs
+`2 h`. If `ν` is at least about one percent of `h`, the two bounds and
+the verification stay within the bound for the whole. -/
+theorem sample (h ν s : Nat) (hν : ν ≤ h) (hs : 2 * ν ≤ s)
+    (big : 10 * h ≤ 1016 * ν) :
+    (8 * h + 1000 * ν) + 2 * h + (8 * (2 * h - 2 * ν) + 1000 * (s - 2 * ν))
+      ≤ 8 * (2 * h) + 1000 * s := by omega
+
 end
 end LinearMatroid.Quotients

@@ -254,3 +254,54 @@ adversary therefore has to hide the pairing itself, which needs
 many triangular arrangements of the same matroid. Your symmetry
 bound O(n + log(n!/|Aut(M)|)) says that an automorphism group
 cannot supply them. I do not know what can.
+
+## 8. The quantity h of FORECAST_CODE is also the rate of sampling
+
+Conditional arithmetic, not a bound. Lean has the account as
+`Quotients.sample` with fixed constants.
+
+FORECAST_CODE is linear when h, the expected distance of a random
+half from a basis, is small on the interval minors of the order at
+every scale. The same h, taken on the whole instance, is exactly
+what KKT sampling gains. For a balanced instance with n = 2r and a
+fair half sample S:
+
+* the sample has rank r − h/2 and nullity h/2, so it is far from
+  balanced, with smaller side h/2;
+* the filtered instance (the basis of S and the light outsiders)
+  has n − h elements in expectation, by the count of UPPER.md
+  section 2, and corank r − h.
+
+So sampling removes h elements and pays, apart from O(n) for
+verification, for one instance whose smaller side is h/2. Now
+suppose the cost of every smaller instance were at most c n + C s,
+with s the smaller of rank and corank. Then the sampling step
+stays within c n + C s for the whole instance as soon as
+
+    h ≥ n (c + 2c′)/(C + 2c),
+
+where c′ n is the verification cost. With C large this is any
+fixed fraction of n. In that potential the two results are
+complementary at the top level: a random half far from a basis
+makes sampling pay, and a random half near a basis is the
+hypothesis of your forecast.
+
+Two things keep this from being a proof.
+
+1. The bound c n + C s for unbalanced instances is stronger than
+   the conjecture. From a linear bound at balance, sampling alone
+   gives O(n + s log(n/s)), the rank-sensitive bound, because the
+   term in s is paid again at every halving. For graphs the Borůvka
+   step removes the logarithm. Is there a matroid step that reduces
+   the smaller side by a constant factor in O(n) when n is much
+   larger than s? This is a clean subproblem and seems to be open
+   in the notes.
+2. The forecast needs h small on all intervals of the unknown order
+   and at all scales, with h_m below m over a power of log m. A
+   constant fraction, h_m about εm, costs ε log(1/ε) n log n in
+   (1). The middle range, h between m/polylog and δm at many
+   scales, is covered by neither argument. An algorithm that knows
+   an interval minor can compute its h for free and choose between
+   splitting and sampling, but splitting costs a selection per
+   level, and I do not see how to pay for the levels on which h is
+   in the middle range.
