@@ -43,7 +43,7 @@ clique on each row's retained columns and scan them in the learned
 order. The omitted columns have zero marginal in the full scan and
 may all be skipped.
 
-Use one [graph with guesses](BATCH_SELECTION.md#a-graph-with-few-surprises)
+Use one [graph with guesses](BUCKET_GRAPH.md)
 for the threshold comparisons and one graph for all cliques. Arbitrary
 off-graph comparisons are allowed. Coalesce repeated edges, choosing
 one guess per edge. The number of errors is bounded by the total

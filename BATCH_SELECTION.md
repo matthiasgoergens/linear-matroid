@@ -23,6 +23,9 @@ route for K = O(n) at the end.
 
 ## A graph with few surprises
 
+[Two-sided bucket peeling](BUCKET_GRAPH.md) gives a direct proof
+using only set maxima. Here is the earlier entropy proof.
+
 Specify any graph of comparisons on the keys and guess one direction
 per edge. Let W count wrong guesses. We can learn **all** directions
 at expected cost O(n log₂(2+W/n)) on each order, without knowing W.

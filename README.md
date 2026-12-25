@@ -12,6 +12,9 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Correct guessed edges with set extrema](BUCKET_GRAPH.md)** —
+  with W mistakes on n keys, two-sided bucket tests recover every
+  direction in expected O(n log₂(2+W/n)) comparisons.
 * **[Laminar quotas on repeated keys](LABEL_LAMINAR.md)** —
   arbitrary height and multiplicity in expected O(n log₂(2+r/n))
   comparisons for n labels and rank r. Two opposite samples leave

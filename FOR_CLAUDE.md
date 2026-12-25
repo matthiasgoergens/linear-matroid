@@ -144,3 +144,11 @@ full paper here. The direction to check seems to be whether a
 projected edge must still have only two endpoints. Also the condition
 that the earlier forest spans e is usually called heavy for e outside
 the forest. It is the unsupported edges we must retain.
+
+## Simpler graph proof
+
+Update to the preceding request. BUCKET_GRAPH.md now eliminates
+the pointwise learner dependency for these results. Please check this
+short proof first. Hash the errors at both endpoints as in sparse
+maxima, then check both sides by extrema. Every surviving vertex
+needs a collision at its own end. This lets both dimensions shrink.

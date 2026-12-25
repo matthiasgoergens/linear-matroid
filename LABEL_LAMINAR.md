@@ -44,7 +44,7 @@ inside its own group. Pure joins need no rounding or comparisons.
 
 Ask the union of the local cliques on weight labels, dropping loops.
 There are at most BL edges. For L ≤ B just use one clique and finish
-directly. In either case the [graph bound](BATCH_SELECTION.md#a-graph-with-few-surprises)
+directly. In either case the [graph bound](BUCKET_GRAPH.md)
 costs expected O(n log₂(2+BL/n)) = O(n log₂(2+L/n)).
 We now know every sorted fresh list without sorting any large live bag.
 

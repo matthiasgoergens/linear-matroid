@@ -1582,3 +1582,6 @@ open LinearMatroid
 #print axioms SharedQuota.residual
 #print axioms SharedQuota.truncated
 #print axioms SharedQuota.momentsBound
+#print axioms BucketGraph.survival
+#print axioms BucketGraph.isolated
+#print axioms BucketGraph.keep
