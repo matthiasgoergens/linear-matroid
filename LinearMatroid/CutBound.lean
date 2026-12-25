@@ -430,18 +430,10 @@ theorem barrier (hd : 0 < d) (hs : 0 < s)
   · rw [advs_length]
     exact Nat.le_of_mul_le_mul_left (Nat.le_trans big zs_count) (Nat.pow_pos (by omega))
 
-/-- The same with the arithmetic done: for `d ≥ 576 * 2 ^ e`, more than
-`e * N / 2 - 2` comparisons on half of the inputs, where
-`N = 2 ^ d * s * d` is the number of satellites and `n = 6 * N`. -/
-theorem barrier_explicit (hd : 0 < d) (hs : 0 < s)
-    (world : ∀ z, Ok d s z → ∃ Good,
-      World (pub d s) (pos d s z) (W d s) thr (n d s) (E d s) (Sat d s) Good)
-    (tr : List (List Nat) → List Bool) (g : List Bool → List (List Nat × List Nat))
-    (valid : ∀ z ∈ zs d s,
-      Valid (pub d s).r (pos d s z) thr (g (tr z)) (E d s) ∧ Det (g (tr z)))
-    (e t : Nat) (he : 576 * 2 ^ e ≤ d) (ht : t + 2 ≤ e * (L d * s * d / 2)) :
-    2 * ((zs d s).filter (fun z => (tr z).length ≤ t)).length ≤ (zs d s).length := by
-  refine barrier hd hs world tr g valid t ?_
+theorem advice_budget (hd : 0 < d) (s e t : Nat) (he : 576 * 2 ^ e ≤ d)
+    (ht : t + 2 ≤ e * (L d * s * d / 2)) :
+    6 ^ (L d * s * d) * (2 ^ (t + 2) * (4 ^ (L d * s * d) * d ^ (L d * s * d / 2))) ≤
+      d ^ (L d * s * d) := by
   have N2 : L d * s * d = 2 ^ (d - 1) * s * d + 2 ^ (d - 1) * s * d := by
     have : L d = 2 ^ (d - 1) * 2 := by
       unfold L
@@ -465,5 +457,18 @@ theorem barrier_explicit (hd : 0 < d) (hs : 0 < s)
   have s2 := Nat.mul_le_mul_right (d ^ (2 ^ (d - 1) * s * d)) p2
   refine Nat.le_trans s1 (Nat.le_trans (Nat.le_of_eq ?_) s2)
   simp only [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+
+/-- The same with the arithmetic done: for `d ≥ 576 * 2 ^ e`, more than
+`e * N / 2 - 2` comparisons on half of the inputs, where
+`N = 2 ^ d * s * d` is the number of satellites and `n = 6 * N`. -/
+theorem barrier_explicit (hd : 0 < d) (hs : 0 < s)
+    (world : ∀ z, Ok d s z → ∃ Good,
+      World (pub d s) (pos d s z) (W d s) thr (n d s) (E d s) (Sat d s) Good)
+    (tr : List (List Nat) → List Bool) (g : List Bool → List (List Nat × List Nat))
+    (valid : ∀ z ∈ zs d s,
+      Valid (pub d s).r (pos d s z) thr (g (tr z)) (E d s) ∧ Det (g (tr z)))
+    (e t : Nat) (he : 576 * 2 ^ e ≤ d) (ht : t + 2 ≤ e * (L d * s * d / 2)) :
+    2 * ((zs d s).filter (fun z => (tr z).length ≤ t)).length ≤ (zs d s).length := by
+  refine barrier hd hs world tr g valid t (advice_budget hd s e t he ht)
 
 end LinearMatroid.CutBound

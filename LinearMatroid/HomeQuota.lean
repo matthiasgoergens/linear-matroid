@@ -189,22 +189,22 @@ theorem prefix_tight (nd : E.Nodup) (nb : B.Nodup) (sub : B ⊆ E)
   rw [List.append_nil] at eq
   omega
 
-theorem wins (nd : E.Nodup) (nb : B.Nodup) (sub : B ⊆ E)
-    (w : Nat → Nat) (inj : ∀ x y, w x = w y → x = y)
+theorem wins_on (nd : E.Nodup) (nb : B.Nodup) (sub : B ⊆ E)
+    (w : Nat → Nat) (inj : ∀ x y, x ∈ E → y ∈ E → w x = w y → x = y)
     (order : ∀ x ∈ B, ∀ y ∈ E, y ∉ B → h x ≤ h y → w x < w y)
     (x : Nat) (xe : x ∈ E) : Wins (rank h E B) w [] E x ↔ x ∈ B := by
   let p := fun z => decide (w z < w x)
   let q := fun z => decide (w z < w x + 1)
-  have mem (L : List Nat) (y : Nat) :
+  have mem (L : List Nat) (ls : L ⊆ E) (y : Nat) :
       y ∈ L.filter q ↔ (y = x ∧ x ∈ L) ∨ y ∈ L.filter p := by
     simp [p,q]
     by_cases eq : w y = w x
-    · have := inj y x eq
+    · have : y ∈ L → y = x := fun yl => inj y x (ls yl) xe eq
       grind
     · grind
   have eq := (lawful h E B nd).ext (x :: E.filter p) (E.filter q) (by
     intro y
-    rw [mem,List.mem_cons]; simp [xe])
+    rw [mem E (fun _ h => h),List.mem_cons]; simp [xe])
   have left : rank h E B (E.filter p) = (B.filter p).length :=
     prefix_tight h E B nd nb sub w order _
   have right : rank h E B (E.filter q) = (B.filter q).length :=
@@ -214,13 +214,19 @@ theorem wins (nd : E.Nodup) (nb : B.Nodup) (sub : B ⊆ E)
   by_cases xb : x ∈ B
   · have loose : x ∉ B.filter p := by simp [p]
     have n : (x :: B.filter p).Nodup := List.nodup_cons.mpr ⟨loose,nb.filter _⟩
-    have s : x :: B.filter p ⊆ B.filter q := by intro y; rw [mem,List.mem_cons];simp [xb]
+    have s : x :: B.filter p ⊆ B.filter q := by intro y; rw [mem B sub,List.mem_cons];simp [xb]
     have l := n.length_le_of_subset s
     rw [List.length_cons] at l
     exact iff_of_true l xb
-  · have s : B.filter q ⊆ B.filter p := by intro y; rw [mem]; simp [xb]
+  · have s : B.filter q ⊆ B.filter p := by intro y; rw [mem B sub]; simp [xb]
     have l := List.Nodup.length_le_of_subset (nb.filter q) s
     exact iff_of_false (Nat.not_lt.mpr l) xb
+
+theorem wins (nd : E.Nodup) (nb : B.Nodup) (sub : B ⊆ E)
+    (w : Nat → Nat) (inj : ∀ x y, w x = w y → x = y)
+    (order : ∀ x ∈ B, ∀ y ∈ E, y ∉ B → h x ≤ h y → w x < w y)
+    (x : Nat) (xe : x ∈ E) : Wins (rank h E B) w [] E x ↔ x ∈ B :=
+  wins_on h E B nd nb sub w (fun x y _ _ => inj x y) order x xe
 
 /-- Abstract cut rule valid also in any induced exchange graph.
 Every intact home supplies both a resident winner and a resident

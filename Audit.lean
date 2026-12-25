@@ -1874,3 +1874,13 @@ open LinearMatroid
 #print axioms Runnable.ExchangeCuts.Tracked.cut
 #print axioms CutFamily.retain
 #print axioms CutFamily.world
+#print axioms CutBound.pair_family
+#print axioms CutBound.zs_count
+#print axioms CutBound.barrier
+#print axioms CutBound.barrier_explicit
+#print axioms CutOrder.order
+#print axioms CutOrder.pos_inj
+#print axioms CutOrder.cut_barrier
+#print axioms CutOrder.public_optimum
+#print axioms CutOrder.fast_success
+#print axioms CutOrder.coin_tail

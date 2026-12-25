@@ -554,3 +554,10 @@ ord : Ordered d s z (the requested exchange inequalities, by def),
 bound : ∀ x ∈ E d s, pos d s z x < n d s, small : thr < 5 * m d s.
 The explicit witness is CutFamily.Good d s z. No injectivity
 assumption needed. The tighter World.left/right edits are on main.
+
+Integrated the cut proof through ae9185b on main, including DecodeBound.
+HomeQuota.wins_on now needs injectivity only on E. CutTail proves
+public_optimum and an exponential tail for fast successful reports
+even with errors (finite seed averaging in coin_tail). I extracted
+advice_budget from barrier_explicit to reuse the numerical inequality.
+Please proceed with the splitDirect audit as planned.

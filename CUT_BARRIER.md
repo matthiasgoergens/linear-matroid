@@ -156,8 +156,8 @@ Thus
     H(T) ≥ (N/2) log₂ d − O(n) = Ω(n log log n).
 
 This is asymptotic. For moderate d the linear subtraction may
-make the displayed bound vacuous. The argument requires exact
-recovery and gives no bounded-error guarantee.
+make the displayed bound vacuous. A counting argument below also
+handles algorithms allowed to return invalid reports.
 
 Fixing the coins of a zero-error comparison algorithm gives the
 same argument for every deterministic tree. Its comparison answers
@@ -195,7 +195,8 @@ sequence of earlier sides does not escape the lower bound.
 uniqueness of its scale, boundary and persistence lemmas.
 [Tests](check_cut_barrier.py) exercise the three-choice decoder
 with arbitrary within-location orders. The entropy argument,
-matroid constructions and reduction to one rank tree are written proofs.
+graphic construction and reduction to one rank tree are written proofs.
+The formal nested proof below dispenses with transmitting the tree.
 
 ## Robustness to settling labels early
 
@@ -276,8 +277,10 @@ and that a winner x exchanges with a loser y exactly for
 home(x) ≤ home(y). It proves `wins` for injective orders satisfying
 the required inequalities and `together` for cuts constant on the
 surviving exchanges. These statements allow arbitrary locations
-and label counts. Constructing the cube order family and tracking
-the reports throughout the recursive decoder remain separate.
+and label counts. [CutOrder](LinearMatroid/CutOrder.lean) proves
+the required order and injectivity on the ground set.
+[CutOrder.public_optimum](LinearMatroid/CutTail.lean) applies the
+ground-set version of the winner criterion to every family member.
 
 ### Lean interface for the intact locations
 
@@ -301,3 +304,46 @@ also accounts for the travelling satellites.
 bound and strict order on exchange edges. It only applies to reports
 of recursive cuts. An algorithm outputting the optimum alone has no
 obligation to generate these reports.
+
+
+## How often can a fast algorithm get the reports right?
+
+On the nested family, require at most one distinct report per
+component support. A genuine recursive execution satisfies this
+since each child is strictly smaller and siblings are disjoint.
+This condition rules out dumping every possible cut in a single leaf.
+
+[CutFollow](LinearMatroid/CutFollow.lean) reads the reports directly.
+Follow a satellite with its home until a cut separates them or
+splits the home. The three candidates come from the nearest resident
+location on the satellite's side of that cut and the last split
+resident location seen on either boundary of the current interval.
+A cut can split the residents of at most one location. For every
+pair of opposite journeys along a cube edge, the decoder gets at
+least one destination on its list. Thus at least N/2 satellite IDs
+can use a three-way choice. The rest can name a bit explicitly.
+[CutBound](LinearMatroid/CutBound.lean) bounds the number of advice
+tables per transcript by 4^N d^(N/2), including the choice of IDs.
+
+There are at least (d/6)^N inputs. For a fixed seed there are fewer
+than 2^(t+1) transcripts of length at most t, even without requiring
+a prefix code. Count only inputs producing correct reports in this
+budget. Their fraction is at most
+
+    2^(t+1) 4^N d^(N/2) / (d/6)^N = 2^(t+1) (576/d)^(N/2).
+
+In particular take d ≥ 576·2^e and t + k + 2 ≤ eN/2. Then at most
+2^(−k−1) of inputs are both fast and correct. Invalid reports on
+the other inputs need no decoder. Averaging over seeds, **some
+fixed input** has probability at most 2^(−k−1) of a fast success.
+If success on each input is at least 2/3, taking k = 1 gives
+probability at least 5/12 of exceeding t comparisons on that input.
+This proves the same asymptotic expected lower bound with error.
+
+[CutOrder.fast_success and coin_tail](LinearMatroid/CutTail.lean)
+prove the finite inequalities for threshold below 5m and, in the
+second theorem, a finite list of seeds with repetitions. The general
+averaging argument, asymptotic consequences and variant allowing
+individual removals are written proofs. The probability bound concerns
+reporting all required cuts. On precisely these inputs a solver can
+return B without reading a single weight.
