@@ -1,5 +1,9 @@
 # Which pairs can still change the optimum?
 
+[Queries between two bases](GAP_QUERIES.md) characterise fixed
+comparisons for an intermediate set and reduce both endpoints to
+disjoint problems whose ranks sum to the gap.
+
 **[Unordered batch insertion](CIRCUIT_BIRTH.md).** Given the optimum
 on U, one summary answers all keep, contract and delete choices on C.
 Its expected comparison cost is linear when components on C stay

@@ -1,5 +1,9 @@
 # From open heaps to matroid quotients
 
+[Queries between two bases](GAP_QUERIES.md) characterise fixed
+comparisons for an intermediate set and reduce both endpoints to
+disjoint problems whose ranks sum to the gap.
+
 **Update.** [Two heaps with transfers](TWO_HEAPS.md) resolves the
 path and representative questions in Section 3 and gives a
 deterministic linear comparison bound for the class G.

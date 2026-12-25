@@ -1,5 +1,9 @@
 # Paying only for outsiders
 
+[Queries between two bases](GAP_QUERIES.md) characterise fixed
+comparisons for an intermediate set and reduce both endpoints to
+disjoint problems whose ranks sum to the gap.
+
 Take a minimum-basis problem in any matroid with a known ordered
 sample. Members of one block are cheaper than all members of the
 next, but have unknown internal order. There are u other labels.

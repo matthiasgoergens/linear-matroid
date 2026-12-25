@@ -431,3 +431,4 @@ import LinearMatroid.ChainConflicts
 import LinearMatroid.BlockConflicts
 import LinearMatroid.BlockSandwich
 import LinearMatroid.BlockCredit
+import LinearMatroid.GapQueries

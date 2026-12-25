@@ -2283,3 +2283,10 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockCredit.advance
 #print axioms LinearMatroid.BlockCredit.finish
 #print axioms LinearMatroid.BlockCredit.budget
+#print axioms LinearMatroid.GapQueries.sufficient
+#print axioms LinearMatroid.GapQueries.sandwich
+#print axioms LinearMatroid.GapQueries.necessary
+#print axioms LinearMatroid.GapQueries.cross
+#print axioms LinearMatroid.GapQueries.gap
+#print axioms LinearMatroid.GapQueries.contract
+#print axioms LinearMatroid.GapQueries.saving
