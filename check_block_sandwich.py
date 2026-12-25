@@ -19,6 +19,8 @@ def trial(columns, blocks, b):
     optimum = winner(range(n))
     maxima = list(map(max, blocks)) + [n]
     blocks.append(set())
+    original = list(map(len, blocks))
+    initial_u = n-sum(original)
     bounds = {x: (1, len(blocks)) for x in set(range(n)).difference(*blocks)}
     while True:
         stats['passes'] += 1
@@ -88,6 +90,20 @@ def trial(columns, blocks, b):
         stats['width exceeds pins'] += width > len(pinned)
         if b*len(pinned) <= n:
             assert b*width <= 3*n
+            keep = set()
+            for group, old in zip(blocks, original):
+                if len(group) <= (b+1)*old:
+                    keep.update(group)
+                elif old:
+                    stats['skipped nonempty original'] += 1
+            mandatory = early & keep
+            forbidden = keep - late
+            left = set(range(n)) - mandatory - forbidden
+            assert b*len(left) <= (b+1)*initial_u + 3*n
+            # Enumerate the residual minor after fixing both sets.
+            feasible = [A for A in bases if mandatory <= A and A.isdisjoint(forbidden)]
+            answer = min(feasible, key=lambda A: [x not in A for x in sorted(left)])
+            assert answer == optimum
             break
 
         stats['absorptions'] += 1

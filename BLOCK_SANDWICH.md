@@ -116,23 +116,29 @@ There are at most b passes, including the last.
 ## Size control and the missing recurrence
 
 One absorption can put nearly all outsiders in the same block.
-If initial blocks have size at most s, an optional variant splits
-any block exceeding 2s after absorption by deterministic median
-selection, recursively until all pieces have size at most s.
-Keep the old upper endpoint of the last piece. Old slot intervals
-expand to include all pieces of their old slots. The proof still
-works since each new cut is a genuine weight boundary.
+**Skip its two local solves.** We still use the entire block as a
+known set when constructing the later minors. Its internal order is
+irrelevant there. We simply keep all its members in the residual
+problem. This costs no further comparisons.
 
-For a block of previous size at most 2s this threshold alone would
-allow repeated splits after just one insertion. Charge instead from
-its birth (initially or after a split), when its size was at most s.
-At the split more than half its mass consists of arrivals since
-birth. An episode ending with a labels added costs
-O(a log(2+a/s)) comparisons by balanced selection. Arrival sets for
-these episodes are disjoint. This is linear for bounded a/s.
-A massive single influx can still incur a logarithmic factor.
-Alternatively one median cut per oversized block per pass costs
-O(bn) but gives no fixed size cap.
+Specifically, if a block started with sᵢ labels and absorbed aᵢ,
+skip it when aᵢ > b sᵢ. This always skips a populated sentinel
+block. Each solved block now has size at most (b+1)sᵢ. At most u/b
+original sample labels are skipped, since the arrivals are disjoint.
+The residual minor thus has size at most
+
+    u + u/b + 3n/b.
+
+The terms pay for all original outsiders (including any skipped
+arrivals), the skipped original sample labels and the gaps of the
+solved blocks. One can choose the overload factor independently
+of the probe depth b, replacing just the second denominator and
+the local expansion factor accordingly.
+
+This avoids a pitfall of splitting. A single median cut costs
+linear comparisons, but restoring the initial block size after an
+arbitrarily large influx by recursive median cuts can cost a
+logarithmic factor.
 
 Even without splitting, the two families together can have nearly
 2n labels, and preparing many ordered blocks from scratch can cost
@@ -147,8 +153,8 @@ the small coranks of the second problems.
 from support and order hypotheses, the pass count, and the weighted
 growth and final arithmetic given a small surviving mass per row.
 The [predecessor lemma](LinearMatroid/ChainSandwich.lean) applies
-unchanged. Constructing the trace, building the minors and the
-optional split accounting are written arguments.
+unchanged. It also checks the skip charge and residual size arithmetic.
+Constructing the trace and building the minors are written arguments.
 
 Run `python3 -B check_block_sandwich.py` for enumerated bases of
 small random binary matroids, including changes of internal order

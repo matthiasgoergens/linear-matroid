@@ -1247,3 +1247,9 @@ difference ≤ 3n/b after ≤ 2b²u probes, plus initial maxima. Late
 solves alone predict on the blocks. The early solves can then be
 restricted to the late answers with total corank ≤ 3n/b. Still
 missing a way to pay for preparing the blocks and solving them.
+
+Size safeguard for BLOCK_SANDWICH.md: skip both solves in every
+block that absorbed more than b times its original population.
+Only u/b original sample labels are skipped. The entire skipped
+block can still be contracted as a set in all later local problems.
+No recursive splitting needed. Residual size ≤ u + (u+3n)/b.

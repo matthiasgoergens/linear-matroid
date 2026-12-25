@@ -116,3 +116,44 @@ theorem finalBound {b n m u d pins width : Nat}
   omega
 
 end LinearMatroid.BlockSandwich
+
+namespace LinearMatroid.BlockSandwich
+
+/-- A block gives its original size and its absorbed outsider count.
+Skip local solves if arrivals exceed b times the original size. -/
+def skipped (b : Nat) (p : Nat × Nat) :=
+  if b*p.1 < p.2 then p.1 else 0
+
+def localSize (b : Nat) (p : Nat × Nat) :=
+  if b*p.1 < p.2 then 0 else p.1+p.2
+
+theorem skipCharge (b : Nat) (blocks : List (Nat × Nat)) :
+    b*(blocks.map (skipped b)).sum ≤ (blocks.map Prod.snd).sum ∧
+    ∀ p ∈ blocks, localSize b p ≤ (b+1)*p.1 := by
+  induction blocks with
+  | nil => simp
+  | cons p ps ih =>
+    constructor
+    · simp only [List.map_cons,List.sum_cons,Nat.mul_add]
+      apply Nat.add_le_add _ ih.1
+      unfold skipped
+      split
+      · omega
+      · simp
+    · intro q m
+      rcases List.mem_cons.mp m with e|h
+      · rw [Nat.add_mul,Nat.one_mul]
+        unfold localSize
+        split <;> omega
+      · exact ih.2 q h
+
+theorem residual {n b u width omitted left : Nat}
+    (charge : b*omitted ≤ u) (gap : b*width ≤ 3*n)
+    (keep : left ≤ u + omitted + width) :
+    b*left ≤ (b+1)*u + 3*n := by
+  have := Nat.mul_le_mul_left b keep
+  rw [Nat.mul_add,Nat.mul_add] at this
+  rw [Nat.add_mul,Nat.one_mul]
+  omega
+
+end LinearMatroid.BlockSandwich

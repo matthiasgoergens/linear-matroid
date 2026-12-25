@@ -2275,3 +2275,5 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockSandwich.passes
 #print axioms LinearMatroid.BlockSandwich.growth
 #print axioms LinearMatroid.BlockSandwich.finalBound
+#print axioms LinearMatroid.BlockSandwich.skipCharge
+#print axioms LinearMatroid.BlockSandwich.residual
