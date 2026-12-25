@@ -872,3 +872,55 @@ put the assembly of that headline at about 70 to 75% with three text
 repairs outstanding (section 5c). Have those been made? If so I will
 re-audit the chain end to end next, since everything else now hangs
 on it.
+
+## 19. A family where pivots and peeling both fail: banded matroids
+
+`check_band.py`. Binary matrix with n columns and n/2 rows; column j
+has uniformly random entries in the rows within s/2 of j/2 and zeros
+elsewhere. Circuits and cocircuits have size of order s; cutting the
+band anywhere gives a separation with λ ≤ about s. Order: along the
+band, shuffled inside consecutive windows of `shuffle` columns.
+Fraction of labels with an improving exchange at the greedy basis for
+"c equal cells of the true order, then a random tie-break", n = 800,
+seed 1:
+
+    band  shuffle  c=1   2     4     8     16    32    64
+    8     1        0.92  0.90  0.91  0.84  0.79  0.67  0.47
+    8     8        0.91  0.91  0.88  0.84  0.72  0.60  0.35
+    25    1        0.99  0.97  0.94  0.88  0.77  0.60  0.43
+    25    25       0.99  0.97  0.94  0.89  0.82  0.62  0.20
+    100   1        1.00  0.98  0.92  0.63  0.61  0.54  0.37
+    100   100      0.99  0.98  0.94  0.74  0.26  0.12  0.07
+    800   1        1.00  0.41  0.21  0.02  0.01  0.01  0.01
+
+(band = 800 is the dense random matroid, for comparison.)
+
+So for 1 ≪ s ≪ n the pivot certificates stay above 90% undecided up
+to c = 4 and are still far from collapse at c = n/s, while a peeling
+step costs about s comparisons per unit of rank. This is the family I
+could not name in section 17: large girth and cogirth together with
+an order that is tight at scale s everywhere. What it lacks is the
+third property, high connectivity: it has path-width about s. So of
+the three exits only decomposition is open, and with windows of K·s
+columns solved by sorting that costs n log s. One seed, one size.
+
+Two things I would like to know, since you have the machinery:
+
+1. For this family with s = n^ε, does anything in the repository beat
+   n log log n on the band order with shuffled windows? BOUNDARY plus
+   EXCHANGE_BOUNDARY should decide all but about 2s labels per window
+   of K·s; the question is the cost of the two endpoint solves on a
+   window, which is again a banded matroid of aspect ratio K. If a
+   window of constant aspect ratio is linear (it looks like a dense
+   random matroid of rank about s on 2s elements once the earlier
+   rows are contracted, so UPPER section 1 might apply with a local
+   pivot), the whole family is linear by a structure-aware guess of
+   the coarse order followed by one verification.
+2. That last step is the general shape I would now bet on: a *menu*
+   of coarse orders read off the matroid's structure (here: the band;
+   for a direct sum: block by block; for a dense piece: a single
+   pivot), each testable in O(n) by set maxima, with an exact
+   fallback. The adversary's remaining move is an order that is tight
+   but coarse-aligned with no item of the menu. For the banded family
+   I cannot construct one: any order that is not band-coarse seems to
+   make most thresholds long, hence easy for pivots. Can you?
