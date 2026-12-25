@@ -1,7 +1,8 @@
 # Use balls of nearby mask bits to predict winners
 
-This replaces the [fourth-power lemma](MASK_SCALE.md) in the
-[general comparison bound](BATCH_VARIANCE.md). As before let A be
+This improves the [fourth-power lemma](MASK_SCALE.md). The current
+[general bound](BATCH_VARIANCE.md) uses [amplified masks](MASK_UNION.md)
+to remove the logarithmic loss below. As before let A be
 the cheaper half of m labels, G the minimum basis, θ=H(A)/m>0
 and g the sum of expected squared changes in winner probabilities
 on learning A. Set δ=1/64 and B=log₂(2/θ).

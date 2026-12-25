@@ -1469,3 +1469,4 @@ open LinearMatroid
 #print axioms CountNoise.boundary
 #print axioms CountNoise.signed_gap
 #print axioms CountNoise.cubic_cutoff
+#print axioms MaskUnion.amplify

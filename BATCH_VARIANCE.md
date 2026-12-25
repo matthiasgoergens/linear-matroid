@@ -3,16 +3,16 @@
 **Theorem (written proof).** For every matroid on n labels a Las
 Vegas algorithm finds a minimum basis with expected comparison cost
 
-    O(n L^(2/3) (log₂(2L))^(5/3)),       L = 1 + log₂ n,
+    O(n L^(2/3)),       L = 1 + log₂ n,
 
 on every input. Break ties by public ID. All structural searches
 are free. The algorithm uses minimax on comparison trees and has
 no claimed efficient RAM implementation.
 
 The [random completion](COUNT_NOISE.md) charges for fluctuations
-in block counts. The [ball prediction lemma](BALL_PREDICTION.md)
-turns this into a cubic variance threshold, improving the earlier
-[fourth-power approach](MASK_SCALE.md). Postponing repair lets us
+in block counts. The [amplification lemma](MASK_UNION.md)
+uses unions or intersections of synthetic masks to remove the
+logarithmic loss from [ball prediction](BALL_PREDICTION.md). Postponing repair lets us
 spend errors in proportion to the number of labels removed.
 
 ## 1. Induct on an approximate answer
@@ -20,7 +20,7 @@ spend errors in proportion to the number of labels removed.
 For any prior on strict orders let pᵢ be the membership probabilities
 of the true optimum. Put
 
-    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = L^(2/3) b^(5/3),     δ = 1/64.
+    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = L^(2/3),     δ = 1/64.
 
 We prove by strong induction on n that for every such prior a predictor
 returns a subset with at most δn expected wrong membership bits and
@@ -37,7 +37,7 @@ zero can use any finite fallback.
 
 ## 2. Learn exactly as many levels as the entropy allows
 
-Let k = ⌈L^(1/3)/b^(5/3)⌉. Bisect the true order by count, and let T_j
+Let k = ⌈L^(1/3)⌉. Bisect the true order by count, and let T_j
 be the ordered label sets at depth j, determining all earlier sets.
 Stop at the first d ≤ k with H(T_d) ≥ n, or at k if none exists.
 The depth is a deterministic function of the prior. Since each
@@ -75,21 +75,21 @@ nodes below include expectation over T_j. The chain rule gives
 Discard nodes with θ < 1/(4k) from this accounting, losing at most
 n/4 entropy. Call a remaining node informative if
 
-    g ≥ c m θ³ / (log₂(2/θ))⁵,
+    g ≥ c m θ³,
 
-where c is the small constant from [the scale lemma](BALL_PREDICTION.md).
+where c is the small constant from [the scale lemma](MASK_UNION.md).
 
 **Informative nodes carry at least n/4 bits.** The entropy cutoff gives
 
-    ∑ g ≥ Ω(n/(k² b⁵))
+    ∑ g ≥ Ω(n/k²)
 
-over these nodes, since θ³ ≥ θ/(4k)² and log₂(2/θ)=O(b) on each. Learning T_{j+1}
+over these nodes, since θ³ ≥ θ/(4k)² on each. Learning T_{j+1}
 instead of just a local A can only increase the expected squared
 change conditional on T_j. The node coordinates at a level are
 disjoint. The total variance drop on learning T_d therefore pays
 the entire sum by telescoping along the nested information T_j.
 Learn just T_d and predict on all its slices conditionally. The saving
-is Ω(C F(L)n/(k² b⁵)) = Ω(Cn), again against O(n) overhead. The errors
+is Ω(C F(L)n/k²) = Ω(Cn), again against O(n) overhead. The errors
 add over the slices. No intermediate transcripts need to be reproduced.
 
 **Otherwise** the remaining noninformative nodes carry at least n/2
@@ -99,7 +99,7 @@ pieces. On these selected nodes use the following procedure.
 
 ## 4. Spend errors only on labels that leave the recursion
 
-At a selected node apply the [scale lemma](BALL_PREDICTION.md). Pay O(m b)
+At a selected node apply the [scale lemma](MASK_UNION.md). Pay O(m b)
 to choose between an exact split and a partial prediction. For a
 split recurse on the two halves under their conditional priors.
 For a partial prediction sort the small blocks, fix the u selected labels
@@ -118,11 +118,11 @@ child potentials is at most the node potential minus (1−δ) E u.
 Indeed removing u coordinates saves at least u, and switching to
 the residual optimum costs at most δu on average. Across the selected level,
 
-    ∑ E u ≥ Ω(∑ E[m θ^(3/2)/b²]) ≥ Ω(n/(k^(3/2) b²)),
+    ∑ E u ≥ Ω(∑ E[m θ/b⁴]) ≥ Ω(n/(k b⁴)),
 
-using θ ≥ 1/(4k) and the entropy mass of that level. Thus the
-saving is at least Ω(C F(L)n/(k^(3/2) b²)). Since
-F(L)/(k^(3/2) b³) tends to infinity, this pays even the O(nb)
+using log₂(2/θ)=O(b) and the entropy mass of that level. Thus the
+saving is at least Ω(C F(L)n/(k b⁴)). Since
+F(L)/(k b⁵) tends to infinity, this pays even the O(nb)
 total cost of sorting the balls, selecting the halves and learning T_j.
 
 All constants in the overhead are independent of C. Choose the
@@ -161,6 +161,8 @@ still costs a factor k² in combining informative nodes.
 
 ## Checks
 
+[MaskUnion](LinearMatroid/MaskUnion.lean) checks the amplification
+inequality for rational probabilities.
 [CountNoise](LinearMatroid/CountNoise.lean) checks the fluctuation
 charge, distance-weighted boundary bound, signed gap and cubic cutoff.
 [MaskScale](LinearMatroid/MaskScale.lean) checks the deferred error
