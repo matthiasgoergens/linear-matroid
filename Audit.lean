@@ -1,6 +1,14 @@
 import LinearMatroid
 
 open LinearMatroid
+
+#print axioms SqrtBarrier.pivot
+#print axioms SqrtBarrier.median
+#print axioms SqrtBarrier.amgm
+#print axioms SqrtBarrier.stall
+#print axioms SqrtBarrier.harvest
+#print axioms SqrtBarrier.density
+#print axioms SqrtBarrier.bill
 #print axioms Rank.smaller
 #print axioms restrict_take
 #print axioms greedy_rank
@@ -1509,10 +1517,12 @@ open LinearMatroid
 #print axioms ChannelAssignment.column
 #print axioms ChannelAssignment.overlap
 #print axioms FlushFrontier.total
-#print axioms SqrtBarrier.pivot
-#print axioms SqrtBarrier.median
-#print axioms SqrtBarrier.amgm
-#print axioms SqrtBarrier.stall
-#print axioms SqrtBarrier.harvest
-#print axioms SqrtBarrier.density
-#print axioms SqrtBarrier.bill
+#print axioms ChannelBalls.energy
+#print axioms ChannelBalls.length
+#print axioms ChannelBalls.peel
+#print axioms SpectralDrift.drift
+#print axioms SpectralDrift.energy
+#print axioms SpectralDrift.capture
+#print axioms RampBands.separation
+#print axioms RampBands.stable
+#print axioms RampBands.geometric

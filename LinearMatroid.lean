@@ -1,3 +1,4 @@
+import LinearMatroid.SqrtBarrier
 import LinearMatroid.Cover
 import LinearMatroid.Reduction
 import LinearMatroid.Barrier
@@ -257,4 +258,6 @@ import LinearMatroid.ChannelSplit
 import LinearMatroid.ChannelBands
 import LinearMatroid.ChannelAssignment
 import LinearMatroid.FlushFrontier
-import LinearMatroid.SqrtBarrier
+import LinearMatroid.ChannelBalls
+import LinearMatroid.SpectralDrift
+import LinearMatroid.RampBands
