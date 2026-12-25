@@ -235,3 +235,50 @@ theorem ledger_bound {n p b loss work} (h : Ledger n p b loss work) :
     omega
 
 end LinearMatroid.RunFrontier
+
+namespace LinearMatroid.RunFrontier
+
+/-- Reachability from final packet maxima along recorded comparisons. -/
+inductive Marked {α : Type} (final : α → Prop) (arc : α → α → Prop) : α → Prop
+| root {x} : final x → Marked final arc x
+| step {x y} : Marked final arc x → arc x y → Marked final arc y
+
+/-- The two endpoints were maxima at link time. The target competed
+from exposure until then. The source's suffix covers the rest. -/
+theorem marked_safe {α : Type} {final : α → Prop} {arc : α → α → Prop}
+    (key suffix : α → Nat)
+    (root : ∀ x, final x → suffix x ≤ key x)
+    (link : ∀ x y, arc x y → key x ≤ key y ∧
+      ∃ before after, suffix y = max before after ∧ before ≤ key y ∧ after ≤ suffix x)
+    {x} (h : Marked final arc x) : suffix x ≤ key x := by
+  induction h with
+  | root h => exact root _ h
+  | @step x y _ e ih =>
+    obtain ⟨_, _, _, _, _, _⟩ := link x y e
+    omega
+
+/-- A row is a sequence of quartets in increasing order. A quartet
+with marked maximum can contain unmarked children only before the first
+marked maximum has been seen. Each such child costs at most b. -/
+structure Quartet where
+  top : Bool
+  loss : Nat
+
+inductive Chain (b : Nat) : Bool → List Quartet → Prop
+| nil (seen) : Chain b seen []
+| cons {seen q qs} (cap : q.loss ≤ 3*b)
+    (closed : seen = true → q.loss = 0)
+    (tail : Chain b (seen || q.top) qs) : Chain b seen (q :: qs)
+
+def newLoss : List Quartet → Nat
+| [] => 0
+| q :: qs => (if q.top then q.loss else 0) + newLoss qs
+
+theorem chain_budget {b seen qs} (h : Chain b seen qs) :
+    newLoss qs ≤ if seen then 0 else 3*b := by
+  induction h with
+  | nil => simp [newLoss]
+  | @cons seen q qs cap closed _ ih =>
+    cases seen <;> cases ht : q.top <;> simp [newLoss,ht] at closed ih ⊢ <;> omega
+
+end LinearMatroid.RunFrontier

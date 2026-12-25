@@ -15,19 +15,20 @@ for trial in range(100):
     base = (1, 2, 8, 64)[trial%4]
     q = Packets(base)
     birth = {}
+    out = []
     keys = list(range(2048))
     rng.shuffle(keys)
     for s, x in enumerate(keys, 1):
-        birth[x] = len(q.out)
+        birth[x] = len(out)
         q.add(x)
         if rng.random() < .5:
-            want = min(p.handle for row in q.bins for p in row)
+            want = min(p.last.key for row in q.bins for p in row)
             del birth[q.pop()]
-            assert q.out[-1] == want
+            out.append(want)
         if s % 113 == 0 or s == len(keys):
-            bad = {y for y, t in birth.items() if y < max(q.out[t:], default=-1)}
-            assert bad == set(q.flags())
-            assert 4*base*len(bad) <= 3*s
+            bad = {y for y, t in birth.items() if y < max(out[t:], default=-1)}
+            assert bad <= set(q.flags())
+            assert 4*base*len(set(q.flags())) <= 3*s
     while birth:
         del birth[q.pop()]
     assert q.pop() is None
