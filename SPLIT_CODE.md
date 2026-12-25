@@ -296,3 +296,10 @@ basis of the current minor, the cut is constant on each output
 group iff no fundamental exchange crosses it. In particular the
 client can use an arbitrary public basis while the encoder uses
 the hidden greedy one. The proof uses only `Runnable.Lawful`.
+
+[InducedExchange](LinearMatroid/InducedExchange.lean) verifies the
+minor step from a tight cut. The two parts of the parent basis
+are bases in the restriction and contraction, respectively.
+`lowEdges` and `highEdges` identify the two child exchange graphs
+exactly with the induced subgraphs. The `tight` theorem above
+supplies tightness when the cut respects all exchange directions.

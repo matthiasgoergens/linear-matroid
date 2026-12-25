@@ -1712,3 +1712,6 @@ open LinearMatroid
 #print axioms Runnable.ExchangeCuts.tight
 #print axioms Runnable.ExchangeCuts.components_cut
 #print axioms Runnable.ExchangeCuts.components_basis
+#print axioms Runnable.ExchangeCuts.children
+#print axioms Runnable.ExchangeCuts.lowEdges
+#print axioms Runnable.ExchangeCuts.highEdges
