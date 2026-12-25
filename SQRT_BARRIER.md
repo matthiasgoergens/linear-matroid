@@ -321,6 +321,7 @@ arithmetic and geometric mean step for the stall and the summed
 harvest inequality (section 1), the density shift (section 6), and
 the entropy against variance arithmetic of
 [DEVIATION_MASS.md](DEVIATION_MASS.md). Rational arithmetic, no axioms
-beyond the core ones. The module was built on its own. The slack
+beyond the core ones. The whole library, with this module registered,
+built without errors after merging main at f175e9a (791 jobs). The slack
 identities, the exchangeable bound and everything marked sketch are
 written arguments.

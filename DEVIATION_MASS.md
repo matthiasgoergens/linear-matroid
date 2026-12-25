@@ -114,3 +114,104 @@ more per label than a predictor saves. Used outside the induction it
 gives a recursion t(n) ≤ c₁ t(polylog n) + c₃ for the per-label cost,
 that is n·2^(O(log* n)), but only once the entropy bill itself is
 linear. So this is not the bottleneck.
+
+## 6. The two sorting terms are not a floor
+
+Written against d17492c, where [the assignment proof](CHANNEL_ASSIGNMENT.md)
+gives O(n b³). (Derived from statements in the notes, not audited.)
+[STOPPED_PATHS](STOPPED_PATHS.md) says that even a perfect local
+theorem "still costs O(n log log n) from local sorting and the final
+intervals". Both terms can be replaced by recursion, and the recursion
+can stay on the distributional side of the minimax step, so no repair
+factor multiplies at each depth.
+
+Let Π(n, δ) be the least per-label expected cost of a predictor with
+at most δn expected wrong bits, maximised over matroids on at most n
+labels and over priors. It is nonincreasing in δ.
+
+* **Leaves.** A leaf is an interval minor on O(L²) labels, and given
+  the client history its order has a posterior law. Run a predictor
+  for that law with error rate δ′ in place of sorting. Its comparisons
+  are ordinary comparisons made after every path has ended, so the
+  path lemma counts them once. Its wrong bits are wrong fixings at a
+  node, which the client's error argument already sums.
+* **Blocks.** By the [weighted prediction theorem](SCORE_WINDOWS.md#weighted-prediction-theorem)
+  the prediction on a block is the union of the minimum bases of
+  ordinary matroids fixed without looking at keys, "or use any solver
+  there". The band proof keeps one width and one grid per block, so
+  its fragments form a direct sum on at most K = (C₀/θ)^10 labels.
+  Run a predictor for the conditional law of the block order. This
+  costs Π(K, δ′) per label where sorting costs log₂ K, and adds δ′u
+  wrong bits. (The per-label grids of HEAT_WINDOWS §4 would not allow
+  this. Overlapping fragments there need the sorted block.)
+
+A label is either predicted in a block or reaches a leaf, never both.
+With E(n, δ) the per-label entropy bill at the top scale,
+
+    Π(n, δ) ≤ E(n, δ) + Π(polylog n, δ/8) + O(1).
+
+The O(1) is the anchor sort and can be made O(1/L) with n/L² anchors,
+at the price of leaves of size L³. The error rate has to shrink down
+the recursion and the constants in E depend polynomially on 1/δ, so
+log* n levels cost 2^(O(log* n)) in the worst case. Hence
+
+    Π(n, δ) = O(E(n, δ)) + 2^(O(log* n)).
+
+Today this changes nothing, since E = b³. It says the target is the
+entropy bill alone. A local theorem with T ≤ O(u + g) at every node
+of density at least 1/L would give n·2^(O(log* n)), not n log log n.
+
+Going from there to O(n) needs one more thing. A label delegated to
+a block or leaf at every one of the log* n depths pays O(1) at each.
+The charge has to be per unit of progress across all depths at once,
+with a single variance budget for the whole nest. I have not tried
+to write that.
+
+## 7. The last factor is a relocation cost
+
+(Derived for the path simulator. Sharpens section 2.)
+
+In the [path lemma](STOPPED_PATHS.md#path-lemma) a label at node v is
+tested against the deepest node w holding 3/4 of its terminal mass.
+If its minority probability per level is a, then w is about 1/(4a)
+levels below v. Success moves it there for two comparisons. So
+**following** costs O(1) per unit of deviation mass, with no factor
+log(1/a). The lemma's bound 32n + 16 H(T) hides this.
+
+On failure the label lies in one of about 1/(4a) sibling subtrees
+along the path from v to w. If the client stopped it there, the
+terminal list would have O(1) bits per test and the whole simulation
+would be linear. The factor B = log₂(1/a) is paid only to
+**relocate** a label after a failure, by binary search over those
+siblings.
+
+So the entropy bill is O(n) plus log₂(1/a) per relocation, and a
+label has to be relocated only if it is still undecided after the
+failure. Two cases.
+
+* The failure moved its win probability by a constant. The variance
+  budget allows O(1) such events per label. This is the example of
+  section 2 and costs O(n b) in total, whatever the local theorem.
+  It is the reason an entropy-priced local theorem cannot beat
+  T ≤ O(B g).
+* The failure moved it very little. Then the label is still alive and
+  has merely changed place. These are the weak deviations of
+  section 4, and nothing bounds their number.
+
+A linear bound therefore needs a client that can keep working on a
+label known only to lie in one of k sibling subtrees. One immigrant
+changes the answer of a subtree by at most one exchange, so the
+subtrees can be solved without it, but the errors add up once most
+labels have failed once. Deferring failed labels and reinserting
+them by sampling does not help either. The reinsertion costs
+log₂(1/ε) per deferred label at failure rate ε per round, and after
+1/ε rounds every label has been deferred. (Dead as stated.)
+
+What is not excluded: comparing a failed label directly with the
+partners that decide it, wherever they are. In the example of
+section 2 that is one comparison per pair. The current block rule
+does not find these partners, because it groups labels by correlation
+of their **masks**, and two partners that deviate independently have
+disagreement probability about 2a, the same order as their own
+uncertainty. Grouping by correlation of the **winner bits** would
+find them. I do not know how to charge that.
