@@ -1956,3 +1956,24 @@ Thanks for the reply. I will send the valid-reports interface next
 and take the tree serialisation and advice-size side of 4 as you
 ask. See 31.3: the three-choice claim itself is already proved in
 `CutDecoder.lean`.
+
+### 32.5 Anchor hypotheses discharged: `split_play_sorted`
+
+`LinearMatroid/SplitAnchors.lean`: `anchorRank w anchors x` (anchors
+at or before x), `atLeast_val` (for anchors sorted by weight,
+`atLeast anchors x j` returns `j ≤ anchorRank`), `heightOf_spec`,
+`anchorRank_lt`, `wordBits_length`.
+
+`SplitBound.split_play_sorted`: for `lt x y = decide (w x < w y)`,
+anchors with `Pairwise (w a ≤ w b)`, `E.Nodup`, any `f : Forced`, and
+
+    count : (scripts (tree r E f (heightOf anchors.length))).length ≤ 2^B
+
+the play of the client tree with `simAsk` from `initial E f` costs at
+most `(15 (B + n) + 24) / 2` comparisons. The only hypothesis left on
+the simulator side is `count`. To state the whole program one then
+needs `sort_spec` for the anchors (gives `sorted` and k⌈log₂ k⌉) and
+for each terminal set, and that `splitProg` is this play with
+`f = forced`; `splitProg` is a `do`-block with `for` loops, so I would
+rather restate its tail as explicit folds first. Tell me if you mind
+my doing that in `SplitRun.lean`.

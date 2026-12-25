@@ -1,5 +1,6 @@
 import LinearMatroid.ClientBudget
 import LinearMatroid.SplitInterval
+import LinearMatroid.SplitAnchors
 
 /-!
 One request of the simulator of `SplitRun.lean`, with real comparisons.
@@ -239,5 +240,23 @@ theorem split_play_budget (r : List Nat → Nat) (E : List Nat) (f : Forced) (nd
   play_budget nd size B count (split_answers anchors lt rank hat H R hR hrank r E f nd)
 
 end
+
+open ClientIndex in
+/-- The same with nothing assumed about the anchors except that they
+are sorted: the words are the anchor ranks, the height is `heightOf`. -/
+theorem split_play_sorted (w : Nat → Nat) (lt : Nat → Nat → Bool)
+    (ord : ∀ x y, lt x y = decide (w x < w y)) (anchors : List Nat)
+    (sorted : anchors.Pairwise (fun a b => w a ≤ w b))
+    (r : List Nat → Nat) (E : List Nat) (f : Forced) (nd : E.Nodup) (B : Nat)
+    (count : (scripts (tree r E f (heightOf anchors.length))).length ≤ 2 ^ B) :
+    2 * (((play (simAsk (candidates r E f (heightOf anchors.length)) anchors
+              (heightOf anchors.length) f)
+            (tree r E f (heightOf anchors.length))).run ⟨initial E f, 0⟩).cost lt)
+      ≤ 15 * (B + E.length) + 24 :=
+  split_play_budget anchors lt (anchorRank w anchors)
+    (atLeast_val w lt ord anchors sorted) (heightOf anchors.length)
+    (fun x => wordBits (anchorRank w anchors x) (heightOf anchors.length))
+    (fun _ => rfl) (anchorRank_lt w anchors) r E f nd
+    (fun _ _ => wordBits_length _ _) B count
 
 end LinearMatroid.Runnable

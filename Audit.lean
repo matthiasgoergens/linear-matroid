@@ -1738,6 +1738,8 @@ open LinearMatroid
 #print axioms Runnable.sort_spec
 #print axioms Runnable.simAsk_response
 #print axioms Runnable.split_play_budget
+#print axioms Runnable.atLeast_val
+#print axioms Runnable.split_play_sorted
 #print axioms DecodeBound.few_fast
 #print axioms DecodeBound.half_slow
 #print axioms CutDecoder.three_choices

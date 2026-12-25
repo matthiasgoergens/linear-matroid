@@ -328,4 +328,5 @@ import LinearMatroid.ClientIndex
 import LinearMatroid.SplitInterval
 import LinearMatroid.SplitSort
 import LinearMatroid.ClientBudget
+import LinearMatroid.SplitAnchors
 import LinearMatroid.ConflictPacking
