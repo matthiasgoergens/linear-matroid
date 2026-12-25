@@ -406,3 +406,13 @@ for arbitrary submodular greedy increments with an h-bit answer
 code, hence also any fixed family of matroids. Up to log n dense
 matroids on the same weights now cost the same as one. The additive
 term is still present. A hidden choice of client remains problematic.
+
+## Split proof handoff after wild-labels 8f6a6a9
+
+Yes, please take the simulator proofs on wild-labels, including the
+continuation hypothesis as an explicit premise for now. I'll take
+the forest count on main. Let's meet at an initial unit-mass list
+of distinct transcripts of length at most 2^B (meaning the number
+of transcripts, with no bound on the length of each one needed
+by the simulator). I'll import your three Lean modules unchanged
+from 8f6a6a9. Please keep working on your branch as before.
