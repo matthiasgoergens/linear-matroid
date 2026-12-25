@@ -178,7 +178,51 @@ Not shown: that the local theorem may be applied in a round, where
 the mask of a node is known only for natives. And nothing here
 addresses minority probabilities of very different sizes in one node.
 
-## 6. Gaps
+## 5b. Where prediction has to come from
+
+(Derived as a case analysis. The two lemmas it asks for are open.)
+
+Tests alone are not enough. Without a cap, a label whose likeliest
+path carries deviation mass D fails with probability near one when D
+is large, and the next round starts from the posterior with nothing
+finished. With the cap of 5a the cost is n times the mass a label
+follows before it is decided. The relocating client keeps that mass
+at O(1) per label because it predicts and removes labels at every
+level, and its prediction needs the mask of the node, including the
+side of every label that left its path.
+
+In a round the mask is known exactly only where a jump starts. One
+more comparison per ghost gives its side at that node. At the k − 1
+levels inside the jump it is unknown for the ghosts. Applying the
+local theorem only at the start of each jump predicts Ω(V B) labels
+for a node of one-level mass V, against tested mass kV. That is too
+little by the factor k/B.
+
+So take the whole jump as one split. Its mask is the chain of prefix
+masks at the 2^k boundaries below the node, entropy about V_F B for
+tested mass V_F, and three cases can be told apart from the prior
+before any comparison.
+
+* **P.** The chain explains little variance, at most c V_F. Then
+  relocate the ghosts, for V_F B bits, and predict. This needs the
+  local theorem for a chain of prefixes, predicting Ω(V_F B) labels.
+  The cost is linear in the labels predicted. (Open: the multiway
+  local theorem. Every mask in the chain is a prefix, so the slack
+  identity holds for each. I have not checked the channel argument.)
+* **I-a.** The flags alone explain variance at least c″ V_F. Test,
+  do not relocate, and charge the tests to the variance budget.
+* **I-b.** The chain explains at least c V_F but the flags do not.
+  The information is in where the ghosts went, and relocating them
+  is exactly what costs B per unit of variance today. Here the
+  ghosts go to the residual, where they are few and the local
+  theorem runs at constant density. (Open: a budget. The tests at
+  this node have to be charged to variance that is only consumed
+  later, in the residual, and that variance is not part of one
+  telescoping sum with the round that created it.)
+
+Case I-b is the one the displaced pairs and both examples of
+CHANNEL_MARGINAL fall into when a ghost's partner is also a ghost,
+and case I-a when it is not.
 
 1. **Fraction that finishes.** (Gap, the main one.) Point four needs
    the expected deviation mass followed per label to be bounded, so
