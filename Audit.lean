@@ -2078,3 +2078,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixRows.discount
 #print axioms LinearMatroid.PrefixRows.ghosts
 #print axioms LinearMatroid.PrefixRows.scans
+#print axioms LinearMatroid.RoundDefect.groupLower
+#print axioms LinearMatroid.RoundDefect.redundant
+#print axioms LinearMatroid.RoundDefect.excess
+#print axioms LinearMatroid.RoundDefect.stop
