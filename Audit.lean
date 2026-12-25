@@ -1426,3 +1426,6 @@ open LinearMatroid
 #print axioms PivotalGraph.jump
 #print axioms PivotalGraph.exchange
 #print axioms PivotalGraph.area_bound
+#print axioms PivotalGraph.window
+#print axioms PivotalGraph.freeze_distance
+#print axioms PivotalGraph.orientation_cost

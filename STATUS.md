@@ -4,6 +4,8 @@
 under independent rounding forces a linear matching of pairs with
 constant synthetic pivotal probability. A sharp cubic bound pays
 for separating partners across a tree of ordered splits.
+[Comparing the pairs](PIVOTAL_WINDOW.md) forces a linear cost increase
+for compatible bases, for every possible outcome of that round.
 
 **[Repeated greedy tests on hard priors](PROBE_STABILITY.md).** Cheap
 ordered splits must preserve the membership bits from every fixed

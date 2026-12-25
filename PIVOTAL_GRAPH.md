@@ -1,5 +1,8 @@
 # When independent sampling fails, look for frequent threshold partners
 
+[One round of actual comparisons](PIVOTAL_WINDOW.md) buys a linear
+change in the best compatible synthetic cost in the large-loss case.
+
 Pick a fractional basis p (a mixture of basis indicators). In the
 two-complementary-bases problem we can take p constant at 1/2.
 Draw independent uniform Uᵢ on [0,1]. Run cheapest-first greedy on

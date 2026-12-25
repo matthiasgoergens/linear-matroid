@@ -87,3 +87,36 @@ theorem exchange (t u v z : Rat) (ord : v ≤ u)
     grind
 
 end LinearMatroid.PivotalGraph
+
+namespace LinearMatroid.PivotalGraph
+
+/-- The common window starts uniformly on [-1,1]. The two endpoint
+windows have joint length at least q, and lose at most h at the top.
+The monotone span event costs another h in integrated probability. -/
+theorem window (q h inside spoiled good chance : Rat)
+    (pos : 0 ≤ h) (wide : 4*h ≤ q)
+    (trim : q-h ≤ inside) (loss : spoiled ≤ h)
+    (survive : inside-spoiled ≤ good)
+    (draw : good*h*h ≤ 4*chance) :
+    h*h*h*2 ≤ 4*chance := by
+  have sq := Rat.mul_nonneg pos pos
+  have := Rat.mul_nonneg sq (show 0 ≤ good-2*h by grind)
+  grind
+
+/-- A single freeze corrects a wrong outside bit and moves at most
+one other bit, or leaves the answer unchanged. -/
+theorem freeze_distance (before after fixed moved : Nat)
+    (step : after + fixed ≤ before + moved) (one : moved ≤ fixed) :
+    after ≤ before := by omega
+
+/-- Price the best compatible basis, even if chosen with knowledge
+of every synthetic priority. -/
+theorem orientation_cost (m n h k gap : Rat)
+    (count : 0 ≤ m) (pos : 0 ≤ h)
+    (forced : m*h*h*h ≤ 2*k) (margin : k*k ≤ 4*n*gap) :
+    (m*h*h*h)*(m*h*h*h) ≤ 16*n*gap := by
+  have z := Rat.mul_nonneg (Rat.mul_nonneg (Rat.mul_nonneg count pos) pos) pos
+  have := Rat.mul_nonneg (show 0 ≤ 2*k-m*h*h*h by grind)
+    (show 0 ≤ 2*k+m*h*h*h by grind)
+  grind
+end LinearMatroid.PivotalGraph
