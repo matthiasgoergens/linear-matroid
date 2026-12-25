@@ -1454,3 +1454,5 @@ open LinearMatroid
 #print axioms MaskEntropy.mixed_forecast
 #print axioms MaskEntropy.absorb_grid
 #print axioms MaskEntropy.fourth_cutoff
+#print axioms MaskEntropy.switch_charge
+#print axioms MaskEntropy.switch_layers

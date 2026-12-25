@@ -2,6 +2,7 @@
 
 This strengthens the [mask entropy lemma](MASK_ENTROPY.md). It
 is the structural step in the [three-quarter bound](BATCH_VARIANCE.md).
+The [switch theorem](MASK_SWITCH.md) uses the same forecast at all densities simultaneously.
 Write H for entropy in bits and ℓ(x) = log₂(2/x) for 0 < x ≤ 1.
 
 Let G be the optimum on an m-element matroid M under a known prior

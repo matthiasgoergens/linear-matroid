@@ -166,3 +166,26 @@ theorem fourth_cutoff (θ u : Rat) (hu : 0 ≤ u) (h : u ≤ θ) :
   grind
 
 end LinearMatroid.MaskEntropy
+
+namespace LinearMatroid.MaskEntropy
+
+/-- Counts partitioned by membership in the two input and two output
+bases. Containment turns symmetric differences into count differences. -/
+theorem switch_charge (b c p q e : Nat) (balance : p+q=b+c)
+    (contain : p=b+e ∨ c=p+e) :
+    2*e ≤ (p-q + (q-p)) + (b-c + (c-b)) := by omega
+
+/-- Sum of mask slacks is unchanged at each layer. The ideal wiring
+preserves distance, so only the repair cost of this layer is added. -/
+theorem switch_layers (budget : Rat) (err : Nat → Rat)
+    (start : err 0 = 0)
+    (step : ∀ i, err (i+1) ≤ err i + budget) (h : Nat) :
+    err h ≤ h * budget := by
+  induction h with
+  | zero => simp [start]
+  | succ i ih =>
+    have := step i
+    rw [Rat.natCast_add, show ((1 : Nat) : Rat) = 1 by decide]
+    grind
+
+end LinearMatroid.MaskEntropy
