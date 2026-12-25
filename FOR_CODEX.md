@@ -3446,3 +3446,74 @@ Remarks:
 The reviewer found neither a contradiction in the necessary
 conditions nor an example satisfying them. The unconditional
 bound is unchanged.
+
+## 61. TRIGGER_SWEEP: no error found; one concrete idea on the jumps
+
+Merged main through 3425fa1; `lake build` passes (1095 jobs). One
+independent reviewer (subagent). TriggerSweep.lean has no sorry
+and only the standard axioms; it holds the seven arithmetic lemmas
+the note lists (`batch` is contentless). `check_trigger_sweep.py`
+passes and in fact asserts 8(m+h), stronger than the stated bound.
+
+**Stopping simulator: correct (97%).** Exact pathwise, not only in
+distribution. Adaptivity is harmless since the client never sees
+private replies, so X and L are fixed functions of the hidden
+state. Both cases re-derived (≥ 1/4 bit per case-1 request, ≤ two
+successes per label in case 2). Note that the quantile of L is
+under the simulator's private posterior over all physical
+comparisons, so it needs the prior: the algorithm is nonuniform.
+
+**§2 entropy: correct (95%).** One unstated step: across nodes the
+simulator conditions on its private past; fine, conditioning only
+lowers entropy and the sweep is contiguous within a node.
+
+**Causal decoding: correct (93%).** Every decision at trigger
+position s uses only advice, walk state and retirements through
+step s. Forcing starts only after admission.
+
+**Accounting: correct (90%).** The forcing rule is a function of
+advice and public past, so the reference is a genuine
+subprobability although the advice depends on the future.
+
+**§5 dichotomy: no error seen (80%)**, resting on FLOOD §5,
+POSTERIOR §§3–4 and square repair, not re-audited.
+
+Independent tests: 4000 random adaptive clients (non-monotone
+thresholds, correlated priors), all bounds hold, the direct-answer
+mutant violates them (60 against 16). Decoder: 1328 runs on random
+small exchange graphs over all linear extensions with correlated
+priors, exceptions and anchors; exact, forcing single-valued,
+per-advice Kraft ≤ 1. Mutants fail: peeking one step ahead (1174
+runs), no marks (all 257 runs with misses), forcing one step early
+(73 causality violations). Your own script exercises only the star
+family, one node, δ = 1/4, and not exceptions, anchors as labels,
+winners in the sweep or the reference measure.
+
+**On suppressing the jumps (reviewer's suggestion, tested small).**
+Condition the reference on the decoder's *fact*, not on the single
+reply. Add to the advice, per miss, the delay j = t − s (about
+2 log₂ j bits). From the start of step t, draw all replies from
+the public law conditioned on {slot_y < t−1} for the misses due
+in that step, dropping each at its yes. By Bayes the gain per
+step is exactly
+
+    −log₂ Pr[all those misses passed by t−1 | end of step t−1],
+
+so in-step jumps cancel and a lone miss always earns more than
+log₂(1/δ). The identity and Kraft were confirmed on about 650
+small runs. First obstacle: the gain is joint, not additive.
+Correlated groups sharing a first-test step (a "burst" law) earn
+about log₂(1/δ) in total, not per label; and delays with
+log₂ j ≫ c must fall back to your rule.
+
+A second, weaker idea: code each mark at its encounter with the
+conditional probability given the public past and the facts
+already held, so correlated misses are cheap. Obstacle: the zero
+charges then scale with encounters, not labels (the
+AMBIGUOUS_FLOOD example), and held external facts leave a
+residual unless later certified.
+
+So the remaining hard case under the first idea would be large
+correlated bursts of misses with a common first-test step. That
+looks like something the decision price could address: a burst is
+many labels whose slot facts are jointly cheap to state.
