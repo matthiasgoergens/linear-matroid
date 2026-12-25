@@ -135,6 +135,49 @@ label and instance. The ghost client pays O(1) where the relocating
 client pays B, for each unit of deviation mass followed before the
 label is predicted or decided.
 
+## 5a. One residual per round
+
+(Sketch. Simpler than section 3 and it narrows gaps 3 and 4.)
+
+The lemma holds for any ghost set, so the ghosts of all nodes of one
+instance can be taken together. A round is then:
+
+1. Run the client on the instance. A homer that fails a test is
+   deleted from every node below the one where it failed. The labels
+   never deleted are the natives. Their run is an ordinary client run
+   on N ∖ Γ and returns a prediction of G₁.
+2. Compute K by greedy on G₁ in N / Γ. Only the order of G₁ is used.
+   It is known between terminal cells. Inside a cell it is a matroid
+   problem on that cell, solved once with the same small solver that
+   [CHANNEL_RETENTION](CHANNEL_RETENTION.md) already uses for leaves.
+   Each cell is touched once per round.
+3. The residual on Γ ∪ K, with the posterior as its prior, is the
+   input of the next round.
+
+To keep a fixed fraction of the labels out of the residual one can
+cap the tests of a label at total failure probability 1/4 and retire
+it to the residual unharmed when the cap is reached. Then a round
+costs O(size) and every label still undecided has followed a fixed
+amount of deviation mass. The number of rounds a label takes part in
+is its deviation mass before decision, up to a constant. So
+
+    cost = O(∑ over labels of (1 + deviation mass before decision)),
+
+and the same sum is what the relocating client pays with a factor B.
+
+For rare deviations of comparable probability, T ≈ V B at a node of
+deviation mass V. The local theorem of CHANNEL_RETENTION then reads:
+either g > c′V, or Ω(V B) labels are predicted. Summing with the
+variance and disjointness budgets gives ∑ V = O(n) over the whole run
+of **that** client. If the same holds for the rounds here, the cost
+is linear on such priors. It covers the displaced pairs and both
+examples of [CHANNEL_MARGINAL](CHANNEL_MARGINAL.md) §§6–7, where a
+comparison inside each pair is what the current tests cannot see.
+
+Not shown: that the local theorem may be applied in a round, where
+the mask of a node is known only for natives. And nothing here
+addresses minority probabilities of very different sizes in one node.
+
 ## 6. Gaps
 
 1. **Fraction that finishes.** (Gap, the main one.) Point four needs
