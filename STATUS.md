@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+[Depth of direct-sum packings](PACKING_DEPTH.md) refines the
+iterated-logarithm bound by combining low-connectivity cuts with
+an order code that pays according to each block's size.
+
 **[General iterated-logarithm bound](SEAL.md).** A written proof
 gives O(n (1 + log* n)²) expected comparisons on every order. Closing
 components as outsiders arrive leaves logarithmic-size prediction

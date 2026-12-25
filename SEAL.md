@@ -1,5 +1,9 @@
 # Closing a component when it grows too large
 
+[Depth of direct-sum packings](PACKING_DEPTH.md) refines the
+iterated-logarithm bound by combining low-connectivity cuts with
+an order code that pays according to each block's size.
+
 **Theorem (written proof).** On every matroid with n labels, a Las
 Vegas algorithm finds a minimum basis in expected
 

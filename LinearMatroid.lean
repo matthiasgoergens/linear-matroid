@@ -343,3 +343,4 @@ import LinearMatroid.Seal
 import LinearMatroid.GapTree
 import LinearMatroid.SealGlue
 import LinearMatroid.SpanBarrier
+import LinearMatroid.PackingDepth

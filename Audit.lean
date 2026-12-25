@@ -1855,3 +1855,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SpanBarrier.charge
 #print axioms LinearMatroid.SpanBarrier.capacity
 #print axioms LinearMatroid.SpanBarrier.density
+#print axioms LinearMatroid.PackingDepth.remove
+#print axioms LinearMatroid.PackingDepth.orders
+#print axioms LinearMatroid.PackingDepth.growth
+#print axioms LinearMatroid.PackingDepth.budget
