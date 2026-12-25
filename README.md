@@ -5,6 +5,17 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Unsorted anchors](UNSORTED_ANCHORS.md) reduce the sufficient
+preparation target to expected O(n/log log n) new winners in any
+one independent batch. Round each element to its latest sampled
+predecessor and solve on repeated keys. The same bound on VC dimension
+suffices. This improves the [sorted sample](WITNESS_ANCHORS.md) criterion.
+
+[Independent batches](BATCH_DISTANCE.md) characterise the diameter
+of compatible orders within a factor of two. With sparse anchors this
+improves the comparison-height factor to O(log²(2n)) for O(n) extra
+comparisons. A logarithmic obstruction remains for this technique.
+
 [Random cut prices](CUT_PRICES.md) improve the K² promotion bound
 to K√m for m cuts, or O(K^(3/2) √log(2+K)) for any number of cuts.
 

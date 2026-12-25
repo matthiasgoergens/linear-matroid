@@ -2302,3 +2302,17 @@ open LinearMatroid
 #print axioms LinearMatroid.CutPrices.monotone
 #print axioms LinearMatroid.CutPrices.collision
 #print axioms LinearMatroid.CutPrices.moment
+#print axioms LinearMatroid.AnchorRounds.legal
+#print axioms LinearMatroid.AnchorRounds.batch
+#print axioms LinearMatroid.AnchorRounds.cube
+#print axioms LinearMatroid.AnchorRounds.noOtherGain
+#print axioms LinearMatroid.AnchorRounds.common
+#print axioms LinearMatroid.AnchorRounds.schedule
+#print axioms LinearMatroid.AnchorUnion.oneBatch
+#print axioms LinearMatroid.BatchDistance.distance
+#print axioms LinearMatroid.WitnessAnchors.fixedList
+#print axioms LinearMatroid.WitnessAnchors.predict
+#print axioms LinearMatroid.WitnessAnchors.vcCap
+#print axioms LinearMatroid.UnsortedAnchors.predict
+#print axioms LinearMatroid.UnsortedAnchors.maximumKey
+#print axioms LinearMatroid.BatchMaximum.maximum

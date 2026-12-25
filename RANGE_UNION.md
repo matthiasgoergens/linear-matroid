@@ -1,5 +1,9 @@
 # Crossing cuts can cost a factor of the comparison height
 
+[Sorting sparse anchors](ANCHOR_ROUNDS.md#simultaneous-control-of-all-unions-and-intersections)
+replaces the height factor below by O(log³(2n)) for the refined
+transcript with a single linear budget of extra comparisons.
+
 Write R(A) for the [range of the winner count](CHAIN_RANGE.md)
 in A over all linear extensions of the current comparison order.
 Let h be the maximum number of labels on a chain. Then

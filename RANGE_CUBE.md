@@ -1,5 +1,9 @@
 # Predicting from fractional cuts without forming intersections
 
+[Sparse anchors](ANCHOR_ROUNDS.md) replace the comparison-height
+factor by O(log³(2n)) with O(n) extra comparisons, using independent
+moves to different gaps in the same batch.
+
 [Random cut prices](CUT_PRICES.md) improve the K² promotion bound
 to K√m for m cuts, or O(K^(3/2) √log(2+K)) for any number of cuts.
 

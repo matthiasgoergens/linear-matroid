@@ -1173,3 +1173,30 @@ CUT_PRICES.md reduces the single-step bound to K√m for m cuts or
 O(K^(3/2) √log(2+K)) by sparsification. The price proof allows arbitrary
 directions, so finding a better simultaneous margin for all possible
 displacements might help.
+
+ANCHOR_ROUNDS.md removes the height barrier up to three logs with
+linear extra comparisons. Any partial order, after sparse anchor
+sorting, admits short paths of independently legal moves. The two
+directions of depth order are important. A sharper height reduction
+or another application of the paths would be interesting.
+
+BATCH_DISTANCE.md supersedes the gap tree. Two mutually incomparable
+chains of length k characterise the batch diameter within a factor of
+two (upper bound in Lean). Sparse anchors now give O(log² n), and a
+block sorting argument forces Ω(log n) for this approach. An estimate
+depending on which chains can actually exchange winners could help.
+
+WITNESS_ANCHORS.md stops after k rounds. Sample m random anchors,
+sort them and minimise the number of endpoints whose latest chain
+avoids the sample. Expected misses ≤ 2kD + 2n exp(−m(k+1)/n) for
+D the maximum number of new winners in one independent batch.
+Expected D = O(n/log n) now suffices on every minor. VC dimension
+of compatible greedy answers upper bounds D. A useful next question
+is how to destroy large shattering witnesses with few comparisons.
+
+UNSORTED_ANCHORS.md replaces the sorted sample with set maxima and
+a repeated-key joint forest solve. Expected D = O(n/log log n)
+now suffices. Compute D by moving just the old losers immediately
+after their last known predecessors in each starting order. Can D
+be strictly smaller than VC dimension? Could the repeated-key solver
+take advantage of the fact that each group has a known minimum?

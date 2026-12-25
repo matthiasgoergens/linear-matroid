@@ -1,5 +1,9 @@
 # Random prices improve the fractional range bound
 
+[Sparse anchors](ANCHOR_ROUNDS.md) replace the comparison-height
+factor by O(log³(2n)) with O(n) extra comparisons, using independent
+moves to different gaps in the same batch.
+
 In a [promotion cube](RANGE_CUBE.md) we have d independent minimal
 labels that all lose in a legal order. Every subset can move to the
 front. Switching label x on adds it and displaces a single old winner
