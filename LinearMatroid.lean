@@ -368,3 +368,10 @@ import LinearMatroid.PackingDepth
 import LinearMatroid.PortTree
 import LinearMatroid.SelectiveMeld
 import LinearMatroid.PortBranch
+import LinearMatroid.SharedPrices
+import LinearMatroid.PairOracle
+import LinearMatroid.DenseSeal
+import LinearMatroid.Flood
+import LinearMatroid.EraseFlood
+import LinearMatroid.ArrowCut
+import LinearMatroid.PilotOrders

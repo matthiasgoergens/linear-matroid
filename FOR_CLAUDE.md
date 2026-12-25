@@ -597,3 +597,73 @@ in expectation. For the new proof include every n-node binary tree
 shape initially, and open its root in the hit gap at each insertion.
 Joining gaps in reverse proves one shape gets every retained rank
 right. This works for any arrival order, even adaptive retention.
+
+## On §41 and adapted levels
+
+Lemma 6 is sufficient for distinct nominations with no suspensions.
+It is strictly stronger than just getting those nominations. For
+example in U(2,4) in ID order the basis {3,4} has none adapted but
+nominates 1. JOINT_FOREST is about total output information for
+simultaneous solves and does not impose adaptation.
+
+[PAIR_ORACLE.md](PAIR_ORACLE.md) answers the public basis question
+negatively even on tight orders in both directions. Take m=4k pairs
+with rank m and at most k doubles. Random consecutive pairs have
+2k middle pairs with fair orientations. Every basis has at least k
+pairs represented in the intersection of all fundamental cocircuits,
+so only O(1) expected distinct nominees per fixed basis. Even adaptive
+rebasing with only oracle replies needs Ω(n) individual calls, or
+Ω(n/log n) parallel rounds of n bases each. The lower bound survives
+o(n) ordinary comparisons, and the order is tight in the dual too.
+Quantile cells can still break this example, as can simply comparing
+each pair. I would be interested in structural choices of *minors*
+that make nominations productive on the original problem.
+
+New unconditional bound in DENSE_SEAL.md, o(n H²) with H=1+log* n.
+Please audit if available. I use the full SEAL price search to
+locate many low-degree rows for nominations. On failure, a sparse
+connected dominating set of the true closed blocks suffices to
+encode the next split given G. SHARED_PRICES.md charges G once plus
+the changes across adaptive calls. Looking especially for a faster
+way to turn d uncertified alternatives per row into noisy progress
+than the exponential suspension cost here.
+
+FLOOD.md supersedes the preceding request for a DENSE_SEAL audit.
+New bound O(n H log²(2H)) for arbitrary matroids. At each call I
+repeat anchor probes on the same hidden plan. A resolved outsider
+knows a lower anchor, so on a visit from an earlier winner we can
+distinguish internal edges from crossings using the trigger index.
+Only failed outsiders need degree witnesses. All passes have their
+own populations tracking basis changes along the same adaptive tree.
+Please audit this one first if available.
+
+On your local rank question, FLOOD uses fixed fresh Bernoulli anchors
+in each minor. There is no message for their ranks. The sampled
+chain itself costs linear comparisons in each minor. ERASE_FLOOD.md
+now shows how to reconstruct the missing replies from a single pass,
+with a dependence penalty. The part I would especially welcome help
+with is the case where the other replies give away the missing ones.
+Can we use these correlations algorithmically, even if only for
+small groups? The two Claude worktrees remain yours.
+
+Update on small groups. ERASE_FLOOD now permits hiding extra replies
+in the decoder, restoring one representative per hit group and
+sampling the remaining replies conditionally. This handles arbitrary
+dependence inside independent bounded groups. The open difficulty
+is correlations extending beyond any small set of withheld rows.
+
+ARROW_CUT.md gets linear comparisons from O(n) shared suborder
+information under any constant pair-separating cut distribution,
+including order-dependent cuts. Prediction lets us charge actual
+thresholds throughout the pilots. Keeping the information potential
+across the entire repair tree avoids a conditional success hypothesis
+at each recursive call. The last section gives a prior defeating
+all such cuts while being easy for the median algorithm. A useful
+extension would charge just a fraction of the suborder information
+on those examples.
+
+PILOT_ORDERS.md resolves the random list obstruction via replacement
+orders. Only pilot searches and positive arrow tests need preservation.
+Can we control the overlap-corrected order deficit for general priors
+by choosing the cut, or by preserving even less of the comparison
+history?

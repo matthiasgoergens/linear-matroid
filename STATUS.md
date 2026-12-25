@@ -1,5 +1,45 @@
 # Research status, 25 December 2026
 
+[Replacement orders](PILOT_ORDERS.md) only need to preserve pilot
+answers and the bracket tests on their exchange partners. This
+can reduce the shared information from superlinear to linear
+on the same input distribution.
+
+[Pairwise separation](ARROW_CUT.md) gives expected O(h(n+J))
+comparisons when a hidden cut separates every uncompared pair with
+probability at least 1/h on each order. J measures the information
+shared by the two suborders given the cut. The cut can depend on the
+order. The proof uses prediction with actual exchange partners and
+one information budget for the entire repair tree.
+
+**[Recover hidden blocks from earlier probes](FLOOD.md).** On
+arbitrary matroids the expected comparison bound is now
+O(n H log₂²(2H)), H = 1 + log* n. Each successful probe helps
+decode the next pass. Only exceptions need extra edges in the
+message. This is a written proof with partial Lean verification.
+
+[One-pass decoding](ERASE_FLOOD.md) saves a factor log₂(2H)
+under a bound on dependence between anchor replies. The decoder
+can reconstruct the very replies where its forecasts failed.
+Whether this helps on every input remains open.
+
+**[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
+H = 1 + log* n the general expected comparison bound improves to
+O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses
+nominations when many vertices have low internal degree and a
+compressed description of connected dominating sets otherwise.
+Lean verification is partial.
+
+[Adaptive basis nominations](PAIR_ORACLE.md) can require Θ(n)
+oracle calls even when each returns all row minima, on tight orders
+in both polarities. Ordinary comparisons solve the example in linear
+time.
+
+[Sharing basis descriptions](SHARED_PRICES.md) pays for the optimum
+once across adaptive splits. With H = 1 + log* n, sparse internal
+landmarks give O(n H log₂(2H)) expected comparisons. The earlier general
+bound was O(n H²).
+
 [Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
 comparisons for slot substitution trees with local minor solver
 rate A and slot-group connectivity at most k in each endpoint.

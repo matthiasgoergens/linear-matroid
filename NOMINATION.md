@@ -1,5 +1,17 @@
 # Repairing collisions in Borůvka nominations
 
+**[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
+H = 1 + log* n the general expected comparison bound improves to
+O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses
+nominations when many vertices have low internal degree and a
+compressed description of connected dominating sets otherwise.
+Lean verification is partial.
+
+[Adaptive basis nominations](PAIR_ORACLE.md) can require Θ(n)
+oracle calls even when each returns all row minima, on tight orders
+in both polarities. Ordinary comparisons solve the example in linear
+time.
+
 [Suspending flats](FLAT_NOMINATION.md) weakens the condition below
 to bounded rank of the cheaper alternatives.
 

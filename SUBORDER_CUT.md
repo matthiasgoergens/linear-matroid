@@ -1,5 +1,12 @@
 # Exact optimisation from the information shared by two suborders
 
+[Pairwise separation](ARROW_CUT.md) gives expected O(h(n+J))
+comparisons when a hidden cut separates every uncompared pair with
+probability at least 1/h on each order. J measures the information
+shared by the two suborders given the cut. The cut can depend on the
+order. The proof uses prediction with actual exchange partners and
+one information budget for the entire repair tree.
+
 Take **any** distribution on the strict order Π of the n labels of
 any matroid. Colour each label red or blue independently and fairly.
 Write A and B for the colour classes. Define
