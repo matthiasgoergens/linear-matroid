@@ -1685,3 +1685,7 @@ open LinearMatroid
 #print axioms JointForest.tight
 #print axioms JointForest.additive
 #print axioms JointForest.decode
+#print axioms JointRepair.key
+#print axioms JointRepair.extra_eq
+#print axioms JointRepair.reduce
+#print axioms JointRepair.finish

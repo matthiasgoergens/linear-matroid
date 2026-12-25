@@ -1,5 +1,8 @@
 # One forest for a batch of matroids
 
+[Joint repair](JOINT_REPAIR.md) charges the linear term once across
+all rows, plus a double times a triple logarithm per erroneous bit.
+
 **Theorem.** There are n labels with one hidden strict weight order.
 Give any finite family of matroids on subsets of them. Find **all**
 minimum bases, unordered. Put b = log₂(2 + log₂(n+1)).

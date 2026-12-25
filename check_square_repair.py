@@ -5,14 +5,14 @@ from check_batch_repair import scan, vamos
 from check_boundary import greedy
 
 
-def repair(rank, order, rows, samples):
+def repair(rank, order, rows, samples, report=None):
     e = set(order)
     outside = e - rows
     truth = scan(rank, set(), order)
     if not samples or not e:
         return truth
     s, t = samples[0] & rows, samples[0] & outside
-    sizes, errors = [], []
+    sizes, errors, grounds = [], [], []
 
     def solve(a, b, fixed, live):
         # Ground of the corner is a | b. Rows outside a are contracted.
@@ -23,6 +23,7 @@ def repair(rank, order, rows, samples):
         sub = lambda w: rank(c|w)-rank(c)
         pred = live & rows
         ans = repair(sub, [x for x in order if x in live], pred, samples[1:])
+        grounds.append(live)
         sizes.append(len(live))
         errors.append((len(ans-pred), len(pred-ans)))
         assert ans|fixed == full
@@ -55,6 +56,8 @@ def repair(rank, order, rows, samples):
             == 2*len(s|t)+sum(map(len,(v,u,w,z))))
     assert sum(x for x,y in errors) == len(truth-rows)+len(g-rows) <= 2*len(truth-rows)
     assert sum(y for x,y in errors) == len(rows-truth)+len(s-h) <= 2*len(rows-truth)
+    if report is not None:
+        report(grounds, errors, (v,u,w,z))
     return result
 
 

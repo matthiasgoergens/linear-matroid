@@ -1,5 +1,8 @@
 # One prediction on the original instance
 
+[Joint repair](JOINT_REPAIR.md) charges the linear term once across
+all rows, plus a double times a triple logarithm per erroneous bit.
+
 For n ≥ 2 put
 
     b = 1 + log₂(1 + log₂ n),     P = b (1 + log₂ b).
