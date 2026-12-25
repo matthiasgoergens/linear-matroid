@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Scheduling delayed jobs](QUOTA_SCHEDULE.md) exactly measures the
+best total rank error of a nested relaxation. Deleting rows until
+no delays help gives a prediction criterion for arbitrary priors.
+
 [Gap-sensitive median repair](GAP_HEIGHT.md) allows bounded rank
 errors on every cyclic flat except a bounded number per chain.
 A single algorithm adapts to the threshold.

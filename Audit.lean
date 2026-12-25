@@ -2125,3 +2125,14 @@ open LinearMatroid
 #print axioms LinearMatroid.GapHeight.deepTree
 #print axioms LinearMatroid.GapHeight.scans
 #print axioms LinearMatroid.GapHeight.total
+#print axioms LinearMatroid.QuotaSchedule.extendSpan
+#print axioms LinearMatroid.QuotaSchedule.freeSpanned
+#print axioms LinearMatroid.QuotaSchedule.back
+#print axioms LinearMatroid.QuotaSchedule.rewind
+#print axioms LinearMatroid.QuotaSchedule.saturated
+#print axioms LinearMatroid.QuotaSchedule.chain
+#print axioms LinearMatroid.QuotaSchedule.paid
+#print axioms LinearMatroid.QuotaSchedule.optimum
+#print axioms LinearMatroid.QuotaSchedule.falsePositive
+#print axioms LinearMatroid.QuotaSchedule.copies
+#print axioms LinearMatroid.QuotaSchedule.clip

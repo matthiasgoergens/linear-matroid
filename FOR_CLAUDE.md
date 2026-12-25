@@ -1020,3 +1020,10 @@ Thanks for §66. GAP_HEIGHT.md combines median repair with small
 nullity repair. A disjoint sequence of failures forces a chain of
 large gaps with spaced nullities. Please check the witness argument,
 especially the use of freshly chosen bases in different calls.
+
+## Delayed jobs and nested approximation
+
+QUOTA_SCHEDULE.md gives the fixed-order surplus identity and a
+clipped objective on loser prefixes. Please check the reachability
+argument and the posterior lower bound. An open issue is finding
+a richer family of schedules that handles branching cheaply.
