@@ -13,6 +13,16 @@ every strict order with expected O(n) comparisons. The constant is
 independent of the group sizes and of the matroid. Marginals may all
 be different. Structural computation is free.
 
+There is now also a short proof by [sparse projections](SPARSE_PROJECTIONS.md).
+Sample one uniform label in each group smaller than 16 and a uniform
+floor(w/2)-subset otherwise, independently across groups and of the
+input. Exempt the internal pairs of small groups. Each other pair
+survives with probability at least 1/225 by multiplying inclusion
+probabilities across groups or using sampling without replacement
+within a large group. Conditional on the subset the keys are independent,
+so D = 0. The exempt graph has degree at most 14.
+
+The direct proof below uses a deterministic witness assignment.
 The important observation is that we can describe **one threshold
 label per charge** without spending log n bits per charge. After
 that we only need to read those particular keys and some anchors.
@@ -194,77 +204,82 @@ and costs hold. The original witness and mark construction is
 unchanged. Every promoted point lies between anchors of consecutive
 indices, with at most 2M promotions in that gap.
 
-Split the nonexceptional charge weight into W₁ on large groups and
-W₂ on small ones. In the latter case exclude any charge whose
-**group** supplies a current or future witness, increasing E B by
-at most a factor 15 in the witness term.
+The earlier version of this section used hidden anchors before
+they were available, as [Claude's audit](https://github.com/matthiasgoergens/linear-matroid/blob/1afec80/FOR_CODEX.md)
+pointed out. We now use one message for all groups and decode
+in reverse stage order.
 
-For W₁ use the previous message, with small groups treated
-as permanently blue and fully read. The source is a singleton
-certificate block, so its charge still uses an ordinary basis
-exchange. A threshold in a small group can be positioned because
-all its blockmates are exposed. Current and future witnesses were excluded. However, an **earlier**
-surviving anchor that was active at that time might now be a target.
-To avoid reading any such earlier target in advance, proceed in
-chronological order. First expose all required nonsource keys.
-At each stage read the sources scheduled here only after testing
-them against their required intervals. Every current anchor that
-is a source has already been read. The restricted vector of anchors,
-thresholds and sources is still a product on each red group.
-This gives E W₁/3072 ≤ O(n) + 16 E A/m₁.
+**Choose arrows.** Use the exclusions of section 3. For a small
+group exclude a charge if any member of the group is a witness now
+or later. This increases the expected exceptional cost by at most
+a factor 15. Keep the last remaining charge per label, then the
+heaviest floor(w/16) such charges per large group and the heaviest
+one per small group, or all if fewer. The two steps keep at least
+1/3 and 1/32 of the weight respectively.
 
-For W₂ use a second, separate message. Choose one last charge per
-small group with such a charge. Its weight covers at least 1/45
-of the group's total. At each stage, for the chosen orientation
-and group C, let J_C be the difference of the two outside greedy
-bases with C deleted and contracted. It has at most 15 members.
-Draw arcs to other chosen groups at this stage meeting J_C. Every
-induced subgraph has a vertex of undirected degree at most 30,
-so 31 colours suffice. Save a heaviest colour at each stage. The
-saved weight V₂ is at least W₂/1395.
+For each charge in a certificate block C, let P be the earlier
+active members of C in the known internal order. In the indicated
+completion take two scans on the outside, contracting P and then
+P plus the source, deleting the other members of C. By the
+[interface lemma](BLOCK_ANCHORS.md#2-an-interface-of-at-most-b-outside-labels)
+the unique lost label is the threshold between the source's tightened
+slots. It lies outside C. Use this threshold for the colouring rule
+of section 3. As there, we retain V ≥ W/1536. In particular a
+selected source in a small group can only point to a blue group,
+and **no** selected arrow can enter its own small group. In a large
+group with selected sources only internal arrows can enter.
 
-Use the same message format as before, marking the saved charges.
-Also send the small group orders in O(n) bits. We can parse all
-stages before reading any numeric keys. Initially expose all groups
-except the saved small groups. Before the tests at a stage, the
-only hidden groups are those saved now or later.
+**Describe the arrows.** Send the internal orders of small groups
+and the colours and head/tail marks in O(n) bits. Use section 4's
+message with the two multiplicity vectors replaced by the following
+four tables, two per orientation, one per scan type. Each table has
+one row for each selected source at that orientation and stage.
+Its minor is known from the source, block and internal order. Encode
+the changes relative to the full completion basis by [aggregate
+addition and removal counts](SPARSE_PROJECTIONS.md#1-compress-the-changes-to-a-basis).
+These determine every row simultaneously, hence every threshold ID.
+At most s rows per table change at most 30 labels each, so unary
+counts with terminators cost at most 32s bits per table. Pad the
+whole per-stage record apart from the witness computations to 256s
+bits. The fates allow parsing the entire message before reading keys.
 
-* Every anchor is exposed, since the hidden groups were excluded
-  from current and future witness service.
-* For each active member of a group saved **later**, send its raw
-  bracket index and, if promoted, its rank among promotions in its
-  gap omitting groups saved now. The promotion flag is already in
-  the message. These fields cost at most 16m bits per member since
-  there are at most 8/d marks and at most 2M promotions in the gap.
-  The entire extra cost is at most 240 V₂/(R−1) < V₂/128.
-* Exposed placements can be computed from keys and marks. Insert
-  the later promotions at their reported ranks. Tightening stays
-  within a block, so this recovers both completion orders outside
-  the groups saved now, including positions relative to anchors.
+**Test in reverse.** Fix a message in the image. In every group
+without selected sources expose all keys. In each large group with
+selected sources use only the sources, the anchor IDs across all
+stages and the internal threshold IDs. As in section 4 there are
+at most 3 floor(w/16) such labels. In a small group with a selected
+source use its key and at most one witness. These two keys need
+not be independent. Hide the entire small group until testing its
+single source. No other test needs its keys as threshold keys.
 
-For a saved target i in C let P be its earlier active blockmates.
-Run the two outside greedy scans contracting P and P+i respectively,
-deleting the rest of C. By [the interface lemma](BLOCK_ANCHORS.md#2-an-interface-of-at-most-b-outside-labels),
-off J_C both scans agree with the sent full completion basis.
-Thus in both scans we may fix all other currently hidden **same-stage**
-groups to the sent decisions, because they miss J_C. Their remaining
-orders are known. The unique outside label lost on contracting i
-gives its threshold. This lies between the tightened slots and so
-identifies at most one original gap. Test its mass and the target
-key as before. Each current group contributes one marginal test
-of mass at most 4d. Expose those groups and continue. Independence
-across groups gives the same iterated probability estimate, hence
+Expose the nonsource keys of the indicated large-group vectors.
+Process stages from **last to first**. At stage j every required
+anchor is available. Indeed, if an anchor is itself a selected
+large-group source, or belongs to a small group with a selected
+source, the exclusion rule forces that source's stage to be strictly
+later than j. Its test has already finished.
 
-    (1/2 − 1/128) E V₂ ≤ O(n) + 16 E A/m₁.
+Every selected threshold in a large group is a nonsource by the
+head/tail rule. A threshold in a small group belongs to a fully
+exposed group, so the decoder can position all its blockmates using
+their keys, point flags and surviving marks. Tightening takes place
+only within that block. Hence the threshold position identifies
+at most one original search gap for the source, because the
+tightened slots are inside the raw gap. The decoder never needs
+to tighten the source's own slots.
 
-Here the message is fixed throughout. Raw bracket indices and ranks
-of later groups are constraints we can drop after using their stated
-values to determine the tests. No conditional independence given
-those reports is asserted. Combining the two bounds gives
+Test the required source intervals of mass at most 4d, then expose
+the tested sources and their small groups, if any. For this fixed
+message all untested large-group sources are independent of one
+another and of the exposed vectors. Each untested small group is
+independent of all the others and is tested at just one marginal.
+The sent internal orders and witness comparison outcomes are used
+as fixed data, never conditioned on. Dropping those constraints and
+iterating the interval tests gives probability at most 2^(−V/2).
 
-    E(W₁+W₂) ≤ O(n) + 8192 · 16 E A/m₁.
-
-This absorbs in A ≤ m₁n + R(B+W₁+W₂), proving the full statement.
+Thus E W/3072 ≤ O(n) + 256 E A/m₁. Since 3072 · 256 · R < m₁,
+the same absorption works. In fact the direct argument only needs
+independence of every 3 floor(w/16) keys in each large group.
 
 ## Verification scope
 
