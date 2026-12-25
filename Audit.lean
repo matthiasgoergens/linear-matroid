@@ -1964,3 +1964,5 @@ open LinearMatroid
 #print axioms LinearMatroid.WindowSweep.law_gap
 #print axioms LinearMatroid.ContextTransfer.flip
 #print axioms LinearMatroid.ContextTransfer.transfer
+#print axioms LinearMatroid.ProjectionChannel.diameter
+#print axioms LinearMatroid.ProjectionChannel.cut
