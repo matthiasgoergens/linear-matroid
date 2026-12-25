@@ -2192,3 +2192,6 @@ open LinearMatroid
 #print axioms LinearMatroid.TreePeel.times
 #print axioms LinearMatroid.Promotion.transfer
 #print axioms LinearMatroid.ReceiptCut.cut
+#print axioms LinearMatroid.BlockOrder.available
+#print axioms LinearMatroid.BlockOrder.step
+#print axioms LinearMatroid.BlockOrder.third
