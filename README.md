@@ -12,6 +12,9 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Robustness to a change of law](READ_DIVERGENCE.md)** — a single
+  solver for each reference Q costs O(n + KL(P ‖ Q)) in expectation
+  under any order law P, for fixed sharing bound.
 * **[Bounded sharing alone](READ_LIMIT.md)** — every matroid admits
   linear expected comparisons if each independent random input
   feeds at most a fixed number of keys. A key may read arbitrarily

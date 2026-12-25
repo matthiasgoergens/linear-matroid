@@ -1623,3 +1623,8 @@ open LinearMatroid
 #print axioms ReadLimit.price
 #print axioms ReadLimit.absorb
 #print axioms ReadLimit.thin
+#print axioms ReadDivergence.hit
+#print axioms ReadDivergence.thin
+#print axioms ReadDivergence.hitBudget
+#print axioms ReadDivergence.absorb
+#print axioms ReadDivergence.column

@@ -252,3 +252,11 @@ We try a constant number of directed graphs on the same frozen
 searches and retain every certified decision. The analysis picks
 one graph with a cheap code and few intermediate flag events.
 The new probability argument is in sections 1 and 4.
+
+## A single solver under change of law
+
+READ_DIVERGENCE.md strengthens READ_LIMIT to a single solver for Q
+of mean cost O(n + KL(P || Q)) for every target order law P.
+The intermediate flags needed new accounting since throwing away
+rare events per target can now spend the divergence many times.
+The last section gives a general obstruction to fitting references.

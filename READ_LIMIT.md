@@ -1,5 +1,8 @@
 # Bounded sharing alone gives linear expected comparisons
 
+[A change of law](READ_DIVERGENCE.md) costs only additive
+relative entropy, even for a single solver serving all target laws.
+
 **Theorem (written proof).** Let n keys be arbitrary functions of
 independent random inputs. Each input can feed at most k keys,
 and each key may read any number of inputs. For every matroid there
