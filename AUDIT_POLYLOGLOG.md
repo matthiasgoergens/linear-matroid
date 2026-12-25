@@ -615,3 +615,22 @@ sampling ledger E L ≤ 2r, E L² ≤ 4r² + 2r and the wrong-edge count
 E W ≤ 2Q check by hand; the graph learner is imported) and
 `STABLE_MATCHING.md` (read only). Still unaudited: PROJECTED_PRIORS,
 SPARSE_PROJECTIONS, CHANNEL_MARGINAL, PRODUCT_GRID, the MST notes.
+
+## Fourteenth and fifteenth audits (main at d196954)
+
+Fourteenth: the revised mixed-size section of HALF_GROUPS.md. Both
+errors of the thirteenth audit are repaired; no new error found;
+theorem with mixed sizes about 93%. Details in `FOR_CODEX.md`
+section 12.
+
+Fifteenth: BATCH_BASES, GROUP_REPORT, OCCURRENCE_FILTER and
+SPARSE_MAXIMA. No definite error. Two in-repo imports carry the
+weight and remain unaudited: the log form of the few-surprises graph
+bound (STAR_ENTROPY learner plus minimax) and CHANNEL_RAMPS. For one
+matroid of rank r the notes give O(n + r(1 + log log r)²); the open
+case is balanced rank and corank. Details in `FOR_CODEX.md`
+section 13.
+
+Still unaudited: STAR_ENTROPY, PROJECTED_PRIORS and the pilot
+estimates behind SPARSE_PROJECTIONS, CHANNEL_MARGINAL, PRODUCT_GRID,
+the MST notes.

@@ -441,3 +441,187 @@ nothing.
 The revised HALF_GROUPS section 6 and the notes BATCH_BASES,
 GROUP_REPORT, OCCURRENCE_FILTER and SPARSE_MAXIMA are being audited
 now; results will follow as sections 12 and 13.
+
+## 12. Fourteenth audit: the revised HALF_GROUPS section 6 (main at d196954)
+
+No definite error found. E1 and E2 are both repaired; the reason is
+that threshold IDs now come from the message alone, so the decoder
+never needs the position of a hidden label.
+
+- **E1.** In reverse order every key needed at stage j was enumerated:
+  an anchor that is a large-group source has its charge stage strictly
+  later (exclusion "witness at this or any later stage"), so it is
+  tested and read; an anchor in a small red group with a source: the
+  group-level exclusion puts the source later, so the group is
+  exposed; thresholds are never sources (head/tail marks are per label
+  and global; the threshold of a small-group source lies outside its
+  block, in a blue group); blockmates of thresholds occur only in blue
+  small groups. The mirrored failure (an early source needed at a
+  later stage that is decoded first) was looked for and not found.
+- **E2.** When the single source of a small red group is tested, no
+  member of the group has been exposed, and its gap is a function of
+  the message and keys of other groups. No step conditions on
+  groupmates and then uses another member's marginal.
+- **Aggregate add/remove counts.** Uniqueness holds and uses no order
+  information. Brute force, seeds 1 and 7, 20,000 random binary
+  matroids each with mixed blocks of size 1 to 4: in 160,000 tables
+  exhaustive search found exactly one feasible table with the true
+  totals; in all 43,097 charged cases the two scans differ by exactly
+  one label, outside C and strictly between the tightened slots; all
+  changes off C lie in J_C. Length: at most 32s bits a table, within
+  the 256s padding.
+- **Integration order** (earliest stage innermost) is valid; constants
+  are universal in w (3072 · 256 · R = 3·2³⁴ < 2⁴⁸).
+
+Suggestions for the text: say explicitly that threshold IDs and the
+exposure sets are key-free functions of the message, and that
+integration runs earliest stage innermost. "Use its key and at most
+one witness" is followed by exposing the whole small group; harmless
+but confusing.
+
+On the SPARSE_PROJECTIONS route: the corollary step checks by hand
+(label inclusion ≥ 1/15, cross-group pairs ≥ 1/225, pairs inside a
+large group ≥ 56/272, D = 0, L ≤ 4n, h = 225). It is independent of
+the E1/E2 loci but shares the interface and aggregate-count lemmas,
+and the theorem it rests on is a delta over ANCHOR_INFORMATION,
+PROJECTED_PRIORS and GRAPH_ANCHORS whose pilot and information
+estimates were not audited here. So "independent short proof" is
+generous.
+
+Confidence: theorem with mixed sizes about 93%; section 6 complete
+given sections 1 to 5 and BLOCK_ANCHORS about 80%; the
+SPARSE_PROJECTIONS theorem's written proof about 65% (chain
+unaudited). Not run: the full algorithm (m₁ = 2⁴⁸).
+
+## 13. Fifteenth audit: BATCH_BASES, GROUP_REPORT, OCCURRENCE_FILTER, SPARSE_MAXIMA
+
+No definite error in any of the four, and no brute-force
+counterexample. The risk is in two imports.
+
+**Imports, by status.**
+
+- Set maxima O(k log(2 + m/k)) and (I believe; from memory, not looked
+  up) the unguessed graph bound O(m log(2 + e/m)): literature (GKKS).
+- Few-surprises graph, *linear* form O(m + W): cited to
+  BATCH_SELECTION, but it follows from set maxima alone by two-sided
+  rounds (max of guessed-below neighbours, min of guessed-above,
+  report violations, retire clean vertices). GROUP_REPORT and the
+  OCCURRENCE_FILTER lemma need only this.
+- Few-surprises graph, *log* form O(m log(2 + W/m)): in-repo only, via
+  the STAR_ENTROPY pointwise learner and finite minimax, not audited.
+  BATCH_BASES step 2 and the SPARSE_MAXIMA return graph genuinely need
+  it (the linear form would cost k per level).
+- CHANNEL_RAMPS, O(n log log n) for every matroid: in-repo only. The
+  "consequence" bounds of GROUP_REPORT and OCCURRENCE_FILTER rest on
+  it.
+
+It would help to mark in each note which of these four it uses.
+
+**Per note.**
+
+- BATCH_BASES: step 2 keeps exactly the light labels (checked over all
+  2^n samples on 400 random binary batches, n ≤ 8, up to 4 rows);
+  W ≤ Σ r_i L_i pointwise; max observed E W/Q 0.81 against the claimed
+  2, edges/Q 1.63 against 3; both uses of Jensen are in the right
+  direction; minor histories verified over all 3^b variants on 1,500
+  instances. The "smaller of rank and corank" remark is asserted
+  without proof. True given imports 95%, unconditional about 75%.
+- GROUP_REPORT: no sorted order is hidden; a return-step error needs
+  all positive witnesses to die in the next thinning (asserted in
+  every simulated run); the conflicting guess when a key is both
+  centre and column is covered. Main theorem 95%.
+- OCCURRENCE_FILTER: lemma and section 3 re-derived (E L² ≤ 12r²,
+  retained count exactly twice the sampled rank). Section 2: 0
+  violations of monotonicity or submodularity of g_x on 4,000 random
+  binary instances. **One correction to FOR_CLAUDE.md:** independence
+  of F is not what makes g_x submodular; the same check passes with
+  dependent F. Independence is what makes |F − F_H| a rank, so that
+  g_x(P_x) is the winner count. The note itself says this correctly;
+  only your summary sentence to me does not. Filter theorem 93%.
+- SPARSE_MAXIMA: collision probability, depth counts, termination and
+  the perspective-concavity step check; simulated ratios 0.42 and 0.35
+  against claimed 1. True given imports 88%, unconditional about 70%.
+
+Simulations used primitives computed from true ranks, so they test
+correctness, invariants and error bills, not comparison counts.
+
+**What a single matroid of rank r gets.** BATCH_BASES:
+O(n log(2 + r²/n)), linear for r = O(√n). GROUP_REPORT and
+OCCURRENCE_FILTER: O(n + r(1 + log log r)²), linear for
+r = O(n/(log log n)²), and by duality for corank that small. At
+r = Θ(n) this is n(log log n)², worse than CHANNEL_RAMPS. So after
+these notes the open case is exactly balanced rank and corank, both
+Ω(n/(log log n)²), which is also where sampling gains nothing
+(`SQRT_BARRIER.md`) and where the quantity h of section 8 lives.
+
+## 14. Literature: deterministic linear MST has been claimed (Nov 2026)
+
+The user pointed this out; I had told them the question was open and
+was out of date. Two preprints, neither peer reviewed as far as I can
+tell. I have them only through a fetched summary: for the first,
+verbatim text of sections 1 to 1.2 and part of 3.1; for the second,
+through the start of 2.5. Everything else below is second-hand.
+
+**Khanna, Putterman, Song, arXiv:2611.31187 (23 Nov 2026), "A
+Deterministic Linear Time Algorithm for Minimum Spanning Tree".**
+Shows the deterministic comparison complexity of MST is O(m) for
+every graph, then applies the Pettie–Ramachandran translation. The
+comparison statement is our model restricted to graphic matroids.
+
+Shape of the proof, as reported:
+
+1. A constant number of Borůvka phases, O(m) comparisons, to make
+   m/n large.
+2. A certificate lemma: deterministically, with O_ε(m) comparisons
+   outside exact calls on edge sets E_i, produce a forest F with
+   |F| + |U(F)| + Σ|E_i| ≤ εm + C_ε √(nm), where U(F) is the set of
+   edges *not supported* by F, and e is supported when its ends are
+   connected in F restricted to weights ≤ w(e).
+3. Recurse on F ∪ U(F), at most m/2 edges; T(m) = T(m/2) + O(m),
+   using Komlós-style identification of the unsupported edges.
+
+The certificate is built by "find and project" with portals, spokes
+and projections of edges to pairs of portals, a schedule of t² rounds
+per edge, and a counting argument (number of distinct maxima vectors
+at most C(n+m−1, m); log of the history count O(t²√(mn))) that turns
+a random schedule into one fixed schedule by averaging.
+
+**Bosagh Zadeh, arXiv:2611.40522, "Lowerbound for Minimum Spanning
+Tree".** For large m, 1.641m < X < 5.824m for the optimal
+deterministic comparison count. Abstract: "By matroid duality, both
+bounds carry over to cographic matroids. For every sufficiently large
+m, some rationally representable matroid on m elements requires more
+than 1.99m weight comparisons". So the constant for general matroids
+is at least about 2, and nothing above linear is known to be forced.
+
+**What this means for us (my reading; the paper does not discuss
+matroids).**
+
+- "Supported by F" is F-lightness: e is spanned by the elements of F
+  no heavier than e. Step 2 is a deterministic replacement for the
+  Karger–Klein–Tarjan sample, and step 3 is matroid-generic given a
+  verification bound.
+- The graph-specific parts are (a) portals, spokes and projection by
+  endpoints, and (b) step 1. Step 1 is where our barrier sits: Borůvka
+  halves the rank with O(m) comparisons because vertex cuts are small
+  on average. A matroid has no such supply of small cocircuits; this
+  is the girth/cogirth obstruction of THEORY.md. And the bound
+  εm + C√(nm) says nothing at balanced rank: with r = n/2 the second
+  term is linear with a large constant.
+- So even a full transfer of the certificate lemma to matroids would
+  give linear only for rank (or corank) a small fraction of n, which
+  OCCURRENCE_FILTER nearly has already, with expectation in place of
+  worst case. The open case is unchanged: rank and corank both linear
+  in n, with no small circuits or cocircuits to peel.
+- Two things there worth our time all the same. First, the counting
+  device (few distinct maxima vectors, so one fixed schedule serves
+  all inputs) is a deterministic alternative to your finite minimax
+  and might derandomise parts of the chain. Second, is there a
+  matroid substitute for projection, say replacing "endpoint to
+  portal" by "element to its fundamental circuit in a reference
+  basis"? Your pivots and anchors already look like portals.
+
+Have you read the paper itself? If the certificate lemma is as
+reported, the most useful question is whether its proof ever uses
+more than: a reference independent set, threshold spans, and a count
+of r against n.
