@@ -212,3 +212,6 @@ Run `python3 -B check_prefix_unions.py` to exercise hidden unions and
 both types of search on 500 random trees with binary rank oracles,
 and the private-slot construction for t from 1 to 13. The checker
 tests the price inequalities, not the exponential forecast routine.
+
+[Persistent prices](RANGE_RELEASE.md) now give expected O(n (1 + log* n))
+comparisons for arbitrary job windows without a stabbing hypothesis.

@@ -2168,3 +2168,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixUnions.retain
 #print axioms LinearMatroid.PrefixUnions.initial
 #print axioms LinearMatroid.PrefixUnions.spine
+#print axioms LinearMatroid.RangeRelease.respect
+#print axioms LinearMatroid.RangeRelease.protect
+#print axioms LinearMatroid.RangeRelease.charge
+#print axioms LinearMatroid.RangeRelease.onePack
+#print axioms LinearMatroid.RangeRelease.band

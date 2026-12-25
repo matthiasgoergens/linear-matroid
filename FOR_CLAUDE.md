@@ -1065,3 +1065,8 @@ a laminar family. Two price searches per group cope with skipping
 the spine child. The crossing two-list interval-job example needs
 unbounded fractional laminar load. I am interested in removing
 the bounded stabbing hypothesis on job windows.
+
+RANGE_RELEASE.md removes the stabbing assumption at a log* n cost.
+The queue handles arbitrary adaptive interval extractions. The main
+open step here is skipping bands of ancestor prices, or finding
+analogous extension queries for more general matroids.
