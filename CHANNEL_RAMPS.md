@@ -176,10 +176,10 @@ splits and local sorting cost O(nb) in expectation by disjointness.
 Leaf sorting also costs O(nb). The unchanged error bound, path
 simulation, minimax and exact repair give the theorem.
 
-The remaining logarithm occurs in several places. The drift
-estimate uses a spectral entropy range of order B. Even with
-better drift the client still pays for small expected retained
-counts, sorting within blocks and the final leaf solves.
+[A stronger retention estimate](CHANNEL_RETENTION.md) pays all
+prediction splits in linear total entropy and replaces sorting by
+small exact solves. It isolates the remaining full logarithmic loss
+on the splits for which prediction does not apply.
 
 ## Verification scope
 
