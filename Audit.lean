@@ -1851,3 +1851,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Runnable.ExchangeCuts.replacePrefix
 #print axioms LinearMatroid.Runnable.ExchangeCuts.sealGlue
 #print axioms LinearMatroid.Runnable.ExchangeCuts.sealBasis
+#print axioms LinearMatroid.SpanBarrier.free
+#print axioms LinearMatroid.SpanBarrier.charge
+#print axioms LinearMatroid.SpanBarrier.capacity
+#print axioms LinearMatroid.SpanBarrier.density

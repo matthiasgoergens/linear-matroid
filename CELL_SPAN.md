@@ -1,5 +1,8 @@
 # Spanning true comparisons by alternating half samples
 
+[A rank lower bound](SPAN_BARRIER.md) limits using one fixed span
+to recover an optimal basis, even for ordinary selection.
+
 There are n labels in strict order. A cell (x,y) is active if x is
 cheaper than y. Take any known normalised, monotone, integer-valued
 submodular function f on cells. Write X for all active cells, r = f(X).
