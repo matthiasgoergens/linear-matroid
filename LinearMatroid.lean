@@ -220,3 +220,4 @@ import LinearMatroid.PrefixBlocks
 import LinearMatroid.ActiveSpan
 import LinearMatroid.ContextSuspend
 import LinearMatroid.HiddenFrame
+import LinearMatroid.HiddenSample

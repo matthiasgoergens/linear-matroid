@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[Sampling hidden short explanations](HIDDEN_SAMPLE.md).** A positive
+fraction of outsiders with bounded hidden supports in a quotient of
+sufficiently small linear rank loss suffices, given a suitable basis.
+
 **[Two expensive endpoints modulo a hidden quotient](HIDDEN_FRAME.md).**
 Given a basis, suppose some quotient losing constantly many ranks
 lets every outsider be spanned by cheaper rows and two more rows.

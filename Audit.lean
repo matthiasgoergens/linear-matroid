@@ -1299,3 +1299,9 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenFrame.forget
 #print axioms LinearMatroid.HiddenFrame.redirect
 #print axioms LinearMatroid.HiddenFrame.smallRank
+#print axioms LinearMatroid.HiddenSample.bundle
+#print axioms LinearMatroid.HiddenSample.spend
+#print axioms LinearMatroid.HiddenSample.retry
+#print axioms LinearMatroid.HiddenSample.omitted
+#print axioms LinearMatroid.HiddenSample.budget
+#print axioms LinearMatroid.HiddenSample.recurse
