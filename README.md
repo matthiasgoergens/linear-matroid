@@ -5,6 +5,8 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Learning splits from threshold partners](PARTNER_CODE.md)** —
+  a maximum spanning forest pays for finding the hidden intervals.
 * **[Caching comparisons through a recursion](PIVOTAL_TREE.md)** —
   linear total cost for every fixed-radius neighbourhood of frequent
   threshold partners in every ordered slice.

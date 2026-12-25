@@ -1437,3 +1437,8 @@ open LinearMatroid
 #print axioms PivotalTree.reset
 #print axioms PivotalTree.amortise
 #print axioms PivotalTree.telescope
+#print axioms PartnerCode.size
+#print axioms PartnerCode.read
+#print axioms PartnerCode.unary_size
+#print axioms PartnerCode.ledger
+#print axioms PartnerCode.accepted

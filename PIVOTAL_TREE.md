@@ -1,5 +1,8 @@
 # Pay once for frequent partners throughout a recursion
 
+[Finding the splits](PARTNER_CODE.md) uses this budget at all
+probability scales to encode the hidden order via a maximum forest.
+
 At the root, compare every pair with [threshold probability](PIVOTAL_GRAPH.md)
 at least τ. Split into an early restriction and a late contraction.
 Recompute the probabilities in each child and compare every newly

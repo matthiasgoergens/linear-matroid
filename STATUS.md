@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Finding splits with a maximum spanning forest](PARTNER_CODE.md).**
+The order can be recovered in linear comparisons when the total
+component count across levels of a fixed sparse graph is linear.
+A version for changing graphs charges for late and weak connections.
+A separate distance test can use just the winners or prediction errors.
+
 **[Comparing partners throughout a tree](PIVOTAL_TREE.md).** O(n/τ⁴)
 distinct pairs ever reach threshold probability τ under recursive
 ordered splits. All fixed-radius neighbourhood orders cost linear
