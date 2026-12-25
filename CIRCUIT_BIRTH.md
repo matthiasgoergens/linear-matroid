@@ -1,5 +1,9 @@
 # Inserting an unordered batch into a solved matroid
 
+[Parallel classes](PARALLEL_TREE.md) give a graphic model for every
+interleaving when the incoming rows have only singleton and pair
+circuits after each prefix of the old basis.
+
 **[Discovering independent selections](PREFIX_BLOCKS.md).** On two
 bases, expected linear comparisons suffice if contracting each prefix
 of one leaves a sum of uniforms on a fixed unknown partition of

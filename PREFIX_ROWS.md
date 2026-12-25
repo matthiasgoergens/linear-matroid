@@ -1,5 +1,9 @@
 # Two copies and the circuits of an unknown order
 
+[Parallel classes](PARALLEL_TREE.md) give a graphic model for every
+interleaving when the incoming rows have only singleton and pair
+circuits after each prefix of the old basis.
+
 [One defect charge per round](ROUND_DEFECT.md) allows hidden
 exceptional rows reused across arbitrarily many explanations.
 

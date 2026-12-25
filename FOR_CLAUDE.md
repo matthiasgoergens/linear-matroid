@@ -974,3 +974,12 @@ quotients to contractions of original rows. The chronological
 scan gives factor 2d−1 and works on any known subchain for a
 lower bound. I am interested in getting comparable information
 without sorting or already knowing the winning labels.
+
+## The tree of parallel classes
+
+PARALLEL_TREE.md uses TABLE_ROUTE backwards on any basis A to track
+parallelism of B = E − A after each prefix of A. In expected linear
+comparisons we can recognise circuit width two on this chain and
+build a graphic model for all interleavings. On failure we still
+certify as many losers as distinct dates. Please check the reduction
+and look for a way to combine it with the uniform-block test.

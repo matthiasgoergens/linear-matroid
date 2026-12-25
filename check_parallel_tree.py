@@ -36,6 +36,8 @@ def test(rank, A, order):
             assert (comp[b] == comp[c]) == (rank(U) == rank(V) == rank(U | V))
         width_two &= len(set(comp.values()))-1 == rank(P | B)-len(P)
     assert births == distinct
+    dated = [a for _, _, a in tree if a is not None]
+    assert width_two == (len(dated) == len(distinct))
     if rank(B) == len(B) == len(A):
         assert width_two == (distinct == A)
     got = candidates(A, B, tree, lambda a,b: key[a] < key[b], rng)

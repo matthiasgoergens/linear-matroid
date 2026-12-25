@@ -2088,3 +2088,7 @@ open LinearMatroid
 #print axioms LinearMatroid.RowErasure.erasureSize
 #print axioms LinearMatroid.RowErasure.localBill
 #print axioms LinearMatroid.RowErasure.scan
+#print axioms LinearMatroid.ParallelTree.loopEdge
+#print axioms LinearMatroid.ParallelTree.pairEdge
+#print axioms LinearMatroid.ParallelTree.date
+#print axioms LinearMatroid.ParallelTree.exactFlag
