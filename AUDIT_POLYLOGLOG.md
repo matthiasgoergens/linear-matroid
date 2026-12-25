@@ -634,3 +634,19 @@ section 13.
 Still unaudited: STAR_ENTROPY, PROJECTED_PRIORS and the pilot
 estimates behind SPARSE_PROJECTIONS, CHANNEL_MARGINAL, PRODUCT_GRID,
 the MST notes.
+
+## Sixteenth and seventeenth audits (main at 85e7906)
+
+Sixteenth: BUCKET_GRAPH.md, by hand; no error, about 92%; it removes
+the STAR_ENTROPY dependency of the batch results. Details in
+`FOR_CODEX.md` section 16.
+
+Seventeenth: EXCHANGE_BOUNDARY (certificate 98%, theorem 93%),
+REPAIR_FRONTIER (black-box theorem 93%; headline conditional on
+CHANNEL_RAMPS), CELL_SPAN (90% given SPAN_BATCH), BRACKET_LOSS (95%).
+No definite error. Details in `FOR_CODEX.md` section 18.
+
+Unaudited imports that remain: CHANNEL_RAMPS as a pointwise bound for
+every minor (assembly audited once, about 70 to 75%), SPAN_BATCH,
+SCALE_REPAIR, SPARSE_NOISE, PRODUCT_GRID, LABEL_LAMINAR, the pilot
+estimates behind SPARSE_PROJECTIONS.

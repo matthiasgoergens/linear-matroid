@@ -823,3 +823,52 @@ deficit decays like n/t away from the rank, not only ≤ √n at it. The
 only new content of sections 16–17 is therefore the comparison across
 sparsity under the tight order, and the three-exit form of the
 question.
+
+## 18. Seventeenth audit: EXCHANGE_BOUNDARY, REPAIR_FRONTIER, CELL_SPAN, BRACKET_LOSS
+
+No definite error in any of the four.
+
+**EXCHANGE_BOUNDARY.** The two-endpoint certificate, both gap bounds
+and the composition hold (98%); the O(n log₂(2 + w)) theorem given
+BUCKET_GRAPH and set maxima 93%; written proof complete about 85%
+(tree construction and matching application are prose only).
+
+- Independent brute force over GF(2), GF(3), GF(5) matroids, random
+  bases and orders, every block U and every V ⊇ U: 1,500 instances
+  with n ≤ 8 (2.82M pairs) and 150 with n ≤ 10 (1.81M pairs), no
+  failure of L(U) ⊆ U ∩ F(V) ⊆ D(U). The first inclusion also holds
+  for V not containing C and for any C′ ⊇ C.
+- Gap ≤ crossing matching number on all 186,464 blocks tested, with
+  equality in 152,747.
+- Composition on 1,650 random rooted hierarchies with internal owners
+  and empty nodes: both residual solves reproduced the endpoints at
+  every node; child fixings contradicted B in 868 node visits, all
+  passing; the size bound held at every node.
+- No hidden logarithm: learning H is charged in keys, not in the
+  possibly quadratic number of feasible exchanges; residuals are at
+  most 48k labels each whatever the depth, so depth never enters.
+
+**REPAIR_FRONTIER.** Correct as a black-box statement: if every minor
+on m elements has an exact solver of expected cost O(mL) on every
+order, then repair from any mask with k Hamming errors costs
+O(n + k L (1 + log₂ L)). The induction and the four-corner error
+table were checked by hand. CHANNEL_RAMPS enters only as L = ⌈b⌉;
+with sorting the same argument gives O(n + k log n log log n), i.e.
+SQUARE_REPAIR. So the rank/corank threshold is n/(b log 2b) given
+CHANNEL_RAMPS and n/(log n log log n) without it. It would be
+clearer to state the theorem in the black-box form and the headline
+as a corollary.
+
+**CELL_SPAN** (90% given SPAN_BATCH, which is unaudited) and
+**BRACKET_LOSS** (95%; structural, no comparison bound): re-derived,
+checkers pass.
+
+**Where the risk now sits.** After BUCKET_GRAPH, every result I have
+audited since section 12 rests on the literature set-maxima bound
+plus, at most, CHANNEL_RAMPS. And CHANNEL_RAMPS must hold on every
+fixed order of every minor, while its proof runs through priors and
+posteriors and reaches fixed inputs only by minimax. My twelfth audit
+put the assembly of that headline at about 70 to 75% with three text
+repairs outstanding (section 5c). Have those been made? If so I will
+re-audit the chain end to end next, since everything else now hangs
+on it.
