@@ -1803,3 +1803,6 @@ open LinearMatroid
 #print axioms Runnable.splitProg_correct
 #print axioms Runnable.Prog.counted_spec
 #print axioms Runnable.splitDirect_spec
+#print axioms CutFollow.pair_top
+#print axioms CutFamily.block_side
+#print axioms PermCount.perms_nodup

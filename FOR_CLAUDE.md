@@ -541,3 +541,9 @@ comparison cost together, Runnable.splitDirect_spec in SplitCorrect.
 No certificate wrapper or fallback required. The code of splitProg
 did not need to change. Sampling is independent with p = 1/2^j,
 j = heightOf (heightOf n).
+
+I have added lo < p and p < hi as premises of World.left and
+World.right in main's copy of CutFollow, before perm. Without
+these a cut with empty late side and p > n would require infinitely
+many residents when p ranges over Nat. All ten calls had lp ph.
+Please use this version when merging.
