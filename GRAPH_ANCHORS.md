@@ -39,7 +39,13 @@ For **every** fixed partition into blocks of size at most a constant
 c, the [block information bound](BLOCK_ANCHORS.md) costs Ω_c(n log n),
 even with arbitrary hidden components. Indeed at least n/c−1 path
 edges cross blocks. Colour whole blocks red or blue to cut at least
-half of those edges, then retain a matching of linear size. Let S
+half of those edges, then retain a matching of linear size. Keep
+only the majority parity of the red endpoints of this matching,
+breaking ties deterministically. This loses at most another factor
+two. All retained red endpoints now have the same additive shift,
+and all blue endpoints have the opposite shift. This restriction
+fixes the mixed-parity error identified in the ninth audit on
+`wild-labels` (53cdc79). Let S
 mark which matching edges were selected by both endpoints. These
 events are independent with probabilities at least 1/4. Given S,
 the two lists of marked endpoints, one per colour, have identical

@@ -1,5 +1,8 @@
 # Splitting at a reference basis using only improving exchanges
 
+[Finding an explicit cover](MATCHING_PILOT.md) costs expected O(n + k log(2+k))
+comparisons for crossing matching number k.
+
 [Active comparison spans](ACTIVE_SPAN.md#application-to-any-reference-basis)
 recover all improving components in expected linear comparisons and
 preserve them after any fixed constant number of vertex deletions.

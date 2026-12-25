@@ -1570,3 +1570,8 @@ open LinearMatroid
 #print axioms SuborderCut.spend
 #print axioms RootAudit.audit
 #print axioms RootAudit.rootCut
+#print axioms MatchingPilot.stable
+#print axioms MatchingPilot.covers
+#print axioms MatchingPilot.hit
+#print axioms MatchingPilot.odds
+#print axioms MatchingPilot.round

@@ -273,3 +273,4 @@ import LinearMatroid.BlockAnchor
 import LinearMatroid.GraphAnchor
 import LinearMatroid.SuborderCut
 import LinearMatroid.RootAudit
+import LinearMatroid.MatchingPilot
