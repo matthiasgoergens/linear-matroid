@@ -1977,3 +1977,8 @@ open LinearMatroid
 #print axioms LinearMatroid.DecisionPrice.rounds
 #print axioms LinearMatroid.ResidualWitness.erased
 #print axioms LinearMatroid.ResidualWitness.reciprocal
+#print axioms LinearMatroid.DecisionPrice.noisy
+#print axioms LinearMatroid.DecisionPrice.packing
+#print axioms LinearMatroid.DecisionPrice.propagate
+#print axioms LinearMatroid.DecisionPrice.overlap
+#print axioms LinearMatroid.DecisionPrice.overlapRounds

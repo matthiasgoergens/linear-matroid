@@ -160,9 +160,9 @@ expected code length
 
 when R diverges. Thus even an instance with strongly dependent
 winner bits must have compressible closing assignments on this
-record sequence. This is a root statement. Unconditionally applying
-it anew to every minor chosen by a prediction algorithm would
-require control of how far those minors are from the record.
+record sequence. The [local price theorem](LOCAL_DECISION_PRICE.md)
+extends this to overlapping subproblems using their prediction
+errors, without requiring those minors to be records themselves.
 Also, a short hidden description alone does not find the comparisons.
 
 [DecisionPrice.lean](LinearMatroid/DecisionPrice.lean) verifies the

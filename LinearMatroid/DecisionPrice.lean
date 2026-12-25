@@ -53,3 +53,61 @@ theorem rounds (h w : Nat → Nat) (d z : Nat)
   exact Nat.le_trans (score d (by omega)) (bound d (by omega))
 
 end LinearMatroid.DecisionPrice
+
+namespace LinearMatroid.DecisionPrice
+/-- Global completion followed by one square repair. Here u bounds
+sqrt(2kn), and e bounds entropy of the residual error mask in bits. -/
+theorem noisy (R W residual fixed cost overhead k e u volume : Rat)
+    (pos : 0 ≤ R) (sim : R*W ≤ cost + overhead + R*residual + 9*R*volume)
+    (save : residual + fixed ≤ W + 9*k + 3*e)
+    (small : volume ≤ 4*u) :
+    R*fixed ≤ cost + overhead + R*(9*k + 3*e + 36*u) := by
+  have := Rat.mul_le_mul_of_nonneg_left save pos
+  have := Rat.mul_le_mul_of_nonneg_left small pos
+  grind
+
+/-- Sum the masses of all selected disjoint subproblems before
+charging the price of their local decisions just once. -/
+theorem packing (R g s w h cost allowance scale : Rat)
+    (pos : 0 ≤ R) (nn : 0 ≤ scale)
+    (low : g ≤ 2*scale*(35*s + (w-35*h)))
+    (bill : R*(w-35*h) ≤ 2*(cost+R*allowance)) :
+    R*g ≤ 2*scale*(35*R*s + 2*(cost+R*allowance)) := by
+  have := Rat.mul_le_mul_of_nonneg_left low pos
+  have := Rat.mul_le_mul_of_nonneg_left bill nn
+  grind
+
+/-- Membership errors propagate down a disjoint frontier by addition,
+even if one bit changes repeatedly on the path. -/
+theorem propagate {α : Type} (G P Q : α → Prop) (xs : List α) :
+    sizeOfMask (fun i => ¬(G i ↔ Q i)) xs ≤
+    sizeOfMask (fun i => ¬(G i ↔ P i)) xs + sizeOfMask (fun i => ¬(P i ↔ Q i)) xs := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x t ih =>
+    simp only [sizeOfMask,tally] at *
+    by_cases a : G x <;> by_cases b : P x <;> by_cases c : Q x <;> simp [a,b,c] <;> omega
+
+end LinearMatroid.DecisionPrice
+
+namespace LinearMatroid.DecisionPrice
+theorem overlap (w h kept unique : Rat)
+    (filter : w+h ≤ kept+18*h) (retain : 3*kept ≤ 4*unique) :
+    w-53*h ≤ 4*(unique-(w+h)/2) := by grind
+
+theorem overlapRounds (h w : Nat → Nat) (d z : Nat)
+    (step : ∀ j, j < d → h (j+1) ≤ h j + w j)
+    (score : ∀ j, j ≤ d → w j ≤ 53*h j + z) :
+    w d ≤ 54^d * (53*h 0 + z) := by
+  have bound (i : Nat) (le : i ≤ d) : 53*h i + z ≤ 54^i * (53*h 0 + z) := by
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      have := step i le
+      have := score i (by omega)
+      specialize ih (by omega)
+      rw [Nat.pow_succ,Nat.mul_comm (54^i),Nat.mul_assoc]
+      omega
+  exact Nat.le_trans (score d (by omega)) (bound d (by omega))
+
+end LinearMatroid.DecisionPrice

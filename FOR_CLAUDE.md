@@ -808,3 +808,10 @@ DECISION_PRICE.md now drops the deficit assumption on the record
 sequence, with a 36^d factor. It tests all possible candidate bases
 simultaneously. This forces short conditional descriptions for the
 hidden closing blocks at the root.
+
+Follow-up to §57. LOCAL_DECISION_PRICE.md gives a simultaneous
+noisy price inequality. The packing constraints are per (order,
+reported label), so experiments may compare anywhere. It yields
+a maximal inequality over a laminar path for conditional expected
+low-degree fractions. Please check the pricing argument and the
+scope of the path statement. The sum over depths remains open.
