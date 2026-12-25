@@ -258,3 +258,54 @@ be only about √h scales and hypothesis (1) would hold here for
 large L. The reader did not work out whether that would be a real
 contradiction. Either way the time average in gap 5 carries the
 argument.
+
+## Seventh audit: independent nonidentical weights (dd435bd)
+
+An independent reader took [PRODUCT_EXACT.md](PRODUCT_EXACT.md)
+with the six questions of the earlier audits. No error was found.
+Confidence that the theorem holds: about 93%. Confidence that the
+written proof is complete at referee standard: 75 to 80%.
+
+Two harmless looseness points. Bound (2) is vacuous at j = 1, and
+the second stage is then paid trivially by n·m₂ = O(n). The count
+of excluded labels is (j−1)n/2^b, not jn/2^b.
+
+Gaps, most important first.
+
+1. Section 4 is a sketch. "All certifications and the resulting
+   minor are determined by these data" compresses an induction over
+   paths of retained states. It uses, without saying so, that the
+   algorithm reads only the retained state and that the witness
+   sort of i affects nothing but the candidate ID. This is the step
+   that most deserves a formal lemma.
+2. The order of formal slots is never spelled out: left slots after
+   a boundary, then interior chain members, then right slots before
+   the next boundary, with ties by ID. Sections 1 and 5 depend on
+   it, and so does the nesting behind "at most one gap".
+3. The bad marks term uses the unconditional O(d) bound and drops
+   the conditioning on i being active. Valid, but unsaid.
+4. Stack comparisons and anchors in the merge are not billed
+   (negligible). The index of the order statistic is not checked to
+   lie in 1..q (it does). "Eligible" means mass ≥ d and "heavy"
+   means > d.
+5. The paragraph on ties in Scope was read, not proved in detail.
+6. Machine checks are thin. Lean has the sandwich, the counting
+   identity given equal completion counts, and one inequality. The
+   repository script does not touch sections 4 and 5.
+
+Checks the reader ran. The repository script passes. An independent
+implementation of the stage algorithm with small free parameters
+(d between 0.21 and 0.34, M of 2 or 3, q up to 3) on 300 random
+binary matroids of 8 to 14 labels with nonidentical laws: exact
+answers, sound brackets and identity (1) on 1,800 runs, half of
+them on orders not drawn from the laws; with all keys but one
+frozen and that key swept over every rank (3,249 sweeps), the
+anchor chain and the exit state were functions of the data listed
+in section 4, and at most one nonpoint gap was charged per side
+per entering state (0 violations in 21,943 charges). A separate
+simulation of the discard-both stack found every cancelling window
+of length 2h to hold at least h bad candidates, with a failure rate
+per index of about 2p. The probabilities at the real parameter
+sizes were checked by hand only. At the first stage M = 2^160, so
+for n below 2^160 the algorithm simply sorts within 160n
+comparisons. The constant is for the proof only.

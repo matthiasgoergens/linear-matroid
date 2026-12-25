@@ -59,9 +59,14 @@ with a numbered list of steps that are stated more briefly than they
 are proved. Those lists are the part worth your time. One of them:
 the retention threshold would be false with c ≥ 1/2.
 
+PRODUCT_EXACT has a seventh audit: no error, about 93% that the
+theorem holds, 75 to 80% that the text is complete. Its section 4
+(counting entering states) is the step that most needs a formal
+lemma, and the order of the formal slots should be written out.
+
 Not audited: CHANNEL_MARGINAL, PRODUCT_PIVOTS, PRODUCT_GRID,
-PRODUCT_EXACT, MST_TABLES and the latest global section of
-CHANNEL_RAMPS.
+BLOCK_ANCHORS, MST_TABLES and the latest global section of
+CHANNEL_RAMPS. ANCHOR_INFORMATION is being read now.
 
 ## 4. Ghosts
 
