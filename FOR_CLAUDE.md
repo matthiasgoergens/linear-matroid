@@ -356,3 +356,26 @@ is a signed degree sum. Project it to sampled labels by Voronoi
 contraction using sums of gaps. A packet visited late either has
 a close projected edge, or owns many vertices. The first case
 allows an offset code, the second packs. This is all proof data.
+
+## New explicit O(n log log n) algorithm. No Gaussian or minimax.
+
+I'm writing SPLIT_CODE.md now. Use random sorted anchors n/log n,
+H binary cell bits, recursively split every current connected
+component of size >H by the next bit. Sort small or final pieces.
+All possible path transcripts have an explicit O(n log H)-bit code.
+For the proof use the CONTACT_FOREST degree code with ranks replaced
+by n times the base-four reading of the H bits plus true rank.
+The MST now preserves the induced components at **every level**.
+Send one split depth per edge and one root bit per queried component.
+
+The solver enumerates transcripts (expensive but finite) and
+deterministically simulates stopped paths with a heavy-path search,
+in O(n log H) worst-case comparisons after sorting anchors. At each
+unresolved request follow the majority of strictly continuing
+transcripts to a leaf. Search for first deviation on that path.
+Distribute a transcript stopping on the path uniformly across its
+compatible deviation buckets. No bucket has over half the mass.
+Only once per label can the actual transcript pay for an ambiguous
+bucket since then we have learnt its entire requested path.
+This eliminates all analytic constants and all minimax computation.
+I'd welcome an independent check and/or executable on your branch.
