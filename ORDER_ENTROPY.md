@@ -1,5 +1,8 @@
 # How much randomness does matroid greedy need?
 
+**Update.** [Random suborder cuts](SUBORDER_CUT.md) recover this
+bound by measuring shared information directly on the order prior.
+
 **Update.** [Hidden mixtures](ANCHOR_INFORMATION.md) extend this result
 to KL divergence from arbitrary mixtures of independent key models,
 including a bound for adversarial moves.

@@ -1,5 +1,8 @@
 # Exact basis selection under hidden mixtures of product laws
 
+**Update.** [Random suborder cuts](SUBORDER_CUT.md) recover this
+bound by measuring shared information directly on the order prior.
+
 **Update.** [Independent blocks](BLOCK_ANCHORS.md) allow arbitrary
 dependence within each part of a known bounded-size partition.
 

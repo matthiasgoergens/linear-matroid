@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Information shared by two suborders](SUBORDER_CUT.md)** —
+  for any order prior, exact optimisation in O(n + J) expected
+  comparisons. J is the mean mutual information between the two
+  relative orders after a random red-blue colouring.
 * **[Overlapping dependencies on a graph](GRAPH_ANCHORS.md)** —
   exact linear expected comparisons when each key is independent
   of the vector outside its known bounded neighbourhood.

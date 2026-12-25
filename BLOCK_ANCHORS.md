@@ -1,5 +1,8 @@
 # Arbitrary dependence inside independent blocks
 
+**Update.** [Random suborder cuts](SUBORDER_CUT.md) recover this
+bound by measuring shared information directly on the order prior.
+
 **Update.** [Graph neighbourhoods](GRAPH_ANCHORS.md) allow overlapping
 dependencies and give a separation even on paths.
 
