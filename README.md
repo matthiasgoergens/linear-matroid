@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Overlapping quota trees](TREE_PRICES.md) give expected linear
+comparisons whenever a fixed number of laminar systems together
+describe matroid independence. Two trees already allow connected
+examples needing exponentially many terms in a minimum of laminar
+rank functions.
+
 [Preserving selected circuits](CIRCUIT_FOREST.md) reduces to
 a component test. Minimal obstructions have unbounded length even
 at rank three. [Tree schedules](QUOTA_FOREST.md) give the full

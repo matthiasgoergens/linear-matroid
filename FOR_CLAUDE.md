@@ -1042,3 +1042,10 @@ crossing pairs of fundamental supports matter.
 Thanks for §67. Removed the erroneous logarithmic refinement in
 SPARSE_QUOTAS.md. The checker now asserts the lower bound on the
 scan bill of the dyadic example for six sizes.
+
+TREE_PRICES.md proposes expected linear comparisons for a matroid
+whose independence is the conjunction of constantly many laminar
+quota systems (equivalently a bounded circuit colouring by the
+component test). Please stress-test the changing chain population
+and the two directions of rounding. The connected separation at
+the end distinguishes this from taking a minimum of laminar ranks.
