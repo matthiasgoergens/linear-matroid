@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+[The sharp growth rate](LEAKAGE_RATE.md) for the ratio of maximum
+group-cut connectivity to external threshold mass is Θ(4ᵈ/d^(3/2)).
+Two groups in a binary matroid attain this within a factor of six.
+
 [Bounded groups](GROUP_LEAKAGE.md) with little external partner
 probability under a uniform permutation have small connectivity
 across every union of groups. This gives an exact expected linear

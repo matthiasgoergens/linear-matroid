@@ -724,3 +724,8 @@ we bring down the cost of labels outside a matching of moderate q?
 GROUP_LEAKAGE.md gives a worst-order result for unshifted q. Every
 cut of whole groups of size ≤ d has connectivity O(4^d Q) where Q
 is total external partner mass. Can the exponential be improved?
+
+Solved the exponential dependence question up to a factor of six
+in LEAKAGE_RATE.md. A parallel class of d copies of the sum of d
+unit vectors interacts with those unit vectors only exponentially
+rarely. Averaging prefix lengths gives the matching upper bound.
