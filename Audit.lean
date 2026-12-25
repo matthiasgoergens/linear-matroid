@@ -1352,3 +1352,6 @@ open LinearMatroid
 #print axioms HiddenHierarchy.swap
 #print axioms HiddenHierarchy.contained
 #print axioms HiddenHierarchy.visits
+#print axioms PacketTree.path
+#print axioms PacketTree.packet_size
+#print axioms PacketTree.combine

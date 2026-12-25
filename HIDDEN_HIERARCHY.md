@@ -1,5 +1,8 @@
 # One description for a hierarchy of ordered and unordered cuts
 
+**Update.** [Recursive packets](PACKET_TREE.md) show the combined
+bill cannot always be linear, even with optimal choices at all levels.
+
 A hidden interval need not be the last place we use advice.
 After an unordered split, each summand can have its **own** hidden
 intervals. They can interleave arbitrarily across summands. We never

@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[A limit of the hierarchy bill](PACKET_TREE.md).** Recursively
+shuffled connected packets force an unbounded factor even after
+optimising the hidden tree. Predicting the padding labels jointly
+and verifying the resulting basis bypasses this obstruction.
+
 **[Hidden hierarchies](HIDDEN_HIERARCHY.md).** Give different
 components different unseen ordered cuts and pay once for the tree
 description. Two ordered levels already escape an Ω(n log log n)
