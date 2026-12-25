@@ -229,10 +229,13 @@ def publish (forced : Nat → Option (List Bool)) (s : Sim) (x d : Nat) : Bool �
                     wt := fun c => if c.ans.getD s.answered (!bit) == bit then s.st.wt c else 0 },
             answered := s.answered + 1 })
 
+/-- Make sure the cache of `x` holds bit `d`. -/
+def stage (ts : List Cand) (anchors : List Nat) (H : Nat) (s : Sim) (x d : Nat) : Prog Sim :=
+  if (s.st.cache x).length ≤ d then refine ts anchors H s x else pure s
+
 def simAsk (ts : List Cand) (anchors : List Nat) (H : Nat)
     (forced : Nat → Option (List Bool)) (s : Sim) (x d : Nat) : Prog (Bool × Sim) :=
-  (if (s.st.cache x).length ≤ d then refine ts anchors H s x else pure s) >>= fun s1 =>
-  pure (publish forced s1 x d)
+  stage ts anchors H s x d >>= fun s1 => pure (publish forced s1 x d)
 
 /-- Walk the request tree, answering each request with `ask`. -/
 def runTree {α : Type} (ask : Sim → Nat → Nat → Prog (Bool × Sim)) :

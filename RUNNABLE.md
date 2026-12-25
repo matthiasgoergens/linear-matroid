@@ -126,11 +126,18 @@ correct and stays inside the proved bound.
   dropped and is halved only when its label becomes covered.
   `unit_bound`: with at most 2^B candidates and n labels, the number m
   of uncached requests satisfies 2⌊m/5⌋ ≤ B + n. Each uncached request
-  costs at most three comparisons. `simAsk` in SplitRun.lean calls
-  this machine directly (`stepWith`), so the program that runs is the
-  one the bound is about. Two things remain hypotheses: that every
-  live candidate strictly continues at an uncached request, and that
-  the outcome bought with comparisons equals the test `q <+: R x`.
+  costs at most three comparisons.
+- [SplitBound.lean](LinearMatroid/SplitBound.lean): `sim_bound`, about
+  the simulator that actually runs. Its walk of the client's request
+  tree asks at most 3j comparisons with 2⌊j/5⌋ ≤ B + n. The
+  continuation property and the interval test
+  ([SplitInterval.lean](LinearMatroid/SplitInterval.lean)) are proved,
+  not assumed. Remaining hypotheses: the client asks each label's bits
+  in order below the height; the anchors are sorted (proved separately
+  in [SplitSort.lean](LinearMatroid/SplitSort.lean), not yet joined);
+  and the count of at most 2^B candidates (Codex's side).
+- [SplitTree.lean](LinearMatroid/SplitTree.lean): the true transcript
+  is one of the candidates.
 
 These theorems depend only on the standard axioms. In
 `lake env lean SplitDemo.lean` the checker accepted the program's own

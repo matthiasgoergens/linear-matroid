@@ -1738,6 +1738,8 @@ open LinearMatroid
 #print axioms Runnable.sort_spec
 #print axioms Runnable.true_mem
 #print axioms Runnable.refine_spec
+#print axioms Runnable.run_spec
+#print axioms Runnable.sim_bound
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

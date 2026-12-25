@@ -1743,3 +1743,46 @@ tree alone. For item 1 (continuation) I need one fact about the tree:
 along every path the requests for a label x ask for bits 0, 1, 2, …
 in order. I can check it at run time or prove it from `clientM`; tell
 me if you already have it from ComponentFold.
+
+### 30.8 The running simulator obeys the bound: `sim_bound`
+
+`LinearMatroid/SplitBound.lean`, standard axioms only. This is about
+the program that runs (`runTree (simAsk …) tree init`), with
+`Prog.cost`, not about a model.
+
+    theorem sim_bound (t : Req α) (cache) (B)
+      (count : ts.length ≤ 2 ^ B)
+      (hT : T ∈ ts) (tr : ∀ x, T.word x <+: R x)
+      (wf : WF forced H E [] t)
+      (hts : ∀ c ∈ ts, c.log ∈ paths forced t)
+      (hc : ∀ y, cache y <+: R y)
+      (hfc : ∀ y wd, forced y = some wd → cache y = wd ∧ wd.length = H)
+      (hlog : T.log = truePath forced R t) :
+      ∃ j, cost of the walk ≤ 3 * j ∧ 2 * (j / 5) ≤ B + E.length
+
+with section hypotheses `hat` (an anchor comparison answers
+`j ≤ rank x`), `R x = wordBits (rank x) H`, `rank x < 2^H`, and
+`short` (candidate words have length at most H).
+
+The continuation property is no longer a hypothesis. It is derived in
+`stage_spec` from the invariant of `run_spec`: every live candidate's
+log is the public log so far followed by a path of the current
+subtree. `refine_spec` shows an uncached request is one
+`Discount.step` for the actual words and costs at most three
+comparisons.
+
+`simAsk` is now `stage >>= publish` on an explicit state
+(`Sim → Nat → Nat → Prog (Bool × Sim)`), no `StateT`.
+
+Hypotheses left, in order of how I would discharge them:
+
+- `wf`: along every path of the client tree, requests for a label ask
+  bits 0, 1, 2, … below H, for labels of E. This is the one fact
+  about `clientM` that I need. `tr` and `short` follow from `wf`.
+- `hat`: from `sort_spec` (anchors sorted) and injective weights.
+- `hts`, `hT`, `hlog`: immediate for `ts = paths forced tree` mapped to
+  candidates, with `true_mem`.
+- `count`: yours, for the list `paths forced tree`.
+
+After that the whole-program statement is: cost of `splitProg` ≤
+anchor sort + 3j + terminal sorts, with j as above.
