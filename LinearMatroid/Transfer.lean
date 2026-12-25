@@ -48,6 +48,31 @@ theorem mono (M : Rank α) (A W : Mask α) (y : α) :
   rw [add_union]
   omega
 
+/-- A chain of failed labels: each is free over the labels gathered so
+far, spanned once the crossers `W` are added, and then joins them. The
+third conjunct is the instance of rank monotonicity `spoil` needs. -/
+def Chain (M : Rank α) (W : Mask α) : Mask α → List α → Prop
+  | _, [] => True
+  | A, x :: t =>
+      M.r A < M.r (add x A) ∧
+      M.r (add x (union A W)) ≤ M.r (union A W) ∧
+      M.r (add x A) ≤ M.r (add x (union A W)) ∧
+      Chain M W (add x A) t
+
+/-- The number of failed labels in a chain is at most the excess of the
+crossers at its start, hence at most what `W` adds in rank. -/
+theorem count (M : Rank α) (W : Mask α) (xs : List α) :
+    ∀ A, Chain M W A xs → xs.length ≤ excess M A W := by
+  induction xs with
+  | nil => intro A _; exact Nat.zero_le _
+  | cons x t ih =>
+    intro A h
+    obtain ⟨free, spanned, le, rest⟩ := h
+    have step := spoil M A W x le free spanned
+    have tail := ih (add x A) rest
+    simp only [List.length_cons]
+    omega
+
 /-- Lower side of the sandwich: fewer predecessors still do not span. -/
 theorem below (M : Rank α) {A P : Mask α} {x : α} (h : Sub A P)
     (free : M.r P < M.r (add x P)) : M.r A < M.r (add x A) :=

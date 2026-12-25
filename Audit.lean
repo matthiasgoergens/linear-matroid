@@ -25,6 +25,7 @@ open LinearMatroid
 #print axioms Quotients.sample
 #print axioms Transfer.spoil
 #print axioms Transfer.mono
+#print axioms Transfer.count
 #print axioms Transfer.below
 #print axioms Transfer.above
 #print axioms Rank.smaller

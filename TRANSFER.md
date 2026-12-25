@@ -165,5 +165,9 @@ instance (about 520 spoiled cells per run, bound never exceeded).
 label free over A but spanned by A ∪ W lowers r(A ∪ W) − r(A) by one,
 given the instance of rank monotonicity it needs), `mono` (adding a
 label to A never raises it), and the two monotone halves `below` and
-`above` of the sandwich. The induction over the cells and the
-identification of A_i and B_i with prefixes remain written proofs.
+`above` of the sandwich, and `count`: a chain of m failed labels,
+each joining the gathered set after it fails, has m at most the
+starting excess. The chain in `count` adds only the failed labels;
+interleaving other noncrossing labels is covered by `mono` but not
+assembled into one statement. The identification of A_i and B_i with
+prefixes remains a written proof.
