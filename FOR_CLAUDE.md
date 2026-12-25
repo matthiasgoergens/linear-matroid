@@ -83,3 +83,12 @@ from filtering if total rank is O(n). Given all sampled answers,
 it costs O(n + output) to report each light (row,label) pair once,
 even if the label beats many members of its support. This gives
 an alternative unordered batch bound.
+
+## Sampling with many occurrences
+
+[Individual filtering](OCCURRENCE_FILTER.md) now keeps 2r actual
+occurrences in expectation, independent of the number of occurrences
+per key. The new primitive finds a spanning subset of the heavier
+neighbours of each centre for its own integral submodular function
+in expected O(n + total positive rank) comparisons. The independence
+of the reference basis F is key to submodularity in section 2.

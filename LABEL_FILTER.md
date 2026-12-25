@@ -1,5 +1,9 @@
 # A spanning forest with many copies of a weight
 
+**[Individual filtering](OCCURRENCE_FILTER.md).** The new filter
+identifies the actual winning occurrences under single-label
+restorations for any matroid in expected O(n+r) comparisons.
+
 **[Repeated-key prediction and repair](LABEL_SQUARE.md).** Fixed-height
 laminar quotas take expected O(n+r) comparisons on n keys and rank r
 with arbitrarily many occurrences. The repair reduction applies to

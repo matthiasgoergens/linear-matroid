@@ -12,6 +12,11 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Individual occurrence filtering](OCCURRENCE_FILTER.md)** —
+  for arbitrary matroids with n distinct weight labels and rank r,
+  keep at most 2r occurrences in expectation given a half-sample
+  optimum. This gives O(n + r (1 + log₂ log₂(2+r))²) expected
+  comparisons independent of the occurrence count.
 * **[Many matroids on shared keys](BATCH_BASES.md)** —
   all sorted answers in expected O(n log₂(2+Σ rᵢ²/n)) comparisons.
   Given one optimum this also solves n nearby minor histories of

@@ -1570,3 +1570,6 @@ open LinearMatroid
 #print axioms BatchBases.valid
 #print axioms BatchBases.lightBound
 #print axioms BatchBases.singletonBound
+#print axioms OccurrenceFilter.identity
+#print axioms OccurrenceFilter.canonical
+#print axioms OccurrenceFilter.lost
