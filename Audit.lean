@@ -1867,3 +1867,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PortTree.bias
 #print axioms LinearMatroid.PortTree.chunk
 #print axioms LinearMatroid.PortTree.marks
+#print axioms LinearMatroid.SelectiveMeld.states
+#print axioms LinearMatroid.SelectiveMeld.charge
+#print axioms LinearMatroid.SelectiveMeld.cheapCount
+#print axioms LinearMatroid.SelectiveMeld.dual

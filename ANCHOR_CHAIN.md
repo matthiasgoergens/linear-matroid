@@ -1,5 +1,10 @@
 # Combining arbitrary local basis solvers with one nested heap
 
+[Selective meld](SELECTIVE_MELD.md) lets the winners on one
+side compete with the losers on the other. This handles arbitrary
+trees of direct sums and free products at linear comparison cost
+above uniformly linear leaf solvers.
+
 Minimise in a fixed strict order. Resolve ties by label. Only weight
 comparisons cost anything. An **anchor** here is a set in a chosen chain
 

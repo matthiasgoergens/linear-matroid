@@ -1,5 +1,10 @@
 # Deterministic linear comparisons for two heaps with transfers
 
+[Selective meld](SELECTIVE_MELD.md) lets the winners on one
+side compete with the losers on the other. This handles arbitrary
+trees of direct sums and free products at linear comparison cost
+above uniformly linear leaf solvers.
+
 **Update.** [Submodular tables](TABLE_RANK.md) extend the comparison
 theorem to any fixed number of ordered heaps with adjacent transfers.
 

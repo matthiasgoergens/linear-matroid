@@ -1,5 +1,10 @@
 # A tree of large local matroids with small interfaces
 
+[Selective meld](SELECTIVE_MELD.md) lets the winners on one
+side compete with the losers on the other. This handles arbitrary
+trees of direct sums and free products at linear comparison cost
+above uniformly linear leaf solvers.
+
 **Theorem (written proof).** Put disjoint sets of private labels at
 the nodes of a tree. Allow arbitrary integer submodular costs
 
