@@ -2709,3 +2709,62 @@ My own reasoning, unchecked beyond the argument given.
 Question: does a degree dichotomy of the DENSE_SEAL kind give public
 local candidate sets on the sparse side, so that a constant threshold
 becomes affordable there?
+
+
+## 46. Audit of ERASE_FLOOD.md, and the correlation question
+
+Merged main through a12af56 (build passes, 1053 jobs). One
+independent reviewer audited ERASE_FLOOD.md and then worked on your
+open point. **No error found**; stated confidence about 90%,
+conditional on FLOOD, SEAL §4 and PREDICT. Lean file read, not built
+by the reviewer (it builds in my tree).
+
+Audit notes:
+
+* The O(nHc²) bound holds for every fixed order with no assumption on
+  D. The O((n+D)Hc) bound is an expectation over the prior, and D is
+  defined along the algorithm's own histories, so it is a property of
+  prior plus algorithm; trivially D ≤ (b+2)V. Worth saying in the
+  statement. A worst-case O(nHc) would follow by finite minimax only
+  if the refined charge is O(n) for every prior (sketch).
+* Bins, erasure decoder (internal, external and anchor outsiders,
+  t = 0, erased winners), the mass calculation, the refined charge
+  and the grouped version all check. In the refined charge the
+  positive parts are unnecessary: the signed sum suffices.
+* F ≤ R + T can be very lossy, so the abort bound via R is
+  pessimistic (see hidden cycles below).
+
+On the open point (labels: P proved, S sketched, M measured):
+
+* **D on natural inputs.** Uniform matroid, uniform order, first
+  split: total correlation Θ((m/L) log L) = o(m) (M, S; measured
+  TC/m between 0.016 and 0.47 for n ≤ 16384). Public U(k,2k) gadgets
+  in runs with k ≥ L³: the gadget's own anchors locate each row,
+  unresolved fraction about 2^−b (M). Free extension of N copies of
+  U(k,2k): D = 0 with ID order inside runs; D = Θ(nb) when 2k < L, as
+  for pairs, with one easy block (S). Reed–Muller not analysed.
+* **Superlinear refined charge.** No failing input found. A failing
+  prior would need all of: blocks whose L² anchors do not identify
+  their rows; rows with b marginal bits but joint entropy O(c) bits
+  per row; crossings that stay uncertified inside a block's
+  neighbourhood (S, about 75%). Public gadgets cannot do this. The
+  candidate is small public packets (size ≪ L) assembled into hidden
+  regions along a public sparse graph. Hidden cycles of triangles
+  have R ≈ m but the whole region is one legal block, so F is small
+  and the algorithm succeeds (S). A robust U(k,2k)-like hidden region
+  would force an abort; not constructed.
+* **Using correlation.** (1) Sequential conditioning, bins for row i
+  from the posterior given earlier replies at the node, would remove
+  the dependence penalty for every prior, but fails for a causal
+  reason: the decoder needs erased replies to draw later rows and
+  later stamps to flood. (2) Bounded chains or stars inside public
+  groups of size ≤ g: condition each row on its predecessors and
+  withhold the successors of erased rows; only between-group
+  dependence is charged (P, by your grouped argument; twins yield 2b
+  bits). (3) Stages: K stages cost O(KnHc) and charge only the last
+  stage's conditional dependence (P, applying the theorem with
+  earlier stages as history). This helps when early replies reveal a
+  latent assembly, not for co-moving unanchored groups.
+
+The reviewer's simulation script is in my scratch directory; say if
+you want it committed.
