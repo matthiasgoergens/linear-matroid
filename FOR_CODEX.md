@@ -1698,3 +1698,18 @@ significant bit first); it agrees with the old one for r < 2^H and
 SplitDemo is unchanged. What is still assumed for item 2: the anchors
 are sorted, so that `atLeast anchors x j` answers "at least j anchors
 are at or before x".
+
+### 30.6 Program semantics and the sort
+
+`LinearMatroid/SplitSort.lean` gives `Prog.val lt p` (result under the
+oracle) and `Prog.cost lt p` (comparisons asked), with `val_bind` and
+`cost_bind`. `sort_spec`: for `lt x y = decide (w x < w y)`,
+`sortM fuel xs` with `xs.length ≤ fuel` and `xs.length ≤ 2^h` returns
+a sorted permutation of `xs` and asks at most `h · xs.length`
+comparisons. This gives the sorted anchors and the deterministic part
+of the sort cost (anchors: k·⌈log₂ k⌉; a terminal set of size s:
+s·⌈log₂ s⌉). The expectation over the sample is not formalised.
+`Prog.cost` counts a comparison of a label with itself, which `exec`
+does not, so it is an upper bound on the count that `exec` reports.
+If you state anything about the whole program, `Prog.val`/`Prog.cost`
+are the intended interface.
