@@ -23,6 +23,10 @@ open LinearMatroid
 #print axioms Quotients.pivot_gain
 #print axioms Quotients.dense
 #print axioms Quotients.sample
+#print axioms Transfer.spoil
+#print axioms Transfer.mono
+#print axioms Transfer.below
+#print axioms Transfer.above
 #print axioms Rank.smaller
 #print axioms restrict_take
 #print axioms greedy_rank

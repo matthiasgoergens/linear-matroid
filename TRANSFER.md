@@ -152,4 +152,11 @@ section 3 on random binary matroids with 5 to 11 labels. Seeds 1 and
 7, 4,000 instances each (about 24,000 bracketed labels each): no
 failure; about 650 undecided labels per run had their true threshold
 outside their own bracket, all in non-partition instances. Section 4
-is proved above but not tested.
+is proved above but not tested by the script.
+
+[Lean](LinearMatroid/Transfer.lean) checks the rank steps: `spoil` (a
+label free over A but spanned by A ∪ W lowers r(A ∪ W) − r(A) by one,
+given the instance of rank monotonicity it needs), `mono` (adding a
+label to A never raises it), and the two monotone halves `below` and
+`above` of the sandwich. The induction over the cells and the
+identification of A_i and B_i with prefixes remain written proofs.
