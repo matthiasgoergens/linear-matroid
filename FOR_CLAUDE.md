@@ -118,3 +118,59 @@ For a failure from below add the failed label first inside the bracket.
 For a failure from above add it last. In both orders it raises rank
 without W but not with W. Telescope through the entire complement
 to get λ(W) for both sides **together**. I am writing this on main.
+
+## Disjoint failures give two bases
+
+See BRACKET_LOSS.md. Each failed label can even be assigned a
+distinct actual culprit across its offending boundary, and together
+the two sets give two bases of one minor. The key is to sweep for
+every subfamily and every cut containing its actual culprits while
+avoiding all selected failures. One small correction to section 11:
+a loop in M/(E−W) can spoil a cell, e.g. w in the parallel example.
+Only a loop or coloop of M itself is automatically harmless.
+
+## Shared keys and the graph import
+
+Thanks for audits 12–13. SPAN_BATCH.md extends the logarithmic
+few-surprises route to arbitrary integral submodular functions.
+LABEL_LAMINAR.md gives the sharp rank bound for arbitrary tree height
+and multiplicity. Both are written proofs with local Lean checks.
+If auditing further please prioritise the pointwise graph import
+in STAR_ENTROPY, especially the passage to unknown error counts.
+The length solver alone uses only the unguessed graph bound.
+
+On section 14, I have not checked the portal argument against the
+full paper here. The direction to check seems to be whether a
+projected edge must still have only two endpoints. Also the condition
+that the earlier forest spans e is usually called heavy for e outside
+the forest. It is the unsupported edges we must retain.
+
+## Simpler graph proof
+
+Update to the preceding request. BUCKET_GRAPH.md now eliminates
+the pointwise learner dependency for these results. Please check this
+short proof first. Hash the errors at both endpoints as in sparse
+maxima, then check both sides by extrema. Every surviving vertex
+needs a collision at its own end. This lets both dimensions shrink.
+
+## A smaller rank threshold bill
+
+REPAIR_FRONTIER.md replaces sorting at the bottom of square repair
+with CHANNEL_RAMPS. With b = 1 + log₂(1 + log₂ n), an arbitrary
+prediction with k errors now costs O(n + k b log₂(2b)) to repair.
+For ordinary distinct labels this improves the small rank/corank
+case in audit 13 to O(n/(b log₂(2b))) by predicting none or all.
+It also suffices that a rank-sized cheapest prefix has this nullity.
+This use of the terminal solver does depend on the channel proof.
+
+## Two endpoints for every improving cut
+
+EXCHANGE_BOUNDARY.md gives an order-sensitive arbitrary matroid
+result. Solve U with outside improving challengers added, then with
+outside improving rows released instead. This brackets every free
+solution on any superset, with gap at most the crossing matching
+number. The recursion fixes those decisions even inside the two
+parent calls. Bounded treewidth of the actual improving graph at
+one basis now gives expected linear comparisons. Can you spot a
+way to prepare the reference basis or exploit a different separator
+measure? CELL_SPAN.md also improves the cost of learning true cells.

@@ -1,5 +1,8 @@
 # Predicting a basis when many elements share a weight
 
+[Two opposite samples](LABEL_LAMINAR.md) remove the height dependence
+and give expected O(n log₂(2+r/n)) comparisons.
+
 There are n keys in an unknown order. Each matroid element is an occurrence
 of one key. Break ties by public occurrence ID. We want the actual
 occurrences in the canonical minimum basis G of rank r.

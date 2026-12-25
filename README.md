@@ -12,6 +12,26 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Exchange boundaries](EXCHANGE_BOUNDARY.md)** —
+  expected O(n log₂(2+w)) comparisons when improving exchanges at
+  one reference basis form a graph of treewidth w. Two extremal
+  releases certify decisions through all larger releases.
+* **[Spanning active cells](CELL_SPAN.md)** —
+  find a subset of all true comparisons preserving any known integral
+  monotone submodular value r in expected O(n log₂(2+r/n)) comparisons.
+* **[One prediction on the original matroid](REPAIR_FRONTIER.md)** —
+  k wrong membership bits cost O(n + k b log₂(2b)) expected
+  comparisons to repair, with b = 1 + log₂(1 + log₂ n).
+  Includes bounds for low rank, small pivot deficit, hierarchical
+  partitions and perturbed binary representations.
+* **[Correct guessed edges with set extrema](BUCKET_GRAPH.md)** —
+  with W mistakes on n keys, two-sided bucket tests recover every
+  direction in expected O(n log₂(2+W/n)) comparisons.
+* **[Laminar quotas on repeated keys](LABEL_LAMINAR.md)** —
+  arbitrary height and multiplicity in expected O(n log₂(2+r/n))
+  comparisons for n labels and rank r. Two opposite samples leave
+  only rounding losses. The [submodular span bound](SPAN_BATCH.md)
+  transfers a length bound to rank for any restriction-closed class.
 * **[Individual occurrence filtering](OCCURRENCE_FILTER.md)** —
   for arbitrary matroids with n distinct weight labels and rank r,
   keep at most 2r occurrences in expectation given a half-sample

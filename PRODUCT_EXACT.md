@@ -28,6 +28,9 @@ next minor can have highly dependent weights. We fix all keys except
 one **in the original input**, then count how many different earlier
 histories that one key could have caused.
 
+[Crossing brackets](BRACKET_LOSS.md) relates undecided labels to
+true thresholds and to minors consisting of two disjoint bases.
+
 ## 1. Certifying decisions with intervals
 
 Start with all labels active. Maintain the minor contracting winners

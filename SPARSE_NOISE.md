@@ -1,5 +1,8 @@
 # Sparse changes separate optimisation from projection reports
 
+[Improved perturbation threshold](REPAIR_FRONTIER.md#a-balanced-binary-example)
+replaces the logarithm and double logarithm by a double and triple logarithm.
+
 For every fixed 0 < ε < 1 there are binary matroids on two supplied
 bases with both of the following properties.
 

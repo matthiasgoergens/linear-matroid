@@ -1,5 +1,8 @@
 # Correcting a sparse set of wrong maxima
 
+[Submodular spanning](SPAN_BATCH.md) also handles overlapping coverage
+and extends the length-to-rank transfer to repeated occurrences.
+
 On n ≥ 1 keys take any number of known nonempty sets. For each set
 guess one of its members as its maximum. Let k count incorrect guesses
 in the actual strict order.
@@ -11,7 +14,7 @@ in the actual strict order.
 comparisons on every order, without knowing k. Structural work is
 free. This strengthens [group reporting](GROUP_REPORT.md), by making
 each group with centre x into a set containing x with guess x. It
-also extends the [few-surprises graph bound](BATCH_SELECTION.md#a-graph-with-few-surprises)
+also extends the [few-surprises graph bound](BUCKET_GRAPH.md)
 from edges to arbitrary hyperedges. Taking all pairs within disjoint
 blocks of size b with the guesses opposite the actual order on
 average gives the usual worst-family Ω(n log b) sorting bound at

@@ -26,7 +26,7 @@ consequence is a sharp bound for [all nearby minor histories](#minor-histories).
 
 ## One common sample
 
-We use the [few-surprises graph bound](BATCH_SELECTION.md#a-graph-with-few-surprises).
+We use the [few-surprises graph bound](BUCKET_GRAPH.md).
 Given guessed directions on a graph on m keys, learning every direction
 costs O(m log₂(2 + W/m)) expected comparisons on every order with W
 wrong edges. W need not be known. The guarantee applies conditionally

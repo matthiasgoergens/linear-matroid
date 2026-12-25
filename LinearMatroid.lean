@@ -281,3 +281,9 @@ import LinearMatroid.ProjectedPriors
 import LinearMatroid.ScanTotals
 import LinearMatroid.BatchBases
 import LinearMatroid.OccurrenceFilter
+import LinearMatroid.BracketLoss
+import LinearMatroid.SharedQuota
+import LinearMatroid.BucketGraph
+import LinearMatroid.RepairFrontier
+import LinearMatroid.CellSpan
+import LinearMatroid.ExchangeBoundary

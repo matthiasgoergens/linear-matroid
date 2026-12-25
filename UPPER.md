@@ -1,5 +1,8 @@
 # Two ways past the small-restriction obstruction
 
+[Improved pivot bound](REPAIR_FRONTIER.md) gives O(n + d b log₂(2b))
+expected comparisons with b = 1 + log₂(1 + log₂ n).
+
 The [binary examples](COVERS.md) defeat one specific way of obtaining
 certificates. They also suggest a positive result. A different argument
 gives an expected linear algorithm for arbitrary laminar matroids, using

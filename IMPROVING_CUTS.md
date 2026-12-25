@@ -1,5 +1,9 @@
 # Splitting at a reference basis using only improving exchanges
 
+[Two extremal releases](EXCHANGE_BOUNDARY.md) give certified decisions
+through every larger block, with at most the crossing matching number
+of undecided labels.
+
 [Finding an explicit cover](MATCHING_PILOT.md) costs expected O(n + k log(2+k))
 comparisons for crossing matching number k.
 
