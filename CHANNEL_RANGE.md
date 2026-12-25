@@ -28,6 +28,9 @@ error bound works whenever
 Blocks have size O(z^16), log₂(2z)=O(B). A larger z makes the
 condition easier to meet.
 
+[Tracking individual bits](CHANNEL_MARGINAL.md) gives an independent
+criterion and a limitation of both tests on the same family.
+
 ## Proof
 
 Take a minimising interval J and restrict the initial price
