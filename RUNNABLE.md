@@ -1,151 +1,164 @@
-# What of the O(n log log n) bound can be run
+# The O(n log log n) bound as a program
 
 Model as elsewhere: the matroid is known, structural computation is
 free, only comparisons of weights cost, the answer is always correct
-and the cost is an expectation on each fixed input.
+and the cost is an expectation over the algorithm's coins on each
+fixed input.
 
-**Status.** The O(n log log n) bound itself cannot be turned into a
-program that runs at any useful size, and it has no deterministic
-version. What can be run, and is now implemented in Lean with a
-machine-checked correctness proof, is everything around the
-non-constructive core: an exact solver, and a wrapper that makes any
-predictor safe. Neither carries a proved bound below n log n on worst
-inputs.
+**Status.** There is now an explicit algorithm with expected
+O(n log₂(2 + log₂ n)) comparisons on every matroid and every order:
+[SPLIT_CODE.md](SPLIT_CODE.md), by Codex. It uses no prior, no minimax
+and no analytic constants. Its only randomness is a sample of anchors.
+This note records an independent reading of the proof, an independent
+executable ([run_split_code.py](run_split_code.py)) and a Lean
+implementation whose answer is machine-checked correct
+([SplitRun.lean](LinearMatroid/SplitRun.lean)). The comparison bound
+is a written proof, not formalised. The structural computation is
+exponential, so the program runs only at small sizes. It is not
+deterministic and not linear.
 
-## 1. Where the bound stops being an algorithm
+Section 5 keeps the earlier findings about the channel proof, which
+this supersedes as a route to a program.
 
-The headline proof has two layers (CHANNEL_RAMPS, STOPPED_PATHS,
-SQUARE_REPAIR, BATCH_VARIANCE).
+## 1. The algorithm
 
-1. For a *known prior* on the orders, a predictor outputs a mask with
-   few wrong bits at cost O(n log log n).
-2. A finite minimax over all priors turns this into one randomised
-   algorithm for every fixed order. Square repair then fixes the wrong
-   bits and recurses.
+Take k = ⌊n/L⌋ random anchors, L = ⌈log₂(n+1)⌉, and sort them. Let
+R(x) be the number of anchors at or before x, an H-bit word,
+H = ⌈log₂(k+1)⌉.
 
-Layer 2's repair and recursion are explicit and cheap. The rest is not:
+**Client.** Split the current minor into components. A component of
+size at most H, or one at depth H, is set aside. Otherwise ask for
+the next bit of R(x) for each of its labels, and recurse on the
+restriction to the zero side and on the contraction of the zero side.
+At the end sort each set aside and run greedy in its minor.
 
-| Step | Obstacle | Cost of a constructive replacement |
-|---|---|---|
-| Minimax mixture, one per minor | existence only; columns are all comparison trees | multiplicative weights over the n! orders; n at most about 10 |
-| Posterior given a comparison transcript | weighted counting of linear extensions | up to n! per query |
-| Posterior over masks in the Gaussian channel | 2^m masks per node, real arithmetic | exponential; no error analysis written |
-| Choice of interval and scale | pigeonhole on expectations over Brownian paths | no closed form |
-| Rule "predict iff g ≤ cT/B" | c is "sufficiently small", never given a value | none without redoing the analysis |
+**Counting.** For a fixed sorted sample the client can produce at
+most 2^B transcripts, B = 5n + n⌈log₂(H+1)⌉. The proof describes a
+transcript by the optimum G, the degrees of one minimum spanning
+forest of the exchange graph at G for a potential that reads the
+anchor bits in base four, one common-prefix length per forest edge,
+and one bit per queried component.
 
-Two further facts settle the practical question.
+**Simulator.** Keep a weight on every candidate transcript. When the
+client asks for a bit of x beyond what is cached, walk down x's bit
+tree towards the heavier side while more than half the weight still
+continues, and test membership of R(x) in the interval reached. A
+miss removes more than a quarter of the weight. On a hit, candidates
+that stop at or above the interval are halved. Either way the weight
+falls by a quarter, and the true transcript is halved at most once
+per label. This gives at most 3(n + B)/log₂(4/3) comparisons for all
+requests, on every input and every sample.
 
-- At sizes where the structural work is feasible (n about 10), sorting
-  costs at most 22 comparisons, so nothing can be observed.
-- The explicit constants alone (64n for the path simulator, a factor 4
-  from the repair recursion) put the proved bound above n log₂ n until
-  log₂ n is in the hundreds. The unspecified constants make it worse.
-  A simulation of the local predictor at m ≤ 12 (AUDIT_POLYLOGLOG.md,
-  numerical test 20) found no false inequality and confirmed that the
-  mechanism is invisible at such sizes.
+**Sorts.** A set aside has at most H labels or lies in one cell of the
+sample. The expected cell size is at most 1 + 2n/k, so the sorts cost
+O(n log₂(2L)) in expectation. This is the only place the sample needs
+to be random.
 
-**Derandomisation.** The predictor's internal coins can be fixed by
-averaging, because they are measured against a known prior. The
-minimax mixture cannot: it is the step that converts "every prior" into
-"every input". The repair samples are also drawn against a fixed
-adversarial order. No deterministic bound below n log n for general
-matroids is stated anywhere in the notes; the best deterministic
-statements are O(n log(s+1)) with s = min(rank, corank), and
-O(n + log(n!/|Aut M|)).
+## 2. Independent check of the proof
 
-## 2. What is implemented and proved
+I read SPLIT_CODE.md line by line and re-derived each step: the gap
+separation for the base-four potential (crossing gaps at least
+n·4^t − A + 1, internal gaps at most A + n − 1, with A = n(4^t−1)/3),
+that every minimum spanning forest therefore spans the induced
+components at every depth simultaneously, that the induced graphs are
+the exchange graphs of the client's minors, the decoding of every
+requested bit, the two cases of the simulator and the once-per-label
+discount. I found no error. A second, independent adversarial audit
+is recorded in AUDIT_POLYLOGLOG.md (audit 24).
 
-[Runnable.lean](LinearMatroid/Runnable.lean) and
-[Certified.lean](LinearMatroid/Certified.lean). The matroid is a rank
-oracle on lists read as sets, with the three local rank laws as the
-hypothesis `Lawful`. Weights are reached only through a Boolean
-comparison oracle. The specification `Wins` is the greedy
-characterisation: a label is in the optimum exactly when the cheaper
-labels do not span it.
+One point worth stating explicitly: the set of candidates the solver
+enumerates is the set of all runs of the client under arbitrary bit
+answers with the anchors' own words forced. Every such run is
+realised by some order, so the count 2^B applies to it, and it
+contains the true transcript without the solver knowing the order.
 
-**Pivot solver** (`solve`, `run`). At a node with contracted set C and
-live labels xs:
+## 3. Executable check
 
-1. delete the loops of M/C; they lose;
-2. remove the coloops of the remaining minor; they win;
-3. choose a pivot p by any rule, split the rest around it with
-   |zs| − 1 comparisons;
-4. solve the cheap side in the restriction and the dear side after
-   contracting the cheap side and p.
+`uv run python run_split_code.py`. Binary matroids, exhaustive
+enumeration of candidates, exact rational weights. Every run asserts:
 
-`run_correct`: for every lawful rank function, every strict order and
-**every pivot rule**, the output is exactly the set of winners. A
-fixed rule gives a deterministic algorithm, a random one a Las Vegas
-algorithm. Steps 1 and 2 are the only place comparisons are saved.
+- the answer equals greedy;
+- the number of candidates is at most 2^B;
+- the true transcript is never dropped and is halved at most once per
+  label;
+- after m uncached requests the total weight is at most (3/4)^m of
+  the start;
+- the simulator uses at most 3(n + log₂ #candidates)/log₂(4/3)
+  comparisons;
+- the logged comparisons certify every label in the sense of
+  section 4.
 
-**Certified strategies** (`Strat`, `certified`). A strategy is an
-arbitrary comparison tree ending in a claimed answer with one witness
-per label. The runner logs its comparisons. A checker accepts
+| Matroid | n | k | H | candidates | simulator | sorts | total | n log₂ n |
+|---|---|---|---|---|---|---|---|---|
+| K4 | 6 | 2 | 2 | 101 | 8.7 | 2.4 | 12.1 | 16 |
+| Fano | 7 | 2 | 2 | 320 | 11.2 | 4.0 | 16.2 | 20 |
+| K5 | 10 | 2 | 2 | 10,067 | 18.4 | 7.5 | 26.9 | 33 |
+| staircase | 10 | 2 | 2 | 9,282 | 17.2 | 5.9 | 24.1 | 33 |
+| staircase | 12 | 3 | 2 | 24,950 | 21.7 | 4.5 | 28.8 | 43 |
+| dense, rank 6 | 12 | 3 | 2 | 35,064 | 23.2 | 6.3 | 32.2 | 43 |
+| dense, rank 7 | 14 | 3 | 2 | 351,934 | 28.8 | 8.5 | 40.0 | 53 |
 
-- a loser x with a set Y, if every y in Y is cheaper than x by a chain
-  of logged comparisons and Y spans x;
-- a winner x with a set Z, if every z in Z is dearer than x by such a
-  chain and x is not spanned by all labels outside Z.
+Mean comparisons over random orders and samples. These sizes say
+nothing about growth: H = 2 throughout, and the number of candidates
+already limits n to about 14. They show only that the program is
+correct and stays inside the proved bound.
 
-The checker uses rank queries only. If it rejects, the pivot solver
-runs. `certified_correct`: the answer is the set of winners **for every
-strategy**. So a predictor from the headline proof, a randomised
-set-maxima routine, or a heuristic can be plugged in unverified; it can
-only change the comparison count.
+## 4. Lean
 
-Both theorems depend only on the standard axioms (`Audit.lean`).
+- [Runnable.lean](LinearMatroid/Runnable.lean): a pivot solver with
+  loop and coloop pruning. `run_correct`: exact for every pivot rule.
+- [Certified.lean](LinearMatroid/Certified.lean): run any comparison
+  strategy, log its comparisons, and accept its answer only if every
+  label has a witness: a loser is spanned by labels cheaper by a chain
+  of logged comparisons; a winner is not spanned by all labels not
+  dearer by such a chain. Otherwise fall back to the pivot solver.
+  `certified_correct`: exact for every strategy.
+- [SplitRun.lean](LinearMatroid/SplitRun.lean): the algorithm of
+  section 1 as an executable Lean program (client, candidate
+  enumeration, discount simulator, sorts), run through the checker
+  with witnesses read off its own log. `splitSolve_correct`: the
+  answer is the greedy optimum for every sample.
 
-What is *not* proved in Lean: any comparison bound; that `Wins` equals
-minimum total weight (the classical greedy theorem); and that the
-binary rank function used in the demo is lawful, which is why the demo
-compares every answer with plain greedy.
+All three theorems depend only on the standard axioms. In
+`lake env lean SplitDemo.lean` the checker accepted the program's own
+answer in all 180 trials (K4, Fano, a direct sum), so the fallback
+never ran, and the Python runs assert the same property.
 
-## 3. Measurements
+Not proved in Lean: the comparison bound; that the certificate always
+accepts (it is tested, not proved, and correctness does not need it);
+that the greedy characterisation equals minimum total weight; that
+the binary rank function used in the demos is lawful.
 
-`lake env lean RunnableDemo.lean`, binary matroids, labels scrambled,
-middle-of-list pivot. Small sizes; these numbers show orders of
-magnitude only and say nothing about logarithmic factors.
+## 5. What is still missing
 
-| Instance | n | comparisons | n⌈log₂ n⌉ |
-|---|---|---|---|
-| staircase | 32 | 124 | 160 |
-| staircase | 64 | 288 | 384 |
-| staircase | 128 | 720 | 896 |
-| dense random, rank about n/2 | 32 | 45 | 160 |
-| dense random, rank about n/2 | 64 | 142 | 384 |
-| dense random, rank about n/2 | 128 | 237 | 896 |
+1. **Linear.** The split depths alone cost n⌈log₂(H+1)⌉ bits, and
+   [CUT_BARRIER.md](CUT_BARRIER.md) shows that any algorithm whose
+   transcript fixes every component cut needs Ω(n log log n). That is
+   a barrier for this client, not for the problem: its hard instances
+   have a fixed optimum and are solved in O(n) by verifying it. Its
+   constants make it vacuous below about n = 2^(10^10).
+2. **Deterministic.** The simulator is deterministic and worst-case.
+   The sample is needed only so that cells are small. A deterministic
+   choice of anchors with small cells costs about n log₂(n/s)
+   comparisons for cells of size s, so it cannot simply be
+   substituted. Replacing the terminal sorts by recursion is the
+   natural route and is open.
+3. **Efficient.** The solver enumerates up to 2^B candidates. Any
+   weighting that gives the true transcript weight at least 2^(−B) of
+   the total would do, so a product-form weight on descriptions whose
+   subtree masses can be summed efficiently would make the algorithm
+   polynomial. None is known.
+4. **Formal.** The transcript count and the simulator bound are
+   elementary and finite, so unlike the channel proof they are
+   realistic targets for Lean.
 
-All answers agree with greedy. The staircase (BINARY_PADDING) costs
-about as much as sorting, as expected: pruning never fires until the
-cells are tiny. Dense random columns are cheap.
+## 6. The earlier route
 
-Guess-and-confirm through the certificate checker, with the naive
-strategy that compares every outsider with its whole fundamental
-circuit:
-
-| Instance | n | guess | comparisons |
-|---|---|---|---|
-| staircase | 64 | right | 279 |
-| staircase | 64 | wrong (8 adjacent swaps) | 566, including the fallback |
-| dense random | 64 | right | 502 |
-
-Confirming a correct basis this way costs the number of edges of the
-exchange graph, which is quadratic in general. A linear expected
-confirmation needs randomised set maxima; that can now be added as an
-unverified strategy without touching the proofs.
-
-## 4. What would make the bound runnable
-
-In order of how much new mathematics each needs.
-
-1. **Square repair as a strategy.** Explicit already
-   (SQUARE_REPAIR): expected O(n + k log n (1 + log log n)) for a
-   prediction with k wrong bits. Needs set maxima. No new mathematics.
-2. **An explicit predictor with few wrong bits on every minor at
-   linear cost.** This is the open problem in another form
-   (PREDICT.md: no such predictor is known). The headline proof
-   supplies one only through a prior.
-3. **Removing the prior.** Any replacement of the minimax step by
-   something computed from the input, for instance learning the needed
-   statistics from samples of the order, would make the whole chain
-   explicit. Nothing in the notes does this.
+Before SPLIT_CODE the bound was proved through a predictor for a known
+prior (CHANNEL_RAMPS) and a finite minimax. As a program that route
+fails: the minimax needs multiplicative weights over n! orders, the
+posteriors are sums over orders and over 2^m masks, the trigger
+constant has no value, and the explicit constants alone exceed
+n log₂ n until log₂ n is in the hundreds. The restricted-prior
+theorems (ANCHOR_INFORMATION with m₁ = 2²⁰, BRACKET at about 3.9·10⁵
+comparisons per bit) are equally far from execution.

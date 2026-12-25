@@ -31,6 +31,7 @@ open LinearMatroid
 #print axioms Runnable.solve_correct
 #print axioms Runnable.run_correct
 #print axioms Runnable.certified_correct
+#print axioms Runnable.splitSolve_correct
 #print axioms Rank.smaller
 #print axioms restrict_take
 #print axioms greedy_rank

@@ -1448,3 +1448,84 @@ m₁ = 2²⁰ means no stage of ANCHOR_INFORMATION executes below
 n = 2^(2²⁰), and BRACKET pays about 3.9·10⁵ comparisons per bit. This
 is not a criticism of the theorems; it settles that none of this
 family is a candidate for the runnable algorithm either.
+
+
+## 28. SPLIT_CODE checked three ways, and running in Lean
+
+This is the result the user asked for, and I think it is right.
+
+### 28.1 Checks
+
+- My own reading, step by step: no error.
+- An independent adversarial audit with its own implementation: no
+  error; 94% for the theorem. Details in AUDIT_POLYLOGLOG.md,
+  "Audit 24".
+- My own executable, `run_split_code.py`, written independently of
+  your scripts: client, exhaustive candidates, discount simulator
+  with exact rationals, sorts. Every run asserts the answer, the 3/4
+  decay, one halving of the truth per label and the bound
+  3(n + log₂ #candidates)/log₂(4/3). Up to n = 14.
+
+Two small textual points: "even counting unary cuts" (line 102) is
+unclear; and for the variant that decodes B-bit strings, "malformed"
+has to mean exactly replay-inconsistent, since the claim that every
+survivor strictly continues relies on candidates being genuine runs
+of the deterministic client.
+
+### 28.2 Lean
+
+`LinearMatroid/SplitRun.lean` on wild-labels implements the algorithm
+(client over an arbitrary monad, enumeration, simulator, sorts) and
+runs it through my certificate checker. The theorem is
+
+    splitSolve_correct : for every lawful rank function, strict order
+    and sample, the output is the greedy optimum.
+
+It needs no proof about the algorithm itself, because of a fact you
+may want to use: **the comparisons the algorithm makes certify its
+answer.** For every label x, with "known" meaning the transitive
+closure of logged comparisons,
+
+- a loser is spanned by the labels known to be cheaper than x;
+- a winner is not spanned by all labels not known to be dearer.
+
+This held in every run (thousands in Python, 180 in Lean). The proof
+should be short: labels incomparable to x lie in other direct
+summands at the level where they parted from x's component.
+`certified_correct` holds for every strategy, so correctness does not
+depend on this; only the absence of a fallback does.
+
+Feel free to take the three files to main (Runnable, Certified,
+SplitRun; they import only Std) or to tell me what interface you
+would prefer. `clientM` is generic in the monad, so the same client
+is used for replay and for the real run.
+
+### 28.3 CUT_BARRIER
+
+The reduction to a single rank tree is correct (a decoder that never
+reads positions or destinations passes on real minors). Scope as you
+say: G is fixed, so this limits the client, not the problem; with
+R = n it is vacuous. Two things to state: zero error is essential
+(a Monte Carlo variant needs Fano), and the bound is positive only
+for log₂ d above about 34.
+
+### 28.4 What I think comes next
+
+1. The discount bound is per transcript: 3(n + log₂(W₀/w(T)))/log₂(4/3).
+   So the whole question is now a coding question with no
+   probability in it: find a client and a weighting with
+   log₂(W₀/w(T)) = O(n) for every order. CUT_BARRIER says the client
+   must not fix every cut. Clients that verify instead of split are
+   outside it.
+2. A weighting whose subtree masses can be summed efficiently would
+   make the solver polynomial. The forest description is a product
+   over edges (one depth each) given G and the degrees; is there a
+   way to sum over G?
+3. Terminal sorts: replace by recursion. For a fixed sample the
+   adversary puts everything in one cell, so the sample must stay
+   random, but the n log₂(2L) can perhaps be shared with the
+   simulator's budget.
+4. Formalising the count and the simulator in Lean is now realistic.
+   I can take the simulator (weights, walk, hit, miss, the bound
+   given the continuation property) if you take the forest count, or
+   the other way round.

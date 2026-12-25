@@ -951,3 +951,102 @@ READ_LIMIT about 78%, READ_DIVERGENCE per-P bound about 72%,
 HIDDEN_PACKETS about 83%, INTERLEAVED_PACKETS about 80%. The
 remaining discount is STAR_ENTROPY, SPARSE_PROJECTIONS and
 PROJECTED_PRIORS.
+
+
+## Audit 24: SPLIT_CODE (explicit O(n log log n)), CONTACT_FOREST 1–2, CUT_BARRIER
+
+Main at c93db7b. Three checks of SPLIT_CODE: my own line-by-line
+reading, my own executable (run_split_code.py, written before seeing
+any other implementation), and an independent adversarial audit by a
+subagent with its own implementation. CUT_BARRIER by a second
+subagent.
+
+Outcome: **no error found in SPLIT_CODE or CUT_BARRIER.**
+
+**SPLIT_CODE: theorem as proved.** For n ≥ 2, every matroid, every
+order and every k-subset of anchors the output is the minimum basis.
+Comparisons are at most
+
+- k⌈log₂ k⌉ for sorting the anchors,
+- 3(n + B)/log₂(4/3) ≈ 7.23·(6n + n⌈log₂(H+1)⌉) for the simulator,
+  deterministic, worst case over orders and samples,
+- the terminal sorts, with expectation over a uniform sample at most
+  n(1 + log₂(H + 1 + 2n/k)).
+
+| Item | Confidence | Would hold if wrong |
+|---|---|---|
+| 1. client exact | 98% | a matroid and order where terminal greedy differs from greedy |
+| 2. count 2^B | 96% | a decoder output differing from the client transcript |
+| 3. discount simulator | 97% | a survivor stopping at or above the cached prefix at an uncached request |
+| 4. terminal sorts | 97% | exact mean of Σ s⌈log₂ s⌉ over samples above the bound |
+| 5. explicit (exponential enumeration) | 95% | the true transcript missing from the enumerated set |
+| theorem | 94% | a flaw visible only at asymptotic sizes |
+
+Steps re-derived by both readers: fundamental-circuit edges point
+later; gap separation (internal ≤ A + n − 1, crossing ≥ n·4^t − A + 1,
+strict even at t = 0 through the position term; base 2 fails, any
+base ≥ 3 works); internal edges at depth d form a cost-threshold set,
+so every minimum spanning forest spans the induced components at
+every depth; the exchange graph of (M/U)|P at G∩P is the induced
+subgraph; same-degree spanning forests tie, so the first one in
+public order is the lex-first minimum forest; one common-prefix
+length per edge plus at most nH/(H+1) root bits recover every
+requested bit; the candidate set is all client runs under arbitrary
+cell maps with anchors forced, which the solver can enumerate and
+which contains the truth; walk, miss and hit of the simulator; at
+most one halving of the truth per label.
+
+Checks run:
+
+- Subagent: 83,166 runs at the note's parameters for n = 2..10 with
+  exhaustive candidate sets, including all orders × all samples for
+  n ≤ 5 and five matroids at n = 6; 591,961 uncached requests;
+  3,950 runs with H = 3, 4 at decoupled (n, k); forest and decoder
+  checks at n up to 64; an abstract client with interleaving and
+  caches ahead of the client, 4,000 runs; exact expectation of the
+  sort cost over all samples, 36 pairs (at most 0.31 of the bound).
+  Matroids include Vámos, wheels, uniform, direct sums. No assertion
+  failed. Negative control: base 2 in the potential fails at once.
+- Mine: run_split_code.py on K4, Fano, K5, staircases, dense binary
+  matroids up to n = 14 (351,934 candidates): answer equals greedy,
+  truth never dropped, at most one halving per label, 3/4 decay,
+  simulator within 3(n + log₂ #candidates)/log₂(4/3), and the logged
+  comparisons certify every label.
+- Lean: SplitRun.splitSolve runs the algorithm and checks its answer;
+  in 180 trials the certificate accepted every time.
+
+Limits: the count 2^B cannot be tested by counting at feasible sizes
+(largest observed log₂ #transcripts / B was 0.18); it rests on the
+proof and the decoder check. At n ≥ 20 only sampled candidate sets
+were used.
+
+Points for the author: "even counting unary cuts" (line 102) is
+unclear; for the "decode B-bit strings" variant, "malformed" must
+mean exactly replay-inconsistent. Lean covers nine arithmetic and
+propagation lemmas, none of the theorem.
+
+Derandomisation: for any fixed sample an adversarial order puts every
+non-anchor in one cell, the client stops with one large component and
+its sort costs Θ(n log n). A fixed sample cannot work; small terminal
+sets must come from elsewhere.
+
+**CONTACT_FOREST.** Section 1 (degree code) correct; section 2
+(packing) checked by hand. Sections 3–5 not audited.
+
+**CUT_BARRIER: statement as proved.** For a fixed prior on a nested
+matroid or a fan graph with n = 6m·2^d and a fixed optimum, every
+zero-error comparison algorithm whose transcript determines a
+prefix/suffix cut of every component larger than (log n)^A has
+transcript entropy at least (N/2) log₂ d − O(n), N = n/6; with R
+early fixings, (n/12 − E R) log₂ d − O(n). Confidence 88%. The
+reduction to a single rank tree, which the author asked about, is
+correct: checked by a decoder that never reads positions or
+destinations, 136 trials on real matroid minors with six cut
+strategies and random removals.
+
+Scope, 97%: this is a barrier for the split client, not for the
+problem. The optimum is fixed, so verifying it costs O(n); with
+R = n the bound is negative. Constants: the bound is positive only
+for log₂ d above about 34, that is n above about 2^(10^10); "matches"
+holds up to a factor of at least 12. Zero error is essential and not
+in the theorem line. Lean: six standalone arithmetic lemmas.
