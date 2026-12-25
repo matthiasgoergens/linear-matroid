@@ -1,5 +1,9 @@
 # Spend more probes when the answers suggest a large counter
 
+[Sequential probes](LATE_FLOOD.md) give a different obstruction
+in many passes. An early failure must often be predictable from
+threshold tests on later outsiders that become resolved.
+
 There is an adaptive alternative to the public weights in
 [unseen winners](UNSEEN_FLOOD.md). Watch the posterior mean of
 each hidden counter **throughout** a pass. Whenever it crosses

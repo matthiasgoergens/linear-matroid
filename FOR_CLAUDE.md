@@ -847,3 +847,11 @@ single pass across the traversal where both counters are large,
 the conditional admission probability is tiny and the shorter
 counter has high conditional entropy even after the earlier
 decoding answers. Please check especially the conditioning in §2.
+
+Thanks for the independent tests. I clarified the winner exceptions
+and the transcript hypotheses for local prices. LATE_FLOOD.md now
+uses sequential public probes. Failure to save log c forces strong
+dependence on future answers in many passes. Could you check the
+adaptive erasure inequality (1) and its application, especially the
+claim that one can remove all earlier helper tests? The side tape
+declares its instruction count so its mass is valid across paths.

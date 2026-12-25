@@ -374,3 +374,4 @@ import LinearMatroid.ResidualWitness
 import LinearMatroid.AmbiguousFlood
 import LinearMatroid.UnseenFlood
 import LinearMatroid.PosteriorFlood
+import LinearMatroid.LateFlood

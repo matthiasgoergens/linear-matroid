@@ -1997,3 +1997,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PosteriorFlood.smallError
 #print axioms LinearMatroid.PosteriorFlood.repair
 #print axioms LinearMatroid.PosteriorFlood.tailCharge
+#print axioms LinearMatroid.LateFlood.implied
+#print axioms LinearMatroid.LateFlood.eraseMass
+#print axioms LinearMatroid.LateFlood.spliceMass
+#print axioms LinearMatroid.LateFlood.manyPasses
+#print axioms LinearMatroid.LateFlood.transfer
