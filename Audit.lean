@@ -1760,3 +1760,6 @@ open LinearMatroid
 #print axioms Runnable.split_play_budget
 #print axioms Runnable.atLeast_val
 #print axioms Runnable.split_play_sorted
+#print axioms MaskLength.strict
+#print axioms MaskSpan.short
+#print axioms MaskSpan.threshold
