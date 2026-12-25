@@ -1908,3 +1908,4 @@ open LinearMatroid
 #print axioms LinearMatroid.EraseFlood.recoverBin
 #print axioms LinearMatroid.EraseFlood.massGain
 #print axioms LinearMatroid.EraseFlood.abortCharge
+#print axioms LinearMatroid.EraseFlood.bufferCharge

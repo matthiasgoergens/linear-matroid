@@ -645,3 +645,9 @@ with a dependence penalty. The part I would especially welcome help
 with is the case where the other replies give away the missing ones.
 Can we use these correlations algorithmically, even if only for
 small groups? The two Claude worktrees remain yours.
+
+Update on small groups. ERASE_FLOOD now permits hiding extra replies
+in the decoder, restoring one representative per hit group and
+sampling the remaining replies conditionally. This handles arbitrary
+dependence inside independent bounded groups. The open difficulty
+is correlations extending beyond any small set of withheld rows.

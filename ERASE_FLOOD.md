@@ -16,8 +16,8 @@ optimisation.
   coarse anchor replies within each split, defined below. Bounded
   dependence in the sense D = O(n) saves one factor c.
 * A second version charges dependence only on the rows we failed
-  to resolve. It can also discount dependence among erased rows
-  inside groups of fixed bounded size.
+  to resolve. A further version allows arbitrary dependence within
+  groups of fixed bounded size.
 
 These are written bounds. They leave open whether one pass suffices
 on arbitrary inputs. No prior on weights is needed for correctness.
@@ -165,13 +165,57 @@ by the expected sum of positive parts of
 The expression is evaluated at the realised subset. Its selection
 cost is already in A. This can ignore large correlations elsewhere.
 
-More generally fix groups of at most g rows before each batch, and
-use b = 65536gc. Replace the denominator by the product over groups
-of the marginal probability of their erased subvector. Each hit
-group contributes at most 2^(−b), and there are at least |U|/g
-hit groups. This proves the same bound for fixed g with this modified
-charge. Even independent groups can incur a charge if only part of
-a group is erased and the rest gives away its answer.
+## Withhold successful replies too
+
+Suppose two rows always return identical bins. If just one fails,
+the other reply gives it away, so the preceding argument saves
+nothing. **Temporarily withhold both replies.** Recover the failed
+one by flooding, then draw its partner conditional on that answer.
+The partner may now cost zero bits. That is fine because the failed
+reply has already earned its full saving.
+
+Here is a general form that does not require known groups. For a
+fixed positive integer g use b = 65536gc. At each node the witness
+may choose two masks
+
+    A₀ ⊆ U ⊆ Z,       |Z| ≤ g |A₀|.
+
+Use Z in place of U in the decoder's bad set. Send A₀ as an extra
+mask. First draw all replies outside Z from their joint marginal.
+Recover the forecasts using no stamps in Z. Restore only the bins
+on A₀ using their forecasts. Finally draw the remaining replies
+on Z − A₀ from their true joint conditional law given everything
+already restored at this node and the public past. Here the conditional
+law refers to the **reply coordinates** alone, ignoring the advice.
+At zero-probability conditioning events discard the branch.
+
+The last factors cancel in W/P. The saving at this node is exactly
+the conditional surprisal of X on A₀ given X outside Z, for the
+true message contribution. Consequently we can charge the positive
+part of
+
+    log₂( P₀(X on A₀ | X outside Z) / ∏_{i in A₀} P₀ᵢ(Xᵢ) ).
+
+Minimise over these masks **after** seeing the realisation. This
+works because W already mixes over every choice. There is no search
+for the masks in the comparison algorithm.
+
+In detail, write h for the total representative count and z for
+the total withheld count. Now 96F ≤ 96(z+T), J ≤ 2(z+T), z ≤ gh.
+The masks of representatives, withheld rows, exceptions, receivers
+and the winner counts have at most 4(z+T) ones or count units.
+Their zero charges including patches sum to at most 12pV ≤ 3s.
+The same calculation with d the expected sum of the new charges gives
+
+    65536gc E h ≤ d + 5s + 4c E(z+T) + c E J,
+    c s Pr[abort] ≤ s + d.
+
+This proves the same cost bound with a constant depending on g.
+In particular if the reply law at each node factors across groups
+of size at most g, take Z to contain every group hit by U and
+select one failed representative per hit group. The numerator
+then equals the denominator, even with perfect dependence inside
+each group. Group membership can change from node to node.
 
 ## A warning about the sufficient condition
 
@@ -205,3 +249,8 @@ orders with multiple erasures). For each message and sorted sample it
 checked that distinct recovered replies consume at most unit joint
 marginal mass in total. With b = 1 the leakage was positive on 363
 orders. This tests one split with small parameters.
+
+With adjacent rows paired the same test recovered 567 representatives
+and deferred at least one additional reply on 483 orders. For each
+message it also checked the total mass after drawing the deferred
+replies. Pairing here tests decoding, with no independence assumption.

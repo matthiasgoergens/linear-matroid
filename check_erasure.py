@@ -14,7 +14,7 @@ sample = {0,4,6}
 rows = sorted((B | Y) - sample)
 
 
-def witness(order, anchors, bins, reply):
+def witness(order, anchors, bins, reply, groups):
     active = B.copy()
     closed, header = [], []
     pos = order.index
@@ -39,7 +39,10 @@ def witness(order, anchors, bins, reply):
 
     wanted = forecasts(closed)
     U = {x for x,t in wanted.items() if t and bins[x][t-1] == bins[x][t] == reply[x]}
-    bad = U | {v for S,(_,t) in zip(closed,header) for v in S if slot(v) >= t}
+    hits = [G for G in groups if G & U]
+    Z = set().union(*hits)
+    reps = {min(G & U) for G in hits}
+    bad = Z | {v for S,(_,t) in zip(closed,header) for v in S if slot(v) >= t}
     kids, deg = set(), Counter()
     for S,(y,_) in zip(closed,header):
         seen = {y}
@@ -50,18 +53,18 @@ def witness(order, anchors, bins, reply):
                 kids.add(z)
                 deg[x] += 1
             seen |= {x,z}
-    kept = {x:b for x,b in reply.items() if x not in U}
+    kept = {x:b for x,b in reply.items() if x not in Z}
     stamps = {x:bins[x].index(b) for x,b in kept.items()}
     stamps.update({x:i for i,x in enumerate(anchors)})
     blocks,_ = decode(B,Y,edges,stamps,header,bad,kids,deg)
     assert blocks == closed
     restored = forecasts(blocks)
-    assert kept | {x:bins[x][restored[x]] for x in U} == reply
-    message = (tuple(header),frozenset(U),frozenset(bad),frozenset(kids),tuple(sorted(deg.items())))
-    return U, message
+    assert all(bins[x][restored[x]] == reply[x] for x in reps)
+    message = (tuple(header),frozenset(reps),frozenset(Z),frozenset(bad),frozenset(kids),tuple(sorted(deg.items())))
+    return reps, Z, message
 
 
-def test():
+def test(g):
     by_sample = defaultdict(list)
     for o in permutations(range(8)):
         if all(o.index(x) < o.index(y) for x,y in edges):
@@ -80,25 +83,33 @@ def test():
                 mass = freq[j] if cut else mass+freq[j]
             bins[v] = labels
         answers = [{v:bins[v][s[v]] for v in rows} for s in slots]
+        groups = [set(rows[i:i+g]) for i in range(0,len(rows),g)]
         code = defaultdict(dict)
+        weights = defaultdict(dict)
         for o,X in zip(orders,answers):
-            U, msg = witness(o,anchors,bins,X)
+            U, Z, msg = witness(o,anchors,bins,X,groups)
             # For the selected U, marginalise over ALL orders with the same
             # retained coordinates, irrespective of the masks on those orders.
-            joint = sum(Y == X for Y in answers)
-            rest = sum(all(Y[v] == X[v] for v in rows if v not in U) for Y in answers)
+            joint = sum(all(Y[v] == X[v] for v in rows if v not in Z-U) for Y in answers)
+            rest = sum(all(Y[v] == X[v] for v in rows if v not in Z) for Y in answers)
             prod = Fraction(1)
             for v in U:
                 q = Fraction(sum(Y[v] == X[v] for Y in answers),len(orders))
                 assert 2*q <= 1
                 prod *= q
-            partial = tuple(X[v] for v in rows if v not in U)
-            assert code[msg].setdefault(partial,(X,rest)) == (X,rest)
+            partial = tuple(X[v] for v in rows if v not in Z)
+            recovered = tuple(X[v] for v in sorted(U))
+            assert code[msg].setdefault(partial,(recovered,rest)) == (recovered,rest)
+            full = sum(Y == X for Y in answers)
+            weights[msg][tuple(X.items())] = Fraction(rest,len(orders))*Fraction(full,joint)
+            if Z != U:
+                totals['deferred'] += 1
             assert prod * 2**len(U) <= 1
             totals['orders'] += 1
             totals['erased'] += len(U)
             totals['positive leakage'] += joint > rest*prod
             totals['multiple'] += len(U) > 1
+        assert all(sum(w.values()) <= 1 for w in weights.values())
         for decoded in code.values():
             assert sum(rest for _,rest in decoded.values()) <= len(orders)
     assert min(totals.values()) > 0
@@ -106,4 +117,5 @@ def test():
 
 
 if __name__ == '__main__':
-    test()
+    test(1)
+    test(2)

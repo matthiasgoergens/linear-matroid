@@ -62,3 +62,24 @@ theorem abortCharge (N D C R T J failures : Nat)
   omega
 
 end LinearMatroid.EraseFlood
+
+namespace LinearMatroid.EraseFlood
+
+/-- The withheld rows can include successful probes. It suffices to
+recover one rare reply per group, drawing the others conditionally.
+Z and H are scaled counts of withheld rows and representatives. -/
+theorem bufferCharge (N D C Z H T J failures g : Nat)
+    (cost : 65536 * (C*(g*H)) ≤ D + 5*N + 4*(C*Z+C*T) + C*J)
+    (size : Z ≤ g*H)
+    (patch : J ≤ 2*(Z+T))
+    (exceptions : 1024*(C*T) ≤ N)
+    (abort : failures ≤ 96*(Z+T)) :
+    C*failures ≤ N + D := by
+  have z := Nat.mul_le_mul_left C size
+  have a := Nat.mul_le_mul_left C patch
+  have b := Nat.mul_le_mul_left C abort
+  rw [Nat.mul_left_comm C 2, Nat.mul_add] at a
+  rw [Nat.mul_left_comm C 96, Nat.mul_add] at b
+  omega
+
+end LinearMatroid.EraseFlood
