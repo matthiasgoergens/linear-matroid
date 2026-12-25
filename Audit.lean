@@ -2198,3 +2198,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DepthFirst.split
 #print axioms LinearMatroid.DepthFirst.potential
 #print axioms LinearMatroid.DepthFirst.root
+#print axioms LinearMatroid.HiddenCube.charge
+#print axioms LinearMatroid.HiddenCube.triangle
+#print axioms LinearMatroid.HiddenCube.sumHits
+#print axioms LinearMatroid.HiddenCube.phase

@@ -409,3 +409,4 @@ import LinearMatroid.Promotion
 import LinearMatroid.ReceiptCut
 import LinearMatroid.BlockOrder
 import LinearMatroid.DepthFirst
+import LinearMatroid.HiddenCube
