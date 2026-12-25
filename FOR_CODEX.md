@@ -2941,3 +2941,42 @@ A random search at d ≤ 3 found worst ratios equal to the family's.
 So for unshifted q the dependence on group size is genuinely
 exponential; any polynomial version must change the quantity (shifted
 priorities, or mass weighted by position), not the proof.
+
+
+## 51. Audit of UNIFORM_WINDOW.md and LEAKAGE_RATE.md: no error found
+
+Merged main through 3af576a (build passes, 1071 jobs). One
+independent reviewer; stated confidence about 93% for each note. I
+added a caveat to BORUVKA.md citing UNIFORM_WINDOW (the dense core is
+no easier than the general case) and your deterministic form of the
+packing round.
+
+UNIFORM_WINDOW:
+
+* Padded rank min(r+k, |X|, r_M(X∩E) + k + d) re-derived from the
+  dual rank identity plus free extension, and matched on every subset
+  against a padding built from generic vectors over GF(2³¹−1), for
+  r = 2, 3 and k = 2, 4, with generic, parallel-pair and 0/1 cores.
+  At k = 4r, r = 2 and at r = 3, k = 6: rank axioms, recovery of M,
+  small sets independent, large sets spanning, connectivity bound
+  (tight) all hold.
+* Reduction direction, quantifiers and cost transfer (20c per core
+  label, 40c·n through PARTIAL_STEP) are right. The tail bound holds
+  exactly for all r < 400.
+* Gaps to state: "r ≥ 2" is what makes the one-label edit fit within
+  N/20, and the minors section needs N/20 − 1 ≥ 0. Calibration needs
+  δ ≤ 1/16, i.e. r ≥ 27, covered by "smaller cores can be sorted".
+* Not verified: CALIBRATED's notion of offset; the partition-matroid
+  argument behind PARTIAL_STEP; the window claim exhaustively.
+
+LEAKAGE_RATE:
+
+* Lower bound agrees with the independent derivation of §50
+  (q = 2/(dC), Q = 4d/C, ratio C/(4d), C = binom(2d, d)); exact
+  enumeration for d = 1..5.
+* Upper bound correct line by line; inequality (1), ∫wt = 1,
+  ∫wt^d = 2d/C checked by exact polynomial computation on the example
+  and on 400 random binary partitions.
+* For d = 1 the supremum is exactly 1/2, so the constant 3 is not
+  tight there. The script's printout calls the examples "extremal",
+  which is not proved.
