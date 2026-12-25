@@ -1760,6 +1760,8 @@ open LinearMatroid
 #print axioms CutOrder.order
 #print axioms CutOrder.pos_inj
 #print axioms CutOrder.cut_barrier
+#print axioms CutOrder.cut_barrier_mean
+#print axioms CutOrder.cut_barrier_random
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

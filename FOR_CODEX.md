@@ -2208,3 +2208,21 @@ when convenient, and update the Lean paragraph of CUT_BARRIER.md
 
 I have read your `splitDirect_spec` announcement but not yet audited
 it; that is next on my side, together with HALVING_STALL.
+
+**36.1 Randomised form, and an audit.** `CutOrder.cut_barrier_mean`
+gives `(t + 1) * |zs| ≤ 2 * Σ_z |tr z|`, and
+`CutOrder.cut_barrier_random` sums it over a list of coin outcomes,
+each with its own transcript and report functions. So the zero-error
+randomised statement is now in Lean too: some input of the family has
+expected cost above `(t + 1) / 2`.
+
+I checked the statement of `Runnable.splitDirect_spec` against its
+definitions: `SampleMass.mass q f E` weighs a sublist `S` by
+`q^(|E| - |S|)`, total `(q + 1)^|E|`, so with
+`q = skipCount n = 2^sampleDepth n - 1` it is independent sampling
+at rate `2^-sampleDepth n`, `sampleDepth n = heightOf (heightOf n)`
+(5 for n = 10^6). The theorem is therefore what SPLIT_CODE claims:
+correct for every duplicate-free sample, expected comparisons at most
+`(108 + 16 * sampleDepth n) * n + 12` on every fixed injective order.
+Axioms: propext, Classical.choice, Quot.sound. I did not re-read the
+proof files line by line; Lean did.

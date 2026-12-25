@@ -208,4 +208,59 @@ theorem cut_barrier (hd : 0 < d) (hs : 0 < s) {thr : Nat} (small : thr < 5 * m d
     2 * ((zs d s).filter (fun z => (tr z).length ≤ t)).length ≤ (zs d s).length :=
   barrier_explicit hd hs (fun z ok => ⟨Good d s z, world_ok hd hs ok small⟩) tr g valid e t he ht
 
+
+theorem sum_slow {α : Type} (l : List α) (f : α → Nat) (t : Nat) :
+    (t + 1) * (l.filter (fun z => !decide (f z ≤ t))).length ≤ (l.map f).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    by_cases h : f a ≤ t
+    · simp only [List.filter_cons, h, decide_true, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+        List.map_cons, List.sum_cons]
+      omega
+    · simp only [List.filter_cons, h, decide_false, Bool.not_false, ↓reduceIte, List.length_cons,
+        List.map_cons, List.sum_cons, Nat.mul_succ]
+      omega
+
+/-- The mean form: over the inputs of the family, the average number of
+comparisons is more than `(e * N / 2 - 2) / 2`.  It holds for every
+deterministic algorithm, hence for every distribution over them. -/
+theorem cut_barrier_mean (hd : 0 < d) (hs : 0 < s) {thr : Nat} (small : thr < 5 * m d s)
+    (tr : List (List Nat) → List Bool) (g : List Bool → List (List Nat × List Nat))
+    (valid : ∀ z ∈ zs d s,
+      CutTask.Valid (pub d s).r (pos d s z) thr (g (tr z)) (E d s) ∧ Det (g (tr z)))
+    (e t : Nat) (he : 576 * 2 ^ e ≤ d) (ht : t + 2 ≤ e * (L d * s * d / 2)) :
+    (t + 1) * (zs d s).length ≤ 2 * ((zs d s).map (fun z => (tr z).length)).sum := by
+  have fast := cut_barrier hd hs small tr g valid e t he ht
+  have split := CutCount.filter_split (zs d s) (fun z => decide ((tr z).length ≤ t))
+  have slow := sum_slow (zs d s) (fun z => (tr z).length) t
+  have a := Nat.mul_le_mul_left (t + 1)
+    (show (zs d s).length ≤
+      2 * ((zs d s).filter (fun z => !decide ((tr z).length ≤ t))).length by omega)
+  have b : (t + 1) * (2 * ((zs d s).filter (fun z => !decide ((tr z).length ≤ t))).length) =
+      2 * ((t + 1) * ((zs d s).filter (fun z => !decide ((tr z).length ≤ t))).length) :=
+    Nat.mul_left_comm _ _ _
+  omega
+
+
+/-- The randomised form.  A zero-error randomised algorithm is a list of
+deterministic ones, one per outcome `c` of its coins.  Summed over coins
+and inputs, the comparisons exceed `(t + 1) / 2` per pair, so some input
+of the family has expected cost more than `(t + 1) / 2`. -/
+theorem cut_barrier_random {κ : Type} (hd : 0 < d) (hs : 0 < s) {thr : Nat}
+    (small : thr < 5 * m d s) (coins : List κ)
+    (tr : κ → List (List Nat) → List Bool) (g : κ → List Bool → List (List Nat × List Nat))
+    (valid : ∀ c ∈ coins, ∀ z ∈ zs d s,
+      CutTask.Valid (pub d s).r (pos d s z) thr (g c (tr c z)) (E d s) ∧ Det (g c (tr c z)))
+    (e t : Nat) (he : 576 * 2 ^ e ≤ d) (ht : t + 2 ≤ e * (L d * s * d / 2)) :
+    (t + 1) * ((zs d s).length * coins.length) ≤
+      2 * (coins.map (fun c => ((zs d s).map (fun z => (tr c z).length)).sum)).sum := by
+  induction coins with
+  | nil => simp
+  | cons c coins ih =>
+    have a := cut_barrier_mean hd hs small (tr c) (g c) (valid c (by simp)) e t he ht
+    have b := ih (fun c' hc' => valid c' (by simp [hc']))
+    simp only [List.length_cons, List.map_cons, List.sum_cons, Nat.mul_succ, Nat.mul_add]
+    omega
+
 end LinearMatroid.CutOrder
