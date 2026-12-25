@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Crossing cuts](RANGE_UNION.md) of range one can have union and
+intersection of range half the comparison height, even on a cycle
+with parallel edges. A height-dependent upper bound matches in order.
+
 [Winner count ranges](CHAIN_RANGE.md) give a deterministic merge
 bound. Once the unsettled labels in a region are comparable, their
 number equals the range of possible winner counts in the region.

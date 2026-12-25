@@ -104,6 +104,10 @@ The earlier width is m−1. This is a separation at a fixed cut.
 For the new algorithm, every proper nonempty subset of A has range
 one, so even a comb on the a's costs only linear comparisons.
 
+[Crossing cuts](RANGE_UNION.md) of range one can have union and
+intersection of range half the comparison height, even on a cycle
+with parallel edges. A height-dependent upper bound matches in order.
+
 ## A warning about choosing the tree
 
 Range is symmetric but can fail submodularity even after splitting

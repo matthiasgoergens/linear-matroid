@@ -2222,3 +2222,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainRange.first
 #print axioms LinearMatroid.ChainRange.extremes
 #print axioms LinearMatroid.ChainRange.exactRange
+#print axioms LinearMatroid.RangeUnion.bound
+#print axioms LinearMatroid.RangeUnion.total
+#print axioms LinearMatroid.RangeUnion.height
