@@ -1504,3 +1504,7 @@ open LinearMatroid
 #print axioms ChannelBands.dyadic
 #print axioms ChannelBands.arrival
 #print axioms ChannelBands.keep
+#print axioms ChannelAssignment.retain_time
+#print axioms ChannelAssignment.support
+#print axioms ChannelAssignment.column
+#print axioms ChannelAssignment.overlap
