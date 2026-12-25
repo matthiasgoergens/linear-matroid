@@ -218,3 +218,4 @@ import LinearMatroid.ChainSandwich
 import LinearMatroid.CircuitBirth
 import LinearMatroid.PrefixBlocks
 import LinearMatroid.ActiveSpan
+import LinearMatroid.ContextSuspend

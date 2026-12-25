@@ -1286,3 +1286,8 @@ open LinearMatroid
 #print axioms LinearMatroid.Nomination.flatGrowth
 #print axioms LinearMatroid.Nomination.flatStep
 #print axioms LinearMatroid.Nomination.flatNet
+#print axioms LinearMatroid.ContextSuspend.seed
+#print axioms LinearMatroid.ContextSuspend.grows
+#print axioms LinearMatroid.ContextSuspend.both
+#print axioms LinearMatroid.ContextSuspend.escapes
+#print axioms LinearMatroid.ContextSuspend.progress
