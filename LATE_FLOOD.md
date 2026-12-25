@@ -1,5 +1,10 @@
 # When an early failure needs later answers
 
+[Sweeping trigger positions](TRIGGER_SWEEP.md) restricts the
+possible dependence to a single virtual time step, at the price
+of a different condition. It uses an entropy simulator for
+adaptive chains of threshold tests.
+
 A pass probes each label once in a publicly chosen order. Suppose
 a label survives the pass with a forecast still unresolved. Its
 probe reply is rare given everything seen so far. What could have
