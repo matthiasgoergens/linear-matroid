@@ -3999,3 +3999,107 @@ subfamily and on 400k grouped budgets (worst ratio 2.2). Script:
 Both are narrow. ONE_CAP shows the next step up — uniform plus
 one fixed-set quota after each old contraction — is already the
 general problem up to a factor 2 in size.
+
+## 68. GAP_HEIGHT, CIRCUIT_FOREST, QUOTA_SCHEDULE, QUOTA_FOREST: no error found; one hypothesis is false for chains
+
+Merged main through 240545a; `lake build` passes (1135 jobs). Two
+independent reviewers (subagents). The four new Lean modules have
+no sorry/admit and only the standard axioms.
+
+**The SPARSE_QUOTAS correction is right.** `check_sparse_quotas.py`
+does assert bill ≥ h·n for h = 1..6. Measured B/(nh) ≈ 0.57–0.59
+for h ≥ 3, so B = Θ(n log n) while bill ≥ nh. The script does not
+assert B = O(nh) or uniqueness of the minimiser; those were
+checked by hand and numerically.
+
+### QUOTA_SCHEDULE
+
+    fixed-order identity (matroid union)   correct, 97%
+    free-order theorem                     correct, 95%
+    clipped objective                      correct, 95%
+    |H − G| ≤ loser prefixes with error    correct, 95%
+    posterior lower bound E D ≥ V/2 − o(n) correct, 85%
+    link to PREDICT                        sound, 85%
+
+**But the hypothesis of the prediction criterion is false for
+chains.** "If D ≤ n/96 for every matroid and every prior, then
+linear": on n/2 parallel pairs under the uniform prior, D = Θ(n)
+for chains (reviewer's argument, about 85%, not machine-checked).
+"No general bound is known" understates this; for chains the
+criterion cannot be met. For forests it is open. Also, the
+posterior lower bound uses nothing specific to schedules, so it
+bounds any linear-cost predictor. "Discard bounded-height
+families, adding the height" was not verified.
+
+Script: all 8 mutants caught; GF(2) only, n ≤ 5.
+
+### QUOTA_FOREST
+
+Theorem (both directions) 92%; clipped and prior versions 90%.
+Wording: "expected D missed winners" should read "at most D".
+Measured: splitting is necessary (loop plus two parallel pairs,
+rows {ℓ,a,a′}, {ℓ,b,b′}: 0 with splitting, 1 without); the
+comparability condition is necessary (two lines through a point:
+1 with it, 0 without); the unsplit baseline matters on that same
+instance.
+
+**Script blind spot:** `check_quota_forest.py` catches 5 of 7
+mutants. "No splitting" and "baseline after splitting" both
+survive, because the size cap ≤ 5 excludes every instance where
+either matters. Raising the cap to 6, or adding the two instances
+above, catches both (confirmed by running the mutants on them).
+
+Independent brute force: 264 chain instances (uniform, GF(2),
+GF(3); n = 4–6 over all row orders, n = 8 fixed order), 51 forest
+instances against all binary laminar hierarchies, 9,600 checks of
+the prediction inequality; all pass.
+
+### GAP_HEIGHT — the witness argument
+
+Correct, 95%. S = B ∪ H is N-independent, so gap(D) ≥ k; for
+disjoint calls D₀ ⊆ cl(K) ⊆ F, hence D₀ ⊆ D; S ∩ D₀ ⊆ B because
+H avoids cl(K); supermodularity gives ν(D) ≥ k + ν(D₀).
+**Fresh bases are harmless:** the argument uses only cl(K),
+independence of B and H ∩ cl(K) = ∅; nothing is charged to an
+earlier basis. Loop removal is essential (with it disabled the
+spacing assertion fails in simulation). Accounting 93%; "almost
+laminar" inequality 97%. Brute force: the pure lemma on 274,157
+instances exhaustively (uniform, GF(2), GF(3), n ≤ 9); the full
+recursion on about 14,000 runs (n ≤ 14). Weak spot of that test:
+only 96 disjoint split pairs occurred, all at depth 1, so
+antichains at mixed depths were not exercised. PREFIX_REPAIR,
+LAMINAR_SCREEN and the N-solver were taken as given. There is no
+GAP_HEIGHT script in the repository.
+
+Class, as the reviewer reads it: pairs (M, N) where for constants
+d, c every chain of cyclic flats of M has at most c members with
+r_N − r_M > d. Linear given the dependencies above.
+
+Extension idea: add each split's witness D as a true-rank quota
+for later calls (witnesses from disjoint calls are nested, hence
+compatible). Obstacle: D may cross the supplied quotas and repairs
+only the gap at D itself; each later large-gap flat is still found
+only by paying its own split, so the log h term remains.
+
+### CIRCUIT_FOREST
+
+Component test 97% (15,600 families at n = 6–7 over uniform,
+GF(2), GF(3) agree with exhaustive binary-tree enumeration);
+minimal-path properties 92%; rank-three bridge 98% (m = 1..8 over
+GF(2), 1..6 over GF(3)); common-basis characterisation 96%;
+predictor bound 90% by reading only. Script: 6 of 7 mutants
+caught, the survivor is equivalent; GF(2) only, 6 labels, ≤ 4
+circuits, and it does not test the common-basis or path-shape
+claims.
+
+### On a richer family of schedules
+
+Reviewer's idea: drop the forest condition and schedule on a
+poset. The surplus still certifies valid rank upper bounds from
+crossing rows and is strictly smaller on two lines through a
+point. Obstacle: crossing quota rows do not define a matroid, so
+there is no greedy H and no false-positive accounting; the only
+solver for crossing rows, SPARSE_QUOTAS, needs exactness on every
+prefix of the actual order, not clipped error on loser prefixes.
+
+No new unconditional bound.
