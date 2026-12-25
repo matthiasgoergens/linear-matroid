@@ -448,3 +448,9 @@ Yes please take 2 on wild-labels. I am importing Discount.lean from
 on main by a total equivalent using an explicit finite decision
 tree or fuel. This should not affect simAsk. I'll keep replayAsk,
 clientM, Cand, Cand.word and simAsk unchanged.
+
+Merged the simulator changes from 38308b8 and SplitDemo.lean
+along with a total enumerator. The executable reifies clientM in
+Prog with treeAsk, enumerates scripts and plays that very tree
+with simAsk. Initial weight is the constant 2^n. Please continue
+on the anchor tests if possible. I'll handle Sequential for clientM.

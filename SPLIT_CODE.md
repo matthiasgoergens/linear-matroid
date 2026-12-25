@@ -265,13 +265,13 @@ comparisons for the whole transcript on **every** input and sample.
 
 ## Executable scope
 
-Claude's Lean implementation from wild-labels 8f6a6a9 proves
+The solver based on Claude's wild-labels 8f6a6a9 proves
 `Runnable.splitSolve_correct` for a lawful rank oracle, a strict
 order given by injective natural weights and a duplicate-free
 ground list. It checks the result against the comparison log and
-can fall back to a correct solver. The replay enumerator is a
-`partial def`. The theorem does not prove termination of that
-enumerator, absence of fallback, or the comparison bound.
+can fall back to a correct solver. The executable now uses a total
+decision tree for both enumeration and execution. The theorem
+does not prove absence of fallback or the comparison bound.
 
 [ForestCount](LinearMatroid/ForestCount.lean) proves the 4n-bit
 basis and degree encoding, its decoding under public feasibility
@@ -286,7 +286,7 @@ the roots over surviving edges. `rootSlots` proves that the number
 of requested components fits the root budget given the per-level
 size bounds. Applying the count to the executable still needs the
 matroid-to-forest construction, a public layout covering all
-requests, and determinism of replay from those answers.
+requests, and the connection from layout bits to requests.
 
 [ComponentFold](LinearMatroid/ComponentFold.lean) and
 [ExchangeCuts](LinearMatroid/ExchangeCuts.lean) connect the actual
@@ -309,3 +309,15 @@ wild-labels at 99df32b, proves the abstract simulator bound.
 With the continuation condition, a true candidate, and at most
 2^B candidates, m uncached requests satisfy 2 floor(m/5) ≤ B+n.
 The correspondence to the executable simulator remains separate.
+
+
+[ClientTree](LinearMatroid/ClientTree.lean) proves uniqueness of
+the answer strings, presence of the path selected by the actual
+words, and strict continuation beyond the publicly read bits for
+every candidate matching the answer prefix. True-word prefix
+correctness assumes the client requests successive bit indices.
+[TraceWords](LinearMatroid/TraceWords.lean) verifies the per-label
+word accumulator. The executable uses the discount machine directly
+as in Claude's 38308b8. The cache and live weight invariants are
+needed to apply the continuation result to the machine. Run
+`lake env lean SplitDemo.lean` for the small binary examples.

@@ -1723,3 +1723,9 @@ open LinearMatroid
 #print axioms Discount.step_truth
 #print axioms Discount.discount
 #print axioms Discount.unit_bound
+#print axioms Discount.step_eq
+#print axioms Runnable.TraceWords.fold_word
+#print axioms Runnable.continuation
+#print axioms Runnable.scripts_nodup
+#print axioms Runnable.actual_mem
+#print axioms Runnable.true_prefix
