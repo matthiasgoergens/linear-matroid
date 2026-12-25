@@ -2019,3 +2019,8 @@ open LinearMatroid
 #print axioms LinearMatroid.IntervalClient.budget
 #print axioms LinearMatroid.IntervalClient.rollback
 #print axioms LinearMatroid.IntervalClient.obstruction
+#print axioms LinearMatroid.Deadline.guard
+#print axioms LinearMatroid.Deadline.complete
+#print axioms LinearMatroid.Deadline.safe
+#print axioms LinearMatroid.Deadline.replay
+#print axioms LinearMatroid.Deadline.nested

@@ -1,5 +1,8 @@
 # A jump can pay back an earlier miss
 
+[Deadline connectivity](DEADLINE.md) replaces the charge for all
+recoveries by the minimum needed to connect winners in time.
+
 In the [trigger sweep](TRIGGER_SWEEP.md), information about other
 labels can suddenly make an old event likely. Use this information
 to move the test backwards. Two decoders analyse the same transcript.

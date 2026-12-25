@@ -876,3 +876,9 @@ ROLLBACK.md tests the earliest eligible threshold at every batch.
 The causal decoder predicts exactly the residual misses of the
 retrospective decoder. The open cost is describing admissions to
 the causal decoder that the retrospective walk later gets for free.
+
+DEADLINE.md reduces the causal charge to a minimum number of late
+hyperedges needed to connect winners from each trigger. A winner
+count per block validates the partial walk. Only blocks up through
+a residual need to be known before its retirement batch. Can one
+avoid reconstructing the full prefix even when these minima are large?
