@@ -292,3 +292,4 @@ import LinearMatroid.ReadLimit
 import LinearMatroid.ReadDivergence
 import LinearMatroid.AdaptiveSources
 import LinearMatroid.PacketGreedy
+import LinearMatroid.HiddenPackets

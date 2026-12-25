@@ -281,3 +281,13 @@ code as exchanges. Applied to sibling counts in a known tree this
 costs O(n) for independent uniform shuffles at all depths, even for
 matroids unrelated to the tree. The counts recover every child minor.
 Section 5 separates this from the adaptive box bound.
+
+## When the shuffled packets are hidden
+
+HIDDEN_PACKETS.md combines the packet distance code with stopped
+paths. Split components at sampled anchor bits until a component
+has size at most 2^m after m bits. A packet touched late must have
+an actual nearby external exchange or be large. In the terminal
+problems the co-occurrence graph on packets has cheap orientations
+given the hidden grouping. This handles hidden two-level shuffles
+at additive mutual information cost.

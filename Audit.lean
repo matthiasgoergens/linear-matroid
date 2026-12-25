@@ -1638,3 +1638,8 @@ open LinearMatroid
 #print axioms PacketGreedy.isolate
 #print axioms PacketGreedy.split
 #print axioms PacketGreedy.telescope
+#print axioms HiddenPackets.contact
+#print axioms HiddenPackets.collision
+#print axioms HiddenPackets.separation
+#print axioms HiddenPackets.tail
+#print axioms HiddenPackets.degree
