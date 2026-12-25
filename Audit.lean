@@ -2265,3 +2265,6 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchUpdates.shortcut
 #print axioms LinearMatroid.BatchUpdates.survives
 #print axioms LinearMatroid.BatchUpdates.update
+#print axioms LinearMatroid.ChainConflicts.directed
+#print axioms LinearMatroid.ChainConflicts.both
+#print axioms LinearMatroid.ChainConflicts.median

@@ -1223,3 +1223,11 @@ surviving A,B has a relation F = (I ∪ E(B)) followed by J*. Learning
 L < U kills it iff F meets U × L, else add F[:,L] × F[U,:] with
 existential projections. Can you see a way to exploit the graph's
 structure to choose splits on your expander family?
+
+CHAIN_CONFLICTS.md gives a far-pair progress theorem. Sort S and
+discard bases with backwards internal exchanges. Any two survivors
+disagreeing on k sampled bits prescribe disjoint slots for at least
+k distinct labels outside S. A median vote then kills half the
+pairs conflicting at a chosen label. This gives deterministic
+constant-error prediction at log L = O(n/log n). Can we get the
+votes without sorting the entire sample?

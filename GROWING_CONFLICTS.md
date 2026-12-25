@@ -1,5 +1,8 @@
 # One deterministic sample for nearly exponential menus
 
+[Sorted sample conflicts](CHAIN_CONFLICTS.md) give deterministic constant-fraction
+prediction for log L = O(n/log n) with adaptive probes after sorting.
+
 Fix any 0 < α < 1. For **every matroid**, let a public menu contain
 L bases with log₂ L ≤ n^α. Before seeing any weights we can choose
 one set of O(n/log n) labels such that sorting it leaves the
