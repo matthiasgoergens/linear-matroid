@@ -8,6 +8,7 @@ import LinearMatroid.SplitRun
 import LinearMatroid.Discount
 import LinearMatroid.SplitInterval
 import LinearMatroid.SplitSort
+import LinearMatroid.SplitTree
 import LinearMatroid.Cover
 import LinearMatroid.Reduction
 import LinearMatroid.Barrier

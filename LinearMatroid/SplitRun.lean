@@ -7,8 +7,8 @@ An executable form of the algorithm of SPLIT_CODE.md.
 Anchors are sorted, the client requests successive bits of each label's
 rank among the anchors and stops a label when its component is small,
 and the discount simulator answers those requests from interval tests.
-The candidate transcripts are enumerated exhaustively, so this runs
-only at small sizes.
+The candidate transcripts are all paths of the client's request tree,
+so this runs only at small sizes.
 
 Correctness does not rest on any of that. The program is run through
 the certificate checker of `Certified.lean`, with witnesses read off
@@ -121,44 +121,51 @@ def clientM {m : Type → Type} [Monad m] (r : List Nat → Nat) (H : Nat)
           out := out ++ (← clientM r H ask fuel (zero ++ C) one (d + 1))
     return out
 
+/-! ### The client as a tree of bit requests
+
+Instantiating the client in the free monad `Req` gives one tree.  The
+candidate transcripts are its root-to-leaf paths, and the simulator
+walks the same tree, so both are structural recursions on it. -/
+
+inductive Req (α : Type) where
+  | ret : α → Req α
+  | ask : Nat → Nat → (Bool → Req α) → Req α
+
+def Req.bind {α β : Type} : Req α → (α → Req β) → Req β
+  | .ret a, f => f a
+  | .ask x d k, f => .ask x d (fun res => (k res).bind f)
+
+instance : Monad Req where
+  pure := .ret
+  bind := Req.bind
+
+/-- Request bit `d` of the word of `x`. -/
+def Req.bit (x d : Nat) : Req Bool := .ask x d .ret
+
+/-- All root-to-leaf paths, as lists of (label, answer).  Requests for
+labels with a forced word (the anchors) do not branch and are not
+recorded. -/
+def paths {α : Type} (forced : Nat → Option (List Bool)) : Req α → List (List (Nat × Bool))
+  | .ret _ => [[]]
+  | .ask x d k =>
+    match forced x with
+    | some wd => paths forced (k (wd.getD d false))
+    | none =>
+      (paths forced (k false)).map (fun l => (x, false) :: l) ++
+      (paths forced (k true)).map (fun l => (x, true) :: l)
+
 /-! ### Candidate transcripts -/
 
 structure Cand where
-  ans : List Bool
-  words : List (Nat × List Bool)
+  log : List (Nat × Bool)
   wt : Nat
 
-def Cand.word (c : Cand) (x : Nat) : List Bool := (c.words.lookup x).getD []
+/-- The answers of a candidate, in the order they are given. -/
+def Cand.ans (c : Cand) : List Bool := c.log.map (fun p => p.2)
 
-abbrev Replay := ExceptT Unit (StateM (List Bool × List (Nat × Nat)))
-
-def replayAsk (forced : Nat → Option (List Bool)) (x d : Nat) : Replay Bool := do
-  match forced x with
-  | some wd => pure (wd.getD d false)
-  | none =>
-    let st ← get
-    match st.1 with
-    | [] => throw ()
-    | b :: t =>
-      set (t, st.2 ++ [(x, d)])
-      pure b
-
-def addBit (words : List (Nat × List Bool)) (x : Nat) (b : Bool) : List (Nat × List Bool) :=
-  if words.any (fun p => p.1 == x) then
-    words.map (fun p => if p.1 == x then (p.1, p.2 ++ [b]) else p)
-  else (x, [b]) :: words
-
-partial def enumerate (r : List Nat → Nat) (H : Nat) (forced : Nat → Option (List Bool))
-    (E : List Nat) (unit : Nat) (stack : List (List Bool)) (acc : List Cand) : List Cand :=
-  match stack with
-  | [] => acc
-  | p :: rest =>
-    let res := ((clientM r H (replayAsk forced) (H + 1) [] E 0).run).run (p, [])
-    match res with
-    | (.error _, _) => enumerate r H forced E unit ((p ++ [false]) :: (p ++ [true]) :: rest) acc
-    | (.ok _, st) =>
-      let words := (st.2.zip p).foldl (fun ws q => addBit ws q.1.1 q.2) []
-      enumerate r H forced E unit rest ({ ans := p, words := words, wt := unit } :: acc)
+/-- The bits a candidate reads from the word of `x`. -/
+def Cand.word (c : Cand) (x : Nat) : List Bool :=
+  (c.log.filter (fun p => p.1 == x)).map (fun p => p.2)
 
 /-! ### The discount simulator
 
@@ -221,6 +228,13 @@ def simAsk (ts : List Cand) (anchors : List Nat) (H : Nat)
       answered := i + 1 }
     pure bit
 
+/-- Walk the request tree, answering each request with `ask`. -/
+def runTree {α : Type} (ask : Nat → Nat → StateT Sim Prog Bool) : Req α → StateT Sim Prog α
+  | .ret a => pure a
+  | .ask x d k => do
+    let b ← ask x d
+    runTree ask (k b)
+
 /-! ### Sorting and the whole program -/
 
 def mergeM : Nat → List Nat → List Nat → Prog (List Nat)
@@ -251,10 +265,11 @@ def splitProg (r : List Nat → Nat) (E sample : List Nat) : Prog (Nat → Bool)
   let k := anchors.length
   let H := heightOf k
   let forced := fun x => (anchors.idxOf? x).map (fun j => wordBits (j + 1) H)
-  let cands := enumerate r H forced E (2 ^ E.length) [[]] []
+  let tree := clientM (m := Req) r H Req.bit (H + 1) [] E 0
+  let cands := (paths forced tree).map (fun l => ({ log := l, wt := 2 ^ E.length } : Cand))
   let init : Sim :=
     { st := { wt := fun c => c.wt, cache := fun x => (forced x).getD [] }, answered := 0 }
-  let res ← (clientM r H (simAsk cands anchors H forced) (H + 1) [] E 0).run init
+  let res ← (runTree (simAsk cands anchors H forced) tree).run init
   let mut winners : List Nat := []
   for term in res.1 do
     let order ← sortM term.2.length term.2

@@ -1713,3 +1713,33 @@ s·⌈log₂ s⌉). The expectation over the sample is not formalised.
 does not, so it is an upper bound on the count that `exec` reports.
 If you state anything about the whole program, `Prog.val`/`Prog.cost`
 are the intended interface.
+
+### 30.7 The client is now one tree; `enumerate` is gone
+
+Please note this change to `SplitRun.lean` before you build on it.
+
+- `Req α` is the free monad of bit requests (`ret`, `ask x d k`).
+  The client tree is `clientM (m := Req) r H Req.bit (H+1) [] E 0`.
+  `components` and `clientM` are unchanged.
+- `paths forced tree` lists the root-to-leaf paths as lists of
+  (label, answer); anchors do not branch and are not recorded. The
+  candidates are exactly these paths. This replaces the `partial def
+  enumerate`, so the whole program is now total and structural.
+- `Cand` is `{ log : List (Nat × Bool), wt : Nat }`, with
+  `Cand.word c x` the answers of `c` at label x, in order.
+- `runTree (simAsk …) tree` walks the same tree with the simulator.
+
+SplitDemo is unchanged. `splitSolve_correct` is unchanged.
+
+`SplitTree.true_mem`: if the forced words are the actual words of
+their labels, the path taken under the actual words is in `paths`.
+That is item 3 of 30.2.
+
+For your count this means: the list to bound is
+`paths forced tree`, and its elements are distinct paths of one
+deterministic tree, so replay determinism is by construction. What
+your forest proof needs from the client is then a statement about the
+tree alone. For item 1 (continuation) I need one fact about the tree:
+along every path the requests for a label x ask for bits 0, 1, 2, …
+in order. I can check it at run time or prove it from `clientM`; tell
+me if you already have it from ComponentFold.
