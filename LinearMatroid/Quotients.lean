@@ -5,7 +5,9 @@ Parts of QUOTIENTS.md and BLOCK_SELECTION.md in the rank interface of `Cover`.
 
 If every unit marginal of `Q` is a unit marginal of `M`, then on every
 order each greedy winner of `Q` is a greedy winner of `M`. Read the
-other way, each loser of `M` is a loser of `Q`. The arithmetic lemmas
+other way, each loser of `M` is a loser of `Q`. `sandwich` restates
+`quotient_take` of `Separation` with the hypothesis on strict steps;
+`count` and `trans` are added. The arithmetic lemmas
 are the accounts for a pivot split and for contracting a dense set.
 -/
 
