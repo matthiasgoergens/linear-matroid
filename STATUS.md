@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[Advancing packets](PACKET_SHIFT.md).** One partition into p groups
+with the prefix property gives O(n + p log p log log log p) deterministic
+comparisons. Sorted groups need O(n + p log p).
+
 **[Probing interface bits](TABLE_PROBES.md).** The dependence on interface
 width drops from exponential to logarithmic.
 

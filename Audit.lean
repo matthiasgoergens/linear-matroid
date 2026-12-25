@@ -1401,3 +1401,7 @@ open LinearMatroid
 #print axioms RunFrontier.sameSide
 #print axioms RunFrontier.descend
 #print axioms RunFrontier.shrink
+#print axioms PacketShift.earlier
+#print axioms PacketShift.transfer
+#print axioms PacketShift.shift
+#print axioms PacketShift.shrink

@@ -1,5 +1,7 @@
 # Deterministic linear comparisons for a fixed number of rank functions
 
+See [advancing packets](PACKET_SHIFT.md) for a bound using just one partition.
+
 **Theorem.** Suppose the rank of M is the pointwise minimum of k matroid
 rank functions on the same n labels. Given their unordered greedy bases
 in the same strict order, one can compute the greedy basis of M using
