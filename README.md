@@ -5,10 +5,13 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-**[General upper bound](BATCH_VARIANCE.md).** A distributional argument gives
-O(n √L) expected comparisons on every input, where L = 1 + log₂ n. It
-uses the [entropy of nearly tight masks](RANDOM_EPOCH.md). This is
-a written proof with selected steps in Lean. It gives no RAM time bound.
+**[General expected comparison bound](CHANNEL_SPLIT.md).** For every
+matroid and input order the written argument gives an exact answer in
+O(n (log₂(2L))^13) expected comparisons, L = 1 + log₂ n. It uses
+noisy prefix observations and [adaptive stopping paths](STOPPED_PATHS.md).
+The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
+until extremely large sizes. Formal verification is partial and
+neither bound implies efficient total running time.
 
 * **[Independent block samples](DONOR.md)** — repair a product
   sample to a basis with the original winner marginals. The bound

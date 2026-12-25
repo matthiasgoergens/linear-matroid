@@ -8,10 +8,13 @@ We want the **set** of basis elements. A Las Vegas bound is an expectation
 for every fixed input with an always correct answer. No RAM time bound
 follows from a comparison bound.
 
-[Batching median levels](BATCH_VARIANCE.md) gives a general Las Vegas upper
-bound of O(n √L) comparisons in expectation on
-every order with L = 1 + log₂ n, via the [mask entropy lemma](RANDOM_EPOCH.md). This
-argument uses the set maxima result below.
+**[General expected comparison bound](CHANNEL_SPLIT.md).** For every
+matroid and input order the written argument gives an exact answer in
+O(n (log₂(2L))^13) expected comparisons, L = 1 + log₂ n. It uses
+noisy prefix observations and [adaptive stopping paths](STOPPED_PATHS.md).
+The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
+until extremely large sizes. Formal verification is partial and
+neither bound implies efficient total running time.
 
 [Lazy pivot buffers](LAZY_PIVOTS.md) give an instance-sensitive
 bound for every matroid and at most 4n expected comparisons for

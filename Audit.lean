@@ -1495,3 +1495,7 @@ open LinearMatroid
 #print axioms JointSplits.gadget
 #print axioms JointSplits.obstruction
 #print axioms JointSplits.fair
+#print axioms ChannelSplit.separation
+#print axioms ChannelSplit.neighbour
+#print axioms ChannelSplit.threshold
+#print axioms ChannelSplit.signal
