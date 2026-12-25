@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Spanning the true comparisons](ACTIVE_SPAN.md).** For any auxiliary
+matroid on comparison cells, expected O(n + r) comparisons find a
+basis of the true cells of rank r. This gives all improving components
+at any reference basis and the finest prefix split over a field in
+expected linear comparisons. Neither guarantees small blocks.
+
 **[Discovering independent selections](PREFIX_BLOCKS.md).** On two
 bases, expected linear comparisons suffice if contracting each prefix
 of one leaves a sum of uniforms on a fixed unknown partition of

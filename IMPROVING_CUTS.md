@@ -1,5 +1,9 @@
 # Splitting at a reference basis using only improving exchanges
 
+[Active comparison spans](ACTIVE_SPAN.md#application-to-any-reference-basis)
+recover all improving components in expected linear comparisons and
+preserve them after any fixed constant number of vertex deletions.
+
 Fix any basis B, any partition into blocks A, and the actual strict
 cheap-to-expensive order. An improving edge joins b in B to x outside
 B if x is cheaper than b and B−b+x is a basis. Keep only edges whose

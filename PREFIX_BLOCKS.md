@@ -1,5 +1,9 @@
 # Discovering independent selections without sorting either basis
 
+[Active comparison spans](ACTIVE_SPAN.md#finest-prefix-split-over-any-field)
+now give expected linear discovery of the finest split for represented
+matroids, even with nonuniform blocks.
+
 Consider the [two-basis problem](PARTIAL_STEP.md). The ground set
 is the disjoint union of bases B and C of size q. Minimise in a
 strict order. For a prefix I of B in increasing weight order put
