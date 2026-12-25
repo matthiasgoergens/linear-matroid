@@ -1081,3 +1081,9 @@ interval basis quotas, no alternating disjoint circuit and cocircuit,
 and noncrossing one-sided matching for every ordered basis pair.
 Strong matchings uncross too. For interval jobs this makes every
 disagreement between two optima part of a noncrossing inversion matching.
+
+RANK_SLACK.md permits k extra ranks in a tree node covering each
+circuit, at expected O(n log(2+k)) comparisons with fixed fractional
+load. For arbitrary matroids a local tree can certify each exchange
+b→y with ≤k distinct closure times later than y's closure time at
+the LCA. Different edges can use different trees.

@@ -2179,3 +2179,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Uncross.decrease
 #print axioms LinearMatroid.Uncross.far
 #print axioms LinearMatroid.Uncross.tight
+#print axioms LinearMatroid.RankSlack.enlarge
+#print axioms LinearMatroid.RankSlack.bill
+#print axioms LinearMatroid.RankSlack.colourOrder
+#print axioms LinearMatroid.RankSlack.compatible
