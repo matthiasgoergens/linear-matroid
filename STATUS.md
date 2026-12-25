@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Certifying a sorted subset](CHAIN_SANDWICH.md).** With u unsorted
+labels, 3Du comparisons leave at most u/D known exceptions on the
+chain. One ordinary minor suffices. This improves the total size of
+the random projection solves from 2q to at most (1+1/D)q for any
+fixed positive integer D, independently of the training rate.
+
 **[Local projections](LOCAL_RELEASE.md).** For sufficiently many random
 colours, all projected answers together cost expected linear overhead
 plus ordinary solves on minors of total size at most twice the rank.

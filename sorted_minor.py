@@ -1,11 +1,10 @@
 """Comparison-model reduction for a matroid with one sorted subset.
 
-Basis enumeration can be exponential. Only before, the ordinary minor
-solver, and the two batch extrema oracles inspect the hidden priorities.
+Basis enumeration can be exponential. Only before and the ordinary minor
+solver inspect the hidden priorities.
 """
 from itertools import combinations
 
-from key_repair import square
 
 
 def _scan(rank, seq, fixed=()):
@@ -32,20 +31,21 @@ def _compress(rank, outside, chain):
 
 
 def _forecast(rank, outside, chain, before, probes):
-    """Return an optimum of a completion and its unresolved outside targets."""
+    """Return the two extremal answers and unresolved late-basis forecasts."""
     domain = outside | set(chain)
     r = rank(domain)
     bases = [b for t in combinations(domain, r) if rank(b := frozenset(t)) == r]
     copies = [1]*len(bases)
-    gaps = [[] for _ in range(len(chain)+1)]
+    gaps = [[[] for _ in range(len(chain)+1)] for _ in range(2)]
     unresolved = []
     for x in outside:
         forecasts = {}
         for i, basis in enumerate(bases):
-            indices = range(len(chain)) if x in basis else reversed(range(len(chain)))
-            for j in indices:
+            if x in basis:
+                continue
+            for j in reversed(range(len(chain))):
                 y = chain[j]
-                if (x in basis) != (y in basis) and rank(basis ^ {x, y}) == r:
+                if y in basis and rank(basis ^ {x, y}) == r:
                     forecasts[i] = j
                     break
         # All gaps from lo through hi inclusive agree with this row's probes.
@@ -67,62 +67,45 @@ def _forecast(rank, outside, chain, before, probes):
         for i in forecasts:
             copies[i] += copies[i] << probes
         unresolved.append((x, forecasts.keys()))
-        gaps[lo].append(x)
+        gaps[0][lo].append(x)
+        gaps[1][hi].append(x)
 
-    completion = []
-    for gap, x in zip(gaps, chain):
-        completion.extend(gap)
-        completion.append(x)
-    completion.extend(gaps[-1])
-    optimum = _scan(rank, completion)
-    b = bases.index(optimum)
-    return optimum, {x for x, targets in unresolved if b in targets}
+    def complete(slots):
+        seq = []
+        for gap, x in zip(slots, chain):
+            seq.extend(gap)
+            seq.append(x)
+        seq.extend(slots[-1])
+        return _scan(rank, seq)
+
+    early, late = map(complete, gaps)
+    b = bases.index(late)
+    return early, late, {x for x, targets in unresolved if b in targets}
 
 
-def solve_sorted(rank, domain, chain, solve, before, least, greatest, rng,
-                 D=2, probes=None):
-    """Find a minimum basis, given chain in increasing priority order.
+def solve_sorted(rank, domain, chain, solve, before, D=2, probes=None):
+    """Minimum basis with a known increasing chain and one ordinary solve.
 
-    solve(rank, domain) returns a minimum basis on an ordinary minor.
-    The default probe cap buys expected total oracle volume at most
-    (1+1/D) times the number of labels outside the chain. Lower probe
-    caps trade this volume guarantee for fewer probes.
+    With 3D probes per unsorted label, at most (1+1/D) times the
+    number of unsorted labels go to the oracle. Smaller caps are
+    allowed for testing and change only the size guarantee.
     """
     if D < 1 or (probes is not None and probes < 0):
         raise ValueError("D must be positive and probes nonnegative")
     if probes is None:
-        probes = 512*D*D
+        probes = 3*D
     chain = list(chain)
     domain = set(domain)
     if len(set(chain)) != len(chain) or not set(chain) <= domain:
         raise ValueError("chain must list distinct labels from domain")
     outside = domain-set(chain)
     fixed, chain = _compress(rank, outside, chain)
-    residual = _contract(rank, fixed)
-    if not chain:
-        return fixed | (solve(residual, outside) if outside else set())
-
-    forecast, _ = _forecast(residual, outside, chain, before, probes)
-    forced = forecast & set(chain)
-    pred = forced | solve(_contract(residual, forced), outside)
-
-    # Use integer occurrence IDs so the square never uses public ID
-    # comparisons on opaque labels, even within singleton keys.
-    keys = chain + list(outside)
-    def labels(indices):
-        return {keys[i] for i in indices}
-
-    def child(frozen, rows, rest):
-        live = rows | rest
-        if not live:
-            return set()
-        winners = solve(_contract(residual, labels(frozen)), labels(live))
-        return {i for i in live if keys[i] in winners}
-
-    rows = {i for i, key in enumerate(keys) if key in pred}
-    rest = set(range(len(keys)))-rows
-    s = {i for i in rows if not rng.randrange(8*D)}
-    t = {keys[i] for i in rest if not rng.randrange(8*D)}
-    answer = square(lambda a: residual(labels(a)), set(), rows, rest, s, t,
-                    keys.__getitem__, least, greatest, child)
-    return fixed | labels(answer)
+    if chain:
+        early, late, marks = _forecast(_contract(rank, fixed), outside,
+                                       chain, before, probes)
+        fixed.update(early.intersection(chain))
+        uncertain = (late-early).intersection(chain)
+        assert len(uncertain) <= len(marks)
+        assert probes*len(marks) <= 2*len(outside)+len(chain)
+        outside.update(uncertain)
+    return fixed | (solve(_contract(rank, fixed), outside) if outside else set())

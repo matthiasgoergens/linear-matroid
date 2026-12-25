@@ -10,7 +10,7 @@ from sorted_minor import solve_sorted
 def batch(rank, ground, basis, blocks, train, levels, order, least, greatest, rng, solve, *,
           shrink=None):
     """For disjoint blocks, solve(rank, domain) returns a minimum basis.
-    Pass shrink=(before, D) to remove the sorted core at expected
+    Pass shrink=(before, D) to remove the sorted core at deterministic
     total oracle volume at most (1+1/D) times the non-core count.
     Explicit train and blocks allow adversarial tests of correctness.
     """
@@ -31,8 +31,7 @@ def batch(rank, ground, basis, blocks, train, levels, order, least, greatest, rn
             else:
                 before, divisor = shrink
                 chain = [x for x in sequence if x in domain]
-                answer = solve_sorted(minor, domain, chain, solve, before,
-                                      least, greatest, rng, D=divisor)
+                answer = solve_sorted(minor, domain, chain, solve, before, D=divisor)
             pred.update((j, x) for x in answer)
         if blocks[j]:
             occurrences.update((j, x) for x in ground-c)

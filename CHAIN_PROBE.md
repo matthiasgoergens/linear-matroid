@@ -1,5 +1,11 @@
 # A sorted subset buys membership predictions
 
+**[Certifying a sorted subset](CHAIN_SANDWICH.md).** With u unsorted
+labels, 3Du comparisons leave at most u/D known exceptions on the
+chain. One ordinary minor suffices. This improves the total size of
+the random projection solves from 2q to at most (1+1/D)q for any
+fixed positive integer D, independently of the training rate.
+
 Suppose we somehow manage to sort a tenth of the ground set. It could
 be an arbitrary mix of winners and losers, interspersed with labels we
 know nothing about. How much does this help?

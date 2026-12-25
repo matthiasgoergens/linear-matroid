@@ -1261,3 +1261,6 @@ open LinearMatroid
 #print axioms LinearMatroid.SortedMinor.trim
 #print axioms LinearMatroid.SortedMinor.predict
 #print axioms LinearMatroid.SortedMinor.volume
+#print axioms LinearMatroid.ChainSandwich.sandwich
+#print axioms LinearMatroid.ChainSandwich.uncertainty
+#print axioms LinearMatroid.ChainSandwich.volume

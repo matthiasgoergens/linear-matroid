@@ -1,5 +1,11 @@
 # Many random projections for the price of small ordinary minors
 
+**[Certifying a sorted subset](CHAIN_SANDWICH.md).** With u unsorted
+labels, 3hu comparisons leave at most u/h known exceptions on the
+chain. One ordinary minor suffices. This improves the total size of
+the random projection solves from 2q to at most (1+1/h)q for any
+fixed positive integer h, independently of the training rate.
+
 Fix an n-element matroid of rank q, a reference basis B, and any
 strict order of the keys. Colour the rows of B independently and
 uniformly with m colours. For **each** colour class T we want the
@@ -157,9 +163,9 @@ dependent predictions, including those containing only part of a key.
 
 ## What remains
 
-The small solves have total size at most 2q. At half rank this is n,
-so blindly recurring gives no strict size contraction even for the
-batch. Moreover the union of exact test answers can be tiny. In a
+With the [sorted-core improvement](CHAIN_SANDWICH.md) even half
+rank gives a strict size contraction for the batch. The union of
+exact test answers can nevertheless be tiny. In a
 uniform matroid with q cheaper outsiders all tests take prefixes of
 the same list, and the union size is the largest colour class.
 A general optimisation algorithm needs a separate progress argument.
