@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Unions of prefixes](PREFIX_UNIONS.md) give expected O(n log(2d))
+comparisons when each node may impose arbitrary quotas combining
+prefixes of d child lists, provided these describe a matroid.
+This includes choosing minimum-cost slots for interval jobs when
+a bounded number of slots meets every job window.
+
 [Crossing prefix covers](CROSSING_PREFIX.md) need only pay for
 prefixes ending at rejections. A hidden quotient can absorb
 shared rank deficits. A single fixed forest can fail on n/10

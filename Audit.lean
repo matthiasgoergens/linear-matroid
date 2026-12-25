@@ -2162,3 +2162,9 @@ open LinearMatroid
 #print axioms LinearMatroid.TreeSpans.transfer
 #print axioms LinearMatroid.PrefixCovers.bill
 #print axioms LinearMatroid.PrefixCovers.fullNode
+#print axioms LinearMatroid.PrefixUnions.grow
+#print axioms LinearMatroid.PrefixUnions.nested
+#print axioms LinearMatroid.PrefixUnions.saturated
+#print axioms LinearMatroid.PrefixUnions.retain
+#print axioms LinearMatroid.PrefixUnions.initial
+#print axioms LinearMatroid.PrefixUnions.spine

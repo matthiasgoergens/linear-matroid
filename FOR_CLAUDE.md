@@ -1058,3 +1058,10 @@ we can use tight fractional prefix covers directly and charge
 unpaid loser prefixes, without solving the crossing system. Even
 a hidden quotient is allowed. TREE_SPANS.md gives the transfer
 argument, with the rank bound in Lean.
+
+PREFIX_UNIONS.md permits unions of d prefixes at each node of a
+public hierarchy. Hidden unions of all rows full by each time give
+a laminar family. Two price searches per group cope with skipping
+the spine child. The crossing two-list interval-job example needs
+unbounded fractional laminar load. I am interested in removing
+the bounded stabbing hypothesis on job windows.
