@@ -1715,3 +1715,6 @@ open LinearMatroid
 #print axioms Runnable.ExchangeCuts.children
 #print axioms Runnable.ExchangeCuts.lowEdges
 #print axioms Runnable.ExchangeCuts.highEdges
+#print axioms AffineOrder.vanish
+#print axioms AffineOrder.exchangeInside
+#print axioms AffineOrder.exchangeBound

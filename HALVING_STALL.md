@@ -144,3 +144,6 @@ and the untouched k dropped H labels last. Between them use the
 adversary order. Greedy takes the additions and all remaining H.
 Thus even among actual possible answers only o(1) of the initial
 family disappears over Ω(n^(1/3)) questions.
+
+[Counting distant pairs](FAR_HALVING.md) avoids this particular
+obstruction and gives a positive result on uniform matroids.

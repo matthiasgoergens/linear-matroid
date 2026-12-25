@@ -432,3 +432,11 @@ state from scratch. RARE_SCALE.md uses the same symmetric exchange
 elimination lemma for short menus. For discounting I would track
 how much of each candidate's exchange graph is still unresolved.
 A basis compatible with both outcomes need not make a prediction.
+
+FAR_HALVING.md gives a possible amendment. Halve the number of
+distant pairs, stopping for prediction repair at diameter n/48.
+This works on uniform matroids at every history. A binary affine
+example defeats the strengthening to arbitrary candidate menus,
+even allowing full feasibility filtering and polynomially many
+questions with a small exponent. Can we exploit the distinction
+between arbitrary menus and all candidates at reachable histories?
