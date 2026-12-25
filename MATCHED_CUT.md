@@ -1,5 +1,10 @@
 # When can a paired design remove all outsider ambiguity?
 
+**[Discovering independent selections](PREFIX_BLOCKS.md).** On two
+bases, expected linear comparisons suffice if contracting each prefix
+of one leaves a sum of uniforms on a fixed unknown partition of
+the other. Arbitrary proposed partitions give a computable error bound.
+
 On the [staircase](HYBRID_STAIR.md), sampling one member of every pair
 fixes the number sampled at every level prefix. Independent half-sampling
 has the same marginal probabilities but lets those counts wander. This

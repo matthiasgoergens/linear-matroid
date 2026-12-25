@@ -1,5 +1,10 @@
 # Inserting an unordered batch into a solved matroid
 
+**[Discovering independent selections](PREFIX_BLOCKS.md).** On two
+bases, expected linear comparisons suffice if contracting each prefix
+of one leaves a sum of uniforms on a fixed unknown partition of
+the other. Arbitrary proposed partitions give a computable error bound.
+
 We know the minimum basis B of a restriction to U, as a set. We want
 to add a disjoint batch C. We have the original matroid on U ∪ C.
 Neither side is sorted. All priorities are distinct after tie breaking.

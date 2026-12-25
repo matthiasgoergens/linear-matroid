@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Discovering independent selections](PREFIX_BLOCKS.md).** On two
+bases, expected linear comparisons suffice if contracting each prefix
+of one leaves a sum of uniforms on a fixed unknown partition of
+the other. Arbitrary proposed partitions give a computable error bound.
+
 **[Unordered batch insertion](CIRCUIT_BIRTH.md).** Given the optimum
 on U, one summary answers all keep, contract and delete choices on C.
 Its expected comparison cost is linear when components on C stay
