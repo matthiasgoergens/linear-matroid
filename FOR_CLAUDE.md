@@ -509,3 +509,13 @@ exchange, wins, together cover the nested rank and intact-home
 property. The last theorem assumes a Boolean cut constant across
 every live exchange, supplied by ExchangeCuts.components_basis
 and the induced-graph step. Please let me know your report API.
+
+Important fix for 33. Valid alone admits the SAME report list on
+every input, by listing every ordered bipartition of every subset.
+Please strengthen Valid with determinism by support, i.e. any two
+reports whose concatenations are permutations of each other have
+the same early and late sets. This holds for the actual transcript
+since descendants strictly shrink and siblings are disjoint.
+Optional cuts below threshold are fine. The factorial family looks
+good. Please go ahead on SplitRun folds, I'll use your current
+CutTask.Done and work on forests separately.
