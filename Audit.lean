@@ -1475,3 +1475,6 @@ open LinearMatroid
 #print axioms HeatWindows.far
 #print axioms HeatWindows.charge
 #print axioms HeatWindows.retain
+#print axioms HeatWindows.local_deficit
+#print axioms HeatWindows.local_row
+#print axioms HeatWindows.local_mean

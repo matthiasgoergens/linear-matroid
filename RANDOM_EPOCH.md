@@ -5,7 +5,7 @@ G the minimum basis, θ=H(A)/m>0 and B=log₂(2/θ). Put
 
     g = E ‖E[1_G | A] − E 1_G‖².
 
-**Lemma.** If g ≤ c m θ²/B⁵ for a small enough absolute c,
+**Lemma.** If g ≤ c m θ²/B² for a small enough absolute c,
 O(m B) comparisons suffice to split exactly at A or predict u>0
 memberships. With u=0 on splits, E u = Ω(m θ/B). Conditional
 on the state choosing prediction, the expected errors including
@@ -79,13 +79,13 @@ is at most s/λ.
 
 The [Gaussian prediction lemma](HEAT_WINDOWS.md) thus applies whenever
 
-    s ≤ c₁ λ N/B^(5/2)
+    s ≤ c₁ λ N/B
 
 for a sufficiently small fixed c₁. Discard failing groups. Each
-costs at most O((l+1)λN) entropy, hence O((l+1) B^(5/2) s).
+costs at most O((l+1)λN) entropy, hence O((l+1) B s).
 Summed over groups and epochs the expected loss is at most
 
-    O(B^(5/2) √(m g)) ∑_{l≥0} (l+1)² 2^(−l/2) ≤ T/8
+    O(B √(m g)) ∑_{l≥0} (l+1)² 2^(−l/2) ≤ T/8
 
 by choosing c small. This is the fifth discard.
 

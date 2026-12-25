@@ -60,3 +60,53 @@ theorem retain (total lost cost δ n kept : Rat) (pos : 0 < δ)
     grind
 
 end LinearMatroid.HeatWindows
+
+namespace LinearMatroid.HeatWindows
+
+/-- Charge a negative term to the endpoint of larger deviation.
+x and y are score and gradient distances, R and S endpoint deviations.
+The local profile bound is needed only within distance 4R. -/
+theorem local_deficit (x y l R S q : Rat)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hq : 0 ≤ q)
+    (lip : 8*x ≤ l) (tri : l ≤ y+R+S) (order : S ≤ R)
+    (localBound : l ≤ 4*R → x ≤ q) :
+    x*x - y*y ≤ q*q := by
+  by_cases h : l ≤ 4*R
+  · have := localBound h
+    have := Rat.mul_nonneg (show 0 ≤ q-x by grind) (show 0 ≤ q+x by grind)
+    have := Rat.mul_nonneg hy hy
+    grind
+  · have := Rat.mul_nonneg (show 0 ≤ y-x by grind) (show 0 ≤ y+x by grind)
+    have := Rat.mul_nonneg hq hq
+    grind
+
+/-- Bound a row of charged Hessian terms by its diagonal times its
+own deficit cap. Each pair is assigned to just one row. -/
+theorem local_row (cap diag : Rat) (hc : 0 ≤ cap) (es : List (Rat × Rat))
+    (h : ∀ e ∈ es, 0 ≤ e.1 ∧ e.2 ≤ cap)
+    (bound : (es.map Prod.fst).sum ≤ diag) :
+    (es.map (fun e => e.1*e.2)).sum ≤ diag*cap := by
+  induction es generalizing diag with
+  | nil =>
+    simp at bound
+    simpa using Rat.mul_nonneg bound hc
+  | cons e es ih =>
+    obtain ⟨hw,hg⟩ := h e (by simp)
+    simp only [List.map_cons, List.sum_cons] at bound ⊢
+    have := ih (diag-e.1) (fun x hx => h x (by simp [hx])) (by grind)
+    have := Rat.mul_nonneg hw (show 0 ≤ cap-e.2 by grind)
+    grind
+
+/-- The reciprocal jitter in the diagonal cancels one width factor.
+a is w+h, r the mean squared relative deviation, d the jitter. -/
+theorem local_mean (a τ r d inv : Rat)
+    (ha : 0 ≤ a) (hi : 0 ≤ inv) (ht : 0 ≤ τ)
+    (jitter : d = τ*a) (recip : inv*d ≤ 1) (moment : r ≤ τ*τ) :
+    inv*(a*a*r) ≤ τ*a := by
+  have := Rat.mul_nonneg (Rat.mul_nonneg hi (Rat.mul_nonneg ha ha))
+    (show 0 ≤ τ*τ-r by grind)
+  have := Rat.mul_nonneg (show 0 ≤ 1-inv*d by grind) (Rat.mul_nonneg ht ha)
+  subst d
+  grind
+
+end LinearMatroid.HeatWindows

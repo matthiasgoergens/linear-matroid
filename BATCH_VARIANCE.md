@@ -3,7 +3,7 @@
 **Theorem (written proof).** For every matroid on n labels a Las
 Vegas algorithm finds a minimum basis with expected comparison cost
 
-    O(n √L (log₂(2L))^(5/2)),       L = 1 + log₂ n,
+    O(n √L log₂(2L)),       L = 1 + log₂ n,
 
 on every input. Break ties by public ID. All structural searches
 are free. The algorithm uses minimax on comparison trees and has
@@ -20,7 +20,7 @@ cubic variance threshold and gave O(n L^(2/3)).
 For any prior on strict orders let pᵢ be the membership probabilities
 of the true optimum. Put
 
-    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = √L b^(5/2),     δ = 1/64.
+    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = √L b,     δ = 1/64.
 
 We prove by strong induction on n that for every such prior a predictor
 returns a subset with at most δn expected wrong membership bits and
@@ -37,7 +37,7 @@ zero can use any finite fallback.
 
 ## 2. Learn exactly as many levels as the entropy allows
 
-Let k = ⌈√L/b^(5/2)⌉. Bisect the true order by count, and let T_j
+Let k = ⌈√L/b⌉. Bisect the true order by count, and let T_j
 be the ordered label sets at depth j, determining all earlier sets.
 Stop at the first d ≤ k with H(T_d) ≥ n, or at k if none exists.
 The depth is a deterministic function of the prior. Since each
@@ -75,13 +75,13 @@ nodes below include expectation over T_j. The chain rule gives
 Discard nodes with θ < 1/(4k) from this accounting, losing at most
 n/4 entropy. Call a remaining node informative if
 
-    g ≥ c m θ²/(log₂(2/θ))⁵,
+    g ≥ c m θ²/(log₂(2/θ))²,
 
 where c is the small constant from [the epoch lemma](RANDOM_EPOCH.md).
 
 **Informative nodes carry at least n/4 bits.** The entropy cutoff gives
 
-    ∑ g ≥ Ω(n/(k b⁵))
+    ∑ g ≥ Ω(n/(k b²))
 
 over these nodes, since θ ≥ 1/(4k) and log₂(2/θ)=O(b) on each. Learning T_{j+1}
 instead of just a local A can only increase the expected squared
@@ -89,7 +89,7 @@ change conditional on T_j. The node coordinates at a level are
 disjoint. The total variance drop on learning T_d therefore pays
 the entire sum by telescoping along the nested information T_j.
 Learn just T_d and predict on all its slices conditionally. The saving
-is Ω(C F(L)n/(k b⁵)) = Ω(Cn), again against O(n) overhead. The errors
+is Ω(C F(L)n/(k b²)) = Ω(Cn), again against O(n) overhead. The errors
 add over the slices. No intermediate transcripts need to be reproduced.
 
 **Otherwise** the remaining noninformative nodes carry at least n/2
@@ -122,7 +122,7 @@ the residual optimum costs at most δu on average. Across the selected level,
 
 using log₂(2/θ)=O(b) and the entropy mass of that level. Thus the
 saving is at least Ω(C F(L)n/(k b)). Since
-F(L)/(k b²) tends to infinity, this pays even the O(nb)
+F(L)/(k b²) tends to one, this pays even the O(nb)
 total cost of sorting the balls, selecting the halves and learning T_j.
 
 All constants in the overhead are independent of C. Choose the
@@ -162,7 +162,7 @@ still costs a factor k up to logarithms in combining informative nodes.
 ## Checks
 
 [HeatWindows](LinearMatroid/HeatWindows.lean) checks the far-pair
-estimate, charging negative terms to bad endpoints, and width pruning
+estimate, local deficit, row sum, jitter cancellation and width pruning
 over rational scalars. The Gaussian interpolation, concentration and
 random epoch estimates are written arguments.
 [MaskUnion](LinearMatroid/MaskUnion.lean) checks the amplification

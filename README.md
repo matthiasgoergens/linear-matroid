@@ -6,7 +6,7 @@ a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
 **[General upper bound](BATCH_VARIANCE.md).** A distributional argument gives
-O(n √L (log₂(2L))^(5/2)) expected comparisons on every input, where L = 1 + log₂ n. It
+O(n √L log₂(2L)) expected comparisons on every input, where L = 1 + log₂ n. It
 uses the [entropy of nearly tight masks](RANDOM_EPOCH.md). This is
 a written proof with selected steps in Lean. It gives no RAM time bound.
 
