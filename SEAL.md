@@ -14,7 +14,8 @@ The main step costs O(bn) comparisons. It produces disjoint ordinary
 minor problems of size at most ⌈log₂ n⌉ plus a small number of fixed
 decisions. Solving the problems exactly would give a prediction with
 O(n/b + n/log n) errors in the worst case. We can instead predict recursively,
-adding the errors across levels.
+adding the errors across levels. We can require the prediction
+to be a genuine basis by imposing an unweighted ordering test.
 
 The same construction gives a [transfer for excluded direct sums](#6-excluding-a-direct-sum)
 with **no line-length or representation hypothesis**.
@@ -121,6 +122,9 @@ enter the proof.
 The algorithm knows P. Search all bases A, partitions, marked
 triggers and sets Z minimising |Z| subject to the following tests.
 
+* Order the blocks so that every crossing exchange at A goes
+  strictly forward, **including exchanges incident to Z**. Section 1
+  gives such an order for the hidden witness.
 * Every terminal projection M_A(U) has size at most a.
 * There are at most n/(a+1) triggered blocks. Each has one
   marked y outside A and all components of M_A(U) minus y
@@ -153,6 +157,50 @@ number of missed winners is at most
 
 The algorithm uses neither the actual within-block optima nor
 any oracle for the trigger decisions.
+
+### Why the predictions can always be bases
+
+The ordering test gives more than the error estimate. For **any**
+choice of bases in the projected blocks their union is a basis of
+the parent. Thus even a solver that never sees the true weights
+inside a block can make a feasible local choice independently.
+
+To see this, split the blocks at any boundary into a prefix U
+and suffix V. No exchange goes from a winner in V to an outsider
+in U. Hence A ∩ U spans U by fundamental circuits. In particular
+the right projection contracts a basis of U and is exactly M / U.
+
+Take any basis L of the left projection. It is independent in M
+and has size |A ∩ U| = rank(U), so it spans U too. Contracting L
+has the same effect on V as contracting U. Thus any basis R of
+the right projection combines with L to give a basis of M.
+
+Peel off the blocks in order. Each projection retains its part
+of A as a basis and induces the original exchange graph on its
+labels, so the argument repeats. This also shows the left
+projection is the restriction to U. Indeed adjoining A ∩ V to
+U raises rank by its entire size, so it does the same on every
+subset of U by diminishing returns. Consequently each block
+problem is just the restriction to that block after contracting
+the preceding blocks.
+
+Deleting a trigger preserves rank, and a component split can use
+any order since no exchanges cross. At a deeper call the algorithm
+may choose an entirely new reference basis. Induction gives an
+actual predicted basis H, equivalently a greedy scan in the
+recursive block order, placing each trigger last in its block.
+
+There is also a simultaneous guarantee for cuts. Concatenate the
+terminal sets and singleton triggers in this order. The predicted
+basis saturates every prefix U of these sets. Therefore for **every**
+weight order consistent with the final comparison transcript,
+
+    rank(U) − |G ∩ U| = |H ∩ U| − |G ∩ U| ≤ |H − G|.
+
+The deterministic error budget below bounds the right side
+uniformly. No union bound over prefixes is needed. The same
+mistake can be counted at many prefixes, so this alone does
+not bound the sum of their slacks.
 
 ## 5. Iterate the logarithm and repair once
 
@@ -219,6 +267,11 @@ is separate.
 
 ## What has been checked
 
+[SealGlue.lean](LinearMatroid/SealGlue.lean) proves the binary
+gluing step from the exchange test and feasibility of every recursive
+plan of directed splits and rank-preserving skips with basis leaves.
+It allows different reference bases at every split.
+
 [Seal.lean](LinearMatroid/Seal.lean) proves that equal degrees prevent
 the decoder from crossing a block boundary, the closing-time and
 price inequalities given the local invariants, the geometric charge
@@ -237,5 +290,6 @@ enumerated menu of plans, which is sufficient since it includes the
 true plan. In 774 searches the chosen basis differed from the true
 one. In 593 the prediction missed at least one winner. The checker
 verifies the loss bound with exact child solves by direct scans.
+It also checks feasibility and agreement with block-order greedy.
 These small thresholds exercise the mechanism, not the asymptotic
 choice of parameters.

@@ -61,6 +61,8 @@ def plan(order, rank, a, decoders):
     for y in E-B:
         p[y] = max((p[x] for x,z in cross if z == y), default=0)
     assert all(order.index(x) < p[x] <= p[y] <= order.index(y) for x,y in cross)
+    index = {x: i for i,U in enumerate(blocks) for x in U}
+    assert all(index[x] < index[y] for x,y in cross)
     live = E-set(triggers)
     children = []
     for U in decoded:
@@ -94,6 +96,11 @@ def experiment(rank, n, a, rng):
                             return scan(rank, A-V, [x for x in order if x in V])
                         full = set().union(*(project(V) for V in blocks))
                         guess = set().union(*(project(V) for V in children))
+                        assert rank(guess) == rank(full) == len(truth)
+                        # Ordinary greedy in block order, with triggers last locally.
+                        grouped = [x for V in blocks for flag in (False, True)
+                                   for x in order if x in V and (x in trig) == flag]
+                        assert scan(rank, set(), grouped) == guess
                         assert len(guess) == len(full) == len(truth)
                         assert len(truth-full) <= d
                         assert len(full-guess) <= len(trig)

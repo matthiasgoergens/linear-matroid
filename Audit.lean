@@ -1848,3 +1848,6 @@ open LinearMatroid
 #print axioms LinearMatroid.GapTree.prefixFree
 #print axioms LinearMatroid.GapTree.advice
 #print axioms LinearMatroid.GapTree.budget
+#print axioms LinearMatroid.Runnable.ExchangeCuts.replacePrefix
+#print axioms LinearMatroid.Runnable.ExchangeCuts.sealGlue
+#print axioms LinearMatroid.Runnable.ExchangeCuts.sealBasis
