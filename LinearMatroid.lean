@@ -323,6 +323,7 @@ import LinearMatroid.CutTask
 import LinearMatroid.PermCount
 import LinearMatroid.CutFollow
 import LinearMatroid.CutFamily
+import LinearMatroid.CutCount
 import LinearMatroid.ExchangeCuts
 import LinearMatroid.InducedExchange
 import LinearMatroid.AffineExchange
