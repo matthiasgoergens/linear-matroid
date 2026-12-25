@@ -28,6 +28,9 @@ open LinearMatroid
 #print axioms Transfer.count
 #print axioms Transfer.below
 #print axioms Transfer.above
+#print axioms Runnable.solve_correct
+#print axioms Runnable.run_correct
+#print axioms Runnable.certified_correct
 #print axioms Rank.smaller
 #print axioms restrict_take
 #print axioms greedy_rank

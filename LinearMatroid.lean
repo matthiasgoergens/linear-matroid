@@ -2,6 +2,8 @@ import LinearMatroid.SqrtBarrier
 import LinearMatroid.Ghosts
 import LinearMatroid.Quotients
 import LinearMatroid.Transfer
+import LinearMatroid.Runnable
+import LinearMatroid.Certified
 import LinearMatroid.Cover
 import LinearMatroid.Reduction
 import LinearMatroid.Barrier
