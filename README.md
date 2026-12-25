@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Preserving selected circuits](CIRCUIT_FOREST.md) reduces to
+a component test. Minimal obstructions have unbounded length even
+at rank three. [Tree schedules](QUOTA_FOREST.md) give the full
+laminar approximation identity.
+
 [Scheduling delayed jobs](QUOTA_SCHEDULE.md) exactly measures the
 best total rank error of a nested relaxation. Deleting rows until
 no delays help gives a prediction criterion for arbitrary priors.

@@ -1031,3 +1031,10 @@ a richer family of schedules that handles branching cheaply.
 QUOTA_FOREST.md now extends the identity to branching. Split a
 release row into pieces and permit each piece to run upwards.
 The rank baseline is computed on the unsplit rows.
+
+## Selected circuits
+
+CIRCUIT_FOREST.md handles partial preservation. The rank-three
+bridge example shows that checking intersecting pairs alone misses
+arbitrarily long obstructions. For one common basis exactly the
+crossing pairs of fundamental supports matter.

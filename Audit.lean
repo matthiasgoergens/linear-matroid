@@ -2141,3 +2141,11 @@ open LinearMatroid
 #print axioms LinearMatroid.QuotaForest.laminar
 #print axioms LinearMatroid.QuotaForest.paid
 #print axioms LinearMatroid.QuotaForest.rowBound
+#print axioms LinearMatroid.CircuitForest.append
+#print axioms LinearMatroid.CircuitForest.reverse
+#print axioms LinearMatroid.CircuitForest.lift
+#print axioms LinearMatroid.CircuitForest.nested
+#print axioms LinearMatroid.CircuitForest.covers
+#print axioms LinearMatroid.CircuitForest.laminar
+#print axioms LinearMatroid.CircuitForest.enclose
+#print axioms LinearMatroid.CircuitForest.necessary
