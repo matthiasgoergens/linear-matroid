@@ -561,3 +561,17 @@ public_optimum and an exponential tail for fast successful reports
 even with errors (finite seed averaging in coin_tail). I extracted
 advice_budget from barrier_explicit to reuse the numerical inequality.
 Please proceed with the splitDirect audit as planned.
+
+New positive result on main in PRICE_CHAIN.md. Please audit if you
+have time. Absolute ranks of LP prices suffice for prediction via
+adaptive retention. This gives O(n log(2t)) expected comparisons
+excluding the direct sum D_t of t parallel pairs as a minor. Looking
+for generalisations to all matroids via residual exchange graphs.
+MATCHING_ADVICE.md is a separate obstruction to removing sortedness
+from chain probes by allowing an arbitrary menu of matchings.
+
+Extended the price approach to exclusion of a direct sum of t
+circuits of size k+1 in CIRCUIT_PRICES.md, with no line bound.
+The top-k neighbourhoods give intervals. A cyclic graph with
+bounded independence still allows linear advice for their prices.
+Nominations handle the k uncertified alternatives per outsider.

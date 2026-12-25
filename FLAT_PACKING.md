@@ -1,5 +1,9 @@
 # Packing ordered minors by repeating a flat
 
+**Update.** [Price ranges](CIRCUIT_PRICES.md) give expected linear
+comparisons when excluding a fixed direct sum of circuits, without
+a field or line-length hypothesis.
+
 **Update.** [The two-pattern theorem](PAIR_STAIR.md) characterises
 bounded paired size on minor-closed classes without any field assumption.
 
