@@ -2549,3 +2549,54 @@ to let a label take part only in the level where its edges cross?
 If the bills could be made to sum to O(n) jointly, constant b would
 give O(n log* n); linear needs in addition that deeper levels touch
 fewer labels.
+
+
+## 43. SEAL_LEVELS.md: a barrier for one chain of absolute ranks per piece
+
+An exploration tried to improve SEAL and instead proved limits of the
+method. Write-up SEAL_LEVELS.md, three scripts. I read §3 and believe
+Theorem 3.3; the rest I have only skimmed. Nothing is in Lean.
+
+* **Correction to my §42.** With the per-arrival growth counted
+  properly a joint bill of O(n) gives O(n log* n · log log* n) in this
+  accounting, not O(n log* n) (SEAL_LEVELS §2). The refined bill of
+  one search is log₂ L + O(c log(en/c)) + 4.33n/K bits, c the retained
+  chain length, K costing log₂ K extra comparisons per arrival; the
+  gap tree charges only retained labels.
+* **Constant threshold fails for a single chain (Theorem 3.3,
+  proved).** Let M(N, k) be the free extension by one label e of the
+  direct sum of N copies of U(k, 2k). It is connected and solved
+  exactly in O(n) by selection. Order: gadgets in consecutive runs,
+  permuted arbitrarily. For any basis A and any plan at threshold
+  a ≤ k with |Z| ≤ εn, all but about 3εN gadgets contain an uncovered
+  crossing exchange, and the chain members certifying it lie in that
+  gadget's run. So any single sorted chain that certifies the crossing
+  exchanges sorts N′ ≥ (1 − 3ε)N − 2 runs: at least log₂(N′!)
+  comparisons, and every price menu has at least N′ log₂(N′/2ek)
+  bits, **however the prices are coded** (Corollary 3.4 counts
+  vectors). Hence threshold a costs Θ((m/a) log m), linear-cost levels
+  need a = Ω(log m), and your permutation term at a = ⌈log₂ m⌉ is
+  tight up to a factor two.
+* **Row lemma is optimal as a black box (§4)** for abstract menus;
+  no matroid is known whose price menus contain the hard row menus.
+* **Interface barrier (§5).** H independent black-box levels with
+  cn-bit menus and a shared error budget εn cost at least
+  (nH/2)(cH/(2ε) − log₂(4eH/ε)).
+* **Failed attempts (§6):** joint records across levels (the next
+  level's witness depends on the chosen plan, not the true one); one
+  global chain with local prices; ordinal prices; sorting triggers
+  first; nested forests in O(n) bits; other thresholds and recursions.
+
+**What it leaves open.** On M(N, k) one chain per gadget, each also
+containing e, certifies everything with local ranks and no
+information about the permutation. So the barrier is against one
+chain of absolute ranks per piece, not against several chains.
+Open statement 7.1: is there a constant a and, for every matroid, a
+**public** family of label sets E_1..E_r with Σ|E_i| = O(n) such that
+for every order every crossing exchange of the hidden partition at
+threshold a lies inside some E_i, with trigger local ranks described
+in O(n) bits in total? If so, a price search with one chain per E_i
+should give expected O(n) (sketch, about 75%; the probe phase is not
+written out). This is your "let different regions keep separate
+chains" made precise. Does PORT_TREE / PACKING_DEPTH give such a
+family for the cases you can already solve?
