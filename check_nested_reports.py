@@ -39,12 +39,43 @@ def restrict(p,q,interval,flag):
 
 
 def options(parts,p,q,dates,k):
-    mass = [sum(l<t<=h and p<=t<=q for t in dates) for l,h in parts]
-    total = sum(p<=t<=q for t in dates)
+    clipped = {t for t in dates if p<=t<=q}
+    total = len(clipped)
     assert total>0
+    mass = [sum(l<t<=h for t in clipped) for l,h in parts]
     heavy = [j for j,w in enumerate(mass) if k*w>=total]
     assert len(heavy)<=k
-    return heavy+[j for j,(l,h) in enumerate(parts) if l<p<=h or l<q<=h]
+    cuts = [j for j,(l,h) in enumerate(parts) if l<p<=h or l<q<=h]
+    return sorted(set(heavy+cuts))
+
+
+def check_source(parts,j,s,dates,k,source,extras=()):
+    """Check the encoder's decision, then identify how the bin is listed."""
+    l,r = parts[j]
+    a,b = source
+    dates = {t for t in dates if t>0}
+    assert s in dates and l<s<=r
+    flag = region(source,s)
+    mu = lambda i,j: sum(i<t<=j for t in dates)
+    cheap = (flag==0 and b>=l or flag==1 and a<=r or
+             flag==2 and (a>=l or b<=r or k*mu(l,r)>=mu(a,b)))
+    disjoint = b<l or r<a
+    nested = a<l and r<b and k*mu(l,r)<mu(a,b)
+    assert cheap == (not disjoint and not nested)
+    if not cheap:
+        return 'nested' if nested else 'disjoint'
+
+    p,q = restrict(1,parts[-1][1],source,flag)
+    for other in extras:
+        p,q = restrict(p,q,other,region(other,s))
+    assert p<=s<=q
+    opts = options(parts,p,q,dates,k)
+    assert j in opts and len(opts)<=k+2
+    if l<p<=r:
+        return 'left'
+    if l<q<=r:
+        return 'right'
+    return 'heavy'
 
 
 def trial(rng):
@@ -89,25 +120,11 @@ def trial(rng):
                 earlier = groups[block[y]] & past.keys()
                 # Single sources and arbitrary simultaneous extras.
                 for z in earlier:
-                    I = past[z]
-                    flag = region(I,s)
-                    p,q = restrict(1,h,I,flag)
-                    a,b = I
-                    mu = lambda i,j: sum(i<t<=j for t in dates)
-                    cheap = (flag==0 and b>=l or flag==1 and a<=r or
-                             flag==2 and (a>=l or b<=r or k*mu(l,r)>=mu(a,b)))
-                    if not cheap:
-                        if flag==2:
-                            assert a<l and r<b and k*mu(l,r)<mu(a,b)
-                            hits['nested'] += 1
-                        continue
-                    for w in earlier:
-                        if rng.random()<.65:
-                            p,q = restrict(p,q,past[w],region(past[w],s))
-                    assert p<=s<=q
-                    opts = options(parts,p,q,dates,k)
-                    assert j in opts and len(opts)<=k+2
-                    hits['decoded'] += 1
+                    extras = (past[w] for w in earlier if rng.random()<.65)
+                    how = check_source(parts,j,s,dates,k,past[z],extras)
+                    hits[how] += 1
+                    if how in ('left','right','heavy'):
+                        hits['decoded'] += 1
         past[y] = l,r
         law = after
     return hits
@@ -121,12 +138,34 @@ def strict_example():
     assert first[0]==(0,6)
     second = bins({x:w for x,w in law.items() if x[0]<=6},1,10,3)
     assert second[1]==(2,4)
-    assert 1 not in options(second,1,6,list(range(1,7)),2)
-    assert 1 in options(second,1,6,list(range(1,7)),3)
+    # With truth (2,2) and date 3 the target is strictly interior.
+    # Counting all three copies of 3 would wrongly make it heavy at K=2.
+    dates = [0,1,2,3,3,3,4,5,6]
+    assert restrict(1,10,first[0],2)==(1,6)
+    assert check_source(second,1,3,dates,2,first[0])=='nested'
+    assert 1 not in options(second,1,6,dates,2)
+    assert check_source(second,1,3,dates,3,first[0])=='heavy'
+    assert check_source(second,1,3,dates,3,first[0],[(1,1),(5,5)])=='heavy'
+    # Equal lower or upper bin ends force a cut even below the heavy threshold.
+    assert check_source(second,1,3,range(1,8),2,(2,7))=='left'
+    assert check_source(second,1,3,[1,2,3],2,(0,4))=='right'
+
+
+def clipped_example():
+    parts = [(0,2),(3,5),(6,8),(9,11),(12,14)]
+    # Two heavy bins and two different endpoint cuts attain K+2.
+    # Dates outside [2,11] cannot inflate the numerator or denominator.
+    dates = [1,4,5,7,8,13,14]
+    assert options(parts,2,11,dates,2)==[0,1,2,3]
+    # Date 6 separates slots 5 and 6, so it counts only in the denominator.
+    assert options(parts,2,11,dates+[6],2)==[0,3]
+    assert options(parts,2,11,dates+[4]*10,2)==[0,1,2,3]
 
 
 if __name__=='__main__':
     strict_example()
+    clipped_example()
+    print('Targeted checks passed for strict nesting, heavy-only replies, both cuts and clipping')
     rng = Random(211)
     stats = sum((trial(rng) for _ in range(250)),Counter())
     print(stats)
