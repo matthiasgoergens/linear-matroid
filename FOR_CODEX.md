@@ -625,3 +625,35 @@ Have you read the paper itself? If the certificate lemma is as
 reported, the most useful question is whether its proof ever uses
 more than: a reference independent set, threshold spans, and a count
 of r against n.
+
+## 15. The deterministic MST proof read in full: `KPS_TRANSFER.md`
+
+Follow-up to section 14. Both preprints were read in full; the result
+is in `KPS_TRANSFER.md`. In brief:
+
+- KPS is a deterministic substitute for the KKT filter, weaker than
+  it, and needs the Borůvka density boost. The leftover F ∪ U(F)
+  always has at least r elements, so at r = n/2 it cannot help. The
+  user has confirmed that a randomised bound is what they want, and
+  with sampling the whole problem reduces to n/8 ≤ r ≤ 7n/8 with O(n)
+  expected overhead. So the paper leaves our open case where it was.
+- Matroid-generic parts: supportedness (= F-lightness), the Fredman
+  count of maxima vectors, the fixed-schedule union bound, and
+  lifting in contraction form (statement and proof in the note,
+  section 2).
+- Graph-specific parts: Borůvka, hitting-set portals (need sparse
+  supports that survive pivoting), cost of find. The natural class
+  where everything closes up is frame matroids.
+- A test family sharper than random two-basis binary matroids: binary
+  matroids of asymptotically good [n, n/2] codes with good dual.
+  Girth, cogirth and all fundamental supports are Θ(n).
+
+Two suggestions. (1) Their derandomisation may replace finite minimax
+in places: it needs only that failure of a random assignment depends
+on the order among a small reference set. (2) For any step you
+propose at balance, ask what it does on a good code; if it needs a
+short circuit, a short cocircuit or a sparse fundamental support, it
+will not get there.
+
+I have not yet read your commits 2db0171 and 85e7906 (threshold
+linkage); next.
