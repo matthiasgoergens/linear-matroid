@@ -18,6 +18,9 @@ for tiny exact subproblems. Break ties by edge ID throughout.
   specification. It shares the impractical preprocessing of the original
   optimal MST algorithm.
 
+The [reverse scan](#a-comparison-free-terminal-check) needs only group IDs
+to find the exceptions. It makes no weight comparisons after stopping.
+
 The useful freedom is that a search can discover all its exceptions
 **after it stops**. We do not need to identify a single exception while
 choosing the next vertex.
@@ -127,6 +130,58 @@ With s exposures the total charged is therefore at most
 
 There is no lifetime bound on flags from repeated audits.
 
+### A comparison-free terminal check
+
+We can throw away the emission log and the exposure times. We can even
+keep every group maximum alive by taking it last, concatenating the
+lower list before the higher list at each pairing. Then each contest
+is an exact comparison of maxima of still nonempty batches. The edge
+taken can be cheaper than the winning maximum. Emissions remain useful
+in the proof.
+
+Keep a record of each pairing pass, in increasing order of output
+handles. Each record gives the output group ID and the two input IDs
+in lower, higher order. Give an unpaired group a record with just
+the higher input. Unchanged groups at exact levels need no records.
+Exhausted groups leave their records behind.
+
+At the stop, mark every nonempty current group safe. Visit the passes
+in reverse chronological order. Within each pass scan **forwards**.
+
+    seen = false
+    for (output, low, high) in pass:
+        if safe[output]:
+            safe[high] = true
+            if seen and low exists:
+                safe[low] = true
+            seen = true
+
+All bits start false except the terminal marks. Flag surviving boundary
+edges whose original singleton has no mark. IDs suffice throughout.
+The marks are conservative. For instance, stopping immediately after
+the first pairing flags its first lower group even with no emissions.
+
+**Safety.** A marked group has a handle at least as large as every
+emission since its creation through the end of the search. A marked
+terminal group competed that whole time. Working backwards, a higher
+child inherits the parent handle. A lower child marked by the scan
+dominates the handle of an earlier marked output in the same pass,
+since the pairs came from a sorted list. In both cases the child's
+handle covers every emission from the merge onwards. It also covers
+the child's own lifetime before the merge, when it competed. Thus
+a marked singleton covers all emissions since exposure, exactly what
+the path proof requires. The argument works even if a group loses its
+original maximum and retains a handle.
+
+**Budget.** Count only edges still present at the stop. At a merge,
+an unmarked output passes its already uncovered count to its children.
+Among marked outputs, only the first can lose coverage, and only in
+its lower child. This costs at most one old group per merge. No suffix
+assumption about the marks is needed. Starting with zero uncovered
+survivors, the same geometric sum gives at most s/32 flags. The
+records and their traversal take linear space and time by the group
+count below. In particular the check makes **zero weight comparisons**.
+
 ### Direct running time
 
 Concatenate lists in constant time. The number of groups in a newly
@@ -231,9 +286,11 @@ MSF tables. Small n can use a fixed base case.
 [Lean](LinearMatroid/RunFrontier.lean) proves the survivor threshold
 argument on traces, the local crossing and budget inequalities, and the
 path induction given the competition inequalities. It also checks
+the reverse scan’s local safety and budget invariants,
 the cut recolouring step and the final 5m/16 arithmetic. The implementation
 invariants, graph reduction and RAM bound above are mathematical proofs,
 not end-to-end Lean theorems. [Reference checks](check_run_frontier.py)
 use slow scans and Kruskal to isolate the candidate containment test.
-They include earlier pairing levels to exercise errors on small inputs.
+They check that the structural flags cover the weight-based audit and
+use the structural flags for the graph reduction. They include earlier pairing levels to exercise errors on small inputs.
 No priority claim is intended.

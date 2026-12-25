@@ -133,3 +133,73 @@ theorem shrink (m n kept flags n' m' : Nat)
     (contract : m'+n ≤ kept+flags+n') :
     16*m' ≤ 5*m := by omega
 end LinearMatroid.RunFrontier
+
+namespace LinearMatroid.RunFrontier
+
+/-- A pair in increasing order. Keys and counts are ghost data.
+A singleton uses equal keys and zero lower count. -/
+structure Entry where
+  lo : Nat
+  hi : Nat
+  lowCount : Nat
+  highCount : Nat
+  safe : Bool
+
+/-- The reverse pass reads only the inherited bit and the scan state.
+Return (low bit, high bit, next state). -/
+def propagate (seen safe : Bool) : Bool × Bool × Bool :=
+  (seen && safe, safe, seen || safe)
+
+def uncovered (xs : List Entry) : Nat :=
+  match xs with
+  | [] => 0
+  | x :: rest => (if x.safe then 0 else x.lowCount + x.highCount) + uncovered rest
+
+def afterScan (seen : Bool) (xs : List Entry) : Nat :=
+  match xs with
+  | [] => 0
+  | x :: rest =>
+    let (l,h,s) := propagate seen x.safe
+    (if l then 0 else x.lowCount) + (if h then 0 else x.highCount) + afterScan s rest
+
+theorem scan_budget (b : Nat) (xs : List Entry)
+    (cap : ∀ x ∈ xs, x.lowCount ≤ b) (seen : Bool) :
+    afterScan seen xs ≤ uncovered xs + (if seen then 0 else b) := by
+  induction xs generalizing seen with
+  | nil => simp [afterScan, uncovered]
+  | cons x xs ih =>
+    have bound := cap x (by simp)
+    have tail := ih (fun y hy => cap y (by simp [hy])) (seen || x.safe)
+    cases seen <;> cases hs : x.safe <;>
+      simp [afterScan, uncovered, propagate, hs] at tail ⊢ <;> omega
+
+/-- The threshold is the largest emission from this merge onwards.
+The sorted list invariant supplies a lower bound for the next pair. -/
+inductive Valid (t : Nat) : Nat → List Entry → Prop
+| nil (k) : Valid t k []
+| cons {k x xs} (order : k ≤ x.lo) (pair : x.lo ≤ x.hi)
+    (cert : x.safe = true → t ≤ x.hi) (tail : Valid t x.hi xs) :
+    Valid t k (x :: xs)
+
+def Sound (t : Nat) (seen : Bool) : List Entry → Prop
+  | [] => True
+  | x :: rest =>
+    let (l,h,s) := propagate seen x.safe
+    (l = true → t ≤ x.lo) ∧ (h = true → t ≤ x.hi) ∧ Sound t s rest
+
+theorem scan_sound {t k xs} (v : Valid t k xs) (seen : Bool)
+    (prior : seen = true → t ≤ k) : Sound t seen xs := by
+  induction v generalizing seen with
+  | nil => trivial
+  | cons order pair cert _ ih =>
+    simp only [Sound, propagate, Bool.and_eq_true]
+    refine ⟨fun h => Nat.le_trans (prior h.1) order, cert, ih _ ?_⟩
+    simp only [Bool.or_eq_true]
+    exact fun h => h.elim (fun p => Nat.le_trans (Nat.le_trans (prior p) order) pair) cert
+
+/-- Extend a propagated certificate back to the child's creation.
+Every surviving child competed throughout its own lifetime. -/
+theorem extend_safe {during later key : Nat} (competes : during ≤ key)
+    (passed : later ≤ key) : max during later ≤ key := by omega
+
+end LinearMatroid.RunFrontier

@@ -8,10 +8,14 @@ class Runs:
         self.exact = exact
         self.birth = {}
         self.out = []
+        self.history = []
+        self.leaves = {}
 
     def add(self, key):
         self.birth[key] = len(self.out)
-        run = [(key, [key])]
+        leaf = object()
+        self.leaves[key] = leaf
+        run = [(key, [key], leaf)]
         i = 0
         while True:
             if len(self.levels) == i:
@@ -25,11 +29,15 @@ class Runs:
             i += 1
             if i > self.exact:
                 paired = []
+                links = []
                 for j in range(0, len(run), 2):
-                    key1, group = run[j]
+                    key1, group, hi = run[j]
                     if j+1 < len(run):
                         group.extend(run[j+1][1])
-                    paired.append((key1, group))
+                    parent = object()
+                    links.append((parent, hi, run[j+1][2] if j+1 < len(run) else None))
+                    paired.append((key1, group, parent))
+                self.history.append(links)
                 run = paired
 
     def pop(self):
@@ -45,13 +53,31 @@ class Runs:
         del self.birth[x]
         return x
 
-    def audit(self):
+    def structurally_flagged(self):
+        # IDs only. Lists are stored largest first, so visit in reverse.
+        safe = {node for level in self.levels for run in level for _, _, node in run}
+        for links in reversed(self.history):
+            seen = False
+            for parent, hi, lo in reversed(links):
+                if parent in safe:
+                    safe.add(hi)
+                    if seen and lo is not None:
+                        safe.add(lo)
+                    seen = True
+        return {x for x in self.birth if self.leaves[x] not in safe}
+
+    def inversions(self):
         suffix = [-1]
         for x in reversed(self.out):
             suffix.append(max(x, suffix[-1]))
-        bad = {x for x, t in self.birth.items() if x < suffix[-1-t]}
-        assert 2 * 4**self.exact * len(bad) <= len(self.birth)+len(self.out)
-        return bad
+        return {x for x, t in self.birth.items() if x < suffix[-1-t]}
+
+    def audit(self):
+        bad = self.inversions()
+        flags = self.structurally_flagged()
+        assert bad <= flags
+        assert 2 * 4**self.exact * len(flags) <= len(self.birth)+len(self.out)
+        return flags
 
 def forest(edges, ends, labels):
     p = list(labels)
@@ -134,7 +160,13 @@ if __name__ == '__main__':
     assert q.pop() == 10
     for x in [5, 13, 14, 15]:
         q.add(x)
-    assert q.pop() == 2 and q.audit() == {5}
+    assert q.pop() == 2 and q.inversions() == {5}
+    assert {5} <= q.audit()
+    # A first low child can be flagged even with no inversions.
+    q = Runs(0)
+    for x in range(4):
+        q.add(x)
+    assert not q.inversions() and q.audit() == {0}
     # Root 0 has degree 64. Vertex 2 is dead with degree 65.
     star = [(0,i) for i in range(1,65)] + [(2,i) for i in range(65,129)]
     check(129, star, 64, 2, bridge=True)

@@ -1417,3 +1417,6 @@ open LinearMatroid
 #print axioms ProbeStability.recover
 #print axioms ProbeStability.couple
 #print axioms ProbeStability.energy
+#print axioms RunFrontier.scan_budget
+#print axioms RunFrontier.scan_sound
+#print axioms RunFrontier.extend_safe

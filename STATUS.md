@@ -79,7 +79,7 @@ the expected rank deficit of independent rounding. This yields
 disjoint pairs at small expected distances in near-tight orders.
 
 **[MST with a terminal check](MST_RUNS.md).** Merge runs and audit
-the boundary once. Alternatively tabulate the bounded graph exploration
+the boundary once using only group IDs and no further comparisons. Alternatively tabulate the bounded graph exploration
 game to execute without an approximate queue.
 
 **[Sampling hidden short explanations](HIDDEN_SAMPLE.md).** A positive
