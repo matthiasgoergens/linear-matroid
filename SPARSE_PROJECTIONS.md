@@ -203,3 +203,50 @@ The remaining requirement is substantial. For a uniformly shuffled
 list repeated in many copies, pairs of copies of a name can all be
 strongly correlated. Paying for their cliques can cost L of order
 n log n. This criterion alone does not give the worst-order result.
+
+## Computing and checking many nearby minors
+
+Suppose the optimal basis B for the common order is available. For
+each of s requested minors of this s-element matroid, perform its
+at most b deletions and contractions in a fixed public sequence.
+The restrictions are known before the computation. Take b ≥ 1.
+
+* Deleting an outsider or contracting a winner leaves the surviving
+  basis unchanged. Deleting a winning coloop just removes it, and
+  contracting a loop just deletes it.
+* When deleting any other winner, replace it by the earliest
+  exchangeable outsider. When contracting any other outsider, remove
+  the latest exchangeable winner from its fundamental circuit.
+
+For deletion, greedy on the restriction retains every surviving
+winner by predecessor inclusion, so only one position must be filled,
+and optimality gives the claimed choice. Contraction follows by
+reversing the order and dualising. Thus each row needs at most one
+extremum per edit. At each depth batch all outstanding requests
+of each kind using [set maxima](THEORY.md#verification-and-sampling).
+This computes the full table in expected O(sb) comparisons on each
+fixed order. In particular a bounded number of edits per row costs
+linear comparisons overall once B is known.
+
+There is a smaller bound for **checking a proposed history**.
+Given B and all the intermediate answers, first check the structural
+conditions. All requested exchange sets are now known simultaneously.
+Compute both types of extrema on at most sb requests in expected
+O(s log(2+b)) comparisons, checking each proposed update against
+its exact answer. Verify B separately in expected O(s) comparisons
+if needed. Acceptance implies correctness by induction, including
+when some submitted intermediate bases were initially untrusted.
+
+Even the entire correct history has an O(s log(2+b))-bit description
+given the matroid and edit instructions. Send B and use section 1
+on **all intermediate rows together**. Their total change count
+is at most 2sb². There are still only two count vectors of length s.
+This claim uses the same underlying order for all the scans. General
+adaptive set requests need not satisfy it.
+
+Could one compute these histories for the cost of verifying them?
+For a uniform matroid, successive deletions of winners can reveal an
+ordered list of replacements. Thus the intermediate answers can
+genuinely contain more information than just a final set. The
+compressed history bound leaves room for a logarithmic dependence
+on b even when those replacements must all be reported.

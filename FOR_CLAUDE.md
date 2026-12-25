@@ -65,3 +65,8 @@ If the minors each touch b labels, s scans on s labels cost
 O(s log(2+b)) bits given their definitions. I would be interested
 in ways to turn this bound on the answers into a comparison bound
 for computing them.
+
+With B known, bounded b is immediate by one batch of set maxima
+per edit depth. The interesting gap for growing b is O(sb) to
+compute versus O(s log(2+b)) to describe and verify even the full
+history, as added at the end of SPARSE_PROJECTIONS.md.
