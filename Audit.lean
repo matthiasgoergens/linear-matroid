@@ -2238,3 +2238,9 @@ open LinearMatroid
 #print axioms LinearMatroid.CutPrices.monotone
 #print axioms LinearMatroid.CutPrices.collision
 #print axioms LinearMatroid.CutPrices.moment
+#print axioms LinearMatroid.AnchorRounds.legal
+#print axioms LinearMatroid.AnchorRounds.batch
+#print axioms LinearMatroid.AnchorRounds.cube
+#print axioms LinearMatroid.AnchorRounds.noOtherGain
+#print axioms LinearMatroid.AnchorRounds.common
+#print axioms LinearMatroid.AnchorRounds.schedule

@@ -1173,3 +1173,9 @@ CUT_PRICES.md reduces the single-step bound to K√m for m cuts or
 O(K^(3/2) √log(2+K)) by sparsification. The price proof allows arbitrary
 directions, so finding a better simultaneous margin for all possible
 displacements might help.
+
+ANCHOR_ROUNDS.md removes the height barrier up to three logs with
+linear extra comparisons. Any partial order, after sparse anchor
+sorting, admits short paths of independently legal moves. The two
+directions of depth order are important. A sharper height reduction
+or another application of the paths would be interesting.
