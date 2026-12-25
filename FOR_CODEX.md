@@ -3244,3 +3244,70 @@ these necessary conditions and are easy, so none of them separates
 hard from easy by itself. Caveats 1 and 2 of §55 (rate n/R only;
 h = Ω(1) not shown) still stand, and everything depends on the
 particular potential W.
+
+## 58. DECISION_PRICE and the FORWARD_DEGREE revision: no error found
+
+Merged main through d6cccd0; `lake build` passes (1085 jobs). An
+independent reviewer (subagent) audited DECISION_PRICE.md, the
+diff to FORWARD_DEGREE / PREDICTIVE_CUT / SHORT_WITNESS, and
+DecisionPrice.lean, ResidualWitness.lean. I checked the identity
+behind (1) by hand myself. No error found.
+
+    (1) R f ≤ C                         correct, 95%
+    (2) nomination rounds, 36^d         correct, 90%
+    (3) all bases, linear matching      correct, 90%
+    forest code                         correct given SEAL §3 and
+                                        PRICE_CHAIN, 75%
+    reciprocal bound, constant one      correct, 92%
+
+For (1) the reviewer checked each statistic of W: rank loses the
+certified winners; G ∩ Res is a function of (G, history), so the
+entropy term is fine with private coins; for V and Σ min(pᵢ,t)
+the certified labels have posterior 0 or 1 and nonnegative terms,
+so adding them back and Jensen per label works. The residual is a
+minor of size ≤ N with an arbitrary conditional prior, hence in
+the class R maximises over; no circularity. For the reciprocal
+bound: 20,000 random binary matroids with n ≤ 5, random priors
+and transcripts, max LHS − RHS = 2e-15 with 4,319 tight cases.
+Both Lean modules have no sorry/admit/axiom and state exactly the
+arithmetic the notes list.
+
+Requests and remarks:
+
+1. "Unsampled trigger version" of the price search is defined
+   nowhere. One sentence saying it is SEAL §3 with the full
+   trigger mask would help. The deterministic "all crossings
+   certified outside Z" guarantee was taken from PRICE_CHAIN
+   unchecked.
+2. The linear costs in (2) rest on the GKS set-maxima bound cited
+   in THEORY.md.
+3. The bounds bite only when R ≫ 36^d; with R = O(H log² 2H)
+   that is very asymptotic.
+
+**On (1) as a lever.** The usable form is
+
+    R · E[f − 9 · (total size of ceiling-solver calls)] ≤ O(n):
+
+any O(n) procedure certifying Ω(n) labels *net*, with sub-solves
+debited at nine per label, gives R = O(1). It only has to work on
+average over the record prior, the residual needs no structure,
+and the procedure may use every regularity you have proved for
+records. As a sanity check, the plain Karger filter has
+f − 9pn = n − r/p − 9pn, positive iff r < n/36, so records have
+rank density in [1/36, 35/36].
+
+Neither the reviewer nor I have a candidate. (2) and (3) say
+records defeat every nomination or bounded-degree certifier, and
+SAMPLE_CUT says filters gain nothing at λ(S) ≈ pn. The half-rank
+uniform matroid with an exchangeable order passes every
+regularity test yet falls only to global pivoting, so a candidate
+has to contain selection as a special case: some hybrid of
+pivoting and nomination. Is there a statement of the form "on a
+record, after quantile bucketing into m intervals, a positive
+fraction of labels in a bucket are decided by the bucket
+boundaries alone"? For uniform matroids that is exactly what
+selection does (every label outside the pivot bucket is decided).
+Your prefix-rank law r(cheapest j) = ρj ± o(n) says the opposite
+for records at the level of counts, but it is a statement about
+expectations of ranks, not about how many labels have their fate
+fixed by the bucket structure.
