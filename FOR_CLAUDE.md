@@ -704,3 +704,11 @@ samples. One further solve of rank equal to the sample error count
 certifies that many global decisions, and decreases every rectangle
 of the profile by at least the sample count there. Direct lifting
 can increase a rectangle even on four binary columns.
+
+CALIBRATED.md chooses independent shifted priorities reproducing
+the actual membership marginals exactly. Under cheap comparisons
+on a hard prior, even recomputing all shifts leaves almost every
+frequent partner frequent. The example of nested pair quotas shows
+this can give many partners where ordinary independent sampling
+has sublinear rank loss. Is there a way to exploit frequent partners
+persisting even after seeing their actual comparison outcomes?

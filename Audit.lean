@@ -1924,3 +1924,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ProfileDistance.distance
 #print axioms LinearMatroid.ProfileBudget.budget
 #print axioms LinearMatroid.ProfileBudget.stretch
+#print axioms LinearMatroid.Calibrated.clipGap
+#print axioms LinearMatroid.Calibrated.premium
+#print axioms LinearMatroid.Calibrated.cancel
+#print axioms LinearMatroid.Calibrated.cube
+#print axioms LinearMatroid.Calibrated.move
+#print axioms LinearMatroid.Calibrated.bill

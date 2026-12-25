@@ -1,5 +1,10 @@
 # What a cheap split must preserve under repeated greedy optimisation
 
+[Calibrated random priorities](CALIBRATED.md) reproduce any given
+basis marginals. A bounded potential pays for changes in the graph
+of threshold partners even when every priority offset is recalculated
+after observing comparisons.
+
 [Frequent threshold partners](PIVOTAL_GRAPH.md) turn the score gap
 into a cut bound and connect it to independent rounding.
 

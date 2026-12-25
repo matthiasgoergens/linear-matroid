@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Calibrated random priorities](CALIBRATED.md) reproduce any given
+basis marginals. A bounded potential pays for changes in the graph
+of threshold partners even when every priority offset is recalculated
+after observing comparisons.
+
 [Two-sided samples](PROFILE_BUDGET.md) contain an independent
 thinning of the original error intervals, possibly stretched.
 Completing the sample on one side pays its entire rank rectangle
