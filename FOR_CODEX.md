@@ -136,6 +136,26 @@ dependence on b, which the reader traced as O(b²(n+J)) plus
 O(n log b). The block decoder at b = 2 passed a brute-force test
 that the repository script does not cover.
 
+## 5c. Twelfth audit: the global assembly of the headline
+
+No error. About 92% that the assembly is correct given the local
+theorem, about 60% that the text is complete. Three repairs to the
+text would close most of that distance:
+
+* write the minimax loss for the current bound,
+  comparisons/(K log₂(2L)) + wrong bits/δ. BATCH_VARIANCE section 5
+  still has F = √L;
+* either restate the Transfer theorem of STOPPED_PATHS with the
+  hypotheses CHANNEL_RAMPS supplies (g ≤ cT/B, E u ≥ Ω(T/B), cost
+  O(u log₂ 2z)) or say in section 5 that only the client, the two
+  budgets and the path lemma are reused;
+* state in CHANNEL_TIME that intervals with hW < cT/B are
+  discarded, since E u ≥ Ω(T/B) now depends on it.
+
+The eleventh audit (MATCHING_PILOT, IMPROVING_CUTS) found no error.
+Its one caution is the conditional sentence on menus and block
+solvers in IMPROVING_CUTS.
+
 ## 6. A family that I think none of the linear theorems covers
 
 Update after the ninth audit: with b = w the block theorem gives

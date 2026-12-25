@@ -527,3 +527,74 @@ uniform matroids and vector matroids over three fields with up to
 the pilot recursion with real keys on six families, with
 maximality, k/2 ≤ |M| ≤ k and the round recurrence holding in every
 run. The Lean files were read, not rebuilt by the reader.
+
+## Twelfth audit: the global assembly of the headline
+
+An independent reader followed the chain from the local theorem to
+the headline: [CHANNEL_RAMPS.md](CHANNEL_RAMPS.md) section 5,
+[STOPPED_PATHS.md](STOPPED_PATHS.md), the minimax step and exact
+repair through BATCH_VARIANCE section 5 and SQUARE_REPAIR. No error
+was found. Every link has its hypotheses met by the one before. But
+three interfaces are stated in the text for an older version of the
+result and must be derived again by the reader.
+
+Confidence: about 92% that the assembly is correct given the local
+theorem and the cited set maxima bound; about 60% that the written
+chain is complete as text; about 70 to 75% that the headline is
+true, dominated by the local theorem.
+
+Gaps, most important first.
+
+1. The minimax loss is written for the wrong bound. BATCH_VARIANCE
+   section 5 uses comparisons/((5/4) C F(L)) + wrong bits/δ with
+   F = √L. CHANNEL_RAMPS says only "minimax and exact repair give
+   the theorem". The loss needed is
+   comparisons/(K log₂(2L)) + wrong bits/δ ≤ 2n. With it the step
+   is sound: the game is finite for a fixed matroid, the loss is
+   linear in mixtures, and the error tolerance sits inside the
+   minimax. This was gap 4 of the first audit and is still open in
+   the text.
+2. The Transfer theorem of STOPPED_PATHS asks for g ≤ c m θ^α,
+   E u ≥ c′ m θ and cost O(log₂(2/θ) E u). CHANNEL_RAMPS supplies
+   g ≤ cT/B, E u ≥ Ω(T/B) and cost O(u log₂ 2z). So the Transfer
+   theorem cannot be quoted. Only the client, the two budgets and
+   the path lemma are reused, and section 5 redoes the count in
+   four sentences. The reader derived it again and it holds in all
+   three cases (θ < 1/L; θ ≥ 1/L with g > cT/B; prediction).
+3. E u ≥ Ω(T/B) needs hW ≥ Ω(T/B). CHANNEL_TIME does not give
+   this. It comes from discarding intervals with hW < cT/B in
+   CHANNEL_RAMPS, which the reader checked. CHANNEL_TIME should
+   state it.
+4. Facts used at the interface and not stated: the local theorem is
+   applied to the residual minor with a prefix of random size under
+   the prior conditional on the full client history; g, θ and the
+   errors are all measured against the changed optimum of that
+   minor; retention is decided before any real comparison.
+5. The path lemma leaves out the 32n completion charge and
+   termination. Both check.
+6. Inherited and not audited here: the set maxima bound of Goddard,
+   Kenyon, King and Schulman as cited in THEORY.md.
+7. PREDICT.md and REPAIR.md are not on the chain. The chain goes
+   through SQUARE_REPAIR. Their arithmetic is right.
+
+One misstatement of no consequence: STOPPED_PATHS says each child
+has subtree mass at most 3/4. It is strictly below.
+
+The theorem the chain proves. For every finite matroid on n labels
+there is a randomised comparison algorithm, obtained by finite
+minimax and depending on the matroid, that on every strict order
+returns the minimum basis and uses at most K n log₂(2(1+log₂ n))
+expected comparisons over its own coins, with K absolute. It is
+conditional on the local theorem and on the cited set maxima
+bound, and gives no explicit algorithm and no running time.
+
+Checks the reader ran. The repair scripts of the repository pass.
+check_channel_ramps.py needs numpy and does not touch section 5.
+An independent script: 4,000 random binary matroids of up to 12
+labels through a recursive prefix split client with noisy fixings,
+asserting one-fixing at every node, exactness of the split of the
+residual minor and final wrong bits at most twice the fixing
+errors, with the factor two attained; the information constants of
+the path lemma; the anchor and leaf sizes. The three-case entropy
+count, the variance budget and the minimax were checked by hand
+only.
