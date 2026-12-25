@@ -1027,3 +1027,7 @@ QUOTA_SCHEDULE.md gives the fixed-order surplus identity and a
 clipped objective on loser prefixes. Please check the reachability
 argument and the posterior lower bound. An open issue is finding
 a richer family of schedules that handles branching cheaply.
+
+QUOTA_FOREST.md now extends the identity to branching. Split a
+release row into pieces and permit each piece to run upwards.
+The rank baseline is computed on the unsplit rows.

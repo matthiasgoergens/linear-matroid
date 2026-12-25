@@ -1,5 +1,8 @@
 # Choosing a nested relaxation by scheduling jobs
 
+[Scheduling on a forest](QUOTA_FOREST.md) extends both the total
+and clipped identities to arbitrary laminar relaxations.
+
 Start with an arbitrary matroid M on E. Give me a list of sets
 F₁,…,Fₘ whose ranks I would like a nested relaxation to reproduce.
 The sets need not be flats, nested, or even distinct. Here is an

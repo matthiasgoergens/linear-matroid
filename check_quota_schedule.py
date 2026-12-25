@@ -27,10 +27,13 @@ def minimum_chain(r, rows):
     return min(dp.values())
 
 
-def check(r, rows):
+def check(r, rows, up=None):
     jobs = [(i, 1 << x) for i, f in enumerate(rows)
             for x in range(len(r).bit_length()-1) if f >> x & 1]
     slots = range(len(rows))
+    def eligible(i, j):
+        return (j >= i) if up is None else j in up[i]
+
     # Largest number packed by placing each job separately.
     states = {(0,)*len(rows): ()}
     for i, x in jobs:
@@ -38,13 +41,14 @@ def check(r, rows):
         for state, plan in states.items():
             nxt[state] = plan + (-1,)
             for j in slots:
-                if j >= i and r[state[j] | x] > r[state[j]]:
+                if eligible(i, j) and r[state[j] | x] > r[state[j]]:
                     a = state[:j] + (state[j] | x,) + state[j+1:]
                     nxt[a] = plan + (j,)
         states = nxt
     best = max(states, key=lambda t: sum(map(int.bit_count, t)))
     m = sum(map(int.bit_count, best))
-    assert m == minimum_chain(r, rows)
+    if up is None:
+        assert m == minimum_chain(r, rows)
     # Allow all one-job swaps, preserving the slot and cardinality.
     work = [states[best]]
     seen = set(work)
@@ -56,7 +60,7 @@ def check(r, rows):
                 continue
             reached.add(a)
             for b, j in enumerate(plan):
-                if j < i:
+                if j < 0 or not eligible(i, j):
                     continue
                 pool = [z for k, (_, z) in enumerate(jobs) if plan[k] == j and k != b]
                 mask = x
@@ -70,11 +74,15 @@ def check(r, rows):
                 if p not in seen:
                     seen.add(p)
                     work.append(p)
-    cut = cost = 0
+    cost = 0
+    cuts = []
     for i, f in enumerate(rows):
+        cut = 0
         for j in reached:
-            if jobs[j][0] == i:
+            if eligible(jobs[j][0], i):
                 cut |= jobs[j][1]
+        assert all(not (cut & c and cut & ~c and c & ~cut) for c in cuts)
+        cuts.append(cut)
         cost += r[cut] + (f & ~cut).bit_count()
     assert cost == m
     return m - sum(r[f] for f in rows)

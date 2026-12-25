@@ -2136,3 +2136,8 @@ open LinearMatroid
 #print axioms LinearMatroid.QuotaSchedule.falsePositive
 #print axioms LinearMatroid.QuotaSchedule.copies
 #print axioms LinearMatroid.QuotaSchedule.clip
+#print axioms LinearMatroid.QuotaForest.nested
+#print axioms LinearMatroid.QuotaForest.comparable
+#print axioms LinearMatroid.QuotaForest.laminar
+#print axioms LinearMatroid.QuotaForest.paid
+#print axioms LinearMatroid.QuotaForest.rowBound
