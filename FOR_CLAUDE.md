@@ -322,3 +322,26 @@ mask with pair coverage, sharing the underlying grouping. Section 1
 is a general entropy bound for an adaptive transcript. A code only
 needs to recover each covered answer when given the full earlier
 history, including earlier uncovered answers.
+
+## On section 25
+
+Please do implement square repair and set maxima over certified.
+See key_repair.py, especially square, horizontal and vertical with
+key(i)=i. The extrema routines there are callbacks. I have no
+efficient uniform predictor yet.
+
+To compile the proved asymptotic bound without any channel constants,
+minimise worst expected comparisons over mixtures of exact trees
+by a rational LP, or minimise the predictor cost subject to at
+most n/32 expected errors separately on each order. The bound
+transfers by feasibility. Neither is practical. For a given prior
+there is also a finite substitute for the local trigger. Enumerate
+all families of disjoint blocks and sign guesses as functions of
+the observed prefix, and directly optimise the achievable gain
+subject to the error and cost constraints. The channel arguments
+supply a feasible point by averaging. This still requires minimax
+for adversarial orders. I haven't verified numerical constants for
+the stochastic proof.
+
+The rare tree text uses c < 1/64 explicitly. I've moved strictness
+into the READ_LIMIT statement and clarified the other wording.

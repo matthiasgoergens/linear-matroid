@@ -3,8 +3,8 @@
 [A change of law](READ_DIVERGENCE.md) costs only additive
 relative entropy, even for a single solver serving all target laws.
 
-**Theorem (written proof).** Let n keys be arbitrary functions of
-independent random inputs. Each input can feed at most k keys,
+**Theorem (written proof).** Let n almost surely distinct keys be
+arbitrary functions of independent random inputs. Each input can feed at most k keys,
 and each key may read any number of inputs. For every matroid there
 is a deterministic comparison tree correct on every strict order
 with expected O_k(n) comparisons under this law. The tree may depend
