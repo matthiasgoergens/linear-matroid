@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Repeated-key prediction and repair](LABEL_SQUARE.md).** Fixed-height
+laminar quotas take expected O(n+r) comparisons on n keys and rank r
+with arbitrarily many occurrences. The repair reduction applies to
+any matroid given a sufficiently accurate basis predictor.
+
 **[Batched selection](BATCH_SELECTION.md).** Overlapping multiset
 queries requesting K occurrences in total from n keys take expected
 O(n log(2+K/n)) comparisons. [Selection barriers](SELECTION_BARRIER.md)

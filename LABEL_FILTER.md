@@ -1,5 +1,10 @@
 # A spanning forest with many copies of a weight
 
+**[Repeated-key prediction and repair](LABEL_SQUARE.md).** Fixed-height
+laminar quotas take expected O(n+r) comparisons on n keys and rank r
+with arbitrarily many occurrences. The repair reduction applies to
+any matroid given a sufficiently accurate basis predictor.
+
 **Update.** [Batched selection](BATCH_SELECTION.md) gives expected
 O(n log(2+r/n)) comparisons for partition matroids with repeated
 labels, even when the occurrence count is arbitrarily large.
