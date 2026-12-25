@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Frequent threshold partners](PIVOTAL_GRAPH.md).** Linear rank loss
+under independent rounding forces a linear matching of pairs with
+constant synthetic pivotal probability. A sharp cubic bound pays
+for separating partners across a tree of ordered splits.
+
 **[Repeated greedy tests on hard priors](PROBE_STABILITY.md).** Cheap
 ordered splits must preserve the membership bits from every fixed
 number of locally adaptive random-priority optimisations. A quadratic

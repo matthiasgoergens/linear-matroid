@@ -240,3 +240,4 @@ import LinearMatroid.TableProbes
 import LinearMatroid.PacketShift
 import LinearMatroid.MenuFilter
 import LinearMatroid.ProbeStability
+import LinearMatroid.PivotalGraph

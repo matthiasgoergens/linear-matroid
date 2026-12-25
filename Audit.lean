@@ -1420,3 +1420,9 @@ open LinearMatroid
 #print axioms RunFrontier.scan_budget
 #print axioms RunFrontier.scan_sound
 #print axioms RunFrontier.extend_safe
+#print axioms PivotalGraph.nearest
+#print axioms PivotalGraph.moment
+#print axioms PivotalGraph.split_price
+#print axioms PivotalGraph.jump
+#print axioms PivotalGraph.exchange
+#print axioms PivotalGraph.area_bound

@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Frequent threshold partners](PIVOTAL_GRAPH.md)** — when independent
+  rounding loses linear rank, many disjoint pairs are often pivotal.
+  Cutting these pairs spends a bounded budget across recursive splits.
 * **[Repeated greedy tests](PROBE_STABILITY.md)** — a comparison budget
   from changes to random greedy bases and a test of candidate hard priors.
 * **[Menus of candidate bases](MENU_FILTER.md)** — learn the first

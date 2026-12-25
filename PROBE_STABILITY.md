@@ -1,5 +1,8 @@
 # What a cheap split must preserve under repeated greedy optimisation
 
+[Frequent threshold partners](PIVOTAL_GRAPH.md) turn the score gap
+into a cut bound and connect it to independent rounding.
+
 Consider an ordered partition into blocks. Replace M by the direct
 sum N of its slices, contracting earlier blocks and restricting to
 the current block. Every N-basis is an M-basis. For a partition
