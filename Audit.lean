@@ -1565,3 +1565,8 @@ open LinearMatroid
 #print axioms BlockAnchor.pivot
 #print axioms GraphAnchor.inherited
 #print axioms GraphAnchor.sandwich
+#print axioms SuborderCut.bound
+#print axioms SuborderCut.redundancy
+#print axioms SuborderCut.spend
+#print axioms RootAudit.audit
+#print axioms RootAudit.rootCut

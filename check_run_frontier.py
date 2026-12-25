@@ -93,7 +93,7 @@ def forest(edges, ends, labels):
             answer.add(e)
     return answer
 
-def check(n, ends, limit, exact, bridge=False, frontier=Runs):
+def check(n, ends, limit, exact, bridge=False, frontier=Runs, terminal=None):
     adj = [[] for _ in range(n)]
     for e, (a,b) in enumerate(ends):
         adj[a].append(e)
@@ -108,7 +108,7 @@ def check(n, ends, limit, exact, bridge=False, frontier=Runs):
         live = {start}
         inside = set()
         v = start
-        target = start
+        last = target = start
         while len(live) < limit:
             for e in adj[v]:
                 a,b = ends[e]
@@ -127,6 +127,7 @@ def check(n, ends, limit, exact, bridge=False, frontier=Runs):
                     break
             if e is None:
                 break
+            last = labels[v]
             if v in dead:
                 target = labels[v]
                 break
@@ -137,8 +138,15 @@ def check(n, ends, limit, exact, bridge=False, frontier=Runs):
                 a,b = ends[e]
                 if e not in exceptions and labels[a] in local and labels[b] in local:
                     inside.add(e)
-        keep.update(forest(inside, ends, labels))
-        exceptions.update(q.audit() - inside)
+        tree = forest(inside, ends, labels)
+        keep.update(tree)
+        if terminal is None:
+            exceptions.update(q.audit() - inside)
+        else:
+            flags = terminal(last, tree, live, local, adj, ends, labels, exceptions)
+            if hasattr(q, "audit"):
+                assert flags <= q.audit() - inside
+            exceptions.update(flags)
         dead.update(live)
         for v in live:
             labels[v] = target

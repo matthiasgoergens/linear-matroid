@@ -1,5 +1,7 @@
 # Deterministic MST by pairing full arrays
 
+See the [simpler terminal test](MST_ROOT.md) to dispense with the log.
+
 For deterministic linear **total time** with comparable edge weights,
 we can replace the soft heap in [Pettie and Ramachandran, §3.2](https://web.eecs.umich.edu/~pettie/papers/jacm-optmsf.pdf)
 by the following elementary search. As in [our earlier reduction](MST_RUNS.md),

@@ -271,3 +271,5 @@ import LinearMatroid.ProductExact
 import LinearMatroid.AnchorInformation
 import LinearMatroid.BlockAnchor
 import LinearMatroid.GraphAnchor
+import LinearMatroid.SuborderCut
+import LinearMatroid.RootAudit

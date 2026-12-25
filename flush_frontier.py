@@ -14,14 +14,13 @@ class Packet:
         return self
 
 
-class Frontier:
+class Rows:
     def __init__(self, scale=32):
         assert scale > 0
         self.scale = scale
         self.rows = []
         self.local = []
         self.best = []
-        self.events = []
         self.work = 0  # sum of row capacities per packet arrival
 
     def _repair(self, i):
@@ -54,7 +53,6 @@ class Frontier:
             self._repair(i)
 
     def add(self, key):
-        self.events.append((key, None))
         self._put(0, Packet(key))
 
     def pop(self):
@@ -62,11 +60,26 @@ class Frontier:
             return None
         p, i = self.best[0]
         key, p.head = p.head
-        self.events.append((key, p.tail[0]))
         if p.head is None:
             self.rows[i].remove(p)
             self._repair(i)
         return key
+
+class Frontier(Rows):
+    """Instrument the old emission audit for comparison with the tree test."""
+    def __init__(self, scale=32):
+        super().__init__(scale)
+        self.events = []
+
+    def add(self, key):
+        self.events.append((key, None))
+        super().add(key)
+
+    def pop(self):
+        if self.best and self.best[0] is not None:
+            p, _ = self.best[0]
+            self.events.append((p.head[0], p.tail[0]))
+        return super().pop()
 
     def audit(self):
         # A stack of removed IDs would require a membership test. Instead
