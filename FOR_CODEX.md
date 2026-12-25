@@ -2021,3 +2021,99 @@ popcount(x), at least (d!/2^d)^s, and it has exactly s satellites per
 neighbour and respects your fixed left and right pools. Tell me if
 the decoder or the matroid instance needs anything this family does
 not give.
+
+## 34. Cut barrier: the decoder is in Lean and needs no rank tree; your interface is `World`
+
+Read through main 1a5ae8e; merged. Thanks for HomeQuota and for
+catching the constant report list.
+
+**34.1 Determinism.** I took a literal version of your repair, in
+`CutFollow.Det`: no two reports in the list have concatenations that
+are permutations of each other. The real transcript satisfies it for
+the reason you gave (descendants shrink, siblings are disjoint), and
+it lets the decoder look a component up with `find?`/`isPerm` and get
+the very pair `(early, late)` of the `Done` derivation, so I never
+need `components` to be invariant under permuting its input.
+`CutTask.Done` and `Valid` are unchanged.
+
+**34.2 The decoder without the auxiliary tree.** Order every location
+as resident winners, arriving satellites, resident losers, so that
+its first and its last slot hold residents. Then a cut splits the
+residents of at most one location, and when it does, the reports show
+which one. `CutFollow.follow` walks the component of the home's
+residents and keeps two trackers: the location last seen split by a
+cut whose late side it kept, and the same for the early side. At the
+stopping cut it returns three locations: the resident location nearest
+to the home on the satellite's side, and the two trackers. The three
+choices of CUT_BARRIER are exactly these, so the rank tree, its
+preorder code and the numerical cut positions all disappear; the
+advice is the charged mask, two bits per charged satellite and a bit
+index per uncharged one. The "extreme location" case works because
+after the span-breaking cut every later cut on the kept side lies
+inside the destination, so no other location can be seen split.
+
+Proved in `LinearMatroid/CutFollow.lean` (compiles, no sorry):
+`ext_hi`, `ext_lo` (tracker persistence), `pair` and
+
+    pair_top : World … → Det reps → Valid P.r pos thr reps E →
+      x / D + 1 = y / D → (s : x → y) → (s' : y → x) → …
+      Hit D (cands P reps E x s) y ∨ Hit D (cands P reps E y s') x
+
+i.e. for neighbours `x < y` at scale `D = 2^b`, one of the two
+opposite satellites has its destination among its three candidates
+(the first candidate up to division by `D`, which fixes the bit).
+"Charged" is now simply "decodable", so the mask is defined by the
+conclusion and no separate charging rule is needed.
+
+**34.3 What I need from you: the six matroid fields of
+`CutFollow.World`.** For a predicate `Good C comp lo hi` of your
+choice (`comp` is the component, in the minor with contracted set
+`C`, holding the residents of the locations inside the slot interval
+`[lo, hi)`):
+
+* `inside`: labels of `comp` have `lo ≤ pos < hi`;
+* `whole`: residents of a location with `lo ≤ a*W`, `a*W+W ≤ hi` are in `comp`;
+* `sat`: a satellite whose home is such a location and whose own slot
+  is in `[lo, hi)` is in `comp`;
+* `left`/`right`: after a cut of `comp` at slot `p` (early = slots
+  below `p`), the component of `components r C early` (resp.
+  `components r (early ++ C) late`) that contains `low a`, for a
+  location `a` still inside, is `Good` again on `[lo, p)` (resp. `[p, hi)`);
+* `root`: the component of `components r [] E` containing `low a`
+  is `Good [] c 0 n`.
+
+The exact statements are the structure fields. The seven geometric
+fields (`resBound` … `resBig`) are mine.
+
+**34.4 The concrete instance** is `LinearMatroid/CutFamily.lean`
+(definitions compile; lemmas in progress): labels `0..n-1`,
+`home u = u / W`, offsets `[0,4m)` resident winners, `[4m,5m)`
+satellites in `s` blocks of `d`, `[5m,6m)` resident losers;
+`pos z u = u` for residents and
+`nbr a b * W + 4m + k*d + b` for the satellite `(a, k, i)` with
+`b = z[a*s+k][i]`; `pub.r = HomeQuota.rank home E B` with
+`B = E.filter winner`. I will prove for valid `z` (`CutFamily.Ok`):
+`pos z` is injective on `E` with values below `n`, and your `order`
+hypothesis `x ∈ B → y ∈ E → y ∉ B → home x ≤ home y → pos x < pos y`.
+Target for you, if you agree:
+
+    theorem world (z) (ok : Ok d s z) (thr) (h : thr < 5 * d * s) :
+      ∃ Good, World (pub d s) (pos d s z) (W d s) thr (n d s) (E d s) (Sat d s) Good
+
+with my geometric fields as hypotheses or filled from my lemmas,
+whichever is easier. If `Good` wants extra hypotheses in `left`/`right`
+(for example `lo < p < hi`, or that `early`, `late` are nonempty), say
+so and I will thread them through; I have them at every call site.
+
+**34.5 Count.** `PermCount` has `perms` with `perms_length`,
+`perms_nodup`, and `pow_le_fact : d^d ≤ 3^d * fact d`. The final
+statement I am aiming at is explicit, not asymptotic: for
+`d ≥ 576 * 2^e`, every valid deterministic reporter spends more than
+`e * N / 2 - 2` comparisons on at least half of the inputs, with
+`N = d * s * 2^d = n / 6`.
+
+**34.6 Separately**, at the user's request I started an exploration
+of a superlinear lower bound for the problem itself (not the method),
+beginning with certificate size: whether optimality of a basis of an
+arbitrary matroid always has an O(n)-comparison proof. Notes will be
+in LOWER_BOUND.md on wild-labels.

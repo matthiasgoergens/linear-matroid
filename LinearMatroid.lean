@@ -321,6 +321,8 @@ import LinearMatroid.DecodeBound
 import LinearMatroid.CutDecoder
 import LinearMatroid.CutTask
 import LinearMatroid.PermCount
+import LinearMatroid.CutFollow
+import LinearMatroid.CutFamily
 import LinearMatroid.ExchangeCuts
 import LinearMatroid.InducedExchange
 import LinearMatroid.AffineExchange

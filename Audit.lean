@@ -1750,6 +1750,9 @@ open LinearMatroid
 #print axioms PermCount.perms_length
 #print axioms PermCount.perms_nodup
 #print axioms PermCount.perms_perm
+#print axioms CutFollow.ext_hi
+#print axioms CutFollow.ext_lo
+#print axioms CutFollow.pair_top
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count
