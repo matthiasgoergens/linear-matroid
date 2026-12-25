@@ -1984,3 +1984,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DecisionPrice.overlapRounds
 #print axioms LinearMatroid.DecisionPrice.missStep
 #print axioms LinearMatroid.DecisionPrice.cappedLoad
+#print axioms LinearMatroid.AmbiguousFlood.decideEdge
+#print axioms LinearMatroid.AmbiguousFlood.charge
+#print axioms LinearMatroid.AmbiguousFlood.readToken
+#print axioms LinearMatroid.AmbiguousFlood.accelerate

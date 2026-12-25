@@ -15,6 +15,11 @@ under a bound on dependence between anchor replies. The decoder
 can reconstruct the very replies where its forecasts failed.
 Whether this helps on every input remains open.
 
+[Interval decoding](AMBIGUOUS_FLOOD.md) saves a factor of order
+log₂ log₂(2H) when closed nontrigger outsiders see few different
+earlier blocks. A binary example shows why repeated encounters
+can cost more than one bit per outsider.
+
 The difficulty in [sharing price descriptions](SHARED_PRICES.md)
 was that we might need an entire new forest at every split, even
 given the true basis. Here we use **several passes at the same

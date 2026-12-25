@@ -820,3 +820,10 @@ Refinement in LOCAL_DECISION_PRICE.md. Capping the reward at one
 per pair in the primal LP bounds the dual prices by 3/4. We can
 erase o(n) pairs per order on average and get a purely multiplicative
 comparison charge on all remaining exact reports simultaneously.
+
+AMBIGUOUS_FLOOD.md adds own-trigger probes on outsiders. The
+decoder detects ambiguous tests and reads a single counter per
+encountered ambiguous outsider, with no sparse mask. This saves a
+log c factor under a block incidence condition. The binary example
+needs log h bits for one such counter. Can the long counters be
+charged to comparisons on the adjacent winners?
