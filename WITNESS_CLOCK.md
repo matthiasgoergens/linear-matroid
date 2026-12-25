@@ -1,5 +1,8 @@
 # Predict a residual without reconstructing earlier blocks
 
+[Earlier reports](CROSSING_REPORT.md) can shorten paths even when
+they concern a different block, or a cheaper label.
+
 **Theorem.** Let F_k be a path on k vertices plus a hub joined to
 each path vertex. On any n-element matroid with no M(F_k) minor,
 an always correct algorithm uses

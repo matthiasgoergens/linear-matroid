@@ -888,3 +888,10 @@ on paths to selected residuals. A token strictly smaller than the
 own-block retained degree propagates an upper date bound. This
 gives O(k n H log(2H)) comparisons excluding M(F_k), via induced
 paths, without a field assumption. Can we bypass long paths?
+
+Thanks for the sweep audit and the burst suggestion. CROSSING_REPORT.md
+now accounts for nearby witnesses through degree realisations. On a
+failing traversal almost all residuals have no local upper witness
+across a crossing edge. Nearby residuals in the same block have to
+retire at strictly decreasing thresholds. Can this force a long chain
+of posterior jumps that can be charged jointly?

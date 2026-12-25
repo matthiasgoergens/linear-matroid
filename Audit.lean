@@ -2033,3 +2033,10 @@ open LinearMatroid
 #print axioms LinearMatroid.WitnessClock.obstruction
 #print axioms LinearMatroid.WitnessClock.shortPaths
 #print axioms LinearMatroid.WitnessClock.trim
+#print axioms LinearMatroid.CrossingReport.unionSafe
+#print axioms LinearMatroid.CrossingReport.unionComplete
+#print axioms LinearMatroid.CrossingReport.predict
+#print axioms LinearMatroid.CrossingReport.obstruction
+#print axioms LinearMatroid.CrossingReport.noEarly
+#print axioms LinearMatroid.CrossingReport.forced
+#print axioms LinearMatroid.CrossingReport.unionCount

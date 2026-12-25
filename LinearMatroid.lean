@@ -379,3 +379,4 @@ import LinearMatroid.TriggerSweep
 import LinearMatroid.IntervalClient
 import LinearMatroid.Deadline
 import LinearMatroid.WitnessClock
+import LinearMatroid.CrossingReport
