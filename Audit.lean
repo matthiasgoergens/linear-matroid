@@ -1821,3 +1821,11 @@ open LinearMatroid
 #print axioms CutOrder.fast_success
 #print axioms CutOrder.coin_tail
 #print axioms MatchingAdvice.cost
+#print axioms PriceChain.diagonal
+#print axioms PriceChain.parallel
+#print axioms PriceChain.distinct
+#print axioms PriceChain.pairs
+#print axioms PriceChain.separator
+#print axioms PriceChain.certified
+#print axioms PriceChain.extreme
+#print axioms PriceChain.bill

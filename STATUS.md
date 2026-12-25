@@ -1,5 +1,12 @@
 # Research status, 25 December 2026
 
+**[Excluding independent parallel pairs](PRICE_CHAIN.md).** For every
+fixed t, excluding the direct sum of t parallel pairs as a minor
+suffices for expected linear comparisons. More generally a menu of
+exp(O(n)) dual price vectors suffices for constant-error prediction.
+The algorithm builds a sorted chain and pays only for rank guesses
+on the labels it retains. The proof is partly formalised in Lean.
+
 **[General expected comparison bound](CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in
 O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses

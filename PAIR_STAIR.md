@@ -1,5 +1,8 @@
 # Two unavoidable minors in a long sequence of pairs
 
+**Update.** [Hidden prices](PRICE_CHAIN.md) give expected linear
+comparisons with just the Dₜ exclusion.
+
 Write Dₜ for the direct sum of t parallel pairs. Write Sₕ for the
 **staircase** on h ordered pairs, where the first i pairs have combined
 upper quota i. Dₜ lets each pair send at most one delegate. Sₕ lets
