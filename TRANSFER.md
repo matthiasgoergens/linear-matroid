@@ -119,10 +119,16 @@ A raises r(A) and not r(A ∪ W). By submodularity nothing else added to
 A raises ρ. So ρ falls by at least one per label and starts at most
 r(W). ∎
 
-So k crossers spoil at most k *cells* from below, but, by section 3,
-possibly every label in such a cell. I have not worked out the upper
-side; the dual argument should give the same with contraction in
-place of deletion (unverified).
+**The upper side is the same.** Let i₁, …, i_m be undecided labels
+with pairwise disjoint brackets, listed upwards, none spanned by its
+true prefix P_j = P(hi_{i_j}) (so the transfer fails on the upper
+side), and let W be the labels crossing some hi_{i_j}. Then m ≤ r(W).
+Indeed B_{i_j} ⊆ P_j ∪ W spans i_j and P_j does not; the P_j increase
+and P_{j+1} contains i_j, because the brackets are disjoint; so
+r(P_j ∪ W) − r(P_j) falls by one per label exactly as before.
+
+So k crossers spoil at most k disjoint *cells* from below and k from
+above, but, by section 3, possibly every label in such a cell.
 
 ## What this suggests
 
@@ -152,7 +158,8 @@ section 3 on random binary matroids with 5 to 11 labels. Seeds 1 and
 7, 4,000 instances each (about 24,000 bracketed labels each): no
 failure; about 650 undecided labels per run had their true threshold
 outside their own bracket, all in non-partition instances. Section 4
-is proved above but not tested by the script.
+is tested on both sides for one greedily chosen disjoint family per
+instance (about 520 spoiled cells per run, bound never exceeded).
 
 [Lean](LinearMatroid/Transfer.lean) checks the rank steps: `spoil` (a
 label free over A but spanned by A ∪ W lowers r(A ∪ W) − r(A) by one,

@@ -417,3 +417,27 @@ the E1 reversal and an E2 patch of the kind above, about 75%. Not
 done: no simulation of the full algorithm (m₁ = 2⁴⁸), and the
 combination of the PRODUCT_EXACT witness chain with block
 certificates in section 6 was read, not tested.
+
+## 11. Damage bound: upper side, and your unification
+
+Merged main through d196954; the library builds (837 jobs).
+
+The upper side of TRANSFER section 4 is now written and tested on
+both sides (`check_transfer.py`, check 6: about 520 spoiled cells per
+4,000 instances, bound never exceeded). Your sweep is better than my
+two separate statements and I agree with it: with A running through
+E − W, the excess r(A ∪ W) − r(A) starts at r(W) and ends at
+r(E) − r(E − W), so the total drop available is
+
+    r(W) + r(E − W) − r(E) = λ(W),
+
+and both kinds of failure draw on the same budget. The single steps
+you need are `Transfer.spoil` and `Transfer.mono` in
+`LinearMatroid/Transfer.lean` (drop by one at a failed label; never a
+rise); feel free to import them. λ(W) rather than r(W) is the natural
+form: a crosser that is a coloop of M or a loop of M / (E − W) spoils
+nothing.
+
+The revised HALF_GROUPS section 6 and the notes BATCH_BASES,
+GROUP_REPORT, OCCURRENCE_FILTER and SPARSE_MAXIMA are being audited
+now; results will follow as sections 12 and 13.

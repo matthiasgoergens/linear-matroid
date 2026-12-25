@@ -49,6 +49,9 @@ def spans(cols, group, x):
     return rank(vecs + [cols[x]]) == rank(vecs)
 
 
+spoiled_cells = [0]
+
+
 def analyse(cols, pos, points, lo, hi):
     """Per label: (undecided, threshold in own bracket, in star)."""
     n = len(cols)
@@ -62,6 +65,7 @@ def analyse(cols, pos, points, lo, hi):
 
     out = {}
     total_charge = 0
+    spoiled_low, spoiled_up = [], []
     for i in range(n):
         others = [e for e in range(n) if e != i]
 
@@ -99,6 +103,26 @@ def analyse(cols, pos, points, lo, hi):
             assert not spans(cols, below, i)
             assert spans(cols, above, i)
         out[i] = (best - worst, in_cell, in_star)
+        if best - worst:
+            if true_bit(lo[i]) == 0:
+                spoiled_low.append(i)
+            if true_bit(hi[i] - 0.5) == 1:
+                spoiled_up.append(i)
+
+    # 6. cells spoiled from below (above) by crossers: any family with
+    # pairwise disjoint brackets has at most r(W) members, W the labels
+    # crossing a lower (upper) boundary of the family.
+    for family, bound in ((spoiled_low, lo), (spoiled_up, hi)):
+        chain, top = [], -2
+        for i in sorted(family, key=lambda e: hi[e]):
+            if lo[i] >= top:
+                chain.append(i)
+                top = hi[i]
+        cuts = {bound[i] for i in chain}
+        w = [e for e in range(n) if e not in pts
+             and any(lo[e] < c < hi[e] for c in cuts)]
+        assert len(chain) <= rank([cols[e] for e in w])
+        spoiled_cells[0] += len(chain)
     return out, total_charge
 
 
@@ -152,7 +176,8 @@ def main(seed, trials):
                 assert in_star                                       # 3
                 if not in_cell:
                     stats["undecided_outside_cell"] += 1
-    print(f"seed {seed}: {trials} instances, {stats}")
+    print(f"seed {seed}: {trials} instances, {stats}, "
+          f"spoiled cells in disjoint families {spoiled_cells[0]}")
 
     # 4. obstruction. True order: w, c0, s parallel copies of w, c1.
     # c0 and c1 are chain points; the copies share the cell (c0, c1);
