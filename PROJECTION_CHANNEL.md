@@ -127,6 +127,9 @@ size is fixed. The priority laws need not model the real keys.
 
 ## Which cuts now force incompatible orders?
 
+[Predictable bits](PREDICTIVE_CUT.md) give a further test even when
+both marginal histograms and entropy densities are identical.
+
 On the [hard sequence](HARD_SPLITS.md) consider a fixed cut with
 either of these discrepancies of order Ω(n), where h=H(G)/n:
 

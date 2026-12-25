@@ -1966,3 +1966,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ContextTransfer.transfer
 #print axioms LinearMatroid.ProjectionChannel.diameter
 #print axioms LinearMatroid.ProjectionChannel.cut
+#print axioms LinearMatroid.PredictiveCut.transfer
+#print axioms LinearMatroid.PredictiveCut.movement
