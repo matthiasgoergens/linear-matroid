@@ -10,7 +10,9 @@ allow expensive structural searches and give no efficient total time guarantee.
 **[Pay for prediction splits](CHANNEL_RETENTION.md).** The ramp
 algorithm can retain Ω(T) labels in expectation when it predicts
 at a split of entropy T. Exact small solves reduce the cost outside
-the remaining split entropies to O(n log log log n).
+the remaining split entropies to O(n log log log n). The
+[spectral range test](CHANNEL_RANGE.md) shows that hardness at the
+full log-log scale requires energy spread over many spectral scales.
 
 **[Adaptive stopping paths](STOPPED_PATHS.md).** The square-root bound follows
 by using predictions at every level. Improving the local variance

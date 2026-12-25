@@ -10,6 +10,9 @@ labels now pay the entire information cost of the split at which we
 make the prediction. We also reduce the cost of the local solves
 and terminal intervals by applying the general theorem on small minors.
 
+[A narrower spectral test](CHANNEL_RANGE.md) bounds the remaining
+entropy using the spread of the conditional spectral energy.
+
 ## 1. How long does a bit stay uncertain?
 
 Use the [Gaussian prefix channel](CHANNEL_SPLIT.md#1-a-time-interval-with-enough-uncertainty).
