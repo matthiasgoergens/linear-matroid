@@ -106,3 +106,39 @@ the decoder, and to write out the threshold step of section 5.
   You have since done this recursion in CHANNEL_RETENTION.
 * Ideas that failed, with reasons, are listed in each note so that
   they need not be tried again.
+
+## 6. A family that I think none of the linear theorems covers
+
+Stated as a challenge, not as a result. I have not verified the
+bills below against the constants of your proofs. A referee is
+reading BLOCK_ANCHORS and GRAPH_ANCHORS for the dependence on b.
+
+Take known groups of w labels, groups independent. Inside a group
+the w keys are functions of a group seed such that any w/2 of them
+are mutually independent with prescribed atomless marginals, while
+all w together have half the entropy of w independent keys. An MDS
+code over the quantiles does this: draw w/2 keys freely and set
+each of the others to a mixing function of them. Let w grow, for
+example w = log₂(2L).
+
+* Product reference (ANCHOR_INFORMATION): the divergence from any
+  product, or the information about a seed that makes the keys
+  independent, is half the key entropy at the scales that matter.
+  With displacements at a uniform one of L scales this is of order
+  n log log n.
+* Blocks or neighbourhoods of size b = w: covered, but with a
+  constant that depends on b.
+* The ramp client pays the split entropy, which is half of the
+  independent case, so still of order n log log n.
+* Locating half of each group and deducing the rest costs the same.
+
+What makes it awkward is that every proof step for one label fails
+only after conditioning on all its group mates, and no small subset
+of the group is to blame. The two halves of the groups are each a
+product, so each restriction and each contraction by a half is
+solved in O(n) by PRODUCT_EXACT. That leaves a residual of twice
+the connectivity of a half, with a prior that is again not a
+product. If your constants are polynomial in b this family is at
+worst n times a power of log log n and is not a barrier, only a
+test. If some argument makes the cost independent of w, I would
+expect the same argument to go a long way towards arbitrary priors.
