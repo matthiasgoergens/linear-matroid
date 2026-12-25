@@ -1247,3 +1247,12 @@ open LinearMatroid
 #print axioms LinearMatroid.PairEnergy.overlap
 #print axioms LinearMatroid.PairEnergy.uniqueHit
 #print axioms LinearMatroid.PairEnergy.reuse
+#print axioms LinearMatroid.CrossRelease.eigen
+#print axioms LinearMatroid.CrossRelease.expand
+#print axioms LinearMatroid.CrossRelease.orthogonal
+#print axioms LinearMatroid.CrossRelease.binary
+#print axioms LinearMatroid.CrossRelease.positive
+#print axioms LinearMatroid.CrossRelease.biased
+#print axioms LinearMatroid.CrossRelease.mono
+#print axioms LinearMatroid.CrossRelease.intersect
+#print axioms LinearMatroid.CrossRelease.cube
