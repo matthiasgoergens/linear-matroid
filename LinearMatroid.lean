@@ -320,3 +320,5 @@ import LinearMatroid.GirthExpansion
 import LinearMatroid.HomeQuota
 import LinearMatroid.SplitBound
 import LinearMatroid.MaskSpan
+import LinearMatroid.PublicForest
+import LinearMatroid.PrefixForest

@@ -1763,3 +1763,5 @@ open LinearMatroid
 #print axioms MaskLength.strict
 #print axioms MaskSpan.short
 #print axioms MaskSpan.threshold
+#print axioms MaskSpan.record
+#print axioms MaskSpan.prefixRecord

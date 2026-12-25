@@ -66,8 +66,8 @@ increasing potential
 
     q(x) = n · (the H bits of R(x) read in base four) + position(x),
 
-with positions starting at zero. Take the lexicographically first
-minimum spanning forest F for costs q(y)−q(x), with public edge order.
+with positions starting at zero. Take the first minimum spanning forest F for costs q(y)−q(x) in a
+fixed public enumeration of edge lists of length at most n.
 
 Send G as a bit vector and degrees in F in unary with delimiters.
 This costs at most 4n bits including padding. The decoder takes the
@@ -279,13 +279,35 @@ and the tie rule, and the bound of 2^(4n+p) distinct transcripts
 given a p-bit payload that completes decoding. Its potentials can
 differ across transcripts. It is independent of the executable.
 
+[PrefixForest](LinearMatroid/PrefixForest.lean) proves
+`MaskSpan.prefixRecord`. Given the publicly determined bipartite
+exchange graph, equal-length words nondecreasing in base-four value
+along edges, and positions strictly increasing along edges, it
+produces a record for the 4n-bit code. At every depth any Boolean
+colouring constant along the surviving forest edges is constant
+along every surviving graph edge. Taking the colour to indicate
+membership in a component gives the connectivity claim.
+
+The proof uses cuts in place of paths. Each selected edge has a
+witness cut crossing only that edge, since deleting it would
+strictly reduce cost. If a colouring distinguishes the ends of a
+graph edge e but agrees across every forest edge no dearer than e,
+correct the remaining disagreements one at a time by XOR with
+their witness cuts. None of these cuts can separate e, since then
+e could replace the more expensive edge. The resulting colouring
+is constant on the forest and still separates e, contradicting
+spanning. See [MaskSpan](LinearMatroid/MaskSpan.lean).
+[MaskLength](LinearMatroid/MaskLength.lean) bounds the forest size
+by splitting at a witness cut. [PublicForest](LinearMatroid/PublicForest.lean)
+minimises the total gap, then the public list index among minimisers.
+
 [SplitPayload](LinearMatroid/SplitPayload.lean) proves
 `ForestCount.splitCount` with exponent 5n + nw for H < 2^w.
 It packs n split times and n root bits, propagating equality from
 the roots over surviving edges. `rootSlots` proves that the number
 of requested components fits the root budget given the per-level
 size bounds. Applying the count to the executable still needs the
-matroid-to-forest construction, a public layout covering all
+exchange graph and word hypotheses for each script, a public layout covering all
 requests, and the connection from layout bits to requests.
 
 [ComponentFold](LinearMatroid/ComponentFold.lean) and
