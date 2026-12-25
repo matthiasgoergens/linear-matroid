@@ -1,5 +1,8 @@
 # Research status, 25 December 2026
 
+**[Probing interface bits](TABLE_PROBES.md).** The dependence on interface
+width drops from exponential to logarithmic.
+
 **[Submodular tables on trees](TABLE_RANK.md).** Deterministic linear
 comparisons for bounded interfaces, including any fixed number of
 ordered heaps with adjacent transfers. A strictly submodular bias

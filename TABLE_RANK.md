@@ -1,5 +1,7 @@
 # Linear comparisons from a tree of submodular tables
 
+See [interface probes](TABLE_PROBES.md) for logarithmic dependence on width.
+
 The [two-heap proof](TWO_HEAPS.md) used three corner runs to compress
 a path. A different representation lets us handle **any fixed number
 of heaps**. It also applies directly to rank problems given by
@@ -156,7 +158,7 @@ As h is nonincreasing in the bits, the containment just proved
 makes this label a true winner.
 
 Earlier labels of the same type in that piece also win. Indeed
-greatest minimisers exist by closure under union and can only shrink
+greatest minimisers exist by closure under union and can only grow
 along the order. For an earlier optimum a and a later greatest
 optimum b, the same union inequality applies because the intervening
 increments sum to a nonincreasing function. Hence a ∪ b is also a

@@ -5,6 +5,8 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Growing interfaces](TABLE_PROBES.md)** — deterministic O(n log(k+2))
+  comparisons for tree tables with k bits per edge.
 * **[A fixed number of heaps](TABLE_RANK.md)** — a tree of submodular
   rank tables gives deterministic linear comparisons with a bounded
   number of auxiliary bits per edge.

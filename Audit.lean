@@ -1393,3 +1393,8 @@ open LinearMatroid
 #print axioms TableSampleRank.edge
 #print axioms TableSampleRank.right_cost
 #print axioms TableSampleRank.left_cost
+#print axioms TableProbes.grows
+#print axioms TableProbes.sandwich
+#print axioms TableProbes.safe
+#print axioms TableProbes.pay
+#print axioms TableProbes.reduce
