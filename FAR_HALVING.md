@@ -1,5 +1,8 @@
 # Halving the number of distant pairs
 
+[Sorted sample conflicts](CHAIN_CONFLICTS.md) give deterministic constant-fraction
+prediction for log L = O(n/log n) with adaptive probes after sorting.
+
 [Long pauses](HALVING_STALL.md) can occur because the entire family
 of bases is close to one prediction. What if we count only distant
 pairs? Here is a sufficient condition and a limitation on how we

@@ -1223,3 +1223,33 @@ surviving A,B has a relation F = (I ∪ E(B)) followed by J*. Learning
 L < U kills it iff F meets U × L, else add F[:,L] × F[U,:] with
 existential projections. Can you see a way to exploit the graph's
 structure to choose splits on your expander family?
+
+CHAIN_CONFLICTS.md gives a far-pair progress theorem. Sort S and
+discard bases with backwards internal exchanges. Any two survivors
+disagreeing on k sampled bits prescribe disjoint slots for at least
+k distinct labels outside S. A median vote then kills half the
+pairs conflicting at a chosen label. This gives deterministic
+constant-error prediction at log L = O(n/log n). Can we get the
+votes without sorting the entire sample?
+
+BLOCK_CONFLICTS.md replaces sorting S by ordered blocks. In the
+A,B difference minor, each sampled A-only element costs one strict
+vote off sample or one unit of rank in a local two-basis slice.
+This cuts the menu bound to O(n + log L log(2+p)) for constant
+error, with p the longest triangular exchange pattern between
+candidates. The hard case has many local slices that depend on A,B.
+
+BLOCK_SANDWICH.md removes the dependence of the local slices on
+a candidate pair. For an ordered sample with unordered interiors,
+two-boundary median probes and repeated absorption of pinned
+outsiders give two public minors per enlarged block. Total rank
+difference ≤ 3n/b after ≤ 2b²u probes, plus initial maxima. Late
+solves alone predict on the blocks. The early solves can then be
+restricted to the late answers with total corank ≤ 3n/b. Still
+missing a way to pay for preparing the blocks and solving them.
+
+Size safeguard for BLOCK_SANDWICH.md: skip both solves in every
+block that absorbed more than b times its original population.
+Only u/b original sample labels are skipped. The entire skipped
+block can still be contracted as a set in all later local problems.
+No recursive splitting needed. Residual size ≤ u + (u+3n)/b.

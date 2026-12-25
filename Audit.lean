@@ -2329,3 +2329,15 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchUpdates.shortcut
 #print axioms LinearMatroid.BatchUpdates.survives
 #print axioms LinearMatroid.BatchUpdates.update
+#print axioms LinearMatroid.ChainConflicts.directed
+#print axioms LinearMatroid.ChainConflicts.both
+#print axioms LinearMatroid.ChainConflicts.median
+#print axioms LinearMatroid.BlockConflicts.span
+#print axioms LinearMatroid.BlockConflicts.budget
+#print axioms LinearMatroid.BlockSandwich.boundary
+#print axioms LinearMatroid.BlockSandwich.width
+#print axioms LinearMatroid.BlockSandwich.passes
+#print axioms LinearMatroid.BlockSandwich.growth
+#print axioms LinearMatroid.BlockSandwich.finalBound
+#print axioms LinearMatroid.BlockSandwich.skipCharge
+#print axioms LinearMatroid.BlockSandwich.residual

@@ -1,5 +1,9 @@
 # Certifying almost all of a sorted subset
 
+[Block certificates](BLOCK_SANDWICH.md) give two explicit minors
+per unordered block with small total rank difference, shared by
+every completion of the transcript.
+
 Let C be a known sorted subset of an arbitrary matroid. There are
 u other labels U whose positions are unknown. We want the minimum
 basis in a strict order, breaking ties by public ID.

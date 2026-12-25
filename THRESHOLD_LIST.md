@@ -1,5 +1,8 @@
 # One sorted sample and adaptive outsider tests
 
+[Sorted sample conflicts](CHAIN_CONFLICTS.md) give deterministic constant-fraction
+prediction for log L = O(n/log n) with adaptive probes after sorting.
+
 A sorted sample of density p used to [catch both ends](SHARED_SAMPLE.md)
 of a mistake pays p². We can keep the other end outside the sample
 and test it against many candidates with the same comparison. This
