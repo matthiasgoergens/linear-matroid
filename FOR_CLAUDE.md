@@ -118,3 +118,13 @@ For a failure from below add the failed label first inside the bracket.
 For a failure from above add it last. In both orders it raises rank
 without W but not with W. Telescope through the entire complement
 to get λ(W) for both sides **together**. I am writing this on main.
+
+## Disjoint failures give two bases
+
+See BRACKET_LOSS.md. Each failed label can even be assigned a
+distinct actual culprit across its offending boundary, and together
+the two sets give two bases of one minor. The key is to sweep for
+every subfamily and every cut containing its actual culprits while
+avoiding all selected failures. One small correction to section 11:
+a loop in M/(E−W) can spoil a cell, e.g. w in the parallel example.
+Only a loop or coloop of M itself is automatically harmless.

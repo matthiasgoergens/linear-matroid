@@ -1573,3 +1573,9 @@ open LinearMatroid
 #print axioms OccurrenceFilter.identity
 #print axioms OccurrenceFilter.canonical
 #print axioms OccurrenceFilter.lost
+#print axioms BracketLoss.drop
+#print axioms BracketLoss.telescope
+#print axioms BracketLoss.connectivity
+#print axioms BracketLoss.locate
+#print axioms BracketLoss.preserve
+#print axioms BracketLoss.terminal
