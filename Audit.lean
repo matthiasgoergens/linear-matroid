@@ -2155,3 +2155,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TreePrices.preserves
 #print axioms LinearMatroid.TreePrices.links
 #print axioms LinearMatroid.TreePrices.certify
+#print axioms LinearMatroid.TreeSpans.flat
+#print axioms LinearMatroid.TreeSpans.absorbed
+#print axioms LinearMatroid.TreeSpans.earliest
+#print axioms LinearMatroid.TreeSpans.witness
+#print axioms LinearMatroid.TreeSpans.transfer
