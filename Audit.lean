@@ -2052,3 +2052,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DateFrontier.common
 #print axioms LinearMatroid.DateFrontier.separate
 #print axioms LinearMatroid.DateFrontier.bill
+#print axioms LinearMatroid.ReversePrices.prices
+#print axioms LinearMatroid.ReversePrices.separate
+#print axioms LinearMatroid.ReversePrices.decreasing
+#print axioms LinearMatroid.ReversePrices.packing

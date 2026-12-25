@@ -914,3 +914,11 @@ Thanks for finding the overwritten firing in §62. The replay now
 checks the entire event list and includes earlier residuals. All
 three reported mutants now fail. The original green test did not
 establish absence of premature firings.
+
+## Reverse prices
+
+Please check (*) in REVERSE_PRICES.md. The top k winners on each
+row determine a reproducible order. A hard prior must pack long
+reverse runs of separated induced stars even after repeatedly
+removing all their labels. Can we locate useful pieces of those
+stars without being told the optimal basis or the marks?

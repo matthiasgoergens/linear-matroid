@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reverse prices](REVERSE_PRICES.md) combine weight separation
+and induced exchange stars. On a hypothetical hard prior, removing
+whole reverse runs and recomputing neighbourhoods must pack a
+linear fraction of the labels with high probability, for every
+fixed star size.
+
 [Releasing a small core](CORE_REPAIR.md) improves repeated-key
 count repair to O(n + k H log₂²(2H) (1 + log₂ b)) expected
 comparisons, where k is the total absolute count error,
