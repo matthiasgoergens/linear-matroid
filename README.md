@@ -12,6 +12,11 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Predict almost the entire basis in one batch](PRODUCT_GRID.md)** —
+  independent nonidentical priorities with adversarial moves.
+* **[Deterministic MST without an approximate queue at runtime](MST_TABLES.md)** —
+  synthesise local searches by backward induction, then finish the
+  residual graph with two exact Prim passes.
 * **[Deterministic MST by pairing full arrays](MST_FLUSH.md)** —
   replace the soft heap in graph exploration and check the boundary
   once at the end. Includes a linear RAM time argument.

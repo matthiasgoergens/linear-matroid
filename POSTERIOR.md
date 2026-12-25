@@ -2,6 +2,8 @@
 
 **Update.** [Affine orders](AFFINE_ORDER.md) rule out all bounded-depth
 experiments as a universal way of establishing the conjecture.
+For [independent but nonidentical weights](PRODUCT_PIVOTS.md) even
+one comparison suffices for the local gain inequality.
 
 [Prediction and repair](PREDICT.md) suffice for exact optimisation.
 Here we reduce the required prediction to **any positive constant

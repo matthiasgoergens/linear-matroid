@@ -264,3 +264,5 @@ import LinearMatroid.SpectralDrift
 import LinearMatroid.RampBands
 import LinearMatroid.ChannelRetention
 import LinearMatroid.ChannelSpread
+import LinearMatroid.FrontierGame
+import LinearMatroid.ProductGrid
