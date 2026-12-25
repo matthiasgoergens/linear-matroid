@@ -1765,3 +1765,11 @@ open LinearMatroid
 #print axioms MaskSpan.threshold
 #print axioms MaskSpan.record
 #print axioms MaskSpan.prefixRecord
+#print axioms RootPacking.pack
+#print axioms EdgeTimes.times
+#print axioms PrefixClasses.encode
+#print axioms PrefixClasses.propagate
+#print axioms PrefixClasses.read
+#print axioms PrefixClasses.count
+#print axioms Runnable.scripts_count
+#print axioms Runnable.split_play_from_components

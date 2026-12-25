@@ -306,9 +306,28 @@ minimises the total gap, then the public list index among minimisers.
 It packs n split times and n root bits, propagating equality from
 the roots over surviving edges. `rootSlots` proves that the number
 of requested components fits the root budget given the per-level
-size bounds. Applying the count to the executable still needs the
-exchange graph and word hypotheses for each script, a public layout covering all
-requests, and the connection from layout bits to requests.
+size bounds. The bit flip rule is only used for d < H. Equal words have split
+time H and no differing bit at H.
+
+[PrefixClasses](LinearMatroid/PrefixClasses.lean) constructs the
+encoding directly. [EdgeTimes](LinearMatroid/EdgeTimes.lean) assigns
+the longest common prefix length to each forest edge.
+[RootPacking](LinearMatroid/RootPacking.lean) chooses at most n
+representatives across the H levels using just the recovered
+forest and times. At each depth these hit every class of size > H.
+Thus even if a path asks for only some of the available bits, every
+one it does ask for is determined. This avoids sending component
+identifiers or separately proving a public schedule.
+
+[ScriptCount](LinearMatroid/ScriptCount.lean) connects that encoding
+to actual decision trees. Two paths agreeing at the requests on
+the first path must coincide, by induction from the root.
+`Runnable.split_play_from_components` bounds twice the cost of the
+simulator by 15(5n+nk+|E|)+24 when H < 2^k. Its structural hypothesis
+requires one graph per basis and a realisation of each path by words
+and positions ordered along the graph edges. Each query must read
+its word in a prefix component of size > H. Establishing this
+hypothesis for the matroid client is the remaining counting step.
 
 [ComponentFold](LinearMatroid/ComponentFold.lean) and
 [ExchangeCuts](LinearMatroid/ExchangeCuts.lean) connect the actual
