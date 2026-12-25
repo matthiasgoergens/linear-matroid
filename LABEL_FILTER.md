@@ -1,5 +1,9 @@
 # A spanning forest with many copies of a weight
 
+**Update.** [Batched selection](BATCH_SELECTION.md) gives expected
+O(n log(2+r/n)) comparisons for partition matroids with repeated
+labels, even when the occurrence count is arbitrarily large.
+
 Let a multigraph on v vertices have n labels. Every edge carries
 one label, and the order of those n labels is hidden. Edges with
 the same label have the same weight. Use a public order of edge

@@ -1,5 +1,8 @@
 # Even set extrema need adaptive rounds to expose short proofs
 
+**Update.** [Unordered selections](SELECTION_BARRIER.md) obey the
+same round lower bounds when charged by total requested quota.
+
 Can we choose a linear dictionary of sets using only the unweighted
 matroid, learn their minima, and then expect many winners to have
 short certificates? **No, even if we include maxima and give the

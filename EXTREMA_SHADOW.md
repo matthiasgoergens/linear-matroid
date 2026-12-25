@@ -1,5 +1,9 @@
 # One fixed batch of set extrema can cost sorting
 
+**Update.** [Unordered selections](SELECTION_BARRIER.md) require
+quadratic total quota in one batch. Whether requesting them forces a
+sorting cost in comparisons remains a different question.
+
 Can we replace the sorting step in [threshold
 testing](THRESHOLD_LIST.md) by an arbitrarily large family of set
 maxima, all chosen in advance? Even sharing every comparison across

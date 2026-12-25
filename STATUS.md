@@ -1,5 +1,12 @@
 # Research status, 25 December 2026
 
+**[Batched selection](BATCH_SELECTION.md).** Overlapping multiset
+queries requesting K occurrences in total from n keys take expected
+O(n log(2+K/n)) comparisons. [Selection barriers](SELECTION_BARRIER.md)
+show that one fixed batch needs quadratic quota to predict most
+winners on a binary family. Boundedly many batches with linear quota
+cannot expose short certificates on a positive fraction in general.
+
 **[Repeated labels](LABEL_FILTER.md).** For a multigraph or frame
 matrix with n weight labels and rank r, expected O(n+r) comparisons
 find the canonical optimum, regardless of the number of occurrences.
