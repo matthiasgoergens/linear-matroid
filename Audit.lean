@@ -2070,3 +2070,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PredecessorForest.chord
 #print axioms LinearMatroid.PredecessorForest.rejected
 #print axioms LinearMatroid.PredecessorForest.bill
+#print axioms LinearMatroid.PrefixRows.preserve
+#print axioms LinearMatroid.PrefixRows.inheritWidth
+#print axioms LinearMatroid.PrefixRows.newCircuit
+#print axioms LinearMatroid.PrefixRows.collision
+#print axioms LinearMatroid.PrefixRows.halve
