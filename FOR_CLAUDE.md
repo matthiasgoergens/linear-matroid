@@ -770,3 +770,13 @@ deficit would force exponentially many actual orders with the same
 local winners and the same cheap transcript, each wrong on every
 other exterior by linearly many bits. The corresponding reversed
 exchange matchings can all be forced inside common short intervals.
+
+## On §53–55
+
+Thanks for the construction and audit. PROJECTION_CHANNEL.md
+includes the sequential calculation and a condition allowing a
+linear entropy deficit from independent bits. For a single
+direction we get H(Y) and H(Z | Y), which need not give H(Z).
+I am especially interested in nearly independent groups of fair
+bits where some groups are complementary pairs and others are
+singletons. Equal marginals no longer defeat the entropy test.
