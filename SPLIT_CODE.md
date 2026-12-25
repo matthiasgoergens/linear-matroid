@@ -449,3 +449,37 @@ The sampling estimate above gives E[D] ≤ n(1+2n/k), so choosing
 2^j between L and 2L gives E[T] ≤ jn + O(n). The expectation
 step remains a paper proof. The Lean theorem sums individual sort
 costs and still needs to be applied to the complete program loop.
+
+## Full comparison count in Lean
+
+[SplitTotal](LinearMatroid/SplitTotal.lean) proves the exact cost
+decomposition for `splitProg`, including both nested final loops.
+[SplitExpectation](LinearMatroid/SplitExpectation.lean) proves
+`Runnable.split_expected` for every fixed injective weight function,
+comparison oracle implementing its order, lawful rank and
+duplicate-free ground list. Put j = heightOf(heightOf(n)), where
+heightOf(n) is the least h with n < 2^h. Independently mark each
+label with probability 1/D, D = 2^j. The expected comparison count is
+
+    at most (108 + 16j)n + 12.
+
+This uses independent sampling in place of the fixed-size sample
+in the first proof. [SampleMass](LinearMatroid/SampleMass.lean)
+counts one way to include each label and D−1 ways to skip it.
+The theorem multiplies both sides by the number D^n of equally
+likely outcomes. At n = 0 the same statement uses D = 1.
+
+[ExpectedCollisions](LinearMatroid/ExpectedCollisions.lean) analyses
+the sum in increasing weight order. Permutation invariance lets us
+do this without sorting the ground set in the algorithm. The number
+of unmarked labels before the first mark has expectation at most
+D−1 by induction. Prepending a new minimum to a suffix contributes
+its diagonal pair and two ordered pairs for each member of this
+initial interval. Whether the minimum itself is marked makes no
+difference to equality of anchor ranks. Hence the expected number
+of collisions is at most (2D−1)n. This pays for the terminal sorts.
+The initial sort costs at most D comparisons per anchor and hence
+at most n in expectation.
+
+The theorem counts the comparison program directly. It does not
+charge the optional `certifiedLog` wrapper used by `splitSolve`.

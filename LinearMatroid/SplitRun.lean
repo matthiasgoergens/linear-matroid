@@ -13,9 +13,9 @@ only at small sizes.
 Correctness does not rest on any of that. The program is run through
 the certificate checker of `Certified.lean`, with witnesses read off
 the log of comparisons: `splitSolve_correct` holds whatever the
-program does. The simulator is the machine of `Discount.lean`, whose
-bound is proved there under its stated premises; no comparison bound
-is proved for the whole program.
+program does. The independent expected cost proof for splitProg,
+including sorting and excluding the external certificate wrapper,
+is in SplitExpectation.lean.
 -/
 namespace LinearMatroid.Runnable
 

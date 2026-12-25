@@ -326,3 +326,4 @@ import LinearMatroid.ScriptCount
 import LinearMatroid.ClientGeometry
 import LinearMatroid.MatroidGeometry
 import LinearMatroid.TerminalCost
+import LinearMatroid.SplitExpectation

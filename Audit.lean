@@ -1789,3 +1789,9 @@ open LinearMatroid
 #print axioms Runnable.ClientIndex.forced_compatible
 #print axioms Runnable.TerminalPartition.terminal_spec
 #print axioms Runnable.TerminalPartition.terminal_cost
+#print axioms SampleMass.perm
+#print axioms SampleMass.length
+#print axioms Runnable.TerminalPartition.expected_collisions
+#print axioms Runnable.TerminalPartition.total
+#print axioms Runnable.TerminalPartition.split_cost
+#print axioms Runnable.split_expected
