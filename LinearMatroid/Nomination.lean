@@ -132,3 +132,47 @@ theorem obstruction (a b c d ab ac ad bc bd cd : Nat)
     (upBD : bd ≤ b+1) (meetD : d+3 ≤ bd+ad)
     (disjoint : cd ≤ c+d) (spans : 3 ≤ cd) : False := by omega
 end LinearMatroid.Nomination
+
+namespace LinearMatroid.Nomination
+/-- If each outsider raises rank over the earlier global suspensions,
+it raises rank over its own row history. Lists put newest first. -/
+theorem flatGrowth {α : Type} (M : Rank α) (xs : List α)
+    (fresh : ∀ x t, (∃ a, xs = a ++ x::t) →
+      ∃ H, Sub (seen allItems t) H ∧ M.r H < M.r (add x H)) :
+    xs.length ≤ M.r (seen allItems xs) := by
+  induction xs with
+  | nil => simp
+  | cons x t ih =>
+    obtain ⟨H,sub,h⟩ := fresh x t ⟨[],rfl⟩
+    have u := Rank.smaller sub h
+    specialize ih (by
+      rintro y ys ⟨a,rfl⟩
+      exact fresh y ys ⟨x::a,rfl⟩)
+    have eq : seen allItems (x::t) = add x (seen allItems t) := by
+      funext z; simp [seen,allItems,add]
+    rw [eq,List.length_cons]
+    omega
+
+/-- An unsuccessful round passes enough slack for the next pilot.
+Here k is the NEXT denominator and the present one is 128*k*k. -/
+theorem flatStep (n h w next k : Nat) (pos : 1 ≤ k)
+    (small : 128*k*k*h ≤ n) (fail : 128*k*k*w ≤ n)
+    (growth : next ≤ h+w) :
+    64*k*k*next ≤ n ∧ k*next ≤ n := by
+  have u := Nat.mul_le_mul_left (64*k*k) growth
+  rw [Nat.mul_add] at u
+  have eq : 128*k*k = 2*(64*k*k) := by
+    rw [← Nat.mul_assoc,← Nat.mul_assoc]
+  rw [eq,Nat.mul_assoc 2] at small fail
+  have a : 64*k*k*next ≤ n := by omega
+  refine ⟨a, Nat.le_trans (Nat.mul_le_mul_right next ?_) a⟩
+  exact Nat.le_mul_of_pos_left k (by omega)
+
+/-- Common denominator units for expected sizes. Pilot and filtered
+suspensions cost at most w/8 each. -/
+theorem flatNet (n w pilot h s v residual : Nat)
+    (hp : 8*pilot ≤ w) (hh : 8*h ≤ w)
+    (sample : 2*s ≤ w+h) (filter : v ≤ 2*h)
+    (lift : residual + (w+h) ≤ n+v) :
+    16*(pilot+s+residual) + 3*w ≤ 16*n := by omega
+end LinearMatroid.Nomination

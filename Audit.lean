@@ -1283,3 +1283,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ActiveSpan.reports
 #print axioms LinearMatroid.ActiveSpan.chain
 #print axioms LinearMatroid.ActiveSpan.account
+#print axioms LinearMatroid.Nomination.flatGrowth
+#print axioms LinearMatroid.Nomination.flatStep
+#print axioms LinearMatroid.Nomination.flatNet

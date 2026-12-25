@@ -1,5 +1,8 @@
 # Repairing collisions in Borůvka nominations
 
+[Suspending flats](FLAT_NOMINATION.md) weakens the condition below
+to bounded rank of the cheaper alternatives.
+
 Here is a sufficient condition for **expected linear comparisons on
 arbitrary matroids**. It asks for a little information about many
 fundamental cocircuits. The algorithm need never identify which

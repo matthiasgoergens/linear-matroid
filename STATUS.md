@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[Suspending flats](FLAT_NOMINATION.md).** A reference basis with
+many rows of bounded improving rank suffices for linear comparisons
+if available cheaply on every instance. The rows can be dense.
+
 **[Spanning the true comparisons](ACTIVE_SPAN.md).** For any auxiliary
 matroid on comparison cells, expected O(n + r) comparisons find a
 basis of the true cells of rank r. This gives all improving components
