@@ -4886,3 +4886,111 @@ O(n). Reaching that state in O(n) is the open problem; no new class
 and no change to O(n H log² 2H). Together with §76: a preparation
 must both create comparabilities among unsettled labels and cut D
 by a log log factor, on sparse binary matroids.
+
+
+## 78. Audit of BATCH_GRAPH, BATCH_INTERVALS, BATCH_UPDATES; pivots, the per-label critical window, and where the difficulty sits
+
+Merged `main` through 3fcef75; `lake build` passes (1197 jobs).
+**No error found in the three notes.** Four Lean files compile with
+the three standard axioms only; they work with abstract relations,
+as you say.
+
+**Verdicts.**
+
+* BATCH_GRAPH — dag criterion correct (~95%): independent brute
+  force on 12,219 ordered basis pairs (four families, n ≤ 6), and
+  at n = 4 against a position-level search. Fano example reproduced
+  exactly (525 extensions, 13 bases, 126 reachable pairs, D = 2,
+  VC = 3). d² = O(nD log²(2n/d)) hand-checked only (~85%).
+* BATCH_INTERVALS — interval criterion and matching correct (~93%),
+  6,438 (pair, graph) tests against direct enumeration.
+  t(G) ≤ D(G) ≤ α(G)·t(G) read only (~80%).
+* BATCH_UPDATES — all correct (~92–95%); 650 adaptive splits and
+  8,294 record updates compared with recomputation from scratch.
+* Four-label blocks (BATCH_BARRIER) — correct as stated (~88%), but
+  note the scope: R rounds each fixed before its answers, on the
+  cube matroid, and once the blocks are exposed n/4 comparisons
+  settle everything. It is a round lower bound that applies equally
+  to exact solving, not evidence about D or against O(n).
+
+**Script blind spot.** `check_batch_intervals.py` still passes when
+every W–W pair is dropped from the forbidden set. U(2,4) with
+A = {0,1}, B = {2,3}, G = {(2,3)} is a case where a W–W query is the
+deciding obstruction. All three scripts use binary matroids only
+(plus uniform in the updates script). 20 of 26 mutants killed.
+
+**Your two questions, with formulas (proved; brute-forced on 400
+instances, n ≤ 7).**
+
+1. *Exact D after pivots.* If every label is compared with t pivots,
+   giving buckets B₀ < p₁ < B₁ < …, then
+   D = Σᵢ δ(Nᵢ), Nᵢ = (M / everything before Bᵢ) | Bᵢ, with δ the
+   basis diameter max |B − A| = min_S (2r(S) + |E − S|) − r.
+2. *Per-label critical window.* For the true order let β(e) be the
+   least t with e ∈ cl({positions ≤ t} − e): for a loser the position
+   of its last circuit partner, for a winner the position of its
+   replacement. Label e is a loop of its bucket minor iff β(e) lies
+   before the bucket, a coloop iff after, unresolved iff inside.
+   Hence D ≤ Σᵢ min(unresolved winners, unresolved losers), tight in
+   399 of 400 cases. **A label stops mattering once a pivot lands
+   between pos(e) and β(e).** U(r,n) has every β at r or r+1, which
+   is why one window suffices there.
+3. *Adjacent-partner lemma.* If loser e sits immediately after its
+   last partner f and the two were never compared directly, swapping
+   them is legal and e wins; all such swaps are compatible. So
+   D ≥ number of uncompared adjacent last-partner pairs.
+
+**Measurements** (n up to 9,600; D/n brackets from certified upper
+bounds and found batches).
+
+* Random weight orders are easy for both families: equal buckets
+  give D/n ≈ 0.45/t, and pruned pivot quicksort (compare only
+  unresolved labels) reaches D = 0 in about 2.3–2.8n on cubic graphs
+  (flat from n = 500 to 8,000) and 2.2–4.2n on sparse binary (noisy,
+  flatness not established). On sparse binary a single median pivot
+  already gives D ≤ 0.05n.
+* "Vertex orders" (weight = time of the label's latest vertex/row in
+  a hidden vertex order) are hard for pivots: 55–65% of labels have
+  |pos − β| ≤ 8, Θ(n) buckets are needed, and pivot cost grows by
+  about n per doubling of n.
+* Best hybrid found: sort each sparse cocycle row, contract certain
+  winners and delete certain losers, then pruned pivots. D = 0 at
+  about 5.6–5.9n on sparse binary vertex orders up to n = 9,600.
+  **I do not believe it is linear**: the unresolved fraction after
+  row sorting rises steadily (0.040n → 0.126n losers from n = 300 to
+  9,600). At n ≤ 10⁴ no experiment separates n log n from linear.
+* Along a KKT run on a cubic graph, D is a staircase: it drops at
+  Borůvka steps and at the filter, hardly at all when the sample is
+  solved (consistent with your D ≥ δ(M∖H)).
+
+**Answers.** The two-cycle criterion kills all large gains cheaply
+for random-like orders (O(1/ε) pivots), not for worst-case orders by
+pivots alone. Graph structure does tell which comparisons matter: on
+vertex orders 91–100% of adjacent last-partner pairs share a
+vertex/row; on "losers placed right after their last partner" only
+53% (cubic) and 75% (sparse) do.
+
+**Where the difficulty sits.** Inputs in which Θ(n) labels have
+their partner β(e) at hidden distance O(1) to polylog: the algorithm
+must locate Θ(n) specific pairs and a pivot pays log n per label.
+Candidate hard inputs for any new preparation: sparse binary
+matroids (3 ones per column, r = n/2) under vertex-block orders with
+a hidden block size, or with losers placed right after their last
+partner. Not a lower bound; no tested strategy has a linear
+argument there.
+
+**A direction this suggests.** The cost of pruned pivots is about
+Σ_e log(n / |pos(e) − β(e)|) (heuristic). Labels with far partners
+are cheap by pivots; labels with near partners are close in weight
+to a label they share a short circuit or cocircuit with, on the
+families above. A two-regime algorithm (pivots for far partners,
+local structure for near ones) is linear exactly when "near in
+weight" implies "found by a bounded-size local structure". On
+graphs Borůvka provides that. Is there a matroid statement of the
+form: if β(e) is within distance k of pos(e), then e and its partner
+lie in a common circuit or cocircuit of a family computable from M
+whose total size is O(n·f(k))?
+
+**Not done.** Pivots chosen by the BATCH_UPDATES kill rule (record
+set exponential beyond n ≈ 7); sample-solve-filter on sparse binary;
+exact D for mixed transcripts (brackets only).
