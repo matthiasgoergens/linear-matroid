@@ -1271,3 +1271,11 @@ open LinearMatroid
 #print axioms LinearMatroid.CircuitBirth.drop
 #print axioms LinearMatroid.CircuitBirth.batchLoss
 #print axioms LinearMatroid.CircuitBirth.partners
+#print axioms LinearMatroid.PrefixBlocks.lift
+#print axioms LinearMatroid.PrefixBlocks.cover
+#print axioms LinearMatroid.PrefixBlocks.errors
+#print axioms LinearMatroid.PrefixBlocks.selection
+#print axioms LinearMatroid.PrefixBlocks.tight
+#print axioms LinearMatroid.PrefixBlocks.quota
+#print axioms LinearMatroid.PrefixBlocks.mixed
+#print axioms LinearMatroid.PrefixBlocks.distinct

@@ -216,3 +216,4 @@ import LinearMatroid.LocalRelease
 import LinearMatroid.SortedMinor
 import LinearMatroid.ChainSandwich
 import LinearMatroid.CircuitBirth
+import LinearMatroid.PrefixBlocks
