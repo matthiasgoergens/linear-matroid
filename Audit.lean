@@ -2268,3 +2268,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainConflicts.directed
 #print axioms LinearMatroid.ChainConflicts.both
 #print axioms LinearMatroid.ChainConflicts.median
+#print axioms LinearMatroid.BlockConflicts.span
+#print axioms LinearMatroid.BlockConflicts.budget

@@ -428,3 +428,4 @@ import LinearMatroid.FanoBatch
 import LinearMatroid.BatchIntervals
 import LinearMatroid.BatchUpdates
 import LinearMatroid.ChainConflicts
+import LinearMatroid.BlockConflicts

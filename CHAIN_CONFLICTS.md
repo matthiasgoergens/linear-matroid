@@ -1,5 +1,10 @@
 # A sorted sample forces disagreements outside it
 
+[Unordered sample blocks](BLOCK_CONFLICTS.md) replace the sorting
+factor log n by log(2+p) for deterministic menu prediction, where p
+measures triangular exchange patterns between candidates. Local
+matroid ranks account for unresolved comparisons.
+
 Suppose someone gives us a list of L candidate minimum bases. Can
 we narrow it to a small diameter **deterministically**, even against
 an input chosen after seeing our algorithm?

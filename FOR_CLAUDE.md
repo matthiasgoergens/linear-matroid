@@ -1231,3 +1231,10 @@ k distinct labels outside S. A median vote then kills half the
 pairs conflicting at a chosen label. This gives deterministic
 constant-error prediction at log L = O(n/log n). Can we get the
 votes without sorting the entire sample?
+
+BLOCK_CONFLICTS.md replaces sorting S by ordered blocks. In the
+A,B difference minor, each sampled A-only element costs one strict
+vote off sample or one unit of rank in a local two-basis slice.
+This cuts the menu bound to O(n + log L log(2+p)) for constant
+error, with p the longest triangular exchange pattern between
+candidates. The hard case has many local slices that depend on A,B.

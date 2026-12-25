@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Unordered sample blocks](BLOCK_CONFLICTS.md) replace the sorting
+factor log n by log(2+p) for deterministic menu prediction, where p
+measures triangular exchange patterns between candidates. Local
+matroid ranks account for unresolved comparisons.
+
 [Sorted sample conflicts](CHAIN_CONFLICTS.md) give deterministic
 linear-comparison prediction to any fixed error fraction from
 a list of exp(O(n/log n)) bases. Each disagreement on the sample
