@@ -1,4 +1,5 @@
 import LinearMatroid.CutBound
+import LinearMatroid.CutWorld
 
 /-!
 The order facts of the cut-barrier family that the matroid side needs.
@@ -179,5 +180,32 @@ theorem pos_inj (hd : 0 < d) (hs : 0 < s) (ok : Ok d s z) (u v : Nat) (hu : u < 
       have eblk : blk = blk' := by rw [← k3, ← k3', ea, ek]
       subst eblk
       rw [block_inj ok hs blk hb i i' hi hi' eb]
+
+
+/-! ### The barrier, with nothing assumed about the matroid -/
+
+/-- The intact-location property holds for every valid input. -/
+theorem world_ok (hd : 0 < d) (hs : 0 < s) (ok : Ok d s z) {thr : Nat}
+    (small : thr < 5 * m d s) :
+    World (pub d s) (pos d s z) (W d s) thr (n d s) (E d s) (Sat d s) (Good d s z) :=
+  world hd hs (fun x xb y ye yb le => order hd hs ok x xb y ye yb le)
+    (fun x hx => (pos_coords hd hs ok x (List.mem_range.mp hx)).1) small
+
+/-- **The cut barrier.**  Take the nested matroid `HomeQuota.rank` on
+`n = 6 * N` labels, `N = 2 ^ d * s * d`, and the family `zs d s` of
+weight orders, all with the same public optimum.  Let a deterministic
+comparison algorithm with transcript `tr z` produce reports `g (tr z)`
+that solve the cut task with threshold `thr < 5 * d * s` on every
+input: every component larger than `thr` gets a nontrivial cut of its
+weight order, recursively.  If `d ≥ 576 * 2 ^ e`, then on at least half
+of the inputs the algorithm makes more than `e * N / 2 - 2`
+comparisons. -/
+theorem cut_barrier (hd : 0 < d) (hs : 0 < s) {thr : Nat} (small : thr < 5 * m d s)
+    (tr : List (List Nat) → List Bool) (g : List Bool → List (List Nat × List Nat))
+    (valid : ∀ z ∈ zs d s,
+      CutTask.Valid (pub d s).r (pos d s z) thr (g (tr z)) (E d s) ∧ Det (g (tr z)))
+    (e t : Nat) (he : 576 * 2 ^ e ≤ d) (ht : t + 2 ≤ e * (L d * s * d / 2)) :
+    2 * ((zs d s).filter (fun z => (tr z).length ≤ t)).length ≤ (zs d s).length :=
+  barrier_explicit hd hs (fun z ok => ⟨Good d s z, world_ok hd hs ok small⟩) tr g valid e t he ht
 
 end LinearMatroid.CutOrder

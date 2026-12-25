@@ -263,10 +263,10 @@ structure World (P : Pub) (pos : Nat → Nat) (W thr n : Nat) (E : List Nat)
   sat : ∀ {C comp lo hi}, Good C comp lo hi → ∀ a, lo ≤ a * W → a * W + W ≤ hi →
     ∀ t, Sat t a → lo ≤ pos t → pos t < hi → t ∈ comp
   left : ∀ {C comp lo hi}, Good C comp lo hi → ∀ early late p a c,
-    (early ++ late).Perm comp → (∀ x ∈ early, pos x < p) → (∀ x ∈ late, p ≤ pos x) →
+    lo < p → p < hi → (early ++ late).Perm comp → (∀ x ∈ early, pos x < p) → (∀ x ∈ late, p ≤ pos x) →
     lo ≤ a * W → a * W + W ≤ p → c ∈ components P.r C early → P.low a ∈ c → Good C c lo p
   right : ∀ {C comp lo hi}, Good C comp lo hi → ∀ early late p a c,
-    (early ++ late).Perm comp → (∀ x ∈ early, pos x < p) → (∀ x ∈ late, p ≤ pos x) →
+    lo < p → p < hi → (early ++ late).Perm comp → (∀ x ∈ early, pos x < p) → (∀ x ∈ late, p ≤ pos x) →
     p ≤ a * W → a * W + W ≤ hi → c ∈ components P.r (early ++ C) late → P.low a ∈ c →
     Good (early ++ C) c p hi
   root : ∀ c ∈ components P.r [] E, ∀ a, a * W + W ≤ n → P.low a ∈ c → Good [] c 0 n
@@ -384,7 +384,7 @@ theorem ext_hi (wd : World P pos W thr n E Sat Good) (det : Det reps) (a z s : N
         rw [follow_L fnd ha hs, track wd eb lb (by omega) (by omega)]
         obtain ⟨c, ce, cm, lc⟩ := child_spec P.r C early (P.low a) (ha _ (wd.lowIn a))
         rw [child_eq ce]
-        exact ih C c lo p loT (wd.left g early late p a c perm eb lb ia c1 cm lc) (d1 c cm)
+        exact ih C c lo p loT (wd.left g early late p a c lp ph perm eb lb ia c1 cm lc) (d1 c cm)
           ia c2 (by omega)
       · have hs : s ∉ early := fun m => by have := eb s m; omega
         rw [follow_Lstop fnd ha hs]
@@ -400,7 +400,7 @@ theorem ext_hi (wd : World P pos W thr n E Sat Good) (det : Det reps) (a z s : N
         obtain ⟨c, ce, cm, lc⟩ := child_spec P.r (early ++ C) late (P.low a) (ha _ (wd.lowIn a))
         rw [child_eq ce]
         exact ih (early ++ C) c p hi _
-          (wd.right g early late p a c perm eb lb c3 (by omega) cm lc) (d2 c cm) c3 qh hz
+          (wd.right g early late p a c lp ph perm eb lb c3 (by omega) cm lc) (d2 c cm) c3 qh hz
       · have na : ¬ ∀ u ∈ P.res a, u ∈ early := fun h => by
           have := eb _ (h _ (wd.highIn a))
           have := wd.highPos a
@@ -439,7 +439,7 @@ theorem ext_lo (wd : World P pos W thr n E Sat Good) (det : Det reps) (a z s : N
         obtain ⟨c, ce, cm, lc⟩ := child_spec P.r (early ++ C) late (P.low a) (ha _ (wd.lowIn a))
         rw [child_eq ce]
         exact ih (early ++ C) c p hi hiT
-          (wd.right g early late p a c perm eb lb c1 ib cm lc) (d2 c cm) (by omega) c2 ib
+          (wd.right g early late p a c lp ph perm eb lb c1 ib cm lc) (d2 c cm) (by omega) c2 ib
       · have hs : s ∉ late := fun m => by have := lb s m; omega
         rw [follow_Rstop fnd na ha hs]
     · by_cases c3 : a * W + W ≤ p
@@ -449,7 +449,7 @@ theorem ext_lo (wd : World P pos W thr n E Sat Good) (det : Det reps) (a z s : N
         rw [follow_L fnd ha hs]
         obtain ⟨c, ce, cm, lc⟩ := child_spec P.r C early (P.low a) (ha _ (wd.lowIn a))
         rw [child_eq ce]
-        exact ih C c lo p _ (wd.left g early late p a c perm eb lb (by omega) c3 cm lc) (d1 c cm)
+        exact ih C c lo p _ (wd.left g early late p a c lp ph perm eb lb (by omega) c3 cm lc) (d1 c cm)
           zl lq c3
       · have na : ¬ ∀ u ∈ P.res a, u ∈ early := fun h => by
           have := eb _ (h _ (wd.highIn a))
@@ -525,10 +525,10 @@ theorem pair (wd : World P pos W thr n E Sat Good) (det : Det reps) (x y s s' D 
       have hs' := (side perm eb lb s' sc').1 (by omega)
       rw [follow_L fnd hx hs, follow_L fnd hy hs']
       obtain ⟨c, ce, cm, lc⟩ := child_spec P.r C early (P.low x) (hx _ (wd.lowIn x))
-      have gc := wd.left g early late p x c perm eb lb ix (by omega) cm lc
+      have gc := wd.left g early late p x c lp ph perm eb lb ix (by omega) cm lc
       have ly : P.low y ∈ c := wd.whole gc y (by omega) c1 _ (wd.lowIn y)
       have ce' := find_agree _ _ (fun c => decide (P.low y ∈ c)) c ce (fun c' hc' q => by
-        have gy := wd.left g early late p y c' perm eb lb (by omega) c1 hc' (by simpa using q)
+        have gy := wd.left g early late p y c' lp ph perm eb lb (by omega) c1 hc' (by simpa using q)
         simpa using wd.whole gy x ix (by omega) _ (wd.lowIn x)) (by simpa using ly)
       rw [child_eq ce, child_eq ce']
       exact ih C c lo p _ _ _ _ gc (d1 c cm) ix c1 (shrinkE c cm)
@@ -550,10 +550,10 @@ theorem pair (wd : World P pos W thr n E Sat Good) (det : Det reps) (x y s s' D 
         have hs' := (side perm eb lb s' sc').2 (by omega)
         rw [follow_R fnd nx hx hs, follow_R fnd ny hy hs']
         obtain ⟨c, ce, cm, lc⟩ := child_spec P.r (early ++ C) late (P.low x) (hx _ (wd.lowIn x))
-        have gc := wd.right g early late p x c perm eb lb c2 (by omega) cm lc
+        have gc := wd.right g early late p x c lp ph perm eb lb c2 (by omega) cm lc
         have ly : P.low y ∈ c := wd.whole gc y (by omega) iy _ (wd.lowIn y)
         have ce' := find_agree _ _ (fun c => decide (P.low y ∈ c)) c ce (fun c' hc' q => by
-          have gy := wd.right g early late p y c' perm eb lb (by omega) iy hc' (by simpa using q)
+          have gy := wd.right g early late p y c' lp ph perm eb lb (by omega) iy hc' (by simpa using q)
           simpa using wd.whole gy x c2 (by omega) _ (wd.lowIn x)) (by simpa using ly)
         rw [child_eq ce, child_eq ce']
         exact ih (early ++ C) c p hi _ _ _ _ gc (d2 c cm) c2 iy (shrinkL c cm)
@@ -591,7 +591,7 @@ theorem pair (wd : World P pos W thr n E Sat Good) (det : Det reps) (x y s s' D 
             obtain ⟨c, ce, cm, lc⟩ := child_spec P.r C early (P.low x) (hx _ (wd.lowIn x))
             rw [child_eq ce]
             exact Or.inr (Or.inr (ext_hi wd det x y s sx xyW q1 fuel C c lo p loT
-              (wd.left g early late p x c perm eb lb ix xp cm lc) (d1 c cm) ix c4 (by omega)))
+              (wd.left g early late p x c lp ph perm eb lb ix xp cm lc) (d1 c cm) ix c4 (by omega)))
           · have hs : s ∉ early := fun m => by have := eb s m; omega
             rw [follow_Lstop fnd hx hs]
             refine Or.inl ?_
@@ -641,7 +641,7 @@ theorem pair (wd : World P pos W thr n E Sat Good) (det : Det reps) (x y s s' D 
               child_spec P.r (early ++ C) late (P.low y) (hy _ (wd.lowIn y))
             rw [child_eq ce]
             exact Or.inr (Or.inl (ext_lo wd det y x s' sy xyW q4 fuel (early ++ C) c p hi hiT'
-              (wd.right g early late p y c perm eb lb py iy cm lc) (d2 c cm) (by omega) c4 iy))
+              (wd.right g early late p y c lp ph perm eb lb py iy cm lc) (d2 c cm) (by omega) c4 iy))
           · have hs : s' ∉ late := fun m => by have := lb s' m; omega
             rw [follow_Rstop fnd ny hy hs]
             refine Or.inl ?_

@@ -72,7 +72,8 @@ def Layout.Covers (l : Layout n) (time : Fin n → Nat) :=
 structure Fits (l : Layout n) (s : Signal n H) : Prop where
   covers : l.Covers s.time
   roots : ∀ d i v, l.seed d i v → s.bit v d = s.root i
-  flips : ∀ d i u v, l.edge i u v → d ≤ s.time i →
+  depth : ∀ d x, l.ask d x → d < H
+  flips : ∀ d, d < H → ∀ i u v, l.edge i u v → d ≤ s.time i →
     (s.bit u d = s.bit v d ↔ d < s.time i)
 
 theorem agree {l : Layout n} {s t : Signal n H} (a : Fits l s) (b : Fits l t)
@@ -83,8 +84,8 @@ theorem agree {l : Layout n} {s t : Signal n H} (a : Fits l s) (b : Fits l t)
   · intro i v h
     rw [a.roots d i v h, b.roots d i v h, r]
   · intro i u v h keep eq
-    have ha := a.flips d i u v h keep
-    have hb := b.flips d i u v h (e ▸ keep)
+    have ha := a.flips d (a.depth d x q) i u v h keep
+    have hb := b.flips d (a.depth d x q) i u v h (e ▸ keep)
     rw [e, eq] at ha
     have same := ha.trans hb.symm
     revert same

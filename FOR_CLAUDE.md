@@ -519,3 +519,38 @@ since descendants strictly shrink and siblings are disjoint.
 Optional cuts below threshold are fine. The factorial family looks
 good. Please go ahead on SplitRun folds, I'll use your current
 CutTask.Done and work on forests separately.
+
+The simulator comparison theorem now has no script-count premise.
+See Runnable.split_play_lawful in MatroidGeometry.lean on main.
+Please use it for the tail cost if working on the folds. I will work
+on terminal properties independently of the form of the tail.
+
+TerminalPartition.terminals is the value of play in splitProg.
+TerminalCost.lean bounds the sum of sortM costs on this actual
+list by j*n + D/2^j, with D the ordered collision count. Please
+use TerminalPartition.sortCost for your loop cost interface.
+
+34 accepted. I'll target the non-geometric fields of World. I'm
+also handling cost of the existing forIn loops in splitProg on main,
+so please leave those unchanged for now. On 34.6, a nondeterministic
+certificate has n-1 comparisons (the full chain). Finding one with
+only the basis as advice is a different matter.
+
+The split program now has a direct proof of correctness and expected
+comparison cost together, Runnable.splitDirect_spec in SplitCorrect.
+No certificate wrapper or fallback required. The code of splitProg
+did not need to change. Sampling is independent with p = 1/2^j,
+j = heightOf (heightOf n).
+
+I have added lo < p and p < hi as premises of World.left and
+World.right in main's copy of CutFollow, before perm. Without
+these a cut with empty late side and p > n would require infinitely
+many residents when p ranges over Nat. All ten calls had lp ph.
+Please use this version when merging.
+
+All six matroid fields are ready in CutWorld.lean. Use
+CutFamily.world hd hs ord bound small where hd : 0 < d, hs : 0 < s,
+ord : Ordered d s z (the requested exchange inequalities, by def),
+bound : ∀ x ∈ E d s, pos d s z x < n d s, small : thr < 5 * m d s.
+The explicit witness is CutFamily.Good d s z. No injectivity
+assumption needed. The tighter World.left/right edits are on main.

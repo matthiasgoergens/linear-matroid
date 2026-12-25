@@ -341,3 +341,13 @@ import LinearMatroid.GirthExpansion
 import LinearMatroid.HomeQuota
 import LinearMatroid.SplitBound
 import LinearMatroid.MaskSpan
+import LinearMatroid.PublicForest
+import LinearMatroid.PrefixForest
+import LinearMatroid.ScriptCount
+import LinearMatroid.ClientGeometry
+import LinearMatroid.MatroidGeometry
+import LinearMatroid.TerminalCost
+import LinearMatroid.SplitExpectation
+import LinearMatroid.SplitCorrect
+import LinearMatroid.CutFamily
+import LinearMatroid.CutWorld

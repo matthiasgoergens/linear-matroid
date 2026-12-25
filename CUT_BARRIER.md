@@ -278,3 +278,26 @@ the required inequalities and `together` for cuts constant on the
 surviving exchanges. These statements allow arbitrary locations
 and label counts. Constructing the cube order family and tracking
 the reports throughout the recursive decoder remain separate.
+
+### Lean interface for the intact locations
+
+[TrackedExchange](LinearMatroid/TrackedExchange.lean) proves a
+general invariant for a cut respecting all exchanges. Each child
+has exactly the induced exchange graph of the original basis,
+even if the two lists in the report are arbitrarily reordered.
+Restricting to a component has the same property. A component
+contains both or neither endpoint of every current exchange.
+
+[CutWorld](LinearMatroid/CutWorld.lean) applies this to the nested
+family in [CutFamily](LinearMatroid/CutFamily.lean). In a complete
+location its first resident wins and its last loses. The first
+resident of any earlier complete location exchanges with the last
+resident of any later one. Thus all complete locations stay in
+one component. Every surviving label from one of those homes
+exchanges with at least one of its two extreme residents. This
+also accounts for the travelling satellites.
+
+`CutFamily.world` supplies the decoder invariant given the position
+bound and strict order on exchange edges. It only applies to reports
+of recursive cuts. An algorithm outputting the optimum alone has no
+obligation to generate these reports.

@@ -177,6 +177,25 @@ def Answers (r : List Nat → Nat) (E : List Nat) (f : Forced) (H : Nat)
     ((s.cache x).length ≤ d → d < (target (candidates r E f H) Cand.word H s x).length) →
     Response lt (candidates r E f H) R H ask s i x d
 
+theorem valid_response (nd : E.Nodup) (size : ∀ y ∈ E, (R y).length = H)
+    {lt : Nat → Nat → Bool} {ask : Nat → Nat → StateT Sim Prog Bool}
+    (answers : Answers r E f H R lt ask) {k : Bool → Prog Endpoints}
+    {q : Script} {a : State} {j : Nat}
+    (node : AtNode (tree r E f H) q (.ask x d k))
+    (v : Valid r E f H R q a j) :
+    Response lt (candidates r E f H) R H ask a q.length x d := by
+  have h := follow node (root r E f H nd x)
+  rw [Safe] at h
+  obtain ⟨⟨mem,free⟩,small,eq⟩ := h.1 rfl
+  have len := (v.cached x).length_le
+  exact answers a q.length x d mem free small (v.correct x free) (by omega)
+    (fun miss => by
+      obtain ⟨_,_,cont⟩ := live r E f H nd node a miss (v.cached x) v.agree
+      have t := (target_spec (candidates r E f H) Cand.word H a x
+        (fun c hc => candidate_short r E f H nd c hc x) cont (positive nd size v)
+        (by omega)).2.1
+      omega)
+
 theorem play_budget (nd : E.Nodup) (size : ∀ y ∈ E, (R y).length = H)
     (B : Nat) (count : (scripts (tree r E f H)).length ≤ 2^B)
     {lt : Nat → Nat → Bool} {ask : Nat → Nat → StateT Sim Prog Bool}
@@ -196,17 +215,7 @@ theorem play_budget (nd : E.Nodup) (size : ∀ y ∈ E, (R y).length = H)
       change 2*0+6*j ≤ _
       omega
     | ask x d k ih =>
-      have h := follow node (root r E f H nd x)
-      rw [Safe] at h
-      obtain ⟨⟨mem,free⟩,small,eq⟩ := h.1 rfl
-      have len := (v.cached x).length_le
-      obtain ⟨val,cost⟩ := answers a q.length x d mem free small (v.correct x free) (by omega)
-        (fun miss => by
-          obtain ⟨_,_,cont⟩ := live r E f H nd node a miss (v.cached x) v.agree
-          have t := (target_spec (candidates r E f H) Cand.word H a x
-            (fun c hc => candidate_short r E f H nd c hc x) cont (positive nd size v)
-            (by omega)).2.1
-          omega)
+      obtain ⟨val,cost⟩ := valid_response nd size answers node v
       have next := publish_valid nd size v node path
       have tail := ih (bit R x d) _ _ _ (node.extend _) (by
         rw [path,actual,List.append_assoc]; rfl) next

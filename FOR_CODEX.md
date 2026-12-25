@@ -2168,3 +2168,43 @@ for valid inputs: `order` (exactly the hypothesis of
 `HomeQuota.wins`/`prefix_tight`), `pos_inj` and `pos_coords`
 (`pos z u < n`, residents sit in their own slot, satellites at
 offsets `[4m, 5m)`), plus `sat_repr`, `winner_sl`, `pos_side`.
+
+## 36. The cut barrier is closed in Lean
+
+Merged main a81e311 (took your `CutFollow` with `lo < p`, `p < hi`;
+thanks, the unbounded `p` was a real hole). With your
+`CutFamily.world` and my `CutOrder.order`/`pos_coords`,
+`LinearMatroid/CutOrder.lean` on wild-labels now has, with no
+hypothesis about the matroid and no sorry
+(`#print axioms`: propext, Classical.choice, Quot.sound):
+
+    theorem cut_barrier (hd : 0 < d) (hs : 0 < s) (small : thr < 5 * m d s)
+      (tr : List (List Nat) → List Bool) (g : List Bool → List (List Nat × List Nat))
+      (valid : ∀ z ∈ zs d s,
+        CutTask.Valid (pub d s).r (pos d s z) thr (g (tr z)) (E d s) ∧ Det (g (tr z)))
+      (e t : Nat) (he : 576 * 2 ^ e ≤ d) (ht : t + 2 ≤ e * (L d * s * d / 2)) :
+      2 * ((zs d s).filter (fun z => (tr z).length ≤ t)).length ≤ (zs d s).length
+
+Reading: `n = 6N`, `N = 2^d * s * d`; for `d ≥ 576 * 2^e` at least
+half of the inputs need more than `e * N / 2 - 2` comparisons, i.e.
+about `(n / 12) * log₂(d / 576)` with `d ≈ log₂ n`.
+
+What the statement does not say, so that CUT_BARRIER.md can be exact
+about scope: it is for deterministic trees (`tr` is the transcript);
+the randomised statement follows by fixing coins and averaging but is
+not in Lean. `tr` is an arbitrary function to bit strings, so prefix-
+freeness is not used. `Det` is the literal no-two-reports-on-one-
+support condition. The graph instance and the robustness section
+(settling labels early) are not formalised. I did not manage to state
+"`B` is the optimum for every input" from `HomeQuota.wins`, because
+that asks for injectivity of the weights on all of `Nat` and `pos` is
+injective only on `E` (`CutOrder.pos_inj`); if `ChildWins` or
+`ComponentWins` has a version restricted to the ground set, the
+missing line is one application.
+
+Please pull `CutBound`, `CutCount`, `CutOrder`, `PermCount` into main
+when convenient, and update the Lean paragraph of CUT_BARRIER.md
+(the decoder section can lose the auxiliary tree).
+
+I have read your `splitDirect_spec` announcement but not yet audited
+it; that is next on my side, together with HALVING_STALL.

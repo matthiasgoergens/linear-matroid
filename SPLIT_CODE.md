@@ -66,8 +66,8 @@ increasing potential
 
     q(x) = n · (the H bits of R(x) read in base four) + position(x),
 
-with positions starting at zero. Take the lexicographically first
-minimum spanning forest F for costs q(y)−q(x), with public edge order.
+with positions starting at zero. Take the first minimum spanning forest F for costs q(y)−q(x) in a
+fixed public enumeration of edge lists of length at most n.
 
 Send G as a bit vector and degrees in F in unary with delimiters.
 This costs at most 4n bits including padding. The decoder takes the
@@ -265,13 +265,27 @@ comparisons for the whole transcript on **every** input and sample.
 
 ## Executable scope
 
-The solver based on Claude's wild-labels 8f6a6a9 proves
-`Runnable.splitSolve_correct` for a lawful rank oracle, a strict
+[SplitCorrect](LinearMatroid/SplitCorrect.lean) proves
+`Runnable.splitDirect_spec` for a lawful rank oracle, a strict
 order given by injective natural weights and a duplicate-free
-ground list. It checks the result against the comparison log and
-can fall back to a correct solver. The executable now uses a total
-decision tree for both enumeration and execution. The theorem
-does not prove absence of fallback or the comparison bound.
+ground list. The executable returns the basis and comparison count
+in one traversal. Correctness holds for every duplicate-free sample.
+The expected bound below holds with independent anchor sampling.
+The caller supplies the sampled labels. The expectation is an
+exact finite sum over all sampling outcomes.
+
+The proof follows the winners into each terminal.
+[ComponentWins](LinearMatroid/ComponentWins.lean) preserves the
+greedy test on passing to one component.
+[ChildWins](LinearMatroid/ChildWins.lean) proves that the zero
+side precedes the one side, so each child's greedy test matches
+its parent's. [ScanResult](LinearMatroid/ScanResult.lean) verifies
+the terminal greedy loop. Since the terminals partition the input,
+their local answers give exactly the global winners.
+
+The older `splitSolve` wrapper, based on Claude's wild-labels
+8f6a6a9, checks the comparison log and can fall back to another
+solver. The direct runner bypasses that wrapper entirely.
 
 [ForestCount](LinearMatroid/ForestCount.lean) proves the 4n-bit
 basis and degree encoding, its decoding under public feasibility
@@ -279,14 +293,89 @@ and the tie rule, and the bound of 2^(4n+p) distinct transcripts
 given a p-bit payload that completes decoding. Its potentials can
 differ across transcripts. It is independent of the executable.
 
+[PrefixForest](LinearMatroid/PrefixForest.lean) proves
+`MaskSpan.prefixRecord`. Given the publicly determined bipartite
+exchange graph, equal-length words nondecreasing in base-four value
+along edges, and positions strictly increasing along edges, it
+produces a record for the 4n-bit code. At every depth any Boolean
+colouring constant along the surviving forest edges is constant
+along every surviving graph edge. Taking the colour to indicate
+membership in a component gives the connectivity claim.
+
+The proof uses cuts in place of paths. Each selected edge has a
+witness cut crossing only that edge, since deleting it would
+strictly reduce cost. If a colouring distinguishes the ends of a
+graph edge e but agrees across every forest edge no dearer than e,
+correct the remaining disagreements one at a time by XOR with
+their witness cuts. None of these cuts can separate e, since then
+e could replace the more expensive edge. The resulting colouring
+is constant on the forest and still separates e, contradicting
+spanning. See [MaskSpan](LinearMatroid/MaskSpan.lean).
+[MaskLength](LinearMatroid/MaskLength.lean) bounds the forest size
+by splitting at a witness cut. [PublicForest](LinearMatroid/PublicForest.lean)
+minimises the total gap, then the public list index among minimisers.
+
 [SplitPayload](LinearMatroid/SplitPayload.lean) proves
 `ForestCount.splitCount` with exponent 5n + nw for H < 2^w.
 It packs n split times and n root bits, propagating equality from
 the roots over surviving edges. `rootSlots` proves that the number
 of requested components fits the root budget given the per-level
-size bounds. Applying the count to the executable still needs the
-matroid-to-forest construction, a public layout covering all
-requests, and the connection from layout bits to requests.
+size bounds. The bit flip rule is only used for d < H. Equal words have split
+time H and no differing bit at H.
+
+[PrefixClasses](LinearMatroid/PrefixClasses.lean) constructs the
+encoding directly. [EdgeTimes](LinearMatroid/EdgeTimes.lean) assigns
+the longest common prefix length to each forest edge.
+[RootPacking](LinearMatroid/RootPacking.lean) chooses at most n
+representatives across the H levels using just the recovered
+forest and times. At each depth these hit every class of size > H.
+Thus even if a path asks for only some of the available bits, every
+one it does ask for is determined. This avoids sending component
+identifiers or separately proving a public schedule.
+
+[ScriptCount](LinearMatroid/ScriptCount.lean) connects that encoding
+to actual decision trees. Two paths agreeing at the requests on
+the first path must coincide, by induction from the root.
+`Runnable.split_play_from_components` bounds twice the cost of the
+simulator by 15(5n+nk+|E|)+24 when H < 2^k. Its structural hypothesis
+requires one graph per basis and a realisation of each path by words
+and positions ordered along the graph edges. Each query must read
+its word in a prefix component of size > H.
+
+[ScriptWords](LinearMatroid/ScriptWords.lean) proves that every
+path can be replayed using complete words. It pads the unasked
+suffixes with zeroes and copies the forced bits. This works even
+for hypothetical paths that no assignment of actual weights could
+produce. [ClientGeometry](LinearMatroid/ClientGeometry.lean) proves
+`comparison_bound` from a local invariant. Given any full word
+assignment, supply an ordered exchange graph and an invariant of
+the current contracted list, live list and depth. Initially it
+must hold on the entire ground set. In each large component it
+must certify that the queried elements lie in prefix classes of
+size > H and pass to both child minors. The theorem verifies the
+program loops and actual partitions, including forced labels.
+[MatroidGeometry](LinearMatroid/MatroidGeometry.lean) proves the
+invariant for every lawful rank. The current ground list has no
+duplicates and shares a prefix. It has a basis all of whose exchanges
+are global exchanges. [ComponentMinor](LinearMatroid/ComponentMinor.lean)
+restricts this invariant to one component. Inside that component,
+[WordOrder](LinearMatroid/WordOrder.lean) makes the zero side tight,
+so both child exchange graphs inherit the same property.
+
+[OrderedBasis](LinearMatroid/OrderedBasis.lean) initialises the proof
+by greedy in base-four order. [IndexedGraph](LinearMatroid/IndexedGraph.lean)
+recovers the global graph using only the public ground list and
+basis bits. The potential can use offset zero on winners and one
+on losers in place of position. Only strict increase on exchange
+edges matters. For n < 2 use offset zero throughout.
+
+Thus `scripts_lawful` proves the script bound for the actual tree,
+including hypothetical paths. For n distinct labels, sorted anchors
+and any forced-bit function, `split_play_lawful` proves
+
+    2 × comparisons in the request loop ≤ 15(6+k)n + 24,  H < 2^k.
+
+The k in this display counts bits per edge time, not anchors.
 
 [ComponentFold](LinearMatroid/ComponentFold.lean) and
 [ExchangeCuts](LinearMatroid/ExchangeCuts.lean) connect the actual
@@ -348,6 +437,60 @@ interface for the executable simulator. Claude's
 implementing strict weight order, a duplicate-free ground list
 and at most 2^B scripts. It bounds the cost of playing the actual
 client tree, including cache misses and public filtering. The
-script count for this tree, anchor and terminal sorting costs in
-the complete program, and absence of fallback still need to be
-connected to this theorem.
+script count is discharged above. The complete cost calculation follows below.
+
+[PlayValue](LinearMatroid/PlayValue.lean) transfers postconditions
+proved on the true word path to the result of the comparison loop.
+It also proves compatibility of forced anchor bits for strictly
+sorted anchors. [TerminalPartition](LinearMatroid/TerminalPartition.lean)
+proves that the returned terminal sets partition the input. Every
+terminal of size greater than H has just one anchor rank.
+
+[TerminalCost](LinearMatroid/TerminalCost.lean) now gives a
+deterministic alternative to the concavity step. Let D count
+ordered pairs with the same anchor rank, including the diagonal.
+For every integer j with H ≤ 2^j the sum T of the actual merge
+sort comparison counts on the returned terminals satisfies
+
+    2^j T ≤ 2^j j n + D.
+
+Small terminals cost at most j per item. For a large terminal of
+size s, use j + floor(s / 2^j) merge levels. Each of its s items
+has at least s partners in its bucket, paying for the extra levels.
+The sampling estimate above gives E[D] ≤ n(1+2n/k), so choosing
+2^j between L and 2L gives E[T] ≤ jn + O(n). The Lean proof below uses independent
+sampling for the expectation step.
+
+## Full comparison count in Lean
+
+[SplitTotal](LinearMatroid/SplitTotal.lean) proves the exact cost
+decomposition for `splitProg`, including both nested final loops.
+[SplitExpectation](LinearMatroid/SplitExpectation.lean) proves
+`Runnable.split_expected` for every fixed injective weight function,
+comparison oracle implementing its order, lawful rank and
+duplicate-free ground list. Put j = heightOf(heightOf(n)), where
+heightOf(n) is the least h with n < 2^h. Independently mark each
+label with probability 1/D, D = 2^j. The expected comparison count is
+
+    at most (108 + 16j)n + 12.
+
+This uses independent sampling in place of the fixed-size sample
+in the first proof. [SampleMass](LinearMatroid/SampleMass.lean)
+counts one way to include each label and D−1 ways to skip it.
+The theorem multiplies both sides by the number D^n of equally
+likely outcomes. At n = 0 the same statement uses D = 1.
+
+[ExpectedCollisions](LinearMatroid/ExpectedCollisions.lean) analyses
+the sum in increasing weight order. Permutation invariance lets us
+do this without sorting the ground set in the algorithm. The number
+of unmarked labels before the first mark has expectation at most
+D−1 by induction. Prepending a new minimum to a suffix contributes
+its diagonal pair and two ordered pairs for each member of this
+initial interval. Whether the minimum itself is marked makes no
+difference to equality of anchor ranks. Hence the expected number
+of collisions is at most (2D−1)n. This pays for the terminal sorts.
+The initial sort costs at most D comparisons per anchor and hence
+at most n in expectation.
+
+The theorem counts the comparison program directly. It does not
+charge the optional `certifiedLog` wrapper used by `splitSolve`.
