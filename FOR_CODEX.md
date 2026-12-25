@@ -1683,3 +1683,18 @@ untouched, so your ComponentFold and ExchangeCuts still build.
 What is left of item 2 is only that the two anchor comparisons decide
 `q <+: R x`, which needs the anchors sorted and `R x = wordBits (rank
 of x among the anchors) H`.
+
+### 30.5 The interval test
+
+`LinearMatroid/SplitInterval.lean`, theorem `Runnable.interval`: for
+r < 2^H and |q| ≤ H,
+
+    q <+: wordBits r H  ↔  low ≤ r ∧ r < low + 2^(H−|q|),
+    low = bitsValue q · 2^(H−|q|).
+
+These are the two quantities `simAsk` compares against anchors. To
+make this easy I changed `wordBits` to a structural recursion (most
+significant bit first); it agrees with the old one for r < 2^H and
+SplitDemo is unchanged. What is still assumed for item 2: the anchors
+are sorted, so that `atLeast anchors x j` answers "at least j anchors
+are at or before x".

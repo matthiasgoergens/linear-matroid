@@ -173,8 +173,13 @@ structure Sim where
 
 def bitsValue (bits : List Bool) : Nat := bits.foldl (fun v b => 2 * v + (if b then 1 else 0)) 0
 
-def wordBits (value H : Nat) : List Bool :=
-  (List.range H).map (fun i => (value / 2 ^ (H - 1 - i)) % 2 == 1)
+/-- The `H` binary digits of `value`, most significant first
+(for `value < 2 ^ H`). -/
+def wordBits (value : Nat) : Nat → List Bool
+  | 0 => []
+  | H + 1 =>
+    if 2 ^ H ≤ value then true :: wordBits (value - 2 ^ H) H
+    else false :: wordBits value H
 
 /-- Is the rank of `x` among the anchors at least `j`? -/
 def atLeast (anchors : List Nat) (x j : Nat) : Prog Bool :=

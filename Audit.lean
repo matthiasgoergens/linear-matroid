@@ -1734,6 +1734,7 @@ open LinearMatroid
 #print axioms Discount.step_truth
 #print axioms Discount.discount
 #print axioms Discount.unit_bound
+#print axioms Runnable.interval
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count
