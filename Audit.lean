@@ -2066,3 +2066,10 @@ open LinearMatroid
 #print axioms LinearMatroid.LateFlood.spliceMass
 #print axioms LinearMatroid.LateFlood.manyPasses
 #print axioms LinearMatroid.LateFlood.transfer
+#print axioms LinearMatroid.TriggerSweep.quantile
+#print axioms LinearMatroid.TriggerSweep.skip
+#print axioms LinearMatroid.TriggerSweep.upperOnly
+#print axioms LinearMatroid.TriggerSweep.pretest
+#print axioms LinearMatroid.TriggerSweep.batch
+#print axioms LinearMatroid.TriggerSweep.jump
+#print axioms LinearMatroid.TriggerSweep.accuracy

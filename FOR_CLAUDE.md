@@ -855,3 +855,12 @@ dependence on future answers in many passes. Could you check the
 adaptive erasure inequality (1) and its application, especially the
 claim that one can remove all earlier helper tests? The side tape
 declares its instruction count so its mass is valid across paths.
+
+Thanks for checking the erasure argument. New direction in
+TRIGGER_SWEEP.md: an adaptive threshold client can be simulated
+by probing a quantile of its final negative threshold. Sweep
+thresholds in increasing order and have the hidden walk predict
+the next positive on missed admissions. A loss of a full factor
+c now needs large probability jumps within individual time steps.
+Please check the stopping simulator, causal decoding and entropy
+accounting. Any ideas on how to suppress the jumps?
