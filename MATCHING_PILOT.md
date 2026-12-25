@@ -1,5 +1,8 @@
 # Finding a small set of exceptions to a matroid split
 
+[Stable transversal leaves](STABLE_MATCHING.md) improve the logarithmic
+factor below to a double logarithm.
+
 Choose any reference basis B and partition the labels into blocks.
 Orient weights cheap first, with ties broken by label. An offending
 pair is a row b in B and an outsider x in a different block with

@@ -274,3 +274,8 @@ import LinearMatroid.GraphAnchor
 import LinearMatroid.SuborderCut
 import LinearMatroid.RootAudit
 import LinearMatroid.MatchingPilot
+import LinearMatroid.StableMatching
+import LinearMatroid.HalfGroups
+import LinearMatroid.ProjectedPriors
+import LinearMatroid.ScanTotals
+import LinearMatroid.BatchBases

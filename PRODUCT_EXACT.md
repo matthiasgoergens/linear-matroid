@@ -1,5 +1,8 @@
 # Exact matroid optimisation for independent nonidentical weights
 
+[Half-wise independent groups](HALF_GROUPS.md) allow unbounded group
+sizes with a universal linear comparison constant.
+
 **Update.** [Hidden mixtures](ANCHOR_INFORMATION.md) extend this result
 to KL divergence from arbitrary mixtures of independent key models,
 including a bound for adversarial moves.
