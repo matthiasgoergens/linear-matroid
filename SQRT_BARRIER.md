@@ -312,3 +312,15 @@ know whether that is possible. A proof that it is not would give
    A first test is a search over small binary matroids for a node
    with many balanced cuts of small positive connectivity whose two
    child minors again have such cuts.
+
+## Verification scope
+
+[Lean](LinearMatroid/SqrtBarrier.lean) checks the scalar steps only: the
+pivot gap in both cases and its median bound (section 2), the
+arithmetic and geometric mean step for the stall and the summed
+harvest inequality (section 1), the density shift (section 6), and
+the entropy against variance arithmetic of
+[DEVIATION_MASS.md](DEVIATION_MASS.md). Rational arithmetic, no axioms
+beyond the core ones. The module was built on its own. The slack
+identities, the exchangeable bound and everything marked sketch are
+written arguments.

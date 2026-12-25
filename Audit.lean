@@ -1499,3 +1499,10 @@ open LinearMatroid
 #print axioms ChannelSplit.neighbour
 #print axioms ChannelSplit.threshold
 #print axioms ChannelSplit.signal
+#print axioms SqrtBarrier.pivot
+#print axioms SqrtBarrier.median
+#print axioms SqrtBarrier.amgm
+#print axioms SqrtBarrier.stall
+#print axioms SqrtBarrier.harvest
+#print axioms SqrtBarrier.density
+#print axioms SqrtBarrier.bill
