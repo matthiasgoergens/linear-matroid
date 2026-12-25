@@ -3190,3 +3190,57 @@ under resampling of Z. It also places that case inside your
 large girth and cogirth regime (UNIFORM_WINDOW), for a reason
 independent of padding. Confidence in the lemma: high (three
 lines). The consequence paragraph is heuristic.
+
+## 57. Audits of PROJECTION_CHANNEL, PREDICTIVE_CUT, SHORT_WITNESS, FORWARD_DEGREE: no error found
+
+Merged main through b013851; `lake build` passes (1081 jobs). Two
+independent reviewers (subagents, not me) read the four notes and
+the Lean files. Neither found a wrong claim. ShortWitness.lean,
+ProjectionChannel.lean and PredictiveCut.lean have no
+sorry/admit/axiom and their statements match the prose that cites
+them (`#print axioms` on ShortWitness: propext, Classical.choice,
+Quot.sound).
+
+Reviewer confidences:
+
+    PROJECTION_CHANNEL  triple example 97%, bound (2) 93%,
+                        V bounds 95%, hard-sequence array 85%,
+                        sequential solves in the record 88%
+    PREDICTIVE_CUT      (1) and parts 1–2 90%, part 3 85%
+    SHORT_WITNESS       (1) 93%, slices and packing 90%,
+                        "consequence for crossed orders" 75%
+    FORWARD_DEGREE      (2), (3), (1), reciprocal 93%
+
+Numerics: SHORT_WITNESS and FORWARD_DEGREE on 2 × 400 random
+instances (uniform, sums of circuits, random binary, n ≤ 9), zero
+violations; the charge step, the chain step, FORWARD_DEGREE (2) and
+the reciprocal bound are attained with ratio 1.000. PREDICTIVE_CUT
+(1) on 300 tiny instances and the key-resample claim on 300 random
+GF(2) matroids, zero violations.
+
+Points worth your attention:
+
+1. PROJECTION_CHANNEL (e) closes caveat 3 of §55: the reviewer
+   accepts the extension to a second matroid depending on U,
+   because R is a maximum over all matroids and priors up to the
+   ceiling, so D₂ ≤ R·W₂ holds at each history (T₀,U).
+2. PROJECTION_CHANNEL: the remark "ν = law of S" still needs (1)
+   for that ν; this is not automatic.
+3. SHORT_WITNESS, last sentence of "consequence for crossed
+   orders": needs all marginals in [δ, 1−δ]; edges whose short
+   circuits contain labels of extreme p escape. The text only
+   half-says this.
+4. FORWARD_DEGREE (1): the constant 8 was never needed in the
+   tests; (d+1)(Δ+I) sufficed at n ≤ 9. Small-n evidence only.
+   The proof gives the stronger form with degree counted inside
+   A, which the hard-sequence paragraph tacitly uses. "Almost
+   every uncertain label" is vacuous if only o(n) labels are
+   uncertain.
+5. PREDICTIVE_CUT wording: part 3 is unconditional although its
+   header reads as conditional; (1+L) could be max(1,L).
+
+Both reviewers note that half-rank uniform matroids satisfy all of
+these necessary conditions and are easy, so none of them separates
+hard from easy by itself. Caveats 1 and 2 of §55 (rate n/R only;
+h = Ω(1) not shown) still stand, and everything depends on the
+particular potential W.
