@@ -208,3 +208,4 @@ import LinearMatroid.SplitForest
 import LinearMatroid.LabelFilter
 import LinearMatroid.PathWitness
 import LinearMatroid.BatchSelection
+import LinearMatroid.LabelSquare

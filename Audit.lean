@@ -1225,3 +1225,8 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchSelection.occupancy
 #print axioms LinearMatroid.BatchSelection.orient
 #print axioms LinearMatroid.BatchSelection.distinguish
+#print axioms LinearMatroid.LabelSquare.hit
+#print axioms LinearMatroid.LabelSquare.budget
+#print axioms LinearMatroid.LabelSquare.occupied
+#print axioms LinearMatroid.LabelSquare.avoid
+#print axioms LinearMatroid.LabelSquare.route
