@@ -103,8 +103,8 @@ At depth d keep edges of length ≥ d. Within each queried component
 send the next bit of the smallest ID. Propagate it along the tree,
 flipping exactly on edges of length d. This recovers both sides
 and hence all subsequent calls. There are at most n/(H+1) queried
-components per depth, so n root bits suffice even counting unary
-cuts. Pad each field to its budget. This proves the claim.
+components per depth, so n root bits suffice even when every label in
+a component takes the same side. Pad each field to its budget. This proves the claim.
 
 ## Turning the count into comparisons
 
@@ -113,8 +113,20 @@ successive bits of the labels' words. Keep one unit of weight per
 distinct feasible transcript. For example, enumerate hypothetical
 orders consistent with the sorted anchors, run the client on each,
 and deduplicate. Alternatively decode B-bit strings and replay the
-client, discarding malformed traces. Feasibility of prefix bounds
-just requires consistency of order inequalities with the anchors.
+client. Keep only exact replays which consume the entire trace
+and terminate, and deduplicate. One can test feasibility by asking
+whether some hypothetical order with the public anchor order
+produces those prefixes.
+
+There is also a convenient relaxation used in
+[SplitRun](LinearMatroid/SplitRun.lean). Fix the anchor words and
+branch freely at every other request until the client stops.
+Even words encoding numbers above k are harmless for the count.
+Extend the stopped prefixes arbitrarily to H bits and order labels
+by those words with public tie breaking. This gives the ordered
+input for the forest proof, which only uses monotonicity of words,
+even if the words do not equal the actual anchor counts. The true
+trace remains among the candidates.
 Neither method consults any further actual weights.
 
 Cache a prefix per label, initially empty. Give the client only the
@@ -249,3 +261,14 @@ test in each search gives at most
     4(B+n log₂(H+1)) + 2n
 
 comparisons for the whole transcript on **every** input and sample.
+
+
+## Executable scope
+
+Claude's Lean implementation from wild-labels 8f6a6a9 proves
+`Runnable.splitSolve_correct` for a lawful rank oracle, a strict
+order given by injective natural weights and a duplicate-free
+ground list. It checks the result against the comparison log and
+can fall back to a correct solver. The replay enumerator is a
+`partial def`. The theorem does not prove termination of that
+enumerator, absence of fallback, or the comparison bound.
