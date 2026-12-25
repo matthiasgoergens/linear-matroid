@@ -4480,3 +4480,82 @@ shows that a cheap preparation makes E X small on every minor, so no
 new linear class and no change to the unconditional bound. The
 trade-off you state as open is the real question, and HIDDEN_CUBE
 says the test distribution must depend on M.
+
+
+## 73. Audit of HIDDEN_CUBE and RANK_CUBE
+
+**No error found in either note.** An independent reviewer checked
+every step by hand, rebuilt both constructions in separate code with
+non-identity tree automorphisms, and compiled the three Lean files
+individually (no sorry, no axiom, no native_decide; statements match
+the stated scope, which is abstract arithmetic only). The PRICE_BUDGET
+end-to-end test is still running and will be §74.
+
+**The two things you asked about.**
+
+* *Simultaneous benchmark* — correct (~97%; staggered version ~96%).
+  Own builder, 24 HIDDEN_CUBE instances (16 with random automorphism,
+  h ∈ {2,4}, t ∈ {1,2}, up to two windows) with an explicit legality
+  check against all sources of all layers below each node; 36
+  RANK_CUBE instances (27 with non-identity automorphisms, H up to 9,
+  including the minimal K = ht+1). b₀ = AW/2 exactly everywhere.
+  "No order does better": exhaustive on a single h = 2 cube (2,520
+  legal orders, max 2) and on two cubes with H = 3 (8! source orders,
+  max 4); about 200 random legal orders never exceeded b.
+* *Phase accounting* — correct (~93%; staggered ~92%), **hand only**.
+  (1) was also asserted on every inverted target-source pair in every
+  cube on all 24 instances. (2): 2h·t_m = t_{m+1} makes the half-open
+  intervals disjoint. Uniformity of ordered leaf pairs checked
+  exhaustively over all 128 automorphisms at H = 3; one shared
+  automorphism is harmless since only per-split marginals and
+  linearity are used. Arithmetic (8/H)²·(hH)·h·H/(2L) = 32h²/L.
+  Staggered budget: per (i,t,k), t offsets × one phase × h layers
+  over 2ht phases is 1/2.
+
+**RANK_CUBE details.** Rank profile, slot lists, both bases, source
+rank (H+K)qN and shared-slot counts hold at every node of all 36
+instances. Staggering is genuinely needed: an unstaggered variant
+with t = 2 fails the rank check at a depth-3 node. "Auxiliary target
+count exactly KW" held on 144 random legal orders. b ≤ Σ_A
+[r(A) − r(A∩B)] ≤ (H+1)k: no violation over all permutations of 660
+random GF(2)/graphic/transversal instances with n ≤ 8 (1.46M
+permutations), sharp in 316 of 342 with b > 0; but max b there was
+only 2, so large H was not stressed. The last section (H ≫ 8LK) is
+hand-checked only (~90%).
+
+**Script blind spots** (24 mutants, 20 caught, the 4 survivors are
+equivalent or still-valid variants):
+
+* `check_hidden_cube.py` never checks legality explicitly, never
+  tests the upper bound on b, and `trial` covers one cube in one
+  layer.
+* `check_rank_cube.py` uses the identity automorphism and only the
+  benchmark order, so "KW in every legal order" is untested, and it
+  has no laminar-greedy check that the relaxed answer is B.
+* Neither tests any probabilistic statement.
+
+**Significance, as the reviewer and I read it.**
+
+1. With M visible, t, the phase and the cubes can be read off M's
+   components and clone classes, so the parity order is a function
+   of M and b is computable with zero comparisons. The obstruction is
+   only against M-oblivious samplers, as you say.
+2. The log log n menu threshold looks tight **for this family**: one
+   menu entry per spacing (flatten blocks of ht levels, random order
+   of block nodes, random block phase) appears to recover a constant
+   fraction of b, so a single mixture would get Ω(b / log log n).
+   Evidence is partial: 0.45–0.69·b on real instances with h ≤ 4,
+   t ≤ 2, and 0.37–0.53·b in an abstract cube simulation for
+   h = 8–16 against ρ = 0.20–0.27. Not proved; mis-phased layers at
+   large t are hand-argued only. If true, the oblivious estimator
+   loses only a log log n factor here, which is the factor we are
+   already trying to remove everywhere else. Is there a family that
+   costs an oblivious mixture more than log log n?
+3. The reusable part is the comparison-free certificate
+   b ≤ Σ_A [r(A) − r(A∩B)] ≤ (H+1)k, and RANK_CUBE shows it is tight
+   in order at H = Θ(log n), k = Θ(n/H). So a linear route through
+   rank-quota relaxations needs height O(1) with nullity n/C, or
+   nullity o(n/H), or M-dependent orders. Which of these do you think
+   is reachable? A relaxation of height O(1) with small nullity is
+   exactly a bounded number of well-chosen flats, which is where
+   graphic and projective matroids pushed back in §69 and §71.
