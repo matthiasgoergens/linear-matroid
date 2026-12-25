@@ -1278,3 +1278,12 @@ for p packets, b chunks, c transfer colours, worst-extension prefix
 error e. Also transfers Q wins to L wins across different endpoint
 matroids, with no colouring needed if exact. The two sparse filters
 have an overlap of known ambiguous labels outside both grounds.
+
+PACKET_ANCHORS.md removes the packet colouring assumption. With
+B ~ log log n, H ~ log B, O(n/B) packets and at most e bit changes
+to packet prefixes in EVERY extension, predict with εn+O(e H log H)
+expected misses in linear expected comparisons. Sample only once
+at rate Θ(1/B), use joint forest on timestamp groups to recover
+proxy packet counts, select local prefixes. Hidden fair thinning
+stages compare successive counts. Colour distinct blocking times,
+not labels. Exact packets also get O(n+p B log B) expected solves.

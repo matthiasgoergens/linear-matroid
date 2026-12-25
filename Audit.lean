@@ -2301,3 +2301,11 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketSplice.guarded
 #print axioms LinearMatroid.PacketSplice.savings
 #print axioms LinearMatroid.PacketSplice.residual
+#print axioms LinearMatroid.PacketAnchors.orientation
+#print axioms LinearMatroid.PacketAnchors.source
+#print axioms LinearMatroid.PacketAnchors.witness
+#print axioms LinearMatroid.PacketAnchors.compatible
+#print axioms LinearMatroid.PacketAnchors.redMass
+#print axioms LinearMatroid.PacketAnchors.movement
+#print axioms LinearMatroid.PacketAnchors.path
+#print axioms LinearMatroid.PacketAnchors.cutError

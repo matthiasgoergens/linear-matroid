@@ -1,5 +1,9 @@
 # Witnessing several packet errors in the same order
 
+[Sampling packet anchors](PACKET_ANCHORS.md) removes the colour
+condition for prediction and replaces sorting the proxy keys by
+a submodular count query, also improving the expected exact bound.
+
 Take an arbitrary matroid M, a known partial order R of comparisons,
 and a partition of its n labels into p packets. We minimise in the
 unknown strict order, using a public tie break. For any linear
