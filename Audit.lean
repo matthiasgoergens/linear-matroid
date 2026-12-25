@@ -1529,3 +1529,6 @@ open LinearMatroid
 #print axioms FrontierGame.next
 #print axioms FrontierGame.safe
 #print axioms FrontierGame.dense
+#print axioms ProductGrid.alone
+#print axioms ProductGrid.unique
+#print axioms ProductGrid.rounding

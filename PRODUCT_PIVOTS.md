@@ -1,5 +1,7 @@
 # Independent weights give useful comparisons
 
+**Update.** [One fixed batch](PRODUCT_GRID.md) now predicts all but an arbitrarily small fraction of the bits, even with a small number of adversarial moves.
+
 Fix any matroid. Draw independent atomless weights W_i, with a
 possibly different known distribution for each label. Minimise and
 write Y_i for greedy membership. Set V = Σ Var(Y_i), n > 0.
