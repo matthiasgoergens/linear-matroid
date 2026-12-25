@@ -1,5 +1,11 @@
 # Live elements across a matroid cut
 
+**[Unordered batch insertion](CIRCUIT_BIRTH.md).** Given the optimum
+on U, one summary answers all keep, contract and delete choices on C.
+Its expected comparison cost is linear when components on C stay
+bounded along the actual U prefixes. [Arbitrary induced graphs](INDUCED_GRAPH.md)
+can arise among untouched labels even in planar graphic matroids.
+
 The [open-heap viewpoint](QUOTIENTS.md) gives a bottom-up algorithm
 for every matroid. It also singles out a choice that provably costs
 too much even in graphic matroids. These are mathematical arguments

@@ -1,5 +1,11 @@
 # Which pairs can still change the optimum?
 
+**[Unordered batch insertion](CIRCUIT_BIRTH.md).** Given the optimum
+on U, one summary answers all keep, contract and delete choices on C.
+Its expected comparison cost is linear when components on C stay
+bounded along the actual U prefixes. [Arbitrary induced graphs](INDUCED_GRAPH.md)
+can arise among untouched labels even in planar graphic matroids.
+
 [Standalone paper](paper/components.pdf) · [LaTeX source](paper/components.tex)
 
 Suppose we know a matroid M and some comparisons P, closed under

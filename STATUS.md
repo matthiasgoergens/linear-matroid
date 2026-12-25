@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Unordered batch insertion](CIRCUIT_BIRTH.md).** Given the optimum
+on U, one summary answers all keep, contract and delete choices on C.
+Its expected comparison cost is linear when components on C stay
+bounded along the actual U prefixes. [Arbitrary induced graphs](INDUCED_GRAPH.md)
+can arise among untouched labels even in planar graphic matroids.
+
 **[Certifying a sorted subset](CHAIN_SANDWICH.md).** With u unsorted
 labels, 3Du comparisons leave at most u/D known exceptions on the
 chain. One ordinary minor suffices. This improves the total size of
