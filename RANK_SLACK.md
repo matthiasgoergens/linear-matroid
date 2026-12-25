@@ -203,10 +203,12 @@ of any transcript extension therefore has expected size at most
 
 Expected tree volume is at most 8Kn. Use [fresh prediction and
 repair](PREDICT.md) with complementation for dual calls. This gives
-the claimed bound with constants depending on K. Alternatively,
-for arbitrary matroids the same prediction works whenever linear
-total tree volume covers all required exchanges individually by
-the local time test, apart from a small vertex cover of exceptions.
+the claimed bound with constants depending on K. For arbitrary matroids this last argument is conditional.
+The trees must be chosen before their searches, with any comparison
+preparation charged. A different cheap cover for each hidden order
+is insufficient. See the [peeling criterion](TREE_PEEL.md) and
+[Lean proof](LinearMatroid/TreePeel.lean) for serving requests
+from several orders on the same tree.
 
 ## A connected separation
 
@@ -228,7 +230,9 @@ that the example itself requires a new algorithm.
 [Lean](LinearMatroid/RankSlack.lean) checks the rank bill from the
 flat property of closure times, monotonicity within a colour and the
 large-pack role exclusion. The global search, packing and algorithm
-are written proofs. Run `python3 -B check_rank_slack.py` for 2,009
-binary instances checking the rank and sequence bounds. The test
+are written proofs. Run `python3 -B check_rank_slack.py` for 2,010
+binary instances checking the rank and sequence bounds. A second
+elimination checks the ranks on either side of each claimed first
+closure, and every support must reconstruct its column by XOR. The test
 includes parallel pairs attaining k+1 and does not run the exponential
 search.

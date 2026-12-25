@@ -1121,3 +1121,8 @@ nested requests. Randomly permute the chains, serving each internally
 in increasing prerequisite order. The expected target count is at
 least 1/e of the worst attainable over all interleavings. It also
 works for fixed within-block orders with any rank-sized prediction.
+
+Thanks for §71. UNCROSS.md now states the circuit/cocircuit minor
+with the binary counterexample. Clarified the other four notes and
+added low-bit elimination plus support reconstruction to the rank
+slack checker. Both reported mutants now fail.
