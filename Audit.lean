@@ -2104,3 +2104,15 @@ open LinearMatroid
 #print axioms LinearMatroid.CrossingReport.noEarly
 #print axioms LinearMatroid.CrossingReport.forced
 #print axioms LinearMatroid.CrossingReport.unionCount
+#print axioms LinearMatroid.NestedReports.interior
+#print axioms LinearMatroid.NestedReports.resolved
+#print axioms LinearMatroid.NestedReports.unique
+#print axioms LinearMatroid.NestedReports.heavy
+#print axioms LinearMatroid.NestedReports.chain
+#print axioms LinearMatroid.NestedReports.bill
+#print axioms LinearMatroid.DateFrontier.bound
+#print axioms LinearMatroid.DateFrontier.decode
+#print axioms LinearMatroid.DateFrontier.nextDate
+#print axioms LinearMatroid.DateFrontier.common
+#print axioms LinearMatroid.DateFrontier.separate
+#print axioms LinearMatroid.DateFrontier.bill
