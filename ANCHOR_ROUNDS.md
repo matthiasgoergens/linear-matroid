@@ -132,6 +132,44 @@ hypotheses. Hence |W| ≤ F. A cover from P works since Q has fewer
 extensions, so no new possible exchanges arise and no ranges grow.
 Summing by the triangle inequality through c proves the theorem.
 
+## Simultaneous control of all unions and intersections
+
+There is a second consequence independent of fractional exchange
+covers. Write R for winner count range over the **refined** order Q.
+For every finite family of sets Aᵢ,
+
+    R(⋃ Aᵢ) ≤ 4 H D Σᵢ R(Aᵢ),      R(⋂ Aᵢ) ≤ 4 H D Σᵢ R(Aᵢ),
+
+where D is the number of depth levels in the gap tree. One set of
+anchor comparisons works simultaneously for all choices of families
+and matroids on the labels. In particular, we may choose the sets
+after the comparisons. This replaces the possibly linear height loss
+in [combining crossing cuts](RANGE_UNION.md) by O(log³(2n)).
+The doubled cycle there concerns the original transcript and poses no
+obstruction to this refinement.
+
+Let T be the union. In a single batch every subset of moves is legal,
+so we can choose the order of the moves for the analysis. To bound
+an increase in the T count, first advance the members of A₁, then
+the as-yet unmoved members of A₂ and so on, finishing with all moves
+outside T. In step i nobody outside Aᵢ can gain. Therefore the
+increase in T is at most the increase in Aᵢ, itself at most R(Aᵢ).
+The final step can only decrease the count in T.
+
+To bound a decrease, advance the outside labels first. Every lost
+winner of T is lost in at least one Aᵢ, and none of those sets gains
+a winner during this step. The decrease is at most Σᵢ R(Aᵢ).
+Advancing the inside labels afterwards cannot decrease the T count,
+since the complement cannot gain and basis size is fixed. This gives
+the same absolute bound in both directions. The two paths for each
+order have at most HD batches each. Joining any two orders through
+the reference costs at most 4HD batches. Complementation gives the
+intersection inequality.
+
+[AnchorUnion.lean](LinearMatroid/AnchorUnion.lean) proves the absolute
+one-batch bound for lists of arbitrary length from the greedy rank
+interface and legality of all intermediate placements.
+
 ## Checks
 
 [AnchorRounds.lean](LinearMatroid/AnchorRounds.lean) proves legality

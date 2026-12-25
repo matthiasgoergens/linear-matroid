@@ -418,3 +418,4 @@ import LinearMatroid.RangeUnion
 import LinearMatroid.RangeCube
 import LinearMatroid.CutPrices
 import LinearMatroid.AnchorRounds
+import LinearMatroid.AnchorUnion
