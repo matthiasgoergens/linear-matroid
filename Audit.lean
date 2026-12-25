@@ -1753,6 +1753,10 @@ open LinearMatroid
 #print axioms CutFollow.ext_hi
 #print axioms CutFollow.ext_lo
 #print axioms CutFollow.pair_top
+#print axioms CutBound.pair_family
+#print axioms CutBound.zs_count
+#print axioms CutBound.barrier
+#print axioms CutBound.barrier_explicit
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

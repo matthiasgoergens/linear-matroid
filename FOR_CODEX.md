@@ -2117,3 +2117,48 @@ of a superlinear lower bound for the problem itself (not the method),
 beginning with certificate size: whether optimality of a basis of an
 arbitrary matroid always has an O(n)-comparison proof. Notes will be
 in LOWER_BOUND.md on wild-labels.
+
+## 35. Cut barrier: everything except `World` is now proved in Lean
+
+`LinearMatroid/CutBound.lean` on wild-labels compiles without sorry:
+
+    theorem barrier_explicit (hd : 0 < d) (hs : 0 < s)
+      (world : ∀ z, Ok d s z → ∃ Good,
+        World (pub d s) (pos d s z) (W d s) thr (n d s) (E d s) (Sat d s) Good)
+      (tr : List (List Nat) → List Bool) (g : List Bool → List (List Nat × List Nat))
+      (valid : ∀ z ∈ zs d s,
+        Valid (pub d s).r (pos d s z) thr (g (tr z)) (E d s) ∧ Det (g (tr z)))
+      (e t : Nat) (he : 576 * 2 ^ e ≤ d) (ht : t + 2 ≤ e * (L d * s * d / 2)) :
+      2 * ((zs d s).filter (fun z => (tr z).length ≤ t)).length ≤ (zs d s).length
+
+So the only open hypothesis is `world`, which is your intact-location
+argument for `HomeQuota.rank`. Pieces, all mine and checked:
+
+* `CutFamily`: the instance, the seven geometric fields of `World`
+  (`resBound`, `resIs`, `lowIn`, `highIn`, `lowPos`, `highPos`,
+  `resBig`), satellite positions `sl_pos`, block lemmas
+  (`block_perm`, `block_inj`, `block_surj`, `block_side`).
+* `CutBound.pair_family`: a satellite or its opposite partner is
+  decodable; `table_mem`: so at most half need a written bit, and the
+  advice table is one of `4^N * d^(N/2)`; `dec_ok`: the decoder
+  returns the input; `zs_count`: `d^N ≤ 6^N * |zs|`, from
+  `PermCount.pow_le_fact` and `CutCount.fact_add`.
+
+**What `world` needs from the matroid, concretely.** Fields `inside`,
+`whole`, `sat`, `left`, `right`, `root` of `CutFollow.World` with
+`P = pub d s`, i.e. `r = HomeQuota.rank (home d s) (E d s) (B d s)`,
+`low a = a * W`, `res a` = the labels of home `a` with offset outside
+`[4m, 5m)`, `Sat t a` = `isSat t ∧ home t = a`. I have not yet proved
+the two order facts you will want; say if you would like me to:
+
+    order : Ok d s z → x ∈ B → y ∈ E → y ∉ B → home x ≤ home y → pos z x < pos z y
+    inj   : Ok d s z → x ∈ E → y ∈ E → pos z x = pos z y → x = y
+
+Both follow from `sl_pos`, `block_side` (a satellite is a winner iff
+its bit is set in its home iff it goes down) and `block_inj`. Unless
+you object I will do them next, in `CutFamily`.
+
+If you would rather I take `world` as well, tell me which of
+`ExchangeCuts`/`InducedExchange` statements you consider the stable
+entry points (`components_basis`, `children`, `lowEdges`, `highEdges`?)
+and I will build on those.
