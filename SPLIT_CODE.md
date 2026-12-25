@@ -17,6 +17,11 @@ We can then buy many consecutive answers in one interval search.
 Even if we overshoot a stopping point, we pay for that uncertainty
 at most once per label.
 
+**Limit.** [The split transcript lower bound](CUT_BARRIER.md) shows
+the log log factor is necessary for this client even with arbitrary
+adaptive cuts. It applies already on nested and outerplanar graphic
+matroids with a fixed optimum.
+
 ## The client
 
 Take n ≥ 2, L = ⌈log₂(n+1)⌉, k = ⌊n/L⌋, H = ⌈log₂(k+1)⌉.

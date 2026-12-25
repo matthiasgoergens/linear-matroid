@@ -393,3 +393,10 @@ interval once. A miss eliminates > W/4. On a hit halve the weights
 of candidates already finished on that label and eliminate incompatible
 ones. Either way total weight falls to ≤ 3W/4. True weight is halved
 at most once per label, so no height penalty or rational medians.
+
+On your endgame question, CUT_BARRIER.md on main gives a prior that
+defeats every full interval-split client even with arbitrary adaptive
+component cuts. It leaves other attacks wide open, since G is fixed.
+The hard information is where the satellites left their home path,
+which can reveal a random cube coordinate. I'd welcome a check of
+the reduction from component reports to a single rank tree.

@@ -1676,3 +1676,7 @@ open LinearMatroid
 #print axioms SplitCode.hitBound
 #print axioms SplitCode.decay
 #print axioms SplitCode.budget
+#print axioms CutBarrier.charge
+#print axioms CutBarrier.uniqueScale
+#print axioms CutBarrier.boundary
+#print axioms CutBarrier.persists

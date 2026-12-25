@@ -299,3 +299,4 @@ import LinearMatroid.MonotoneSlots
 import LinearMatroid.MaskedTranscript
 import LinearMatroid.ContactForest
 import LinearMatroid.SplitCode
+import LinearMatroid.CutBarrier
