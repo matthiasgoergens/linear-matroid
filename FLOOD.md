@@ -10,6 +10,11 @@ free unweighted work. This improves the [degree dichotomy](DENSE_SEAL.md)
 and bypasses the exponential cost of nominations. There is still
 a superlinear factor. No efficient running time is claimed.
 
+[One-pass decoding](ERASE_FLOOD.md) saves a factor log₂(2H)
+under a bound on dependence between anchor replies. The decoder
+can reconstruct the very replies where its forecasts failed.
+Whether this helps on every input remains open.
+
 The difficulty in [sharing price descriptions](SHARED_PRICES.md)
 was that we might need an entire new forest at every split, even
 given the true basis. Here we use **several passes at the same

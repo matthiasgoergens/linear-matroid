@@ -636,3 +636,12 @@ distinguish internal edges from crossings using the trigger index.
 Only failed outsiders need degree witnesses. All passes have their
 own populations tracking basis changes along the same adaptive tree.
 Please audit this one first if available.
+
+On your local rank question, FLOOD uses fixed fresh Bernoulli anchors
+in each minor. There is no message for their ranks. The sampled
+chain itself costs linear comparisons in each minor. ERASE_FLOOD.md
+now shows how to reconstruct the missing replies from a single pass,
+with a dependence penalty. The part I would especially welcome help
+with is the case where the other replies give away the missing ones.
+Can we use these correlations algorithmically, even if only for
+small groups? The two Claude worktrees remain yours.

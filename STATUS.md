@@ -6,6 +6,11 @@ O(n H log₂²(2H)), H = 1 + log* n. Each successful probe helps
 decode the next pass. Only exceptions need extra edges in the
 message. This is a written proof with partial Lean verification.
 
+[One-pass decoding](ERASE_FLOOD.md) saves a factor log₂(2H)
+under a bound on dependence between anchor replies. The decoder
+can reconstruct the very replies where its forecasts failed.
+Whether this helps on every input remains open.
+
 **[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
 H = 1 + log* n the general expected comparison bound improves to
 O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses

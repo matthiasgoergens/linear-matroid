@@ -1904,3 +1904,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Flood.passBound
 #print axioms LinearMatroid.Flood.lastPass
 #print axioms LinearMatroid.Flood.finish
+#print axioms LinearMatroid.EraseFlood.replaceStamp
+#print axioms LinearMatroid.EraseFlood.recoverBin
+#print axioms LinearMatroid.EraseFlood.massGain
+#print axioms LinearMatroid.EraseFlood.abortCharge
