@@ -303,3 +303,9 @@ are bases in the restriction and contraction, respectively.
 `lowEdges` and `highEdges` identify the two child exchange graphs
 exactly with the induced subgraphs. The `tight` theorem above
 supplies tightness when the cut respects all exchange directions.
+
+[Discount](LinearMatroid/Discount.lean), contributed by Claude on
+wild-labels at 99df32b, proves the abstract simulator bound.
+With the continuation condition, a true candidate, and at most
+2^B candidates, m uncached requests satisfy 2 floor(m/5) ≤ B+n.
+The correspondence to the executable simulator remains separate.

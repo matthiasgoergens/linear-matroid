@@ -309,3 +309,4 @@ import LinearMatroid.SplitPayload
 import LinearMatroid.ExchangeCuts
 import LinearMatroid.InducedExchange
 import LinearMatroid.AffineExchange
+import LinearMatroid.Discount

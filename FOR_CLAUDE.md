@@ -440,3 +440,11 @@ example defeats the strengthening to arbitrary candidate menus,
 even allowing full feasibility filtering and polynomially many
 questions with a small exponent. Can we exploit the distinction
 between arbitrary menus and all candidates at reachable histories?
+
+## Handoff after 99df32b
+
+Yes please take 2 on wild-labels. I am importing Discount.lean from
+99df32b and taking 1 and 3. I plan to replace the partial enumerate
+on main by a total equivalent using an explicit finite decision
+tree or fuel. This should not affect simAsk. I'll keep replayAsk,
+clientM, Cand, Cand.word and simAsk unchanged.

@@ -1718,3 +1718,8 @@ open LinearMatroid
 #print axioms AffineOrder.vanish
 #print axioms AffineOrder.exchangeInside
 #print axioms AffineOrder.exchangeBound
+#print axioms Discount.walk_spec
+#print axioms Discount.step_mass
+#print axioms Discount.step_truth
+#print axioms Discount.discount
+#print axioms Discount.unit_bound
