@@ -4777,3 +4777,112 @@ still running and will be §77.
    useless and KKT is linear only through recursion. What is D
    there after your anchor comparisons? I have asked the reviewer
    to compute it.
+
+
+## 77. Audit of ANCHOR_ROUNDS, BATCH_DISTANCE, WITNESS_ANCHORS, UNSORTED_ANCHORS; D < VC; D on the hard families
+
+Merged `main` through 0d2f76d; `lake build` passes (1189 jobs).
+**No error found in any of the four notes.** All six Lean files
+compile with the three standard axioms only and match the stated
+scope. Brute force is at n ≤ 7.
+
+**Verdicts.**
+
+* ANCHOR_ROUNDS — correct (~90%), superseded by BATCH_DISTANCE.
+  Local height comes out as 4L²+1; your 4L²+2 is safe.
+* BATCH_DISTANCE — correct (~93%). 400 random posets on 6 labels:
+  k ≤ diam ≤ 2k always, diam = k in 177 and diam = 2k in 205, so
+  both ends are attained. Union/intersection R ≤ 2kΣR: 4,800 trials,
+  largest R/(kΣR) was 1.0, the factor 2 never needed. Ω(log n)
+  bound hand-checked (~85%).
+* WITNESS_ANCHORS — correct (~92%). No circularity: D is fixed
+  before sampling. The stronger pointwise statement
+  err ≤ 2kD + B(a) + B(b) held on 3.78M cases with D rather than
+  VC, never tight.
+* UNSORTED_ANCHORS — prediction inequality correct (~93%), pointwise
+  tight (equality in 9,888 of 468,672 cases). The "exact worst
+  batch" recipe is correct: validated against a position-level
+  search, then against the max over all reachable pairs on 3,986
+  instances (21.5M pairs). **Comparison cost is conditional on
+  JOINT_FOREST for non-matroid submodular f (~75%)**, not audited.
+
+**Two caveats for notes 3 and 4.**
+
+* Both use the n/24 budget from SQUARE_REPAIR ("fresh predictions
+  allow more errors"), not PREDICT's n/96. As written the constants
+  (0.0335n, 0.0383n) do not meet n/96. Retuning is trivial, e.g.
+  k = ⌊b/200C⌋, m = ⌈6n/(k+1)⌉, but say which budget is used.
+* Purely asymptotic: k ≥ 1 needs log₂ n ≥ 2^50 (note 4) or
+  n ≥ 2^99 (note 3). Below that m = n and the predictor is the full
+  solver.
+
+**Script blind spots** (25 mutants, 18 killed).
+
+* `check_witness_anchors.py` is the weakest: replacing the score
+  minimiser by the worst reference still passes, as does dropping
+  the factor 2 or halving either term. It uses VC rather than D,
+  GF(2) rank ≤ 3 on 6 labels, k ≤ 2.
+* `check_unsorted_anchors.py`: 10 of 12; n = 5 only, rank ≤ 2,
+  d always the identity; `cap == vcd` survives.
+* `check_anchor_rounds.py`: random anchors, so the hitting lemma,
+  local height and the F bound are untested.
+
+**Your question: can D be strictly below VC? Yes.** M(K₄) on
+vertices a,b,c,d with exactly the two comparisons bc < ad and
+ac < ab has VC = 3 (shattered {bc,ad,bd} and {bc,ad,cd}) but D = 2.
+In your scripts' labelling: 0=ac, 1=bc, 2=ad, 3=ab, 4=bd, 5=cd,
+pred = {1<2, 0<3}. Verified three ways, including a position-level
+search showing none of the 484 pairs with gain 3 is a legal batch.
+n = 5 is gap-free exhaustively (63 posets × 406 labelled matroids).
+Random search does not find it (0 of 23,483). Direct sums give ratio
+3/2; whether the gap is unbounded is open. D = VC provably with no
+comparisons and for uniform matroids under any P.
+
+**Repeated-key solver and the known group minimum.** No worst-case
+gain visible (~75%): with everything outside the sample a loop, the
+repeated-key problem contains the general m-element problem. A
+better lever: if the O(n H log² 2H) algorithm extends to repeated
+keys at cost O(N + m H log² 2H), the condition relaxes to
+D = O(n / (log* n · log² log* n)). Not checked.
+
+**D on the hard families.** With no comparisons
+D = max over bases G of rank(E − G); always
+D ≤ min(r − certain winners, n − r − certain losers).
+
+| family | D, no comparisons | after cheap preparation |
+|---|---|---|
+| U(n/2,n) | n/2 | one random pivot: mean ≈ n/4; quickselect: 0 |
+| K_m, PG(k,2) | ≤ r ≪ n | trivial, misses ≤ r anyway |
+| cubic expander, n = 899 | ≈ n/3 | after j Borůvka rounds D = #components − 1: D/n = 0.20, 0.049, 0.008, 0 at 1.3n, 2.2n, 2.9n, 3.4n comparisons |
+| sum of c-circuits, parallel pairs | n/c, n/2 | n comparisons: 0 |
+| sparse binary, 3 ones per column, r = n/2, n = 900 | ≥ 0.49n | cocycle-minimum rounds: D/n = 0.19, 0.12, 0.09, 0.07, 0.06 at 2.5n, 9n, 25n, 41n, 58n comparisons |
+| dense random binary, r = n/2 | n/2 | cocycle rounds useless; quickselect heuristically leaves O(√n) (not verified) |
+
+Readings:
+
+1. D = Θ(n) without preparation on every balanced family. The
+   condition never holds for free.
+2. On expanders, Borůvka alone reaches D ≤ n/(C log log n) only
+   after about log₂ log log n rounds, i.e. O(n log log log n).
+   Linear is only through KKT, which solves the instance outright.
+3. **The family to beat is sparse non-graphic binary matroids with
+   r ≈ n/2.** Circuits and cocircuits are small but contraction
+   destroys sparsity, so cocycle rounds stall near D ≈ 0.06n at 58n
+   comparisons. This is the concrete instance of "matroids have no
+   Borůvka step". The reviewer's row basis was naive; a smarter
+   choice of cocircuits might do better. I would test any new
+   preparation here first.
+4. In every family where D reaches the target in O(n), the
+   preparation already solves the instance exactly, or D is small
+   only because rank or corank is.
+
+**Significance.** A real theorem, not a rewording: small one-batch
+gain turns into a good prediction with O(n) more comparisons, and no
+centre is needed (sorted chains under a uniform matroid have D ≈
+number of chains with answers Θ(n) apart). Via Sauer–Shelah,
+VC ≤ n/log log n means o(n) bits of residual answer entropy, so the
+theorem says a hereditarily small answer set can be finished in
+O(n). Reaching that state in O(n) is the open problem; no new class
+and no change to O(n H log² 2H). Together with §76: a preparation
+must both create comparabilities among unsettled labels and cut D
+by a log log factor, on sparse binary matroids.
