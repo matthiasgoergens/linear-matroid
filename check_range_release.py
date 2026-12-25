@@ -1,7 +1,7 @@
 """Check interval releases, persistent floors, and the one-pack error charge.
 
 Slots are 0-based, and windows are half-open. This checks correctness by
-direct scans, without implementing the comparison-saving query tables.
+direct scans and checks short-band tables against those scans.
 """
 from collections import Counter, defaultdict
 from random import Random
@@ -82,6 +82,36 @@ def canonical(lo, hi):
         h += 1
 
 
+def band_minimum(lo, hi, raw, history, rep, width):
+    """Stress short height bands. Only compare ranks within each catalogue."""
+    height = len(rep)
+    best = len(rep[0])
+    for endpoint in {lo, hi-1}:
+        assigned = {(h, i) for h, i in raw
+                    if endpoint >> (h+1) == i >> 1}
+        above = -1
+        for a in reversed(range(0, height, width)):
+            b = min(height, a+width)
+            keys = {-1}
+            for h in range(a, b):
+                start = (endpoint >> (h+1)) << (h+1)
+                keys.update(rep[h][start:start+(2 << h)])
+            table = sorted(keys)
+            order = {k: j for j, k in enumerate(table)}
+            floor = 0
+            local = len(table)
+            for h in reversed(range(a, b)):
+                p = endpoint >> h
+                for i in (p, p ^ 1):
+                    if (h, i) in assigned:
+                        local = min(local, max(order[raw[h, i]], floor))
+                floor = max(floor, order[history[h, p]])
+            if local < len(table):
+                best = min(best, max(above, table[local]))
+            above = max(above, table[floor])
+    return best
+
+
 def check(cost, jobs, factor):
     jobs = sorted(jobs, key=lambda job: job[1])
     n = len(cost)
@@ -108,6 +138,8 @@ def check(cost, jobs, factor):
                     assert offers[x] >= peak[x]
         assert path.keys() == level.keys()
         emission, x = min((e, y) for y, e in offers.items())
+        assert emission == band_minimum(min(path), jobs[j][1], raw, history,
+                                        rep, 1 + j % 4)
         if min(raw.values()) < emission:
             stats['binding floors'] += 1
         # Store each nonempty block's own raw minimum before flooring.
@@ -152,6 +184,14 @@ def check(cost, jobs, factor):
 
 
 if __name__ == '__main__':
+    for m in range(1, 24):
+        windows = [(2*i+1, 6*m-i) for i in range(m)]
+        cost = list(range(2*m+1, 8*m+1))
+        for i, (lo, hi) in enumerate(windows):
+            cost[lo], cost[hi-1] = 2*i+1, 2*i+2
+        assert optimum(windows[::-1], cost) == {lo for lo, _ in windows}
+        rounded = [(lo+1, hi) for lo, hi in windows[::-1]]
+        assert optimum(rounded, cost) == {hi-1 for _, hi in windows}
     rng = Random(392058)
     counts = Counter()
     for _ in range(2000):

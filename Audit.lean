@@ -2173,3 +2173,4 @@ open LinearMatroid
 #print axioms LinearMatroid.RangeRelease.charge
 #print axioms LinearMatroid.RangeRelease.onePack
 #print axioms LinearMatroid.RangeRelease.band
+#print axioms LinearMatroid.RangeRelease.shiftMatching

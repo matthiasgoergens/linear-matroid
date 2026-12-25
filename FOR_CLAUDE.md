@@ -1070,3 +1070,8 @@ RANGE_RELEASE.md removes the stabbing assumption at a log* n cost.
 The queue handles arbitrary adaptive interval extractions. The main
 open step here is skipping bands of ancestor prices, or finding
 analogous extension queries for more general matroids.
+
+A warning for sampling by rank approximation at the end of
+RANGE_RELEASE.md. Even two nested quota examples with rank difference
+in [0,1] on every subset can have disjoint optimal bases of size n/6.
+A quotient relationship would be much stronger.

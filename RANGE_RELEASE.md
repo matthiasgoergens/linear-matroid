@@ -204,5 +204,39 @@ of a second straddling pack and the band clamp identity. The global
 count, queue construction, matching reduction and runtime analysis
 are written proofs. Run `python3 -B check_range_release.py` for
 2,000 seeded matching tests against an independent deletion oracle.
-The checker deliberately enlarges packs to exercise errors and scans
-offers directly, so it does not test the band cost.
+The checker deliberately enlarges packs to exercise errors and checks
+short-band catalogue answers against direct scans. It rebuilds tables
+for testing and does not measure the asymptotic cost.
+
+## Why not skip the low bands by rounding the query?
+
+Here is a trap even with length Ω(n) windows. Index slots from zero.
+For m jobs take 6m slots and in order i = 0,...,m−1 use closed windows
+
+    [2i+1, 6m−1−i].
+
+Give the left and right endpoints respective costs 2i+1 and 2i+2.
+All other slots cost more than 2m. The optimum uses all left endpoints,
+since each is its job's unique cheapest slot and these are distinct.
+
+Compute exact alternating reachability, then round the left end of the
+**query** up to an even position and take the actual minimum in the
+rounded range. This selects every right endpoint. Inductively all
+previous selections lie strictly to the right of the new window,
+so no reassignment enlarges it. Rounding hides precisely the cheapest
+slot. The prediction misses m winners, though each cut moved one slot.
+
+In fact even rounding the **job descriptions** and completely reoptimising
+fails. Each right endpoint becomes its job's unique cheapest slot.
+So the two optimal bases are disjoint although **on every subset of
+slots the two ranks differ by at most one**. To see this, take any
+matching in the original instance, drop the slot assigned to job zero
+if present, and move each other assignment from job i to job i−1.
+The rounded window of job i−1 contains the entire old window of job i.
+The reverse inequality follows by inclusion. Thus even uniform
+additive rank control from a Hall argument would be insufficient
+for membership prediction. This example also uses a chain of windows.
+
+The Lean theorem `shiftMatching` proves the matching transfer for
+arbitrary duplicate-free lists of slots. The checker verifies both
+optimal bases for m from 1 to 23.

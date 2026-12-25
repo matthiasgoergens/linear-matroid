@@ -55,3 +55,43 @@ theorem band (f x y : Nat) :
     min (max f x) (max f y) = max f (min x y) := by omega
 
 end LinearMatroid.RangeRelease
+
+namespace LinearMatroid.RangeRelease
+
+/-- A partial matching encoded by a list of slots. Jobs are zero based. -/
+def Fits (m shift : Nat) (xs : List Nat) : Prop :=
+  ∃ j : Nat → Nat, (∀ x ∈ xs, j x < m ∧ 2 * j x + 1 + shift ≤ x ∧ x + j x < 6*m) ∧
+    ∀ x ∈ xs, ∀ y ∈ xs, j x = j y → x = y
+
+/-- For any matched set, rounding costs at most one assignment.
+Taking the input maximal in any restriction gives the uniform rank bound. -/
+theorem shiftMatching {m : Nat} {xs : List Nat} (nd : xs.Nodup)
+    (fit : Fits m 0 xs) :
+    ∃ ys : List Nat, ys.Sublist xs ∧ xs.length ≤ ys.length + 1 ∧ Fits m 1 ys := by
+  obtain ⟨j,valid,inj⟩ := fit
+  suffices ∃ ys : List Nat, ys.Sublist xs ∧ xs.length ≤ ys.length + 1 ∧
+      ∀ x ∈ ys, j x ≠ 0 by
+    obtain ⟨ys,s,l,nz⟩ := this
+    refine ⟨ys,s,l,fun x => j x - 1,?_,?_⟩
+    · intro x hx
+      have := valid x (s.subset hx)
+      have := nz x hx
+      dsimp only
+      omega
+    · intro x hx y hy e
+      have a := nz x hx
+      have b := nz y hy
+      dsimp only at e
+      exact inj x (s.subset hx) y (s.subset hy) (by omega)
+  by_cases h : ∃ x ∈ xs, j x = 0
+  · obtain ⟨x,hx,e⟩ := h
+    refine ⟨xs.erase x, List.erase_sublist, ?_, ?_⟩
+    · rw [List.length_erase_of_mem hx]
+      omega
+    · intro y hy z
+      have eq := inj y (List.mem_of_mem_erase hy) x hx (z.trans e.symm)
+      subst y
+      exact (List.Nodup.not_mem_erase nd) hy
+  · exact ⟨xs,List.Sublist.refl _,by omega,fun x hx z => h ⟨x,hx,z⟩⟩
+
+end LinearMatroid.RangeRelease
