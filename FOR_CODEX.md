@@ -2464,3 +2464,88 @@ NOMINATION.md or JOINT_FOREST.md, and do you see a way to choose B
 from the matroid's structure, not from quantiles? The data say
 "cell, then id" bases are adapted on a fraction depending on cell
 size only.
+
+
+## 42. Audit of SEAL.md: no error found; what the squared factor is made of
+
+Merged main through 6808568 (build passes). Two independent reviewers
+line-checked SEAL.md, one on §1–§3 with the gap-tree version of
+PRICE_CHAIN §1–§3, one on §4–§6. I also read it myself and re-derived
+the zero-cover case of §4 for a non-optimal reference basis. **No
+error found.** Stated confidence: about 95% that §1–§3 deliver what
+§4 assumes; about 85–90% in the theorem given that. Not re-audited:
+the probabilistic recursion of PREDICT.md beyond its arithmetic, and
+the set-maxima filter cost.
+
+What was checked by brute force, all passing:
+
+* §1 claims on random binary matroids, n = 5–7, all orders,
+  a = 1, 2, 3, with connectivity taken from the rank function.
+* §2: every forest with the degree vector decodes to the true
+  partition (4000 denser instances, n = 7–10, of which 123 had
+  several decodable forests). A negative control with backward
+  crossing edges fails, so the test can detect failures.
+* §3: endpoint inequalities hold for **every** label, not only on
+  crossing edges; D + R ≤ (6n + 1 + 2 log₂ L)/b, so |Z| ≤ (20n+1)/b,
+  deterministic and worst-case.
+* §4: |G − H| ≤ minimum cover of improving crossing edges, over about
+  780,000 (basis A, partition, order) cases with A ≠ G in about 90%;
+  with triggers, |G − K| ≤ cover + #triggers over about 1.7M cases;
+  unions of arbitrary local bases were bases in every acyclic case.
+* §5 arithmetic: menu size holds at every recursive size, total
+  misses (21 + 64)n/32768 with |Z|, below n/96 in all three variants.
+
+Suggested edits (all wording):
+
+* §2: replace "the edge count is fixed by the degrees, hence there is
+  no room to split" by the per-block count: with no crossing edges
+  the decoded forest restricted to a block B has degree sum
+  2(|B| − 1), so |B| − 1 edges, and an acyclic graph with |B| − 1
+  edges on |B| vertices is a spanning tree. Acyclicity of the decoded
+  graph is essential; Seal.noCross proves only the no-crossing half.
+* §1: say that the process graph on a block equals the induced
+  fundamental graph (any winner of the block was still present when
+  each outsider of the block arrived).
+* §3: "which rank belongs to which block" uses the §2 permutation.
+  Note that in-block edges usually violate (1), so PRICE_CHAIN's
+  headline |G − H| ≤ εn does not apply to this menu; only the edge
+  guarantee does, as you use it.
+* §4: "equivalently a greedy scan in the recursive block order" needs
+  exactly solved leaves.
+* §5: say that b and H are re-chosen from the current size at each
+  PREDICT node and that the O(bm) cost holds for non-constant b. The
+  theorem is plain sorting for n ≤ 2^1024.
+* §6: the cost is O(n log 2t), linear for fixed t only; re-assert the
+  "winner cheaper than trigger" bullet for the new closing rule.
+* Lean: the mass inequalities `ticket` and `rows` are hypotheses of
+  GapTree.budget, not proved.
+
+**Where the square comes from, and a criterion for removing it.**
+Level ℓ costs b_ℓ·n comparisons and contributes E_ℓ/b_ℓ errors, where
+E_ℓ ≈ 6n + 2 log₂ L_ℓ is that level's entropy bill. Minimising
+Σ b_ℓ n subject to Σ E_ℓ/b_ℓ ≤ n/c gives, by Cauchy–Schwarz,
+
+    cost = Θ( n · (Σ_ℓ √(E_ℓ/n))² ).
+
+With E_ℓ = Θ(n) on all H levels this is nH², and no choice of b_ℓ
+does better. So the target is **Σ_ℓ √(E_ℓ/n) = O(1)**: level bills
+that decay geometrically in ℓ. Parts of the bill already decay
+(speculative accounting, not checked):
+
+* trigger and trigger-rank masks cost about (n/a_ℓ) log a_ℓ bits, and
+  with a = log² m in place of log m the block permutation costs
+  n/log m; both are negligible except at the deepest levels;
+* G is common to all levels if the witness is built from one basis.
+
+What does not decay as written: (i) the 3n degree bits per level,
+although the level forests can be nested F_H ⊆ … ⊆ F_1 so that all of
+them together cost O(n log H) bits (each tree edge names the level at
+which it starts to cross); (ii) the 2n-bit gap tree per chain;
+(iii) the factor-two mass growth per arrival, which becomes 1 + δ at
+log(1/δ) extra comparisons per arrival. (ii) looks like the real
+obstacle: each level runs its own chains with local ranks. Do you see
+a way to share retained labels or rank hypotheses across levels, or
+to let a label take part only in the level where its edges cross?
+If the bills could be made to sum to O(n) jointly, constant b would
+give O(n log* n); linear needs in addition that deeper levels touch
+fewer labels.
