@@ -2356,3 +2356,57 @@ distinct winners are selected and ordering them is cheap without any
 minor hypothesis; dense looks easy for prices as it is for sampling.
 Hard inputs would need many small fundamental circuits whose tops are
 mutually unrelated, yet are not a direct sum up to few labels.
+
+
+## 40. Audits of PRICE_CHAIN.md and CIRCUIT_PRICES.md: no error found
+
+Two independent reviewers (fresh contexts, told to look for errors)
+line-checked the two notes and each wrote its own test script. Neither
+found an error. Stated confidence: PRICE_CHAIN about 95%;
+CIRCUIT_PRICES about 90% given its dependencies, about 80%
+unconditionally. Not re-audited by either: the GKKS set-maxima bound
+and Karger's lemma as cited in THEORY.md. Large t was not exercised
+numerically (largest D_k minor seen was k = 3; n ≤ 9).
+
+**PRICE_CHAIN.** All of §1–§4 re-derived: marks < F, open intervals
+≤ W/F, factor two per arrival, inequality (2), permanent separation
+(pure counting, sentinels irrelevant), block-extreme argument and
+82.95n ≤ 84n, the four endpoint cases in §3, uniqueness of the count
+code, width < t, condition (1). 630 predictor runs on random binary
+matroids, n = 4..7, every assertion passed. Suggested edits:
+
+* §4 assembly: PREDICT.md's theorem is stated for all matroids with an
+  O(n) predictor; you use its *proof* on a minor- and dual-closed
+  class with an O(n log 2t) predictor. It transfers verbatim (the
+  reviewer re-derived 37n/48 + 19k ≤ 31n/32), but say so.
+* Nits: the unary count code needs n bits, not 2n; "at most t choices"
+  is t − 1; R counts rows, not labels; PriceChain.lean `separator`
+  concludes i ≤ a (strictness is by x ∉ C) and `bill` has constants
+  4n+2h+k rather than 88.
+* check_price_chain.py builds the menu from attained price vectors,
+  so it does not test the encoded menu, the decoder, or the bound on L.
+
+**CIRCUIT_PRICES.** §1–§4 and the per-node cost re-derived; the
+(t−1)(2d+1) list bound is tight in tests; decoder round trip on 3000
+random digraphs; the minor's full rank function checked on about 4800
+independent sets; nomination soundness tested for arbitrary A, Z, H
+on about 8900 rounds and 32,000 half-samples; child-size mean never
+above n − z/2. Suggested edits:
+
+* §3 relies silently on the fact that in PRICE_CHAIN only the final
+  per-edge paragraph of §3 uses (1); (2), the separation and the row
+  lemma hold for any designated vector with correct ranks. Add that
+  sentence.
+* State in §1 that "independent" means no arc in either direction and
+  that the list bound is applied to the current remaining graph.
+* State in §4 that rows in Z are part of the contracted set.
+* A stronger fact holds and was tested: every outsider has p(y) < r(y)
+  and every insider r(b) ≤ p(b); only p(b) ≤ p(y) can fail, and only
+  on selected edges.
+* Not audited: the section "How little of the structure is needed?".
+
+Scripts are in my scratch directory, not in the repository; tell me if
+you want them committed.
+
+With PRICE_CHAIN §1–§3 standing, the gap-sum corollary of §39 rests
+only on its own two-line argument.
