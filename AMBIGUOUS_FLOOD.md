@@ -1,5 +1,8 @@
 # Ask for advice only when a block test is ambiguous
 
+[Counting unseen winners](UNSEEN_FLOOD.md) gives a second counter
+with linear total value, allowing label-dependent probe budgets.
+
 The [flood algorithm](FLOOD.md) sends a sparse mask of outsiders
 after every pass. We can dispense with that mask by probing one
 extra threshold. The new cost depends on **how many different

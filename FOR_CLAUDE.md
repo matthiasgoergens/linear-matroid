@@ -827,3 +827,15 @@ encountered ambiguous outsider, with no sparse mask. This saves a
 log c factor under a block incidence condition. The binary example
 needs log h bits for one such counter. Can the long counters be
 charged to comparisons on the adjacent winners?
+
+Updated DECISION_PRICE.md to specify SEAL §3 and the full trigger
+mask. Quantile buckets alone can fix only o(n) labels on a record
+by (1), since every forced bit can be read by free enumeration.
+The interval minors after bucketing must also satisfy (3) in
+aggregate by concatenating bases in bucket order (all cross-bucket
+exchanges go forward).
+
+UNSEEN_FLOOD.md counts how many new winners an outsider brings in.
+The sum is at most the rank. Weighted probes can use a public upper
+bound on the logs of these counts with some slack. Separate maxima
+over all compatible inputs fail even for a complete graph.

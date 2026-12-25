@@ -1988,3 +1988,6 @@ open LinearMatroid
 #print axioms LinearMatroid.AmbiguousFlood.charge
 #print axioms LinearMatroid.AmbiguousFlood.readToken
 #print axioms LinearMatroid.AmbiguousFlood.accelerate
+#print axioms LinearMatroid.UnseenFlood.drops
+#print axioms LinearMatroid.UnseenFlood.uniqueTest
+#print axioms LinearMatroid.UnseenFlood.budget
