@@ -1,0 +1,151 @@
+"""Reference checks only. Scan run heads and use Kruskal for the exact subcalls."""
+from heapq import merge
+from random import Random
+
+class Runs:
+    def __init__(self, exact):
+        self.levels = []
+        self.exact = exact
+        self.birth = {}
+        self.out = []
+
+    def add(self, key):
+        self.birth[key] = len(self.out)
+        run = [(key, [key])]
+        i = 0
+        while True:
+            if len(self.levels) == i:
+                self.levels.append([])
+            level = self.levels[i]
+            level.append(run)
+            if len(level) < 4:
+                return
+            run = list(merge(*level, reverse=True))
+            level.clear()
+            i += 1
+            if i > self.exact:
+                paired = []
+                for j in range(0, len(run), 2):
+                    key1, group = run[j]
+                    if j+1 < len(run):
+                        group.extend(run[j+1][1])
+                    paired.append((key1, group))
+                run = paired
+
+    def pop(self):
+        run = min((r for level in self.levels for r in level if r),
+                  key=lambda r: r[-1][0], default=None)
+        if run is None:
+            return None
+        rep = run[-1][0]
+        x = run[-1][1].pop()
+        if not run[-1][1]:
+            run.pop()
+        self.out.append(rep)
+        del self.birth[x]
+        return x
+
+    def audit(self):
+        suffix = [-1]
+        for x in reversed(self.out):
+            suffix.append(max(x, suffix[-1]))
+        bad = {x for x, t in self.birth.items() if x < suffix[-1-t]}
+        assert 2 * 4**self.exact * len(bad) <= len(self.birth)+len(self.out)
+        return bad
+
+def forest(edges, ends, labels):
+    p = list(labels)
+    def root(v):
+        while p[v] != v:
+            v = p[v]
+        return v
+    answer = set()
+    for e in sorted(edges):
+        a, b = map(root, ends[e])
+        if a != b:
+            p[a] = b
+            answer.add(e)
+    return answer
+
+def check(n, ends, limit, exact):
+    adj = [[] for _ in range(n)]
+    for e, (a,b) in enumerate(ends):
+        adj[a].append(e)
+        adj[b].append(e)
+    labels = list(range(n))
+    dead = {v for v in labels if len(adj[v]) > limit}
+    exceptions, keep = set(), set()
+    for start in range(n):
+        if start in dead:
+            continue
+        q = Runs(exact)
+        live = {start}
+        inside = set()
+        v = start
+        target = start
+        while len(live) < limit:
+            for e in adj[v]:
+                a,b = ends[e]
+                if e not in exceptions and (a not in live or b not in live):
+                    q.add(e)
+            while True:
+                e = q.pop()
+                if e is None:
+                    break
+                a,b = ends[e]
+                v = a if b in live else b
+                if v not in live:
+                    break
+            if e is None:
+                break
+            if v in dead:
+                keep.add(e)
+                target = labels[v]
+                break
+            live.add(v)
+        for v in live:
+            for e in adj[v]:
+                a,b = ends[e]
+                if a in live and b in live:
+                    inside.add(e)
+        keep.update(forest(inside, ends, range(n)))
+        exceptions.update(q.audit() - inside)
+        dead.update(live)
+        for v in live:
+            labels[v] = target
+    edges = set(range(len(ends)))
+    candidate = keep | exceptions | forest(edges-exceptions, ends, labels)
+    assert forest(edges, ends, range(n)) <= candidate, (n,limit,exact,ends,labels,keep,exceptions,forest(edges,ends,range(n))-candidate)
+    return len(exceptions)
+
+if __name__ == '__main__':
+    # Terminal check needs the handle 10 even though the edge taken weighs 2.
+    q = Runs(0)
+    for x in [2, 10, 11, 12]:
+        q.add(x)
+    # The order within each pair is arbitrary. Choose the heavier first.
+    q.levels[1][0][-1][1].reverse()
+    assert q.pop() == 10
+    for x in [5, 13, 14, 15]:
+        q.add(x)
+    assert q.pop() == 2 and q.audit() == {5}
+    rng = Random(245)
+    total = 0
+    for i in range(3000):
+        n = rng.randrange(2, 100)
+        ends = [(rng.randrange(n),rng.randrange(n)) for _ in range(rng.randrange(1,5*n))]
+        ends = [(a,b) for a,b in ends if a != b]
+        total += check(n, ends, rng.randrange(2, n+1), i%3)
+    print('3000 graphs,', total, 'exceptions')
+    for i in range(500):
+        q = Runs(i%3)
+        keys = list(range(1024))
+        rng.shuffle(keys)
+        for x in keys:
+            q.add(x)
+            if rng.random() < .55:
+                q.pop()
+            if rng.randrange(64) == 0:
+                q.audit()
+        q.audit()
+    print('500 mixed run traces')

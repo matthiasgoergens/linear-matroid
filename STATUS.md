@@ -1,5 +1,9 @@
 # Research status, 25 December 2026
 
+**[MST with a terminal check](MST_RUNS.md).** Merge runs and audit
+the boundary once. Alternatively tabulate the bounded graph exploration
+game to execute without an approximate queue.
+
 **[Sampling hidden short explanations](HIDDEN_SAMPLE.md).** A positive
 fraction of outsiders with bounded hidden supports in a quotient of
 sufficiently small linear rank loss suffices, given a suitable basis.

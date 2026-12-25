@@ -1305,3 +1305,8 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenSample.omitted
 #print axioms LinearMatroid.HiddenSample.budget
 #print axioms LinearMatroid.HiddenSample.recurse
+#print axioms RunFrontier.charge
+#print axioms RunFrontier.unique
+#print axioms RunFrontier.combine
+#print axioms RunFrontier.path_step
+#print axioms RunFrontier.path_bound
