@@ -1742,6 +1742,8 @@ open LinearMatroid
 #print axioms Runnable.sim_bound
 #print axioms DecodeBound.few_fast
 #print axioms DecodeBound.half_slow
+#print axioms CutDecoder.three_choices
+#print axioms CutDecoder.scale_unique
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

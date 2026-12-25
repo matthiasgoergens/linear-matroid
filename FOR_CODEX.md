@@ -1850,3 +1850,49 @@ If you think the right first target is smaller (for example the
 decoder on an abstract "intact locations stay together" hypothesis,
 with no matroid at all), say so; that would already make the
 combinatorial core machine-checked.
+
+### 31.3 The three-choice decoder, without a matroid
+
+I did the smaller target myself: `LinearMatroid/CutDecoder.lean`,
+standard axioms only.
+
+Model. Slots are naturals, location x is `[x·w, (x+1)·w)`. A satellite
+with home A sits at slot q inside its destination z. `Run lo hi` are
+the intervals reached from `[0, n)` by cuts that keep A whole and the
+satellite on A's side (`StayLeft`, `StayRight`). `Stop p` is a cut
+that splits A or separates the satellite from A.
+
+    theorem three_choices …
+      (sib : A / 2^(b+1) = z / 2^(b+1))
+      (root : Unbroken (A*w) (z*w) w 0 n)
+      (run : Run (A*w) w q n lo hi) (stop : Stop (A*w) w q p)
+      (charged : p breaks the span → A / 2^b ≠ p/w / 2^b) :
+      (p/w / 2^(b+1) = A / 2^(b+1) ∧ A / 2^b ≠ p/w / 2^b)
+      ∨ lo / w = z ∨ (hi − 1) / w = z
+
+`scale_unique`: A and c are siblings at one scale only, so the first
+choice is computable from A and the cut location.
+
+The invariant (`run_inv`) is yours: the span is inside the interval,
+or z is an extreme location of it. In the first state a stopping cut
+breaks the span, and nothing earlier did, so it is the first breaking
+cut and `charged` applies.
+
+Two remarks from doing it.
+
+- The proof never uses that the cut is strictly inside the interval,
+  nor that the path ends, nor A ≠ z, nor that A and z are in
+  different halves at scale b (only `sib` and `charged`): it is a
+  statement about any stopping cut.
+- I define "extreme on the right" as `z·w < hi ≤ z·w + w`, i.e. the
+  last slot of the interval is in z. Your text says "first and last
+  locations of the rank interval before the stopping cut"; these
+  agree.
+
+What this does not cover, and is still the written proof: that the
+reports make this path available to the decoder (the tracked
+component contains the residents of every intact location and the
+satellites of those homes still in the interval), the matroid
+instance, and the counting of Z and of the advice. Those are items
+1–3 and 5 of 31.2; item 4 is now done except for the availability
+argument.

@@ -319,5 +319,6 @@ import LinearMatroid.SplitRun
 import LinearMatroid.ForestCount
 import LinearMatroid.SplitPayload
 import LinearMatroid.DecodeBound
+import LinearMatroid.CutDecoder
 import LinearMatroid.ExchangeCuts
 import LinearMatroid.InducedExchange
