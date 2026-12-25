@@ -1355,3 +1355,7 @@ open LinearMatroid
 #print axioms PacketTree.path
 #print axioms PacketTree.packet_size
 #print axioms PacketTree.combine
+#print axioms ScaleRepair.deletion
+#print axioms ScaleRepair.contraction
+#print axioms ScaleRepair.step
+#print axioms ScaleRepair.telescope

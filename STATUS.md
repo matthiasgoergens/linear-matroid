@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Repair at progressively finer accuracy](SCALE_REPAIR.md).** A
+root-only connectivity profile suffices for linear comparisons.
+This solves balanced trees of sublinear couplings on all orders,
+including the recursive shuffled packets with arbitrary interleaving.
+
 **[A limit of the hierarchy bill](PACKET_TREE.md).** Recursively
 shuffled connected packets force an unbounded factor even after
 optimising the hidden tree. Predicting the padding labels jointly

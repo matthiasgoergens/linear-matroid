@@ -1,5 +1,9 @@
 # A limit of arbitrary hidden hierarchies
 
+**Update.** [Multiscale repair](SCALE_REPAIR.md) solves the recursive
+packet construction in linear expected comparisons on every order,
+without a padding-order promise.
+
 The [hierarchy theorem](HIDDEN_HIERARCHY.md) can handle any fixed
 number of nested shuffles with a linear bill. Can the same bill
 suffice on all matroids if the tree, description and gap measures
