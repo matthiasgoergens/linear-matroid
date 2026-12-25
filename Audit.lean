@@ -1410,3 +1410,5 @@ open LinearMatroid
 #print axioms MenuFilter.threshold
 #print axioms MenuFilter.preserve
 #print axioms MenuFilter.determined
+#print axioms PacketShift.separate
+#print axioms PacketShift.coarse

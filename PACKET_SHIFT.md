@@ -79,6 +79,59 @@ Indeed rounds above p log p cost linear in their current size and
 below it there are O(log log p) rounds. The next argument saves
 one more logarithm.
 
+## How much of the representative order do we need?
+
+There is a cheaper option when representatives of each packet are
+spread out. Use at most m chunks per packet, of length hᵢ = ceil(sᵢ/m)
+except possibly the last. Partition the chunk maxima into b consecutive
+buckets by multiselection. We need only the sets, ordered by bucket,
+and the least key of each bucket. Using balanced splits by count this
+costs O(n log(2m) + pm log(2b)) including the chunk selections.
+
+For packet i let Cᵢ be the largest number of its representatives in
+any one bucket. Use the same proxy, replacing a positive release by
+the **least key in the bucket** of the preceding maximum. This only
+advances releases, so the time inequality still holds. Number chunks
+from one. A proxy winner in chunk j > Cᵢ+1 certifies every member
+of chunk j−(Cᵢ+1). Indeed its maximum is in a strictly earlier bucket
+than maximum j−1. Otherwise all Cᵢ+1 consecutive maxima from
+j−(Cᵢ+1) to j−1 would be together. The strict gap needed by the
+splice follows even when releases tie.
+
+Charge the proxy winners to the indicated distinct earlier chunks
+as before. This leaves at most
+
+    F = ∑ᵢ min(sᵢ, (1+Cᵢ) hᵢ)
+
+unpaid. After both orientations the number left is at most F + F*.
+The two partitions of representatives need not coincide. Every mark
+is safe regardless of whether the measured budget is good.
+
+For example take m = 32. If packets of size at least 32 with Cᵢ ≤ 2
+carry at least 15/16 of the mass in each orientation, each fee is
+at most (15/16)(3/16)n + n/16 < n/4. If a constant b suffices
+throughout, this gives deterministic linear comparisons even for
+packets of constant size. No uniform spread assumption is implicit.
+Packets in disjoint weight intervals can have severe collisions.
+
+**Adaptive version.** For fixed m, refine balanced buckets from the
+top until the sum of the fees is at most n/2 or singleton buckets
+are reached. Count each refinement level once. If the coarse test
+fails, use the exact previous-maximum release on the sorted maxima,
+as in the original round. For m = 32 and n ≥ 8p this also halves
+the input, counting only current nonempty packets. If the coarse
+test fails and n < 8p, sort the current labels and finish. With dⱼ refinement levels in round j the cost is
+
+    O(∑ⱼ (nⱼ + pⱼ dⱼ)).
+
+Use the sorted-packet finish below at the same stopping size to keep
+the original worst-case guarantee. Alternatively keep attempting
+the coarse test regardless of the number of current packets. One can interleave both
+algorithms and take the first answer at a factor of two. Thus the
+constant-size example above need never pay for the sorted finish
+when the spread condition continues to hold. If it holds only
+until a small tail remains, the cost of that tail must be added.
+
 ## Sorted packets cost O(n + p log p)
 
 Suppose each packet is internally sorted. At a recursive call choose
@@ -116,7 +169,7 @@ Use the sorted algorithm. This proves the stated bound.
 [Lean](LinearMatroid/PacketShift.lean) checks the time inequality
 (using the strict gap convention), the mixed order construction and
 transfer for arbitrary prefix-dependent decision functions, the
-sum charge and the halving arithmetic. The recursive comparison
+sum charge, bucket separation and the halving arithmetic. The recursive comparison
 account and the matroid applications are written proofs.
 
 The missing step for arbitrary matroids is to obtain sufficiently

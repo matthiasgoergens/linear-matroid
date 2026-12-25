@@ -77,3 +77,22 @@ theorem shrink (n p fee w l r left : Nat)
     (retire : left+w+l = n) : 2*left ≤ n := by omega
 
 end LinearMatroid.PacketShift
+
+namespace LinearMatroid.PacketShift
+
+/-- A block of C+1 consecutive representatives cannot be in one bucket.
+Indices start at one. -/
+theorem separate (bucket : Nat → Nat) (j C : Nat)
+    (early : C+1 < j) (mono : ∀ a b, 1 ≤ a → a ≤ b → b < j → bucket a ≤ bucket b)
+    (cap : ∀ a b, 1 ≤ a → a ≤ b → b < j → bucket a = bucket b → b-a+1 ≤ C) :
+    bucket (j-(C+1)) < bucket (j-1) := by
+  have m := mono (j-(C+1)) (j-1) (by omega) (by omega) (by omega)
+  have h := cap (j-(C+1)) (j-1) (by omega) (by omega) (by omega)
+  omega
+
+/-- The two sides can use entirely different collision profiles. -/
+theorem coarse (n a b w l r left : Nat)
+    (budget : 2*(a+b) ≤ n) (primal : r ≤ w+a) (dual : n ≤ r+l+b)
+    (retire : left+w+l = n) : 2*left ≤ n := by omega
+
+end LinearMatroid.PacketShift
