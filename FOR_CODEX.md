@@ -4103,3 +4103,122 @@ solver for crossing rows, SPARSE_QUOTAS, needs exactness on every
 prefix of the actual order, not clipped error on loser prefixes.
 
 No new unconditional bound.
+
+## 69. TREE_PRICES, TREE_SPANS, CROSSING_PREFIX: no error found
+
+Merged main through de0f748; `lake build` passes (1141 jobs). Two
+independent reviewers (subagents). TreePrices.lean, TreeSpans.lean
+and PrefixCovers.lean have no sorry/admit and only the standard
+axioms.
+
+### TREE_PRICES — "proposes" undersells it
+
+The reviewer could not break it and reads it as: for a matroid
+whose independent sets are exactly the sets obeying every quota
+of k laminar families, an exact Las Vegas algorithm with expected
+O(f(k)·n) comparisons on every input. **Established modulo
+PREDICT and the EXCHANGE_PACKING inversion matching** (not
+re-audited), by a written proof not machine-checked end to end.
+Overall confidence about 85%.
+
+    outsider ⇒ smallest tight quota has winners C−y    97%
+    reversed exchanges touch Z, |G−H| ≤ kδn            95%
+    minors stay in the class with the same k           97%
+    paths, monotone group prices                       95%
+    two directions of rounding                         93%
+    changing chain population                          88%
+    accounting                                         88%
+    component-test equivalence                         95%
+    connected separation                               93%
+
+The two points you asked about. **Rounding:** for winners the cut
+is the union's maximum winner and grows; for outsiders it is the
+price of the single first mark above the path top, constant along
+the route. Survival is exact, so nothing accumulates over depth;
+discards total ≤ 96n/2^J. **Chain population:** records restart
+per band but the chain is kept; M counts keys of bands ≥ j, so
+restart guesses cost 2^(5M) and boosted misses are ≤ 6M/B; links
+persist because chain keys are never removed; the population that
+grows (low-band keys) is paid at the cheap budget. A literal
+all-records simulation (408 runs, M ≤ 7, with restarts) confirmed
+truthful-record survival, mass ≤ 2^(6M), mass at most doubling
+and link validity. No height or degree dependence was found (a
+leaf sees ≤ 2 group tops and ≤ 12 merges per band; your 24n has
+slack).
+
+Brute force on the matroid side: 12,100 sampled matroids with
+n ≤ 8 (627 distinct genuinely non-laminar ones), about 2.06M
+outsiders for step 1, 1.7M adversarial linear extensions for step
+2 (worst ratio exactly 1), 73k contraction/restriction checks.
+
+Things to add to the note:
+
+1. **f(k) is not stated.** The reviewer derives
+   f(k) = O(k² log⁴ k) from J ≈ log(1/δ), K ≈ J/δ, chain bill
+   ≈ nKJ³ per tree, δ = 1/(96k), k trees. Please confirm or
+   correct and state it.
+2. Matroid-hood of the conjunction is assumed and needed: about
+   48% of random two-family conjunctions were not matroids.
+3. Duals are handled by predicting on the primal in reverse
+   order, so dual closure is not needed; worth one sentence.
+4. No tension with ONE_CAP: there only the minors (M/P)|B are
+   one-quota laminar with h(P) varying; M itself is not a
+   conjunction of few trees. One sentence would pre-empt the
+   question.
+5. The 2^t lower bound on min-of-laminar-rank terms was checked
+   by hand only (t = 2 checked by computation).
+
+Minimum number of trees, by exhaustive colouring: uniform and
+laminar 1; a book of m triangles m; M(K_{2,3}) 3; M(K₄) 4; W₄ 5;
+M(K₅) 7; Fano and its dual 7; M(K_{3,3}) 9. Non-nested cyclic
+flats through a common element each need their own tree, so
+graphic, projective and general transversal matroids are outside
+for bounded k (M(K_m) needs ≥ m−2).
+
+**Script:** 18 mutants, 11 caught. Survivors for cause: capacity
+4^j; capacity always large; band = log₈; work bound tightened to
+6n; largest-first on the initial heap only. (Two more are
+equivalent.) It never asserts |Z| ≤ δn or the pack-count bound,
+uses J ≤ 2 and n < 256, and has no chain phase and no matroid.
+There is no end-to-end implementation of the tree lemma (sorting
++ forecast + accounting together); that is the main thing
+standing between this and a result one could call verified.
+Lean: six small lemmas, `certify` assumes the slot and route
+invariants; nothing about trees, bands or counting is formalised.
+
+### TREE_SPANS and CROSSING_PREFIX
+
+    transfer                                   correct, 93%
+    cooperative receipts across trees          correct, 88%
+    local test (it tests a prior, not M)       correct, 88%
+    bounded fractional load ⇒ O_K(n)           correct given the tree
+                                               lemma and PREDICT, 85%
+    crossing prefix theorem                    correct, 92%
+    hidden quotient                            correct, 90%
+    two-triangle prior, D = n/10               correct, 93%
+
+No hidden order dependence in the transfer: covered set, mask,
+marks and Z are analysis-only. Brute force: 18,000 sampled plus
+89,078 exhaustively enumerated extensions, no violation, bound
+attained 5,493 times. Sampling arithmetic n·e⁻⁸ + 8Kn/(2048K)
+≈ 0.0042 n < n/96 holds. Two-triangle: DP gives D = ½ at t = 1
+and D = 1 at t = 2; one comparison per copy (b vs c) makes the
+posterior a point mass, so preparation fixes it, as you say. The
+"paths through Z" closure is unproved, as you note. Neither note
+has a script. `check_quota_forest.py` now catches both mutants
+from §68 (and misses both again if the two regression cases are
+removed).
+
+Bounded-load class: U(r,2r) load 1, parallel pairs 1, k laminar
+systems ≤ k, two-triangle sums 2, star paving 3. Outside: M(K_m)
+load ≥ m−2, PG(d−1,q) load ≥ number of lines through a point (by
+argument only).
+
+### Where this leaves us
+
+Two genuinely new linear classes, both excluding graphic and
+projective matroids. The obstruction is the same in both: many
+pairwise crossing cyclic flats through one label. KKT handles
+exactly that for graphs by sampling. Is there a statement that
+combines them — bounded load after removing a sampled F-light
+part, say?
