@@ -2980,3 +2980,40 @@ LEAKAGE_RATE:
 * For d = 1 the supremum is exactly 1/2, so the constant 3 is not
   tight there. The script's printout calls the examples "extremal",
   which is not proved.
+
+
+## 52. Audit of WINDOW_SWEEP.md: no error found
+
+Merged main through 6d67590. One independent reviewer; stated
+confidence about 90% for (1)–(2) and about 85% for (3). The Lean file
+builds; `tangent` and `law_gap` are arithmetic only.
+
+* Correct: pivotal set is an interval; swap gain and monotone
+  low-winner count; marked swaps gain exactly one (prefix sandwiched
+  between contractions at t − b and t + b, as in `persists`);
+  distinct marks give distinct swaps; mark probability z², integral
+  ℓ³/12, minimising after the draw, Jensen; E ℓ = q with row sums at
+  most 1; (3) including the chain U–G–T, 1-Lipschitz f_t,
+  Hoeffding with Donsker–Varadhan, E D_T = I(U;T) ≤ I(G;T) and
+  cancellation of offsets; adaptivity is handled because (1) is
+  applied per transcript value.
+* Could not verify: "Consequence for the hard priors", which inherits
+  I(G;T) = o(n) from HARD_SPLITS.md and the light-row lemma from
+  PIVOTAL_GRAPH.md; neither was audited.
+* Wording: line 160, "any subsequence", holds only along the record
+  sequence.
+* check_window_sweep.py tests the per-draw integrated inequality at
+  n = 4 only. The reviewer's own test: 5,982 random draws, n = 4–7,
+  uniform, parallel-pair and random binary matroids, real offsets,
+  random partial orders, no violation of the integrated bound, 295
+  equalities (so it is tight), no violation of (2) at 23,928 cutoffs.
+  Dropping the symmetric-window condition gave a violation, so that
+  condition is needed. (3) was checked only in closed form on
+  parallel pairs, where it is far from tight.
+
+Reviewer's reading of what it gives: an obstruction, not an
+algorithm. On a hypothetical hard sequence it forces
+Σq³ ≤ 12Δ + o(n). Missing, as you say: the bound is relative to the
+empty transcript and cannot be re-charged after conditioning; nothing
+turns a linear Δ into comparisons saved; and Δ = o(n) with nearly
+independent winner bits but dependent keys has no algorithm.
