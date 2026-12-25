@@ -1518,3 +1518,5 @@ open LinearMatroid
 #print axioms RampBands.separation
 #print axioms RampBands.stable
 #print axioms RampBands.geometric
+#print axioms ChannelRetention.curvature
+#print axioms ChannelRetention.combine

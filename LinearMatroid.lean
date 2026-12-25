@@ -260,3 +260,4 @@ import LinearMatroid.FlushFrontier
 import LinearMatroid.ChannelBalls
 import LinearMatroid.SpectralDrift
 import LinearMatroid.RampBands
+import LinearMatroid.ChannelRetention
