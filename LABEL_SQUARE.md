@@ -4,9 +4,10 @@ There are n keys in an unknown order. Each matroid element is an occurrence
 of one key. Break ties by public occurrence ID. We want the actual
 occurrences in the canonical minimum basis G of rank r.
 
-**Theorem.** For laminar quotas of height h, expected O(4^h (n+r))
+**Theorem.** For laminar quotas of height h, expected O(n + 4^h r)
 key comparisons suffice on every input, independently of the number
-of occurrences. For fixed height this is linear. The answer is exact.
+of occurrences. The answer is exact. This is linear for fixed height
+and even for growing height whenever 4^h r ≤ n.
 
 The key idea is to route leaves randomly up the tree without comparing
 them. At the root we ask for a short list of likely winners. A general
@@ -121,6 +122,19 @@ since every internal node costs at least one unit of potential.
 Induction on the finite tree proves correctness even though a child
 can occasionally have its parent's full size.
 
+### When predictions charge more for rank
+
+More generally, take a fixed D ≥ 1 throughout the recursion. A predictor
+costing O(n + D r) yields an exact algorithm with the same bound, with
+no D-dependent factor hidden in the reduction. The rank column alone
+sums in expectation to at most
+
+    2 E s + E(v₁ + v₃) ≤ r/4 + 16 r/200 ≤ 3r/4.
+
+Add D−1 copies of this inequality to the original potential bound.
+Thus the expected total of n + D r is at most four times its initial
+value. This matters when a large number of queries share the same keys.
+
 ## Nominating winners in a quota tree
 
 Leaves are occurrences. Each internal node v permits at most c_v
@@ -158,25 +172,31 @@ Hence x is nominated with probability at least 4^(-h). Repeat
 12·4^h r. Each winner is missed with probability at most exp(−6)
 < 1/200. No independence across winners is needed.
 
+Crucially, all trials can be routed before making a single comparison.
+Ask for all root minima together. With D = 4^h we have at most 12 D r
+sets, so shared extrema cost O(n log(2 + D r/n)) in expectation,
+at most O(n + D r). This avoids paying for n keys on each trial.
+
 Solve the restriction to P with the [ordinary linear comparison
 algorithm](DIRECT.md), trimming to the cheapest allowed survivors
 at each quota using the two-ended heap program. Simulate occurrence
 comparisons by key and ID. Extend the result arbitrarily to a basis
 using independence tests. Every true winner in P survives restriction,
-so this predicts B with the required expected error. Applying the
-reduction proves the claimed bound.
+so this predicts B with the required expected error at an additional
+cost O(D r). Keep D fixed at the original height bound in every minor.
+The weighted reduction proves the theorem.
 
 The height dependence comes from paying for possible collisions at
 each level. This proof gives no uniform linear bound for unbounded
 height or for arbitrary matroids. The ordinary solver already handles
-unbounded height in linear comparisons per occurrence. Even constructing
+unbounded height with comparisons linear in the occurrence count. Even constructing
 the routing maps may take much more than n+r work.
 
 ## Evidence and scope
 
 [LabelSquare.lean](LinearMatroid/LabelSquare.lean) proves the old-prefix
 block test, the scaled budget inequality (allowing an extra 2k slack),
-the occupancy inequality and the per-level avoidance estimate.
+the weighted budget, the occupancy inequality and the per-level avoidance estimate.
 The probabilistic composition, algorithms and recursion above are
 paper proofs. Run the small-instance checks with
 

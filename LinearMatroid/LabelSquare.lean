@@ -65,6 +65,22 @@ theorem budget (n r s t u v k child : Nat)
     (quality : 200*k ≤ r) : 4*child ≤ 3*(n+r) := by omega
 
 
+/-- The same recursion allows any fixed integer surcharge on rank.
+In particular all trials may share a single batch of extrema. -/
+theorem weightedBudget (n r s t u v k keys rank extra : Nat)
+    (rows : 8*s ≤ r) (sample : 8*t ≤ n)
+    (out : u ≤ 16*k) (inside : v ≤ 16*k)
+    (keyBill : keys ≤ 2*t + u + 2*s + v)
+    (rankBill : rank ≤ 2*s + v)
+    (quality : 200*k ≤ r) :
+    4*(keys + (1+extra)*rank) ≤ 3*(n + (1+extra)*r) := by
+  have base : 4*(keys+rank) ≤ 3*(n+r) := by omega
+  have small : 4*rank ≤ 3*r := by omega
+  have more := Nat.mul_le_mul_left extra small
+  simp only [Nat.add_mul, Nat.one_mul, Nat.mul_add]
+  simp only [Nat.mul_left_comm extra] at more
+  omega
+
 /-- In a quota subtree, the number of bins touched by the cheap
 prefix is bounded by twice its greedy rank. -/
 theorem occupied (c rankSum occupiedInputs occupiedOutputs : Nat)
