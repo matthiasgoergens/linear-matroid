@@ -2107,3 +2107,15 @@ open LinearMatroid
 #print axioms LinearMatroid.OneCap.spansSpecial
 #print axioms LinearMatroid.OneCap.ordinaryColoop
 #print axioms LinearMatroid.OneCap.anchors
+#print axioms LinearMatroid.SparseQuotas.tight
+#print axioms LinearMatroid.SparseQuotas.restrictWitness
+#print axioms LinearMatroid.SparseQuotas.restrictValid
+#print axioms LinearMatroid.SparseQuotas.splitMask
+#print axioms LinearMatroid.SparseQuotas.restrictCost
+#print axioms LinearMatroid.SparseQuotas.pay
+#print axioms LinearMatroid.SparseQuotas.linear
+#print axioms LinearMatroid.SparseQuotas.star
+#print axioms LinearMatroid.SparseQuotas.compile
+#print axioms LinearMatroid.SparseQuotas.capacity
+#print axioms LinearMatroid.SparseQuotas.restrictCut
+#print axioms LinearMatroid.SparseQuotas.disjointSets

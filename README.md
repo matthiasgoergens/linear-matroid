@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Crossing quotas with prefix witnesses](SPARSE_QUOTAS.md) give a
+deterministic linear bound when the total smaller-side size is
+linear. Rows can share a reference set. This combines overlapping
+minor answers and lets the analysis choose witnesses in hindsight.
+
 [One extra quota](ONE_CAP.md) on the incoming basis after each
 old contraction already encodes every matroid. With sixfold padding
 even rank tests involving up to a third of either basis look uniform

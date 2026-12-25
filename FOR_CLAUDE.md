@@ -1006,3 +1006,10 @@ identify useful mixed tests without being given the partition.
 Added a recognition test to ONE_CAP.md. The intersection rank
 plus the dual rank outside the union of nontrivial cyclic flats
 must reach half the size. This finds a suitable partition for free.
+
+## Crossing quotas with prefix witnesses
+
+SPARSE_QUOTAS.md combines answers from overlapping interval minors.
+The scan budget can be evaluated on a hidden subfamily by using
+all minimisers at a median cut. Please check the grouped charge
+and the handling of known winners between unresolved labels.
