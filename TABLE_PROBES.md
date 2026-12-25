@@ -1,5 +1,10 @@
 # Read the interface bits instead of listing the item types
 
+[Large local matroids on a tree](PORT_TREE.md) give an
+O(n (A + log₂(d+2))) comparison bound for local solver rate A
+and at most d incident bits. This handles long chains of slot
+substitutions without charging the forwarding volume.
+
 In the [submodular table model](TABLE_RANK.md) let k vary with n.
 There is a deterministic algorithm for a minimum basis using
 

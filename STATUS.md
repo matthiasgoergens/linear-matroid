@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Large local matroids on a tree](PORT_TREE.md) give an
+O(n (A + log₂(d+2))) comparison bound for local solver rate A
+and at most d incident bits. This handles long chains of slot
+substitutions without charging the forwarding volume.
+
 [Depth of direct-sum packings](PACKING_DEPTH.md) refines the
 iterated-logarithm bound by combining low-connectivity cuts with
 an order code that pays according to each block's size.

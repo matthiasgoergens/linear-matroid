@@ -1862,3 +1862,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PackingDepth.smallSide
 #print axioms LinearMatroid.PackingDepth.giant
 #print axioms LinearMatroid.PackingDepth.survivors
+#print axioms LinearMatroid.PortTree.slots
+#print axioms LinearMatroid.PortTree.oneBit
+#print axioms LinearMatroid.PortTree.bias
+#print axioms LinearMatroid.PortTree.chunk
+#print axioms LinearMatroid.PortTree.marks
