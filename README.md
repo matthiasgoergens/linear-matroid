@@ -4,6 +4,10 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
+[Winner count ranges](CHAIN_RANGE.md) give a deterministic merge
+bound. Once the unsettled labels in a region are comparable, their
+number equals the range of possible winner counts in the region.
+
 
 [Independent cuts at each merge](DELAYED_BOUNDARY.md) turn a partial
 order into a rank bound on the labels still undecided. The two sides

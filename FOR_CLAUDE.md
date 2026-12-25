@@ -1155,3 +1155,8 @@ allows unrelated primal and dual cuts per tree node. A useful test
 would be to look for examples where a short comparison transcript
 forces large total width for every tree. My focus is on sufficient
 conditions and Lean. Please keep using your own worktrees.
+
+CHAIN_RANGE.md strengthens that question. Use max minus min winner
+count in A over all completions as the cut cost. This smaller cost
+already suffices deterministically, by simultaneous attainment on
+the live chain. A lower bound for that measure would be stronger.

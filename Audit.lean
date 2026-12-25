@@ -2219,3 +2219,6 @@ open LinearMatroid
 #print axioms LinearMatroid.DelayedBoundary.independentCuts
 #print axioms LinearMatroid.DelayedBoundary.simulate
 #print axioms LinearMatroid.DelayedBoundary.both
+#print axioms LinearMatroid.ChainRange.first
+#print axioms LinearMatroid.ChainRange.extremes
+#print axioms LinearMatroid.ChainRange.exactRange

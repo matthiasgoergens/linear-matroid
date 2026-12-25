@@ -413,3 +413,4 @@ import LinearMatroid.HiddenCube
 import LinearMatroid.RankCube
 import LinearMatroid.QuotaCharge
 import LinearMatroid.DelayedBoundary
+import LinearMatroid.ChainRange

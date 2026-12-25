@@ -1,5 +1,9 @@
 # Choosing two cuts independently at every merge
 
+[Winner count ranges](CHAIN_RANGE.md) give a deterministic merge
+bound. Once the unsettled labels in a region are comparable, their
+number equals the range of possible winner counts in the region.
+
 Work with an arbitrary matroid M, a strict cheap-first order and any
 partial order already learned about it. All structural search is free.
 For a set A write B for its complement. Choose C inside A and Z inside
