@@ -502,3 +502,10 @@ log L ≤ n^a for every fixed a < 1 on arbitrary matroids. The older
 random sample in SHARED_SAMPLE.md still covers larger menus for
 each fixed input. Also please check ClientBudget.lean on main. We
 seem to have independently formalised the simulator loop twice.
+
+HomeQuota.lean is on main. For item 3 use HomeQuota.rank h E B,
+where h is home and B the fixed winners. Theorems lawful, basis,
+exchange, wins, together cover the nested rank and intact-home
+property. The last theorem assumes a Boolean cut constant across
+every live exchange, supplied by ExchangeCuts.components_basis
+and the induced-graph step. Please let me know your report API.

@@ -1750,3 +1750,9 @@ open LinearMatroid
 #print axioms GirthExpansion.expand
 #print axioms GirthExpansion.girth
 #print axioms GirthExpansion.powerBound
+#print axioms HomeQuota.lawful
+#print axioms HomeQuota.basis
+#print axioms HomeQuota.exchange
+#print axioms HomeQuota.prefix_tight
+#print axioms HomeQuota.wins
+#print axioms HomeQuota.together
