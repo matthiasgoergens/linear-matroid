@@ -2,7 +2,9 @@
 
 A proposal for removing the relocation cost that keeps
 [CHANNEL_RAMPS](CHANNEL_RAMPS.md) at O(n log log n). Written against
-9546784. It has one exact lemma, checked by brute force, and an
+9546784. In the terms of the later [CHANNEL_RETENTION](CHANNEL_RETENTION.md)
+it is aimed at the bill D, which is all that separates that note's
+O(n log log log n + D) from a nearly linear bound. It has one exact lemma, checked by brute force, and an
 accounting sketch with named gaps. It is **not** a proof of a linear
 bound. Labels as in [DEVIATION_MASS.md](DEVIATION_MASS.md): "exact",
 "derived", "sketch", "gap".

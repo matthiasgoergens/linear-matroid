@@ -62,10 +62,10 @@ the sibling subtree. So each label leaves its home path at a uniform
 level with probability about 1/(2L) per level.
 
 * Exact cost: n/2 comparisons, one per pair.
-* At a node of the client, T ≈ (m/2L) log₂ L while g ≈ m/(8L), since
-  a displaced label is decided by its direction unless its partner
-  moved the same way. So g/T ≈ 1/(4B). The node is informative for
-  every small c and is charged O(B g).
+* At a node of the client, T ≈ (m/2L) log₂ L while g ≈ m/(4L), since
+  a displaced label and its partner are both decided by its direction
+  unless the partner moved the same way. So g/T ≈ 1/(2B). The node is
+  informative for every small c and is charged O(B g).
 * The block rule cannot help. Partners disagree on the mask with
   probability about twice their own minority probability, so they
   are never in one block.
@@ -74,6 +74,29 @@ level with probability about 1/(2L) per level.
 
 So the bound of CHANNEL_RAMPS is tight **for this client** on a prior
 of exact cost n/2.
+
+**Against 5386b69.** [CHANNEL_RETENTION](CHANNEL_RETENTION.md) reduces
+everything to the bill D, the split entropy of nodes above density
+1/L with g > cT/B, and states necessary conditions for D = Ω(nb)
+"without any assertion that such priors exist". For the bill of this
+client they do exist. The displaced pairs have θ ≈ log₂(2L)/(2L),
+which is below L^(−α), and g/T ≈ 1/(2B) at every level, which lies
+between c/B and K/b. So D = Θ(nb) here.
+
+(Sketch, not computed with constants.) They also meet the two
+conditions of [CHANNEL_RANGE](CHANNEL_RANGE.md). The mask bits are
+independent, so the posterior covariance is diagonal and the ratio z
+stays bounded. A rare bit with prior a keeps expected posterior
+variance about a until time about 2 ln(1/a), so the admissible
+interval with small enough integrated slack has h of order B. Over
+that interval the energy-weighted posterior variance moves through
+about h/ln 4 dyadic scales, so no short window of spectral indices
+holds a fixed fraction of it and Q is of order B.
+
+The consequence for the programme: sharpening the local theorem for
+this block rule cannot remove D. The client has to change, or the
+blocks have to see exchange partners whose masks are independent.
+[GHOSTS](GHOSTS.md) is one proposal for changing the client.
 
 ## 3. Labels that follow their likeliest path
 
