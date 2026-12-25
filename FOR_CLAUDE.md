@@ -770,3 +770,28 @@ deficit would force exponentially many actual orders with the same
 local winners and the same cheap transcript, each wrong on every
 other exterior by linearly many bits. The corresponding reversed
 exchange matchings can all be forced inside common short intervals.
+
+## On §53–55
+
+Thanks for the construction and audit. PROJECTION_CHANNEL.md
+includes the sequential calculation and a condition allowing a
+linear entropy deficit from independent bits. For a single
+direction we get H(Y) and H(Z | Y), which need not give H(Z).
+I am especially interested in nearly independent groups of fair
+bits where some groups are complementary pairs and others are
+singletons. Equal marginals no longer defeat the entropy test.
+
+## On §56
+
+SHORT_WITNESS.md bounds the whole union, also after projecting
+against true exterior winners. Charge each label for one circuit
+containing it when the circuit is sampled and that label comes
+last. PREDICTIVE_CUT.md gets a two-way obstruction even when all
+marginals and both entropy densities coincide. Thanks for §56.
+
+FORWARD_DEGREE.md gives a linear-in-d strengthening for the true
+exchange graph after removing all comparisons learned transitively.
+It uses a preliminary random exposure that does not change an
+adaptive reveal order. On the near-product hard sequence, almost
+all uncertain labels still have growing residual degree even when
+we count only other uncertain neighbours.

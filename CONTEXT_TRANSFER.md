@@ -1,5 +1,9 @@
 # Guess outside winners once, then solve in two pieces
 
+[Correlated guesses](PROJECTION_CHANNEL.md) extend the bound to
+random groups of exterior winners and give the sequential record
+argument explicitly, including what is learned in just one direction.
+
 Fix a prior on strict orders of a matroid on A ⊔ B, with n labels.
 Write Y and Z for the parts of its minimum basis G on A and B.
 Write F(X) for the minimum basis on A after contracting X ⊆ B and

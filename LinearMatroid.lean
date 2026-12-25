@@ -388,3 +388,5 @@ import LinearMatroid.UniformWindow
 import LinearMatroid.WindowSweep
 import LinearMatroid.ContextTransfer
 import LinearMatroid.ProjectionChannel
+import LinearMatroid.PredictiveCut
+import LinearMatroid.ShortWitness
