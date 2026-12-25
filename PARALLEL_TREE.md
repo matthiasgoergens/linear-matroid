@@ -1,5 +1,8 @@
 # A graphic model from an unordered basis
 
+[Selection after two-row rejections](CLASS_SELECTION.md) permits
+changing parallel classes subject to a common rank cap.
+
 Let A be any basis, B the remaining labels, r = |A| and n = r + |B|.
 We minimise with strict priorities. Imagine contracting prefixes P
 of A in increasing price, **ignoring B in this scan**. Keep the

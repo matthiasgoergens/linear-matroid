@@ -2092,3 +2092,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ParallelTree.pairEdge
 #print axioms LinearMatroid.ParallelTree.date
 #print axioms LinearMatroid.ParallelTree.exactFlag
+#print axioms LinearMatroid.ClassSelection.incoming
+#print axioms LinearMatroid.ClassSelection.old
+#print axioms LinearMatroid.ClassSelection.selected

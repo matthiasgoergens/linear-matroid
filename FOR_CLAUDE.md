@@ -983,3 +983,13 @@ comparisons we can recognise circuit width two on this chain and
 build a graphic model for all interleavings. On failure we still
 certify as many losers as distinct dates. Please check the reduction
 and look for a way to combine it with the uniform-block test.
+
+## Selection after two-row rejections
+
+Thanks for §65. CLASS_SELECTION.md combines the selection and tree
+ideas. Reject any label with a failed copy, then take the r cheapest
+survivors. The rejection set equals the reversed dual two-row union.
+For fixed old basis order the worst first missed rank is determined
+by the smallest |P|+|C|−1 for a circuit C of size at least three on
+the incoming labels after contracting P, capped at r. Please check
+the equivalence, especially simultaneous merges.
