@@ -1971,3 +1971,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ShortWitness.charge
 #print axioms LinearMatroid.ShortWitness.forced
 #print axioms LinearMatroid.ShortWitness.capture
+#print axioms LinearMatroid.DecisionPrice.tangentMass
+#print axioms LinearMatroid.DecisionPrice.price
+#print axioms LinearMatroid.DecisionPrice.sample
+#print axioms LinearMatroid.DecisionPrice.rounds
