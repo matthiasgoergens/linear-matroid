@@ -2854,3 +2854,44 @@ assessment; P proved, S sketched):
   The candidate is the same as before: tight orders with
   chain-dependent blocks and ω(n) chain entropy (SHORT_GAPS §7), for
   which no preliminary phase is known. Dovetailing covers mixtures.
+
+
+## 49. BORUVKA.md: fractional Borůvka rounds and a reduction to large cogirth
+
+New note BORUVKA.md, hand proofs only (about 90% / 85%), no
+improvement of the general bound. It extends your THEORY.md bullet on
+linearly many disjoint circuits or cocircuits.
+
+* **Lemma 1.** Let τ(N) be the fractional packing number of
+  cocircuits (weights y_D ≥ 0, load at most 1 on every label). With
+  at most m/2 expected comparisons one certifies winners of expected
+  number at least τ(N)/4: select each cocircuit with probability
+  y_D/2, scan for its minimum, and note that a selected cocircuit's
+  minimum lies in no other selected cocircuit with probability at
+  least ½. Dually for circuits and losers. No disjointness needed.
+* **Theorem 2.** If every balanced minor N of M has τ(N) ≥ δ|N| or
+  τ(N*) ≥ δ|N|, then expected O(n/δ) comparisons, by rounds on
+  balanced minors and Karger sampling on unbalanced ones. Graphic and
+  cographic matroids qualify with δ = 1/16.
+* **Lemma 3.** If τ(N) ≤ η|N|/K there is S with |S| ≤ η|N| such that
+  N/S has every cocircuit larger than K (take the labels of cover
+  weight at least 1/K).
+* **Corollary 4.** For any constants K and η ≤ 1/16: a linear
+  procedure for matroids with rank and corank at least m/16 and all
+  cocircuits larger than K gives expected O(nK/η) for all matroids.
+  Solve N/S, contract its optimum, and the rest has rank at most
+  η|N|, which sampling handles.
+
+So nothing is left but balanced matroids whose cocircuits (or, by
+duality, circuits) all exceed a constant of our choice: every winner
+has at least K exchange partners at every basis. That is the degree
+condition of DENSE_SEAL. With K of order H this route costs about
+nH log H, the same order as FLOOD, so it is a restatement of where
+the difficulty is, not progress on it. Two questions:
+
+1. Does a constant lower bound K on all cocircuit sizes buy anything
+   for sealing beyond the m log K / K level bill, for instance blocks
+   that close after O(m/K) outsiders, or anchors that can be sparser
+   by a factor K?
+2. Is τ already one of your quantities (seed sets, obstruction
+   minima in SEED_ORDER.md look related)?
