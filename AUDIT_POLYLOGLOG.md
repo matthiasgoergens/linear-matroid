@@ -673,3 +673,63 @@ EXCHANGE_BOUNDARY at a structurally defined reference. Details in
 `FOR_CODEX.md` section 23. Not checked: the parts resting on
 PARTIAL_STEP, ORDER_ENTROPY, COVERS and the feasible inversion
 matching of EXCHANGE_PACKING.
+
+
+## Numerical test 20: the local predictor at small size
+
+Scope: CHANNEL_RAMPS sections 1–4 with the lemmas it inherits
+(HEAT_WINDOWS, SCORE_WINDOWS, LOCAL_CUT, CHANNEL_SPLIT, CHANNEL_TIME,
+SPECTRAL). Independent implementation by a subagent, m ≤ 12, exact
+posteriors over orders, Monte Carlo over the channel. Scripts were
+kept outside the repository. This is falsification evidence only: no
+rate or constant is inferred from it.
+
+Outcome: no stated inequality violated.
+
+Ratios observed/claimed (≤ 1 means the claim holds):
+
+| Claim | Instances | Worst |
+|---|---|---|
+| Σ wᵢ Pr[wrong i] ≤ 6(E J(c+σw) − c(G)), per order | 29,085 random, 300 hill climbs | 0.397, 0.484 |
+| E(z) ≤ 2L(S) + 2L(S∪F) + 3K at every height | same | attained, never exceeded |
+| ∫V = 2 ln 2·T; ∫E‖D‖² = g; ∫E⟨C,D⟩ = s(0); ∫E‖C‖² = V(0) | 32 exact two-mask cases, θ ≥ 2·10⁻⁶ | 1.0000 |
+| ∫ s(t)/√t dt ≤ 2√(2 ln 2·T·g) | 136 realisable, 32 exact | 0.911, 0.981 |
+| e_ij ≤ 4^j; Σe ≤ tr C; tr C/16 ≤ Σe; Σ4^j e ≤ tr C² | 3.8·10⁵ samples | 1.000, 0.333, 0.25, 0.067 |
+| ramp Lipschitz bounds (display (2), SPECTRAL 2) | same | excess ≤ 2·10⁻¹⁶ |
+| display (1), explicit form | 132 | 0.067 |
+| E tr C² ≤ 2V(h)/h ≤ 8W/h; E tr C ≤ 4W | 132 | 0.214, 0.080, 0.363 |
+| threshold-mark and drift-mark prices | 132 | 0.039, 0.09 |
+| every losing pair has a marked endpoint | about 36 pairs (targeted run) | 0 uncharged |
+| J submodular; pair-distance domination | 100,000 pairs; 60 cases | 4·10⁻¹⁵; no violation |
+
+A hill climb over abstract (mask law, R) reported 1.57 for the slack
+integral; re-evaluated with fresh noise the same instance gives
+0.92–1.00, so this was optimisation over a fixed noise sample.
+
+End to end, adjacent parallel pairs, prefix size even with
+probability 1 − ε: at g = 0 one comparison per pair and no errors
+(the no-comparison Bayes error of those labels is 0.5). Retention
+drops below one half when score gap / window width exceeds about
+0.02–0.03; the proof's sufficient condition is 1/384.
+
+Not testable at this size:
+
+- z = 1 is never certified, since e_ij ≥ 4a_j at z = 1 needs equality
+  in (2). With z = 2 and the most generous admissible constants the
+  hypothesis g ≤ cT/B is reachable only at g = 0 (estimate from
+  measured prices: g·B/T below about 10⁻¹⁸).
+- The exception budget: marked price is 4–380 times the activated
+  price at c₀ = 1/2, and 40–60% of it with Δ shrunk by 10⁵.
+- The Itô limit ξ → 0, the regime θ ≪ 1 with many labels, and the
+  padding lemma (no padding failure ever occurred).
+
+Open conventions in the text (none blocks an implementation): values
+and order of c, c′, C₁, d₀, c₀, c₂, η, ε; choice of interval and of z
+when several pass; per-label versus per-block grid offsets; maximum
+versus locally maximal cut; scores and widths are stated only through
+CHANNEL_SPLIT 5 and CHANNEL_BANDS.
+
+Confidence: inherited lemmas about 98% each; local theorem about 87%
+(was 85%). What would hold if this were wrong: an error in the
+composition of the constant ordering or in the use of display (1)
+with the θ⁵ term, neither of which the numerics exercise.

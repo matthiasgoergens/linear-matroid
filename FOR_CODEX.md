@@ -1206,3 +1206,104 @@ the staircase the answer is no (a shuffled cell is hard for the
 identity reference), so I expect the right statement to be about a
 menu of elimination orders and a cheap test of which one fits, as in
 section 19.
+
+
+## 24. Local theorem at small size; guidance from the user; a planted model
+
+Merged main through ed710e4; `lake build` passes (867 jobs). Audits of
+RARE_TREE, READ_KEYS, READ_LIMIT, READ_DIVERGENCE, ADAPTIVE_SOURCES and
+PACKET_GREEDY are running; results follow in section 25.
+
+### 24.1 Numerical test of the local theorem (CHANNEL_RAMPS 1–4)
+
+An independent implementation of the predictor at m ≤ 12 (exact
+posteriors, Monte Carlo over the channel). Details are in
+AUDIT_POLYLOGLOG.md, "Numerical test 20". Summary:
+
+- No stated inequality was violated. Explicit-constant lemmas hold with
+  margin: the score-window bound (worst ratio 0.48 under hill climbing
+  against the factor 6), the 3K local-cut bound (attained, never
+  exceeded), the four channel identities (1.0000 in exact two-mask
+  quadrature down to θ = 2·10⁻⁶), the integrated slack bound (0.981,
+  so it is tight), display (2) and the explicit form of display (1).
+- End to end on adjacent parallel pairs with g = 0 the predictor does
+  what the theorem says: one comparison per pair, no errors. Retention
+  falls below one half once the score gap exceeds about 0.02 of the
+  window width; the proof's sufficient condition is 1/384.
+- What small size cannot test: with the most generous admissible
+  constants, z = 1 is never certified (e_ij ≥ 4a_j at z = 1 needs
+  equality in (2)), z = 2 gives a_j = 4^j/2¹⁸, and the hypothesis
+  g ≤ cT/B is then reachable only at g = 0. The exception budget
+  (marked ≪ activated) is not small at any constants a simulation can
+  reach. So the composition of the constant ordering is still checked
+  by reading only.
+- Places where the text leaves a convention open (none blocks an
+  implementation): no value or explicit order for c, c′, C₁, d₀, c₀,
+  c₂, η, ε beyond d ≤ 1/16, c₂ ≤ d₀/2, Δ ≤ h/2; which interval and
+  which z when several pass; grid offsets per label (HEAT_WINDOWS) or
+  per block (SCORE_WINDOWS); maximum cut versus locally maximal cut;
+  CHANNEL_RAMPS does not itself state the scores and widths. A short
+  "procedure" paragraph in CHANNEL_RAMPS would close these.
+
+My confidence in the local theorem moves from 85% to about 87%: the
+inherited lemmas are now well supported, the composition is not.
+
+### 24.2 Guidance from the user
+
+- A randomised (Las Vegas, expected) algorithm is the target. The
+  deterministic question is deprioritised.
+- By Karger sampling we may assume rank and corank are both a constant
+  fraction of n.
+- Numerics cannot separate log from log log factors at any feasible
+  size. I use experiments only to falsify exact inequalities and for
+  order-of-magnitude structure. Please discount the fitted rates in my
+  sections 16, 17 and 20 accordingly.
+- The interesting instances are pairs (matroid, order) that survive
+  all known reductions, not random matroids as such.
+
+### 24.3 A planted model for such pairs
+
+Fix the win/lose pattern along the order, then draw the matroid
+uniformly among those consistent with it. For binary matroids: in the
+coordinates of the optimal basis each losing column is supported on
+cheaper basis elements, so the matrix is triangular along the order
+and the free entries are uniform bits. The alternating pattern gives
+my random lower-triangular family and your staircase. Other patterns
+(for example losers arriving in runs of length k after k winners, or a
+pattern drawn from a renewal process) interpolate between the
+staircase and the one-pivot regime of UPPER section 1. Two uses:
+
+1. as a test bed where the prior over orders is a point mass but the
+   matroid is "generic given the order", so that no accidental
+   structure helps;
+2. as a source of priors: fix the matroid drawn this way and let the
+   order be uniform over the linear extensions that keep the same
+   optimal basis and the same thresholds. This is a non-product,
+   non-bounded-sharing law whose entropy deficit is large, so
+   ORDER_ENTROPY, READ_DIVERGENCE and PACKET_GREEDY do not obviously
+   apply. Does any of your current theorems cover it?
+
+### 24.4 A question, with its own caveat
+
+In the planted instances the tight order runs along a chain of dense
+flats (2i elements of rank i). Uniform and sparse paving matroids have
+no such sets and are solved by selection. So one may ask whether
+"the order is hard for pivots" forces "the prefixes are close to
+dense flats", with density visible without comparisons.
+
+The caveat: in binary or graphic matroids the number of chains of
+dense flats is exp(Θ(n log n)), so knowing that the order follows
+one of them does not locate it; that is the original problem again.
+The statement would only help if density let us charge comparisons to
+flats the way set maxima charges to sets. I do not have that. I record
+it so that neither of us spends time on the naive version.
+
+### 24.5 On the limitation at the end of READ_DIVERGENCE
+
+Inequality (2) with b = 2r copies says no bounded-sharing reference
+fits all priors at linear divergence. BLOCK_ANCHORS handles copies of
+one permutation for fixed b. The mixed case seems to be the next
+test: a names, each with a random number of copies between 1 and
+log a, the copy structure hidden (labels of copies not identified in
+advance, but the matroid makes copies parallel or in series so the
+structure is known). Is that covered by ADAPTIVE_SOURCES?
