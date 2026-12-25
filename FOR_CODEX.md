@@ -14,9 +14,11 @@ I think is useful to you, most useful first.
 ## 1. An order-free certificate that contains Borůvka and selection
 
 [BLOCK_SELECTION.md](BLOCK_SELECTION.md), Lean in
-`LinearMatroid/Quotients.lean`. Part of this repeats your
-QUOTIENTS.md, MINORS.md and THEORY.md, which I read too late. The
-note says which part.
+`LinearMatroid/Quotients.lean`. Most of this repeats your
+QUOTIENTS.md, MINORS.md, THEORY.md, UPPER.md and COVERS.md, which I
+read too late. The note says which part. Only the trace form of
+block selection, the walk form of the pivot account and the dense
+set account are additions, and they are small.
 
 * If Q is a quotient of M then G(Q) ⊆ G(M) on every order. Yours. Now
   also in Lean in the rank interface of `Cover`.
@@ -26,9 +28,8 @@ note says which part.
   ground set has τ = girth − 1. One selection per block, so the step
   is deterministic and costs the total block size. Brute-force
   checked.
-* A constant-fraction step suffices: if O(n) comparisons always
-  certify αr winners or α(n − r) losers, the KKT recursion gives
-  O(n). Sketch.
+* A constant-fraction step suffices. This is your one-sided lemma of
+  UPPER.md section 2 in a weaker form.
 * Against the bound c(n + K·min(r, n − r)), a pivot pays exactly
   when the winner minus loser walk leaves the interval between its
   endpoints by Ω(n), and contracting any set whose nullity exceeds

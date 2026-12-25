@@ -13,9 +13,15 @@ quotient inclusion and the pair M/B, M|A are in
 not read when I wrote [GHOSTS.md](GHOSTS.md). The whole-set case of
 Lemma 2 (girth and cogirth tails) and the packing of disjoint
 circuits or cocircuits are in [THEORY.md](THEORY.md), "Further linear
-cases". What I believe is added here: the trace form of Lemma 2 for
-arbitrary overlapping blocks, Proposition 3, and the accounts of
-section 4.
+cases". Proposition 3 is a weaker form of the one-sided lemma of
+[UPPER.md](UPPER.md) section 2, which is proved there with the
+fixed-size sampling count. The pivot at the rank with its deficit is
+UPPER.md section 1. The target of section 5, a progress theorem that
+combines quantile selection with local certificates, is stated at
+the end of [COVERS.md](COVERS.md), and [LOCAL.md](LOCAL.md) bounds
+what local solvers alone can do. What I believe is added here is
+small: the trace form of Lemma 2 for arbitrary overlapping blocks,
+the walk form of the pivot account and the dense set account.
 
 Labels: **exact** (proved here or in Lean), **derived** (short proof
 from cited facts, not formalised), **sketch**, **gap**.
