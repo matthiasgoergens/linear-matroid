@@ -1,5 +1,8 @@
 # Filter individual occurrences in an arbitrary matroid
 
+[Count repair](COUNT_REPAIR.md) now handles arbitrary repeated keys
+and charges net errors in predicted win counts across the whole family.
+
 [Spanning at logarithmic cost](SPAN_BATCH.md) improves the filter to
 expected O(n log₂(2+r/n)) given the sampled optimum.
 

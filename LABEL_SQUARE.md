@@ -1,5 +1,8 @@
 # Predicting a basis when many elements share a weight
 
+[Count repair](COUNT_REPAIR.md) now handles arbitrary repeated keys
+and charges net errors in predicted win counts across the whole family.
+
 [Two opposite samples](LABEL_LAMINAR.md) remove the height dependence
 and give expected O(n log₂(2+r/n)) comparisons.
 

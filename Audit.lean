@@ -1689,3 +1689,11 @@ open LinearMatroid
 #print axioms JointRepair.extra_eq
 #print axioms JointRepair.reduce
 #print axioms JointRepair.finish
+#print axioms CountRepair.cross
+#print axioms CountRepair.upper
+#print axioms CountRepair.submod
+#print axioms CountRepair.mono
+#print axioms CountRepair.clones
+#print axioms CountRepair.groups
+#print axioms CountRepair.capacity
+#print axioms CountRepair.fullGroups

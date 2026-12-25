@@ -1,5 +1,8 @@
 # Correct a whole batch for the price of the distinct keys
 
+[Count repair](COUNT_REPAIR.md) now handles arbitrary repeated keys
+and charges net errors in predicted win counts across the whole family.
+
 On n labels with one hidden strict weight order, take any fixed
 family of matroids on subsets. For each row i give **any** predicted
 subset Bᵢ of its ground. Let Gᵢ be its true minimum basis and put

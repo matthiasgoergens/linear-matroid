@@ -302,3 +302,4 @@ import LinearMatroid.SplitCode
 import LinearMatroid.CutBarrier
 import LinearMatroid.JointForest
 import LinearMatroid.JointRepair
+import LinearMatroid.CountRepair
