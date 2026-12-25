@@ -266,3 +266,4 @@ import LinearMatroid.ChannelRetention
 import LinearMatroid.ChannelSpread
 import LinearMatroid.FrontierGame
 import LinearMatroid.ProductGrid
+import LinearMatroid.ProductExact

@@ -1547,3 +1547,6 @@ open LinearMatroid
 #print axioms ProductGrid.alone
 #print axioms ProductGrid.unique
 #print axioms ProductGrid.rounding
+#print axioms ProductExact.sandwich
+#print axioms ProductExact.ambiguity
+#print axioms ProductExact.histories

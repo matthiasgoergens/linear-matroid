@@ -1,5 +1,8 @@
 # Predict almost the entire basis in one batch
 
+**Update.** [Exact optimisation](PRODUCT_EXACT.md) now follows under
+the independent reference law by certifying decisions across scales.
+
 A strengthening of [the single-comparison result](PRODUCT_PIVOTS.md).
 Take **any** matroid and independent atomless weights with arbitrary
 known, possibly different distributions. Use the minimum basis G.
