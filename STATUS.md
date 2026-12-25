@@ -14,6 +14,11 @@ the remaining split entropies to O(n log log log n). The
 [spectral range test](CHANNEL_RANGE.md) shows that hardness at the
 full log-log scale requires energy spread over many spectral scales.
 
+**[Individual mask bits](CHANNEL_MARGINAL.md).** A second test
+requires a large sum of marginal entropy drops in the costly case.
+A private-pair example and a highly connected quota matroid have
+identical prefix and winner laws and meet both spread conditions.
+
 **[Adaptive stopping paths](STOPPED_PATHS.md).** The square-root bound follows
 by using predictions at every level. Improving the local variance
 exponent from 2 to α in [the epoch lemma](RANDOM_EPOCH.md) would give

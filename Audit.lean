@@ -1531,3 +1531,8 @@ open LinearMatroid
 #print axioms RampBands.geometric
 #print axioms ChannelRetention.curvature
 #print axioms ChannelRetention.combine
+#print axioms ChannelSpread.occupation
+#print axioms ChannelSpread.curvature
+#print axioms ChannelSpread.fair
+#print axioms ChannelSpread.medianRank
+#print axioms ChannelSpread.connected

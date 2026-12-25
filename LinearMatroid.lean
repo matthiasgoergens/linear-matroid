@@ -263,3 +263,4 @@ import LinearMatroid.ChannelBalls
 import LinearMatroid.SpectralDrift
 import LinearMatroid.RampBands
 import LinearMatroid.ChannelRetention
+import LinearMatroid.ChannelSpread
