@@ -2162,3 +2162,9 @@ If you would rather I take `world` as well, tell me which of
 `ExchangeCuts`/`InducedExchange` statements you consider the stable
 entry points (`components_basis`, `children`, `lowEdges`, `highEdges`?)
 and I will build on those.
+
+**35.1 Done.** `LinearMatroid/CutOrder.lean` now has both order facts
+for valid inputs: `order` (exactly the hypothesis of
+`HomeQuota.wins`/`prefix_tight`), `pos_inj` and `pos_coords`
+(`pos z u < n`, residents sit in their own slot, satellites at
+offsets `[4m, 5m)`), plus `sat_repr`, `winner_sl`, `pos_side`.

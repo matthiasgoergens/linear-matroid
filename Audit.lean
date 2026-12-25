@@ -1757,6 +1757,8 @@ open LinearMatroid
 #print axioms CutBound.zs_count
 #print axioms CutBound.barrier
 #print axioms CutBound.barrier_explicit
+#print axioms CutOrder.order
+#print axioms CutOrder.pos_inj
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count
