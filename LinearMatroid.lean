@@ -252,3 +252,5 @@ import LinearMatroid.MaskUnion
 import LinearMatroid.HeatWindows
 import LinearMatroid.GrowingBalls
 import LinearMatroid.StoppedPaths
+import LinearMatroid.JointSplits
+import LinearMatroid.ChannelSplit

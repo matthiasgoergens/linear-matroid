@@ -1,17 +1,23 @@
 # Research status, 25 December 2026
 
-**[General expected comparison bound](BATCH_VARIANCE.md).** For arbitrary
-matroids on worst-case orders the written proof gives
-O(n √L) expected weight comparisons with L = 1 + log₂ n. It batches
-median levels when the bucket entropy is low. High entropy gives
-either a drop in membership variance or [small independently solvable
-pieces with few errors](RANDOM_EPOCH.md). Linear cost remains open.
-The Lean formalisation is partial.
+**[General expected comparison bound](CHANNEL_SPLIT.md).** For every
+matroid and input order the written argument gives an exact answer in
+O(n (log₂(2L))^13) expected comparisons, L = 1 + log₂ n. It uses
+noisy prefix observations and [adaptive stopping paths](STOPPED_PATHS.md).
+The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
+until extremely large sizes. Formal verification is partial and
+neither bound implies efficient total running time.
 
-**[Adaptive stopping paths](STOPPED_PATHS.md).** The same bound follows
+**[Adaptive stopping paths](STOPPED_PATHS.md).** The square-root bound follows
 by using predictions at every level. Improving the local variance
 exponent from 2 to α in [the epoch lemma](RANDOM_EPOCH.md) would give
 O(n (log₂(2L) + L^(1−1/α))) expected comparisons.
+
+**[Joint information at splits](JOINT_SPLITS.md).** Across the stopped
+paths the total information gained about current answers is O(n log₂(2L))
+bits, or O(n) after independent bit noise. A sufficient tail condition
+gives an O(n log₂(2L)⁴) distributional predictor. A laminar example
+with fair marginals and median splits violates the condition.
 
 **[Erasing a donor row](DONOR.md).** A one-sided sampling inequality
 for monotone submodular functions transfers [block switches](MASK_SWITCH.md)

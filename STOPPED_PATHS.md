@@ -174,6 +174,9 @@ Choose a small and A,K large. The surviving entropy divided by
 A/√L gives the assertion. Since any one depth costs at most n in
 size, a single exceptional scale cannot explain tightness.
 
+[Joint information](JOINT_SPLITS.md) gives a further restriction
+on these nodes by accounting for the entropy of entire answers.
+
 ## Verification scope
 
 [Lean](LinearMatroid/StoppedPaths.lean) proves the terminal-prefix
