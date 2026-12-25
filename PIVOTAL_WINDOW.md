@@ -1,5 +1,10 @@
 # One round of real comparisons with guaranteed progress
 
+[The cutoff sweep](WINDOW_SWEEP.md) charges every known comparison
+simultaneously, with arbitrary offsets. It gives a lower bound on
+information learned about the real basis using the cost of coupling
+its full law to independent uniforms.
+
 Use the [threshold graph](PIVOTAL_GRAPH.md) with shifts p. Compare
 m disjoint pairs with qᵢⱼ ≥ τ. Let P be any resulting transcript,
 and let K(P) consist of all greedy bases attainable by strict orders
