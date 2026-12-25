@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Thinning the rank profile](PROFILE_THINNING.md) couples every
+release to one matching of errors. Merging m colour
+projections removes at least a 1/m fraction of every prefix deficit
+simultaneously, even when the answers overlap.
+
 [Random contractions](LOCAL_RELEASE.md#fewer-colours-without-sorting-the-training-answer)
 now need only max(b,f) max(4,⌈√f⌉) colours for linear expected
 overhead plus ordinary minor solves of total size at most twice

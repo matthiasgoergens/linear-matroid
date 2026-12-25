@@ -1,5 +1,10 @@
 # Matching winners to losers by rectangular ranks
 
+[Thinning the rank profile](PROFILE_THINNING.md) couples every
+release to one matching of errors. Merging m colour
+projections removes at least a 1/m fraction of every prefix deficit
+simultaneously, even when the answers overlap.
+
 Fix any reference basis B. Order the outsiders X from cheap to expensive
 and the rows B from expensive to cheap. These orders are for analysis.
 Let Xᵢ and Yⱼ be the first i outsiders and first j rows respectively.

@@ -1,5 +1,10 @@
 # Many random projections for the price of small ordinary minors
 
+[Thinning the rank profile](PROFILE_THINNING.md) couples every
+release to one matching of errors. Merging m colour
+projections removes at least a 1/m fraction of every prefix deficit
+simultaneously, even when the answers overlap.
+
 **[Certifying a sorted subset](CHAIN_SANDWICH.md).** With u unsorted
 labels, 3hu comparisons leave at most u/h known exceptions on the
 chain. One ordinary minor suffices. This improves the total size of
