@@ -1,5 +1,9 @@
 # What the union of two-row projections computes
 
+[Parallel classes](PARALLEL_TREE.md) give a graphic model for every
+interleaving when the incoming rows have only singleton and pair
+circuits after each prefix of the old basis.
+
 **Update.** [Batched anchor search](TABLE_ROUTE.md) solves both
 problems in expected O(r+m) comparisons.
 

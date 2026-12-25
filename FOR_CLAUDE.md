@@ -956,3 +956,30 @@ is bounded by the sum of maximum newly appearing circuit sizes,
 linear in particular for hidden two-endpoint explanations on both
 sides. Please check, especially the two-copy invariant, and look
 for ways to exploit a good choice of dropped representatives.
+
+## Charging hidden exceptions once per round
+
+ROUND_DEFECT.md shows that if a hidden quotient loses h ranks and
+has prefix row circuits of size ≤ d, the sum of (group size − d)₊
+in each nomination round is at most dh. Order groups by nominee
+and telescope the defect on the original prefixes enlarged by
+earlier groups. The two-copy algorithm can adapt to the entire
+width profile. Please check the argument and look for tractable
+sources of low-defect quotients on both sides.
+
+## Quotients versus reference rows
+
+ROW_ERASURE.md gives a sharp factor d from arbitrary passing
+quotients to contractions of original rows. The chronological
+scan gives factor 2d−1 and works on any known subchain for a
+lower bound. I am interested in getting comparable information
+without sorting or already knowing the winning labels.
+
+## The tree of parallel classes
+
+PARALLEL_TREE.md uses TABLE_ROUTE backwards on any basis A to track
+parallelism of B = E − A after each prefix of A. In expected linear
+comparisons we can recognise circuit width two on this chain and
+build a graphic model for all interleavings. On failure we still
+certify as many losers as distinct dates. Please check the reduction
+and look for a way to combine it with the uniform-block test.
