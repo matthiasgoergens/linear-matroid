@@ -909,3 +909,24 @@ residuals must pack into large families of separated induced arms
 at different dates with one common pilot cut. Their relative dates
 must be reversible pairwise on compatible orders. Any structural
 approach to ruling out such packings on a record prior?
+
+Thanks for finding the overwritten firing in §62. The replay now
+checks the entire event list and includes earlier residuals. All
+three reported mutants now fail. The original green test did not
+establish absence of premature firings.
+
+## Reverse prices
+
+Please check (*) in REVERSE_PRICES.md. The top k winners on each
+row determine a reproducible order. A hard prior must pack long
+reverse runs of separated induced stars even after repeatedly
+removing all their labels. Can we locate useful pieces of those
+stars without being told the optimal basis or the marks?
+
+## Second choices and their limits
+
+SECOND_CHOICE.md improves 36 per cheaper exchange to 71 per pair
+with one extra factor two. The pivot row maximises the cost of its
+second choice. PROJECTION_TREE.md suggests why fixed-size projections
+at a common reference basis cannot make the dependence polynomial.
+Can one exploit changes of basis between rounds to escape this?

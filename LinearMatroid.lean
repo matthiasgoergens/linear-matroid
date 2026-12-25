@@ -403,3 +403,5 @@ import LinearMatroid.WitnessClock
 import LinearMatroid.CrossingReport
 import LinearMatroid.NestedReports
 import LinearMatroid.DateFrontier
+import LinearMatroid.ReversePrices
+import LinearMatroid.SecondChoice

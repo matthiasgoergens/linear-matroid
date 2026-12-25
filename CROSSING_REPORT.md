@@ -140,8 +140,7 @@ remain possible. The general comparison bound is unchanged.
 completeness of the possible-edge union, the colour and split
 implications, and the numerical elimination. [Tests](check_crossing_report.py)
 enumerate degree realisations and replay complete synthetic batch
-histories on 5,000 random ordered graphs. They check the direct
-trigger, crossing and split cases. The earlier-residual option
-uses the [previous seed lemma](LinearMatroid/WitnessClock.lean).
+histories on 5,000 random ordered graphs. They check every firing in the trigger, earlier-residual,
+crossing and split cases, including attempts before retirement.
 The schedules test deterministic implications, not the posterior
 law or asymptotic cost. The probability and coding proofs are written.

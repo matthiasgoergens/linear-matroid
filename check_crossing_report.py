@@ -9,7 +9,7 @@ from random import Random
 from check_ambiguous_flood import close
 
 
-def decode(edges, counts, targets, internal, external, history, initial, roots):
+def decode(edges, counts, targets, internal, external, history, initial, roots, sources):
     # Enumerate each realisation of these degrees by matching stubs.
     a,b = counts
     possible = set()
@@ -29,7 +29,7 @@ def decode(edges, counts, targets, internal, external, history, initial, roots):
     extend(list(a.elements()),b.copy(),[])
     assert ways
     seen = dict(initial)
-    predicted = {}
+    predicted, retired = [], {}
     for i,(y,t,answer) in enumerate(history):
         if y in targets:
             reached = {y}
@@ -44,9 +44,11 @@ def decode(edges, counts, targets, internal, external, history, initial, roots):
             inside = any(seen.get(z,10**6)<=t for z in reached & internal)
             outside = any(x in reached and z in external and seen.get(z,10**6)<=t
                           for x,z in edges)
-            if direct or inside or outside:
-                predicted[y] = i
+            prior = any(retired.get(z,10**6)<=t for z in reached & sources)
+            if direct or inside or outside or prior:
+                predicted.append((i,y))
         if answer:
+            retired[y] = t
             seen[y] = t-(answer==2)
     return predicted,len(ways)
 
@@ -80,7 +82,9 @@ def trial(rng):
     D = {y for y in (Y & block.keys())-anchors-set(roots)
          if slot[y]<time(y)<hist[end[y]][1]}
     accepted, crossings, cheaper, many = 0,0,0,0
-    for mode in ['direct','internal','external']:
+    earlier = 0
+    for mode in ['direct','internal','external','prior']:
+        sources = set()
         targets,internal,external = set(),set(),set()
         cert = set()
         red = {i for i in range(len(groups)+1) if rng.random()<.5}
@@ -105,6 +109,14 @@ def trial(rng):
                         q.append(z)
             if mode=='direct':
                 path = paths[roots[j]]
+            elif mode=='prior':
+                good = [z for z in D & paths.keys() if end[z]<end[y] and hist[end[z]][1]<=t]
+                if not good:
+                    continue
+                z = min(good)
+                sources.add(z)
+                earlier += 1
+                path = paths[z]
             elif mode=='internal':
                 good = [z for z in paths if z in seen and seen[z]<=t and
                         last[y]<=split[j]<=slot[z]]
@@ -128,15 +140,15 @@ def trial(rng):
         if targets:
             counts = Counter(x for x,z in cert), Counter(z for x,z in cert)
             pred,ways = decode(edges,counts,targets,internal,external,hist,initial,
-                               date if mode=='direct' else {})
-            assert pred=={y:end[y] for y in targets}
+                               date if mode=='direct' else {}, sources)
+            assert pred==sorted((end[y],y) for y in targets)
             accepted += len(targets)
             many += ways>1
-    return accepted,crossings,cheaper,many
+    return accepted,crossings,cheaper,many,earlier
 
 
 if __name__=='__main__':
     rng = Random(423)
     totals = list(map(sum,zip(*(trial(rng) for _ in range(5000)))))
-    print('Predictions, crossings, cheaper witnesses, multiple realisations:',totals)
+    print('Predictions, crossings, cheaper witnesses, multiple realisations, earlier residuals:',totals)
     assert all(totals)
