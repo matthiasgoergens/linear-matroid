@@ -1,5 +1,8 @@
 # Arbitrary dependence inside independent blocks
 
+**Update.** [Graph neighbourhoods](GRAPH_ANCHORS.md) allow overlapping
+dependencies and give a separation even on paths.
+
 Fix any known partition of the labels into blocks of size at most b.
 In a reference model draw a vector of keys independently for each
 block. Its coordinates can have **any joint law**. Assume atomless

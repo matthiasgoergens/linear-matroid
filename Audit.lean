@@ -1542,3 +1542,5 @@ open LinearMatroid
 #print axioms AnchorInformation.absorb
 #print axioms BlockAnchor.stable
 #print axioms BlockAnchor.pivot
+#print axioms GraphAnchor.inherited
+#print axioms GraphAnchor.sandwich
