@@ -2,7 +2,7 @@
 
 **[General expected comparison bound](BATCH_VARIANCE.md).** For arbitrary
 matroids on worst-case orders the written proof gives
-O(n √L log₂(2L)) expected weight comparisons with L = 1 + log₂ n. It batches
+O(n √(L log₂(2L))) expected weight comparisons with L = 1 + log₂ n. It batches
 median levels when the bucket entropy is low. High entropy gives
 either a drop in membership variance or [small independently solvable
 pieces with few errors](RANDOM_EPOCH.md). Linear cost remains open.

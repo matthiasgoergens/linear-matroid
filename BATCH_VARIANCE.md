@@ -3,14 +3,14 @@
 **Theorem (written proof).** For every matroid on n labels a Las
 Vegas algorithm finds a minimum basis with expected comparison cost
 
-    O(n √L log₂(2L)),       L = 1 + log₂ n,
+    O(n √(L log₂(2L))),       L = 1 + log₂ n,
 
 on every input. Break ties by public ID. All structural searches
 are free. The algorithm uses minimax on comparison trees and has
 no claimed efficient RAM implementation.
 
 The [random epoch lemma](RANDOM_EPOCH.md) combines rare-bit
-amplification with [Gaussian score windows](HEAT_WINDOWS.md).
+amplification with [two-radius Gaussian score windows](TWO_RADII.md).
 Postponing repair lets us spend errors in proportion to the number
 of labels removed. The [earlier argument](MASK_UNION.md) used a
 cubic variance threshold and gave O(n L^(2/3)).
@@ -20,7 +20,7 @@ cubic variance threshold and gave O(n L^(2/3)).
 For any prior on strict orders let pᵢ be the membership probabilities
 of the true optimum. Put
 
-    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = √L b,     δ = 1/64.
+    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = √(L b),     δ = 1/64.
 
 We prove by strong induction on n that for every such prior a predictor
 returns a subset with at most δn expected wrong membership bits and
@@ -37,7 +37,7 @@ zero can use any finite fallback.
 
 ## 2. Learn exactly as many levels as the entropy allows
 
-Let k = ⌈√L/b⌉. Bisect the true order by count, and let T_j
+Let k = ⌈√(L/b)⌉. Bisect the true order by count, and let T_j
 be the ordered label sets at depth j, determining all earlier sets.
 Stop at the first d ≤ k with H(T_d) ≥ n, or at k if none exists.
 The depth is a deterministic function of the prior. Since each
@@ -75,13 +75,13 @@ nodes below include expectation over T_j. The chain rule gives
 Discard nodes with θ < 1/(4k) from this accounting, losing at most
 n/4 entropy. Call a remaining node informative if
 
-    g ≥ c m θ²/(log₂(2/θ))²,
+    g ≥ c m θ²/log₂(2/θ),
 
 where c is the small constant from [the epoch lemma](RANDOM_EPOCH.md).
 
 **Informative nodes carry at least n/4 bits.** The entropy cutoff gives
 
-    ∑ g ≥ Ω(n/(k b²))
+    ∑ g ≥ Ω(n/(k b))
 
 over these nodes, since θ ≥ 1/(4k) and log₂(2/θ)=O(b) on each. Learning T_{j+1}
 instead of just a local A can only increase the expected squared
@@ -89,7 +89,7 @@ change conditional on T_j. The node coordinates at a level are
 disjoint. The total variance drop on learning T_d therefore pays
 the entire sum by telescoping along the nested information T_j.
 Learn just T_d and predict on all its slices conditionally. The saving
-is Ω(C F(L)n/(k b²)) = Ω(Cn), again against O(n) overhead. The errors
+is Ω(C F(L)n/(k b)) = Ω(Cn), again against O(n) overhead. The errors
 add over the slices. No intermediate transcripts need to be reproduced.
 
 **Otherwise** the remaining noninformative nodes carry at least n/2
@@ -99,8 +99,9 @@ pieces. On these selected nodes use the following procedure.
 
 ## 4. Spend errors only on labels that leave the recursion
 
-At a selected node apply the [epoch lemma](RANDOM_EPOCH.md). Pay O(m b)
-to choose between an exact split and a partial prediction. For a
+At a selected node apply the [epoch lemma](RANDOM_EPOCH.md) to
+choose between an exact split and a partial prediction. This costs
+O(m + k b u) since θ≥1/(4k) and log₂(2/θ)=O(b). For a
 split recurse on the two halves under their conditional priors.
 For a partial prediction sort the small blocks, fix the u selected labels
 to their predicted memberships and predict on the remaining minor,
@@ -122,8 +123,9 @@ the residual optimum costs at most δu on average. Across the selected level,
 
 using log₂(2/θ)=O(b) and the entropy mass of that level. Thus the
 saving is at least Ω(C F(L)n/(k b)). Since
-F(L)/(k b²) tends to one, this pays even the O(nb)
-total cost of sorting the balls, selecting the halves and learning T_j.
+F(L)/(k b) tends to one, half the saving covers the O(n)
+selection and partition overhead for large C. The other half,
+Ω(C F(L) ∑ E u), covers O(k b ∑ E u) for sorting by the same ratio.
 
 All constants in the overhead are independent of C. Choose the
 size threshold large enough for the asymptotic estimates, then C
@@ -163,7 +165,8 @@ still costs a factor k up to logarithms in combining informative nodes.
 
 [HeatWindows](LinearMatroid/HeatWindows.lean) checks the far-pair
 estimate, local deficit, row sum, jitter cancellation and width pruning
-over rational scalars. The Gaussian interpolation, concentration and
+over rational scalars. It also checks the exterior displacement,
+two-region jitter budget and final payment arithmetic. The Gaussian interpolation, concentration and
 random epoch estimates are written arguments.
 [MaskUnion](LinearMatroid/MaskUnion.lean) checks the amplification
 inequality for rational probabilities.

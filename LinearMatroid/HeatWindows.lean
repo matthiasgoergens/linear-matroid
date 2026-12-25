@@ -110,3 +110,30 @@ theorem local_mean (a τ r d inv : Rat)
   grind
 
 end LinearMatroid.HeatWindows
+
+namespace LinearMatroid.HeatWindows
+
+/-- Outside the neighbourhood a positive deficit requires a large
+displacement. The score at the charged endpoint is zero. -/
+theorem outside (a x y l R S : Rat)
+    (lip : 8*x ≤ l) (tri : l ≤ y+R+S) (order : S ≤ R)
+    (positive : 0 ≤ y ∧ y < x) (gap : 0 < x → a ≤ 64*l) :
+    a ≤ 256*R := by
+  have := gap (by grind)
+  grind
+
+/-- In the sparse case, each of the two regions receives up to
+one quarter of the total centre mass as a jitter allowance. -/
+theorem regions (inside outsideMass W centreMass : Rat)
+    (i : 4*inside ≤ centreMass) (o : 4*outsideMass ≤ centreMass)
+    (centres : centreMass ≤ 4*W) :
+    W + inside + outsideMass ≤ 3*W := by grind
+
+/-- With all constants absorbed into the price p, a sufficient
+number of retained labels pays both overheads simultaneously. -/
+theorem pay (n p u F : Rat) (hu : 0 ≤ u) (count : n ≤ p*u)
+    (ratio : p ≤ 2*F) : n + p*u ≤ 4*F*u := by
+  have := Rat.mul_le_mul_of_nonneg_right ratio hu
+  grind
+
+end LinearMatroid.HeatWindows
