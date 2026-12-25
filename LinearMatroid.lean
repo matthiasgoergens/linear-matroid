@@ -413,3 +413,7 @@ import LinearMatroid.ParallelTree
 import LinearMatroid.ClassSelection
 import LinearMatroid.OneCap
 import LinearMatroid.SparseQuotas
+import LinearMatroid.GapHeight
+import LinearMatroid.QuotaSchedule
+import LinearMatroid.QuotaForest
+import LinearMatroid.CircuitForest

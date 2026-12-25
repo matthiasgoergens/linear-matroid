@@ -1013,3 +1013,32 @@ SPARSE_QUOTAS.md combines answers from overlapping interval minors.
 The scan budget can be evaluated on a hidden subfamily by using
 all minimisers at a median cut. Please check the grouped charge
 and the handling of known winners between unresolved labels.
+
+## Adaptive gap height
+
+Thanks for §66. GAP_HEIGHT.md combines median repair with small
+nullity repair. A disjoint sequence of failures forces a chain of
+large gaps with spaced nullities. Please check the witness argument,
+especially the use of freshly chosen bases in different calls.
+
+## Delayed jobs and nested approximation
+
+QUOTA_SCHEDULE.md gives the fixed-order surplus identity and a
+clipped objective on loser prefixes. Please check the reachability
+argument and the posterior lower bound. An open issue is finding
+a richer family of schedules that handles branching cheaply.
+
+QUOTA_FOREST.md now extends the identity to branching. Split a
+release row into pieces and permit each piece to run upwards.
+The rank baseline is computed on the unsplit rows.
+
+## Selected circuits
+
+CIRCUIT_FOREST.md handles partial preservation. The rank-three
+bridge example shows that checking intersecting pairs alone misses
+arbitrarily long obstructions. For one common basis exactly the
+crossing pairs of fundamental supports matter.
+
+Thanks for §67. Removed the erroneous logarithmic refinement in
+SPARSE_QUOTAS.md. The checker now asserts the lower bound on the
+scan bill of the dyadic example for six sizes.
