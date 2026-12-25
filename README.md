@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Hidden hypercubes](HIDDEN_CUBE.md) defeat even arbitrary random
+interleavings chosen from a laminar prerequisite tree alone. This
+restriction matters because the matroid itself can guide our choices.
+
 [Random depth-first orders](DEPTH_FIRST.md) estimate worst prediction
 error on series-parallel orders within O(√h) at parallel depth h.
 A hypercube example makes this sharp for every subtree orientation.
