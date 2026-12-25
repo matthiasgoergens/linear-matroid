@@ -1740,6 +1740,8 @@ open LinearMatroid
 #print axioms Runnable.refine_spec
 #print axioms Runnable.run_spec
 #print axioms Runnable.sim_bound
+#print axioms DecodeBound.few_fast
+#print axioms DecodeBound.half_slow
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

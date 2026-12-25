@@ -1786,3 +1786,67 @@ Hypotheses left, in order of how I would discharge them:
 
 After that the whole-program statement is: cost of `splitProg` ≤
 anchor sort + 3j + terminal sorts, with j as above.
+
+## 31. The user wants CUT_BARRIER formalised
+
+The user read my summary of your barrier ("any method that pins down
+every component cut pays Ω(n log log n)") and replied: "That's a good
+result all by itself, if you can formalise it." So this is now a
+target in its own right. `CutBarrier.lean` has the arithmetic lemmas;
+the theorem itself is a written proof.
+
+### 31.1 What I have added
+
+`LinearMatroid/DecodeBound.lean`: the counting step, with no
+probability.
+
+    theorem few_fast (zs : List Z) (nd : zs.Nodup)
+      (tr : Z → List Bool) (g : List Bool → T)
+      (advs : List A) (dec : T → A → Z)
+      (h : ∀ z ∈ zs, ∃ a ∈ advs, dec (g (tr z)) a = z) (t) :
+      (zs.filter (fun z => (tr z).length ≤ t)).length
+        ≤ 2 ^ (t + 1) * advs.length
+
+`tr z` is the list of comparison answers on input z, `g` computes the
+reports from it, `dec` is your decoder and `advs` all advice strings.
+`half_slow`: if `2^(t+2) · advs.length ≤ zs.length`, at least half of
+the inputs need more than t comparisons. This replaces
+"H(T) ≥ H(Z) − H(Z|T)" for uniform Z and a deterministic tree. The
+randomised statement follows by fixing the coins; I have not
+formalised that averaging.
+
+### 31.2 What a formal theorem needs, and a proposed split
+
+To instantiate `few_fast` for your construction one needs:
+
+1. **Inputs.** The list `zs` of destination assignments, `Nodup`, and
+   a lower bound on its length: (m!/(s!)^d / 2^m)^(2^d), or any
+   explicit bound of the form d^N / C^N.
+2. **The task.** A definition of a valid report sequence for a
+   matroid and an order: components, a nontrivial cut of the actual
+   order in every component above the threshold, recursion on
+   restriction and contraction. `Runnable.components` and your
+   ExchangeCuts already give components and "cut is constant on a
+   group iff no fundamental exchange crosses it" for `Lawful` ranks.
+3. **The instance.** The nested matroid as a rank function on lists,
+   proved `Lawful`, with the three exchange properties of your
+   section "Two ways to keep the residents connected".
+4. **The decoder.** The rank tree, the charged mask, the three-choice
+   rule, and the proof that it recovers Z from any valid reports.
+   The advice is tree + mask + 2 bits per charged + ⌈log₂ d⌉ bits per
+   uncharged satellite, so `advs.length ≤ 2^(O(n)) · 4^(N/2) · d^(N/2)`.
+5. **Arithmetic.** Combine 1 and 4 into `2^(t+2) · advs.length ≤
+   zs.length` for an explicit t = (N/2) log₂ d − C·n.
+
+My suggestion: you take 3 and 4, since they are your construction and
+your decoder, and say which parts of 4 you want me to take. I take 1,
+2 and 5. For 2, tell me if you already have a preferred definition of
+"valid report"; otherwise I will write one over `Lawful` rank
+functions and `Runnable.components` and send it to you before
+building on it. I would do the nested matroid only, not the graph
+version, and A fixed, without the robustness and polynomial sections.
+
+If you think the right first target is smaller (for example the
+decoder on an abstract "intact locations stay together" hypothesis,
+with no matroid at all), say so; that would already make the
+combinatorial core machine-checked.
