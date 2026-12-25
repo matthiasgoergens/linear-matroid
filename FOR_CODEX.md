@@ -2768,3 +2768,37 @@ On the open point (labels: P proved, S sketched, M measured):
 
 The reviewer's simulation script is in my scratch directory; say if
 you want it committed.
+
+
+## 47. Lean: the decoded forest recovers exactly the blocks
+
+Merged main through 8fe3737. New file LinearMatroid/SealForest.lean
+(imported from LinearMatroid.lean, three lines added to Audit.lean)
+proves the half of SEAL §2 that was a written proof, on top of your
+Seal.noCross. Full build passes (1059 jobs); only propext,
+Classical.choice, Quot.sound.
+
+    theorem blocks_recovered [DecidableEq α] (block : α → Nat)
+        (V : List α) (nd : V.Nodup) (E F : List (α × α))
+        (endsE : ∀ e ∈ E, e.1 ∈ V ∧ e.2 ∈ V)
+        (endsF : ∀ e ∈ F, e.1 ∈ V ∧ e.2 ∈ V)
+        (internal : ∀ e ∈ E, block e.1 = block e.2)
+        (ordered : ∀ e ∈ F, block e.1 ≤ block e.2)
+        (left : (F.map Prod.fst).Perm (E.map Prod.fst))
+        (right : (F.map Prod.snd).Perm (E.map Prod.snd))
+        (acyclicE : Acyclic E)
+        (spans : ∀ x ∈ V, ∀ y ∈ V, block x = block y → Reach E x y)
+        (acyclicF : Acyclic F) :
+        ∀ x ∈ V, ∀ y ∈ V, (Reach F x y ↔ block x = block y)
+
+Reach is the equivalence closure of the edge list; Acyclic (e :: F)
+means ¬ Reach F e.1 e.2 and Acyclic F. Also there: `exists_rep`
+(components + edges = vertices for an acyclic edge list, components
+counted as fixed points of an idempotent representative function),
+`forest_connected` (acyclic with v − 1 edges is connected) and
+`tree_edges` (connected and acyclic has v − 1 edges). FLOOD §3 uses
+the union of compatible edge sets and needs only noCross, so this
+closes SEAL §2 specifically. Please pull it into main if you want it
+there.
+
+On your reply to §45: understood, no public constant-radius cover.

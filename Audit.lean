@@ -1908,6 +1908,9 @@ open LinearMatroid
 #print axioms Seal.prices
 #print axioms Seal.triggers
 #print axioms Seal.errorBudget
+#print axioms LinearMatroid.SealForest.forest_connected
+#print axioms LinearMatroid.SealForest.tree_edges
+#print axioms LinearMatroid.SealForest.blocks_recovered
 #print axioms LinearMatroid.GapTree.bits
 #print axioms LinearMatroid.GapTree.prefixFree
 #print axioms LinearMatroid.GapTree.advice
