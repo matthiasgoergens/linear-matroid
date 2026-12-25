@@ -1,5 +1,8 @@
 # Which late replies are really needed?
 
+[Witness paths](WITNESS_CLOCK.md) avoid reconstructing the prefix
+and save a logarithmic factor when a fixed fan minor is excluded.
+
 [Rollback](ROLLBACK.md) described every recovered admission to the
 causal decoder. We can replace that count by a minimum connectivity
 cost. Only **winners** need to be reconstructed. A late reply matters

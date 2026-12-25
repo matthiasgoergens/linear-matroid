@@ -2024,3 +2024,12 @@ open LinearMatroid
 #print axioms LinearMatroid.Deadline.safe
 #print axioms LinearMatroid.Deadline.replay
 #print axioms LinearMatroid.Deadline.nested
+#print axioms LinearMatroid.WitnessClock.countMono
+#print axioms LinearMatroid.WitnessClock.Token.sound
+#print axioms LinearMatroid.WitnessClock.Token.rule
+#print axioms LinearMatroid.WitnessClock.propagation
+#print axioms LinearMatroid.WitnessClock.seedBound
+#print axioms LinearMatroid.WitnessClock.pretest
+#print axioms LinearMatroid.WitnessClock.obstruction
+#print axioms LinearMatroid.WitnessClock.shortPaths
+#print axioms LinearMatroid.WitnessClock.trim

@@ -882,3 +882,9 @@ hyperedges needed to connect winners from each trigger. A winner
 count per block validates the partial walk. Only blocks up through
 a residual need to be known before its retirement batch. Can one
 avoid reconstructing the full prefix even when these minima are large?
+
+WITNESS_CLOCK.md removes full-prefix reconstruction. Retain winners
+on paths to selected residuals. A token strictly smaller than the
+own-block retained degree propagates an upper date bound. This
+gives O(k n H log(2H)) comparisons excluding M(F_k), via induced
+paths, without a field assumption. Can we bypass long paths?

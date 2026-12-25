@@ -10,6 +10,10 @@ free unweighted work. This improves the [degree dichotomy](DENSE_SEAL.md)
 and bypasses the exponential cost of nominations. There is still
 a superlinear factor. No efficient running time is claimed.
 
+[Witness paths](WITNESS_CLOCK.md) save one logarithmic factor on
+matroids excluding the cycle matroid of any fixed fan as a minor.
+No representability assumption is needed.
+
 [One-pass decoding](ERASE_FLOOD.md) saves a factor log₂(2H)
 under a bound on dependence between anchor replies. The decoder
 can reconstruct the very replies where its forecasts failed.
