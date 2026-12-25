@@ -326,8 +326,21 @@ the first path must coincide, by induction from the root.
 simulator by 15(5n+nk+|E|)+24 when H < 2^k. Its structural hypothesis
 requires one graph per basis and a realisation of each path by words
 and positions ordered along the graph edges. Each query must read
-its word in a prefix component of size > H. Establishing this
-hypothesis for the matroid client is the remaining counting step.
+its word in a prefix component of size > H.
+
+[ScriptWords](LinearMatroid/ScriptWords.lean) proves that every
+path can be replayed using complete words. It pads the unasked
+suffixes with zeroes and copies the forced bits. This works even
+for hypothetical paths that no assignment of actual weights could
+produce. [ClientGeometry](LinearMatroid/ClientGeometry.lean) proves
+`comparison_bound` from a local invariant. Given any full word
+assignment, supply an ordered exchange graph and an invariant of
+the current contracted list, live list and depth. Initially it
+must hold on the entire ground set. In each large component it
+must certify that the queried elements lie in prefix classes of
+size > H and pass to both child minors. The theorem verifies the
+program loops and actual partitions, including forced labels.
+Instantiating that invariant for lawful ranks remains open in Lean.
 
 [ComponentFold](LinearMatroid/ComponentFold.lean) and
 [ExchangeCuts](LinearMatroid/ExchangeCuts.lean) connect the actual

@@ -1773,3 +1773,7 @@ open LinearMatroid
 #print axioms PrefixClasses.count
 #print axioms Runnable.scripts_count
 #print axioms Runnable.split_play_from_components
+#print axioms Runnable.ClientIndex.complete_path
+#print axioms Runnable.ClientGeometry.clientRun
+#print axioms Runnable.ClientGeometry.model
+#print axioms Runnable.ClientGeometry.comparison_bound
