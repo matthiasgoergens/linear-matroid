@@ -1540,3 +1540,5 @@ open LinearMatroid
 #print axioms AnchorInformation.crowded
 #print axioms AnchorInformation.last
 #print axioms AnchorInformation.absorb
+#print axioms BlockAnchor.stable
+#print axioms BlockAnchor.pivot

@@ -1,5 +1,8 @@
 # Exact basis selection under hidden mixtures of product laws
 
+**Update.** [Independent blocks](BLOCK_ANCHORS.md) allow arbitrary
+dependence within each part of a known bounded-size partition.
+
 Fix any matroid and any joint law of a strict input order Π and
 a finite hidden variable Z. Choose reference laws Q_z on orders,
 each obtained by sorting independent atomless real keys with arbitrary
