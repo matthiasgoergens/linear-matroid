@@ -387,3 +387,4 @@ import LinearMatroid.LeakageRate
 import LinearMatroid.UniformWindow
 import LinearMatroid.WindowSweep
 import LinearMatroid.ContextTransfer
+import LinearMatroid.ProjectionChannel
