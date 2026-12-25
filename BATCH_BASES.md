@@ -1,5 +1,8 @@
 # Many matroids on one set of keys
 
+[Batch correction](BATCH_CORRECTION.md) replaces ranks by the actual
+numbers of mistakes in supplied bases for unordered answers.
+
 [Reporting groups](GROUP_REPORT.md) gives a linear filter and an
 alternative bound for unordered answers using total rank times
 a squared double logarithm.
