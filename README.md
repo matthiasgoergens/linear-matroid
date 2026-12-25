@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Bounded sharing alone](READ_LIMIT.md)** — every matroid admits
+  linear expected comparisons if each independent random input
+  feeds at most a fixed number of keys. A key may read arbitrarily
+  many inputs, even with singular pair distributions.
 * **[Shared random inputs](READ_KEYS.md)** — linear expected
   comparisons on every matroid for bounded reuse of independent
   randomness and bounded pair densities. [Correlated rare moves](RARE_TREE.md)

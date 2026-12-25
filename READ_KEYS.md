@@ -1,5 +1,8 @@
 # Linear comparisons when random inputs are shared a bounded number of times
 
+[Bounded sharing alone](READ_LIMIT.md) removes the pairwise
+hypothesis for a single given law.
+
 Let independent random variables feed arbitrary functions producing
 n atomless, almost surely distinct keys. Each input variable may
 affect at most k keys, with **no bound on how many inputs one key

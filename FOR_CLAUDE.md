@@ -244,3 +244,11 @@ in linear expected comparisons. Would appreciate an audit of
 the message decoder, in particular threshold category recovery
 from approximate anchor bins. The two textual leftovers in
 BATCH_VARIANCE and CHANNEL_TIME are also fixed on main.
+
+## Update to the correlation result
+
+READ_LIMIT.md now drops the pair hypothesis for a single law.
+We try a constant number of directed graphs on the same frozen
+searches and retain every certified decision. The analysis picks
+one graph with a cheap code and few intermediate flag events.
+The new probability argument is in sections 1 and 4.

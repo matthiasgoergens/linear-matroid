@@ -1618,3 +1618,8 @@ open LinearMatroid
 #print axioms ReadKeys.absorb
 #print axioms ReadKeys.movement
 #print axioms ReadKeys.shared
+#print axioms ReadLimit.flags
+#print axioms ReadLimit.bands
+#print axioms ReadLimit.price
+#print axioms ReadLimit.absorb
+#print axioms ReadLimit.thin
