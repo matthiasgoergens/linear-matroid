@@ -1,5 +1,9 @@
 # How many independent batches separate two orders?
 
+[Stopping the paths early](WITNESS_ANCHORS.md) improves the
+prediction criterion to expected F = O(n/log(2n)) without controlling
+the entire diameter.
+
 Take the transitive closure P of the comparisons so far. Put k(P) equal
 to the largest k for which there are two disjoint chains of k labels
 each, with **every** cross pair incomparable. A total order has k = 0.

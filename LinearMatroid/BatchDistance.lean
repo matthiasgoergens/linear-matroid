@@ -196,10 +196,9 @@ def Path (p : Rel α) (k : Nat) (a c : α → Nat) :=
     ∀ i, i < k → (∀ x, f (i+1) x ≤ f i x) ∧ distinct (f i) (f (i+1)) ∧
       ∀ S, Ext p (earlier (mix (f i) (f (i+1)) S))
 
-theorem path {d g : α → Nat} (full : ∀ x, x ∈ xs) (D : Input p n d)
-    (A : Input p n a) (G : Clock a 0 g) (oc : ordered p c) (le : ∀ x, c x ≤ g x)
-    (small : ∀ t, short p k (fun x => c x ≤ t ∧ t < g x)) :
-    Path p k a (key n d c) := by
+theorem prefixPath {k : Nat} {d g : α → Nat} (full : ∀ x, x ∈ xs) (D : Input p n d)
+    (A : Input p n a) (G : Clock a 0 g) (_oc : ordered p c) (le : ∀ x, c x ≤ g x) :
+    Path p k a (key n d (run p xs g c k)) := by
   have og : ordered p g := fun x y r => G.inc x y (Nat.zero_le _) (A.ord x y r)
   let f := run p xs g c
   have dec (i x) : f (i+1) x ≤ f i x := (down full og le i x).2
@@ -214,14 +213,7 @@ theorem path {d g : α → Nat} (full : ∀ x, x ∈ xs) (D : Input p n d)
         fun u => lex (G.inc y x (Nat.zero_le _) u) (D.lim y)
       grind
     · exact fun u => lex (G.inc x y (Nat.zero_le _) u) (D.lim x)
-  · have eq : f k = c := by
-      funext x
-      apply Nat.le_antisymm
-      · exact Nat.le_of_not_gt (fun h => small (c x) x (witness full og oc le k _ x (Nat.le_refl _) h))
-      · cases k with
-        | zero => exact le x
-        | succ i => exact (down full og le i x).1
-    exact congrArg (key n d) eq
+  · rfl
   · intro i _
     have sep : distinct (key n d (f i)) (key n d (f (i+1))) := by
       have aux (x y : α) (ne : x ≠ y) (u v : Nat) : u*n+d x ≠ v*n+d y := by
@@ -243,6 +235,22 @@ theorem path {d g : α → Nat} (full : ∀ x, x ∈ xs) (D : Input p n d)
     have := mono x
     have := mono y
     unfold mix; grind
+
+theorem path {d g : α → Nat} (full : ∀ x, x ∈ xs) (D : Input p n d)
+    (A : Input p n a) (G : Clock a 0 g) (oc : ordered p c) (le : ∀ x, c x ≤ g x)
+    (small : ∀ t, short p k (fun x => c x ≤ t ∧ t < g x)) :
+    Path p k a (key n d c) := by
+  have og : ordered p g := fun x y r => G.inc x y (Nat.zero_le _) (A.ord x y r)
+  let f := run p xs g c
+  have eq : f k = c := by
+    funext x
+    apply Nat.le_antisymm
+    · exact Nat.le_of_not_gt (fun h => small (c x) x (witness full og oc le k _ x (Nat.le_refl _) h))
+    · cases k with
+      | zero => exact le x
+      | succ i => exact (down full og le i x).1
+  have result : Path p k a (key n d (f k)) := prefixPath full D A G oc le
+  rwa [eq] at result
 
 theorem distance (full : ∀ x, x ∈ xs) (A : Input p n a) (B : Input p n b)
     (w : widthBound p k) : ∃ c, Path p k a c ∧ Path p k b c := by

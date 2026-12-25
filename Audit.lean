@@ -2246,3 +2246,6 @@ open LinearMatroid
 #print axioms LinearMatroid.AnchorRounds.schedule
 #print axioms LinearMatroid.AnchorUnion.oneBatch
 #print axioms LinearMatroid.BatchDistance.distance
+#print axioms LinearMatroid.WitnessAnchors.fixedList
+#print axioms LinearMatroid.WitnessAnchors.predict
+#print axioms LinearMatroid.WitnessAnchors.vcCap

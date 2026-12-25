@@ -1185,3 +1185,11 @@ chains of length k characterise the batch diameter within a factor of
 two (upper bound in Lean). Sparse anchors now give O(log² n), and a
 block sorting argument forces Ω(log n) for this approach. An estimate
 depending on which chains can actually exchange winners could help.
+
+WITNESS_ANCHORS.md stops after k rounds. Sample m random anchors,
+sort them and minimise the number of endpoints whose latest chain
+avoids the sample. Expected misses ≤ 2kD + 2n exp(−m(k+1)/n) for
+D the maximum number of new winners in one independent batch.
+Expected D = O(n/log n) now suffices on every minor. VC dimension
+of compatible greedy answers upper bounds D. A useful next question
+is how to destroy large shattering witnesses with few comparisons.

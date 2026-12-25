@@ -420,3 +420,4 @@ import LinearMatroid.CutPrices
 import LinearMatroid.AnchorRounds
 import LinearMatroid.AnchorUnion
 import LinearMatroid.BatchDistance
+import LinearMatroid.WitnessAnchors
