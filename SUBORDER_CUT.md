@@ -30,7 +30,8 @@ divergence decomposition for products. This recovers the
 [hidden block bound](BLOCK_ANCHORS.md) without fitting those models.
 
 For a uniform order J = 0. For two fixed lists of m labels each
-appearing in the same uniform permutation, use blocks pairing the
+appearing in the same uniform permutation, concatenate the first
+permuted list and then the second. Use blocks pairing the
 copies. Again J = 0. With individual colours J can be Θ(n log n)
 in this example, since a linear number of pairs are split and their
 relative order is visible on both sides. Thus the theorem by itself
@@ -167,7 +168,10 @@ light group for x. It need not determine the reports of its blockmates.
 
 **Probability calculation.** The message M may depend on extra
 comparisons beyond X. Use its true conditional kernel given X also
-under the product of the report marginals. For a fixed message
+under the product of the report marginals. On report vectors of
+zero joint probability send a distinct dummy message with zero
+targets. This defines the kernel everywhere and preserves the true
+message law. For a fixed nondummy message
 with u retained targets, expose all visible blocks' reports. Each
 hidden block must hit a specified event of marginal probability
 at most 2d. They are independent under the product, so the product
