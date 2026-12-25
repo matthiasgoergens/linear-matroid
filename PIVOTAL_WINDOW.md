@@ -95,6 +95,9 @@ the two direct exchanges alone would miss the contradiction.
 
 ## The recursion gap
 
+[Caching through a recursion](PIVOTAL_TREE.md) pays for asking all
+the frequent-pair questions at every node of an ordered split tree.
+
 The increase is measured **from the empty transcript**. It need
 not repeat after conditioning. The compatible bases need not form
 a matroid. Even if one passes to the ordinary matroids on the

@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
 
+* **[Caching comparisons through a recursion](PIVOTAL_TREE.md)** —
+  linear total cost for every fixed-radius neighbourhood of frequent
+  threshold partners in every ordered slice.
 * **[Frequent threshold partners](PIVOTAL_GRAPH.md)** — when independent
   rounding loses linear rank, many disjoint pairs are often pivotal.
   Cutting these pairs spends a bounded budget across recursive splits.

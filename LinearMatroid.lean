@@ -241,3 +241,4 @@ import LinearMatroid.PacketShift
 import LinearMatroid.MenuFilter
 import LinearMatroid.ProbeStability
 import LinearMatroid.PivotalGraph
+import LinearMatroid.PivotalTree

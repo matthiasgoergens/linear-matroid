@@ -1429,3 +1429,11 @@ open LinearMatroid
 #print axioms PivotalGraph.window
 #print axioms PivotalGraph.freeze_distance
 #print axioms PivotalGraph.orientation_cost
+#print axioms PivotalTree.observe
+#print axioms PivotalTree.step
+#print axioms PivotalTree.peak_ge
+#print axioms PivotalTree.path_bound
+#print axioms PivotalTree.approximate
+#print axioms PivotalTree.reset
+#print axioms PivotalTree.amortise
+#print axioms PivotalTree.telescope

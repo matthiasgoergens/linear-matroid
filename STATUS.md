@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Comparing partners throughout a tree](PIVOTAL_TREE.md).** O(n/τ⁴)
+distinct pairs ever reach threshold probability τ under recursive
+ordered splits. All fixed-radius neighbourhood orders cost linear
+comparisons in total for fixed τ.
+
 **[Frequent threshold partners](PIVOTAL_GRAPH.md).** Linear rank loss
 under independent rounding forces a linear matching of pairs with
 constant synthetic pivotal probability. A sharp cubic bound pays

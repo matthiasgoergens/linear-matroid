@@ -1,5 +1,9 @@
 # When independent sampling fails, look for frequent threshold partners
 
+[Across a recursion tree](PIVOTAL_TREE.md), even pairs which become
+frequent and fade before their endpoints separate cost linear total
+comparisons at any fixed threshold.
+
 [One round of actual comparisons](PIVOTAL_WINDOW.md) buys a linear
 change in the best compatible synthetic cost in the large-loss case.
 
