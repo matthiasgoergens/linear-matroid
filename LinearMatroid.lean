@@ -401,3 +401,4 @@ import LinearMatroid.TreeSpans
 import LinearMatroid.PrefixCovers
 import LinearMatroid.PrefixUnions
 import LinearMatroid.RangeRelease
+import LinearMatroid.Uncross

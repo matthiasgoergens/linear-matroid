@@ -240,3 +240,6 @@ for membership prediction. This example also uses a chain of windows.
 The Lean theorem `shiftMatching` proves the matching transfer for
 arbitrary duplicate-free lists of slots. The checker verifies both
 optimal bases for m from 1 to 23.
+
+[Uncrossing](UNCROSS.md) shows that the disagreements between any
+two possible optima admit a noncrossing matching of reversed comparisons.

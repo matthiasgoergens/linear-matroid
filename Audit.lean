@@ -2174,3 +2174,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RangeRelease.onePack
 #print axioms LinearMatroid.RangeRelease.band
 #print axioms LinearMatroid.RangeRelease.shiftMatching
+#print axioms LinearMatroid.Uncross.loads
+#print axioms LinearMatroid.Uncross.colours
+#print axioms LinearMatroid.Uncross.decrease
+#print axioms LinearMatroid.Uncross.far
+#print axioms LinearMatroid.Uncross.tight
