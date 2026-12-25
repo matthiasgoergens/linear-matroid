@@ -1481,3 +1481,9 @@ open LinearMatroid
 #print axioms HeatWindows.outside
 #print axioms HeatWindows.regions
 #print axioms HeatWindows.pay
+#print axioms GrowingBalls.doubled
+#print axioms GrowingBalls.arrive
+#print axioms GrowingBalls.cap_loss
+#print axioms GrowingBalls.alternatives
+#print axioms GrowingBalls.select_ratio
+#print axioms GrowingBalls.entropy

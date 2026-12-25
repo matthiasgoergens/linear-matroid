@@ -250,3 +250,4 @@ import LinearMatroid.MaskScale
 import LinearMatroid.CountNoise
 import LinearMatroid.MaskUnion
 import LinearMatroid.HeatWindows
+import LinearMatroid.GrowingBalls

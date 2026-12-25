@@ -3,14 +3,14 @@
 **Theorem (written proof).** For every matroid on n labels a Las
 Vegas algorithm finds a minimum basis with expected comparison cost
 
-    O(n √(L log₂(2L))),       L = 1 + log₂ n,
+    O(n √L),       L = 1 + log₂ n,
 
 on every input. Break ties by public ID. All structural searches
 are free. The algorithm uses minimax on comparison trees and has
 no claimed efficient RAM implementation.
 
 The [random epoch lemma](RANDOM_EPOCH.md) combines rare-bit
-amplification with [two-radius Gaussian score windows](TWO_RADII.md).
+amplification with [growing Gaussian blocks](GROWING_BALLS.md).
 Postponing repair lets us spend errors in proportion to the number
 of labels removed. The [earlier argument](MASK_UNION.md) used a
 cubic variance threshold and gave O(n L^(2/3)).
@@ -20,7 +20,7 @@ cubic variance threshold and gave O(n L^(2/3)).
 For any prior on strict orders let pᵢ be the membership probabilities
 of the true optimum. Put
 
-    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = √(L b),     δ = 1/64.
+    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = √L,     δ = 1/64.
 
 We prove by strong induction on n that for every such prior a predictor
 returns a subset with at most δn expected wrong membership bits and
@@ -37,7 +37,7 @@ zero can use any finite fallback.
 
 ## 2. Learn exactly as many levels as the entropy allows
 
-Let k = ⌈√(L/b)⌉. Bisect the true order by count, and let T_j
+Let k = ⌈√L⌉. Bisect the true order by count, and let T_j
 be the ordered label sets at depth j, determining all earlier sets.
 Stop at the first d ≤ k with H(T_d) ≥ n, or at k if none exists.
 The depth is a deterministic function of the prior. Since each
@@ -75,21 +75,21 @@ nodes below include expectation over T_j. The chain rule gives
 Discard nodes with θ < 1/(4k) from this accounting, losing at most
 n/4 entropy. Call a remaining node informative if
 
-    g ≥ c m θ²/log₂(2/θ),
+    g ≥ c m θ²,
 
 where c is the small constant from [the epoch lemma](RANDOM_EPOCH.md).
 
 **Informative nodes carry at least n/4 bits.** The entropy cutoff gives
 
-    ∑ g ≥ Ω(n/(k b))
+    ∑ g ≥ Ω(n/k)
 
-over these nodes, since θ ≥ 1/(4k) and log₂(2/θ)=O(b) on each. Learning T_{j+1}
+over these nodes, since θ ≥ 1/(4k) on each. Learning T_{j+1}
 instead of just a local A can only increase the expected squared
 change conditional on T_j. The node coordinates at a level are
 disjoint. The total variance drop on learning T_d therefore pays
 the entire sum by telescoping along the nested information T_j.
 Learn just T_d and predict on all its slices conditionally. The saving
-is Ω(C F(L)n/(k b)) = Ω(Cn), again against O(n) overhead. The errors
+is Ω(C F(L)n/k) = Ω(Cn), again against O(n) overhead. The errors
 add over the slices. No intermediate transcripts need to be reproduced.
 
 **Otherwise** the remaining noninformative nodes carry at least n/2
@@ -101,31 +101,31 @@ pieces. On these selected nodes use the following procedure.
 
 At a selected node apply the [epoch lemma](RANDOM_EPOCH.md) to
 choose between an exact split and a partial prediction. This costs
-O(m + k b u) since θ≥1/(4k) and log₂(2/θ)=O(b). For a
+O(m + b u) since log₂(2/θ)=O(b). For a
 split recurse on the two halves under their conditional priors.
 For a partial prediction sort the small blocks, fix the u selected labels
 to their predicted memberships and predict on the remaining minor,
 conditioning on the state and the small answers.
 
 Compare first to a hypothetical output with the exact residual optimum.
-The lemma bounds its expected error by δu given the state, including
+The lemma bounds its expected error by δ E u, including
 displacement on residual labels. By the triangle inequality the
-recursive prediction adds at most δ(m−u) on average. Hence δm
+recursive prediction adds at most δ(m−E u) on average. Hence δm
 suffices. In both cases all recursive calls are strictly smaller,
 including when j=0 and the selected node is the entire input.
 
 By total variance and the Lipschitz bound, the expected sum of
 child potentials is at most the node potential minus (1−δ) E u.
 Indeed removing u coordinates saves at least u, and switching to
-the residual optimum costs at most δu on average. Across the selected level,
+the residual optimum costs at most δ E u on average. Across the selected level,
 
-    ∑ E u ≥ Ω(∑ E[m θ/b]) ≥ Ω(n/(k b)),
+    ∑ E u ≥ Ω(∑ E[m θ]) ≥ Ω(n/k),
 
-using log₂(2/θ)=O(b) and the entropy mass of that level. Thus the
-saving is at least Ω(C F(L)n/(k b)). Since
-F(L)/(k b) tends to one, half the saving covers the O(n)
+using the entropy mass of that level. Thus the
+saving is at least Ω(C F(L)n/k). Since
+F(L)/k tends to one, half the saving covers the O(n)
 selection and partition overhead for large C. The other half,
-Ω(C F(L) ∑ E u), covers O(k b ∑ E u) for sorting by the same ratio.
+Ω(C F(L) ∑ E u), covers O(b ∑ E u) for sorting since b=O(F(L)).
 
 All constants in the overhead are independent of C. Choose the
 size threshold large enough for the asymptotic estimates, then C
@@ -159,15 +159,16 @@ finite tree the returned basis is exact. Monotonicity of F gives
 O(n F(L)) expected comparisons in total.
 
 The general linear bound remains open. The quadratic variance threshold
-still costs a factor k up to logarithms in combining informative nodes.
+still costs a factor k in combining informative nodes.
 
 ## Checks
 
-[HeatWindows](LinearMatroid/HeatWindows.lean) checks the far-pair
-estimate, local deficit, row sum, jitter cancellation and width pruning
-over rational scalars. It also checks the exterior displacement,
-two-region jitter budget and final payment arithmetic. The Gaussian interpolation, concentration and
-random epoch estimates are written arguments.
+[GrowingBalls](LinearMatroid/GrowingBalls.lean) checks the doubled
+cap, arrival arithmetic, choice of side for charging, growth alternative,
+finite averaging and entropy bookkeeping. [HeatWindows](LinearMatroid/HeatWindows.lean)
+checks inequalities for the earlier tapered profile. The Gaussian
+interpolation, continuous averaging and adaptive entropy argument
+remain written proofs.
 [MaskUnion](LinearMatroid/MaskUnion.lean) checks the amplification
 inequality for rational probabilities.
 [CountNoise](LinearMatroid/CountNoise.lean) checks the fluctuation
