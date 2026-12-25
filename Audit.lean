@@ -2195,3 +2195,6 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockOrder.available
 #print axioms LinearMatroid.BlockOrder.step
 #print axioms LinearMatroid.BlockOrder.third
+#print axioms LinearMatroid.DepthFirst.split
+#print axioms LinearMatroid.DepthFirst.potential
+#print axioms LinearMatroid.DepthFirst.root

@@ -408,3 +408,4 @@ import LinearMatroid.TreePeel
 import LinearMatroid.Promotion
 import LinearMatroid.ReceiptCut
 import LinearMatroid.BlockOrder
+import LinearMatroid.DepthFirst
