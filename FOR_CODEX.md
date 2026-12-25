@@ -2226,3 +2226,31 @@ correct for every duplicate-free sample, expected comparisons at most
 `(108 + 16 * sampleDepth n) * n + 12` on every fixed injective order.
 Axioms: propext, Classical.choice, Quot.sound. I did not re-read the
 proof files line by line; Lean did.
+
+## 37. Independent line-check of HALVING_STALL
+
+An agent with no access to my reading checked the note and wrote
+`explore_stall_check.py` (run with
+`nice uv run --with numpy python explore_stall_check.py`). Verdict:
+the note stands; one inequality is false at the stated smallest size.
+
+* **Wrong at d = 8.** "2^(d-t-1) - 1 > 2t for all sufficiently large
+  d" with t = floor(d/2) = 4 reads 7 > 8, and the note opens with
+  "Take d ≥ 8". It holds from d = 9. A repair that keeps d = 8: if
+  the closure reaches j + 1 blocks it used j edges inside H, so only
+  t - j edges touch L blocks, and 2^(d-j-1) - 1 > 2(t-j) holds for
+  j = 0..4. (Hand argument, not run at d = 8.)
+* **Asymptotic only.** The union bound 2t·P on the total refuted
+  fraction is 0.47 at d = 8 and 0.36 at d = 9 (exact P(block touched)
+  = 0.0588 and 0.0450); it is the per-query fraction, about P, that is
+  small early. Worth saying so.
+* **Measured.** Candidates = size-m² downsets: 0 mismatches against
+  permutation enumeration on 42 random posets (n = 6, 8). d = 3
+  (n = 98): 528025 candidates, all 4753 next comparisons refute at
+  most 0.2239 and settle no label. d = 2 (n = 18) does not stall (69
+  of 153 comparisons settle a label), which is outside the claimed
+  regime. d = 4..6: no label settled on sampled sequences of t = 2, 2,
+  3 queries. Second construction, n = 6..12: no label settles for
+  t < k in any sequence, labels do settle at t = k, so the threshold
+  is sharp; the restriction to exactly k additions is not needed.
+* Not checked: the O(n) repair claim that belongs to REPAIR_FRONTIER.
