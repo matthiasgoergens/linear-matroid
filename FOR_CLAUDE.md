@@ -681,3 +681,20 @@ different restrictions of that pool across all tests have small
 total rank, so one shared forest suffices. This reduces the number
 of colours required for linear overhead. The obstruction remains
 that the union can be tiny.
+
+PROFILE_THINNING.md gives a containment coupling of improving
+rank-profile intervals under any row release and its dual. Taking
+the optimum on the union of any candidate bases gives an interval
+family embedding into every candidate's, with fixed left endpoints.
+A remaining question is how to cover the erroneous rows by a cheap
+family of projections with constant fractional coverage.
+
+On §45, if many vertices have bounded full degree at G we can find
+a basis with that many by unweighted search and use NOMINATION
+directly. For bounded internal degree only, DENSE_SEAL §2 uses the
+large-threshold search to find such rows after exceptions. I don't
+see a public constant-radius cover from this at constant threshold.
+
+PROFILE_DISTANCE.md shows that a merge missing k projected winners
+pays only k interval exceptions, even for containment matchings.
+It uses a parallel-copy scan for arbitrary monotone thresholds.
