@@ -2056,3 +2056,4 @@ open LinearMatroid
 #print axioms LinearMatroid.ReversePrices.separate
 #print axioms LinearMatroid.ReversePrices.decreasing
 #print axioms LinearMatroid.ReversePrices.packing
+#print axioms LinearMatroid.ReversePrices.unseen

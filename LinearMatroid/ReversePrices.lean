@@ -83,6 +83,21 @@ theorem separate (N T : Nat → Nat → Prop) (l u r π a : Nat → Nat)
     have := first j x h
     omega
 
+/-- The first mark of the earlier row and any label of the later star
+    are incomparable in every relation respected by both orders. -/
+theorem unseen (r π : Nat → Nat) (P : Nat → Nat → Prop)
+    (hr : ∀ x y, P x y → r x < r y) (hp : ∀ x y, P x y → π x < π y)
+    (a b x y : Nat) (ord : π a ≤ π b) (rev : r y < r a)
+    (first : π b ≤ π x) (last : r x ≤ r y) :
+    ¬ P a x ∧ ¬ P x a := by
+  constructor
+  · intro h
+    have := hr a x h
+    omega
+  · intro h
+    have := hp x a h
+    omega
+
 /-- Every run forces strictly decreasing prices on every feasible choice. -/
 theorem decreasing {l u p : Nat → Nat} {i k m : Nat}
     (ok : ∀ j, j < m → l j ≤ p j ∧ p j ≤ u j)

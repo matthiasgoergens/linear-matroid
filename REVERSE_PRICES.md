@@ -50,6 +50,33 @@ exactly its star, and the independent retained winners give equality
 in the sum of ranks. See [the rank argument](CIRCUIT_PRICES.md#2-a-short-price-menu-with-exceptions).
 With certified edges suppressed we make **no** such minor inference.
 
+**An antichain even with extra information.** Choose π on all
+labels, extending P, all exchanges directed from G to its complement
+(including edges omitted from the working graph), and the marking
+constraints. Also put the cheapest mark before the other marks of
+its row. Its identity is already paid for in the code below. Hence
+the first mark b(i) is now the true cheapest mark.
+
+For any preceding i and later j in a run, and **every** label x in
+the star of j, we have
+
+    π(b(i)) < π(b(j)) ≤ π(x),       r(x) ≤ r(j) < r(b(i)).
+
+So even given G, the marks and their minima, the transcript cannot
+determine the relative order of b(i) and x. The two displayed orders
+witness both possibilities simultaneously for all these pairs.
+Both give G by the exchange criterion and preserve the marks by the
+precedence constraints. Here the information revealed excludes the
+price histogram and colours. This is about compatible inputs, with
+no claim that both orders have positive prior mass.
+
+In particular the first marks form an antichain. **Every permutation**
+of those marks extends to a compatible input. Add the desired order
+on the antichain before topological sorting. A cycle would require
+a nonempty path in the old constraints between distinct antichain
+members, or a cycle in the added total order. Different runs can
+have dependencies, so this gives no factorial product across runs.
+
 For an example take m successive groups of m pairs. Within each
 group put all winners before all outsiders. Each outsider touches
 its own winner and every winner in strictly earlier groups. This is
@@ -180,8 +207,8 @@ stars from the comparison transcript alone is still open.
 ## Checks
 
 [Lean](LinearMatroid/ReversePrices.lean) proves the interval
-construction, strict decrease along runs, the pairwise separation
-implication and the terminal packing inequality. The code length,
+construction, strict decrease along runs, pairwise separation,
+the two-order incomparability implication and the terminal packing inequality. The code length,
 search reduction and hard-prior argument above are written proofs.
 [The checker](check_reverse_prices.py) tests 150,660 combinations
 of strict orders, forward bipartite graphs on 3+3 labels and k from
