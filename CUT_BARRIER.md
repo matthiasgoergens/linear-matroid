@@ -261,3 +261,20 @@ proof are unchanged. Thus even allowing arbitrary solvers for
 components of size n^α fails to save this strategy if too few labels
 can bypass the reports. This statement concerns this new choice of
 parameters, with the same two matroid constructions.
+
+## Lean scope for the nested instance
+
+[HomeQuota](LinearMatroid/HomeQuota.lean) gives a rank oracle on
+lists. For each prefix boundary take the number of public winners
+before the boundary plus the number of queried labels at or beyond
+it. Minimise over boundaries, counting distinct ground labels.
+The empty prefix charges the size of the queried set, so a subset
+has full independent rank exactly when it meets every prefix quota.
+
+Lean proves the rank laws, that the designated set is a basis,
+and that a winner x exchanges with a loser y exactly for
+home(x) ≤ home(y). It proves `wins` for injective orders satisfying
+the required inequalities and `together` for cuts constant on the
+surviving exchanges. These statements allow arbitrary locations
+and label counts. Constructing the cube order family and tracking
+the reports throughout the recursive decoder remain separate.

@@ -109,3 +109,17 @@ therefore works for
 for an absolute sufficiently large C. There is no requirement of
 representability. The main unresolved issue is still the cost of
 handling menus with log size linear in n.
+
+## Formal scope
+
+[BallGrowth](LinearMatroid/BallGrowth.lean) and
+[GirthExpansion](LinearMatroid/GirthExpansion.lean) prove the
+expansion argument for a rational exponent A/B without real
+arithmetic. The radius premise is 3^(B^r) m^(A^r) < 4^(B^r),
+implied by (1). The graph hypothesis says that opposite radius-r
+balls around the same vertex meet only there, as follows from
+the exclusion of short cycles. The theorem `powerBound` combines
+this with the matroid rank argument. For loop-free residual links
+it proves |remaining X|^A ≤ |removed Y|^B under that separation
+condition. The packing construction, probabilistic method and
+asymptotic bounds above remain written arguments.

@@ -332,3 +332,7 @@ import LinearMatroid.SplitSort
 import LinearMatroid.ClientBudget
 import LinearMatroid.SplitAnchors
 import LinearMatroid.ConflictPacking
+import LinearMatroid.GirthExpansion
+import LinearMatroid.HomeQuota
+import LinearMatroid.SplitBound
+import LinearMatroid.MaskSpan
