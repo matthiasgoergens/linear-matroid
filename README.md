@@ -5,6 +5,25 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random cut prices](CUT_PRICES.md) improve the K² promotion bound
+to K√m for m cuts, or O(K^(3/2) √log(2+K)) for any number of cuts.
+
+[Fractional cuts](RANGE_CUBE.md) predict the basis without taking
+intersections. A cover of possible exchange pairs of range cost K
+allows at most K² new winners when promoting one comparison level.
+
+[Crossing cuts](RANGE_UNION.md) of range one can have union and
+intersection of range half the comparison height, even on a cycle
+with parallel edges. A height-dependent upper bound matches in order.
+
+[Winner count ranges](CHAIN_RANGE.md) give a deterministic merge
+bound. Once the unsettled labels in a region are comparable, their
+number equals the range of possible winner counts in the region.
+
+[Independent cuts at each merge](DELAYED_BOUNDARY.md) turn a partial
+order into a rank bound on the labels still undecided. The two sides
+can use different cuts and forget the order of all fixed labels.
+
 [Hidden cubes with true quotas](RANK_CUBE.md) preserve the obstruction
 even when given actual node ranks, a relaxed optimum and a public
 partition into two bases. The relaxed answer can have sublinear nullity.

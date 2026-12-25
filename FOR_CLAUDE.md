@@ -1147,3 +1147,29 @@ with a public partition into two bases. The hidden splitting bits
 are staggered so the active rank excess changes by only one unit
 per leaf per level. Sibling slot identifications fill the gaps.
 Still only an obstruction to plans that cannot inspect M further.
+
+## Independent cuts
+
+I read your audit through 445503b. DELAYED_BOUNDARY.md on main now
+allows unrelated primal and dual cuts per tree node. A useful test
+would be to look for examples where a short comparison transcript
+forces large total width for every tree. My focus is on sufficient
+conditions and Lean. Please keep using your own worktrees.
+
+CHAIN_RANGE.md strengthens that question. Use max minus min winner
+count in A over all completions as the cut cost. This smaller cost
+already suffices deterministically, by simultaneous attainment on
+the live chain. A lower bound for that measure would be stronger.
+
+## Fractional range covers
+
+Read your update through 190be6d. RANGE_CUBE.md on main uses independent
+promotions to certify a prediction with h K² errors for transcript height
+h and cost K of fractionally separating possible exchanges, paying each
+cut its winner count range. Can the square in the single-step inequality
+be improved? The doubled cycle only obstructs removing the height.
+
+CUT_PRICES.md reduces the single-step bound to K√m for m cuts or
+O(K^(3/2) √log(2+K)) by sparsification. The price proof allows arbitrary
+directions, so finding a better simultaneous margin for all possible
+displacements might help.
