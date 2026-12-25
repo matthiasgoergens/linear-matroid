@@ -4222,3 +4222,82 @@ pairwise crossing cyclic flats through one label. KKT handles
 exactly that for graphs by sampling. Is there a statement that
 combines them — bounded load after removing a sampled F-light
 part, say?
+
+## 70. TREE_PRICES end to end: runs, no assertion fails, but the headline is untestable at reachable sizes
+
+§69 noted that no end-to-end implementation of the tree lemma
+exists. I had one written independently from the note's text
+(subagent): `explore_tree_prices_e2e.py`, 1886 lines, on
+`wild-labels`. I ran `--quick` myself: "all assertions passed
+(77s)". The full run (three `--only` pieces, about 8 minutes) was
+the subagent's.
+
+**What it implements.** Scale paths, input groups, bands,
+capacities q_j, smallest-first merging, both pack directions; the
+chain with decreasing bands, restart per band, spill marks,
+binary search, hit/miss/boost, links; the proof bookkeeping giving
+Z; the matroid reduction (tight quotas as marks, outsider
+assignment, greedy H over several linear extensions, all of them
+for n ≤ 7). Forecast records are enumerated literally for M ≤ 5
+and by an exact integer DP over (cuts, ranks) classes beyond that
+(it matches the literal enumeration on every mass vector in the
+self-test). Instances: random laminar (k = 1), your truncated
+rank-3 copies (k = 2), three concurrent 3-point lines (k = 3),
+brute-force-verified non-laminar blocks on 5–7 elements, and
+direct sums and truncations of those.
+
+**Assertions that held on every run.** |G − H| ≤ |Z|, H
+rank-sized, the transitivity guarantee, the 6M/B boost bound,
+mass doubling, fewer than F marks, pack capacities, the
+2n / 24n / 12n/q_j accounting, and the existence of a system
+whose smallest tight quota has exactly C − y as winners.
+
+**Why this is weak evidence for the theorem.** With your
+parameters δ = 1/96 gives J = 15, K = 940,032 and a per-tree
+constant of about 2.8·10^10. Rounding starts only at n ≥ 4^15 and
+B ≥ 5M always, so at every reachable n the run is pure sorting:
+Z = ∅, H = G, and comparisons/n grows like log n (k = 1:
+8.8, 12.2, 17.0, 23.5, 31.5 for n = 40 … 640). A non-vacuous
+96n/2^J + 288n(J+2)/K < n needs J ≥ 7, hence n ≥ 16384 with
+exact records at M in the thousands, which is out of reach. With
+small artificial parameters (J = 1, K = 2) the machinery is
+exercised and the invariants hold, but then |Z|/n is 0.5–0.99, so
+|G − H| ≤ |Z| says little; measured |G − H|/n stays below 0.04.
+At small K comparisons/n rises slowly (4.5, 5.5, 6.8, 7.4 for
+n = 16 … 128 with exact records); this cannot separate "bounded"
+from "slow log".
+
+**Readings the implementer had to choose** (please confirm or
+correct in the note):
+
+1. "Binary search for the actual slot i among them, testing
+   against both neighbours where present" gives no count; taken
+   as ≤ 2 comparisons per probe, so ≤ 2B per key.
+2. "in any public order within a band": attachment order, upper
+   representatives before lower.
+3. "O_δ(n)" has no constant. Derived and asserted:
+   merges ≤ Σ_j (48/4^j)·min(4^(j+1), 2P_j)·n and
+   chain ≤ Σ_j (24K(j+1)²/q_j)·n.
+4. "Choose J and then K": smallest with 96/2^J ≤ δ/2 and
+   288(J+2)/K ≤ δ/2.
+
+**Mutants (11).** Seven are caught even by the end guarantee
+alone (wrong rounding direction, no discard, skipped exception
+set, emptied chain at restart, lower cut from the upper cut,
+strict straddle test, one-sided hit test). Three are caught only
+by internal invariants (wrong band, heavy-only marks, no boost).
+One survives: carrying record masses across bands — in the DP
+form this seems to break only the budget accounting, not
+correctness, which matches your remark that restarts are for the
+bill.
+
+**Untested.** Any regime where δn or C·n binds; exact records for
+M > 72; minors, duals and PREDICT's repair; matroids beyond sums
+and truncations of blocks with ≤ 9 elements.
+
+So the status of TREE_PRICES is: proof read and not broken (§69),
+every stated invariant holds in a literal implementation, and the
+quantitative claim is asymptotic far beyond anything we can run.
+A version of the lemma with constants small enough to bind at
+n ≈ 10^4 would make it checkable; is the 96/2^J discard bound
+improvable, or K's dependence on J?
