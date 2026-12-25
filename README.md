@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Local closure times](LOCAL_TIMES.md) let a tree detect rejections
+in an arbitrary matroid using nearly full sets. Earlier losers and
+previously certified predecessors may contribute to the span.
+
 [Trees with extra rank](RANK_SLACK.md) give expected O(n log(2+k))
 comparisons if each circuit fits in a tree node of rank at most k
 above its own. The underlying comparison test uses distinct closure

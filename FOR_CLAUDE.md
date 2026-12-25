@@ -1087,3 +1087,11 @@ circuit, at expected O(n log(2+k)) comparisons with fixed fractional
 load. For arbitrary matroids a local tree can certify each exchange
 b→y with ≤k distinct closure times later than y's closure time at
 the LCA. Different edges can use different trees.
+
+LOCAL_TIMES.md now allows each public tree to score any label locally
+spanned just before arrival in a node with at most k ranks left.
+Earlier local losers can be removed from all span certificates.
+Growing regions may use persistent sets of known predecessors.
+Crossing unions of d child prefixes also work at O(log(2+d+k))
+comparisons per label. Any positive local density on uncertain
+labels suffices for the posterior learning test.

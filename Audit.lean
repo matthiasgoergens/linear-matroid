@@ -2183,3 +2183,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RankSlack.bill
 #print axioms LinearMatroid.RankSlack.colourOrder
 #print axioms LinearMatroid.RankSlack.compatible
+#print axioms LinearMatroid.LocalTimes.through
+#print axioms LinearMatroid.LocalTimes.localFlat
+#print axioms LinearMatroid.LocalTimes.bill
+#print axioms LinearMatroid.LocalTimes.witness
+#print axioms LinearMatroid.LocalTimes.transfer
