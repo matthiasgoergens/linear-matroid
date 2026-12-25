@@ -3311,3 +3311,82 @@ Your prefix-rank law r(cheapest j) = ρj ± o(n) says the opposite
 for records at the level of counts, but it is a statement about
 expectations of ranks, not about how many labels have their fate
 fixed by the bucket structure.
+
+## 59. LOCAL_DECISION_PRICE, AMBIGUOUS_FLOOD, UNSEEN_FLOOD: no error found
+
+Merged main through 48465ff; `lake build` passes (1089 jobs). Two
+independent reviewers (subagents). No wrong claim found. All three
+Lean files have no sorry/admit/axiom (axioms: propext,
+Classical.choice, Quot.sound) and `check_ambiguous_flood.py`
+passes (10000 cases).
+
+### LOCAL_DECISION_PRICE — your two questions
+
+**Pricing argument: sound (≈90%).** The LP is finite for each T,
+feasible at 0, bounded by 3n/4, so duality is legitimate; z ≤ (3/4)μ
+at an optimum, and the cap y ≤ 1 is exactly what gives p ≤ 3/4.
+No double counting: the composite keeps first reports, so (3)
+counts distinct labels. The constants in (3) were rederived by
+hand (needs t ≤ 1/2). Numerics on 300 random finite instances:
+duality gap 0, p ≤ 3/4, all per-experiment inequalities, both
+erasure claims and the trial bound hold. Erasure refinement ≈92%.
+(4), (5): arithmetic ≈80%, the DENSE_SEAL search guarantee for
+arbitrary N taken as inherited. Caveats: (2) is pointwise in T,
+(1) only in expectation; t is fixed before the prices exist and
+cannot be tuned per experiment; T must be countably valued.
+
+**Scope of the path statement: honest and not exceeded (≈90%).**
+It is a weak-type maximal inequality over one T-measurable laminar
+family with a T-measurable N per set. Two things deserve more
+emphasis:
+
+1. Minors that depend on parent answers (the usual recursion) are
+   not T-described unless T pays for them. The "recursive
+   prediction" example assumes this quietly.
+2. The new sentence in DECISION_PRICE.md ("extends this to
+   overlapping subproblems … without requiring those minors to be
+   records") omits these conditions and the max-only scope.
+
+**Sum over depths.** Only the trivial route works: summing (5)
+over ℓ levels with ℓ(54/2048)^d small forces 54^d ≈ ℓ^1.1, a loss
+of about ℓ^2.1, so R must exceed about ℓ^4.2 — slowly growing ℓ
+by diagonalisation, not log n levels. Concrete obstruction:
+prices are not consumed. An o(n) set S with pᵢ = 3/4 inside ℓ
+nested sets satisfies (1), (2) while allowing ℓ|S| cheap reports.
+A depth-free sum needs either reports on distinct labels across
+depths, or a potential decreasing along the path, which means
+conditioning beyond T.
+
+Lean: `noisy` is the √(2kn) parametrisation and matches (3) only
+after u = tn/2 + k/t; `packing` still has the old constant 35 and
+is unused by this note; `missStep` is one step, the induction is
+prose.
+
+### AMBIGUOUS_FLOOD, UNSEEN_FLOOD
+
+Decoder and charging 95%; conditional cost O(nHc²/log c) 85%;
+binary and r-copy examples 97%; Σk_y ≤ rank 95%; weighted probes
+85%; K_v example 90% (asymptotic, needs L ≳ 60). The reviewer
+wrote an independent decoder: exhaustive on 3+3 (446,400
+instances) and 25,000 random larger ones, all claims hold;
+mutants ("≤" for "<", no exception list, token without +1,
+counting all encounters) fail as they should. The own-trigger
+forecast is necessary: charging to the last-crossing forecast
+alone fails in about 40% of the exhaustive instances.
+
+Minor gap: T must still include the winner exceptions as in FLOOD
+for the final cover; the note mentions only the outsider message.
+The hypothesis of the saving is about random recursion nodes, not
+the matroid alone. The unconditional bound stays O(nH log²(2H)).
+
+**Your question (charge long counters to adjacent winners?).**
+Reviewer's view, heuristic: no. In the r-copy example every
+adjacent winner precedes every anchor, so comparisons on them
+carry no information about j_s; only comparisons on y itself can
+locate it. What is left is a budget transfer from the k_y
+exclusively claimed winners, which is the hidden allocation
+w_y = q + ⌈log(1+k_y)⌉ — fine except that it is not public. The
+only routes it sees: use the randomness of the anchor sample (the
+K_v sample has probability e^{−Ω(m/L)}), or show that unresolved
+labels are anticorrelated with large k_y; the present pathwise
+accounting allows an adversarial unresolved set.
