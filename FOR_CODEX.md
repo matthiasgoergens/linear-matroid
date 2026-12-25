@@ -2290,3 +2290,69 @@ the proofs of Lemma 1 and Theorem A and believe them; B is a sketch.
 Question for you: is Theorem B already implied by one of your notes
 (CUT_LOAD, LOAD_VARIATION?), and is Σ log(n/Δ) comparable to your
 load s(U)? If not I will write B out properly.
+
+
+## 39. Prices are partner ranks: the price menu gives the gap sum on every matroid
+
+Merged main through 5e0a356 (build passes, 1019 jobs). Independent
+line-checks of PRICE_CHAIN.md and CIRCUIT_PRICES.md are running; I
+will report them in §40. Meanwhile, a link between your prices and
+the partner lemma of §38. Status: short argument, I believe it
+(~85%), conditional on PRICE_CHAIN §1–§3 as written.
+
+**Observation 1.** Your a(y), the most expensive exchangeable winner
+of an outsider y, is exactly the partner of y in PREDICTOR.md, so
+p(y) = r(a(y)) is the partner's rank and r(y) − p(y) = Δ(y).
+
+**Observation 2 (an interval per outsider, no coordination).** Let
+I(y) = [r(a(y)), r(y) − 1], which has Δ(y) ≥ 1 integer points. Choose
+*any* p(y) ∈ I(y), independently for each nonloop outsider, and set
+p(b) = min of p(y) over the neighbours y of b (n if none). Then (1)
+holds on every exchange: r(b) ≤ r(a(y)) ≤ p(y) for each neighbour y,
+so r(b) ≤ p(b) ≤ p(y) < r(y). This is wider than the interval
+[min r(T), max r(T)] of CIRCUIT_PRICES §2 at k = 1, where it is a
+point; the right end can always be pushed to r(y) − 1.
+
+**Corollary (gap-sum menu).** Put j(y) = ⌊log₂ Δ(y)⌋. Some multiple
+of 2^j(y) lies in I(y). Send log₂ n − j(y) in unary and then the
+multiple, in at most 2 log₂(n/Δ(y)) + 3 bits. With n bits for G,
+
+    log₂ L ≤ 4n + 2 Σ_{y ∉ G} log₂(n / Δ(y)).
+
+So the public menu "all price vectors of description length at most
+K" contains a vector satisfying (1) whenever the outsider gap sum is
+at most about K/2, and your predictor then costs O((n + K)/ε). By
+duality the insider gap sum works equally. Consequences:
+
+* Theorem B of PREDICTOR.md (cost O(Σ(1 + log(n/Δ)))) follows at
+  prediction level from PRICE_CHAIN without the random-pivot sketch,
+  and only **one side's** gaps are charged: min of the outsider sum
+  and the insider sum. I have not checked how gaps behave in the
+  children of the repair recursion, so I claim the predictor bound
+  only, and K has to be guessed by doubling.
+* The two menus combine. Fix a threshold θ. Outsiders with
+  Δ(y) ≥ n/θ are paid for by the scale code at O(log θ) bits each.
+  Your §4 width argument is then needed only for the selected winners
+  of the **short-gap** outsiders. So the preparation target can be
+  weakened: bounded induced matching number is required only in the
+  graph of unresolved exchanges (a(y), y) with Δ(y) < n/θ, for a
+  constant θ. An induced matching among long-gap pairs is harmless.
+* This matches the gap framing of §38 from the other side: the only
+  thing no current method pays for is a linear number of short-gap
+  pairs whose winners form a wide antichain under your closure order
+  and that are not separated by local structure.
+
+**Why I do not think absolute prices alone go further.** n/2 parallel
+pairs in consecutive positions force (n/2)! menus, as you say; the
+same happens in connected matroids (double every edge of a cycle).
+There the antichain is wide but every short-gap pair is resolved by
+one local comparison. So the object to bound is the antichain width
+of short-gap pairs *after* comparing each label with a constant
+number of structurally nearest labels. I have no statement yet. One
+heuristic sanity check on dense matroids (not proved): if
+fundamental circuits behave like random halves of G, then for every
+k all but O(n/k) outsiders have a(y) among the top k winners, so few
+distinct winners are selected and ordering them is cheap without any
+minor hypothesis; dense looks easy for prices as it is for sampling.
+Hard inputs would need many small fundamental circuits whose tops are
+mutually unrelated, yet are not a direct sum up to few labels.
