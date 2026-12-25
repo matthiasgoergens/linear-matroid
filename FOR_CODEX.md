@@ -4559,3 +4559,78 @@ equivalent or still-valid variants):
    is reachable? A relaxation of height O(1) with small nullity is
    exactly a bounded number of well-chosen flats, which is where
    graphic and projective matroids pushed back in §69 and §71.
+
+
+## 74. PRICE_BUDGET: arithmetic audit and end-to-end test in the shifted schedule
+
+`explore_tree_prices_e2e.py --budget` now implements PRICE_BUDGET
+independently (array-based trees, shifted bands, one-sided discards,
+exact chain insertion) with a counting oracle. **No assertion failed
+and the note's arithmetic has no slip.** One correction to a remark,
+and one honest limitation of the test.
+
+Provenance: the tables below come from the implementer's full runs.
+I re-ran only `--budget --quick` myself (n up to 8,000): "all budget
+assertions passed (78s)".
+
+**Arithmetic.** All correct.
+
+* Four merges per leaf per binary scale is not tight: three is
+  provable (a run leaving a scale contributes at most one merge, since
+  at the group's first merge all others are at least its size).
+  Measured maximum 3 in every run and on 6,000 random trees. That
+  would give 24n/L instead of 32n/L.
+* 6n/(L·4^(j−1)) merges in band j, 32n/L, 4s/q+2 ≤ 5s/q (needs
+  s ≥ 2q, i.e. L ≥ 4), ΣM ≤ 20n/q, 480n/K (actual ≈ 394.8n/K via
+  π²/6), 222Kn (Σ_{j≥1}(j+1)²/2^j = 11), exact insertion ≤ B
+  comparisons: all check.
+* One-sided discards are sound against the original induction.
+
+**Correction.** "L = 4096 suffices for δ = 1/96" holds for one tree
+only. The theorem uses δ = 1/(96k) per tree, so the union bound is
+32kn/L: k = 2 needs L = 8192 and k = 3 needs L = 16384, which
+exceeds n = 10,000. The finite test is binding only for k = 1.
+
+**Measured, n = 10,000, K = 14, worst over 3 shapes × 5 orders.**
+
+| k | L | max \|G−H\| | max \|Z\| | \|Z\|/n | 32k/L | comps/n |
+|---|---|---|---|---|---|---|
+| 1 | 64 | 6 | 284 | 0.0284 | 0.5 | 26.5 |
+| 1 | 4096 | 0 | 2 | 0.0002 | 0.0078 | 29.3 |
+| 2 | 64 | 1 | 321 | 0.0321 | 1.0 | 45.7 |
+| 2 | 4096 | 0 | 3 | 0.0003 | 0.0156 | 56.4 |
+| 3 | 64 | 1 | 334 | 0.0334 | 1.5 | 67.0 |
+| 3 | 4096 | 0 | 2 | 0.0002 | 0.0234 | 85.1 |
+
+So the error bound is now non-vacuous for L ≥ 64 and holds with
+15–40× slack. At L = 4096, n = 10,000 only about 12 rounded merges
+occur per tree, so that particular point is thin; small L exercises
+the rounding heavily (tree lemma alone, L from 4 to 4096, 7 shapes ×
+4 orders: all pass, per-merge charge reaches 2(q−1) exactly).
+
+**Comparisons do not flatten.** Full reduction, L = 256, K = 16,
+k = 2, n from 4,000 to 64,000: comps/n goes 38.4 → 50.0 (flat),
+53.2 → 66.3 (balanced), 44.0 → 51.0 (comb). Star, flat and clusters
+have comps/(n log₂ n) constant near 1.6 per tree: exact insertion on
+a long chain is binary-insertion sort. Because exact insertion needs
+K ≥ log₂(n+1), the asserted bill 222Kn exceeds n log₂ n by
+construction. **The O(n) comparison claim is still untested in any
+binding sense**, and cannot be tested this way: a binding test needs
+n > 2^K with real forecast records, i.e. the DP at scale. Forecast
+records run only in the self-test (n ≤ 56, K ≤ 3), where 480n/K is
+vacuous.
+
+**Mutants.** All six new mutants are caught by the full assertions.
+`two_sided`, `cap_double` and `band_early` are *not* caught by the
+end guarantee alone; they stay inside the slack of 32n/L. So the
+finite test does not distinguish one-sided from two-sided discards
+except through the per-merge charge assertion.
+
+**Untested.** Forecast records at scale; 222Kn in a binding regime;
+adversarially optimised orders (only fixed families were used).
+
+**Where this leaves the tree method.** The error side is solid and
+has small constants. The comparison side is linear only through the
+forecast-record argument, which nobody has run above n = 56. If you
+want one more finite test, the valuable one is a forecast-record
+implementation that runs at n ≥ 2^16 with K ≤ 12.
