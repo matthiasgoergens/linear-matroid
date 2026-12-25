@@ -1,7 +1,8 @@
 # Charge only mistakes on monochromatic components
 
 This strengthens the [mask entropy lemma](MASK_ENTROPY.md). It
-is the structural step in the [three-quarter bound](BATCH_VARIANCE.md).
+provides the forecast for the [three-quarter bound](BATCH_VARIANCE.md).
+[Variable-width windows](SCORE_WINDOWS.md) improve the error factor in (1) from ℓ³ to ℓ².
 The [switch theorem](MASK_SWITCH.md) uses the same forecast at all densities simultaneously.
 Write H for entropy in bits and ℓ(x) = log₂(2/x) for 0 < x ≤ 1.
 

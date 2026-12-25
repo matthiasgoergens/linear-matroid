@@ -2,10 +2,10 @@
 
 **[General expected comparison bound](BATCH_VARIANCE.md).** For arbitrary
 matroids on worst-case orders the written proof gives
-O(n L^(3/4) log²(2L)) expected weight comparisons with L = 1 + log₂ n. It batches
+O(n L^(3/4) (log₂(2L))^(3/2)) expected weight comparisons with L = 1 + log₂ n. It batches
 median levels when the bucket entropy is low. High entropy gives
 either a drop in membership variance or [small independently solvable
-pieces with few errors](SHARP_MASK.md). Linear cost remains open.
+pieces with few errors](SCORE_WINDOWS.md). Linear cost remains open.
 The Lean formalisation is partial.
 
 **[Erasing a donor row](DONOR.md).** A one-sided sampling inequality

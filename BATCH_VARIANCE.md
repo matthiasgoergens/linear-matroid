@@ -3,7 +3,7 @@
 **Theorem (written proof).** For every matroid on n labels a Las
 Vegas algorithm finds a minimum basis with expected comparison cost
 
-    O(n L^(3/4) log₂²(2L)),       L = 1 + log₂ n,
+    O(n L^(3/4) (log₂(2L))^(3/2)),       L = 1 + log₂ n,
 
 on every input. Break ties by public ID. This improves the
 [39/40 exponent](SUBSORT.md). All structural searches are free.
@@ -13,7 +13,7 @@ efficient RAM implementation.
 Three changes matter. We learn the **exact** ordered buckets at
 the end of a batch. This lets us add the variance drops from all
 preceding levels. When an uncertain split gives little information
-about winners, [a sharper mask lemma](SHARP_MASK.md) gets an error
+about winners, [variable-width prediction](SCORE_WINDOWS.md) gets an error
 bound proportional to the number of labels removed. Finally repair
 uses a general comparison solver at its leaves.
 
@@ -23,7 +23,7 @@ For every prior on strict orders let D be the minimum expected
 comparison count of a deterministic tree correct on every order.
 Let pᵢ be the membership probabilities of the true optimum, and put
 
-    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),    F(L) = L^(3/4) b².
+    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),    F(L) = L^(3/4) b^(3/2).
 
 Conditioning on T saves E∑(Pr[i wins | T]−pᵢ)² in W. Once the
 pieces are known the conditional potentials add over disjoint
@@ -59,7 +59,7 @@ from [set maxima](THEORY.md#verification-and-sampling).
 
 ## 2. Learn exactly as many levels as the entropy allows
 
-Let k = ⌈L^(1/4)/b²⌉. Bisect the true order by count, and let T_j
+Let k = ⌈L^(1/4)/b^(3/2)⌉. Bisect the true order by count, and let T_j
 be the ordered label sets at depth j, determining all earlier sets.
 Stop at the first d ≤ k with H(T_d) ≥ n, or at k if none exists.
 The depth is a deterministic function of the prior. Since each
@@ -99,13 +99,13 @@ Discard nodes with θ < 1/(4k) from this accounting, losing at most
 n/4 entropy. For the rest ℓ(θ) = log₂(2/θ) = O(b). Call a remaining
 node informative if
 
-    g ≥ c m θ⁴ / b⁸,
+    g ≥ c m θ⁴ / b⁶,
 
 for a sufficiently small absolute c > 0 to be fixed below.
 
 **Informative nodes carry at least n/4 bits.** The entropy cutoff gives
 
-    ∑ g ≥ Ω(n/(k³ b⁸))
+    ∑ g ≥ Ω(n/(k³ b⁶))
 
 over these nodes, since θ⁴ ≥ θ/(4k)³ on each one. Learning T_{j+1}
 instead of just a local A can only increase the expected squared
@@ -113,7 +113,7 @@ change conditional on T_j. The node coordinates at a level are
 disjoint. The total variance drop on learning T_d therefore pays
 the entire sum by telescoping along the nested information T_j.
 Learn just T_d and solve all its slices conditionally. The saving
-is Ω(R F(L)n/(k³ b⁸)) = Ω(Rn), again against O(n) overhead.
+is Ω(R F(L)n/(k³ b⁶)) = Ω(Rn), again against O(n) overhead.
 No query transcripts from intermediate levels have to be reproduced.
 
 **Otherwise** the remaining noninformative nodes carry at least n/2
@@ -128,10 +128,10 @@ procedure.
 On a selected piece the optimum fills A to rank. By Cauchy–Schwarz
 the expected slack relative to its prior marginals is at most
 
-    √(mg) ≤ √c m θ² / b⁴.
+    √(mg) ≤ √c m θ² / b³.
 
-Apply the [sharper mask lemma](SHARP_MASK.md). It removes a fraction
-v ≥ Ω(θ/ℓ(θ)²) ≥ Ω(1/(k b²)) into small blocks of size O(k b²).
+Apply the [variable-width prediction](SCORE_WINDOWS.md). It removes a fraction
+v ≥ Ω(θ/ℓ(θ)) ≥ Ω(1/(k b)) into small blocks of size O(k b).
 The expected number of wrong bits in the combined prediction is
 
     e ≤ O(√c vm/b).
@@ -139,15 +139,17 @@ The expected number of wrong bits in the combined prediction is
 Choose c so small that e plus the error-dependent cost in (1)
 divided by R F(L) is at most vm/4. This is uniform in all nodes.
 
-Sort the small blocks. Solve only the remaining ordinary block
-with its distributional tree. Its potential is at most the original
-local W minus vm plus e. Repair by (1). The overhead O(Rm) and
-the O(vm log(2k b²)) small-block sorting cost together fit within
-R F(L) vm/4 for large n, since F(L)/(k b²) tends to infinity.
+Sort the small blocks. Fix their predictions and solve the remaining
+minor with its tree conditional on those predictions. Its expected
+potential is at most the original local W minus vm plus e by total
+variance and the residual error estimate in the window proof.
+Repair by (1). The overhead O(Rm) and
+the O(vm log(2k b)) small-block sorting cost together fit within
+R F(L) vm/4 for large n, since F(L)/(k b) tends to infinity.
 The net saving per selected piece is at least R F(L) vm/2.
 Thus the total expected saving is
 
-    Ω(R F(L)n/(k² b²)) = Ω(Rn),
+    Ω(R F(L)n/(k² b)) = Ω(Rn),
 
 which more than covers the O(n) comparison cost of learning T_j.
 If j = 0 the selected piece is the entire input, and the local

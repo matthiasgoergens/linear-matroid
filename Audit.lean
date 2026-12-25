@@ -1457,3 +1457,7 @@ open LinearMatroid
 #print axioms MaskEntropy.switch_charge
 #print axioms MaskEntropy.switch_layers
 #print axioms Donor.endpoint
+#print axioms ScoreWindows.xor_bound
+#print axioms ScoreWindows.perturb
+#print axioms ScoreWindows.active
+#print axioms ScoreWindows.fix_one
