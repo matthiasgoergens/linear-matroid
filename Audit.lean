@@ -1756,3 +1756,7 @@ open LinearMatroid
 #print axioms HomeQuota.prefix_tight
 #print axioms HomeQuota.wins
 #print axioms HomeQuota.together
+#print axioms Runnable.simAsk_response
+#print axioms Runnable.split_play_budget
+#print axioms Runnable.atLeast_val
+#print axioms Runnable.split_play_sorted

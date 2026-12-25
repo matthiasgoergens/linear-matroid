@@ -318,3 +318,4 @@ import LinearMatroid.ClientBudget
 import LinearMatroid.ConflictPacking
 import LinearMatroid.GirthExpansion
 import LinearMatroid.HomeQuota
+import LinearMatroid.SplitBound

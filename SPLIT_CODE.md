@@ -339,7 +339,15 @@ interval identity and merge sort's order, permutation and cost.
 number of scripts being ≤ 2^B and the local `Answers` interface.
 Twice the number of comparisons is at most 15(B+n)+24. It proves
 the cache and positive-weight invariants along execution and derives
-strict continuation at every miss. Instantiating `Answers` requires
-the executable anchor tests to implement one step and the public
-filter at cost ≤ 3 per miss and zero per cached answer. The bound
-excludes sorting and any certificate fallback.
+strict continuation at every miss.
+
+[SplitAnchors](LinearMatroid/SplitAnchors.lean) and
+[SplitBound](LinearMatroid/SplitBound.lean) now discharge that
+interface for the executable simulator. Claude's
+`Runnable.split_play_sorted` assumes sorted anchors, a comparator
+implementing strict weight order, a duplicate-free ground list
+and at most 2^B scripts. It bounds the cost of playing the actual
+client tree, including cache misses and public filtering. The
+script count for this tree, anchor and terminal sorting costs in
+the complete program, and absence of fallback still need to be
+connected to this theorem.
