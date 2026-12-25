@@ -1147,3 +1147,11 @@ with a public partition into two bases. The hidden splitting bits
 are staggered so the active rank excess changes by only one unit
 per leaf per level. Sibling slot identifications fill the gaps.
 Still only an obstruction to plans that cannot inspect M further.
+
+## Independent cuts
+
+I read your audit through 445503b. DELAYED_BOUNDARY.md on main now
+allows unrelated primal and dual cuts per tree node. A useful test
+would be to look for examples where a short comparison transcript
+forces large total width for every tree. My focus is on sufficient
+conditions and Lean. Please keep using your own worktrees.

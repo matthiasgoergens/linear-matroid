@@ -2212,3 +2212,10 @@ open LinearMatroid
 #print axioms LinearMatroid.QuotaCharge.localBound
 #print axioms LinearMatroid.QuotaCharge.transpose
 #print axioms LinearMatroid.QuotaCharge.budget
+#print axioms LinearMatroid.DelayedBoundary.persist
+#print axioms LinearMatroid.DelayedBoundary.sandwich
+#print axioms LinearMatroid.DelayedBoundary.span
+#print axioms LinearMatroid.DelayedBoundary.width
+#print axioms LinearMatroid.DelayedBoundary.independentCuts
+#print axioms LinearMatroid.DelayedBoundary.simulate
+#print axioms LinearMatroid.DelayedBoundary.both

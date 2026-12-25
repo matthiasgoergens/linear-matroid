@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Independent cuts at each merge](DELAYED_BOUNDARY.md) turn a partial
+order into a rank bound on the labels still undecided. The two sides
+can use different cuts and forget the order of all fixed labels.
+
 [Hidden cubes with true quotas](RANK_CUBE.md) preserve the obstruction
 even when given actual node ranks, a relaxed optimum and a public
 partition into two bases. The relaxed answer can have sublinear nullity.
