@@ -12,6 +12,9 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Exact optimisation for independent nonidentical weights](PRODUCT_EXACT.md)** —
+  deterministic, correct on every order, with linear expected
+  comparisons for any known product law on the weights.
 * **[Predict almost the entire basis in one batch](PRODUCT_GRID.md)** —
   independent nonidentical priorities with adversarial moves.
 * **[Deterministic MST without an approximate queue at runtime](MST_TABLES.md)** —
