@@ -1487,3 +1487,6 @@ open LinearMatroid
 #print axioms GrowingBalls.alternatives
 #print axioms GrowingBalls.select_ratio
 #print axioms GrowingBalls.entropy
+#print axioms StoppedPaths.through_stop
+#print axioms StoppedPaths.test
+#print axioms StoppedPaths.budget

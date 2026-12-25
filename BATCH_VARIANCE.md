@@ -15,6 +15,9 @@ Postponing repair lets us spend errors in proportion to the number
 of labels removed. The [earlier argument](MASK_UNION.md) used a
 cubic variance threshold and gave O(n L^(2/3)).
 
+[Adaptive stopping paths](STOPPED_PATHS.md) give a second proof
+using every level, and a transfer theorem for stronger local estimates.
+
 ## 1. Induct on an approximate answer
 
 For any prior on strict orders let pᵢ be the membership probabilities

@@ -8,6 +8,11 @@ either a drop in membership variance or [small independently solvable
 pieces with few errors](RANDOM_EPOCH.md). Linear cost remains open.
 The Lean formalisation is partial.
 
+**[Adaptive stopping paths](STOPPED_PATHS.md).** The same bound follows
+by using predictions at every level. Improving the local variance
+exponent from 2 to α in [the epoch lemma](RANDOM_EPOCH.md) would give
+O(n (log₂(2L) + L^(1−1/α))) expected comparisons.
+
 **[Erasing a donor row](DONOR.md).** A one-sided sampling inequality
 for monotone submodular functions transfers [block switches](MASK_SWITCH.md)
 to independent samples from the actual optimum's block marginals.
