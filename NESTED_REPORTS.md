@@ -80,10 +80,17 @@ range. Write [p,q] for the result. It contains s and uses no future
 replies. In particular a label can be a target now and a source later.
 
 List the target bins cut by p or q, meaning that the integer in
-question belongs to (l,h]. Also list every bin cut by at least 1/K
-of all distinct trigger dates in [p,q]. The denominator includes
-dates separating two bins, even though those dates cut neither.
-Disjointness of cut ranges bounds the list size by K+2.
+question belongs to (l,h]. Let A be the set of distinct positive
+trigger dates in [p,q]. It contains s. Also list a bin [l,h] as
+heavy exactly when
+
+    K · |A ∩ (l,h]| ≥ |A|.
+
+Both counts use only dates in [p,q], and repeated dates count once.
+Dates separating two bins contribute to the denominator even though
+they cut neither. The cut ranges are disjoint, so the heavy bins
+account for at most K entries. The two endpoint cuts give at most
+K+2 entries in total, discarding duplicates.
 
 Why must the true reply be listed? If neither endpoint cuts it,
 p ≤ l < s ≤ h < q. For an earlier source with b < s this implies
@@ -133,7 +140,12 @@ comparison bound is unchanged.
 [Lean](LinearMatroid/NestedReports.lean) proves the endpoint,
 heavy-list, chain and accounting inequalities. [Tests](check_nested_reports.py)
 use exact posterior bins on finite distributions of permutations
-and a separate strict nesting example. They test the interval
-decoder with extra sources. The degree reconstruction is tested
+and test the interval decoder with extra sources. Targeted cases
+exercise the branches that random trials rarely reach.
+For example, a source bin [0,6] followed by [2,4] with distinct
+dates 1 through 6 gives a strict drop for K = 2. At K = 3 the
+target is heavy by equality and neither endpoint lists it. Other
+cases check repeated dates, clipping, both endpoint equalities
+and a list attaining K+2. The degree reconstruction is tested
 [separately](check_crossing_report.py). The distributional and
 asymptotic arguments are written proofs.
