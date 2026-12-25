@@ -289,3 +289,5 @@ import LinearMatroid.CellSpan
 import LinearMatroid.ExchangeBoundary
 import LinearMatroid.BatchCorrection
 import LinearMatroid.CutObstruction
+import LinearMatroid.BinaryPadding
+import LinearMatroid.LoadVariation
