@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Binary padding](BINARY_PADDING.md)** — exact optimisation on
+  binary matroids reduces to instances with linear girth, linear
+  cogirth and expanding cuts. Even there quantile cells can leave
+  almost all labels incident to improving exchanges.
 * **[Cut loads](CUT_LOAD.md)** — pay for winners across each cut
   in a supplied hierarchy. Linear expected comparisons suffice for
   power-sublinear loads on a balanced tree, even with dense improving

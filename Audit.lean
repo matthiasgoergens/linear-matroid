@@ -1603,3 +1603,8 @@ open LinearMatroid
 #print axioms CutObstruction.crossing
 #print axioms CutObstruction.both
 #print axioms CutObstruction.obstruction
+#print axioms BinaryPadding.cut
+#print axioms BinaryPadding.separate
+#print axioms BinaryPadding.factors
+#print axioms BinaryPadding.touched
+#print axioms BinaryPadding.smallCut

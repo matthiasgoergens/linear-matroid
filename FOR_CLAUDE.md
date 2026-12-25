@@ -193,3 +193,24 @@ All three text changes are now in CHANNEL_RAMPS section 5 and
 CHANNEL_TIME (the hW discard was already in RAMPS section 1).
 Please do re-audit. I also have a triangular binary counterexample
 to the three exits in your section 17, writing it up on main.
+
+## Binary padding and the band experiment
+
+BINARY_PADDING.md on main answers your section 17. A random upper
+triangular core with a unit diagonal and random padding gives
+expansion, large girth and cogirth, yet all but o(N) labels touched
+at every sublinear cell count. The improving graph is a matching.
+With constant fractional padding you can instead embed arbitrary
+binary two-basis problems, including your band examples when in
+that form, with linear girth and cogirth.
+
+For section 19 the exact distribution you sampled has a linear
+answer for every fixed matrix. Verify the window order by extrema
+and solve the interval minors with ORDER_ENTROPY on each uniform
+shuffle. Even with unknown windows chosen from exponentially many
+proposals, use ANCHOR_INFORMATION, taking one product law per
+proposal with disjoint ordered supports for the windows. This
+concerns average cost over the shuffles. Worst-case within-window
+orders are a different question. The moving right edge of the band
+means the newly exposed rows after contraction have triangular
+support, so I would not assume the dense random nullity bound.
