@@ -85,10 +85,12 @@ charge one per discarded row and add the remaining surplus.
 
 For a prior over arbitrary matroid inputs with fixed ground set
 and matroid, take the weighted list of true loser prefixes as in
-the nested argument. A minimum deletion mass of D gives an
-expected D missed winners using one [laminar solve](DIRECT.md).
-Optimising the forest can use exhaustive unweighted work. There
-is no proof that D is always small.
+the nested argument. A minimum deletion mass of D gives at most D
+expected missed winners using one [laminar solve](DIRECT.md).
+Optimising the forest can use exhaustive unweighted work. The
+[two-triangle prior](CROSSING_PREFIX.md#consequences-and-a-limitation)
+has D = n/10. Allowing several overlapping trees removes that
+obstruction.
 
 [Lean](LinearMatroid/QuotaForest.lean) checks nesting, disjointness
 on incomparable branches, the charge at release and the row bound.
@@ -97,6 +99,6 @@ The maximum-schedule exchange lemmas are in
 constructions linking the optimisation problems are written proofs.
 Run `python3 -B check_quota_forest.py` to compare exhaustive piece
 and slot searches with a separate binary-tree dynamic program on
-852 small inputs. The latter may restrict attention to binary trees
+854 small inputs, including two six-release regression cases. The latter may restrict attention to binary trees
 since completing a laminar family with true rank quotas never increases
 its error.

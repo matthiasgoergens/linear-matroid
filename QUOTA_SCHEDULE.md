@@ -125,9 +125,9 @@ matroid and prior, finite minimax gives a randomised predictor
 with that guarantee on every input, and [prediction repair](PREDICT.md)
 gives exact expected linear comparisons. The same argument allows
 an initial O(n) comparison experiment and a new schedule on each
-posterior, with D averaged over transcripts. No general bound of
-that strength is known here. A fixed chain can be a poor model,
-for instance on many independent pairs.
+posterior, with D averaged over transcripts. Without preparation this fails
+even for forests on the [two-triangle prior](CROSSING_PREFIX.md#consequences-and-a-limitation).
+The version with preparation remains open.
 
 More quantitatively, take the [low learning rate priors](RECORD_RATE.md)
 that must exist if the conjecture fails. Put pₓ = Pr[x in G] and

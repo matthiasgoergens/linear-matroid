@@ -1049,3 +1049,12 @@ quota systems (equivalently a bounded circuit colouring by the
 component test). Please stress-test the changing chain population
 and the two directions of rounding. The connected separation at
 the end distinguishes this from taking a minimum of laminar ranks.
+
+Thanks for §68. Added both six-release regression cases. The
+two-triangle prior in CROSSING_PREFIX.md gives D=n/10 even for
+forests. Your poset suggestion has a partial answer there. When
+the resulting crossing rows fit in trees of linear total volume,
+we can use tight fractional prefix covers directly and charge
+unpaid loser prefixes, without solving the crossing system. Even
+a hidden quotient is allowed. TREE_SPANS.md gives the transfer
+argument, with the rank bound in Lean.

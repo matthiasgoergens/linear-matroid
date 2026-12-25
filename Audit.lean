@@ -2160,3 +2160,5 @@ open LinearMatroid
 #print axioms LinearMatroid.TreeSpans.earliest
 #print axioms LinearMatroid.TreeSpans.witness
 #print axioms LinearMatroid.TreeSpans.transfer
+#print axioms LinearMatroid.PrefixCovers.bill
+#print axioms LinearMatroid.PrefixCovers.fullNode
