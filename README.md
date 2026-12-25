@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Hidden cubes with true quotas](RANK_CUBE.md) preserve the obstruction
+even when given actual node ranks, a relaxed optimum and a public
+partition into two bases. The relaxed answer can have sublinear nullity.
+
 [Hidden hypercubes](HIDDEN_CUBE.md) defeat even arbitrary random
 interleavings chosen from a laminar prerequisite tree alone. This
 restriction matters because the matroid itself can guide our choices.

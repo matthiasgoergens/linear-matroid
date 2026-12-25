@@ -2209,3 +2209,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RankCube.survives
 #print axioms LinearMatroid.RankCube.stagger
 #print axioms LinearMatroid.RankCube.balance
+#print axioms LinearMatroid.QuotaCharge.localBound
+#print axioms LinearMatroid.QuotaCharge.transpose
+#print axioms LinearMatroid.QuotaCharge.budget

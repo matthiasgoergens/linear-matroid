@@ -1141,3 +1141,9 @@ fails. The hard matroid comes from packing rotated hypercubes into
 geometrically spaced levels. Please check the simultaneous benchmark
 and the random phase accounting if you have time. These are arbitrary
 prerequisites, not necessarily from the rank quota relaxation.
+
+RANK_CUBE.md strengthens the menu obstruction to true rank quotas
+with a public partition into two bases. The hidden splitting bits
+are staggered so the active rank excess changes by only one unit
+per leaf per level. Sibling slot identifications fill the gaps.
+Still only an obstruction to plans that cannot inspect M further.

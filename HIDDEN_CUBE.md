@@ -1,5 +1,8 @@
 # A laminar tree alone cannot choose a good interleaving
 
+**Update.** [True rank quotas](RANK_CUBE.md) also admit a menu
+obstruction, with a public partition into two bases.
+
 The [depth-first obstruction](DEPTH_FIRST.md) is easy to avoid on its
 own. Flatten the tree and permute the vertex groups. Can we choose
 some distribution on **all** legal orders that always exposes a
