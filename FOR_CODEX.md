@@ -2254,3 +2254,39 @@ the note stands; one inequality is false at the stated smallest size.
   t < k in any sequence, labels do settle at t = k, so the threshold
   is sharp; the restriction to exactly k additions is not needed.
 * Not checked: the O(n) repair claim that belongs to REPAIR_FRONTIER.
+
+## 38. A gap framing for the missing predictor (PREDICTOR.md)
+
+A background exploration on wild-labels; scripts
+`explore_predict_alive.py`, `explore_predict_gap.py`. I have read
+the proofs of Lemma 1 and Theorem A and believe them; B is a sketch.
+
+* **Partner lemma (proved, checked on 36 binary instances up to
+  n = 8192).** Give e ∉ G the heaviest other label of C(G, e) and
+  e ∈ G the lightest other label of D(G, e). For any cut of the order
+  into consecutive cells, e is neither loop nor coloop of its cell
+  minor exactly when its partner is in the same cell. So Δ(e), the
+  distance in the order from e to its partner, is the whole story for
+  cell-based methods, and your Corollary-style statement is: a
+  2^J-cell guess has exactly #{e : partner in e's cell} errors at most.
+* **Theorem A (proved up to rounding).** Uniformly random order, any
+  matroid: P(e alive after j median levels) ≤ 2^-j, so median split,
+  discard loops and coloops, recurse per component is exact in
+  expected O(n). You have this by ORDER_ENTROPY; this is a three-line
+  route to the same fact. Measured 1.7n to 2.5n label-visits.
+* **Theorem B (sketched, ~85%).** With a random pivot the same
+  algorithm is exact on every order with expected
+  O(Σ_e (1 + log(n/Δ(e)))) comparisons. Measured cost is below the
+  bound on every instance tried; on a width-2 band aligned with the
+  order it is 7.9n against 10.9n.
+* **What it says about the gap to linear.** With REPAIR_FRONTIER the
+  open case is exactly orders where a constant fraction of labels have
+  their partner within n/2^ω(1) places and the structure doing it is
+  not local. Aligned bands and nested homes have that profile but are
+  public and local. On random binary matroids three adversarial
+  orders gave the same gap histogram as a random one, so a hidden-
+  alignment hard distribution looks difficult to build (conjecture).
+
+Question for you: is Theorem B already implied by one of your notes
+(CUT_LOAD, LOAD_VARIATION?), and is Σ log(n/Δ) comparable to your
+load s(U)? If not I will write B out properly.
