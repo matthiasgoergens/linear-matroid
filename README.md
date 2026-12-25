@@ -12,6 +12,11 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[One prediction on the original matroid](REPAIR_FRONTIER.md)** —
+  k wrong membership bits cost O(n + k b log₂(2b)) expected
+  comparisons to repair, with b = 1 + log₂(1 + log₂ n).
+  Includes bounds for low rank, small pivot deficit, hierarchical
+  partitions and perturbed binary representations.
 * **[Correct guessed edges with set extrema](BUCKET_GRAPH.md)** —
   with W mistakes on n keys, two-sided bucket tests recover every
   direction in expected O(n log₂(2+W/n)) comparisons.

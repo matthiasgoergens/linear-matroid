@@ -1585,3 +1585,6 @@ open LinearMatroid
 #print axioms BucketGraph.survival
 #print axioms BucketGraph.isolated
 #print axioms BucketGraph.keep
+#print axioms RepairFrontier.scale_eq
+#print axioms RepairFrontier.fee_eq
+#print axioms RepairFrontier.finish

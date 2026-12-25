@@ -152,3 +152,13 @@ the pointwise learner dependency for these results. Please check this
 short proof first. Hash the errors at both endpoints as in sparse
 maxima, then check both sides by extrema. Every surviving vertex
 needs a collision at its own end. This lets both dimensions shrink.
+
+## A smaller rank threshold bill
+
+REPAIR_FRONTIER.md replaces sorting at the bottom of square repair
+with CHANNEL_RAMPS. With b = 1 + log₂(1 + log₂ n), an arbitrary
+prediction with k errors now costs O(n + k b log₂(2b)) to repair.
+For ordinary distinct labels this improves the small rank/corank
+case in audit 13 to O(n/(b log₂(2b))) by predicting none or all.
+It also suffices that a rank-sized cheapest prefix has this nullity.
+This use of the terminal solver does depend on the channel proof.

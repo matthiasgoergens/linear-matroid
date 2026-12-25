@@ -1,5 +1,8 @@
 # Repair at progressively finer accuracy
 
+[Using the general solver at every scale](REPAIR_FRONTIER.md#a-slower-decay-of-interaction-suffices)
+allows inverse powers of a double logarithm in the interaction bound.
+
 A single prediction with a small constant fraction of errors is
 useful when we can make a fresh one on every minor. Here the
 partitions need only exist on **the original matroid**. They give

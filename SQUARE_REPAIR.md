@@ -1,5 +1,8 @@
 # Repairing a prediction with one shared random minor
 
+[Changing the terminal solver](REPAIR_FRONTIER.md) improves the single-use
+bound to O(n + k b log₂(2b)) with b = 1 + log₂(1 + log₂ n).
+
 Let B be **any** predicted subset of an n-label matroid. It can be
 dependent and of the wrong size. Write G for the minimum basis and
 k = |B △ G|. For n ≥ 2 we can recover G exactly using
