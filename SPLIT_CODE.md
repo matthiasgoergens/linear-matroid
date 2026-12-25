@@ -1,5 +1,9 @@
 # One forest for every split
 
+[One joint forest](JOINT_FOREST.md) gives O(n log log n + h)
+expected comparisons for any batch of unordered bases or submodular
+greedy increments with an h-bit description of the joint answer.
+
 **Theorem.** On every finite matroid and every fixed weight order an
 always correct algorithm finds a minimum basis in expected
 O(n log₂(2 + log₂ n)) weight comparisons. Only the choice of a

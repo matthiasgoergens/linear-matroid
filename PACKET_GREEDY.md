@@ -1,5 +1,9 @@
 # Greedy without sorting shuffled packets
 
+[One joint forest](JOINT_FOREST.md) gives O(n log log n + h)
+expected comparisons for any batch of unordered bases or submodular
+greedy increments with an h-bit description of the joint answer.
+
 Suppose a known rooted tree has the n labels as leaves. At every
 internal node uniformly shuffle the children, independently, keeping
 each child contiguous. **For every matroid, the expected comparison

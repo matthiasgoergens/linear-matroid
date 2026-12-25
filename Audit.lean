@@ -1682,3 +1682,6 @@ open LinearMatroid
 #print axioms CutBarrier.persists
 #print axioms CutBarrier.core
 #print axioms CutBarrier.retained
+#print axioms JointForest.tight
+#print axioms JointForest.additive
+#print axioms JointForest.decode

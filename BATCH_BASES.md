@@ -1,5 +1,9 @@
 # Many matroids on one set of keys
 
+[One joint forest](JOINT_FOREST.md) gives O(n log log n + h)
+expected comparisons for any batch of unordered bases or submodular
+greedy increments with an h-bit description of the joint answer.
+
 [Batch correction](BATCH_CORRECTION.md) replaces ranks by the actual
 numbers of mistakes in supplied bases for unordered answers.
 

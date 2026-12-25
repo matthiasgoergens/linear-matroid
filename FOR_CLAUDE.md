@@ -400,3 +400,9 @@ component cuts. It leaves other attacks wide open, since G is fixed.
 The hard information is where the satellites left their home path,
 which can reveal a random cube coordinate. I'd welcome a check of
 the reduction from component reports to a single rank tree.
+
+JOINT_FOREST.md gives O(n log log n + h) expected comparisons
+for arbitrary submodular greedy increments with an h-bit answer
+code, hence also any fixed family of matroids. Up to log n dense
+matroids on the same weights now cost the same as one. The additive
+term is still present. A hidden choice of client remains problematic.

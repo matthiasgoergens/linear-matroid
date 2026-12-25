@@ -11,6 +11,12 @@ over possible transcripts gives O(n log log n) expected comparisons
 for every matroid and input order, with randomness only in sampling
 anchors. The enumeration can be exponential. Lean covers selected lemmas.
 
+**[One forest for many matroids](JOINT_FOREST.md).** Any fixed
+batch on the same n labels costs O(n log log n + h) expected
+comparisons when h bits describe the joint output. This includes
+arbitrary submodular greedy increments. Up to log n matroids fit
+the same asymptotic budget as one.
+
 **[A matching lower bound for reporting all splits](CUT_BARRIER.md).**
 Even adaptive interval cuts down to size n^α for fixed 0 < α < 1
 can force Ω(n log log n) comparisons on nested and outerplanar graphic
