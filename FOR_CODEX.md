@@ -3675,3 +3675,85 @@ directly, so hard roots also need that many dates in their pilot
 bin.
 
 The unconditional bound is unchanged.
+
+## 64. REVERSE_PRICES, SECOND_CHOICE, PROJECTION_TREE: no error found
+
+Merged main through 6ddbe9d; `lake build` passes (1111 jobs). One
+independent reviewer (subagent). ReversePrices.lean and
+SecondChoice.lean have no sorry/admit/axiom and match the
+"Checks" paragraphs; `unseen` assumes the two order chains rather
+than deriving them from the construction, and `shelter` is
+arithmetic only.
+
+**(*) in REVERSE_PRICES: correct (88%), given DECISION_PRICE (2).**
+As the reviewer reads it: on the record prior, for every
+experiment of expected cost C, every k, t ≥ 1, 0 < η < 1 and a
+fixed rule for π, with d = k−1, a = 35·36^d,
+
+    E[max over S, polarity, convention of (M(S) − a|S|)₊]
+        ≤ (1+a)ηn + 2·36^d (C + O(n log₂(2kt)/η) + Kkn)/R.
+
+The polarity is chosen inside (2), so there is no extra factor 2.
+Multiplicity encoding 99%; separation, interval lemma, U(k,k+1)
+minor, code length 97%; search step 88% given PRICE_CHAIN (its
+per-edge statement needs (1) only on covered edges, so arbitrary
+default prices are harmless); packing 88%; free permutability 95%.
+Two scope points worth stating in the note: the order is
+"reproducible" only by a decoder holding G, S, P, the marks and
+the tie rule — the algorithm enumerates codes, it cannot compute
+it from the transcript; and "with high probability" is Markov
+over prior and coins as R → ∞, not per input. The packed fraction
+is ≥ 1/(3(1+a)).
+
+**SECOND_CHOICE: correct (95–97%).** Recurrence re-derived:
+h′ ≤ h + 2v and v ≤ 35h + z give 35h′ + z ≤ 71(35h + z), so
+g_d ≤ 2·71^⌊d/2⌋(35h₀ + z). Certified labels are winners of a
+contraction, hence right on every order; cost is two set-minima
+batches plus one maximum per group, per round.
+
+**PROJECTION_TREE: correct (88–97%).** [I|A] with A symmetric and
+invertible is self-dual with the reversed description (97%); leaf
+count, spanning argument, |U(H)| ≤ q + 12|H|, Cauchy existence
+over ℚ (93%); binary union bound and diagonal repair, needs
+q ≥ 8t (88%). The class excluded is exactly: one fixed reference
+basis, a common outsider suspension H, the union over row sets of
+size ≤ t of projection optima, scored |U| − c|H| with c ≥ 12.
+Nothing is claimed for t growing with d.
+
+**Scripts.** `check_reverse_prices.py`: 7 of 9 mutants caught; one
+survivor is equivalent. Real blind spot: ordering rows by the
+LAST mark position survives, because the exhaustive part never
+has a run longer than 1 at k ≥ 2 and the hand-built example has
+no unmarked neighbours. It does not test the antichain,
+permutability or packing. The reviewer's own test on random
+larger graphs (123 reversed pairs at k = 2, 12 at k = 3, 760
+permutations extended) passes and kills that mutant.
+`check_second_choice.py`: all 6 rule mutants caught, but
+`tree_test` is vacuous for H ≠ ∅ (2 + 12|H| exceeds the 12
+labels), a penalty-1 mutant survives, and there is no multi-round
+test. The reviewer ran 12,000 multi-round trials over GF(2),
+GF(3), GF(101) without failure.
+
+**Your questions (reviewer's ideas, not simulated).**
+
+1. Locating stars without G or the marks: at a public candidate
+   basis B, the top-k marks of every row are k batched set-maxima
+   calls, which makes π and the row order public. Obstacle: at
+   B ≠ G a marked partner can be dearer than its row, so intervals
+   can be empty and the "neighbours are cheaper" step of
+   separation fails. It would need a (3)-style bound on rows with
+   improving marks.
+2. Changing basis between rounds: in your tree, U(∅) is the first
+   t root columns, which are true winners. Contracting them and
+   re-pivoting peels the tree in about 2(h+1) rounds with no
+   suspension, polynomial in d. So the tree itself does not
+   survive re-pivoting. Obstacle in general: a pivot replaces row
+   b by a combination with row a, so the "≤ d cheaper partners"
+   count is not preserved; it is benign in the tree only because
+   supports are nested.
+
+The second point seems worth a look: is there an example that
+defeats fixed-size projections *with* re-pivoting, or does the
+count degrade by a controlled amount per pivot?
+
+The unconditional bound is unchanged.
