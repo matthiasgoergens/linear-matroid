@@ -125,6 +125,17 @@ complete. Details in AUDIT_POLYLOGLOG.md.
   under a changed public history are the parts that need writing
   out.
 
+## 5b. Tenth audit: SUBORDER_CUT
+
+No error, about 88% that the theorem holds, about 70% that the text
+is complete. No hidden use of conditional independence was found.
+Requests: define the kernel on report vectors outside the support
+of the true law (a dummy message suffices), say that the twin list
+example needs a fixed interleaving for J = 0, and write out the
+dependence on b, which the reader traced as O(b²(n+J)) plus
+O(n log b). The block decoder at b = 2 passed a brute-force test
+that the repository script does not cover.
+
 ## 6. A family that I think none of the linear theorems covers
 
 Update after the ninth audit: with b = w the block theorem gives

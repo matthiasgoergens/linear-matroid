@@ -432,3 +432,54 @@ decisions correct, the undecided count equal to the sum of 53,430
 charges, and a unique threshold for each charged label. Messages,
 decoders, probability bounds and the pilot analysis were read and
 reasoned, not machine checked.
+
+## Tenth audit: information shared by two suborders (488b09b)
+
+An independent reader took [SUBORDER_CUT.md](SUBORDER_CUT.md), with
+the interval and interface machinery of the earlier notes taken as
+given. No error was found. Confidence that the theorem holds: about
+88%. Confidence that the text is complete as it stands: about 70%.
+
+The reader looked for a hidden use of conditional independence and
+found none. Groups are scored by the actual posterior at the
+freezing history, so each light group has true probability at most
+2d there. Independence is used only under the artificial product of
+the marginals of block reports, and that is paid by inequality (4)
+and the potential.
+
+Gaps, most important first.
+
+1. The block decoder works from reports, crowd flags and block
+   orders, with brackets tightened through promoted blockmates of
+   unknown order. BLOCK_ANCHORS exposed numeric keys instead. The
+   repository script covers only b = 1. The reader derived the step
+   again and tested b = 2 by brute force with no ambiguity.
+2. "Use its true conditional kernel given X also under the product"
+   is undefined for report vectors outside the support of the true
+   law, which the product can charge. Send those to a dummy message.
+3. The potential argument of section 5 is terse. Each line checks.
+   Left implicit: U and V are relative to the fixed active set of
+   the stage, and decisions are functions of public data.
+4. How the cut enters is sound: the cut is independent of the order
+   and the tape, so given any history the active blocks still have
+   fair independent colours. It should be said that a_i in (1) is
+   taken at the history of the pilot with the hypothetical batch
+   there.
+5. "J = 0 with pair blocks" for the twin lists needs the
+   interleaving of the two lists to be fixed, as with keys U_i and
+   1+U_i.
+6. The dependence on b is not written out. Following the constants
+   gives O(b²(n+J)) plus O(n log b) for sorting blocks.
+
+Sanity tests by exact enumeration. J = 0 for uniform orders and
+point masses. J ≤ 1 on mixtures of two orders. Twin lists: J grows
+with m as expected for individual colours and is 0 for pair blocks.
+Three lists with σ₃ = σ₁∘σ₂: J grows for individual colours. Pairs
+with parity-coupled bits: small J, and the instance is solved by
+comparing pairs. No prior was found with J = O(n) where linear cost
+looks implausible. Inequality (4) held on 3,000 random tables, with
+equality attained. The bound J ≤ I(Z;Π) + E I(Π_A;Π_B | Z) held on
+200 random mixtures. The block decoder test: all 20,160 orders of
+8 labels in 4 pair blocks with 2 anchors, on 4 binary matroids,
+32 runs, all assertions passed. The Lean file covers only the
+algebra of (4) and one bookkeeping lemma.
