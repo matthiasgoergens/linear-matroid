@@ -4,6 +4,13 @@ Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a general algorithm nor a superlinear lower bound for unrestricted algorithms.
 This is a research record, not a claim to have settled the literature.
+
+* **[Two heaps with transfers](TWO_HEAPS.md)** — deterministic linear
+  comparisons through arbitrary alternations of direct sums, truncations
+  and dual truncations above disjoint leaf solvers. Includes a
+  [Python implementation](two_heaps.py).
+* **[Multiscale repair](SCALE_REPAIR.md)** — use finer partitions of the
+  original matroid to predict answers deeper in the recursion.
 * **[A uniform reference basis prices a split](FACE_BUDGET.md)** —
   one rank defect controls every release and pays for recursion via
   the number of surviving bases.

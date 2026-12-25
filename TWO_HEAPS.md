@@ -206,3 +206,42 @@ verified end to end in Lean.
 
 [Path tests](check_two_heap_path.py) include artificial prefix
 counts, clipped requests and representative certificates.
+
+## Executable example
+
+[The Python solver](two_heaps.py) uses a strict comparison callback.
+For example give labels 0 through 3 costs 8,2,5,1.
+
+```python
+from two_heaps import W, D, meld, cap, promote, Solver
+left = cap(meld(W(0), W(1)), 1)
+right = meld(D(2), W(3))
+tree = cap(promote(meld(left, right), 1), 2)
+cost = [8, 2, 5, 1]
+solver = Solver(lambda x, y: cost[x] < cost[y])
+assert solver.solve(tree) == {1, 3}
+```
+
+Run `python3 -B check_two_heaps.py` to exercise ranks, contractions,
+duality and recursive solves. The prototype uses recursive Python
+tree traversals, so very deep expressions can hit the interpreter's
+recursion limit. It deliberately simulates dummies and sorts by
+already known integer positions inside a path. These operations
+need no extra weight comparisons.
+
+## Arbitrary leaf solvers
+
+Replace the singletons at the bottom by **any disjoint collection
+of matroids**. Solve each once on its own labels. Supply its winning
+labels as coloops and the others as loops in the upper expression.
+This preserves every cheap prefix rank at that leaf, hence also at
+every ancestor, even through repeated transfers. The new expression
+is in G. Its recursive minors are taken only after this substitution.
+The original leaf solvers need never see a minor. Thus the total
+comparison cost is at most the sum of the leaf costs plus 66n.
+
+In particular one can mix graphic, cographic, laminar and two-sided
+quota leaves and perform arbitrarily many truncations, dual truncations
+and direct sums above them. This uses the [MST comparison theorem
+referenced here](MST_RUNS.md) for graphic leaves and [interval
+selection](TWO_SIDED.md) for quota leaves.
