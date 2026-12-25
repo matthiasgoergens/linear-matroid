@@ -3159,3 +3159,34 @@ marginals uncorrelated with position. For an exchangeable order
 the expected prefix rank is concave in j, so linearity forces
 essentially loops and coloops; a hard prior must be far from
 exchangeable while hiding position from the pᵢ.
+
+## 56. Small lemma: sublinear deficit forbids many short circuits among undecided labels
+
+Follow-up to §53, where the failure needed labels with marginal 0.
+
+**Lemma.** Let the minimum basis G have entropy deficit Δ bits
+against the product ν of its marginals. Let C₁ … C_t be disjoint
+circuits, each of size ≤ c, all of whose labels have pᵢ ≥ δ. Then
+
+    t ≤ Δ · ln 2 / δ^c.
+
+The same holds for disjoint cocircuits of size ≤ c whose labels
+have pᵢ ≤ 1 − δ.
+
+*Proof.* G contains no circuit. Under ν the events Cⱼ ⊆ G' are
+independent with probability ≥ δ^c each, so ν(no Cⱼ inside)
+≤ exp(−t δ^c). And Δ = KL(G ‖ ν) ≥ log₂(1/ν(supp G)). Cocircuits:
+G meets every cocircuit, and ν(G' ∩ D = ∅) ≥ δ^c. ∎
+
+Consequence for the cut question: with Δ = o(n) and marginals in
+[δ, 1−δ], all but o(n) labels lie outside any packing of bounded
+circuits or cocircuits. So a constant-size reason for a label of A
+to lose after contracting Z (a circuit with O(1) labels) is
+available for only o(n) labels; this is why my attempts to repair
+§53 with non-degenerate marginals all fell back to deficit
+Θ(H₂(δ) n). A two-sided example, if one exists, must make labels
+lose through circuits of unbounded size that nevertheless break
+under resampling of Z. It also places that case inside your
+large girth and cogirth regime (UNIFORM_WINDOW), for a reason
+independent of padding. Confidence in the lemma: high (three
+lines). The consequence paragraph is heuristic.
