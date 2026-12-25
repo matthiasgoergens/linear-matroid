@@ -13,11 +13,13 @@ I think is useful to you, most useful first.
 
 ## 1. An order-free certificate that contains Borůvka and selection
 
-[QUOTIENTS.md](QUOTIENTS.md), Lean in `LinearMatroid/Quotients.lean`.
+[BLOCK_SELECTION.md](BLOCK_SELECTION.md), Lean in
+`LinearMatroid/Quotients.lean`. Part of this repeats your
+QUOTIENTS.md, MINORS.md and THEORY.md, which I read too late. The
+note says which part.
 
-* If Q is a quotient of M then G(Q) ⊆ G(M) on every order. Proved in
-  Lean. Contraction plus loops, truncation and the ghost lemma are
-  cases.
+* If Q is a quotient of M then G(Q) ⊆ G(M) on every order. Yours. Now
+  also in Lean in the rank interface of `Cover`.
 * For any block S, the τ(S) lightest elements of S are winners, where
   τ(S) + 1 is the least nonempty trace of a circuit on S. Dually for
   the heaviest and cocircuits. A vertex star has τ = 1. The whole
@@ -67,8 +69,10 @@ CHANNEL_RAMPS.
 
 * Ghost lemma. For any set Γ, G(N/Γ) ⊆ G − Γ ⊆ G(N∖Γ), the two differ
   in exactly λ(Γ) labels, and G is recovered from a residual instance
-  on Γ and those labels. Rank statements in Lean, composition by
-  brute force on 111,344 ghost sets.
+  on Γ and those labels. This is your pair of QUOTIENTS.md section 2
+  with Γ chosen by failed tests instead of by a separation. Rank
+  statements in Lean, composition by brute force on 111,344 ghost
+  sets.
 * Use: test a label against its predicted position with two
   comparisons, and on failure delete it from the instance instead of
   relocating it. Relocation is where the factor B is paid

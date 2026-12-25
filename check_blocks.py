@@ -1,4 +1,4 @@
-"""Brute-force check of the block selection lemma of QUOTIENTS.md.
+"""Brute-force check of the block selection lemma of BLOCK_SELECTION.md.
 
 For a block S let tau(S) + 1 be the least nonempty trace of a circuit
 on S and tau*(S) + 1 the least nonempty trace of a cocircuit. Claim:

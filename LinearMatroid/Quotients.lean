@@ -1,7 +1,7 @@
 import LinearMatroid.Cover
 
 /-!
-Parts of QUOTIENTS.md in the rank interface of `Cover`.
+Parts of QUOTIENTS.md and BLOCK_SELECTION.md in the rank interface of `Cover`.
 
 If every unit marginal of `Q` is a unit marginal of `M`, then on every
 order each greedy winner of `Q` is a greedy winner of `M`. Read the

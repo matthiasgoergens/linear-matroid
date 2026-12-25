@@ -25,7 +25,9 @@ to the few labels it can exchange with.
 ## 2. The ghost lemma
 
 (Exact. Standard composability and two-sided filtering, as in
-[SAMPLE_CUT](SAMPLE_CUT.md). Stated here for an arbitrary set.)
+[SAMPLE_CUT](SAMPLE_CUT.md). Stated here for an arbitrary set. The
+inclusions and the count λ are already in [QUOTIENTS.md](QUOTIENTS.md)
+section 2 and [MINORS.md](MINORS.md).)
 
 Let N be a matroid on X with a strict order and minimum basis G. Let
 Γ ⊆ X be any set, the **ghosts**, and call X − Γ the natives. Put
