@@ -127,11 +127,9 @@ in u is at or beyond its last fundamental circuit partner in G. Even
 when many losers can gain separately, counting their **simultaneous**
 successes is enough.
 
-A useful question is whether D can be strictly below VC dimension.
-The direction D ≤ VC follows from the independent switches. I found
-no strict gap in an exploratory search of 2,000 random six-element
-binary examples. A proof or counterexample would clarify how much
-generality the one-batch formulation buys.
+[The batch graph](BATCH_GRAPH.md) settles the question of equality
+with VC dimension. The Fano matroid gives a strict gap. A counting
+argument shows that the two parameters are sublinear together.
 
 ## Verification
 

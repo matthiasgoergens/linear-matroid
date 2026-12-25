@@ -5,6 +5,20 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Adaptive selection](BATCH_UPDATES.md) updates each surviving batch
+by one rectangle of arcs. Sorting a sublinear set of anchors alone
+leaves linear batch gain on connected simple cubic graphs.
+
+[Before seeing the answers](BATCH_INTERVALS.md), a fixed comparison
+graph must hit certain interval overlap graphs to prevent large
+batch gains. A linear nonadaptive budget fails even for the median,
+and a binary family forces unboundedly many adaptive rounds.
+
+[The batch graph](BATCH_GRAPH.md) tests whether one independent
+batch can take basis A to basis B. The Fano matroid separates
+maximum batch gain from VC dimension, although sublinearity of
+either implies sublinearity of both.
+
 [Unsorted anchors](UNSORTED_ANCHORS.md) reduce the sufficient
 preparation target to expected O(n/log log n) new winners in any
 one independent batch. Round each element to its latest sampled

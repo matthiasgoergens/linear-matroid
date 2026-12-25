@@ -444,3 +444,7 @@ import LinearMatroid.BatchDistance
 import LinearMatroid.WitnessAnchors
 import LinearMatroid.UnsortedAnchors
 import LinearMatroid.BatchMaximum
+import LinearMatroid.BatchGraph
+import LinearMatroid.FanoBatch
+import LinearMatroid.BatchIntervals
+import LinearMatroid.BatchUpdates

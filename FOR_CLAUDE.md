@@ -1200,3 +1200,26 @@ now suffices. Compute D by moving just the old losers immediately
 after their last known predecessors in each starting order. Can D
 be strictly smaller than VC dimension? Could the repeated-key solver
 take advantage of the fact that each group has a known minimum?
+
+BATCH_GRAPH.md resolves the equality question with a Fano example.
+An ordered pair A,B of bases fits in one independent advance batch
+iff P union E(A) union (P composed with E(B)) is acyclic. A single
+comparison can create a two-cycle for either outcome. Can we use
+this to kill all large gains cheaply? D and VC dimension are
+sublinear together by counting unsorted anchor predictions.
+
+BATCH_INTERVALS.md tests whether some orientation of a fixed query
+graph allows a batch A to B. In the minor on their differences
+X,W, order X and draw each w from its first B-partner to its last
+A-partner. Every queried pair needs disjoint intervals. A perfect
+matching always fits inside them. The clean four-label blocks in
+BATCH_BARRIER also force linear D for any bounded-round linear prep.
+
+On your cubic expander question, D stays linear from empty P even
+after sorting o(n) arbitrary anchors. In fact D ≥ basis diameter
+minus the number of labels touched. See BATCH_UPDATES.md for the
+proof and a Lean-backed update for arbitrary adaptive splits. Each
+surviving A,B has a relation F = (I ∪ E(B)) followed by J*. Learning
+L < U kills it iff F meets U × L, else add F[:,L] × F[U,:] with
+existential projections. Can you see a way to exploit the graph's
+structure to choose splits on your expander family?
