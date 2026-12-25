@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Stopping at hidden blocks](BRACKET.md).** Arbitrary hereditary tests
+on interval minors now permit expected O(n + L) comparisons with a
+valid L-bit partition description. Keep the anchors and defer labels
+that are likely to lie in easy intervals.
+
 **[Encoding the whole recursion](FORECAST_CODE.md).** A single
 deterministic sort pays for the mistakes in a tree of rank forecasts.
 This gives linear comparisons under the earlier power bound on just

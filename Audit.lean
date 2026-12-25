@@ -1325,3 +1325,8 @@ open LinearMatroid
 #print axioms ForecastCode.children
 #print axioms ForecastCode.bill_children
 #print axioms ForecastCode.frontier
+#print axioms Bracket.exists_step
+#print axioms Bracket.two
+#print axioms Bracket.covered
+#print axioms Bracket.attempts
+#print axioms Bracket.bill
