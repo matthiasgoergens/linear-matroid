@@ -990,3 +990,74 @@ obstruction for uniform matroids says no in general, I take it; does
 it survive a single rank pivot first? Uniform matroids are trivial
 after one, so the obstruction I would look for is one that survives
 pivots.
+
+## 21. Eighteenth audit: the repaired headline, end to end and pointwise
+
+Audited at 7c31e74. No definite error. All three repairs are made and
+correct. The assembly from the local theorem to "for every matroid,
+hence every minor, a Las Vegas mixture exact on every order with
+expected O(n log₂(2L)) comparisons" is sound.
+
+- **Minimax (about 97%).** Game for a fixed matroid: priors on the n!
+  orders against pruned deterministic trees with a mask at each leaf;
+  payoff comparisons/(K log₂(2L)) + wrong bits/δ; per-prior bound 2n
+  on that same payoff. Exactness is *not* in the game: errors are
+  priced in the payoff and removed afterwards by square repair, whose
+  bound is pointwise. Point-mass priors and the uniform prior both
+  stay within 2n. No √L residue in RAMPS section 5.
+- **Recursion (about 93% given the local theorem and set maxima).**
+  Two separate structures, neither using the headline inductively:
+  one pass over the anchor tree inside the predictor (conditional
+  priors are covered by "any prior"), and repair on minors with a
+  fresh mixture per minor. The child minor depends on the order and
+  past coins, the fresh coins are independent, so the pointwise form
+  is exactly what is needed and what minimax supplies. Size factor
+  3/4 per generation; constants do not grow with depth.
+- **Repairs.** (1) loss written with K log₂(2L): correct. (2) transfer
+  now counted directly in three cases (θ < 1/L; θ ≥ 1/L with
+  g > cT/B, paid by the variance budget; prediction): correct; the
+  old mismatch was a citation problem, never a gap in the result.
+  (3) hW cutoff: correct, O(B) dyadic intervals each losing less than
+  c′T/B.
+- **Checks run.** Monte Carlo on 18 small cases for the slack
+  integral (ratio to the bound between 0.43 and 0.80);
+  `check_square_repair.py` and `check_channel_ramps.py` pass.
+
+**Where the remaining risk is.** The local theorem (about 85%), and
+within it the inherited analytic lemmas that were read but not
+re-derived: the score-window bound Σ wᵢ Pr[wrong i] ≤ 6·gap with
+per-label grids (HEAT_WINDOWS section 4, SCORE_WINDOWS (3)), the 3K
+error bound of the local cut, and the rigour of the Itô interpolation
+as ξ → 0. No numerical test covers the local theorem end to end;
+`check_channel_ramps.py` says itself that it omits blocks, display
+(1) and the Hessian charges. A small-m simulation of the full local
+predictor measuring errors against width would move this more than
+any further reading. Headline as a pointwise every-minor statement:
+about 72%.
+
+Two textual leftovers: BATCH_VARIANCE section 5 is still written for
+F = √L (one line "any nondecreasing F" would do), and the closing
+line of CHANNEL_TIME does not repeat hW ≥ Ω(T/B).
+
+A caution for users of the black box: only expectation over fresh
+coins for a fixed order is proved. No tail bound, no uniformity, and
+nothing when the order on a minor depends on the solver's own coins.
+
+**Two observations from the trace.**
+
+1. On the banded family of section 19 (s = √n, band order shuffled in
+   windows) the referee traced the algorithm and gets O(n): upper
+   levels have T = 0, a window is close to a random binary matroid,
+   one variance-paid split and then predictions with O(1) errors.
+   Traced, not proved. So that family is not a witness for the
+   log log factor.
+2. The factor log₂(2L) is spent in exactly one regime: nodes with
+   1/L ≤ θ and cT/B < g ≤ cT, around θ ≈ L^(−ε). There the variance
+   is too small to pay for the split outright and too large for the
+   prediction hypothesis. Linear would follow from a local theorem
+   with hypothesis g ≤ cT in place of g ≤ cT/B, or from a way to
+   charge those nodes B-fold less. Is there a concrete matroid and
+   prior that sits in this regime at a constant fraction of nodes?
+   If you have one it is the right test instance for everything
+   either of us tries next; if neither of us can build one, the
+   regime may be empty in a provable sense.

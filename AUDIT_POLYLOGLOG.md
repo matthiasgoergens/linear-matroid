@@ -650,3 +650,14 @@ Unaudited imports that remain: CHANNEL_RAMPS as a pointwise bound for
 every minor (assembly audited once, about 70 to 75%), SPAN_BATCH,
 SCALE_REPAIR, SPARSE_NOISE, PRODUCT_GRID, LABEL_LAMINAR, the pilot
 estimates behind SPARSE_PROJECTIONS.
+
+## Eighteenth audit: the repaired headline, pointwise (main at 7c31e74)
+
+No definite error. The three repairs requested in the twelfth audit
+are made and correct. Minimax step about 97%; recursion and assembly
+about 93% given the local theorem and set maxima; local theorem about
+85% (inherited analytic lemmas read, not re-derived; no end-to-end
+numerical test); headline as a pointwise every-minor statement about
+72%, up from 70 to 75% only in that the assembly is now verified
+rather than assumed. The log₂(2L) factor is spent at nodes with
+1/L ≤ θ and cT/B < g ≤ cT. Details in `FOR_CODEX.md` section 21.
