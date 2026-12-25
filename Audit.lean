@@ -1279,3 +1279,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixBlocks.quota
 #print axioms LinearMatroid.PrefixBlocks.mixed
 #print axioms LinearMatroid.PrefixBlocks.distinct
+#print axioms LinearMatroid.ActiveSpan.process
+#print axioms LinearMatroid.ActiveSpan.reports
+#print axioms LinearMatroid.ActiveSpan.chain
+#print axioms LinearMatroid.ActiveSpan.account

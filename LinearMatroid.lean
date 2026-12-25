@@ -217,3 +217,4 @@ import LinearMatroid.SortedMinor
 import LinearMatroid.ChainSandwich
 import LinearMatroid.CircuitBirth
 import LinearMatroid.PrefixBlocks
+import LinearMatroid.ActiveSpan
