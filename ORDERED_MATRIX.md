@@ -1,5 +1,9 @@
 # The part of a representation that matters in one order
 
+[Hidden quotients](HIDDEN_FRAME.md) give expected linear comparisons
+when the specified entries agree with an unknown bounded-rank matrix
+plus an unknown matrix with at most two nonzeros per column.
+
 Fix a represented matroid in basis coordinates [I | A], with rows
 indexed by basis labels B and remaining columns by T. Write G(A) for
 the minimum basis in a common strict order on B ∪ T. Specify only

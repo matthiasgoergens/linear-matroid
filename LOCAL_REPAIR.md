@@ -1,5 +1,9 @@
 # Local repair after near-sorting
 
+[Two expensive endpoints](HIDDEN_FRAME.md) give a full expected linear
+algorithm when each outsider improves on at most two insiders. This
+requires the bound only at the initial basis.
+
 Minimise in strict order. A [global drain](DRAIN_GREEDY.md) can miss
 every membership on the staircase. Here is a local repair operation
 which in particular fixes that example. It makes additional comparisons.

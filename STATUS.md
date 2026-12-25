@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Two expensive endpoints modulo a hidden quotient](HIDDEN_FRAME.md).**
+Given a basis, suppose some quotient losing constantly many ranks
+lets every outsider be spanned by cheaper rows and two more rows.
+Expected linear comparisons suffice, without a representation or the
+quotient. One algorithm uses two minimum spanning forests.
+
 **[Suspending with known predecessors](CONTEXT_SUSPEND.md).** Different
 rows may have different hidden sets of cheaper alternatives. It
 suffices to bound how many can win together under the transcript,
