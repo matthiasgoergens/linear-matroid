@@ -1643,3 +1643,8 @@ open LinearMatroid
 #print axioms HiddenPackets.separation
 #print axioms HiddenPackets.tail
 #print axioms HiddenPackets.degree
+#print axioms InterleavedPackets.window
+#print axioms InterleavedPackets.distance
+#print axioms InterleavedPackets.latest
+#print axioms InterleavedPackets.earliest
+#print axioms InterleavedPackets.cancel

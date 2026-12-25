@@ -291,3 +291,11 @@ an actual nearby external exchange or be large. In the terminal
 problems the co-occurrence graph on packets has cheap orientations
 given the hidden grouping. This handles hidden two-level shuffles
 at additive mutual information cost.
+
+## Overlapping hidden packets
+
+INTERLEAVED_PACKETS.md handles arbitrary scheduling of hidden packet
+streams when at most w others start during each packet. The cost
+is O(n log(2+w) + mutual information + first-order and joint internal
+deficits). Terminal packet words can differ from the global first
+order. Independent keys on fragment spans handle the final merge.

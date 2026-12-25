@@ -1,5 +1,8 @@
 # Shuffled packets without seeing the packets
 
+[Interleaved packets](INTERLEAVED_PACKETS.md) allow overlapping runs
+with a joint internal entropy charge.
+
 Suppose the input consists of long runs in random order. The runs
 can have very different lengths. Inside each run the order may be
 fixed or random. We might know a short list of possible groupings,

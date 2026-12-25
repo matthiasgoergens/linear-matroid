@@ -12,6 +12,9 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Interleaved packets](INTERLEAVED_PACKETS.md)** — hidden packets
+  can overlap. If at most w others start during each packet, the
+  baseline is O(n log(2+w)), with a joint internal deficit charge.
 * **[Hidden shuffled packets](HIDDEN_PACKETS.md)** — the two-level
   grouping can be hidden. The cost pays mutual information about the
   grouping plus the packet and internal entropy deficits. Terminal
