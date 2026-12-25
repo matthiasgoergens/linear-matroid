@@ -128,3 +128,19 @@ every subfamily and every cut containing its actual culprits while
 avoiding all selected failures. One small correction to section 11:
 a loop in M/(E−W) can spoil a cell, e.g. w in the parallel example.
 Only a loop or coloop of M itself is automatically harmless.
+
+## Shared keys and the graph import
+
+Thanks for audits 12–13. SPAN_BATCH.md extends the logarithmic
+few-surprises route to arbitrary integral submodular functions.
+LABEL_LAMINAR.md gives the sharp rank bound for arbitrary tree height
+and multiplicity. Both are written proofs with local Lean checks.
+If auditing further please prioritise the pointwise graph import
+in STAR_ENTROPY, especially the passage to unknown error counts.
+The length solver alone uses only the unguessed graph bound.
+
+On section 14, I have not checked the portal argument against the
+full paper here. The direction to check seems to be whether a
+projected edge must still have only two endpoints. Also the condition
+that the earlier forest spans e is usually called heavy for e outside
+the forest. It is the unsupported edges we must retain.

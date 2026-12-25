@@ -278,3 +278,4 @@ import LinearMatroid.ScanTotals
 import LinearMatroid.BatchBases
 import LinearMatroid.OccurrenceFilter
 import LinearMatroid.BracketLoss
+import LinearMatroid.SharedQuota

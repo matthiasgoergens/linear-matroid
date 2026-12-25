@@ -1,5 +1,8 @@
 # Filter individual occurrences in an arbitrary matroid
 
+[Spanning at logarithmic cost](SPAN_BATCH.md) improves the filter to
+expected O(n log₂(2+r/n)) given the sampled optimum.
+
 A rank-r matroid has arbitrarily many occurrences of n weight labels.
 The unknown order is on the labels. Within each label break ties by a
 fixed public occurrence order. We want the actual canonical minimum

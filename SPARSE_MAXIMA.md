@@ -1,5 +1,8 @@
 # Correcting a sparse set of wrong maxima
 
+[Submodular spanning](SPAN_BATCH.md) also handles overlapping coverage
+and extends the length-to-rank transfer to repeated occurrences.
+
 On n ≥ 1 keys take any number of known nonempty sets. For each set
 guess one of its members as its maximum. Let k count incorrect guesses
 in the actual strict order.

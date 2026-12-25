@@ -1579,3 +1579,6 @@ open LinearMatroid
 #print axioms BracketLoss.locate
 #print axioms BracketLoss.preserve
 #print axioms BracketLoss.terminal
+#print axioms SharedQuota.residual
+#print axioms SharedQuota.truncated
+#print axioms SharedQuota.momentsBound
