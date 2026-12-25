@@ -151,6 +151,13 @@ label is predicted or decided.
 3. **Finding K.** (Gap.) Item 4 of the lemma needs greedy on G₁ in
    N / Γ. The client knows the order of G₁ only between its terminal
    cells. The comparisons needed inside cells have to be charged.
+   The same issue decides whether the recursion closes at all. The
+   natives' instance and the residual have n + |K| labels together,
+   so a bound of the form t·(size) for both does not sum. The labels
+   of K must cost o(1) each in the residual, which they do only if
+   their mutual order is already known there. With terminal cells of
+   bounded size this holds. With cells solved by a recursive solver
+   and never sorted, it needs an argument.
 4. **Targets at different depths.** (Gap.) Homers of one node have
    different targets. The natives must still form interval minors.
    Treating a homer as sitting at its target and running the node
