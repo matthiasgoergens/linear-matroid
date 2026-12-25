@@ -1,5 +1,9 @@
 # A range of prices per label excludes repeated circuits
 
+**Update.** [Closing components](SEAL.md) gives a general
+O(n (1 + log* n)²) expected comparison bound and a transfer for
+excluded direct sums without line bounds.
+
 Let Cₛ be the matroid of a single s-element circuit, U(s−1,s).
 Fix k,t ≥ 1. Suppose M has no minor equal to the direct sum of
 t copies of Cₖ₊₁. Then **expected linear comparisons suffice to

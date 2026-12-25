@@ -1,5 +1,9 @@
 # Learning a short list of possible dual prices
 
+**Update.** [Closing components](SEAL.md) gives a general
+O(n (1 + log* n)²) expected comparison bound and a transfer for
+excluded direct sums without line bounds.
+
 **Update.** [Price ranges](CIRCUIT_PRICES.md) give expected linear
 comparisons when excluding a fixed direct sum of circuits, without
 a field or line-length hypothesis.

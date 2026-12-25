@@ -1,5 +1,13 @@
 # Research status, 25 December 2026
 
+**[General iterated-logarithm bound](SEAL.md).** A written proof
+gives O(n (1 + log* n)²) expected comparisons on every order. Closing
+components as outsiders arrive leaves logarithmic-size prediction
+problems. A forest degree code hides which labels went together.
+The same construction transfers expected linear bounds through
+excluded direct sums without a line-length assumption. Lean
+verification is partial.
+
 **[Excluding repeated circuits](CIRCUIT_PRICES.md).** For any fixed
 k and t, excluding t copies of a (k+1)-element circuit in direct
 sum as a minor gives expected linear comparisons. We allow a range

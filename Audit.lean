@@ -1839,3 +1839,8 @@ open LinearMatroid
 #print axioms CircuitPrices.initialSuspension
 #print axioms PivotTags.pivot
 #print axioms PivotTags.tail
+#print axioms Seal.noCross
+#print axioms Seal.crossing
+#print axioms Seal.prices
+#print axioms Seal.triggers
+#print axioms Seal.errorBudget

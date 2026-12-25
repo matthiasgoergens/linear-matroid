@@ -5,6 +5,14 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+**[General iterated-logarithm bound](SEAL.md).** A written proof
+gives O(n (1 + log* n)²) expected comparisons on every order. Closing
+components as outsiders arrive leaves logarithmic-size prediction
+problems. A forest degree code hides which labels went together.
+The same construction transfers expected linear bounds through
+excluded direct sums without a line-length assumption. Lean
+verification is partial.
+
 **[Elementary general comparison bound](SPLIT_CODE.md).** One exchange
 forest describes all levels of a binary search. A deterministic search
 over possible transcripts gives O(n log log n) expected comparisons

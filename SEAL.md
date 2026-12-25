@@ -215,3 +215,26 @@ of duals are duals of minors. The same repair proves the claim.
 This strengthens [flat packing](FLAT_PACKING.md) for expected
 comparisons. Its deterministic conclusion under a line bound
 is separate.
+
+## What has been checked
+
+[Seal.lean](LinearMatroid/Seal.lean) proves that equal degrees prevent
+the decoder from crossing a block boundary, the closing-time and
+price inequalities given the local invariants, the geometric charge
+for triggers and the final scaled error budget. [Price search](PRICE_CHAIN.md#checks-and-formal-scope)
+and [repair](PREDICT.md) have additional partial proofs. The full
+algorithm, grouping invariant, counting and probability arguments
+are written proofs. The executable theorem in [SplitCorrect](LinearMatroid/SplitCorrect.lean)
+still concerns the previous O(n log log n) algorithm.
+
+[The small-instance checker](check_seal.py) builds advice by
+enumerating orders of three binary examples and the Vámos matroid.
+For thresholds 1, 2 and 3 it tries all forests of the indicated
+degrees, checks the decoded partition and every crossing price,
+then runs 960 searches. Candidate search uses just the publicly
+enumerated menu of plans, which is sufficient since it includes the
+true plan. In 778 searches the chosen basis differed from the true
+one. In 597 the prediction missed at least one winner. The checker
+verifies the loss bound with exact child solves by direct scans.
+These small thresholds exercise the mechanism, not the asymptotic
+choice of parameters.
