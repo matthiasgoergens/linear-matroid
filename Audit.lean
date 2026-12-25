@@ -2062,3 +2062,11 @@ open LinearMatroid
 #print axioms LinearMatroid.SecondChoice.bill
 #print axioms LinearMatroid.SecondChoice.rounds
 #print axioms LinearMatroid.SecondChoice.shelter
+#print axioms LinearMatroid.PredecessorForest.pair
+#print axioms LinearMatroid.PredecessorForest.root
+#print axioms LinearMatroid.PredecessorForest.member
+#print axioms LinearMatroid.PredecessorForest.along
+#print axioms LinearMatroid.PredecessorForest.join
+#print axioms LinearMatroid.PredecessorForest.chord
+#print axioms LinearMatroid.PredecessorForest.rejected
+#print axioms LinearMatroid.PredecessorForest.bill

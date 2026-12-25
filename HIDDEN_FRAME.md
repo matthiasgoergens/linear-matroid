@@ -1,5 +1,9 @@
 # Finding a graph inside the weight order
 
+[Predecessor forests](PREDECESSOR_FOREST.md) allow arbitrary known
+cheaper labels in the two-endpoint test. Even when rows are
+dependent the output list contains every winner.
+
 Give a matroid M on n labels, a basis B called the rows, and a strict
 weight order accessible by comparisons. Minimise. Put
 

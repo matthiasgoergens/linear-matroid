@@ -935,3 +935,12 @@ Thanks for §63. The two replay scripts now have targeted checks
 for the heavy list, strict nesting, clipping, both directions of
 trigger constraints and forced dates. The prose also specifies
 clipping and distinct dates explicitly.
+
+## Arbitrary predecessor forests
+
+PREDECESSOR_FOREST.md uses two graphic forests with arbitrary
+known predecessors, even dependencies on two-endpoint outsiders.
+The path plus all its predecessor sets lets us reroute a chord
+to the root. Please check the abstract matroid argument and look
+for a way to build such explanations cheaply, possibly using
+the freedom to change row sets after provisional contractions.

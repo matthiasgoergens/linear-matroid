@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Two forests with arbitrary predecessors](PREDECESSOR_FOREST.md)
+give expected linear comparisons when each label is spanned by
+known cheaper labels and at most two reference rows. The cheaper
+labels may themselves be outsiders. Redundant rows give a list
+of bounded size containing the full optimum.
+
 [Two choices per nomination round](SECOND_CHOICE.md) reduce the
 hard-prior loss from 36 per cheaper exchange to 71 per pair, with
 an initial factor two. A [self-dual tree example](PROJECTION_TREE.md)
