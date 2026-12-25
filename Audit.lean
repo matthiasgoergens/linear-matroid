@@ -1740,3 +1740,7 @@ open LinearMatroid
 #print axioms Runnable.ClientIndex.advance
 #print axioms Runnable.ClientIndex.publish_valid
 #print axioms Runnable.ClientIndex.play_budget
+#print axioms ConflictPacking.graph
+#print axioms ConflictPacking.partner
+#print axioms ConflictPacking.rank_cap
+#print axioms ConflictPacking.residual

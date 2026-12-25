@@ -119,3 +119,26 @@ The remaining gap is large. The menu of all bases can have log L
 linear in n. Only the number of listed candidates enters the
 argument, so an unweighted description of a smaller family by its
 affine dimension or tree structure can still be useful separately.
+
+## Lean proof
+
+[ConflictPacking](LinearMatroid/ConflictPacking.lean) proves
+`residual` under the list rank axioms of the executable. It takes
+two disjoint bases, removed Y labels K and surviving X labels L.
+It assumes there are no remaining closed walks of four or six
+arrows (including repeats, hence excluding two-cycles). It proves
+
+    |L| ≤ limit(|K|),    limit(0) = 0,
+    limit(t) = limit(t−1) + limit(floor(t/2)) + 1.
+
+This uses an alternative to colouring. At v the smaller of the two
+neighbourhoods has size at most limit(floor(t/2)) by the same
+triangle argument. Remove it and v. An acyclic set on the rest
+could adjoin v at one end, so the residual cap falls by one.
+Summing the recurrence shows limit(t) ≤ t(limit(floor(t/2))+1)
+by monotonicity. Thus it gives at least the bound used above.
+
+The rank part uses `partner` twice. If an element of S remains
+unspanned there must be an unspanned predecessor in S, impossible
+in a topological order. The translation from maximal packings,
+the asymptotic estimate and the sample argument are written proofs.
