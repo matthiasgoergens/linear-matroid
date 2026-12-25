@@ -34,6 +34,8 @@ allow expensive structural searches and give no efficient total time guarantee.
 * **[Deterministic MST without an approximate queue at runtime](MST_TABLES.md)** —
   synthesise local searches by backward induction, then finish the
   residual graph with two exact Prim passes.
+* **[Checking only the local MST](MST_ROOT.md)** — discard the frontier
+  and growth tree. One traversal from the last vertex finds the exceptions.
 * **[Deterministic MST by pairing full arrays](MST_FLUSH.md)** —
   replace the soft heap in graph exploration and check the boundary
   once at the end. Includes a linear RAM time argument.
