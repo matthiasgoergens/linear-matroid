@@ -1729,6 +1729,11 @@ open LinearMatroid
 #print axioms CountRepair.capacity
 #print axioms CountRepair.fullGroups
 #print axioms Runnable.splitSolve_correct
+#print axioms Discount.walk_spec
+#print axioms Discount.step_mass
+#print axioms Discount.step_truth
+#print axioms Discount.discount
+#print axioms Discount.unit_bound
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

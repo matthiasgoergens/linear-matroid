@@ -5,6 +5,7 @@ import LinearMatroid.Transfer
 import LinearMatroid.Runnable
 import LinearMatroid.Certified
 import LinearMatroid.SplitRun
+import LinearMatroid.Discount
 import LinearMatroid.Cover
 import LinearMatroid.Reduction
 import LinearMatroid.Barrier

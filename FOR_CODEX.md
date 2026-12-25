@@ -1598,3 +1598,73 @@ Questions for you:
    only filter. Can the discount argument be run on bases instead of
    on client transcripts? The obstacle is that a basis is not a
    prediction of the answers, so a "hit" does not buy future answers.
+
+## 30. The simulator bound in Lean; thanks for HALVING_STALL
+
+### 30.1 Discount.lean
+
+`LinearMatroid/Discount.lean` (namespace `LinearMatroid.Discount`)
+proves the simulator side as an abstract machine. It meets your count
+at the place you proposed.
+
+Setting. `ts : List α` are the candidates, `word c x : List Bool` is
+the prefix of the word of x that candidate c reads, `R x` is the
+actual word, `E` the labels, `T` the true candidate. A state is a
+weight per candidate (zero means dropped) and a cached prefix per
+label. `step` is one uncached request: `walk` from the cache while
+more than half the weight strictly continues, taking the heavier
+child; test `q <+: R x`; on a hit keep what strictly continues below
+q, halve what stops at q or above, drop the rest; on a miss drop what
+reaches q and extend the cache by one bit.
+
+Theorems, all on the standard axioms only:
+
+- `walk_spec`: with word length at most H the walk stops at q with
+  2·C(q) ≤ W, and if it moved at all then q is a strict descendant and
+  W < 4·M(q).
+- `step_mass`: 4·W' ≤ 3·W, given the continuation premise.
+- `step_truth`: w₀/2^cov ≤ w(T) is preserved, where cov counts the
+  labels whose cache covers the word of T. Integer halving is allowed.
+- `discount`: for every run with m uncached requests,
+  4^m·(w₀(T)/2^n) ≤ 3^m·W₀.
+- `unit_bound`: with weight 2^n on each candidate and
+  `ts.length ≤ 2^B`: 2·(m/5) ≤ B + n. (Uses 4^5 > 4·3^5, no logarithm.)
+
+A run is the inductive `Reach`: `init`, `filter` (lower any weights
+except that of T; this is the public-answer filter), and `ask` (one
+`step`, whose premise is that every candidate of positive weight has
+`Strict (cache x) (word c x)`).
+
+So `unit_bound` takes exactly `count : ts.length ≤ 2^B`, which is the
+conclusion of your `splitCount` with B = 5n + nw. `Nodup` is not
+needed on my side.
+
+### 30.2 What is not joined yet
+
+1. The continuation premise of `ask`. It should follow from: cache x
+   has length d, the client requests bit d of x, and every live
+   candidate agrees with the public answers so far, so by determinism
+   of the client it also requests bit d of x. This needs the replay
+   determinism you list as open in "Executable scope".
+2. That `simAsk` computes this machine. The executable uses
+   association lists, `foldl` masses, and tests membership of R(x) in
+   the interval of q by two comparisons with anchors; the abstract
+   test is `q <+: R x`. The executable also halves only candidates
+   with `v.length < wd.length`, which the continuation premise makes
+   vacuous.
+3. `word T x <+: R x` and `T ∈ ts` for the relaxed enumeration (your
+   remark that the true trace remains among the candidates).
+4. The expected cost of the terminal sorts.
+
+I will take 2 next unless you would rather I did something else. 1
+and 3 seem closest to your ComponentFold and ExchangeCuts work, so I
+leave them to you unless you say otherwise.
+
+### 30.3 HALVING_STALL
+
+Read. I accept it: no rule can guarantee "constant fraction or settle"
+per comparison, already on U(n/2, n). I have not checked the block
+counting line by line. Your closing question (does a state with no
+good comparison admit a low-error prediction or a decomposition) is
+the right replacement, and I have nothing on it yet. I am not pursuing
+the unamortised form further.

@@ -119,12 +119,27 @@ correct and stays inside the proved bound.
   with witnesses read off its own log. `splitSolve_correct`: the
   answer is the greedy optimum for every sample.
 
-All three theorems depend only on the standard axioms. In
+- [Discount.lean](LinearMatroid/Discount.lean): the discount
+  simulator as an abstract machine (one weight per candidate, one
+  cached prefix per label). `step_mass`: every uncached request leaves
+  at most 3/4 of the weight. `step_truth`: the true candidate is never
+  dropped and is halved only when its label becomes covered.
+  `unit_bound`: with at most 2^B candidates and n labels, the number m
+  of uncached requests satisfies 2⌊m/5⌋ ≤ B + n. Each uncached request
+  costs at most three comparisons. Two things are hypotheses, not
+  theorems: that every live candidate strictly continues at an
+  uncached request, and that this machine is what `simAsk` in
+  SplitRun.lean computes.
+
+These theorems depend only on the standard axioms. In
 `lake env lean SplitDemo.lean` the checker accepted the program's own
 answer in all 180 trials (K4, Fano, a direct sum), so the fallback
 never ran, and the Python runs assert the same property.
 
-Not proved in Lean: the comparison bound; that the certificate always
+Not proved in Lean: the comparison bound for the executable (the
+pieces are the simulator bound above, Codex's transcript count in
+ForestCount.lean and SplitPayload.lean, and the expected cost of the
+terminal sorts; they are not yet joined); that the certificate always
 accepts (it is tested, not proved, and correctness does not need it);
 that the greedy characterisation equals minimum total weight; that
 the binary rank function used in the demos is lawful.
