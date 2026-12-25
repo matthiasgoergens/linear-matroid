@@ -268,3 +268,5 @@ import LinearMatroid.ChannelSpread
 import LinearMatroid.FrontierGame
 import LinearMatroid.ProductGrid
 import LinearMatroid.ProductExact
+import LinearMatroid.AnchorInformation
+import LinearMatroid.BlockAnchor
