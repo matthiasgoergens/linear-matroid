@@ -1256,3 +1256,5 @@ open LinearMatroid
 #print axioms LinearMatroid.CrossRelease.mono
 #print axioms LinearMatroid.CrossRelease.intersect
 #print axioms LinearMatroid.CrossRelease.cube
+#print axioms LinearMatroid.CrossRelease.localCube
+#print axioms LinearMatroid.CrossRelease.compression

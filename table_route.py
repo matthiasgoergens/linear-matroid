@@ -144,25 +144,41 @@ def projected_union(rank, basis, candidates, least, greatest, rng):
     """Union for all one- and two-row releases. Include basis in
     candidates to obtain certified global winners. No hidden order input.
     """
+    basis = frozenset(basis)
+    return projected_blocks(rank, basis, candidates, [basis], least, greatest, rng)[0]
+
+
+def projected_blocks(rank, basis, candidates, blocks, least, greatest, rng):
+    """One union per disjoint block, using a single shared splitter table.
+    Only releases entirely inside one block contribute to its union.
+    """
     basis, candidates = frozenset(basis), frozenset(candidates)
+    owner, out = {}, []
+    for k, block in enumerate(blocks):
+        out.append(set())
+        for i in block:
+            if i not in basis or i in owner:
+                raise ValueError("blocks must be disjoint subsets of the basis")
+            owner[i] = k
     r = len(basis)
     choices = {i: {x for x in candidates if rank((basis-{i}) | {x}) == r}
-               for i in basis}
-    active = [i for i in basis if choices[i]]
+               for i in owner}
+    active = [i for i in owner if choices[i]]
     groups = {}
     for i, w in zip(active, least([choices[i] for i in active]), strict=True):
-        groups.setdefault(w, []).append(i)
+        groups.setdefault((owner[i], w), []).append(i)
     tag = object()
     rows = []
-    for w, cell in groups.items():
+    for (k, w), cell in groups.items():
+        out[k].add(w)
         for i in cell:
             row = {x: (w, frozenset(j for j in cell if j == i or
                                      rank((basis-{i, j}) | {w, x}) < r))
                    for x in candidates}
-            row[tag] = w
+            row[tag] = (k, w)
             rows.append(row)
     if not rows:
-        return set()
+        return out
 
     def tagged(batch):
         low = iter(least([s for s in batch if tag not in s]))
@@ -174,4 +190,32 @@ def projected_union(rank, basis, candidates, least, greatest, rng):
 
     ids = list({tuple(row.values()): i for i, row in enumerate(rows)}.values())
     edges, _ = build(rows, ids, candidates | {tag}, tagged, high, rng)
-    return set(groups) | {c for _, _, c in edges if c != tag}
+    for a, b, c in edges:
+        # The artificial tag is strictly cheapest, so a real splitter
+        # connects two rows from the same block with the same nominee.
+        if c != tag:
+            assert rows[a][tag] == rows[b][tag]
+            out[rows[a][tag][0]].add(c)
+    return out
+
+
+def local_candidates(rank, ground, basis, train, core, blocks, order, least, greatest, rng):
+    """Compress tests to minor restrictions. Core is the training answer.
+    The only sort is on the core, once for all tests.
+    """
+    def residual(a):
+        return rank(core | a) - len(core)
+
+    blocks = list(blocks)
+    local = projected_blocks(residual, basis-train, ground-core,
+                             (t-train for t in blocks), least, greatest, rng)
+    seq = order(core)
+    out = []
+    for t, nominees in zip(blocks, local, strict=True):
+        fixed = basis - t
+        kept = set()
+        for x in seq:
+            if rank(fixed | kept | {x}) > len(fixed) + len(kept):
+                kept.add(x)
+        out.append(kept | (nominees - fixed))
+    return out

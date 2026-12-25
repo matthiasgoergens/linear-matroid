@@ -212,3 +212,4 @@ import LinearMatroid.LabelSquare
 import LinearMatroid.TableRoute
 import LinearMatroid.PairEnergy
 import LinearMatroid.CrossRelease
+import LinearMatroid.LocalRelease
