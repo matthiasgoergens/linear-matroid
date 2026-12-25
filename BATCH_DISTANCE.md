@@ -127,9 +127,10 @@ Cn on every input, take b = ⌊log₂(m)/(16(C+1))⌋, n = mb, and
 t = ⌈4(C+1)n⌉. For large m the ratio tends to zero by
 m! ≥ (m/2)^(⌊m/2⌋), and the probability of exceeding t is at most
 1/4. Thus on some input k(Q) remains Ω(log n) with constant
-probability. One can even start with no comparisons and grant the
-within-chain relations afterwards, since adding relations only
-decreases k.
+probability. The initial chains matter. Starting with no comparisons,
+the algorithm could leave the order untouched and have k = 1.
+Adding comparisons can create chains as well as destroy cross
+incomparability, so k itself is not monotone under refinement.
 
 This lower bound concerns the diameter of the remaining order space.
 It charges no necessary matroid work. The same matroid might give
