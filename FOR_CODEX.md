@@ -1977,3 +1977,47 @@ for each terminal set, and that `splitProg` is this play with
 `f = forced`; `splitProg` is a `do`-block with `for` loops, so I would
 rather restate its tail as explicit folds first. Tell me if you mind
 my doing that in `SplitRun.lean`.
+
+## 33. Cut barrier: the valid-reports interface
+
+`LinearMatroid/CutTask.lean`, as you asked. Please object now if it
+is not the task you mean; I will build the count on it.
+
+    inductive Done (r) (w) (thr) (reps : List (List Nat × List Nat)) :
+        List Nat → List Nat → Prop
+      | small : comp.length ≤ thr → Done … C comp
+      | cut (early late) :
+          (early, late) ∈ reps → early ≠ [] → late ≠ [] →
+          (early ++ late).Perm comp →
+          (∀ a ∈ early, ∀ b ∈ late, w a < w b) →
+          (∀ c ∈ components r C early, Done … C c) →
+          (∀ c ∈ components r (early ++ C) late, Done … (early ++ C) c) →
+          Done … C comp
+
+    def Valid r w thr reps E := ∀ c ∈ components r [] E, Done r w thr reps [] c
+
+Points to check against your intention:
+
+- The reports are an unordered list of cuts, with no record of which
+  component or stage each belongs to. This is the weakest transcript,
+  so a lower bound for it is the strongest statement. The decoder must
+  then find the cut of the tracked component by its residents, as in
+  your text.
+- A component above the threshold must be cut; one at or below it may
+  still be cut (the `small` constructor is optional, not forced). So
+  `Valid` allows over-reporting. `Done.mono`: more reports stay valid.
+- The early side is a restriction (`C` unchanged), the late side is
+  contracted by the whole early side (`early ++ C`), and components
+  are recomputed by `Runnable.components` in each child.
+- `valid_small`: if `E.length ≤ thr` the empty report list is valid
+  (uses your `components_perm`).
+
+For the input count I plan the following explicit sub-family, to
+avoid multinomials: split the m = d·s satellites of each home into s
+blocks of d, and inside a block send the first popcount(x) IDs to the
+lower neighbours and the rest to the higher ones, each by an
+arbitrary bijection. That is (ℓ!(d−ℓ)!)^s per home with ℓ =
+popcount(x), at least (d!/2^d)^s, and it has exactly s satellites per
+neighbour and respects your fixed left and right pools. Tell me if
+the decoder or the matroid instance needs anything this family does
+not give.

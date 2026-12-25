@@ -1744,6 +1744,8 @@ open LinearMatroid
 #print axioms DecodeBound.half_slow
 #print axioms CutDecoder.three_choices
 #print axioms CutDecoder.scale_unique
+#print axioms CutTask.Done.mono
+#print axioms CutTask.valid_small
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count
