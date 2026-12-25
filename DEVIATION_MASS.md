@@ -52,6 +52,29 @@ So a linear bound cannot come only from sharpening the exponents in
 CHANNEL_SPLIT. Labels have to stop **before** their deviations are
 located.
 
+**A concrete prior.** (Derived, added at 9546784 where
+[CHANNEL_RAMPS](CHANNEL_RAMPS.md) reaches O(n b).) Take n/2 parallel
+pairs. In the home order the two labels of a pair are adjacent, with
+a fair coin for which comes first. Independently with probability 1/2
+each label is then displaced, up or down by a fair coin, by a distance
+2^J with J uniform on the L scales, landing at the mirror position in
+the sibling subtree. So each label leaves its home path at a uniform
+level with probability about 1/(2L) per level.
+
+* Exact cost: n/2 comparisons, one per pair.
+* At a node of the client, T ≈ (m/2L) log₂ L while g ≈ m/(8L), since
+  a displaced label is decided by its direction unless its partner
+  moved the same way. So g/T ≈ 1/(4B). The node is informative for
+  every small c and is charged O(B g).
+* The block rule cannot help. Partners disagree on the mask with
+  probability about twice their own minority probability, so they
+  are never in one block.
+* Summing, the path entropy is n log₂ L/2 + O(n). Any client that
+  asks every undecided label for its branch pays Θ(n log log n) here.
+
+So the bound of CHANNEL_RAMPS is tight **for this client** on a prior
+of exact cost n/2.
+
 ## 3. Labels that follow their likeliest path
 
 (Sketch. It combines two existing notes and has not been written out.)
@@ -157,8 +180,12 @@ log* n levels cost 2^(O(log* n)) in the worst case. Hence
 
     Π(n, δ) = O(E(n, δ)) + 2^(O(log* n)).
 
-Today this changes nothing, since E = b³. It says the target is the
-entropy bill alone. A local theorem with T ≤ O(u + g) at every node
+At d17492c this changed nothing, since E = b³. With CHANNEL_RAMPS
+E = b, and of the four places it lists for the remaining logarithm
+this removes the last two, block sorting and leaf solves. The first
+two are entropy charges, T ≤ O(B g) and T ≤ O(B E u). So the target
+is the entropy bill alone, and section 7 with the prior of section 2
+says why that bill cannot drop for a client of this kind. A local theorem with T ≤ O(u + g) at every node
 of density at least 1/L would give n·2^(O(log* n)), not n log log n.
 
 Going from there to O(n) needs one more thing. A label delegated to
