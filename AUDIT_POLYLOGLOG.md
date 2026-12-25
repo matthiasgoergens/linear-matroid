@@ -309,3 +309,53 @@ per index of about 2p. The probabilities at the real parameter
 sizes were checked by hand only. At the first stage M = 2^160, so
 for n below 2^160 the algorithm simply sorts within 160n
 comparisons. The constant is for the proof only.
+
+## Eighth audit: hidden mixtures of product laws (448d11d)
+
+An independent reader took sections 1 to 6 of
+[ANCHOR_INFORMATION.md](ANCHOR_INFORMATION.md) and the two stated
+consequences. No error was found and no counterexample to any step.
+Confidence that theorem (1) holds: about 88%. Confidence that the
+written proof is complete at referee standard: about 70%. The
+shortfall is exposition.
+
+Gaps, most important first.
+
+1. "Public history" is never defined as a filtration. Three
+   arguments need the same object: the Markov bound behind (2), the
+   chain rule for the information about Z, and the decoder, which
+   must replay it. The reader checked by hand that it is replayable.
+   The text should also say that searches are prepared afresh after
+   every pilot and that the frozen batch at t uses exactly the
+   search of pilot t+1, since the factor s/T relies on it.
+2. The threshold step of section 5 is only sketched. Two facts are
+   needed. In direction L every label saved now is in the recorded
+   basis, so its threshold depends only on outsiders, whose
+   positions are known. In direction R no label saved now is in the
+   basis, so the fundamental circuit consists of known positions.
+   Both were proved by hand and confirmed by brute force.
+3. The iterated integration of section 5 is right but informal. The
+   precise statement is that the event of a given message lies in
+   the intersection of the events that each saved key falls in an
+   interval, determined by the message and the keys exposed
+   earlier, of reference mass at most 2^(−m/2).
+4. The Jensen step for the entropy of inserted bins needs
+   u log(1+c/u) to be increasing, not only concave.
+5. "Uniform active ID, skipping" has two readings. Both give the
+   bounds of sections 3 and 4.
+6. In section 1, "the number left undecided is exactly the sum of
+   charges" is an identity for the total, not per label.
+7. With m₁ = 2^20 no stage runs unless log₂ n exceeds 2^20. Below
+   that the algorithm sorts. The constant is for the proof only.
+8. The section on adversarially moving labels was read, not audited.
+
+Checks the reader ran. Exact arithmetic for the constants of
+section 6 (the coefficient on W is 0.0604, above 1/20). The stage
+arithmetic on a grid of m, n, s. The tilt inequality on 2,000
+random joint laws. The group count and light score on 3,000 random
+score vectors. On 4,000 random binary matroids of up to 9 labels
+with random chains, points and groupings: brackets were sound, the
+undecided count equalled the sum of 5,778 charges, and for every
+charge the threshold computed from the recorded basis and the known
+positions forced exactly one group, the true one. Sections 4 to 6
+beyond these numerics were checked by hand derivation only.
