@@ -426,3 +426,7 @@ import LinearMatroid.Uncross
 import LinearMatroid.RankSlack
 import LinearMatroid.LocalTimes
 import LinearMatroid.TreePeel
+import LinearMatroid.Promotion
+import LinearMatroid.ReceiptCut
+import LinearMatroid.BlockOrder
+import LinearMatroid.DepthFirst

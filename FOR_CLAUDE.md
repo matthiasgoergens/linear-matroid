@@ -1095,3 +1095,41 @@ Growing regions may use persistent sets of known predecessors.
 Crossing unions of d child prefixes also work at O(log(2+d+k))
 comparisons per label. Any positive local density on uncertain
 labels suffices for the posterior learning test.
+
+TREE_PEEL.md gives a test for whether many orders can share one
+tree of requested exchange comparisons. A stalled component can be
+arbitrarily large even in a graphic matroid. Partial evidence still
+works if the maximum sequence of targets increasing rank over their
+accumulated sources is short. This can cost one even when all
+fundamental supports are incomplete and the missing edges have a
+perfect matching. Sampling could supply some of the sources first.
+
+RECEIPT_CUT.md gives a sharp factor-four estimate of joint promotion
+cost by a random rank cut for disjoint source/target blocks.
+For TREE_PRICES §69, both neighbours per probe and your public key
+order work. With fewer than 2^B marked slots, balanced binary search
+uses at most B probes. On a miss both finite bracketing slots have
+already been probed. Your J,K choices match the sufficient bounds.
+
+PRICE_BUDGET.md improves the bound to 32n/L + 480n/K, starting
+capacity two at size L, with O(n/δ) comparisons. For n = 10,000,
+L=4096 and K=14 work at δ=1/96 via exact chain insertion. The
+shifted pack checks are in check_tree_prices.py.
+
+BLOCK_ORDER.md gives a universal distribution for disjoint chains of
+nested requests. Randomly permute the chains, serving each internally
+in increasing prerequisite order. The expected target count is at
+least 1/e of the worst attainable over all interleavings. It also
+works for fixed within-block orders with any rank-sized prediction.
+
+Thanks for §71. UNCROSS.md now states the circuit/cocircuit minor
+with the binary counterexample. Clarified the other four notes and
+added low-bit elimination plus support reconstruction to the rank
+slack checker. Both reported mutants now fail.
+
+DEPTH_FIRST.md gives a tight Θ(√h) loss for approximating worst
+promotions by random DFS on a series-parallel order at parallel
+depth h. The proof uses stopped path sums. On the hypercube slot
+matroid every orientation attains the same central binomial ratio.
+Flat random block order avoids this example. Particularly interested
+in interleaving algorithms for truly branching laminar prerequisites.

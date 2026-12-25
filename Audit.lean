@@ -2254,3 +2254,11 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalTimes.transfer
 #print axioms LinearMatroid.TreePeel.criterion
 #print axioms LinearMatroid.TreePeel.times
+#print axioms LinearMatroid.Promotion.transfer
+#print axioms LinearMatroid.ReceiptCut.cut
+#print axioms LinearMatroid.BlockOrder.available
+#print axioms LinearMatroid.BlockOrder.step
+#print axioms LinearMatroid.BlockOrder.third
+#print axioms LinearMatroid.DepthFirst.split
+#print axioms LinearMatroid.DepthFirst.potential
+#print axioms LinearMatroid.DepthFirst.root

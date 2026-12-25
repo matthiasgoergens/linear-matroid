@@ -33,7 +33,7 @@ def tree(n, shape):
     return keys[0]
 
 
-def check(n, shape, J):
+def check(n, shape, J, shifted=False):
     # Nodes are indexed in postorder.
     nodes, leaves, parent = [], [], {}
 
@@ -59,7 +59,11 @@ def check(n, shape, J):
             if price[first[v]] < x:
                 target[x] = first[v]
 
+    # Shift the origin of the capacity schedule (PRICE_BUDGET.md).
+    L = 2**J
     def cap(j):
+        if shifted:
+            return 1 if j < J else 2**(1 + (j-J)//2)
         return 1 if j < J else 2**j
 
     bad, summary = set(), {}
@@ -76,7 +80,12 @@ def check(n, shape, J):
         assert len(crossed) <= 1
         if crossed:
             hits['rounds'] += 1
-            bad.update(crossed[0])
+            if shifted:
+                wrong = {x for x in crossed[0] if (x <= cut) == (rep is max)}
+                assert len(wrong) < q
+                bad.update(wrong)
+            else:
+                bad.update(crossed[0])
         assert all(len(s) <= q for s, _ in out)
         return [s for s, _ in out]
 
@@ -102,7 +111,11 @@ def check(n, shape, J):
         assert list(p.values()) == sorted(p.values(), reverse=True)
         home, a, d = {}, {}, {}
         for g in groups:
-            inputs[scale[g]//2] += len(leaves[g])
+            if shifted and scale[v] >= J:
+                band = 0 if scale[g] < J else 1 + (scale[g]-J)//2
+                inputs[band] += len(leaves[g])
+            elif not shifted:
+                inputs[scale[g]//2] += len(leaves[g])
             hi, lo = summary[g]
             for s in hi:
                 for x in s:
@@ -128,7 +141,9 @@ def check(n, shape, J):
             _, _, s, h, l = heappop(heap)
             _, _, t, hh, ll = heappop(heap)
             s = s | t
-            j = (len(s).bit_length()-1)//2
+            j = (len(s).bit_length()-1) // (1 if shifted else 2)
+            if shifted:
+                hits['budget'] += 2*(cap(j)-1)
             work[j] += len(s)
             high = combine(h+hh, cap(j), max(s & wins, default=-1), max)
             low = combine(l+ll, cap(j), cut, min)
@@ -137,6 +152,11 @@ def check(n, shape, J):
         summary[v] = heap[0][-2:]
     assert all(x <= 2*n for x in inputs.values())
     assert all(x <= 24*n for x in work.values())
+    if shifted:
+        assert max(work.values(), default=0) <= 4*n
+        assert inputs[0] <= n
+        assert len(bad) <= hits['budget']
+        assert hits['budget']*L <= 32*n
     return hits
 
 
@@ -147,3 +167,10 @@ if __name__ == '__main__':
             totals.update(check(rng.randrange(2, 256), shape, rng.randrange(3)))
     assert min(totals['rounds'], totals['pairs']) > 0
     print('600 trees passed', dict(totals))
+
+    shifted = Counter()
+    for shape in ['star', 'comb', 'mixed']:
+        for _ in range(200):
+            shifted.update(check(rng.randrange(2, 256), shape, rng.randrange(1, 8), True))
+    assert min(shifted['rounds'], shifted['pairs']) > 0
+    print('600 shifted trees passed', dict(shifted))

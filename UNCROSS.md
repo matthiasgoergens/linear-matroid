@@ -30,9 +30,13 @@ extend C−c to a basis F. Then G = F+b and H = F−a+c+d are bases.
 Indeed a can be replaced by c inside the hyperplane, and either b
 or d completes a hyperplane basis. At G the fundamental circuit
 of c is C, so c cannot replace b. This forces both crossing edges.
-Thus 1 implies 2. The example also gives a minor consisting of two
-alternating parallel pairs by contracting F−a and deleting the
-other unused labels.
+Thus 1 implies 2. Contract F−a and delete all remaining labels except
+a,b,c,d. The resulting rank-two minor has circuit {a,c} and
+cocircuit {b,d}, since {a,c} is a rank-one hyperplane. All four
+mixed pairs are bases. The pair {b,d} may or may not be a basis.
+For example, take a=c=(1,0), b=(0,1), d=(1,1) over the binary
+field. Only {a,c} is parallel. Thanks to Claude's audit for
+catching the earlier overstatement.
 
 ## An interval proof using gaps
 

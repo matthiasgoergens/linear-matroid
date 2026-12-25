@@ -103,6 +103,8 @@ Every witness row is thus a union of prefixes in the search handling
 it. Use that search even if b and y are in the same input group.
 
 For a group U let T be the union through U on **its own list**.
+In the bottom-up search this means the entire prefix of the
+concatenated list, including its portions at lower nodes.
 Whenever U participates in a comparison for S we have U ⊆ T ⊆ S.
 Use the two pack partitions and charges of
 [the rank-slack procedure](RANK_SLACK.md#one-cut-for-both-kinds-of-endpoint).
@@ -181,7 +183,10 @@ the same sum with posterior marginals by δm in expectation. By
 Cauchy–Schwarz the expected squared marginal movement is at least
 η²m/4. This is a constant [learning rate](POSTERIOR.md).
 Consequently a hard sequence must defeat this test on every scale,
-also in the dual. We have not shown such a region exists in general.
+also in the dual. Indeed reversing the order and dualising
+complements every membership bit, preserving variance and squared
+marginal movements. Every comparison can be simulated at equal cost.
+We have not shown such a region exists in general.
 
 [LocalTimes.lean](LinearMatroid/LocalTimes.lean) proves the local flat
 property, the distinct-time rank bill with fixed premises, removal of

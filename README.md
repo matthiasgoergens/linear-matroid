@@ -5,6 +5,22 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random depth-first orders](DEPTH_FIRST.md) estimate worst prediction
+error on series-parallel orders within O(√h) at parallel depth h.
+A hypercube example makes this sharp for every subtree orientation.
+
+[Random whole-block orders](BLOCK_ORDER.md) expose at least 1/e of
+the worst prediction error over all interleavings, including for
+disjoint chains of nested requests with unbounded source degree.
+
+[A random rank query](RECEIPT_CUT.md) estimates the maximum joint
+promotions within a sharp factor four for disjoint groups, with a
+degree-dependent extension to overlapping sources.
+
+[Choosing trees](TREE_PEEL.md) gives an exact compatibility test for
+exchange requests across weight orders and a joint rank bound on how
+many losers can win despite incomplete evidence.
+
 [Local closure times](LOCAL_TIMES.md) let a tree detect rejections
 in an arbitrary matroid using nearly full sets. Earlier losers and
 previously certified predecessors may contribute to the span.

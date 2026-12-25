@@ -29,6 +29,42 @@ def eliminate(columns, labels):
     return winners, supports
 
 
+def binary_rank(vectors):
+    """Rank only, pivoting on low bits independently of eliminate()."""
+    pivots = {}
+    for v in vectors:
+        while v:
+            bit = v & -v
+            if bit not in pivots:
+                pivots[bit] = v
+                break
+            v ^= pivots[bit]
+    return len(pivots)
+
+
+def check_closure(columns, winners, supports, time):
+    """Check both sides of every first closure using full ground-set prefixes."""
+    assert winners.isdisjoint(supports)
+    assert winners | supports.keys() == set(range(len(columns)))
+    assert binary_rank(columns) == len(winners) == binary_rank(columns[x] for x in winners)
+    for x, support in supports.items():
+        # Uniqueness follows from independence of the winners. A bad support
+        # can have the right maximum even when cancellation was forgotten.
+        assert support <= winners and all(b < x for b in support)
+        residual = columns[x]
+        for b in support:
+            residual ^= columns[b]
+        assert residual == 0
+
+    ranks = [binary_rank(columns[:i]) for i in range(len(columns)+1)]
+    assert winners == {i for i in range(len(columns)) if ranks[i+1] > ranks[i]}
+    for x, t in time.items():
+        assert -1 <= t <= x
+        assert binary_rank(columns[:t+1] + [columns[x]]) == ranks[t+1]
+        if t >= 0:
+            assert binary_rank(columns[:t] + [columns[x]]) > ranks[t]
+
+
 def lds(values):
     """Longest strictly decreasing subsequence."""
     tails = []
@@ -53,7 +89,7 @@ def check(columns, tree, k):
                 parent[part] = node
         children[node] = parts
         labels[node] = set(node)
-        rank[node] = len(eliminate(columns, node)[0])
+        rank[node] = binary_rank(columns[x] for x in node)
         return node
 
     root = visit(tree)
@@ -74,6 +110,9 @@ def check(columns, tree, k):
     # uses winners outside the public tree. Test individual routed edges.
     time = {x: x if x in winners else max(supports[x], default=-1)
             for x in range(len(columns))}
+    check_closure(columns, winners, supports, time)
+    assert all(price[y] == time[y] for y in cover)
+
     def cut(node):
         times = sorted({time[x] for x in node}, reverse=True)
         return times[k] if len(times) > k else -1
@@ -139,6 +178,9 @@ def random_tree(rng, leaves):
 if __name__ == '__main__':
     rng = Random(671854)
     total = Counter()
+    # Winners 11 and 10. Vector 01 needs both (time 1, not 0). For the
+    # second 10 the two occurrences of 11 must cancel, leaving only 10.
+    total.update(check([3, 2, 1, 2, 0], (0, 1, 2, 3, 4), 1))
     for _ in range(2000):
         n = rng.randint(4, 52)
         dim = rng.randint(1, n)

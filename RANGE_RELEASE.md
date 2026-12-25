@@ -103,7 +103,9 @@ The remaining issue is how to avoid comparing all O(log n) offers.
 Partition the heights into bands [a,b), starting at a = 0. Take
 b = a+1 below 256, and b = floor(2^(a/10)) thereafter, clipping at
 one past the root. Two unclipped large steps reach at least 2^a,
-so there are O(1 + log* n) bands.
+so there are O(1 + log* n) bands. This is an asymptotic saving.
+Until the root reaches height 256 every height still gets a separate
+band, leaving logarithmically many bands on practical instances.
 
 For each node at height a, sort all representatives on its upward
 path in the band **and their siblings' representatives**. The list

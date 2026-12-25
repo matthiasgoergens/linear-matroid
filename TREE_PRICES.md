@@ -1,5 +1,8 @@
 # Comparing across overlapping quota trees
 
+**Update.** [Shifted budgets](PRICE_BUDGET.md) give an explicit
+O(n/δ) comparison bound for the simultaneous lemma.
+
 **Theorem.** Suppose a matroid's independent sets are exactly the sets
 satisfying k laminar systems of upper quotas, with arbitrary overlap
 between systems. For fixed k we can find a minimum basis in **expected
