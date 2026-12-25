@@ -720,3 +720,7 @@ PARTNER_PAIRS.md resolves the nearly certain case. Delay pairs to
 their maximum synthetic time. Good partial pairs lose a coloop each.
 Then condition on noisy median bits and apply SCORE_WINDOWS. Can
 we bring down the cost of labels outside a matching of moderate q?
+
+GROUP_LEAKAGE.md gives a worst-order result for unshifted q. Every
+cut of whole groups of size ≤ d has connectivity O(4^d Q) where Q
+is total external partner mass. Can the exponential be improved?

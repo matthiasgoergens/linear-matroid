@@ -1940,3 +1940,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PartnerPairs.grid
 #print axioms LinearMatroid.PartnerPairs.replaceConstant
 #print axioms LinearMatroid.PartnerPairs.reveal
+#print axioms LinearMatroid.GroupLeakage.drops
+#print axioms LinearMatroid.GroupLeakage.pattern
+#print axioms LinearMatroid.GroupLeakage.thin

@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+[Bounded groups](GROUP_LEAKAGE.md) with little external partner
+probability under a uniform permutation have small connectivity
+across every union of groups. This gives an exact expected linear
+comparison algorithm when the external mass is sufficiently small,
+with no restriction on the real input order.
+
 [Partner pairs](PARTNER_PAIRS.md) turn nearly certain synthetic
 partners into real comparisons. If almost all labels can be paired
 with total probability deficit o(n), taking the cheaper member
