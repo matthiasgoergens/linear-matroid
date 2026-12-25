@@ -290,3 +290,4 @@ import LinearMatroid.LoadVariation
 import LinearMatroid.ReadKeys
 import LinearMatroid.ReadLimit
 import LinearMatroid.ReadDivergence
+import LinearMatroid.AdaptiveSources

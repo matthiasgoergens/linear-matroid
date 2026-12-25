@@ -12,6 +12,11 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Adaptive threshold requests](ADAPTIVE_SOURCES.md)** — repeat
+  the certificate tests on the same frozen batch, requesting the
+  source of each small-group threshold. This extends bounded sharing
+  to hidden mixtures and projections using only one-key event bounds
+  on boxes.
 * **[Robustness to a change of law](READ_DIVERGENCE.md)** — a single
   solver for each reference Q costs O(n + KL(P ‖ Q)) in expectation
   under any order law P, for fixed sharing bound.

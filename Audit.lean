@@ -1628,3 +1628,8 @@ open LinearMatroid
 #print axioms ReadDivergence.hitBudget
 #print axioms ReadDivergence.absorb
 #print axioms ReadDivergence.column
+#print axioms AdaptiveSources.fresh
+#print axioms AdaptiveSources.uniqueRound
+#print axioms AdaptiveSources.commonMass
+#print axioms AdaptiveSources.gain
+#print axioms AdaptiveSources.absorb
