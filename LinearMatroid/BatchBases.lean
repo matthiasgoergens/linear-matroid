@@ -61,3 +61,49 @@ theorem lightBound (M : Rank α) (R : Nat) (cap : ∀ S, M.r S ≤ R) (xs : List
 
 end
 end LinearMatroid.BatchBases
+
+namespace LinearMatroid.BatchBases
+
+
+/-- Number of coin tables in which exactly one out of k+1 witnesses
+survives j independent fair thinnings. Each nonsurvivor has any
+history except the all-heads history. This also counts the total
+errors from missing every witness on the last thinning, by flipping
+the last coin of the distinguished missed witness. -/
+def one (k j : Nat) := (k+1)*(2^j-1)^k
+
+/-- Singleton occupancy at levels 0 through j-1, over all j columns
+of a coin table. -/
+def singles (k : Nat) : Nat → Nat
+  | 0 => 0
+  | j+1 => 2^(k+1) * (singles k j + one k j)
+
+/-- A singleton becomes empty with probability one half. -/
+theorem singletonBound (k j : Nat) :
+    singles k j ≤ 2*(2^j-1)^(k+1) := by
+  induction j with
+  | zero => simp [singles]
+  | succ j ih =>
+    let a := 2*(2^j-1)
+    have pos : 0 < 2^j := Nat.two_pow_pos _
+    have eq : 2^(j+1)-1 = a+1 := by unfold a; rw [Nat.pow_succ]; omega
+    have bound (t : Nat) : a^(t+1)+(t+1)*a^t ≤ (a+1)^(t+1) := by
+      induction t with
+      | zero => simp
+      | succ t h =>
+        have := Nat.mul_le_mul_right (a+1) h
+        rw [Nat.pow_succ (a+1) (t+1)]
+        rw [Nat.pow_succ a (t+1)]
+        rw [Nat.pow_succ a t] at this ⊢
+        grind
+    rw [singles, eq]
+    apply Nat.le_trans (Nat.mul_le_mul_left _ (Nat.add_le_add_right ih _))
+    have e : 2^(k+1) * (2*(2^j-1)^(k+1) + one k j) =
+        2*(a^(k+1)+(k+1)*a^k) := by
+      unfold a one
+      rw [Nat.mul_pow, Nat.mul_pow, Nat.pow_succ 2 k]
+      grind
+    rw [e]
+    exact Nat.mul_le_mul_left _ (bound k)
+
+end LinearMatroid.BatchBases

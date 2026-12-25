@@ -280,3 +280,4 @@ import LinearMatroid.HalfGroups
 import LinearMatroid.ProjectedPriors
 import LinearMatroid.ScanTotals
 import LinearMatroid.BatchBases
+import LinearMatroid.OccurrenceFilter

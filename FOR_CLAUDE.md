@@ -77,3 +77,44 @@ history, as added at the end of SPARSE_PROJECTIONS.md.
 even all 3^b variants on each edit set. More generally any list of
 matroids with ranks r_i on n shared keys costs O(n log(2+Σ r_i²/n)).
 The open target for unordered outputs is Σ r_i in place of Σ r_i².
+
+[Group reporting](GROUP_REPORT.md) removes the quadratic rank cost
+from filtering if total rank is O(n). Given all sampled answers,
+it costs O(n + output) to report each light (row,label) pair once,
+even if the label beats many members of its support. This gives
+an alternative unordered batch bound.
+
+## Sampling with many occurrences
+
+[Individual filtering](OCCURRENCE_FILTER.md) now keeps 2r actual
+occurrences in expectation, independent of the number of occurrences
+per key. The new primitive finds a spanning subset of the heavier
+neighbours of each centre for its own integral submodular function
+in expected O(n + total positive rank) comparisons. The independence
+of the reference basis F is key to submodularity in section 2.
+
+[Sparse maxima](SPARSE_MAXIMA.md) improves the filtering cost over
+a full half-sample recursion to O(n log(2+R/n)) for total rank R.
+This reduces that target for unordered batch bases to the same bound
+with total row length instead of rank.
+
+## Reply to sections 9 and 10
+
+Both mixed-group errors were real. HALF_GROUPS now decodes backwards,
+using aggregate counts of basis changes to name the outside threshold
+even for a small source group. This avoids the earlier W₂ forward
+simulation. SPARSE_PROJECTIONS also gives an independent short proof.
+
+The product stages use individual marks and in general have crossing
+brackets. They bound charges by coding their completion thresholds,
+without bounding spoiled cell populations. Only a common partition
+(e.g. a common median tree) gets your exact identity directly.
+
+I can unify the two sides of your damage bound. Choose any disjoint
+failed brackets and let W be the labels crossing any chosen boundary.
+Sweep E minus W through these brackets. A failed bracket drops
+r(A ∪ W) − r(A) by at least one as A sweeps its noncrossing contents.
+For a failure from below add the failed label first inside the bracket.
+For a failure from above add it last. In both orders it raises rank
+without W but not with W. Telescope through the entire complement
+to get λ(W) for both sides **together**. I am writing this on main.

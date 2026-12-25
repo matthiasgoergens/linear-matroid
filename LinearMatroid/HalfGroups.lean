@@ -41,13 +41,12 @@ theorem capacity (w anchors targets heads : Nat) (large : 16 ≤ w)
     (ha : anchors ≤ w/16) (ht : targets ≤ w/16) (hh : heads ≤ targets) :
     w ≤ 32*(w/16) ∧ anchors + targets + heads ≤ w/2 := by omega
 
-/-- Scaled expectations. pay includes the O(n) message overhead for
-each decoder and the first stage plus all exceptional charges. -/
-theorem absorb (A pay W₁ W₂ V₁ V₂ : Nat)
-    (stages : A ≤ pay + 65536*(W₁+W₂))
-    (large : W₁ ≤ 1536*V₁) (small : W₂ ≤ 1395*V₂)
-    (code₁ : 2^48 * V₁ ≤ 2 * (2^48 * pay + 16*A))
-    (code₂ : 63*2^48 * V₂ ≤ 128 * (2^48 * pay + 16*A)) :
+/-- Scaled expectations for the single reverse decoder, including
+four tables of additions and removals at every stage. -/
+theorem absorb (A pay W V : Nat)
+    (stages : A ≤ pay + 65536*W)
+    (kept : W ≤ 1536*V)
+    (code : 2^48 * V ≤ 2 * (2^48 * pay + 256*A)) :
     A ≤ 2^30 * pay := by omega
 
 end LinearMatroid.HalfGroups
