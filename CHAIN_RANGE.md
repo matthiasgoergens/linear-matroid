@@ -104,6 +104,26 @@ The earlier width is m−1. This is a separation at a fixed cut.
 For the new algorithm, every proper nonempty subset of A has range
 one, so even a comb on the a's costs only linear comparisons.
 
+## A warning about choosing the tree
+
+Range is symmetric but can fail submodularity even after splitting
+off all zero cuts. Use the rank-two binary matroid with three parallel
+classes {a}, {c}, {b,d,e}. Learn only a before e and c before d.
+The possible answers are exactly
+
+    ab, ac, bc, cd, ae.
+
+Indeed greedy takes the first two distinct classes. To take d it
+must already have taken c, and to take e it must already have taken
+a. Each displayed pair can come first in the indicated order.
+
+For A = {a,b,d} and B = {a,b,c}, the two ranges are one each.
+Their intersection {a,b} has range two, and their union has range
+one. Thus 1 + 1 < 2 + 1. Every proper nonempty cut has positive
+range. Constancy on the first three answers would put a,b,c on
+the same side, and the last two would then force d,e to join them.
+So ordinary submodular connectivity arguments need a further idea.
+
 ## Verification
 
 [ChainRange.lean](LinearMatroid/ChainRange.lean) constructs the first
