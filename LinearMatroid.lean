@@ -222,3 +222,4 @@ import LinearMatroid.ContextSuspend
 import LinearMatroid.HiddenFrame
 import LinearMatroid.HiddenSample
 import LinearMatroid.RunFrontier
+import LinearMatroid.SlackGraph

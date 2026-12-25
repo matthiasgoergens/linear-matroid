@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Pairing before seeing weights](SLACK_GRAPH.md).** One weighted graph
+respects every rank slack in both directions. Its mass is at least
+the expected rank deficit of independent rounding. This yields
+disjoint pairs at small expected distances in near-tight orders.
+
 **[MST with a terminal check](MST_RUNS.md).** Merge runs and audit
 the boundary once. Alternatively tabulate the bounded graph exploration
 game to execute without an approximate queue.

@@ -1310,3 +1310,8 @@ open LinearMatroid
 #print axioms RunFrontier.combine
 #print axioms RunFrontier.path_step
 #print axioms RunFrontier.path_bound
+#print axioms SlackGraph.rectangle
+#print axioms SlackGraph.row
+#print axioms SlackGraph.pay
+#print axioms SlackGraph.threshold
+#print axioms SlackGraph.packed
