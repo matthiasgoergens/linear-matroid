@@ -2,10 +2,10 @@
 
 **[General expected comparison bound](BATCH_VARIANCE.md).** For arbitrary
 matroids on worst-case orders the written proof gives
-O(n L^(2/3)) expected weight comparisons with L = 1 + log₂ n. It batches
+O(n √L (log₂(2L))^(5/2)) expected weight comparisons with L = 1 + log₂ n. It batches
 median levels when the bucket entropy is low. High entropy gives
 either a drop in membership variance or [small independently solvable
-pieces with few errors](MASK_UNION.md). Linear cost remains open.
+pieces with few errors](RANDOM_EPOCH.md). Linear cost remains open.
 The Lean formalisation is partial.
 
 **[Erasing a donor row](DONOR.md).** A one-sided sampling inequality
@@ -110,7 +110,8 @@ the expected rank deficit of independent rounding. This yields
 disjoint pairs at small expected distances in near-tight orders.
 
 **[MST with a terminal check](MST_RUNS.md).** Merge runs and audit
-the boundary once using only group IDs and no further comparisons. Alternatively tabulate the bounded graph exploration
+the boundary once using only group IDs and no further comparisons. The [packet implementation](MST_PACKETS.md) compares only live maxima
+and certifies survivors by graph reachability. Alternatively tabulate the bounded graph exploration
 game to execute without an approximate queue.
 
 **[Sampling hidden short explanations](HIDDEN_SAMPLE.md).** A positive

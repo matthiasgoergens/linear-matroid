@@ -249,3 +249,4 @@ import LinearMatroid.ScoreWindows
 import LinearMatroid.MaskScale
 import LinearMatroid.CountNoise
 import LinearMatroid.MaskUnion
+import LinearMatroid.HeatWindows

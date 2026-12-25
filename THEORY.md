@@ -9,8 +9,8 @@ for every fixed input with an always correct answer. No RAM time bound
 follows from a comparison bound.
 
 [Batching median levels](BATCH_VARIANCE.md) gives a general Las Vegas upper
-bound of O(n L^(2/3)) comparisons in expectation on
-every order with L = 1 + log₂ n, via the [mask entropy lemma](MASK_UNION.md). This
+bound of O(n √L (log₂(2L))^(5/2)) comparisons in expectation on
+every order with L = 1 + log₂ n, via the [mask entropy lemma](RANDOM_EPOCH.md). This
 argument uses the set maxima result below.
 
 [Lazy pivot buffers](LAZY_PIVOTS.md) give an instance-sensitive

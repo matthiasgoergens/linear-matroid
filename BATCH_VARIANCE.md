@@ -3,24 +3,24 @@
 **Theorem (written proof).** For every matroid on n labels a Las
 Vegas algorithm finds a minimum basis with expected comparison cost
 
-    O(n L^(2/3)),       L = 1 + log₂ n,
+    O(n √L (log₂(2L))^(5/2)),       L = 1 + log₂ n,
 
 on every input. Break ties by public ID. All structural searches
 are free. The algorithm uses minimax on comparison trees and has
 no claimed efficient RAM implementation.
 
-The [random completion](COUNT_NOISE.md) charges for fluctuations
-in block counts. The [amplification lemma](MASK_UNION.md)
-uses unions or intersections of synthetic masks to remove the
-logarithmic loss from [ball prediction](BALL_PREDICTION.md). Postponing repair lets us
-spend errors in proportion to the number of labels removed.
+The [random epoch lemma](RANDOM_EPOCH.md) combines rare-bit
+amplification with [Gaussian score windows](HEAT_WINDOWS.md).
+Postponing repair lets us spend errors in proportion to the number
+of labels removed. The [earlier argument](MASK_UNION.md) used a
+cubic variance threshold and gave O(n L^(2/3)).
 
 ## 1. Induct on an approximate answer
 
 For any prior on strict orders let pᵢ be the membership probabilities
 of the true optimum. Put
 
-    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = L^(2/3),     δ = 1/64.
+    W = n + ∑ pᵢ(1−pᵢ),     b = log₂(2L),   F(L) = √L b^(5/2),     δ = 1/64.
 
 We prove by strong induction on n that for every such prior a predictor
 returns a subset with at most δn expected wrong membership bits and
@@ -37,7 +37,7 @@ zero can use any finite fallback.
 
 ## 2. Learn exactly as many levels as the entropy allows
 
-Let k = ⌈L^(1/3)⌉. Bisect the true order by count, and let T_j
+Let k = ⌈√L/b^(5/2)⌉. Bisect the true order by count, and let T_j
 be the ordered label sets at depth j, determining all earlier sets.
 Stop at the first d ≤ k with H(T_d) ≥ n, or at k if none exists.
 The depth is a deterministic function of the prior. Since each
@@ -75,21 +75,21 @@ nodes below include expectation over T_j. The chain rule gives
 Discard nodes with θ < 1/(4k) from this accounting, losing at most
 n/4 entropy. Call a remaining node informative if
 
-    g ≥ c m θ³,
+    g ≥ c m θ²/(log₂(2/θ))⁵,
 
-where c is the small constant from [the scale lemma](MASK_UNION.md).
+where c is the small constant from [the epoch lemma](RANDOM_EPOCH.md).
 
 **Informative nodes carry at least n/4 bits.** The entropy cutoff gives
 
-    ∑ g ≥ Ω(n/k²)
+    ∑ g ≥ Ω(n/(k b⁵))
 
-over these nodes, since θ³ ≥ θ/(4k)² on each. Learning T_{j+1}
+over these nodes, since θ ≥ 1/(4k) and log₂(2/θ)=O(b) on each. Learning T_{j+1}
 instead of just a local A can only increase the expected squared
 change conditional on T_j. The node coordinates at a level are
 disjoint. The total variance drop on learning T_d therefore pays
 the entire sum by telescoping along the nested information T_j.
 Learn just T_d and predict on all its slices conditionally. The saving
-is Ω(C F(L)n/k²) = Ω(Cn), again against O(n) overhead. The errors
+is Ω(C F(L)n/(k b⁵)) = Ω(Cn), again against O(n) overhead. The errors
 add over the slices. No intermediate transcripts need to be reproduced.
 
 **Otherwise** the remaining noninformative nodes carry at least n/2
@@ -99,7 +99,7 @@ pieces. On these selected nodes use the following procedure.
 
 ## 4. Spend errors only on labels that leave the recursion
 
-At a selected node apply the [scale lemma](MASK_UNION.md). Pay O(m b)
+At a selected node apply the [epoch lemma](RANDOM_EPOCH.md). Pay O(m b)
 to choose between an exact split and a partial prediction. For a
 split recurse on the two halves under their conditional priors.
 For a partial prediction sort the small blocks, fix the u selected labels
@@ -118,11 +118,11 @@ child potentials is at most the node potential minus (1−δ) E u.
 Indeed removing u coordinates saves at least u, and switching to
 the residual optimum costs at most δu on average. Across the selected level,
 
-    ∑ E u ≥ Ω(∑ E[m θ/b⁴]) ≥ Ω(n/(k b⁴)),
+    ∑ E u ≥ Ω(∑ E[m θ/b]) ≥ Ω(n/(k b)),
 
 using log₂(2/θ)=O(b) and the entropy mass of that level. Thus the
-saving is at least Ω(C F(L)n/(k b⁴)). Since
-F(L)/(k b⁵) tends to infinity, this pays even the O(nb)
+saving is at least Ω(C F(L)n/(k b)). Since
+F(L)/(k b²) tends to infinity, this pays even the O(nb)
 total cost of sorting the balls, selecting the halves and learning T_j.
 
 All constants in the overhead are independent of C. Choose the
@@ -156,11 +156,15 @@ fresh randomness. The tree is almost surely finite and on every
 finite tree the returned basis is exact. Monotonicity of F gives
 O(n F(L)) expected comparisons in total.
 
-The general linear bound remains open. The cubic variance threshold
-still costs a factor k² in combining informative nodes.
+The general linear bound remains open. The quadratic variance threshold
+still costs a factor k up to logarithms in combining informative nodes.
 
 ## Checks
 
+[HeatWindows](LinearMatroid/HeatWindows.lean) checks the far-pair
+estimate, charging negative terms to bad endpoints, and width pruning
+over rational scalars. The Gaussian interpolation, concentration and
+random epoch estimates are written arguments.
 [MaskUnion](LinearMatroid/MaskUnion.lean) checks the amplification
 inequality for rational probabilities.
 [CountNoise](LinearMatroid/CountNoise.lean) checks the fluctuation

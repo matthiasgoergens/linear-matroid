@@ -1472,3 +1472,6 @@ open LinearMatroid
 #print axioms MaskUnion.amplify
 #print axioms RunFrontier.marked_safe
 #print axioms RunFrontier.chain_budget
+#print axioms HeatWindows.far
+#print axioms HeatWindows.charge
+#print axioms HeatWindows.retain
