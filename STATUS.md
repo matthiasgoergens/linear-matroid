@@ -1,8 +1,8 @@
 # Research status, 25 December 2026
 
-**[General expected comparison bound](CHANNEL_ASSIGNMENT.md).** For every
+**[General expected comparison bound](CHANNEL_SPECTRAL.md).** For every
 matroid and input order the written argument gives an exact answer in
-O(n (log₂(2L))³) expected comparisons, L = 1 + log₂ n. It uses
+O(n (log₂(2L))²) expected comparisons, L = 1 + log₂ n. It uses
 [noisy prefix observations](CHANNEL_SPLIT.md) and [adaptive stopping paths](STOPPED_PATHS.md).
 The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
 until extremely large sizes. Formal verification is partial and

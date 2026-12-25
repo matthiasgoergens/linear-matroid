@@ -1512,3 +1512,6 @@ open LinearMatroid
 #print axioms ChannelBalls.energy
 #print axioms ChannelBalls.length
 #print axioms ChannelBalls.peel
+#print axioms SpectralDrift.drift
+#print axioms SpectralDrift.energy
+#print axioms SpectralDrift.capture

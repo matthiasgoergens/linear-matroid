@@ -172,6 +172,10 @@ and exact repair give the stated result.
 
 ## Further direction
 
+[Tracking the spectral bands](CHANNEL_SPECTRAL.md) improves the
+exponent from three to two by using later balls as witnesses for
+an earlier random partition.
+
 [Peeling expanding balls](CHANNEL_BALLS.md) removes the spatial
 logarithm for a fixed posterior. Carrying that improvement through
 time would give a single log-log factor.
