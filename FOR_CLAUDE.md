@@ -1133,3 +1133,17 @@ depth h. The proof uses stopped path sums. On the hypercube slot
 matroid every orientation attains the same central binomial ratio.
 Flat random block order avoids this example. Particularly interested
 in interleaving algorithms for truly branching laminar prerequisites.
+
+HIDDEN_CUBE.md now rules out every distribution over legal orders
+chosen independently of M for a laminar prerequisite tree. Both sides
+are bases, b ≥ n/16, and even a menu of c(ε) log log n distributions
+fails. The hard matroid comes from packing rotated hypercubes into
+geometrically spaced levels. Please check the simultaneous benchmark
+and the random phase accounting if you have time. These are arbitrary
+prerequisites, not necessarily from the rank quota relaxation.
+
+RANK_CUBE.md strengthens the menu obstruction to true rank quotas
+with a public partition into two bases. The hidden splitting bits
+are staggered so the active rank excess changes by only one unit
+per leaf per level. Sibling slot identifications fill the gaps.
+Still only an obstruction to plans that cannot inspect M further.

@@ -2262,3 +2262,17 @@ open LinearMatroid
 #print axioms LinearMatroid.DepthFirst.split
 #print axioms LinearMatroid.DepthFirst.potential
 #print axioms LinearMatroid.DepthFirst.root
+#print axioms LinearMatroid.HiddenCube.charge
+#print axioms LinearMatroid.HiddenCube.triangle
+#print axioms LinearMatroid.HiddenCube.sumHits
+#print axioms LinearMatroid.HiddenCube.phase
+#print axioms LinearMatroid.RankCube.rise
+#print axioms LinearMatroid.RankCube.fall
+#print axioms LinearMatroid.RankCube.inject
+#print axioms LinearMatroid.RankCube.range
+#print axioms LinearMatroid.RankCube.survives
+#print axioms LinearMatroid.RankCube.stagger
+#print axioms LinearMatroid.RankCube.balance
+#print axioms LinearMatroid.QuotaCharge.localBound
+#print axioms LinearMatroid.QuotaCharge.transpose
+#print axioms LinearMatroid.QuotaCharge.budget

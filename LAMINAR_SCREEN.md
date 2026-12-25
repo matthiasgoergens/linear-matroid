@@ -1,5 +1,9 @@
 # Using a laminar relaxation on an arbitrary matroid
 
+**Update.** [Rank-calibrated cubes](RANK_CUBE.md) bound the number
+of errors by (height + 1) times the relaxed nullity and exhibit
+an obstruction to estimating it by random completions.
+
 Take any matroid M and a laminar family of subsets of its labels,
 including the whole ground set. Give every node A the upper quota
 r(A), its actual rank in M. Minimise in strict weight order. The

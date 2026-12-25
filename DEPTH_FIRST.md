@@ -1,5 +1,8 @@
 # The price of keeping subtrees together
 
+**Update.** [Hidden hypercubes](HIDDEN_CUBE.md) extend the obstruction
+to all matroid-independent distributions on legal orders.
+
 The [random block theorem](BLOCK_ORDER.md) visits the children of a
 single node in uniformly random order. What if we independently flip
 a coin at each branch of a binary tree instead?
