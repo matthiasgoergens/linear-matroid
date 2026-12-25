@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Choosing trees](TREE_PEEL.md) gives an exact compatibility test for
+exchange requests across weight orders and a joint rank bound on how
+many losers can win despite incomplete evidence.
+
 [Local closure times](LOCAL_TIMES.md) let a tree detect rejections
 in an arbitrary matroid using nearly full sets. Earlier losers and
 previously certified predecessors may contribute to the span.

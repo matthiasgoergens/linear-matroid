@@ -1095,3 +1095,11 @@ Growing regions may use persistent sets of known predecessors.
 Crossing unions of d child prefixes also work at O(log(2+d+k))
 comparisons per label. Any positive local density on uncertain
 labels suffices for the posterior learning test.
+
+TREE_PEEL.md gives a test for whether many orders can share one
+tree of requested exchange comparisons. A stalled component can be
+arbitrarily large even in a graphic matroid. Partial evidence still
+works if the maximum sequence of targets increasing rank over their
+accumulated sources is short. This can cost one even when all
+fundamental supports are incomplete and the missing edges have a
+perfect matching. Sampling could supply some of the sources first.

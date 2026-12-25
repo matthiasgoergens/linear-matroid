@@ -2190,3 +2190,4 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalTimes.transfer
 #print axioms LinearMatroid.TreePeel.criterion
 #print axioms LinearMatroid.TreePeel.times
+#print axioms LinearMatroid.Promotion.transfer
