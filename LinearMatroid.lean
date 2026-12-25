@@ -294,3 +294,4 @@ import LinearMatroid.AdaptiveSources
 import LinearMatroid.PacketGreedy
 import LinearMatroid.HiddenPackets
 import LinearMatroid.InterleavedPackets
+import LinearMatroid.PacketSpan

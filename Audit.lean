@@ -1648,3 +1648,6 @@ open LinearMatroid
 #print axioms InterleavedPackets.latest
 #print axioms InterleavedPackets.earliest
 #print axioms InterleavedPackets.cancel
+#print axioms PacketSpan.inversion
+#print axioms PacketSpan.span
+#print axioms PacketSpan.exactGap

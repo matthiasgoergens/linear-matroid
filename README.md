@@ -12,6 +12,9 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Packet spans](PACKET_SPAN.md)** — the interleaving cost can
+  depend on average overlap alone. The proof bounds the closest
+  external exchange per packet even with unrestricted layouts.
 * **[Interleaved packets](INTERLEAVED_PACKETS.md)** — hidden packets
   can overlap. If at most w others start during each packet, the
   baseline is O(n log(2+w)), with a joint internal deficit charge.
