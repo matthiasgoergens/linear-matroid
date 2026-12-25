@@ -1499,6 +1499,16 @@ open LinearMatroid
 #print axioms ChannelSplit.neighbour
 #print axioms ChannelSplit.threshold
 #print axioms ChannelSplit.signal
+#print axioms ChannelBands.support
+#print axioms ChannelBands.drift
+#print axioms ChannelBands.dyadic
+#print axioms ChannelBands.arrival
+#print axioms ChannelBands.keep
+#print axioms ChannelAssignment.retain_time
+#print axioms ChannelAssignment.support
+#print axioms ChannelAssignment.column
+#print axioms ChannelAssignment.overlap
+#print axioms FlushFrontier.total
 #print axioms SqrtBarrier.pivot
 #print axioms SqrtBarrier.median
 #print axioms SqrtBarrier.amgm

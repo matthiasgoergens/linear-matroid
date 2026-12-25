@@ -254,4 +254,7 @@ import LinearMatroid.GrowingBalls
 import LinearMatroid.StoppedPaths
 import LinearMatroid.JointSplits
 import LinearMatroid.ChannelSplit
+import LinearMatroid.ChannelBands
+import LinearMatroid.ChannelAssignment
+import LinearMatroid.FlushFrontier
 import LinearMatroid.SqrtBarrier

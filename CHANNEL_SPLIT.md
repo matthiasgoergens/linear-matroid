@@ -1,5 +1,7 @@
 # Looking at a prefix through Gaussian noise
 
+[Using all uncertainty scales](CHANNEL_BANDS.md) reduces the log-log exponent to six.
+
 This replaces the [epoch lemma](RANDOM_EPOCH.md) in the
 [stopped-path algorithm](STOPPED_PATHS.md). We use one experiment
 both to locate groups and to compare their scores.
