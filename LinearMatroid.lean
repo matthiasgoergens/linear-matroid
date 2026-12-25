@@ -291,3 +291,8 @@ import LinearMatroid.BatchCorrection
 import LinearMatroid.CutObstruction
 import LinearMatroid.BinaryPadding
 import LinearMatroid.LoadVariation
+import LinearMatroid.ReadKeys
+import LinearMatroid.ReadLimit
+import LinearMatroid.ReadDivergence
+import LinearMatroid.AdaptiveSources
+import LinearMatroid.PacketGreedy

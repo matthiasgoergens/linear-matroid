@@ -1,5 +1,8 @@
 # Exact basis selection under hidden mixtures of product laws
 
+[Shared random inputs](READ_KEYS.md) replace independence by a
+bounded incidence condition on the random inputs and pair domination.
+
 **Update.** [Random suborder cuts](SUBORDER_CUT.md) recover this
 bound by measuring shared information directly on the order prior.
 

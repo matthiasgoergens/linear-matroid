@@ -12,6 +12,27 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Shuffled packets and submodular greedy](PACKET_GREEDY.md)** —
+  linear expected comparisons for every matroid under independent
+  uniform sibling shuffles in any known tree. The general submodular
+  bound pays output entropy and input entropy deficit.
+* **[Adaptive threshold requests](ADAPTIVE_SOURCES.md)** — repeat
+  the certificate tests on the same frozen batch, requesting the
+  source of each small-group threshold. This extends bounded sharing
+  to hidden mixtures and projections using only one-key event bounds
+  on boxes.
+* **[Robustness to a change of law](READ_DIVERGENCE.md)** — a single
+  solver for each reference Q costs O(n + KL(P ‖ Q)) in expectation
+  under any order law P, for fixed sharing bound.
+* **[Bounded sharing alone](READ_LIMIT.md)** — every matroid admits
+  linear expected comparisons if each independent random input
+  feeds at most a fixed number of keys. A key may read arbitrarily
+  many inputs, even with singular pair distributions.
+* **[Shared random inputs](READ_KEYS.md)** — linear expected
+  comparisons on every matroid for bounded reuse of independent
+  randomness and bounded pair densities. [Correlated rare moves](RARE_TREE.md)
+  force the full double logarithm for the stopped-path client and
+  escape the product projection bound.
 * **[Load variation](LOAD_VARIATION.md)** — cut load is half the
   total variation of prefix connectivity. [Global pivot cells](PIVOT_LOAD.md)
   can force Ω(n log n) aggregate load in every hierarchy even when
