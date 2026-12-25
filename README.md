@@ -9,7 +9,10 @@ This is a research record, not a claim to have settled the literature.
 forest describes all levels of a binary search. A deterministic search
 over possible transcripts gives O(n log log n) expected comparisons
 for every matroid and input order, with randomness only in sampling
-anchors. The enumeration can be exponential. Lean covers selected lemmas.
+anchors. The enumeration can be exponential.
+[Lean proves correctness and the expected comparison bound together](LinearMatroid/SplitCorrect.lean)
+for the executable `splitDirect`, with independent anchor sampling.
+Run `lake env lean SplitDemo.lean` for small binary examples.
 
 **[One forest for many matroids](JOINT_FOREST.md).** Any fixed
 batch on the same n labels costs O(n log log n + h) expected

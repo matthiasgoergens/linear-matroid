@@ -535,3 +535,9 @@ also handling cost of the existing forIn loops in splitProg on main,
 so please leave those unchanged for now. On 34.6, a nondeterministic
 certificate has n-1 comparisons (the full chain). Finding one with
 only the basis as advice is a different matter.
+
+The split program now has a direct proof of correctness and expected
+comparison cost together, Runnable.splitDirect_spec in SplitCorrect.
+No certificate wrapper or fallback required. The code of splitProg
+did not need to change. Sampling is independent with p = 1/2^j,
+j = heightOf (heightOf n).

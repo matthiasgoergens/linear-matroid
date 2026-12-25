@@ -1,11 +1,12 @@
-import LinearMatroid.SplitRun
+import LinearMatroid.SplitCorrect
 
 /-!
 Runs the Lean implementation of the split-code algorithm on small binary
 matroids. Not part of the library. Run with `lake env lean SplitDemo.lean`.
 For every trial it reports whether the certificate check accepted the
 program's own answer (so that no fallback was needed) and whether the
-final answer equals plain greedy.
+direct answer equals plain greedy. Fail on any disagreement with greedy,
+the wrapper or the comparison log.
 -/
 open LinearMatroid.Runnable
 
@@ -52,10 +53,13 @@ def batch (name : String) (cols : Array Nat) (k trials : Nat) : IO Unit := do
     let strat := (splitProg r E sample).toStrat
     let out := exec lt strat [] 0
     let ok := E.all (fun x => checkOne r out.2.2.1 E out.1 (logWit out.2.2.1 E out.1) x)
-    let ans := splitSolve r lt (fun zs => zs.headD 0) E sample
+    let ans := splitDirect r lt E sample
+    let wrapped := splitSolve r lt (fun zs => zs.headD 0) E sample
     let want := greedySorted r perm.toList
     if ok then accepted := accepted + 1
     if ans.1.mergeSort = want.mergeSort then agree := agree + 1
+    if ans.1.mergeSort != want.mergeSort || ans.1 != wrapped.1 || ans.2 != out.2.2.2 then
+      throw (IO.userError s!"{name} trial {t} failed")
     total := total + ans.2
   IO.println s!"{name}: n={n} k={k} trials={trials} certificate_accepted={accepted} agrees_with_greedy={agree} mean_comparisons={total / trials}"
 

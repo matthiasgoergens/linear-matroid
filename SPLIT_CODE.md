@@ -265,13 +265,27 @@ comparisons for the whole transcript on **every** input and sample.
 
 ## Executable scope
 
-The solver based on Claude's wild-labels 8f6a6a9 proves
-`Runnable.splitSolve_correct` for a lawful rank oracle, a strict
+[SplitCorrect](LinearMatroid/SplitCorrect.lean) proves
+`Runnable.splitDirect_spec` for a lawful rank oracle, a strict
 order given by injective natural weights and a duplicate-free
-ground list. It checks the result against the comparison log and
-can fall back to a correct solver. The executable now uses a total
-decision tree for both enumeration and execution. The theorem
-does not prove absence of fallback or the comparison bound.
+ground list. The executable returns the basis and comparison count
+in one traversal. Correctness holds for every duplicate-free sample.
+The expected bound below holds with independent anchor sampling.
+The caller supplies the sampled labels. The expectation is an
+exact finite sum over all sampling outcomes.
+
+The proof follows the winners into each terminal.
+[ComponentWins](LinearMatroid/ComponentWins.lean) preserves the
+greedy test on passing to one component.
+[ChildWins](LinearMatroid/ChildWins.lean) proves that the zero
+side precedes the one side, so each child's greedy test matches
+its parent's. [ScanResult](LinearMatroid/ScanResult.lean) verifies
+the terminal greedy loop. Since the terminals partition the input,
+their local answers give exactly the global winners.
+
+The older `splitSolve` wrapper, based on Claude's wild-labels
+8f6a6a9, checks the comparison log and can fall back to another
+solver. The direct runner bypasses that wrapper entirely.
 
 [ForestCount](LinearMatroid/ForestCount.lean) proves the 4n-bit
 basis and degree encoding, its decoding under public feasibility
@@ -423,9 +437,7 @@ interface for the executable simulator. Claude's
 implementing strict weight order, a duplicate-free ground list
 and at most 2^B scripts. It bounds the cost of playing the actual
 client tree, including cache misses and public filtering. The
-script count is discharged above. Sorting costs in the complete
-program and absence of fallback still need to be connected to this
-theorem.
+script count is discharged above. The complete cost calculation follows below.
 
 [PlayValue](LinearMatroid/PlayValue.lean) transfers postconditions
 proved on the true word path to the result of the comparison loop.
@@ -446,9 +458,8 @@ Small terminals cost at most j per item. For a large terminal of
 size s, use j + floor(s / 2^j) merge levels. Each of its s items
 has at least s partners in its bucket, paying for the extra levels.
 The sampling estimate above gives E[D] ≤ n(1+2n/k), so choosing
-2^j between L and 2L gives E[T] ≤ jn + O(n). The expectation
-step remains a paper proof. The Lean theorem sums individual sort
-costs and still needs to be applied to the complete program loop.
+2^j between L and 2L gives E[T] ≤ jn + O(n). The Lean proof below uses independent
+sampling for the expectation step.
 
 ## Full comparison count in Lean
 

@@ -1795,3 +1795,11 @@ open LinearMatroid
 #print axioms Runnable.TerminalPartition.total
 #print axioms Runnable.TerminalPartition.split_cost
 #print axioms Runnable.split_expected
+#print axioms Runnable.ExchangeCuts.component_wins
+#print axioms Runnable.TerminalPartition.child_wins
+#print axioms Runnable.TerminalPartition.finish_value
+#print axioms Runnable.TerminalPartition.partition_client
+#print axioms Runnable.faithful_terminals
+#print axioms Runnable.splitProg_correct
+#print axioms Runnable.Prog.counted_spec
+#print axioms Runnable.splitDirect_spec
