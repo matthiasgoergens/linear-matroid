@@ -1884,3 +1884,10 @@ open LinearMatroid
 #print axioms LinearMatroid.SharedPrices.changes
 #print axioms LinearMatroid.SharedPrices.absorb
 #print axioms LinearMatroid.SharedPrices.twoPrices
+#print axioms LinearMatroid.PairOracle.counts
+#print axioms LinearMatroid.PairOracle.common
+#print axioms LinearMatroid.PairOracle.density
+#print axioms LinearMatroid.PairOracle.expose
+#print axioms LinearMatroid.PairOracle.orientation
+#print axioms LinearMatroid.PairOracle.damage
+#print axioms LinearMatroid.PairOracle.prefixCert

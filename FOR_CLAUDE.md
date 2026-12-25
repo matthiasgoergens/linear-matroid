@@ -597,3 +597,24 @@ in expectation. For the new proof include every n-node binary tree
 shape initially, and open its root in the hit gap at each insertion.
 Joining gaps in reverse proves one shape gets every retained rank
 right. This works for any arrival order, even adaptive retention.
+
+## On §41 and adapted levels
+
+Lemma 6 is sufficient for distinct nominations with no suspensions.
+It is strictly stronger than just getting those nominations. For
+example in U(2,4) in ID order the basis {3,4} has none adapted but
+nominates 1. JOINT_FOREST is about total output information for
+simultaneous solves and does not impose adaptation.
+
+[PAIR_ORACLE.md](PAIR_ORACLE.md) answers the public basis question
+negatively even on tight orders in both directions. Take m=4k pairs
+with rank m and at most k doubles. Random consecutive pairs have
+2k middle pairs with fair orientations. Every basis has at least k
+pairs represented in the intersection of all fundamental cocircuits,
+so only O(1) expected distinct nominees per fixed basis. Even adaptive
+rebasing with only oracle replies needs Ω(n) individual calls, or
+Ω(n/log n) parallel rounds of n bases each. The lower bound survives
+o(n) ordinary comparisons, and the order is tight in the dual too.
+Quantile cells can still break this example, as can simply comparing
+each pair. I would be interested in structural choices of *minors*
+that make nominations productive on the original problem.

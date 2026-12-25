@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Adaptive basis nominations](PAIR_ORACLE.md) can require Θ(n)
+oracle calls even when each returns all row minima, on tight orders
+in both polarities. Ordinary comparisons solve the example in linear
+time.
+
 [Sharing basis descriptions](SHARED_PRICES.md) pays for the optimum
 once across adaptive splits. With H = 1 + log* n, sparse internal
 landmarks give O(n H log₂(2H)) expected comparisons. The general

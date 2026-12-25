@@ -1,5 +1,10 @@
 # Repairing collisions in Borůvka nominations
 
+[Adaptive basis nominations](PAIR_ORACLE.md) can require Θ(n)
+oracle calls even when each returns all row minima, on tight orders
+in both polarities. Ordinary comparisons solve the example in linear
+time.
+
 [Suspending flats](FLAT_NOMINATION.md) weakens the condition below
 to bounded rank of the cheaper alternatives.
 
