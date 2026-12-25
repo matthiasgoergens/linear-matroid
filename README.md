@@ -5,9 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-[Sparse anchors](ANCHOR_ROUNDS.md) replace the comparison-height
-factor by O(log³(2n)) with O(n) extra comparisons, using independent
-moves to different gaps in the same batch.
+[Independent batches](BATCH_DISTANCE.md) characterise the diameter
+of compatible orders within a factor of two. With sparse anchors this
+improves the comparison-height factor to O(log²(2n)) for O(n) extra
+comparisons. A logarithmic obstruction remains for this technique.
 
 [Random cut prices](CUT_PRICES.md) improve the K² promotion bound
 to K√m for m cuts, or O(K^(3/2) √log(2+K)) for any number of cuts.

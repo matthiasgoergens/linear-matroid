@@ -1,5 +1,9 @@
 # Replace the comparison height by a polylogarithm
 
+[Independent batches](BATCH_DISTANCE.md) supersedes this schedule and
+improves both cubic logarithms to squares. The interval hitting and
+one-batch arguments below still apply.
+
 Take a comparison transcript P on n labels, closed under transitivity.
 For any full cover of its [possible exchanges](SWAP_COMPONENTS.md)
 by cuts of total weight C and [range cost](RANGE_CUBE.md) K, write

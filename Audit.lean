@@ -2245,3 +2245,4 @@ open LinearMatroid
 #print axioms LinearMatroid.AnchorRounds.common
 #print axioms LinearMatroid.AnchorRounds.schedule
 #print axioms LinearMatroid.AnchorUnion.oneBatch
+#print axioms LinearMatroid.BatchDistance.distance

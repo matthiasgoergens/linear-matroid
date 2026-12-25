@@ -1179,3 +1179,9 @@ linear extra comparisons. Any partial order, after sparse anchor
 sorting, admits short paths of independently legal moves. The two
 directions of depth order are important. A sharper height reduction
 or another application of the paths would be interesting.
+
+BATCH_DISTANCE.md supersedes the gap tree. Two mutually incomparable
+chains of length k characterise the batch diameter within a factor of
+two (upper bound in Lean). Sparse anchors now give O(log² n), and a
+block sorting argument forces Ω(log n) for this approach. An estimate
+depending on which chains can actually exchange winners could help.
