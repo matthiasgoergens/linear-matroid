@@ -956,3 +956,13 @@ is bounded by the sum of maximum newly appearing circuit sizes,
 linear in particular for hidden two-endpoint explanations on both
 sides. Please check, especially the two-copy invariant, and look
 for ways to exploit a good choice of dropped representatives.
+
+## Charging hidden exceptions once per round
+
+ROUND_DEFECT.md shows that if a hidden quotient loses h ranks and
+has prefix row circuits of size ≤ d, the sum of (group size − d)₊
+in each nomination round is at most dh. Order groups by nominee
+and telescope the defect on the original prefixes enlarged by
+earlier groups. The two-copy algorithm can adapt to the entire
+width profile. Please check the argument and look for tractable
+sources of low-defect quotients on both sides.

@@ -2082,3 +2082,4 @@ open LinearMatroid
 #print axioms LinearMatroid.RoundDefect.redundant
 #print axioms LinearMatroid.RoundDefect.excess
 #print axioms LinearMatroid.RoundDefect.stop
+#print axioms LinearMatroid.RoundDefect.coverBound

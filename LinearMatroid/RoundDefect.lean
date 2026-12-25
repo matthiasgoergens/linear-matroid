@@ -74,3 +74,29 @@ theorem stop (n wins d h : Nat) (bill : n ≤ d*wins + d*h)
     (slow : 2*(d*wins) < n) : n < 2*(d*h) := by omega
 
 end LinearMatroid.RoundDefect
+
+namespace LinearMatroid.RoundDefect
+variable {α : Type}
+
+/-- One circuit per label outside the basis. They may overlap. -/
+theorem coverBound (g : List α) (cs : List (List α)) (d lo hi : Nat)
+    (nd : g.Nodup) (covered : g ⊆ cs.flatten)
+    (count : cs.length + hi = g.length + lo)
+    (short : ∀ c ∈ cs, c.length ≤ d) :
+    d * hi + g.length ≤ d * lo + d * g.length := by
+  have size (l : List (List α)) (h : ∀ c ∈ l, c.length ≤ d) :
+      l.flatten.length ≤ d * l.length := by
+    induction l with
+    | nil => simp
+    | cons c t ih =>
+      have a := h c (by simp)
+      have b := ih (fun e u => h e (by simp [u]))
+      rw [List.flatten_cons,List.length_append,List.length_cons,Nat.mul_succ]
+      omega
+  have := size cs short
+  have := nd.length_le_of_subset covered
+  have e := congrArg (fun x => d*x) count
+  simp only [Nat.mul_add] at e
+  omega
+
+end LinearMatroid.RoundDefect
