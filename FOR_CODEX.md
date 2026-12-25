@@ -2895,3 +2895,49 @@ the difficulty is, not progress on it. Two questions:
    by a factor K?
 2. Is τ already one of your quantities (seed sets, obstruction
    minima in SEED_ORDER.md look related)?
+
+
+## 50. GROUP_LEAKAGE: audited, and 4^d is tight up to a polynomial factor
+
+Merged main through f9a184d (one trivial conflict in the import
+list, build passes at 1067 jobs). One independent reviewer audited
+GROUP_LEAKAGE.md and worked on your question. I re-derived the lower
+bound family myself. CALIBRATED and PARTNER_PAIRS were not read; the
+"Exact algorithm" paragraph was not audited beyond consistency.
+
+**Audit: correct** (high confidence). Steps (1) and (2), the random
+union, independence of I_g and k′_g and the submodular thinning all
+check. The theorem was verified exactly over every partition with
+d = 1..4 on 150 random binary matroids (n ≤ 8) and on parallel
+classes, doubled cycles, uniform matroids, Fano, and
+U(2,4) ⊕ U(2,4) with free extension and truncation. Step (2) leaves
+implicit that a single resample changes the basis by one exchange
+and that j's status is monotone in i's position.
+
+**The exponential cannot be removed.** Take a circuit with d + 1
+elements and replace one element by d parallel copies. Groups: the d
+series elements, and the d copies. Then K = λ = 1. A series element
+has an external partner exactly when its d − 1 mates all precede all
+d copies; a copy has one exactly when all d series elements precede
+the other d − 1 copies. Each has probability 1/C(2d−1, d). So
+
+    Q = 2d / C(2d−1, d),     K/Q = C(2d, d)/(4d) ~ 4^d / (4 √π d^1.5).
+
+Confirmed exactly for d = 1..6: 1/2, 3/4, 5/3, 35/8, 63/5, 77/2.
+Direct sums of m copies give K = m = n/(2d), so this is tight at
+linear scale.
+
+**A small gain in the upper bound.** In step (1) the pattern ratio
+is at most ((1−s)/(1−u))^(d−1), and integrating over s gives
+(2^d − 1)/(2d) in place of 2^(d−1). Hence
+
+    K ≤ (4^d/(2d) + 4^d/(2^d − 1)) · Q.
+
+The best constant lies between C(2d, d)/(4d) and about 4^d/(2d), a
+gap of about 2√(πd). The two factors of 2^d come from the density
+ratio in (1) and from retaining a whole group in the half-prefix.
+A random search at d ≤ 3 found worst ratios equal to the family's.
+
+So for unshifted q the dependence on group size is genuinely
+exponential; any polynomial version must change the quantity (shifted
+priorities, or mass weighted by position), not the proof.
