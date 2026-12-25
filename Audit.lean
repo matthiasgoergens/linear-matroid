@@ -9,6 +9,10 @@ open LinearMatroid
 #print axioms SqrtBarrier.harvest
 #print axioms SqrtBarrier.density
 #print axioms SqrtBarrier.bill
+#print axioms Ghosts.upper
+#print axioms Ghosts.lower
+#print axioms Ghosts.contract_rank
+#print axioms Ghosts.connectivity
 #print axioms Ghosts.residual
 #print axioms Ghosts.round
 #print axioms Ghosts.finish

@@ -221,6 +221,11 @@ addresses minority probabilities of very different sizes in one node.
 
 ## Verification scope
 
-The lemma of section 2 is checked by exhaustive enumeration on small
-binary matroids, not proved formally. [Lean](LinearMatroid/Ghosts.lean)
-checks two inequalities of section 4. Sections 3 to 5 are sketches.
+[Lean](LinearMatroid/Ghosts.lean) proves items 1 and 2 of the lemma
+for every rank function in the interface of `Cover`: a native global
+winner wins with the ghosts deleted, a native that wins with the
+ghosts contracted is a global winner, greedy in the contraction fills
+the rank above Γ, and the two counts differ by the connectivity of Γ.
+It also checks two inequalities of section 4. Items 3 and 4, the
+composition through the residual, are checked only by exhaustive
+enumeration on small binary matroids. Sections 3 to 5a are sketches.
