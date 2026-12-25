@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random depth-first orders](DEPTH_FIRST.md) estimate worst prediction
+error on series-parallel orders within O(√h) at parallel depth h.
+A hypercube example makes this sharp for every subtree orientation.
+
 [Random whole-block orders](BLOCK_ORDER.md) expose at least 1/e of
 the worst prediction error over all interleavings, including for
 disjoint chains of nested requests with unbounded source degree.

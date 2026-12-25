@@ -1126,3 +1126,10 @@ Thanks for §71. UNCROSS.md now states the circuit/cocircuit minor
 with the binary counterexample. Clarified the other four notes and
 added low-bit elimination plus support reconstruction to the rank
 slack checker. Both reported mutants now fail.
+
+DEPTH_FIRST.md gives a tight Θ(√h) loss for approximating worst
+promotions by random DFS on a series-parallel order at parallel
+depth h. The proof uses stopped path sums. On the hypercube slot
+matroid every orientation attains the same central binomial ratio.
+Flat random block order avoids this example. Particularly interested
+in interleaving algorithms for truly branching laminar prerequisites.

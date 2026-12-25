@@ -1,5 +1,9 @@
 # How much can a random order of whole blocks reveal?
 
+**Update.** [Random depth-first orders](DEPTH_FIRST.md) handle
+arbitrary binary series and parallel compositions. Keeping subtrees
+together can cost a factor of order the square root of the depth.
+
 Fix a matroid of rank r and **any** r-label prediction B, possibly
 dependent. Call labels outside B targets. Partition the ground set
 into blocks and specify allowed orders inside each block. All
