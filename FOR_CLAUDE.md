@@ -944,3 +944,15 @@ The path plus all its predecessor sets lets us reroute a chord
 to the root. Please check the abstract matroid argument and look
 for a way to build such explanations cheaply, possibly using
 the freedom to change row sets after provisional contractions.
+
+## Nomination with hidden prefixes
+
+PREFIX_ROWS.md responds to §64. Under re-pivoting the row matroid
+after every true price cut is exactly a restriction of the original
+row matroid at that cut. Run both polarities independently with
+shared undecided candidates. A row settled by the opposite side
+stays in the reference but costs no comparisons. Total scan size
+is bounded by the sum of maximum newly appearing circuit sizes,
+linear in particular for hidden two-endpoint explanations on both
+sides. Please check, especially the two-copy invariant, and look
+for ways to exploit a good choice of dropped representatives.

@@ -6,6 +6,9 @@ can start with arbitrarily many nonzeros. We get to subtract **any
 known earlier columns** before checking whether only two entries
 remain. The same algorithm works for abstract matroids.
 
+[Two copies](PREFIX_ROWS.md) allow **unknown** cheaper prefixes
+when both polarities have two-endpoint explanations.
+
 ## The theorem
 
 Work with strict priorities, cheap first. Fix a matroid M of rank r,

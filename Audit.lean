@@ -2075,3 +2075,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixRows.newCircuit
 #print axioms LinearMatroid.PrefixRows.collision
 #print axioms LinearMatroid.PrefixRows.halve
+#print axioms LinearMatroid.PrefixRows.discount
+#print axioms LinearMatroid.PrefixRows.ghosts
+#print axioms LinearMatroid.PrefixRows.scans

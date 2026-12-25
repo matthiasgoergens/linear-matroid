@@ -140,3 +140,69 @@ theorem halve (r : Nat → Nat) (d : Nat)
   exact aux d
 
 end LinearMatroid.PrefixRows
+
+namespace LinearMatroid.PrefixRows
+
+/-- At width two, charge each oversized group once. The charge is
+discounted by the number of subsequent rounds. -/
+def debt (e : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | i+1 => debt e i + 2^i * e i
+
+theorem discount (r e : Nat → Nat)
+    (pay : ∀ i, 2 * r (i+1) ≤ r i + e i) (k : Nat) :
+    2^k * r k ≤ r 0 + debt e k := by
+  induction k with
+  | zero => simp [debt]
+  | succ i ih =>
+    have h := Nat.mul_le_mul_left (2^i) (pay i)
+    rw [← Nat.mul_assoc, Nat.mul_add, ← Nat.pow_succ] at h
+    rw [debt, ← Nat.add_assoc]; exact Nat.le_trans h (Nat.add_le_add_right ih _)
+
+end LinearMatroid.PrefixRows
+
+namespace LinearMatroid.PrefixRows
+open HiddenFrame Freeze
+variable {α : Type}
+
+/-- A flat containing the retained earlier candidates contains the
+whole earlier prefix, provided omitted items all lost. -/
+theorem ghosts (M : Rank α) (F A : Mask α) (xs : List α)
+    (flat : ∀ x, Sp M F x → F x)
+    (kept : Sub (seen A xs) F)
+    (skip : ∀ x t, (∃ u, xs = u ++ x :: t) → ¬ A x → Sp M (rows t) x) :
+    Sub (rows xs) F := by
+  induction xs with
+  | nil => simp [Sub, rows]
+  | cons x t ih =>
+    have tail := ih (fun y u => kept y ⟨List.mem_cons_of_mem _ u.1,u.2⟩)
+      (fun y l ⟨u,h⟩ => skip y l ⟨x::u, by simp [h]⟩)
+    intro y h
+    rcases List.mem_cons.mp h with rfl | v
+    · by_cases a : A y
+      · exact kept y ⟨by simp,a⟩
+      · exact flat y (up (skip y t ⟨[],rfl⟩ a) tail)
+    · exact tail y v
+
+/-- Flatten both polarities into one list of settlements per round.
+Every live label pays for one scan, and occurs exactly once as a settlement. -/
+theorem scans (rounds : List (List α)) (ground : List α)
+    (live : List α → Nat) (price : α → Nat)
+    (once : rounds.flatten.Perm ground)
+    (pay : ∀ s ∈ rounds, live s ≤ (s.map price).sum) :
+    (rounds.map live).sum ≤ (ground.map price).sum := by
+  have same {a b : List Nat} (h : a.Perm b) : a.sum = b.sum := by
+    induction h with
+    | nil => rfl
+    | cons _ _ ih => simp [ih]
+    | swap => simp [Nat.add_left_comm]
+    | trans _ _ h g => exact h.trans g
+  rw [← same (once.map price)]
+  clear once
+  induction rounds with
+  | nil => simp
+  | cons s t ih =>
+    simp only [List.map_cons, List.sum_cons, List.flatten_cons, List.map_append, List.sum_append]
+    exact Nat.add_le_add (pay s (by simp)) (ih fun u h => pay u (by simp [h]))
+
+end LinearMatroid.PrefixRows
