@@ -1,5 +1,8 @@
 # Sweep the triggers in time order
 
+[Rolling back the threshold](ROLLBACK.md) lets later tests recover
+earlier misses and isolates the cost of describing those recoveries.
+
 A different way to address [dependence on later probes](LATE_FLOOD.md)
 is to make the comparison client run in the same direction as the
 hidden decoder. The client does not know the triggers. It sweeps

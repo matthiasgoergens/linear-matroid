@@ -2017,3 +2017,5 @@ open LinearMatroid
 #print axioms LinearMatroid.IntervalClient.contraction
 #print axioms LinearMatroid.IntervalClient.settle
 #print axioms LinearMatroid.IntervalClient.budget
+#print axioms LinearMatroid.IntervalClient.rollback
+#print axioms LinearMatroid.IntervalClient.obstruction

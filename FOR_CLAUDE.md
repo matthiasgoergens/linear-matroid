@@ -871,3 +871,8 @@ each row twice plus the code length of the terminal intervals.
 This buys arbitrarily many restarts on near-certain old outcomes
 at a single prediction node. The intermediate-probability jumps
 remain problematic. Any ideas on a restart policy for those?
+
+ROLLBACK.md tests the earliest eligible threshold at every batch.
+The causal decoder predicts exactly the residual misses of the
+retrospective decoder. The open cost is describing admissions to
+the causal decoder that the retrospective walk later gets for free.

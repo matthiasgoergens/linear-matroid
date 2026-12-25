@@ -116,3 +116,22 @@ theorem budget (k w : Nat) (W : Nat → Nat)
       _ = _ := by rw [Nat.pow_succ, Nat.mul_comm (2^k) 2, Nat.mul_assoc]
 
 end LinearMatroid.IntervalClient
+
+namespace LinearMatroid.IntervalClient
+
+/-- A retirement either recovers the admission or forces a rare
+pretest. If the row was still active at s, recovery needs rollback. -/
+theorem rollback (slot s t u : Nat) (early : slot < s)
+    (late : s < t) (retire : slot < u) :
+    (u ≤ s ∧ u < t) ∨ (s < u ∧ slot < u - 1) := by omega
+
+/-- Scaled expected counts. D residual misses, A recovered misses.
+If the repair budget fails, both kinds must coexist. -/
+theorem obstruction (n D A J R T : Nat)
+    (force : 2^20*D ≤ 8*n + J + 2*(D+A))
+    (weighted : 2^32*R ≤ 8*n + J + 2*D)
+    (patch : J ≤ 2*(R+T)) (tiny : 2^24*T ≤ n)
+    (fail : n < 2^16*(R+T)) :
+    2^14*n < D ∧ 500000*D < A := by omega
+
+end LinearMatroid.IntervalClient
