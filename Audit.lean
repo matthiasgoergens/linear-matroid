@@ -1746,6 +1746,10 @@ open LinearMatroid
 #print axioms CutDecoder.scale_unique
 #print axioms CutTask.Done.mono
 #print axioms CutTask.valid_small
+#print axioms PermCount.pow_le_fact
+#print axioms PermCount.perms_length
+#print axioms PermCount.perms_nodup
+#print axioms PermCount.perms_perm
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

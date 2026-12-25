@@ -320,6 +320,7 @@ import LinearMatroid.SplitPayload
 import LinearMatroid.DecodeBound
 import LinearMatroid.CutDecoder
 import LinearMatroid.CutTask
+import LinearMatroid.PermCount
 import LinearMatroid.ExchangeCuts
 import LinearMatroid.InducedExchange
 import LinearMatroid.AffineExchange
