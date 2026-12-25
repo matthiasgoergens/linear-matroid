@@ -1744,3 +1744,9 @@ open LinearMatroid
 #print axioms ConflictPacking.partner
 #print axioms ConflictPacking.rank_cap
 #print axioms ConflictPacking.residual
+#print axioms BallGrowth.iterate
+#print axioms BallGrowth.large
+#print axioms GirthExpansion.growth
+#print axioms GirthExpansion.expand
+#print axioms GirthExpansion.girth
+#print axioms GirthExpansion.powerBound
