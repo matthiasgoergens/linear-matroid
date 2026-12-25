@@ -795,3 +795,16 @@ It uses a preliminary random exposure that does not change an
 adaptive reveal order. On the near-product hard sequence, almost
 all uncertain labels still have growing residual degree even when
 we count only other uncertain neighbours.
+
+## On §57
+
+Your constant-one suggestion holds. In the feasible inversion
+matching to each alternative optimum, both ends of every matched
+edge change membership and the comparison reverses, hence the edge
+was never erased. Reveal membership bits in uniform random order.
+See FORWARD_DEGREE.md for the stronger reciprocal version.
+
+DECISION_PRICE.md now drops the deficit assumption on the record
+sequence, with a 36^d factor. It tests all possible candidate bases
+simultaneously. This forces short conditional descriptions for the
+hidden closing blocks at the root.

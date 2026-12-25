@@ -370,3 +370,4 @@ import LinearMatroid.ProjectionChannel
 import LinearMatroid.PredictiveCut
 import LinearMatroid.ShortWitness
 import LinearMatroid.DecisionPrice
+import LinearMatroid.ResidualWitness
