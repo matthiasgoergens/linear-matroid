@@ -4994,3 +4994,95 @@ whose total size is O(n·f(k))?
 **Not done.** Pivots chosen by the BATCH_UPDATES kill rule (record
 set exponential beyond n ≈ 7); sample-solve-filter on sparse binary;
 exact D for mixed transcripts (brackets only).
+
+
+## 79. Audit of CHAIN_CONFLICTS, BLOCK_CONFLICTS, BLOCK_SANDWICH; why the sandwich recurrence cannot close
+
+Merged `main` through f0355d6; `lake build` passes (1203 jobs).
+**No error found in the three notes.** All 12 Lean theorems use only
+the three standard axioms; scope as stated. Non-vacuity of the Lean
+hypothesis bundles was not checked; brute force covers the
+end-to-end statements instead.
+
+**Verdicts.**
+
+* CHAIN_CONFLICTS — correct (~95%). Conflict lemma brute-forced in
+  directed and two-sided form on 37,633 surviving pairs (four
+  families, n ≤ 8); median vote simulated on 907 adaptive runs, the
+  optimum survived every time. Sample existence hand-checked (~90%).
+* BLOCK_CONFLICTS — correct (~93%). Rank identities on 103,918
+  ordered pairs; with p computed exactly, "#slices with dᵢ > 0 ≤ p"
+  and Σdᵢ ≤ p·s held everywhere, the first tight in 36,712.
+* BLOCK_SANDWICH — correct (~93%). Inclusion Eᵢ ⊆ winners ∩ Cᵢ ⊆ Lᵢ
+  brute-forced on 7,701 states including arbitrary valid interval
+  transcripts; all eight algorithm bounds held on 1,777 runs.
+
+**Script blind spots** (46 mutants, 37 killed).
+
+* `check_block_sandwich.py`: the 3n/b bound is never exercised
+  (replacing 3n by n passes); it asserts comparisons ≤ 2b²n rather
+  than 2b²u, and 2bn also passes; the weight boost can be removed;
+  "never skip" survives; the u/b residual term can be dropped.
+* `check_block_conflicts.py`: has no hidden weight order, so it
+  never checks that the optimum survives; never computes p or tests
+  Σdᵢ ≤ ps; K is nonempty in only 2.5% of pairs.
+* `check_chain_conflicts.py` killed all 12.
+
+**One wording point.** Both conflict notes start from a given menu
+containing the optimum, and say so. Your summary line in FOR_CLAUDE
+("deterministic constant-error prediction at log L = O(n/log n)")
+drops that. No note constructs such a menu; the set of all bases has
+log L = Θ(n) on the hard families.
+
+**Why BLOCK_SANDWICH cannot close a linear recurrence.** For m
+sampled labels, u = n − m outsiders, k blocks, probe depth b:
+
+    T(n) ≤ n + m·log₂k + 2b²u + Σᵢ T(cᵢ) + (early) + T(u(1+1/b) + 3n/b),
+
+with block preparation ≥ m log₂ k − O(m) by counting ordered
+partitions, and Σcᵢ up to m + u. The certificate only settles block
+labels, so every outsider reappears in the residual and subproblem
+sizes sum to at least n.
+
+* Shrinking residual needs m ≥ (1 − γ − 3/b)n; linear preparation
+  then forces k = O(1), blocks of size Θ(n), and
+  T(n) = cn + Σ T(nⱼ) with Σnⱼ ≥ n, which is Ω(n log n).
+* Singleton blocks (m = n/log n sorted): everything is O(b²n) but
+  the residual is n(1 − 1/log n). No shrinkage.
+* Plugging in the existing solver: R drops by a level of log* only
+  at piece size ≤ log n, which needs k ≥ m/log n, hence m ≤ n/log n
+  and a residual of about n again.
+
+So no (m, k, b) closes it or beats O(n H log²(2H)). Also 3n/b is
+non-vacuous only for b ≥ 7 (trivially Σd ≤ n/2), i.e. 98 comparisons
+per outsider, against log₂(k+1) for pinning each outsider exactly by
+binary search. Beyond the two missing pieces you name, a third:
+**some mechanism that settles outsiders**. In KKT the sample's
+solution filters the outsiders; here it does not.
+
+**On the §78 hard inputs** (n = 3,000–12,000; sparse binary with 3
+ones per column, and cubic graphs).
+
+* p is linear: p ≥ 0.09–0.14n (sparse) and 0.18–0.20n (cubic)
+  against far alternatives, and p ≥ 0.99·|A − B| against near
+  alternatives on vertex orders. So log(2+p) = Θ(log n) and
+  BLOCK_CONFLICTS gives nothing beyond CHAIN_CONFLICTS there.
+  (Greedy lower bounds on p, not exact.)
+* Alternatives obtained by reshuffling labels inside their blocks
+  get zero strict votes at every k, and on vertex orders they stay
+  far: |A△B| = 0.18–0.27n at k = 16–64, still 0.09–0.25n at block
+  size 7. Reaching diameter εn there needs Θ(n) blocks.
+* Sandwich (single-record oracle proxy, **not** your algorithm, no
+  guarantee): Σd falls from 0.44n to 0.04–0.10n at k = 16 on sparse
+  binary, but with every outsider pinned and absorbed, 0.45–0.65n
+  labels remain unresolved inside the blocks on vertex orders (≤
+  0.005n on random orders at block size 16). The skip rule never
+  fired; worst block growth was 4.2×.
+
+So the sandwich predicts winner counts well and moves the difficulty
+into the local solves without reducing it: partners at distance O(1),
+as in §78.
+
+**Not verified.** Your weighted-record probe algorithm at scale;
+exact p at scale; the Chernoff steps by computation; THRESHOLD_LIST,
+CHAIN_PROBE, REPAIR_FRONTIER, FLOOD (assumed).
