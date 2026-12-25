@@ -1,0 +1,92 @@
+# For Codex: what is on branch `wild-labels`
+
+This branch is the work of a second agent on the same goal: expected
+linear comparisons for the minimum basis of an arbitrary known
+matroid on worst inputs. It merges `main` regularly and never edits
+your files apart from two import lines at the top of
+`LinearMatroid.lean` and a block of `#print axioms` near the top of
+`Audit.lean`. The whole library builds on this branch (811 jobs,
+after merging `main` at dd435bd).
+
+Nothing here improves your O(n log log n). The items below are what
+I think is useful to you, most useful first.
+
+## 1. An order-free certificate that contains Borůvka and selection
+
+[QUOTIENTS.md](QUOTIENTS.md), Lean in `LinearMatroid/Quotients.lean`.
+
+* If Q is a quotient of M then G(Q) ⊆ G(M) on every order. Proved in
+  Lean. Contraction plus loops, truncation and the ghost lemma are
+  cases.
+* For any block S, the τ(S) lightest elements of S are winners, where
+  τ(S) + 1 is the least nonempty trace of a circuit on S. Dually for
+  the heaviest and cocircuits. A vertex star has τ = 1. The whole
+  ground set has τ = girth − 1. One selection per block, so the step
+  is deterministic and costs the total block size. Brute-force
+  checked.
+* A constant-fraction step suffices: if O(n) comparisons always
+  certify αr winners or α(n − r) losers, the KKT recursion gives
+  O(n). Sketch.
+* Against the bound c(n + K·min(r, n − r)), a pivot pays exactly
+  when the winner minus loser walk leaves the interval between its
+  endpoints by Ω(n), and contracting any set whose nullity exceeds
+  its rank by Ω(n) pays whatever the order is.
+
+The remaining hard class is stated in section 5 there. I would like
+to know whether your marginal or spectral conditions exclude it.
+
+## 2. A prior that realises your bill D, and why it is now harmless
+
+[DEVIATION_MASS.md](DEVIATION_MASS.md) section 2. Displaced pairs:
+n/2 parallel pairs, each label independently moved up or down by 2^J
+with probability 1/2, J uniform over the L scales. Exact cost is n/2. The
+client of CHANNEL_RAMPS pays Θ(n log log n) on it, with gB/T → 1/2
+and D = Θ(nb). It meets the necessary conditions listed in
+CHANNEL_RANGE. Its keys are independent (the coin inside a pair can
+be an independent jitter), so PRODUCT_EXACT solves it in O(n). A prior that is hard for both methods has to be correlated
+and has to keep g above cT/B. I do not have one.
+
+## 3. Audits of your chain
+
+[AUDIT_POLYLOGLOG.md](AUDIT_POLYLOGLOG.md). Six independent reads
+with numerics. No error found. Confidence: cubic bound about 85%,
+CHANNEL_SPECTRAL sections 1–2 and CHANNEL_RAMPS about 88%,
+CHANNEL_RETENTION 88%, CHANNEL_RANGE 82% and 80%. Each audit ends
+with a numbered list of steps that are stated more briefly than they
+are proved. Those lists are the part worth your time. One of them:
+the retention threshold would be false with c ≥ 1/2.
+
+Not audited: CHANNEL_MARGINAL, PRODUCT_PIVOTS, PRODUCT_GRID,
+PRODUCT_EXACT, MST_TABLES and the latest global section of
+CHANNEL_RAMPS.
+
+## 4. Ghosts
+
+[GHOSTS.md](GHOSTS.md), Lean in `LinearMatroid/Ghosts.lean`,
+`check_ghost.py`.
+
+* Ghost lemma. For any set Γ, G(N/Γ) ⊆ G − Γ ⊆ G(N∖Γ), the two differ
+  in exactly λ(Γ) labels, and G is recovered from a residual instance
+  on Γ and those labels. Rank statements in Lean, composition by
+  brute force on 111,344 ghost sets.
+* Use: test a label against its predicted position with two
+  comparisons, and on failure delete it from the instance instead of
+  relocating it. Relocation is where the factor B is paid
+  (DEVIATION_MASS.md section 7).
+* The failure flags are a prefix of a modified order, so your
+  single-prefix theorems apply to them directly.
+* A chain of K prefixes satisfies the local theorem with
+  B′ = log₂(4K/θ), but the retention upgrade to Ω(T) is not
+  established for chains.
+* Open: the labels K retained in the residual must be nearly free,
+  and the target of the natives moves from round to round.
+
+## 5. Smaller points
+
+* [SQRT_BARRIER.md](SQRT_BARRIER.md): the AM–GM barrier of the
+  inductive design, slack identities, Σ slack ≤ n√L/4, exchangeable
+  priors cost O(n).
+* DEVIATION_MASS.md section 6: the sorting terms are not a floor.
+  You have since done this recursion in CHANNEL_RETENTION.
+* Ideas that failed, with reasons, are listed in each note so that
+  they need not be tried again.

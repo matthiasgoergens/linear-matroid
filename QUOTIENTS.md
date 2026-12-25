@@ -1,194 +1,149 @@
-# From open heaps to matroid quotients
+# Quotients, block selection and which moves pay
 
-**Update.** [Two heaps with transfers](TWO_HEAPS.md) resolves the
-path and representative questions in Section 3 and gives a
-deterministic linear comparison bound for the class G.
+This note is about worst inputs and about moves that do not depend on
+a prior. It does not prove a linear bound. It gives one certificate
+that contains both the Borůvka step and selection, a reduction of the
+conjecture to a constant-fraction step, and an account of which moves
+can pay for themselves. The model is the usual one: the matroid is
+known, structure is free, only comparisons cost.
 
-[The paper, Section 8](paper/structure.tex) gives the structural theorem
-and the reduction below. [MELD.md](MELD.md) records the two closure
-counterexamples and the correction to the earlier twelve-element example.
-This note separates what transfers to arbitrary matroids from the parts
-of the linear algorithm that still depend on a tree of quotas.
+Labels: **exact** (proved here or in Lean), **derived** (short proof
+from cited facts, not formalised), **sketch**, **gap**.
 
-## 1. A reusable reduction
+## 1. Quotients
 
-Write Q ≤ L for the quotient relation on the same ground set. Thus
-r_L(X) − r_Q(X) increases weakly under inclusion. The difference
-g = r(L) − r(Q) is the number of live items. Use a single strict order
-throughout, breaking ties by label. Let G(M) be the decreasing greedy
-basis of M. No sorting is presumed in the algorithm. We use the sorted
-order to describe the answer.
+Let Q and M be matroids on the same ground set. Q is a quotient of M
+when r_Q(A + x) − r_Q(A) ≤ r_M(A + x) − r_M(A) for all A and x.
 
-For each prefix P, |G(M) ∩ P| = r_M(P). The quotient inequality makes
-each increment of Q an increment of L. Thus G(Q) is contained in G(L),
-and the increments belonging only to L occur at the live items. The
-[Higgs lift](https://arxiv.org/pdf/1807.01375#page=4) of index i has
-prefix rank
+**Lemma 1.** (Exact, [Lean](LinearMatroid/Quotients.lean) `sandwich`,
+`count`.) If Q is a quotient of M then on every strict order
+G(Q) ⊆ G(M).
 
-$$
-\min(r_Q(P)+i,r_L(P))=r_Q(P)+\min(i,r_L(P)-r_Q(P)).
-$$
+The proof is one line: a winner of Q raises r_Q over its predecessors,
+so it raises r_M. The condition is also necessary if the inclusion is
+to hold on every order.
 
-Taking consecutive differences proves the following recipe.
+So a chain of quotients Q ≼ M ≼ P gives G(Q) ⊆ G(M) ⊆ G(P). Winners of
+Q can be contracted and losers of P deleted. The ghost lemma of
+[GHOSTS.md](GHOSTS.md) is the case Q = M/Γ plus loops and
+P = M∖Γ plus coloops. Truncation is a quotient, so the basis of a
+truncation is found by solving the matroid first and selecting after.
+Karger sampling uses the lift M|R plus coloops.
 
-* Commit G(Q).
-* Discard everything outside G(L).
-* Select the i heaviest members of G(L) minus G(Q).
+## 2. Block selection
 
-The first two sets are determined without knowing i. The third step
-is ordinary selection. Reporting all the nested optimal bases explicitly
-would reveal the entire sorted order of the live items. Even a pair
-consisting of the rank-zero and free matroids has this issue.
+For a set S let
 
-**Composition.** Give each leaf block j its own quotient pair and
-a procedure taking c_j queries for both greedy bases. Above the blocks,
-allow disjoint melds and interval restrictions. Compile the residual
-problem using the rank endpoints, with just the g_j live items inserted
-at each leaf. A target interval [a,b] inside [l,u] removes u−b minima
-and a−l maxima. Repeating the recipe proves correctness at every node.
-For a prescribed final size the total is at most
+    τ(S)  = min{ |C ∩ S| : C a circuit,   C ∩ S ≠ ∅ } − 1,
+    τ*(S) = min{ |D ∩ S| : D a cocircuit, D ∩ S ≠ ∅ } − 1,
 
-$$
-\sum_j c_j + 35\sum_j g_j.
-$$
+with the value |S| when no circuit, respectively cocircuit, meets S.
 
-For all three output sets use 70 in place of 35. Endpoint procedures
-must agree on the tie breaker. With ties, independent choices of arbitrary
-optimal endpoint bases need not be nested. For randomised exact procedures
-with worst-input expected query bounds, linearity of expectation suffices
-for the same expected bound.
+**Lemma 2.** (Exact by the proof below. Checked by brute force in
+[check_blocks.py](check_blocks.py).) On every order the τ(S) lightest
+elements of S are winners and the τ*(S) heaviest elements of S are
+losers.
 
-**Example outside the original class.** Give one block the upper
-matroid dual to the rank-two matroid with parallel classes 0, 12, 34.
-Its lower endpoint has rank zero. Meld with a fresh label 5 and ask
-for three. This permits every triple except 012 and 034. The crossing
-proof in [MELD.md](MELD.md) rules out every ordinary interval quota
-tree on these labels. Nevertheless the block reduction works. Taking
-disjoint copies gives unbounded examples, since the original class is
-minor-closed. This distinguishes the reduction from just finding a
-different quota presentation.
+*Proof.* A loser e in S is the heaviest element of a circuit C. Then
+C ∩ S contains e and at least τ(S) other elements, all lighter. The
+second claim is dual. ∎
 
-**A larger application.** Replace projects by disjoint graphs. Select
-a forest in each, with bounds on total numbers of chosen edges in
-hierarchical groups of projects. Use the rank-zero lower endpoint
-and the graphic upper endpoint. Compute a maximum spanning forest per
-graph and use only its edges in the quota solver. Every solution is
-dominated at its own allocation of sizes by prefixes of these forests.
-The exact extra comparison cost is at most 35 times the sum of graphic
-ranks. This is a reduction conditional on the cost of the forest routines.
-No deterministic linear-time MST algorithm is being asserted here.
+Finding the τ lightest and τ* heaviest of S costs O(|S|) comparisons,
+deterministically. Blocks may overlap.
 
-## 2. What is gained and what is still missing
+* S a vertex star in a graph without loops: τ = 1. This is the
+  Borůvka step.
+* S the whole ground set: τ = girth − 1 and τ* = cogirth − 1. For a
+  uniform matroid this decides everything by one selection. For any
+  matroid with linear girth or cogirth, for example a random binary
+  matroid of rank n/2, one selection decides a constant fraction.
+* Direct sums of uniform matroids: one block per component.
 
-A small rank gap need not mean a cheap subproblem. The pair (M,M)
-has gap zero. Even insisting on gap one fails, since adjoining a
-disjoint (loop, coloop) dummy to that pair still forces the solution
-of M. Nor does an efficient disjoint composition explain how to split
-an arbitrary M. A split into restrictions can lose the dependencies
-across the cut.
+**Block number.** For a budget β let π_β(M) be the largest number of
+distinct certified winners, or of distinct certified losers, over
+families of blocks of total size at most βn. A matroid with
+π_β ≥ α·min(r, n − r) on the matching side admits a deterministic
+step of the kind required in section 3.
 
-There is a canonical pair on either side A of a partition E = A ⊔ B.
-Take Q = M/B and L = M restricted to A. For X contained in A, the
-rank difference is r(X)+r(B)−r(X ∪ B), monotone by submodularity.
-Its final value is the connectivity λ(A). In a common priority order,
+## 3. A constant-fraction step suffices
 
-$$
- G(M/B)\ \subseteq\ G(M)\cap A\ \subseteq\ G(M|A).
-$$
+**Step P(α, β).** For every matroid without loops and coloops and
+every order, at most βn expected comparisons certify either αr
+winners or α(n − r) losers.
 
-For each label in A, testing independence against earlier A-labels
-is the weakest of the three tests. Including all of B is the strongest.
-This proves the inclusions by diminishing returns. On the two sides
-together only 2λ(A) labels remain undecided. Contract the forced
-winners and delete the forced losers. This recovers the idea of
-[MINORS.md](MINORS.md) in the language of open heaps.
+**Proposition 3.** (Sketch at the level of the KKT analysis. It uses
+the O(n) verification of [THEORY.md](THEORY.md).) If P(α, β) holds
+for all matroids then the minimum basis costs O(n) expected
+comparisons on every input.
 
-**Why an ordinary meld is insufficient.** Let A = {a,b}, B = {c,d}
-and let the only parallel pairs be {a,c} and {b,d} in a rank-two
-partition matroid. On both sides the lower endpoint has rank zero
-and the upper endpoint is free. Melding the pairs and choosing two
-would allow {a,c}, which is dependent. Changing the pairing across
-the cut leaves all endpoint data unchanged. The missing information
-is how the two sets of live items interact. The residual minor retains
-it exactly.
+*Sketch.* Let s = min(r, n − r) and aim at T ≤ c(n + Ks). By duality
+take r ≤ n − r. Apply P for O(1/α) rounds. Each round removes a
+fraction α of the rank or at least αn/2 elements. Stop when the
+ground set is below 3n/4, which pays directly, or when the rank is
+below r/8. In the second case sample half of the elements, solve the
+sample, discard the heavy elements by verification and solve the
+rest, which has rank at most r/8 and expected size at most r/4. The
+measures of the two instances sum to at most c(n/2 + r/4 + Kr/4),
+which is below c(n + Kr) by at least 3cn/8. ∎
 
-There is a second cost even at a cheap cut. Computing both endpoints
-by independent recursive calls on both sides spends twice the input
-volume before processing the residual. Calling a small-gap lemma at
-each level does not fix this. A useful decomposition must control both
-the comparison costs of the endpoints and those of the residuals.
+P is weaker than the conjecture only away from balance. At n = 2r it
+is the conjecture, since a linear exact algorithm run for twice its
+expected cost decides everything with probability 1/2.
 
-[The follow-up](BOUNDARY.md) computes both endpoints in one traversal
-by passing ordered live sets. It also proves a limitation of that
-interface even for graphs.
+## 4. Which moves pay
 
-## 3. A concrete next problem using two heaps
+Assume T ≤ c(n + Ks) for all smaller instances. A move pays if its
+cost plus the bounds for what remains stay within c(n + Ks).
 
-Consider the class G generated by direct sums, truncation and dual
-truncation from singletons. It is incomparable with the interval
-quota class. Nevertheless it has the following elementary evaluation
-problem. Maintain two sets W and D of winners and losers.
+**Pivot.** (Exact arithmetic, Lean `pivot`, `pivot_gain`.) Split at
+the k lightest elements A, at cost c′n for selection. Let ρ, ν be
+rank and nullity of A and ρ′, ν′ those of M/A. Let
+W(k) = ρ − ν be the walk that goes up at winners and down at losers.
+Then
 
-* A coloop starts in W and a loop in D.
-* A disjoint sum melds like sets.
-* A rank decrease by p moves the p lightest winners to D.
-* A rank increase by q by dual truncation moves the q heaviest losers
-  to W.
+    s − s(M|A) − s(M/A) = distance of W(k) from the interval
+                          between 0 and W(n).
 
-Only the final partition is reported. To prove the rules, observe that
-truncation retains the leading part of the greedy basis. Apply this
-fact in the reversed dual order to get the opposite move. Conversely
-every legal tree of these instructions describes exactly such a matroid
-expression. With arbitrary empty requests, clip counts to the source
-set size first.
+The pivot pays exactly when the walk leaves the interval spanned by
+its endpoints by more than (c′/cK)·n. Quickselect in a uniform
+matroid is the extreme case. A worst order keeps the walk inside the
+interval at every scale that matters: winners and losers interleave
+evenly. Random weights on a graph do this.
 
-There is a useful scalar recurrence. Fix any high-priority prefix X.
-Let t count all labels of X currently present and x count those in W.
-A decrease leaving k winners gives x' = min(x,k). An increase by q
-gives x' = min(x+q,t). Meld adds both coordinates. These equations
-are exact for every prefix and determine the entire partition by
-successive differences.
+**Dense set.** (Derived, Lean `dense` for the count, checked in
+check_blocks.py.) Let n = 2r and let X be any set, not a prefix, with
+nullity exceeding rank by more than about n/(2K). Solve M/X. Its
+winners are final. The remaining instance has n − r + r(X) elements
+and rank r(X). Both instances are unbalanced and the two bounds sum
+to less than c(n + Ks). This move does not look at the order.
 
-**One easy simplification.** Along a path with no new arrivals or
-melds, t stays fixed. An arbitrary string of moves has the form
+**Blocks.** A block S solved by selection costs O(|S|) and pays when
+τ(S) or τ*(S), on the smaller side of M, is a constant fraction of
+|S|. A block solved by recursion on M/(N∖S) pays only if more than
+about half of S wins there. Recursion on a balanced block never pays.
 
-$$
- x' = \min(x+d,\ t,\ c)
-$$
+## 5. What is left
 
-for constants d,c independent of X. Start with d = 0 and c equal to
-the ground size. A decrease sets c to min(c,k). An increase adds q
-to d and c. The formula follows by substitution, using t+q ≥ t.
-This summary takes one pass even when a label changes sides repeatedly.
-It does not by itself give a compression theorem for a path with
-side arrivals.
+(Gap.) The hard instances for these moves are balanced matroids with
 
-**Questions to attack next.**
+* no set whose nullity exceeds its rank by Ω(n),
+* block number o(n) for every constant budget,
 
-1. Can a path with a bounded number of side labels and arbitrary
-   incoming W,D be replaced by a constant number of sorted batches?
-   The constant should be independent of the local block size.
-   Test equality at every threshold and every feasible pair of
-   incoming counts, not just the two all-high and all-low runs.
-2. Can a representative certify final membership after moving both
-   ways? The earlier proof used the permanence of a rejection.
-   An example defeating that proof alone would not give a comparison
-   lower bound.
-3. For arbitrary cuts, which descriptions of the residual minor cost
-   little enough to support a joint endpoint algorithm? Start with
-   bounded connectivity, using the matching example to check that
-   a proposed description actually preserves the coupling.
-4. Can a linear algorithm for a larger class be proved by charging
-   comparisons to newly resolved labels or to a potential that decreases
-   across all recursive calls? The benchmark is the simultaneous
-   sorting and rounding inequality in [Section 5](paper/accounting.tex).
+together with an order whose walk stays within o(n) of its endpoint
+interval. Bounded degree graphs are excluded by stars, uniform and
+high girth matroids by one block, direct sums by components and
+truncations of easy matroids by Lemma 1. I do not have an example
+that survives all of these and iterated uses of Lemma 1, and I do
+not have a proof that none exists. A structure theorem of the form
+"every matroid has a quotient or a lift, solvable with a smaller
+constant, that decides a constant fraction" would finish the
+problem. Its truth is open.
 
-## Verification and status
+## Verification scope
 
-[QuotaFrontier.lean](LinearMatroid/QuotaFrontier.lean) proves the
-prefix identity and the exact greedy-step rule assuming the abstract
-rank-sequence inequalities. [QuotaLift.lean](LinearMatroid/QuotaLift.lean)
-proves the quotient and interpolation results for the actual quota
-trees. The substitution theorem, cut interpretation and two-heap
-reduction above are mathematical proofs. The four questions are open
-in this project. No priority claim or unrestricted linear bound follows.
+Lean proves Lemma 1, its counting form, transitivity and the
+arithmetic of the pivot and dense set accounts, with no axioms beyond
+the standard three. `check_blocks.py` held on 800 random binary
+matroids with 9,600 blocks (seeds 1 and 7). Lemma 2 has the written
+proof above. Proposition 3 and the profit accounts of section 4 are
+written arguments. Nothing here bounds the worst case.

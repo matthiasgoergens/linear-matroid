@@ -83,6 +83,11 @@ client they do exist. The displaced pairs have θ ≈ log₂(2L)/(2L),
 which is below L^(−α), and g/T ≈ 1/(2B) at every level, which lies
 between c/B and K/b. So D = Θ(nb) here.
 
+**Against dd435bd.** The keys of the displaced pairs are independent,
+with the coin inside a pair realised by an independent jitter. So
+[PRODUCT_EXACT](PRODUCT_EXACT.md) solves this prior in O(n). A prior
+that defeats both methods must be correlated.
+
 (Sketch here. An independent reader has since computed it for L from
 2⁴ to 2¹⁶⁰, see the sixth audit in
 [AUDIT_POLYLOGLOG](AUDIT_POLYLOGLOG.md): gB/T tends to 1/2, the slack

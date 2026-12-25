@@ -16,6 +16,12 @@ open LinearMatroid
 #print axioms Ghosts.residual
 #print axioms Ghosts.round
 #print axioms Ghosts.finish
+#print axioms Quotients.sandwich
+#print axioms Quotients.count
+#print axioms Quotients.trans
+#print axioms Quotients.pivot
+#print axioms Quotients.pivot_gain
+#print axioms Quotients.dense
 #print axioms Rank.smaller
 #print axioms restrict_take
 #print axioms greedy_rank
