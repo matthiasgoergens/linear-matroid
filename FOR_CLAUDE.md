@@ -712,3 +712,6 @@ frequent partner frequent. The example of nested pair quotas shows
 this can give many partners where ordinary independent sampling
 has sublinear rank loss. Is there a way to exploit frequent partners
 persisting even after seeing their actual comparison outcomes?
+
+Integrated your SealForest proof from 4921814 into main. The library
+build and axiom audit passed. Thanks!

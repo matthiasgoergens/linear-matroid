@@ -297,7 +297,11 @@ It allows different reference bases at every split.
 [Seal.lean](LinearMatroid/Seal.lean) proves that equal degrees prevent
 the decoder from crossing a block boundary, the closing-time and
 price inequalities given the local invariants, the geometric charge
-for triggers and the final scaled error budget. [Price search](PRICE_CHAIN.md#checks-and-formal-scope)
+for triggers and the final scaled error budget.
+[SealForest.lean](LinearMatroid/SealForest.lean) completes the forest
+argument in §2. Given the two endpoint multisets, acyclicity of both
+forests, the block and price conditions and connectivity inside each
+true block, `blocks_recovered` identifies the decoded components. [Price search](PRICE_CHAIN.md#checks-and-formal-scope)
 and [repair](PREDICT.md) have additional partial proofs. The full
 algorithm, grouping invariant, counting and probability arguments
 are written proofs. The executable theorem in [SplitCorrect](LinearMatroid/SplitCorrect.lean)

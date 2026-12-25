@@ -359,3 +359,4 @@ import LinearMatroid.ProfileThinning
 import LinearMatroid.ProfileDistance
 import LinearMatroid.ProfileBudget
 import LinearMatroid.Calibrated
+import LinearMatroid.SealForest
