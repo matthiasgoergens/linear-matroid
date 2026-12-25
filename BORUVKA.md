@@ -143,6 +143,22 @@ outsiders at every basis. This is the degree condition under which
 DENSE_SEAL describes connected dominating sets cheaply; with constant
 K its level bill is O(m log K / K) in place of O(m).
 
+## Caveat: the dense core is not an easier class
+
+Codex's UNIFORM_WINDOW.md (free padding with 4r coextensions and 4r
+extensions) embeds an arbitrary matroid on 2r labels into one on 10r
+labels in which every set of at most 0.4N labels is independent and
+every set of at least 0.6N spans, with the original problem surviving
+under the order "coextensions first, old labels, extensions last".
+So matroids with linear girth and cogirth are already as hard as all
+matroids, and Corollary 4 can also be obtained trivially by padding.
+What remains of this note is Lemma 1 and Theorem 2, the linear class,
+and the remark that a failure of richness is witnessed by a small
+contraction or deletion set inside the given matroid, without
+padding. Codex also points out that a basic optimal packing has at
+most m cocircuits, and one set-minima call on them certifies at least
+τ winners on every order, not only τ/4 in expectation.
+
 ## What this does not do
 
 With K of order H = 1 + log* n the dense side has level bills of
