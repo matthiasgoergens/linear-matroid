@@ -205,37 +205,51 @@ def atLeast (anchors : List Nat) (x j : Nat) : Prog Bool :=
     let l ← less x (anchors.getD (j - 1) 0)
     pure (!l)
 
-def simAsk (ts : List Cand) (anchors : List Nat) (H : Nat)
-    (forced : Nat → Option (List Bool)) (x d : Nat) : StateT Sim Prog Bool := do
-  let s ← get
-  let v := s.st.cache x
-  if v.length ≤ d then
-    let q := Discount.target ts Cand.word H s.st x
-    let pad := H - q.length
-    let low := bitsValue q * 2 ^ pad
-    let high := low + 2 ^ pad - 1
-    let c1 ← (atLeast anchors x low : Prog Bool)
-    let hit ← (if c1 then (do
-        let c2 ← atLeast anchors x (high + 1)
-        pure (!c2)) else pure false : Prog Bool)
-    if hit then
-      set { s with st := Discount.stepWith ts Cand.word H true s.st x false }
-    else
-      let lowV := bitsValue v * 2 ^ (H - v.length)
-      let mid := lowV + 2 ^ (H - v.length - 1)
-      let b ← (atLeast anchors x mid : Prog Bool)
-      set { s with st := Discount.stepWith ts Cand.word H false s.st x b }
-  let s ← get
+/-- Is the rank of `x` among the anchors in `[low, hi)`?  At most two
+comparisons. -/
+def hitTest (anchors : List Nat) (x low hi : Nat) : Prog Bool :=
+  atLeast anchors x low >>= fun c1 =>
+  if c1 then atLeast anchors x hi >>= fun c2 => pure (!c2) else pure false
+
+/-- An uncached request: one step of the machine.  At most two
+comparisons decide the test, and on a miss one more buys a bit. -/
+def refine (ts : List Cand) (anchors : List Nat) (H : Nat) (s : Sim) (x : Nat) : Prog Sim :=
+  hitTest anchors x
+    (bitsValue (Discount.target ts Cand.word H s.st x)
+      * 2 ^ (H - (Discount.target ts Cand.word H s.st x).length))
+    (bitsValue (Discount.target ts Cand.word H s.st x)
+      * 2 ^ (H - (Discount.target ts Cand.word H s.st x).length)
+      + 2 ^ (H - (Discount.target ts Cand.word H s.st x).length)) >>= fun hit =>
+  if hit then
+    pure { s with st := Discount.stepWith ts Cand.word H true s.st x false }
+  else
+    atLeast anchors x (bitsValue (s.st.cache x) * 2 ^ (H - (s.st.cache x).length)
+      + 2 ^ (H - (s.st.cache x).length - 1)) >>= fun b =>
+    pure { s with st := Discount.stepWith ts Cand.word H false s.st x b }
+
+/-- Answer bit `d` of `x` from the cache and drop the candidates that
+contradict it.  No comparisons. -/
+def pubSim (forced : Nat → Option (List Bool)) (s : Sim) (x d : Nat) : Bool × Sim :=
   let bit := (s.st.cache x).getD d false
   match forced x with
-  | some _ => pure bit
+  | some _ => (bit, s)
   | none =>
-    let i := s.answered
-    let wt := s.st.wt
-    set { s with
-      st := { s.st with wt := fun c => if c.ans.getD i (!bit) == bit then wt c else 0 },
-      answered := i + 1 }
-    pure bit
+    (bit, { st := { s.st with
+                    wt := fun c => if c.ans.getD s.answered (!bit) == bit then s.st.wt c else 0 },
+            answered := s.answered + 1 })
+
+/-- Make sure the cache of `x` holds bit `d`. -/
+def stage (ts : List Cand) (anchors : List Nat) (H : Nat) (s : Sim) (x d : Nat) : Prog Sim :=
+  if (s.st.cache x).length ≤ d then refine ts anchors H s x else pure s
+
+def simAskP (ts : List Cand) (anchors : List Nat) (H : Nat)
+    (forced : Nat → Option (List Bool)) (s : Sim) (x d : Nat) : Prog (Bool × Sim) :=
+  stage ts anchors H s x d >>= fun s1 => pure (pubSim forced s1 x d)
+
+/-- The simulator as a state transformer: `simAskP` on the current state. -/
+def simAsk (ts : List Cand) (anchors : List Nat) (H : Nat)
+    (forced : Nat → Option (List Bool)) (x d : Nat) : StateT Sim Prog Bool :=
+  fun s => simAskP ts anchors H forced s x d
 
 /-! ### Sorting and the whole program -/
 

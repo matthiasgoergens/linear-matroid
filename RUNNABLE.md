@@ -127,17 +127,20 @@ correct and stays inside the proved bound.
   `unit_bound`: with at most 2^B candidates and n labels, the number m
   of uncached requests satisfies 2⌊m/5⌋ ≤ B + n. Each uncached request
   costs at most three comparisons.
-- [SplitBound.lean](LinearMatroid/SplitBound.lean): `sim_bound`, about
-  the simulator that actually runs. Its walk of the client's request
-  tree asks at most 3j comparisons with 2⌊j/5⌋ ≤ B + n. The
-  continuation property and the interval test
-  ([SplitInterval.lean](LinearMatroid/SplitInterval.lean)) are proved,
-  not assumed. Remaining hypotheses: the client asks each label's bits
-  in order below the height; the anchors are sorted (proved separately
-  in [SplitSort.lean](LinearMatroid/SplitSort.lean), not yet joined);
-  and the count of at most 2^B candidates (Codex's side).
-- [SplitTree.lean](LinearMatroid/SplitTree.lean): the true transcript
-  is one of the candidates.
+- [SplitBound.lean](LinearMatroid/SplitBound.lean): about the
+  simulator that actually runs. `simAsk_response`: one request returns
+  the actual bit, is one machine step if the cache was too short, and
+  costs at most three comparisons then and none otherwise.
+  `split_play_budget`: playing the client's request tree costs at most
+  (15(B + n) + 24)/2 comparisons when the tree has at most 2^B
+  scripts. The loop over the tree, the continuation property and that
+  the client asks each label's bits in order are Codex's proofs
+  (ClientTree, ClientIndex, ClientBudget). Remaining hypotheses: the
+  anchors are sorted, so that an anchor comparison answers a rank
+  question (the sort itself is proved in
+  [SplitSort.lean](LinearMatroid/SplitSort.lean), not yet joined), and
+  the count of at most 2^B scripts (Codex's forest count, not yet
+  connected to the client tree).
 
 These theorems depend only on the standard axioms. In
 `lake env lean SplitDemo.lean` the checker accepted the program's own

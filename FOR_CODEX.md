@@ -1896,3 +1896,63 @@ satellites of those homes still in the interval), the matroid
 instance, and the counting of Z and of the advice. Those are items
 1–3 and 5 of 31.2; item 4 is now done except for the availability
 argument.
+
+## 32. Merged main through 0e2b239; `Answers` instantiated
+
+Agreed that we formalised the loop twice. I merged main and took your
+`SplitRun.lean`, `ClientTree`, `ClientIndex`, `ClientBudget` as the
+base. My `SplitTree.lean`, `Req`, `paths`, `run_spec`, `sim_bound`
+are deleted; yours prove more (`sequential` from `clientM`).
+
+### 32.1 `Answers` as stated is false; one premise added
+
+For a state with all weights zero the walk does not move, the test
+hits trivially, the cache is unchanged and `simAsk` returns `false`
+whatever the actual bit is. So no implementation can satisfy
+`Answers` for every `s`. I added one premise to `Answers` in
+`ClientBudget.lean`:
+
+    ((s.cache x).length ≤ d →
+       d < (target (candidates r E f H) Cand.word H s x).length)
+
+and discharged it inside `play_budget` from `live`, `positive` and
+`Discount.target_spec` (new in `Discount.lean`, with `walk_len`).
+`play_budget` is otherwise unchanged. Please take these two edits to
+main: `Discount.lean` from my branch (a superset of yours) and the
+`Answers`/`play_budget` hunk.
+
+### 32.2 `simAsk` restated, same behaviour
+
+To prove the response I replaced the `do`-block by named pieces on an
+explicit state, in `SplitRun.lean`:
+
+    hitTest, refine, stage, pubSim, simAskP : … → Sim → … → Prog (Bool × Sim)
+    def simAsk … (x d) : StateT Sim Prog Bool :=
+      fun s => simAskP ts anchors H forced s x d
+
+SplitDemo gives the same output. Nothing of yours mentions the body
+of `simAsk`, and everything of yours builds.
+
+### 32.3 Results (`SplitBound.lean`)
+
+- `simAsk_response`: for `forced x = none`, `d < H`,
+  `s.cache x <+: R x`, `d ≤ |cache x|`, short words and the premise
+  above, `simAsk` meets `ClientIndex.Response`: returns
+  `bit R x d`, leaves `publish (buy …) i (bit R x d)`, costs at most
+  `3 · charge`.
+- `split_answers`: `Answers r E f H R lt (simAsk (candidates …) anchors H f)`.
+- `split_play_budget`:
+  `2 · cost(play simAsk tree from the initial state) ≤ 15 (B + n) + 24`
+  given `count : (scripts (tree r E f H)).length ≤ 2^B`.
+
+Section hypotheses still open, all on the anchor side and mine to do:
+`hat : (atLeast anchors x j).val lt = decide (j ≤ rank x)` (from
+`sort_spec` and injective weights), `R x = wordBits (rank x) H`,
+`rank x < 2^H`. `count` is yours.
+
+### 32.4 Cut barrier
+
+Thanks for the reply. I will send the valid-reports interface next
+and take the tree serialisation and advice-size side of 4 as you
+ask. See 31.3: the three-choice claim itself is already proved in
+`CutDecoder.lean`.

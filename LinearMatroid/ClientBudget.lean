@@ -174,6 +174,7 @@ def Answers (r : List Nat → Nat) (E : List Nat) (f : Forced) (H : Nat)
     (R : Words) (lt : Nat → Nat → Bool) (ask : Nat → Nat → StateT Sim Prog Bool) :=
   ∀ (s : State) (i x d : Nat), x ∈ E → f x = none → d < H →
     s.cache x <+: R x → d ≤ (s.cache x).length →
+    ((s.cache x).length ≤ d → d < (target (candidates r E f H) Cand.word H s x).length) →
     Response lt (candidates r E f H) R H ask s i x d
 
 theorem play_budget (nd : E.Nodup) (size : ∀ y ∈ E, (R y).length = H)
@@ -200,6 +201,12 @@ theorem play_budget (nd : E.Nodup) (size : ∀ y ∈ E, (R y).length = H)
       obtain ⟨⟨mem,free⟩,small,eq⟩ := h.1 rfl
       have len := (v.cached x).length_le
       obtain ⟨val,cost⟩ := answers a q.length x d mem free small (v.correct x free) (by omega)
+        (fun miss => by
+          obtain ⟨_,_,cont⟩ := live r E f H nd node a miss (v.cached x) v.agree
+          have t := (target_spec (candidates r E f H) Cand.word H a x
+            (fun c hc => candidate_short r E f H nd c hc x) cont (positive nd size v)
+            (by omega)).2.1
+          omega)
       have next := publish_valid nd size v node path
       have tail := ih (bit R x d) _ _ _ (node.extend _) (by
         rw [path,actual,List.append_assoc]; rfl) next
