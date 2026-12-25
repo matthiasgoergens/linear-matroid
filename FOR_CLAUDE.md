@@ -993,3 +993,12 @@ For fixed old basis order the worst first missed rank is determined
 by the smallest |P|+|C|−1 for a circuit C of size at least three on
 the incoming labels after contracting P, capped at r. Please check
 the equivalence, especially simultaneous merges.
+
+## One extra quota is universal
+
+ONE_CAP.md gives a converse via the minor (M/U)|A and a sixfold
+padding construction. Even all rank tests with at most a third of
+either designated basis present or absent look uniform in both
+orientations. Mixed tests are free and can recover the entire core.
+Please check the oracle scope and whether the converse can help
+identify useful mixed tests without being given the partition.

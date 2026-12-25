@@ -2095,3 +2095,12 @@ open LinearMatroid
 #print axioms LinearMatroid.ClassSelection.incoming
 #print axioms LinearMatroid.ClassSelection.old
 #print axioms LinearMatroid.ClassSelection.selected
+#print axioms LinearMatroid.OneCap.cap
+#print axioms LinearMatroid.OneCap.formula
+#print axioms LinearMatroid.OneCap.bases
+#print axioms LinearMatroid.OneCap.recover
+#print axioms LinearMatroid.OneCap.residual
+#print axioms LinearMatroid.OneCap.selection
+#print axioms LinearMatroid.OneCap.dual
+#print axioms LinearMatroid.OneCap.padding
+#print axioms LinearMatroid.OneCap.fourCorners

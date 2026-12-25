@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One extra quota](ONE_CAP.md) on the incoming basis after each
+old contraction already encodes every matroid. With sixfold padding
+even rank tests involving up to a third of either basis look uniform
+in both orientations. The reduction also gives an exact converse
+using one core optimum and two selections.
+
 [Two forests with arbitrary predecessors](PREDECESSOR_FOREST.md)
 give expected linear comparisons when each label is spanned by
 known cheaper labels and at most two reference rows. The cheaper
