@@ -1,5 +1,8 @@
 # Switching whole blocks between bases
 
+[Donor erasure](DONOR.md) removes the block-size factor from (4)
+and preserves every label's original inclusion probability.
+
 In the [sharp mask argument](SHARP_MASK.md) we chose a single density
 band and rounded the marginal scores on a grid. Here is a statement
 that works simultaneously at **all** densities. It handles arbitrary

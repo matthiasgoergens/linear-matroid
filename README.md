@@ -10,6 +10,9 @@ O(n L^(3/4) log²(2L)) expected comparisons on every input, where L = 1 + log₂
 uses the [entropy of nearly tight masks](SHARP_MASK.md). This is
 a written proof with selected steps in Lean. It gives no RAM time bound.
 
+* **[Independent block samples](DONOR.md)** — repair a product
+  sample to a basis with the original winner marginals. The bound
+  is independent of block size.
 * **[Switching whole blocks between bases](MASK_SWITCH.md)** —
   independently shuffle each block across a table of bases and
   repair the rows with a logarithmic cost in the table height.

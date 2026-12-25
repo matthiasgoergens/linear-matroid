@@ -8,6 +8,11 @@ either a drop in membership variance or [small independently solvable
 pieces with few errors](SHARP_MASK.md). Linear cost remains open.
 The Lean formalisation is partial.
 
+**[Erasing a donor row](DONOR.md).** A one-sided sampling inequality
+for monotone submodular functions transfers [block switches](MASK_SWITCH.md)
+to independent samples from the actual optimum's block marginals.
+Recovering those subsets from comparisons remains open.
+
 **[Finding splits with a maximum spanning forest](PARTNER_CODE.md).**
 The order can be recovered in linear comparisons when the total
 component count across levels of a fixed sparse graph is linear.

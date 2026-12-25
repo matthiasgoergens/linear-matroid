@@ -244,3 +244,4 @@ import LinearMatroid.PivotalGraph
 import LinearMatroid.PivotalTree
 import LinearMatroid.PartnerCode
 import LinearMatroid.MaskEntropy
+import LinearMatroid.Donor
