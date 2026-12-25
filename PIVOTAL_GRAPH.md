@@ -1,5 +1,16 @@
 # When independent sampling fails, look for frequent threshold partners
 
+[Bounded groups](GROUP_LEAKAGE.md) with little external partner
+probability under a uniform permutation have small connectivity
+across every union of groups. This gives an exact expected linear
+comparison algorithm when the external mass is sufficiently small,
+with no restriction on the real input order.
+
+[Calibrated random priorities](CALIBRATED.md) reproduce any given
+basis marginals. A bounded potential pays for changes in the graph
+of threshold partners even when every priority offset is recalculated
+after observing comparisons.
+
 [Across a recursion tree](PIVOTAL_TREE.md), even pairs which become
 frequent and fade before their endpoints separate cost linear total
 comparisons at any fixed threshold.

@@ -1,5 +1,26 @@
 # Research status, 25 December 2026
 
+[Bounded groups](GROUP_LEAKAGE.md) with little external partner
+probability under a uniform permutation have small connectivity
+across every union of groups. This gives an exact expected linear
+comparison algorithm when the external mass is sufficiently small,
+with no restriction on the real input order.
+
+[Partner pairs](PARTNER_PAIRS.md) turn nearly certain synthetic
+partners into real comparisons. If almost all labels can be paired
+with total probability deficit o(n), taking the cheaper member
+predicts all but o(n) membership bits in expectation.
+
+[Calibrated random priorities](CALIBRATED.md) reproduce any given
+basis marginals. A bounded potential pays for changes in the graph
+of threshold partners even when every priority offset is recalculated
+after observing comparisons.
+
+[Two-sided samples](PROFILE_BUDGET.md) contain an independent
+thinning of the original error intervals, possibly stretched.
+Completing the sample on one side pays its entire rank rectangle
+count out of the decrease in the original count.
+
 [Imperfect projections](PROFILE_DISTANCE.md) cost one interval
 exception per missing winner. A two-copy scan proves the bound
 simultaneously for all upward closed interval families, even those

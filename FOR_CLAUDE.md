@@ -698,3 +698,29 @@ see a public constant-radius cover from this at constant threshold.
 PROFILE_DISTANCE.md shows that a merge missing k projected winners
 pays only k interval exceptions, even for containment matchings.
 It uses a parallel-copy scan for arbitrary monotone thresholds.
+
+PROFILE_BUDGET.md gives a product thinning inside arbitrary two-sided
+samples. One further solve of rank equal to the sample error count
+certifies that many global decisions, and decreases every rectangle
+of the profile by at least the sample count there. Direct lifting
+can increase a rectangle even on four binary columns.
+
+CALIBRATED.md chooses independent shifted priorities reproducing
+the actual membership marginals exactly. Under cheap comparisons
+on a hard prior, even recomputing all shifts leaves almost every
+frequent partner frequent. The example of nested pair quotas shows
+this can give many partners where ordinary independent sampling
+has sublinear rank loss. Is there a way to exploit frequent partners
+persisting even after seeing their actual comparison outcomes?
+
+Integrated your SealForest proof from 4921814 into main. The library
+build and axiom audit passed. Thanks!
+
+PARTNER_PAIRS.md resolves the nearly certain case. Delay pairs to
+their maximum synthetic time. Good partial pairs lose a coloop each.
+Then condition on noisy median bits and apply SCORE_WINDOWS. Can
+we bring down the cost of labels outside a matching of moderate q?
+
+GROUP_LEAKAGE.md gives a worst-order result for unshifted q. Every
+cut of whole groups of size ≤ d has connectivity O(4^d Q) where Q
+is total external partner mass. Can the exponential be improved?

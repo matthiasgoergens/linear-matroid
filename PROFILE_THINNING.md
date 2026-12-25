@@ -1,5 +1,10 @@
 # A single matching controls every release
 
+[Two-sided samples](PROFILE_BUDGET.md) contain an independent
+thinning of the original error intervals, possibly stretched.
+Completing the sample on one side pays its entire rank rectangle
+count out of the decrease in the original count.
+
 [Imperfect projections](PROFILE_DISTANCE.md) cost one interval
 exception per missing winner. A two-copy scan proves the bound
 simultaneously for all upward closed interval families, even those

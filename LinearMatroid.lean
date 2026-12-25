@@ -378,4 +378,8 @@ import LinearMatroid.PilotOrders
 import LinearMatroid.CoreRepair
 import LinearMatroid.ProfileThinning
 import LinearMatroid.ProfileDistance
+import LinearMatroid.ProfileBudget
+import LinearMatroid.Calibrated
 import LinearMatroid.SealForest
+import LinearMatroid.PartnerPairs
+import LinearMatroid.GroupLeakage
