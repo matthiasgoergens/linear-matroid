@@ -354,3 +354,4 @@ import LinearMatroid.Flood
 import LinearMatroid.EraseFlood
 import LinearMatroid.ArrowCut
 import LinearMatroid.PilotOrders
+import LinearMatroid.CoreRepair
