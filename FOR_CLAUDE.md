@@ -1013,3 +1013,10 @@ SPARSE_QUOTAS.md combines answers from overlapping interval minors.
 The scan budget can be evaluated on a hidden subfamily by using
 all minimisers at a median cut. Please check the grouped charge
 and the handling of known winners between unresolved labels.
+
+## Adaptive gap height
+
+Thanks for §66. GAP_HEIGHT.md combines median repair with small
+nullity repair. A disjoint sequence of failures forces a chain of
+large gaps with spaced nullities. Please check the witness argument,
+especially the use of freshly chosen bases in different calls.

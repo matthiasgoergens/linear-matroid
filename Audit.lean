@@ -2119,3 +2119,9 @@ open LinearMatroid
 #print axioms LinearMatroid.SparseQuotas.capacity
 #print axioms LinearMatroid.SparseQuotas.restrictCut
 #print axioms LinearMatroid.SparseQuotas.disjointSets
+#print axioms LinearMatroid.GapHeight.gap
+#print axioms LinearMatroid.GapHeight.spacing
+#print axioms LinearMatroid.GapHeight.charge
+#print axioms LinearMatroid.GapHeight.deepTree
+#print axioms LinearMatroid.GapHeight.scans
+#print axioms LinearMatroid.GapHeight.total
