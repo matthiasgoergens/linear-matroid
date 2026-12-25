@@ -1,5 +1,10 @@
 # A linear comparison algorithm for all splitting columns
 
+**[Two extra releases](PAIR_ENERGY.md).** After one exact random
+projection the pair solver covers all three-row witnesses touching
+the sample. A second-moment overlap criterion for arbitrary matroids
+now suffices at twelve times the previous threshold.
+
 Take r rows of arbitrary symbols in m columns. Only the priority order
 of the columns is hidden. Write D(x,y) for the first column on which
 rows x and y differ, with infinity for identical rows. Later is better

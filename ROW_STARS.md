@@ -1,5 +1,10 @@
 # Sampling one endpoint of a two-row witness
 
+**[Two extra releases](PAIR_ENERGY.md).** After one exact random
+projection the pair solver covers all three-row witnesses touching
+the sample. A second-moment overlap criterion for arbitrary matroids
+now suffices at twelve times the previous threshold.
+
 Suppose a winner can be seen in some two-row projection. We can now find the
 [entire pair union](TABLE_ROUTE.md) in expected linear comparisons.
 Here is a different tradeoff for counting sample hits. It suffices to hit **either** endpoint.

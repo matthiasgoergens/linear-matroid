@@ -68,13 +68,10 @@ theorem absorb (mu e h t : Rat) (m0 : 0 ≤ mu) (mh : mu ≤ h)
     (show 0 < 1+2*t*t+t by grind)
   grind
 
-end LinearMatroid.PairEnergy
-
-namespace LinearMatroid.PairEnergy
 
 /-- The release indicator at both forced-on coordinates dominates
 the mixed difference pointwise. -/
-theorem mixed (a b c d : Nat) (ab : a ≤ b) (ac : a ≤ c)
+theorem mixed (a b c d : Nat) (ac : a ≤ c)
     (bd : b ≤ d) (cd : c ≤ d) :
     (a+d : Int) - b - c ≤ d ∧ -(d : Int) ≤ (a+d : Int) - b - c := by omega
 
@@ -97,5 +94,21 @@ theorem overlap (r i w l : Rat) (l1 : 1 ≤ l) (small : 16*l*i ≤ r)
     (bound : 2*l*r ≤ 16*l*l*i + w/4) : 4*l*r ≤ w := by
   have := Rat.mul_nonneg (show 0 ≤ l by grind) (show 0 ≤ r-16*l*i by grind)
   grind
+
+/-- Any one of n+1 independent trials could be the unique hit. -/
+theorem uniqueHit (h : Rat) (lo : 0 ≤ h) (hi : h ≤ 1) (n : Nat) :
+    ((n : Rat)+1)*h*(1-h)^n + (1-h)^(n+1) ≤ 1 := by
+  induction n with
+  | zero => simp; grind
+  | succ n ih =>
+    have nn : (0 : Rat) ≤ n := by exact_mod_cast Nat.zero_le n
+    have pow : 0 ≤ (1-h)^n := Rat.pow_nonneg (by grind)
+    have loss := Rat.mul_nonneg (Rat.mul_nonneg
+      (show 0 ≤ (n : Rat)+1 by grind) (Rat.mul_nonneg lo lo)) pow
+    simp only [Rat.pow_succ,Rat.natCast_add] at *
+    grind
+
+theorem reuse (r miss : Rat)
+    (average : 3*miss ≤ r + 4*(1/20)*r) : 5*miss ≤ 2*r := by grind
 
 end LinearMatroid.PairEnergy

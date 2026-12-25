@@ -1245,3 +1245,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PairEnergy.combine
 #print axioms LinearMatroid.PairEnergy.diffuse
 #print axioms LinearMatroid.PairEnergy.overlap
+#print axioms LinearMatroid.PairEnergy.uniqueHit
+#print axioms LinearMatroid.PairEnergy.reuse

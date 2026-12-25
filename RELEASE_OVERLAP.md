@@ -1,5 +1,10 @@
 # Two independent releases test for a productive batch
 
+**[Two extra releases](PAIR_ENERGY.md).** After one exact random
+projection the pair solver covers all three-row witnesses touching
+the sample. A second-moment overlap criterion for arbitrary matroids
+now suffices at twelve times the previous threshold.
+
 Fix an arbitrary basis B of rank q and a strict cheap-first order. Release
 each row of B independently with probability p, obtaining S. Contract
 B − S and run greedy on everything remaining. Write F(S) for the winners

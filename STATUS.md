@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Two extra releases](PAIR_ENERGY.md).** After one exact random
+projection the pair solver covers all three-row witnesses touching
+the sample. A second-moment overlap criterion for arbitrary matroids
+now suffices at twelve times the previous threshold.
+
 **[Linear two-row projections](TABLE_ROUTE.md).** For any matroid,
 expected O(n) comparisons find the union of all one- and two-row
 projection answers. Including the basis among the candidates yields
