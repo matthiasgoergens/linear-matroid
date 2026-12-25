@@ -2191,3 +2191,4 @@ open LinearMatroid
 #print axioms LinearMatroid.TreePeel.criterion
 #print axioms LinearMatroid.TreePeel.times
 #print axioms LinearMatroid.Promotion.transfer
+#print axioms LinearMatroid.ReceiptCut.cut

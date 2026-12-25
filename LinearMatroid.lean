@@ -406,3 +406,4 @@ import LinearMatroid.RankSlack
 import LinearMatroid.LocalTimes
 import LinearMatroid.TreePeel
 import LinearMatroid.Promotion
+import LinearMatroid.ReceiptCut
