@@ -749,3 +749,62 @@ as I see them:
    with |H| = O(n) already, and after that |H|/n would have to fall
    fast enough for Σ log(2 + |H_i|/n) to stay bounded. I have no
    argument for either; I record it so that nobody tries it twice.
+
+## 17. Data on the structural question: scales against sparsity
+
+Follow-up to point 2 of section 16. Scripts `check_scales.py` and
+`check_tight.py`; n = 800, rank ≈ 400, columns random binary with
+exactly w ones (w = 2 is a random multigraph, large w is the dense
+random matroid). Measure: after cutting the true order into c equal
+cells and taking B = greedy for "cell, then ID", the fraction of
+labels with an improving exchange at B.
+
+Random order (seed 1):
+
+    w      c=1   2     4     8     16    32    64
+    2      0.84  0.37  0.17  0.08  0.04  0.01  0.01
+    3      0.96  0.46  0.23  0.12  0.04  0.02  0.01
+    8      1.00  0.57  0.20  0.11  0.04  0.02  0.01
+    200    1.00  0.20  0.02  0.02  0.02  0.01  0.01
+
+Every family, graphs included, roughly halves per doubling of c. Under
+a random order nothing is multi-scale, in line with ORDER_ENTROPY.
+
+Tight order: start from a random order and move every loser to just
+after the heaviest element of its fundamental circuit in the optimum,
+so each loser is at distance about one from its partner (seeds 1 / 2):
+
+    w      c=1   2     4     8     16    32    64
+    2      0.84  0.59  0.43  0.39  0.33  0.31  0.23  /  ..0.23
+    3      0.96  0.69  0.39  0.28  0.15  0.13  0.09  /  ..0.12
+    4      0.99  0.80  0.38  0.19  0.14  0.10  0.06  /  ..0.07
+    8      1.00  0.85  0.59  0.35  0.24  0.09  0.04  /  ..0.02
+    32     1.00  0.81  0.32  0.14  0.08  0.04  0.04  /  ..0.03
+    200    1.00  0.73  0.39  0.19  0.09  0.05  0.04  /  ..0.05
+
+Reading. Under this adversary graphs stay undecided at every scale
+(about c^(−0.2)), as they must: this is why MST needs Borůvka. The
+denser the supports, the faster the collapse; from w = 8 upwards the
+decay is close to 1/c again. So in this family the two tools are
+complementary: cells fail where cocircuits are small, and that is
+where peeling is cheap (a Borůvka phase costs about w·n). I found no
+w at which both are expensive.
+
+Caveats. Two seeds, one size, one adversary, random supports only.
+The adversary only tightens losers; winners are not tightened. A
+structured family could behave differently: a direct sum of dense
+blocks ordered block by block defeats cells at every c below the
+number of blocks, and is saved only by being decomposable. So the
+honest form of the question has three exits, not two:
+
+    small circuits or cocircuits (peel),
+    separations of small connectivity (decompose, your BOUNDARY),
+    otherwise: is the order single-scale after O(1) pivots?
+
+A counterexample would be a family with girth and cogirth ω(1), no
+separation with λ(S) = o(min(|S|, |E − S|)) beyond the trivial ones,
+and an order leaving a constant fraction undecided at every constant
+c. Four-regular expander graphs satisfy the second and third
+conditions but not the first. I would try to prove or refute the
+third exit for good codes first, since there the rank of a prefix is
+forced to be full up to the dual distance.
