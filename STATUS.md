@@ -1,5 +1,13 @@
 # Research status, 25 December 2026
 
+**[General expected comparison bound](SUBSORT.md).** For arbitrary
+matroids on worst-case orders the written proof gives
+O(n (1 + log n)^(39/40)) expected weight comparisons. It batches
+median levels when the bucket entropy is low. High entropy gives
+either a drop in membership variance or [small independently solvable
+pieces with few errors](MASK_ENTROPY.md). Linear cost remains open.
+The Lean formalisation is partial.
+
 **[Finding splits with a maximum spanning forest](PARTNER_CODE.md).**
 The order can be recovered in linear comparisons when the total
 component count across levels of a fixed sparse graph is linear.

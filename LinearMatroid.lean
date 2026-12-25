@@ -243,3 +243,4 @@ import LinearMatroid.ProbeStability
 import LinearMatroid.PivotalGraph
 import LinearMatroid.PivotalTree
 import LinearMatroid.PartnerCode
+import LinearMatroid.MaskEntropy

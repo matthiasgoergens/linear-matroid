@@ -158,3 +158,15 @@ along a subsequence with entropy density bounded below by η > 0.
 Retain only important components of size ≤ 4/η. Larger ones carry
 at most ηm/4 bits altogether. This gives o(m) error and positive
 coverage in bounded blocks, contradicting the hard sequence property.
+
+## Checks
+
+[Lean](LinearMatroid/MaskEntropy.lean) proves the conditional cost
+inequality given the two rank bounds and separation, mixing over
+contexts, replay from the mistakes, and the mistake bound from the
+prefix potentials. [Exact tests](check_mask_entropy.py) exercise
+independent block copies of a greedy basis law with two-valued
+priorities and its actual marginals. They check the terminal bound
+for every mask on 60 small binary and Vámos examples and the
+separation bound for sampled mask laws. They do not test the
+limiting calibration or the asymptotic entropy argument.

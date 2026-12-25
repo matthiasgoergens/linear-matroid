@@ -1442,3 +1442,11 @@ open LinearMatroid
 #print axioms PartnerCode.unary_size
 #print axioms PartnerCode.ledger
 #print axioms PartnerCode.accepted
+#print axioms MaskEntropy.alternatives
+#print axioms MaskEntropy.mix
+#print axioms MaskEntropy.replay
+#print axioms MaskEntropy.forecast
+#print axioms MaskEntropy.drift
+#print axioms MaskEntropy.cover
+#print axioms MaskEntropy.high_mass
+#print axioms MaskEntropy.local_saving

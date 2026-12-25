@@ -146,10 +146,15 @@ an unknown input distribution.
 The proof uses the [block resampling argument](SLACK_GRAPH.md),
 [local cut prediction](LOCAL_CUT.md), the [four repair corners](SQUARE_REPAIR.md)
 and the [set maxima comparison bound](THEORY.md#verification-and-sampling).
-The last supplies linear expected comparison filters, including
+The [account in Pettie and Ramachandran, §1.1](https://web.eecs.umich.edu/~pettie/papers/random-mst.pdf#page=4)
+states the randomised set maxima bound of Goddard et al. For at most
+m sets on at most m keys it supplies linear expected comparison filters, including
 when the current basis and the sets depend on earlier comparisons.
 Use fresh random coins conditional on those earlier choices.
 
-This is a mathematical argument. The local Lean results linked from
-the component notes do not constitute a formal proof of the theorem.
+This is a mathematical argument. [Lean](LinearMatroid/MaskEntropy.lean) checks
+the two alternative costs, their mixture, decoding and mistake
+accounting for the block forecast, and local variance and budget
+inequalities. The distributional induction, entropy and calibration
+arguments and minimax step have not been formalised.
 No claim about priority is intended.
