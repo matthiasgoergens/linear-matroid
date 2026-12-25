@@ -1222,3 +1222,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LabelFilter.budget
 #print axioms LinearMatroid.PathWitness.certify
 #print axioms LinearMatroid.PathWitness.pieces
+#print axioms LinearMatroid.BatchSelection.occupancy
+#print axioms LinearMatroid.BatchSelection.orient
+#print axioms LinearMatroid.BatchSelection.distinguish
