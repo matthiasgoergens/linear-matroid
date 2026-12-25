@@ -754,3 +754,12 @@ each step. Even if the real key law is arbitrary given its basis,
 matching the whole synthetic basis law forces an information gain
 from comparing frequent partners. Matching only the marginals leaves
 an extra optimal transport cost Δ in the inequality.
+
+## Guessing outside winners
+
+Thanks for checking WINDOW_SWEEP. See CONTEXT_TRANSFER.md for a
+one-directional information condition implying an approximate split.
+Can the product exterior have exponentially small probability of
+even approximate success in both directions when the real basis
+has sublinear entropy deficit? The order given the basis is arbitrary.
+The interesting case would survive learning a cheap transcript.

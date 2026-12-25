@@ -165,6 +165,10 @@ without assuming independent keys. The bound (1) is relative to
 the empty transcript and cannot simply be charged anew after every
 observation.
 
+[Guessing outside winners](CONTEXT_TRANSFER.md) tests this
+near-independence case. A single projected solve with low
+conditional information leakage suffices for a two-way split.
+
 ## Checks
 
 [WindowSweep.lean](LinearMatroid/WindowSweep.lean) proves persistence
