@@ -1,5 +1,13 @@
 # One sample distinguishes a large menu of representable bases
 
+**Update.** [Growing conflicts](GROWING_CONFLICTS.md) give one
+deterministic sample on arbitrary matroids for every fixed α < 1
+and log₂ L ≤ n^α. The [older random sample](SHARED_SAMPLE.md)
+already allows larger lists when the input is fixed before sampling.
+The distinct contribution here is simultaneous separation for all
+orders by one common sample.
+
+
 Let M be representable over any field. We are given an arbitrary
 list of L ≥ 2 possible minimum bases on n labels. It need not be
 derived from a comparison history. The algorithm only needs the

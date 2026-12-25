@@ -1,5 +1,13 @@
 # A common sample for arbitrary matroids
 
+**Update.** [Growing conflicts](GROWING_CONFLICTS.md) give one
+deterministic sample on arbitrary matroids for every fixed α < 1
+and log₂ L ≤ n^α. The [older random sample](SHARED_SAMPLE.md)
+already allows larger lists when the input is fixed before sampling.
+The distinct contribution here is simultaneous separation for all
+orders by one common sample.
+
+
 The [four-label packing](SHORT_CONFLICTS.md) uses a field. Allow
 six labels per conflict and we obtain a weaker bound on **every
 matroid**. All logs are base two except ln.
