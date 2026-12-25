@@ -330,3 +330,8 @@ import LinearMatroid.SplitExpectation
 import LinearMatroid.SplitCorrect
 import LinearMatroid.CutFamily
 import LinearMatroid.CutWorld
+import LinearMatroid.CutCount
+import LinearMatroid.CutBound
+import LinearMatroid.CutOrder
+import LinearMatroid.DecodeBound
+import LinearMatroid.CutTail
