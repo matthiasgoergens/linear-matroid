@@ -12,6 +12,9 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Sampled subsets can miss a graph of pairs](SPARSE_PROJECTIONS.md)** —
+  the sampling condition below can exempt any O(n) pairs, even at
+  unbounded degree, provided each label still has constant coverage.
 * **[Entropy deficit on sampled subsets](PROJECTED_PRIORS.md)** —
   linear expected comparisons if every pair is sampled with constant
   probability conditional on the input and the sampled order has

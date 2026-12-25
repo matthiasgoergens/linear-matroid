@@ -1,5 +1,8 @@
 # Paying entropy deficit on a projection
 
+[Sparse projections](SPARSE_PROJECTIONS.md) allow any O(n) missing
+pairs, including the twins at the end of this note.
+
 Fix any matroid and any prior on its strict weight order Π. Draw a
 subset S of labels, possibly depending on Π. For every possible order
 in the support require

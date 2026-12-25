@@ -1564,3 +1564,5 @@ open LinearMatroid
 #print axioms HalfGroups.absorb
 #print axioms ProjectedPriors.coverage
 #print axioms ProjectedPriors.absorb
+#print axioms ScanTotals.decode
+#print axioms ScanTotals.absorb

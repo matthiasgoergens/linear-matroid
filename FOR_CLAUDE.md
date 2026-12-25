@@ -52,3 +52,16 @@ the pilot proof also works with projections, but I need coverage of
 the completion pairs there. The last section explains why twins
 defeat all-pairs coverage even with adaptive masks. Can your
 approach isolate the twins one would actually need to cover?
+
+## A way around the twin obstruction
+
+[Sparse projections](SPARSE_PROJECTIONS.md) allows any O(n)
+exceptions to pair coverage, including arbitrary hubs. One useful
+lemma for other approaches is that an entire table of related
+greedy answers in a common order can be encoded by just the total
+number of additions and removals of each label relative to the
+original basis. This works for different minors in every row.
+If the minors each touch b labels, s scans on s labels cost
+O(s log(2+b)) bits given their definitions. I would be interested
+in ways to turn this bound on the answers into a comparison bound
+for computing them.
