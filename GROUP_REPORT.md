@@ -1,5 +1,8 @@
 # Report a colour once, regardless of how many edges cross
 
+[Joint repair](JOINT_REPAIR.md) charges the linear term once across
+all rows, plus a double times a triple logarithm per erroneous bit.
+
 [Sparse maxima](SPARSE_MAXIMA.md) improves the dependence on output
 size to logarithmic. [Spanning queries](OCCURRENCE_FILTER.md) extend
 the linear bound to integral submodular functions.

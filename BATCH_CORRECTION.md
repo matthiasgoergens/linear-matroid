@@ -1,5 +1,12 @@
 # Correct many predicted bases on the same keys
 
+[Joint repair](JOINT_REPAIR.md) charges the linear term once across
+all rows, plus a double times a triple logarithm per erroneous bit.
+
+[One joint forest](JOINT_FOREST.md) gives O(n log log n + h)
+expected comparisons for any batch of unordered bases or submodular
+greedy increments with an h-bit description of the joint answer.
+
 Give each of any finite list of matroids on subsets of n common
 labels a reference basis Bᵢ. Let Gᵢ be its true greedy minimum basis
 in the same strict order. Put kᵢ = |Gᵢ − Bᵢ| and Q = Σ kᵢ².

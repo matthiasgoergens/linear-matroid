@@ -155,6 +155,10 @@ Thus
     H(Z | T) ≤ (N/2) log₂ d + O(n),
     H(T) ≥ (N/2) log₂ d − O(n) = Ω(n log log n).
 
+This is asymptotic. For moderate d the linear subtraction may
+make the displayed bound vacuous. The argument requires exact
+recovery and gives no bounded-error guarantee.
+
 Fixing the coins of a zero-error comparison algorithm gives the
 same argument for every deterministic tree. Its comparison answers
 are a prefix code determining its reports. Average over the coins.
