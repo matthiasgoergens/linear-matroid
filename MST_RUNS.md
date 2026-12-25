@@ -1,5 +1,7 @@
 # Deterministic MST with a terminal check
 
+See also the [unsorted packet implementation](MST_PACKETS.md) with quadratic scans and a linear total budget.
+
 Can we dispense with soft heaps? Here are two versions of a replacement
 for Partition in [Pettie and Ramachandran, §§3–5](https://web.eecs.umich.edu/~pettie/papers/jacm-optmsf.pdf).
 Both give deterministic O(m+n) total time on a RAM with opaque comparable

@@ -93,7 +93,7 @@ def forest(edges, ends, labels):
             answer.add(e)
     return answer
 
-def check(n, ends, limit, exact, bridge=False):
+def check(n, ends, limit, exact, bridge=False, frontier=Runs):
     adj = [[] for _ in range(n)]
     for e, (a,b) in enumerate(ends):
         adj[a].append(e)
@@ -104,7 +104,7 @@ def check(n, ends, limit, exact, bridge=False):
     for start in range(n):
         if start in dead:
             continue
-        q = Runs(exact)
+        q = frontier(exact)
         live = {start}
         inside = set()
         v = start

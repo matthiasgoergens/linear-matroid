@@ -203,3 +203,35 @@ theorem extend_safe {during later key : Nat} (competes : during ≤ key)
     (passed : later ≤ key) : max during later ≤ key := by omega
 
 end LinearMatroid.RunFrontier
+
+namespace LinearMatroid.RunFrontier
+
+/-- Ledger for completed batches. Parameters are exposure count, packet
+count cap, packet size cap, charged survivors and scan work. A batch
+owns its creation and the cache repairs when its packets empty. -/
+inductive Ledger : Nat → Nat → Nat → Nat → Nat → Prop
+| start {work} (cost : work ≤ 100 * 64^2) : Ledger 64 64 1 0 work
+| carry {n p b} {loss work : Fin 8 → Nat} {extra scans}
+    (children : ∀ i, Ledger n p b (loss i) (work i))
+    (cross : extra ≤ 3*b) (cost : scans ≤ 100 * (2*p)^2) :
+    Ledger (8*n) (2*p) (4*b)
+      (loss 0 + loss 1 + loss 2 + loss 3 + loss 4 + loss 5 + loss 6 + loss 7 + extra)
+      (work 0 + work 1 + work 2 + work 3 + work 4 + work 5 + work 6 + work 7 + scans)
+
+theorem ledger_bound {n p b loss work} (h : Ledger n p b loss work) :
+    256*loss + 192*b ≤ 3*n ∧ work + 100*p^2 ≤ 12800*n := by
+  induction h with
+  | start cost => omega
+  | @carry n p b l w extra scans children cross cost ih =>
+    have h0 := ih 0
+    have h1 := ih 1
+    have h2 := ih 2
+    have h3 := ih 3
+    have h4 := ih 4
+    have h5 := ih 5
+    have h6 := ih 6
+    have h7 := ih 7
+    rw [Nat.mul_pow] at cost ⊢
+    omega
+
+end LinearMatroid.RunFrontier
