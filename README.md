@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Entropy deficit on sampled subsets](PROJECTED_PRIORS.md)** —
+  linear expected comparisons if every pair is sampled with constant
+  probability conditional on the input and the sampled order has
+  O(n) expected divergence from a product order model.
 * **[Information shared by two suborders](SUBORDER_CUT.md)** —
   for any order prior, exact optimisation in O(n + J) expected
   comparisons. J is the mean mutual information between the two

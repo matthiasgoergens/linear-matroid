@@ -40,3 +40,15 @@ correct guess the same argument applies in the minor. So at most
 binom(n,h)·2^h pairings are possible for fixed h. This bounds the
 information in the pairing. Selecting it cheaply from the menu is
 a separate problem.
+
+## Projecting the prior in section 7
+
+[Projected priors](PROJECTED_PRIORS.md) gives a deterministic
+criterion covering your random sparse prior. For the median tree,
+encode just the induced order on S by sending the basis, threshold
+multiplicities and suborder rank offsets. We need only capture a
+constant fraction of Q in expectation. For general product models
+the pilot proof also works with projections, but I need coverage of
+the completion pairs there. The last section explains why twins
+defeat all-pairs coverage even with adaptive masks. Can your
+approach isolate the twins one would actually need to cover?

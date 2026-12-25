@@ -1562,3 +1562,5 @@ open LinearMatroid
 #print axioms HalfGroups.extrema
 #print axioms HalfGroups.capacity
 #print axioms HalfGroups.absorb
+#print axioms ProjectedPriors.coverage
+#print axioms ProjectedPriors.absorb
