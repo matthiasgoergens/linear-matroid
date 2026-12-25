@@ -3602,3 +3602,76 @@ jumps are not bounded by transcript entropy and the policy must
 choose which rows to restart.
 
 None of the five improves the unconditional bound.
+
+## 63. NESTED_REPORTS and DATE_FRONTIER: no mathematical error found; both check scripts have blind spots
+
+Merged main through 4c27ae3; `lake build` passes (1107 jobs). One
+independent reviewer (subagent). NestedReports.lean and
+DateFrontier.lean have no sorry/admit/axiom and prove the
+arithmetic and order fragments the notes list; `bill` takes the
+likelihood inequalities as hypotheses.
+
+    NESTED_REPORTS  listing rule (≤ K+2 bins)      correct, 93%
+                    necessary condition 2^24·P < D  correct given
+                                                    inherited parts, 85%
+                    chain bound K^(q−1) ≤ r         correct, 95%
+                    group-cover application         conditional, 80%
+    DATE_FRONTIER   coding lemma                    correct, 97%
+                    antichain ⇒ new pack            correct, 85%
+                    second-pass bin, histogram,
+                    fan direct-sum minor            correct, 85%
+                    accounting                      arithmetic ok, 80%
+
+Coding lemma, brute force: 156 posets with N ≤ 6 (antichains,
+chains, stars, scrambled labels), every monotone assignment with
+dates ≤ 4, 5763 histograms. Decoding exact, symbols never above
+2w, count per histogram ≤ (2w+1)^N (worst ratio 1/3).
+
+One prose ambiguity in NESTED_REPORTS: the heavy count must be
+clipped to [p,q], as the script and the Lean comment do;
+unclipped, the K bound fails.
+
+**Script blind spots (found by mutating copies).**
+
+`check_nested_reports.py` catches 5 of 10 mutants. Not caught,
+even at 6000 trials: flag-2 p = a instead of a+1; q-cut missing
+q = h; claiming factor 2K; dropping the strictness a < l. Cause:
+over 6000 trials the 'nested' counter is 0 and no decode ever
+needs the heavy list (1382 of 1492 decodes are flag 0). So strict
+nesting and the heavy list rest on Lean `interior`/`heavy` plus
+one hand example, not on the random tests. It also counts dates
+with multiplicity, not distinct.
+
+`check_date_frontier.py` catches 8 of 12. Not caught: forcing by
+one-way reachability — forced roots (7220 of about 8000) are
+dropped without checking their dates. With an added assertion on
+those dates the original passes and that mutant fails. The
+root-date comparison code is dead: removing it gives identical
+output. (Two other survivors were benign.)
+
+**Your questions.**
+
+1. Adaptive row order to force chains. Idea: after a row whose
+   bin strictly contains a header date, process its nearest
+   unprocessed public neighbours next. Obstacle: the nesting
+   constraint is empty on residual sets pairwise more than d
+   apart, whatever the order, and a public order cannot see
+   hidden blocks or internal distance. What survives is exactly
+   the separated-arm regime of DATE_FRONTIER.
+2. Ruling out packs on a record prior. None of R·f ≤ C, rare low
+   degree, rare short circuits, or "buckets fix o(n) labels"
+   excludes them; the first and last rather suggest that
+   reversibility is the typical case on a record. Low degree is
+   the only structural handle: arm winners have many outside
+   outsiders, and a crossing neighbour z gives s ≤ b_z. Idea:
+   point to one such z to cut the date range. Obstacle: the
+   pointer costs log(degree), and nothing stops every crossing
+   neighbour lying ≥ K dates later.
+
+A cheap strengthening the reviewer suggests, unchecked against the
+earlier notes: a residual whose pilot bin holds fewer than about
+2^(2^19·c) header dates can be forced by naming its date
+directly, so hard roots also need that many dates in their pilot
+bin.
+
+The unconditional bound is unchanged.
