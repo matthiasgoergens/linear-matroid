@@ -126,10 +126,11 @@ correct and stays inside the proved bound.
   dropped and is halved only when its label becomes covered.
   `unit_bound`: with at most 2^B candidates and n labels, the number m
   of uncached requests satisfies 2⌊m/5⌋ ≤ B + n. Each uncached request
-  costs at most three comparisons. Two things are hypotheses, not
-  theorems: that every live candidate strictly continues at an
-  uncached request, and that this machine is what `simAsk` in
-  SplitRun.lean computes.
+  costs at most three comparisons. `simAsk` in SplitRun.lean calls
+  this machine directly (`stepWith`), so the program that runs is the
+  one the bound is about. Two things remain hypotheses: that every
+  live candidate strictly continues at an uncached request, and that
+  the outcome bought with comparisons equals the test `q <+: R x`.
 
 These theorems depend only on the standard axioms. In
 `lake env lean SplitDemo.lean` the checker accepted the program's own

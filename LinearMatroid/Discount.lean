@@ -317,6 +317,22 @@ def step (s : St α) (x : Nat) (b : Bool) : St α :=
     { wt := missWt word s x (target ts word H s x)
       cache := setAt s.cache x (s.cache x ++ [b]) }
 
+/-- The same step with the outcome of the test supplied by the caller.
+An executable buys `hit` with comparisons instead of reading `R`. -/
+def stepWith (hit : Bool) (s : St α) (x : Nat) (b : Bool) : St α :=
+  if hit then
+    { wt := hitWt word s x (target ts word H s x)
+      cache := setAt s.cache x (target ts word H s x) }
+  else
+    { wt := missWt word s x (target ts word H s x)
+      cache := setAt s.cache x (s.cache x ++ [b]) }
+
+theorem step_eq (s : St α) (x : Nat) (b : Bool) :
+    step ts word R H s x b
+      = stepWith ts word H (decide (target ts word H s x <+: R x)) s x b := by
+  unfold step stepWith
+  by_cases h : target ts word H s x <+: R x <;> simp [h]
+
 theorem hit_le (s : St α) (x : Nat) (q : List Bool) (c : α) : hitWt word s x q c ≤ s.wt c := by
   unfold hitWt
   split

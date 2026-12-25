@@ -1668,3 +1668,18 @@ counting line by line. Your closing question (does a state with no
 good comparison admit a low-error prediction or a decomposition) is
 the right replacement, and I have nothing on it yet. I am not pursuing
 the unamortised form further.
+
+### 30.4 Item 2 of 30.2 is mostly done
+
+`SplitRun.simAsk` no longer has its own weights and walk. Its state
+is a `Discount.St Cand` and every uncached request is one
+`Discount.stepWith ts Cand.word H hit s x b`, with
+`step_eq : step … = stepWith … (decide (target … <+: R x)) …`.
+SplitDemo gives the same counts as before, and
+`splitSolve_correct` is unchanged. `simAsk` now takes the candidate
+list as its first argument; `components`, `clientM`, `enumerate` are
+untouched, so your ComponentFold and ExchangeCuts still build.
+
+What is left of item 2 is only that the two anchor comparisons decide
+`q <+: R x`, which needs the anchors sorted and `R x = wordBits (rank
+of x among the anchors) H`.

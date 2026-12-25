@@ -1,4 +1,5 @@
 import LinearMatroid.Certified
+import LinearMatroid.Discount
 
 /-!
 An executable form of the algorithm of SPLIT_CODE.md.
@@ -12,7 +13,9 @@ only at small sizes.
 Correctness does not rest on any of that. The program is run through
 the certificate checker of `Certified.lean`, with witnesses read off
 the log of comparisons: `splitSolve_correct` holds whatever the
-program does. No comparison bound is proved here.
+program does. The simulator is the machine of `Discount.lean`, whose
+bound is proved there under its stated premises; no comparison bound
+is proved for the whole program.
 -/
 namespace LinearMatroid.Runnable
 
@@ -157,34 +160,16 @@ partial def enumerate (r : List Nat → Nat) (H : Nat) (forced : Nat → Option 
       let words := (st.2.zip p).foldl (fun ws q => addBit ws q.1.1 q.2) []
       enumerate r H forced E unit rest ({ ans := p, words := words, wt := unit } :: acc)
 
-/-! ### The discount simulator -/
+/-! ### The discount simulator
+
+The weights and caches are a state of the machine of `Discount.lean`,
+and every uncached request is one `Discount.stepWith`.  The outcome of
+the interval test is bought with at most two comparisons, and on a miss
+one more comparison buys the requested bit. -/
 
 structure Sim where
-  cands : List Cand
-  cache : List (Nat × List Bool)
+  st : Discount.St Cand
   answered : Nat
-
-def Sim.cached (s : Sim) (x : Nat) : List Bool := (s.cache.lookup x).getD []
-
-def setCache (cache : List (Nat × List Bool)) (x : Nat) (v : List Bool) :
-    List (Nat × List Bool) :=
-  (x, v) :: cache.filter (fun p => p.1 != x)
-
-/-- Weight of candidates whose word for `x` ends at or below `node`
-(strictly below when `strict`). -/
-def mass (cands : List Cand) (x : Nat) (node : List Bool) (strict : Bool) : Nat :=
-  cands.foldl (fun acc c =>
-    let wd := c.word x
-    if node.isPrefixOf wd && (node.length < wd.length || !strict) then acc + c.wt else acc) 0
-
-def walk (cands : List Cand) (x total : Nat) : Nat → List Bool → List Bool
-  | 0, u => u
-  | fuel + 1, u =>
-    if total < 2 * mass cands x u true then
-      let m0 := mass cands x (u ++ [false]) false
-      let m1 := mass cands x (u ++ [true]) false
-      walk cands x total fuel (if m0 < m1 then u ++ [true] else u ++ [false])
-    else u
 
 def bitsValue (bits : List Bool) : Nat := bits.foldl (fun v b => 2 * v + (if b then 1 else 0)) 0
 
@@ -199,13 +184,12 @@ def atLeast (anchors : List Nat) (x j : Nat) : Prog Bool :=
     let l ← less x (anchors.getD (j - 1) 0)
     pure (!l)
 
-def simAsk (anchors : List Nat) (H : Nat) (forced : Nat → Option (List Bool))
-    (x d : Nat) : StateT Sim Prog Bool := do
+def simAsk (ts : List Cand) (anchors : List Nat) (H : Nat)
+    (forced : Nat → Option (List Bool)) (x d : Nat) : StateT Sim Prog Bool := do
   let s ← get
-  let v := s.cached x
+  let v := s.st.cache x
   if v.length ≤ d then
-    let total := s.cands.foldl (fun acc c => acc + c.wt) 0
-    let q := walk s.cands x total (H + 1) v
+    let q := Discount.target ts Cand.word H s.st x
     let pad := H - q.length
     let low := bitsValue q * 2 ^ pad
     let high := low + 2 ^ pad - 1
@@ -213,28 +197,22 @@ def simAsk (anchors : List Nat) (H : Nat) (forced : Nat → Option (List Bool))
     let hit ← (if c1 then (do
         let c2 ← atLeast anchors x (high + 1)
         pure (!c2)) else pure false : Prog Bool)
-    if hit && v.length < q.length then
-      let kept := s.cands.filterMap (fun c =>
-        let wd := c.word x
-        if q.isPrefixOf wd && q.length < wd.length then some c
-        else if wd.isPrefixOf q && v.length < wd.length then some { c with wt := c.wt / 2 }
-        else none)
-      set { s with cands := kept, cache := setCache s.cache x q }
+    if hit then
+      set { s with st := Discount.stepWith ts Cand.word H true s.st x false }
     else
-      let kept := if v.length < q.length then
-        s.cands.filter (fun c => !q.isPrefixOf (c.word x)) else s.cands
       let lowV := bitsValue v * 2 ^ (H - v.length)
       let mid := lowV + 2 ^ (H - v.length - 1)
       let b ← (atLeast anchors x mid : Prog Bool)
-      set { s with cands := kept, cache := setCache s.cache x (v ++ [b]) }
+      set { s with st := Discount.stepWith ts Cand.word H false s.st x b }
   let s ← get
-  let bit := (s.cached x).getD d false
+  let bit := (s.st.cache x).getD d false
   match forced x with
   | some _ => pure bit
   | none =>
     let i := s.answered
+    let wt := s.st.wt
     set { s with
-      cands := s.cands.filter (fun c => c.ans.getD i (!bit) == bit),
+      st := { s.st with wt := fun c => if c.ans.getD i (!bit) == bit then wt c else 0 },
       answered := i + 1 }
     pure bit
 
@@ -269,9 +247,9 @@ def splitProg (r : List Nat → Nat) (E sample : List Nat) : Prog (Nat → Bool)
   let H := heightOf k
   let forced := fun x => (anchors.idxOf? x).map (fun j => wordBits (j + 1) H)
   let cands := enumerate r H forced E (2 ^ E.length) [[]] []
-  let cache := anchors.filterMap (fun a => (forced a).map (fun wd => (a, wd)))
-  let init : Sim := { cands := cands, cache := cache, answered := 0 }
-  let res ← (clientM r H (simAsk anchors H forced) (H + 1) [] E 0).run init
+  let init : Sim :=
+    { st := { wt := fun c => c.wt, cache := fun x => (forced x).getD [] }, answered := 0 }
+  let res ← (clientM r H (simAsk cands anchors H forced) (H + 1) [] E 0).run init
   let mut winners : List Nat := []
   for term in res.1 do
     let order ← sortM term.2.length term.2
