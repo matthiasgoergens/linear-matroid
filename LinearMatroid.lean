@@ -337,3 +337,4 @@ import LinearMatroid.DecodeBound
 import LinearMatroid.CutTail
 import LinearMatroid.MatchingAdvice
 import LinearMatroid.PriceChain
+import LinearMatroid.CircuitPrices

@@ -41,7 +41,7 @@ def menu(n, rank):
     return prices
 
 
-def solve(order, prices, arrival, b):
+def solve(order, prices, arrival, b, audit=None):
     n, F = len(order), 2**b
     L = sorted({p for p, _ in prices.values()})
     truth, edges = prices[order]
@@ -146,6 +146,8 @@ def solve(order, prices, arrival, b):
         known |= {(u, v) for u, y in known if y == x for z, v in known if z == x}
     assert all(x in bad or y in bad or (x, y) in known for x, y in edges)
     assert calls <= (4*b+2)*n
+    if audit is not None:
+        audit(known, bad)
     return d, R
 
 

@@ -14,6 +14,13 @@ anchors. The enumeration can be exponential.
 for the executable `splitDirect`, with independent anchor sampling.
 Run `lake env lean SplitDemo.lean` for small binary examples.
 
+**[Excluding repeated circuits](CIRCUIT_PRICES.md).** For any fixed
+k and t, excluding t copies of a (k+1)-element circuit in direct
+sum as a minor gives expected linear comparisons. We allow a range
+of prices and handle exceptional exchanges by nomination. The
+argument also gives a sufficient condition on a positive fraction
+of the exchange neighbourhoods on general matroids.
+
 **[Excluding independent parallel pairs](PRICE_CHAIN.md).** For every
 fixed t, excluding the direct sum of t parallel pairs as a minor
 suffices for expected linear comparisons. More generally a menu of

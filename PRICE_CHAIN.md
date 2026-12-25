@@ -1,5 +1,9 @@
 # Learning a short list of possible dual prices
 
+**Update.** [Price ranges](CIRCUIT_PRICES.md) give expected linear
+comparisons when excluding a fixed direct sum of circuits, without
+a field or line-length hypothesis.
+
 **Theorem.** Write Dₜ for the direct sum of t parallel pairs. On any
 n-element matroid excluding Dₜ as a minor, a Las Vegas algorithm
 finds a minimum basis with expected **O(n log₂(2t)) weight comparisons**

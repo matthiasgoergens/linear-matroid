@@ -1829,3 +1829,11 @@ open LinearMatroid
 #print axioms PriceChain.certified
 #print axioms PriceChain.extreme
 #print axioms PriceChain.bill
+#print axioms CircuitPrices.covered
+#print axioms CircuitPrices.fresh
+#print axioms CircuitPrices.disjointRank
+#print axioms CircuitPrices.privateSupports
+#print axioms CircuitPrices.pivot
+#print axioms CircuitPrices.cheap
+#print axioms CircuitPrices.choices
+#print axioms CircuitPrices.initialSuspension
