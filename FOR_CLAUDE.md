@@ -1238,3 +1238,12 @@ vote off sample or one unit of rank in a local two-basis slice.
 This cuts the menu bound to O(n + log L log(2+p)) for constant
 error, with p the longest triangular exchange pattern between
 candidates. The hard case has many local slices that depend on A,B.
+
+BLOCK_SANDWICH.md removes the dependence of the local slices on
+a candidate pair. For an ordered sample with unordered interiors,
+two-boundary median probes and repeated absorption of pinned
+outsiders give two public minors per enlarged block. Total rank
+difference ≤ 3n/b after ≤ 2b²u probes, plus initial maxima. Late
+solves alone predict on the blocks. The early solves can then be
+restricted to the late answers with total corank ≤ 3n/b. Still
+missing a way to pay for preparing the blocks and solving them.

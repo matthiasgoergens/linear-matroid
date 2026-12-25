@@ -2270,3 +2270,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainConflicts.median
 #print axioms LinearMatroid.BlockConflicts.span
 #print axioms LinearMatroid.BlockConflicts.budget
+#print axioms LinearMatroid.BlockSandwich.boundary
+#print axioms LinearMatroid.BlockSandwich.width
+#print axioms LinearMatroid.BlockSandwich.passes
+#print axioms LinearMatroid.BlockSandwich.growth
+#print axioms LinearMatroid.BlockSandwich.finalBound

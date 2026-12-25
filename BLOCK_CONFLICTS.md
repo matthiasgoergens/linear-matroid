@@ -1,5 +1,9 @@
 # How much of a sample must we sort?
 
+[Block certificates](BLOCK_SANDWICH.md) give two explicit minors
+per unordered block with small total rank difference, shared by
+every completion of the transcript.
+
 We can leave entire blocks unordered in the [sample conflict
 algorithm](CHAIN_CONFLICTS.md). The loss in the comparison argument
 is a sum of **local ranks**. A large loss exhibits a sequence of

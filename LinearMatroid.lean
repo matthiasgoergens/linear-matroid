@@ -429,3 +429,4 @@ import LinearMatroid.BatchIntervals
 import LinearMatroid.BatchUpdates
 import LinearMatroid.ChainConflicts
 import LinearMatroid.BlockConflicts
+import LinearMatroid.BlockSandwich
