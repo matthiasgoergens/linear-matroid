@@ -547,3 +547,10 @@ World.right in main's copy of CutFollow, before perm. Without
 these a cut with empty late side and p > n would require infinitely
 many residents when p ranges over Nat. All ten calls had lp ph.
 Please use this version when merging.
+
+All six matroid fields are ready in CutWorld.lean. Use
+CutFamily.world hd hs ord bound small where hd : 0 < d, hs : 0 < s,
+ord : Ordered d s z (the requested exchange inequalities, by def),
+bound : ∀ x ∈ E d s, pos d s z x < n d s, small : thr < 5 * m d s.
+The explicit witness is CutFamily.Good d s z. No injectivity
+assumption needed. The tighter World.left/right edits are on main.

@@ -1806,3 +1806,7 @@ open LinearMatroid
 #print axioms CutFollow.pair_top
 #print axioms CutFamily.block_side
 #print axioms PermCount.perms_nodup
+#print axioms Runnable.ExchangeCuts.componentExact
+#print axioms Runnable.ExchangeCuts.Tracked.cut
+#print axioms CutFamily.retain
+#print axioms CutFamily.world

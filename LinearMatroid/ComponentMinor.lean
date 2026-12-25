@@ -3,10 +3,11 @@ import LinearMatroid.InducedExchange
 namespace LinearMatroid.Runnable.ExchangeCuts
 
 /-- Restriction to a whole component preserves its basis exchanges. -/
-theorem componentMinor {r : List Nat → Nat} (law : Lawful r) {C L B g : List Nat}
+theorem componentExact {r : List Nat → Nat} (law : Lawful r) {C L B g : List Nat}
     (nd : L.Nodup) (b : Basis r C L B) (hg : g ∈ components r C L) :
-    g ⊆ L ∧ g.Nodup ∧ ∃ D, Basis r C g D ∧
-      ∀ x y, Exchange r C g D x y → Exchange r C L B x y := by
+    g ⊆ L ∧ g.Nodup ∧ (∀ x y, Exchange r C L B x y → (x ∈ g ↔ y ∈ g)) ∧
+    ∃ D, Basis r C g D ∧
+      ∀ x y, Exchange r C g D x y ↔ Exchange r C L B x y ∧ x ∈ g ∧ y ∈ g := by
   have perm := ComponentFold.components_perm r C L
   have sub : g ⊆ L := fun _ h => perm.mem_iff.mp (List.mem_flatten.mpr ⟨g, hg, h⟩)
   obtain ⟨s,t,eq⟩ := List.append_of_mem hg
@@ -33,12 +34,24 @@ theorem componentMinor {r : List Nat → Nat} (law : Lawful r) {C L B g : List N
   have mem (z : Nat) : z ∈ L.filter p ↔ z ∈ g := by
     simp [p]
     exact fun h => sub h
-  refine ⟨sub, ng, B.filter p, ⟨fun _ h => (mem _).mp (child.1 h), child.2.1,
+  have closed : ∀ x y, Exchange r C L B x y → (x ∈ g ↔ y ∈ g) := by
+    intro x y e
+    simpa [p] using (components_basis law b p).mp constant x y e
+  refine ⟨sub, ng, closed, B.filter p, ⟨fun _ h => (mem _).mp (child.1 h), child.2.1,
     child.2.2.1, child.2.2.2.trans (law.ext _ _ ?_)⟩, ?_⟩
   · intro z
     simp only [List.mem_append,mem]
-  intro x y e
-  exact ((lowEdges law b tightG x y).mp
-    ⟨e.1,(mem y).mpr e.2.1,e.2.2⟩).1
+  intro x y
+  have bridge : Exchange r C g (B.filter p) x y ↔
+      Exchange r C (L.filter p) (B.filter p) x y := by simp only [Exchange,mem]
+  rw [bridge,lowEdges law b tightG]
+  simp [p]
+
+theorem componentMinor {r : List Nat → Nat} (law : Lawful r) {C L B g : List Nat}
+    (nd : L.Nodup) (b : Basis r C L B) (hg : g ∈ components r C L) :
+    g ⊆ L ∧ g.Nodup ∧ ∃ D, Basis r C g D ∧
+      ∀ x y, Exchange r C g D x y → Exchange r C L B x y := by
+  obtain ⟨sub,ng,_,D,base,edges⟩ := componentExact law nd b hg
+  exact ⟨sub,ng,D,base,fun x y e => ((edges x y).mp e).1⟩
 
 end LinearMatroid.Runnable.ExchangeCuts
