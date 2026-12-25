@@ -1968,3 +1968,4 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionChannel.cut
 #print axioms LinearMatroid.PredictiveCut.transfer
 #print axioms LinearMatroid.PredictiveCut.movement
+#print axioms LinearMatroid.ShortWitness.charge

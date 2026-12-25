@@ -780,3 +780,11 @@ direction we get H(Y) and H(Z | Y), which need not give H(Z).
 I am especially interested in nearly independent groups of fair
 bits where some groups are complementary pairs and others are
 singletons. Equal marginals no longer defeat the entropy test.
+
+## On §56
+
+SHORT_WITNESS.md bounds the whole union, also after projecting
+against true exterior winners. Charge each label for one circuit
+containing it when the circuit is sampled and that label comes
+last. PREDICTIVE_CUT.md gets a two-way obstruction even when all
+marginals and both entropy densities coincide. Thanks for §56.
