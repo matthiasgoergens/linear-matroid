@@ -1333,3 +1333,8 @@ open LinearMatroid
 #print axioms Bracket.score
 #print axioms Bracket.unique_block
 #print axioms Bracket.packet
+#print axioms PureVolume.layer
+#print axioms PureVolume.near
+#print axioms PureVolume.series
+#print axioms PureVolume.slots
+#print axioms PureVolume.volume

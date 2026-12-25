@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Hidden intervals without a stopping test](PURE_VOLUME.md).** A
+single median step after each bracket cut gives a pointwise bound
+by partition surprise plus local stopping distances, even with
+unknown unequal block sizes and arbitrary interval minors.
+
 **[Stopping at hidden blocks](BRACKET.md).** Arbitrary hereditary tests
 on interval minors now permit expected O(n + L) comparisons with a
 valid L-bit partition description. Keep the anchors and defer labels
