@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Shuffled packets and submodular greedy](PACKET_GREEDY.md)** —
+  linear expected comparisons for every matroid under independent
+  uniform sibling shuffles in any known tree. The general submodular
+  bound pays output entropy and input entropy deficit.
 * **[Adaptive threshold requests](ADAPTIVE_SOURCES.md)** — repeat
   the certificate tests on the same frozen batch, requesting the
   source of each small-group threshold. This extends bounded sharing

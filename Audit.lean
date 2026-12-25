@@ -1633,3 +1633,8 @@ open LinearMatroid
 #print axioms AdaptiveSources.commonMass
 #print axioms AdaptiveSources.gain
 #print axioms AdaptiveSources.absorb
+#print axioms PacketGreedy.closed
+#print axioms PacketGreedy.clip
+#print axioms PacketGreedy.isolate
+#print axioms PacketGreedy.split
+#print axioms PacketGreedy.telescope
