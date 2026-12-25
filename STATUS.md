@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Encoding the whole recursion](FORECAST_CODE.md).** A single
+deterministic sort pays for the mistakes in a tree of rank forecasts.
+This gives linear comparisons under the earlier power bound on just
+the visited nodes. An alternative sufficient condition uses average
+distance of a random half-sample from a basis across interval minors.
+
 **[Predicting positions among pivots](PREFIX_FORECAST.md).** An online
 rank forecast pays for sorting pivots and locating every label. Small
 independent rounding deficit and small prefix excess allow a growing

@@ -1318,3 +1318,10 @@ open LinearMatroid
 #print axioms PrefixForecast.identity
 #print axioms PrefixForecast.whole
 #print axioms PrefixForecast.slot_error
+#print axioms ForecastCode.recover
+#print axioms ForecastCode.cost
+#print axioms ForecastCode.local_bound
+#print axioms ForecastCode.comparisons
+#print axioms ForecastCode.children
+#print axioms ForecastCode.bill_children
+#print axioms ForecastCode.frontier

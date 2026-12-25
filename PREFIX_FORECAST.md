@@ -1,5 +1,9 @@
 # Predicting positions among many pivots by rank alone
 
+**[Encoding the whole recursion](FORECAST_CODE.md)** improves the
+conditional O(n log log n) bound below to deterministic O(n)
+comparisons under the same hypothesis.
+
 Choose **any** k pivot labels in an n-element matroid. Here is a
 deterministic comparison algorithm to sort them and locate every
 other label among them. The pivots need not be ordered in advance.
