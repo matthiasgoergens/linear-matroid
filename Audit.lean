@@ -1508,3 +1508,4 @@ open LinearMatroid
 #print axioms ChannelAssignment.support
 #print axioms ChannelAssignment.column
 #print axioms ChannelAssignment.overlap
+#print axioms FlushFrontier.total

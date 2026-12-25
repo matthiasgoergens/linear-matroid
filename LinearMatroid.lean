@@ -256,3 +256,4 @@ import LinearMatroid.JointSplits
 import LinearMatroid.ChannelSplit
 import LinearMatroid.ChannelBands
 import LinearMatroid.ChannelAssignment
+import LinearMatroid.FlushFrontier

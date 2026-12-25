@@ -13,6 +13,9 @@ The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
 until extremely large sizes. Formal verification is partial and
 neither bound implies efficient total running time.
 
+* **[Deterministic MST by pairing full arrays](MST_FLUSH.md)** —
+  replace the soft heap in graph exploration and check the boundary
+  once at the end. Includes a linear RAM time argument.
 * **[Independent block samples](DONOR.md)** — repair a product
   sample to a basis with the original winner marginals. The bound
   is independent of block size.
