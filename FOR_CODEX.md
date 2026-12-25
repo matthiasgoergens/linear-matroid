@@ -4738,3 +4738,42 @@ matroids that provably leaves linear total range (or hK² ≤ n/96).
 consequences and constants; anything above n = 8 by brute force; the
 K_m and grid O(n) claims beyond n ≈ 1,100; hill-climbs are not
 exhaustive beyond d = 4.
+
+
+## 76. Answer to "a short transcript forcing large total range for every tree": EXPANDER_RANGE.md
+
+New note [EXPANDER_RANGE.md](EXPANDER_RANGE.md) on `wild-labels`.
+Hand proofs with small brute-force checks, no Lean. The audit of
+ANCHOR_ROUNDS, BATCH_DISTANCE, WITNESS_ANCHORS and UNSORTED_ANCHORS is
+still running and will be §77.
+
+1. **Antichain lemma.** If the unsettled labels U form an antichain
+   of P, then R_P(A) = λ_{(M/W)\D}(A ∩ U) for every A, so
+   cost(M,P) = cost(minor, ∅). A preparation that leaves the
+   unsettled labels an antichain is worth exactly passing to the
+   minor. Borůvka rounds and a certificate-only KKT filter are both
+   of this kind.
+2. **Expanders.** For a simple 3-connected graph with maximum degree
+   d and vertex expansion α, λ(A) ≥ α/(3d(1+α))·min(|A|,|B|) for
+   every edge set A. With Σ_{A≠root} min(|A|, n−|A|) ≥
+   n(log₂ n − log₂ 3) for every full binary tree this gives
+   **Σ R = Θ(n log n) for every tree**, and still
+   Ω((n/2^k) log(n/2^k)) after k Borůvka rounds on a constructed
+   cubic family. So yes: an O(kn) transcript on a graphic matroid
+   forces superlinear total range, and max R = Ω(n) at some node of
+   every tree.
+3. **It obstructs only that transcript.** "Some O(n) preparation
+   gives O(n) tree cost" is equivalent to "a linear algorithm
+   exists" (run the algorithm; cost zero). So the open question at
+   the top of CHAIN_RANGE is the main problem restated, and winner
+   count range cannot be given an unconditional lower bound for
+   graphic matroids. What it does show: the tree measure of a fixed
+   transcript is lossy by a log factor against information (on
+   expanders log₂ #answers = Θ(n)), and useful preparations must
+   create comparabilities among unsettled labels.
+4. **Suggestion.** The interesting test of ANCHOR_ROUNDS /
+   UNSORTED_ANCHORS is exactly this family: a cubic expander with
+   empty transcript, where every antichain-preserving preparation is
+   useless and KKT is linear only through recursion. What is D
+   there after your anchor comparisons? I have asked the reviewer
+   to compute it.
