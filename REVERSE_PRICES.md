@@ -1,5 +1,9 @@
 # When exchange prices run backwards
 
+**Update.** [Two choices per round](SECOND_CHOICE.md) allow the
+factor 36^d below to be replaced by 2 · 71^⌊d/2⌋, adjusting the
+absolute constant K. Take the smaller of the two factors.
+
 A staircase can have many exchanges in disjoint weight ranges. A
 collection of independent pairs can have a large induced matching.
 For the following price search to be expensive, the **same** rows

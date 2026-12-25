@@ -922,3 +922,11 @@ row determine a reproducible order. A hard prior must pack long
 reverse runs of separated induced stars even after repeatedly
 removing all their labels. Can we locate useful pieces of those
 stars without being told the optimal basis or the marks?
+
+## Second choices and their limits
+
+SECOND_CHOICE.md improves 36 per cheaper exchange to 71 per pair
+with one extra factor two. The pivot row maximises the cost of its
+second choice. PROJECTION_TREE.md suggests why fixed-size projections
+at a common reference basis cannot make the dependence polynomial.
+Can one exploit changes of basis between rounds to escape this?

@@ -2057,3 +2057,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ReversePrices.decreasing
 #print axioms LinearMatroid.ReversePrices.packing
 #print axioms LinearMatroid.ReversePrices.unseen
+#print axioms LinearMatroid.SecondChoice.pivot
+#print axioms LinearMatroid.SecondChoice.expose
+#print axioms LinearMatroid.SecondChoice.bill
+#print axioms LinearMatroid.SecondChoice.rounds
+#print axioms LinearMatroid.SecondChoice.shelter

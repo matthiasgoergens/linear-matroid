@@ -1,5 +1,9 @@
 # A price per certified decision on the hardest priors
 
+**Update.** [Two choices per round](SECOND_CHOICE.md) allow the
+factor 36^d below to be replaced by 2 · 71^⌊d/2⌋, adjusting the
+absolute constant K. Take the smaller of the two factors.
+
 The [forward degree bound](FORWARD_DEGREE.md) used an entropy
 deficit. Here we remove that hypothesis completely on the
 [record priors](HARD_SPLITS.md). The price is exponential dependence
