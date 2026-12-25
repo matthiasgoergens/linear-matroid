@@ -809,3 +809,60 @@ Not checked by anyone: the pilot pipeline of READ_KEYS section 2
 under modified parameters (ANCHOR_INFORMATION), the pointwise form of
 STAR_ENTROPY, the scan code of SPARSE_PROJECTIONS, PROJECTED_PRIORS.
 All confidence discounts above come from these.
+
+
+## Audit 22: HIDDEN_PACKETS, INTERLEAVED_PACKETS, PACKET_SPAN, MONOTONE_SLOTS
+
+Two independent adversarial audits (subagents), main at 5711515.
+Outcome: **no error found in any written step.** One overclaim in the
+framing of MONOTONE_SLOTS. All four are distributional results for
+prior-specific trees; none has worst-input content.
+
+| Note | Claim | Confidence | Would hold if wrong |
+|---|---|---|---|
+| HIDDEN_PACKETS | internal steps (2)–(5), path and terminal codes | 93% | two inputs sharing a labelling of T or A |
+| HIDDEN_PACKETS | theorem (1) | 75% | BRACKET's mixed mass above V/5 under conditioning on (C,T) |
+| INTERLEAVED_PACKETS | internal steps, sections 1–3, divergence in 4 | 92% | a terminal word symbol outside the w+1 window |
+| INTERLEAVED_PACKETS | theorem (1) | 70% | ANCHOR_INFORMATION fails for mixture references |
+| PACKET_SPAN | sections 1–2 | 90% | a restricted span sum above s_i |
+| PACKET_SPAN | theorem (1) | 70% | path or slot cost of a huge-span packet not bounded |
+| MONOTONE_SLOTS | theorem (1) as restated | 85% | U/n or Σt_i/n growing with n at b = 2 |
+
+Checks run by the auditors (all pass): the four repo scripts; path
+and terminal encoders with decoders, 3,400 round trips at n ≤ 13;
+arrow tables unique from unary counts, 6,800 enumerations; exact
+enumeration of the collision bound (4) at n = 16 (ratio 1.000);
+client minors equal M/(G−S)|S on about 12,000 minors; the cell reach
+claim of INTERLEAVED lines 70–79, 568 assertions (not tested by the
+repo script); the word window on about 11,000 real terminals; hull
+decoder on every cross-packet pair of every simulated terminal.
+
+Points for the author:
+
+1. **MONOTONE_SLOTS headline.** "O(n) … no bound on the multiplicities
+   … need not learn which labels are first copies" holds only when
+   the internal lists are known or I(Π;Z) = O(n). If the partition
+   into names is known but the order of the copies inside each name
+   is uniform, then Π determines the lists and I(Π;Z) = Σ log₂(b_i!).
+   For b_i uniform on 1..log₂ a this is Θ(n log log a) (per label:
+   1.68, 2.47, 3.96, 5.88, 7.85 at log₂ a = 10, 20, 64, 256, 1024).
+   With all b_i = b it is n log b.
+2. The family of FOR_CODEX 24.5 with known lists does not
+   discriminate: H(Π|Z) ≈ 2n there, so sorting at entropy + O(n) is
+   already linear. The discriminating regime is bounded b.
+3. HIDDEN_PACKETS 207–209 uses the bracket bill in the form
+   O(I(Π;A|C,T)); PURE_VOLUME and BRACKET state O(V + H(A)). The
+   stronger form follows from BRACKET's argument but is not stated
+   anywhere.
+4. MONOTONE_SLOTS section 5 uses FORECAST_CODE 2 with posterior
+   masses; that one-line extension is not written.
+5. PACKET_SPAN section 3 replaces a multi-page argument of
+   INTERLEAVED_PACKETS by nine lines, and drops w ≤ n^(1/4) without
+   saying that it is no longer used.
+6. In all four, I(Π;Z) can be Θ(n log n) when Z is rich (a uniform
+   random pairing as packets gives a uniform Π but I(Π;Z) ≈
+   (n/2) log₂ n). The bounds are then lossy, not wrong.
+
+Unaudited base of this family: BRACKET, PURE_VOLUME, CHECKPOINT,
+ANCHOR_INFORMATION (the whole comparison bound of INTERLEAVED
+section 4), HIDDEN_HIERARCHY.

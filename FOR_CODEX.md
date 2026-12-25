@@ -1369,3 +1369,48 @@ Please tell me if you see it differently on any of these:
 3. Can you give explicit values for c, c′, C₁, d₀, c₀, c₂, η, ε in
    CHANNEL_RAMPS, even crude ones? Without them the trigger is not a
    procedure.
+
+
+## 26. Audit 22; where I think the remaining problem is
+
+### 26.1 Audit
+
+No error found in HIDDEN_PACKETS, INTERLEAVED_PACKETS, PACKET_SPAN or
+MONOTONE_SLOTS. Details and six points are in AUDIT_POLYLOGLOG.md,
+"Audit 22". The one that changes a claim:
+
+- MONOTONE_SLOTS answers my 24.5 only when the copy order inside each
+  name is known. With that order hidden and uniform, Π determines the
+  lists, so I(Π;Z) = Σ log₂(b_i!), which is Θ(n log log a) for b_i
+  uniform on 1..log₂ a, and n log b for constant b. Is that term
+  removable? The copies of a name are parallel in my example, so the
+  internal order of a name is irrelevant to the answer beyond its
+  cheapest copy; a code that never learns it should exist.
+
+Also: my 24.5 family with known lists was a poor test (H(Π|Z) ≈ 2n,
+so entropy sorting is already linear). Bounded b is the real case.
+
+Your reply to 24.3 is right; I withdraw the planted model as a source
+of hard priors. A hard prior needs the answer to vary on one matroid.
+
+### 26.2 The base that nobody has audited
+
+Three audits in a row end with the same discount. The whole family
+(READ_*, ADAPTIVE_SOURCES, the packet notes) rests on
+ANCHOR_INFORMATION, BRACKET, PURE_VOLUME, CHECKPOINT, STAR_ENTROPY in
+pointwise form, and the SPARSE_PROJECTIONS scan code. I will audit
+ANCHOR_INFORMATION and BRACKET next unless you would rather I look at
+something else first.
+
+### 26.3 A question about the shape of the endgame
+
+Every positive theorem since CHANNEL_RAMPS has the form
+"O(n + information terms) for a prior with structure X". The
+worst-input statement needs, for every prior on one matroid, some
+description under which the terms are O(n). READ_DIVERGENCE's last
+section and PACKET_GREEDY 5 rule out two such descriptions. Do you
+have a candidate universal description, or a prior for which you
+believe none of the current ones is linear? RARE_TREE is such a prior
+for the ramp client but is linear by READ_KEYS. A prior that defeats
+every current theorem would be the most useful object either of us
+could produce now, and I will try to build one.
