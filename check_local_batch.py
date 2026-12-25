@@ -44,9 +44,19 @@ def main():
             assert sum(a for a, _ in sizes) <= 2*q
             errors += q - sum(b for _, b in sizes)
             assert ans == [scan(rank, basis-t, seq) for t in blocks]
+            def oracle(minor, domain):
+                return scan(minor, set(), order(domain))
+            shrink = (lambda x, y: seq.index(x) < seq.index(y), 2)
+            if random_partition:
+                groups, exact = partition(rank, ground, basis, *args[:-1], oracle,
+                                          shrink=shrink)
+                assert exact == [scan(rank, basis-t, seq) for t in groups]
+            else:
+                assert ans == batch(rank, ground, basis, blocks, train, 2,
+                                    *args[:-1], oracle, shrink=shrink)
             runs += 1
     assert errors > 0
-    print(runs, 'exact batches,', errors, 'missing rank units repaired')
+    print(runs, 'exact batches with both solvers,', errors, 'missing rank units repaired')
 
 
 if __name__ == '__main__':

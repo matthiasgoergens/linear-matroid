@@ -1258,3 +1258,6 @@ open LinearMatroid
 #print axioms LinearMatroid.CrossRelease.cube
 #print axioms LinearMatroid.CrossRelease.localCube
 #print axioms LinearMatroid.CrossRelease.compression
+#print axioms LinearMatroid.SortedMinor.trim
+#print axioms LinearMatroid.SortedMinor.predict
+#print axioms LinearMatroid.SortedMinor.volume
