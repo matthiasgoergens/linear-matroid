@@ -9,6 +9,9 @@ open LinearMatroid
 #print axioms SqrtBarrier.harvest
 #print axioms SqrtBarrier.density
 #print axioms SqrtBarrier.bill
+#print axioms Ghosts.residual
+#print axioms Ghosts.round
+#print axioms Ghosts.finish
 #print axioms Rank.smaller
 #print axioms restrict_take
 #print axioms greedy_rank

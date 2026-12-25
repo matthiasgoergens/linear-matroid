@@ -1,0 +1,150 @@
+# Ghosts: do not relocate a displaced label
+
+A proposal for removing the relocation cost that keeps
+[CHANNEL_RAMPS](CHANNEL_RAMPS.md) at O(n log log n). Written against
+9546784. It has one exact lemma, checked by brute force, and an
+accounting sketch with named gaps. It is **not** a proof of a linear
+bound. Labels as in [DEVIATION_MASS.md](DEVIATION_MASS.md): "exact",
+"derived", "sketch", "gap".
+
+## 1. What goes wrong today
+
+By [DEVIATION_MASS §7](DEVIATION_MASS.md#7-the-last-factor-is-a-relocation-cost),
+following a label along its likeliest path costs O(1) comparisons per
+unit of deviation mass. The factor B = log₂(1/a) is paid only after
+a label has left that path, to find which of about 1/a sibling
+subtrees it went to. The [displaced pairs](DEVIATION_MASS.md#2-one-factor-b-is-intrinsic-to-paying-by-entropy)
+show that a client which relocates every such label pays
+Θ(n log log n) on a prior of exact cost n/2.
+
+A displaced label rarely needs its place. It needs its order relative
+to the few labels it can exchange with.
+
+## 2. The ghost lemma
+
+(Exact. Standard composability and two-sided filtering, as in
+[SAMPLE_CUT](SAMPLE_CUT.md). Stated here for an arbitrary set.)
+
+Let N be a matroid on X with a strict order and minimum basis G. Let
+Γ ⊆ X be any set, the **ghosts**, and call X − Γ the natives. Put
+
+    G₁ = G(N ∖ Γ),        G₂ = G(N / Γ),        K = G₁ − G₂.
+
+Then
+
+1. G₂ ⊆ G − Γ ⊆ G₁.
+2. |K| = λ(Γ) = r(Γ) + r(X − Γ) − r(X) ≤ |Γ|.
+3. G = G₂ ∪ G(R) for the **residual** R = (N / G₂) | (Γ ∪ K), an
+   ordinary minor on at most 2|Γ| labels, under the true order.
+4. G = G(N | (G₁ ∪ Γ)), and G₂ = G((N / Γ) | G₁).
+
+So once the natives are solved without the ghosts, every native
+outside K is decided, and the ghosts are decided by an instance on
+the ghosts and at most as many natives. Nothing has to be known about
+where a ghost lies among the other natives.
+
+Item 4 says K can be read off from G₁ alone. It needs the order of
+G₁ only where the contraction by Γ makes it matter.
+
+## 3. The scheme
+
+(Sketch.) Work in an interval node v with its conditional prior.
+
+* **Homers.** A label is a homer at v if some descendant w of v holds
+  it with probability at least 1 − ε. Take w deepest. Test membership
+  in w by two comparisons with its boundaries. A label that passes
+  moves to w. A label that fails becomes a ghost of v. It is known to
+  lie in v, outside w, on a known side.
+* **Balanced labels.** The others have minority probability above ε
+  at the split of v itself. Ask them for their branch as now.
+* **Natives first.** Delete the ghosts of v. The natives of v are all
+  located below v, so N ∖ Γ splits into the interval minors of the
+  ghost-free order and the client continues in them.
+* **Residual.** With G₁ returned, form K and the residual R of the
+  lemma. Solve R as a new instance under its posterior.
+
+In R the natives K are few and already ordered among themselves. A
+ghost that was one of k equally likely siblings away is now one of at
+most |K| + 1 gaps away, and only relative to labels it can exchange
+with.
+
+## 4. Accounting
+
+(Sketch.)
+
+* A label is tested once per jump and a jump fails with probability
+  at most ε, so it makes O(1/ε) tests before it fails or finishes.
+* A label becomes a ghost **at most once per instance**. The residual
+  at v decides it for good, because interval minors compose.
+* The residuals of one instance have total size at most twice its
+  number of ghosts.
+* If at least a fraction κ of the labels of every instance finish
+  without becoming ghosts, the per-label cost t satisfies
+  t ≤ c + (1 − κ) t′ with t′ the cost in the residuals, hence
+  κ t ≤ c when the same bound holds there.
+
+The third and fourth points are in [Lean](LinearMatroid/Ghosts.lean)
+as arithmetic. The lemma was checked on 800 random binary matroids
+with up to nine labels, every ghost set, 111,344 cases, by
+[check_ghost.py](check_ghost.py).
+
+**Displaced pairs.** One jump to the home leaf with ε = 1/2. A pair
+with both labels home is compared there. A native whose partner left
+wins among the natives. A ghost whose partner is a native has that
+partner as its whole circuit in G₁, and one comparison decides both.
+Two ghost partners form a residual of two parallel labels. Total
+2n + n/2 comparisons and no errors, against n log₂ L/2 bits for the
+relocating client.
+
+## 5. Why this could remove a logarithm and not just move it
+
+(Sketch.) The factor B in the local theorem is log₂(2/θ) for the
+entropy density θ of the split. It is large only when the split is
+nearly known. In a residual the natives carry no entropy and the
+ghosts carry order information relative to K at constant density. If
+that density is bounded below, CHANNEL_RAMPS applies there with
+B = O(1) and charges O(g + u), with no logarithm.
+
+So the intended division of labour is: nearly known splits are never
+asked, only tested, and the labels that fail the test are compressed
+into instances where splits are balanced.
+
+## 6. Gaps
+
+1. **Fraction that finishes.** (Gap, the main one.) Point four needs
+   the expected deviation mass followed per label to be bounded, so
+   that a constant fraction of labels never fail. With homogeneous
+   minority probabilities this follows from T ≈ V B and the local
+   theorem, V ≤ O(g + u). In general it needs a local theorem stated
+   in deviation mass, as in DEVIATION_MASS §4. Without it the
+   recursion does not close.
+2. **Density in the residual.** (Gap.) A ghost can have a likeliest
+   gap among K again. Then it is a homer of R and may fail again
+   there. Each failure moves it to a smaller instance, but I have no
+   bound on the number of rounds other than through gap 1.
+3. **Finding K.** (Gap.) Item 4 of the lemma needs greedy on G₁ in
+   N / Γ. The client knows the order of G₁ only between its terminal
+   cells. The comparisons needed inside cells have to be charged.
+4. **Targets at different depths.** (Gap.) Homers of one node have
+   different targets. The natives must still form interval minors.
+   Treating a homer as sitting at its target and running the node
+   order parent before child should work, but is not written.
+5. **Approximate natives.** (Sketch.) The client returns a prediction
+   of G₁. A changed ground set of the instance in item 4 moves its
+   answer by at most one exchange per changed label, so errors add.
+   This needs the [one-fixing](SCORE_WINDOWS.md#a-sharper-consequence-for-arbitrary-matroids)
+   argument for insertions.
+6. **Correlated balanced labels.** (Outside this note.) Packets with
+   fair marginals and small joint entropy still have large B in the
+   local theorem. That logarithm comes from the choice of one
+   spectral scale and is not a relocation cost.
+7. **Leaves and block sorting.** See
+   [DEVIATION_MASS §6](DEVIATION_MASS.md#6-the-two-sorting-terms-are-not-a-floor).
+   Tests would have to be lazy across the nested scales, or a label
+   that never deviates pays two comparisons at each of log* n depths.
+
+## Verification scope
+
+The lemma of section 2 is checked by exhaustive enumeration on small
+binary matroids, not proved formally. [Lean](LinearMatroid/Ghosts.lean)
+checks two inequalities of section 4. Sections 3 to 5 are sketches.

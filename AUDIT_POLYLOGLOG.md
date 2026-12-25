@@ -157,3 +157,49 @@ separation step of CHANNEL_BANDS, both superseded by the assignment
 rows. The continuous Gaussian channel was not simulated. The time
 tests used discrete observations. Measurability of the tie-broken
 minimiser in degenerate cases.
+
+## Fifth audit: the O(n log log n) bound (9546784)
+
+An independent reader went through CHANNEL_SPECTRAL §§1–2 and
+CHANNEL_RAMPS §§1–5, taking the earlier audited links as given.
+No error found. Stated confidence about 88% that the local theorem
+(g ≤ cT/B gives u labels with E u ≥ Ω(T/B), at most δ E u/2 errors
+and O(u log 2z) comparisons) is correct as written. The remaining
+doubt was placed in the inherited Hessian mass bounds and score
+windows, not in the new steps.
+
+Gaps that need words.
+
+1. CHANNEL_RAMPS line 33 cites CHANNEL_SPECTRAL §1 for the ramp
+   inequality, which is in its §2. Display (1) is a rerun of §1
+   with new clipping limits, not a quotation.
+2. CHANNEL_SPECTRAL lines 63–64. Say that tr f(C) ≤ 0 with
+   |tr f(C)| ≤ ln(H/l) tr C, so only the end term on [h, h+v]
+   survives, bounded through V(h) ≤ 4W.
+3. CHANNEL_RAMPS lines 105–107. Distance order must be by the
+   least distance from the centre to the d-ball. The cap counts
+   centres within 1/4 + d ≤ 1/2.
+4. Line 73. The bound on θ⁵z⁵ depends only on c₁ and C₁, not on η
+   or d₀. This is what makes the order d₀, η, c₀ non-circular.
+5. Section 4. The contradiction uses the first two markings on
+   (i,j) only and the third on both (i,j) and (l,j), including l
+   not active at j.
+6. Line 61. For z = 1 minimality needs e_ij ≤ 4^j separately.
+7. The letters c and b are each used for two things.
+
+Checks run. Ramp identities and all four parts of display (2) on
+200,000 scalar cases and 3,000 posterior pairs from the Gaussian
+channel. The whole construction of sections 2 to 4 on 4,000 channel
+pairs, 1.84 million label pairs, 1,310 losing, each with a marked
+endpoint at the larger scale. A Monte Carlo test of the drift step.
+The existing check_channel_ramps.py runs clean but does not use the
+Gaussian channel, display (1), blocks, padding or the Hessian
+charges, and 91% of its close pairs are exceptional, so it says
+nothing about budgets. A checker should keep scales j ≥ −20. Below
+that, rounding in the eigendecomposition of a singular covariance
+produces spurious failures.
+
+Not checked in this pass. Lean files, HEAT_WINDOWS, the Hessian
+bounds taken from CHANNEL_BANDS and CHANNEL_SPLIT, STOPPED_PATHS
+budgets, CHANNEL_BALLS, CHANNEL_SPECTRAL §§3–6, and display (1) end
+to end with asymptotic constants.

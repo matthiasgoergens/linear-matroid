@@ -1,4 +1,5 @@
 import LinearMatroid.SqrtBarrier
+import LinearMatroid.Ghosts
 import LinearMatroid.Cover
 import LinearMatroid.Reduction
 import LinearMatroid.Barrier
