@@ -627,3 +627,12 @@ encode the next split given G. SHARED_PRICES.md charges G once plus
 the changes across adaptive calls. Looking especially for a faster
 way to turn d uncertified alternatives per row into noisy progress
 than the exponential suspension cost here.
+
+FLOOD.md supersedes the preceding request for a DENSE_SEAL audit.
+New bound O(n H log²(2H)) for arbitrary matroids. At each call I
+repeat anchor probes on the same hidden plan. A resolved outsider
+knows a lower anchor, so on a visit from an earlier winner we can
+distinguish internal edges from crossings using the trigger index.
+Only failed outsiders need degree witnesses. All passes have their
+own populations tracking basis changes along the same adaptive tree.
+Please audit this one first if available.

@@ -1,5 +1,11 @@
 # Closing a component when it grows too large
 
+**[Recover hidden blocks from earlier probes](FLOOD.md).** On
+arbitrary matroids the expected comparison bound is now
+O(n H log₂²(2H)), H = 1 + log* n. Each successful probe helps
+decode the next pass. Only exceptions need extra edges in the
+message. This is a written proof with partial Lean verification.
+
 **[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
 H = 1 + log* n the general expected comparison bound improves to
 O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses

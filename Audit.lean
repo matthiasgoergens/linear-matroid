@@ -1898,3 +1898,9 @@ open LinearMatroid
 #print axioms LinearMatroid.DenseSeal.extras
 #print axioms LinearMatroid.DenseSeal.volume
 #print axioms LinearMatroid.DenseSeal.finalBudget
+#print axioms LinearMatroid.Flood.unionSafe
+#print axioms LinearMatroid.Flood.unionHit
+#print axioms LinearMatroid.Flood.decode
+#print axioms LinearMatroid.Flood.passBound
+#print axioms LinearMatroid.Flood.lastPass
+#print axioms LinearMatroid.Flood.finish

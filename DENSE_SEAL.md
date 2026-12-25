@@ -1,5 +1,11 @@
 # Nominate or describe a smaller forest
 
+**[Recover hidden blocks from earlier probes](FLOOD.md).** On
+arbitrary matroids the expected comparison bound is now
+O(n H log₂²(2H)), H = 1 + log* n. Each successful probe helps
+decode the next pass. Only exceptions need extra edges in the
+message. This is a written proof with partial Lean verification.
+
 **Theorem (written proof).** Put H = 1 + log* n using binary
 logarithms. Every matroid admits exact minimum basis optimisation
 on every input order in expected
