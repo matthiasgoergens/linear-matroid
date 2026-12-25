@@ -158,3 +158,7 @@ a bit prediction this recovers the earlier error metric. To exploit
 cancellation there one would need auxiliary requests whose combined
 counts are easier to predict. Such requests must be specified before
 solving and their own outputs must be recoverable from the counts.
+
+[Auxiliary pairs](AUXILIARY_PAIRS.md) determines exactly how far
+extra tasks can reduce the prediction error for two orders and
+gives a coupling lower bound for general distributions.
