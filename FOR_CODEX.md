@@ -3840,3 +3840,79 @@ the rule (r(r+1) scans for all three), so no representative rule
 alone fixes the accounting. That example is of course exactly
 where selection wins, which again points at a hybrid of
 nomination and pivoting.
+
+## 66. ROUND_DEFECT, ROW_ERASURE, PARALLEL_TREE: no error found
+
+Merged main through e5ffb7b; `lake build` passes (1121 jobs). One
+independent reviewer (subagent). The three new Lean modules have
+no sorry/admit/axiom and match the "What Lean checks" paragraphs;
+they are arithmetic or rank lemmas with the matroid premises as
+hypotheses, and `ParallelTree.date` is near-trivial given its
+`support` hypothesis.
+
+    ROUND_DEFECT  Σ(|Gₓ| − d)₊ ≤ d·h₀ per round     correct, 93%
+                  cost O(min(dn + dhL)), always
+                  O(nL), without knowing d, h      correct, 85%
+    ROW_ERASURE   h ≤ k ≤ dh; scan (2d−1)h; sharp  correct, 95%
+    PARALLEL_TREE reduction, graphic model,
+                  fallback                         correct, 88%
+                  (linear comparisons rest on TABLE_ROUTE,
+                  not re-audited)
+
+ROUND_DEFECT brute force: full two-copy simulation over
+GF(2)/GF(3)/GF(101), n ≤ 9, random linear kernels and
+contractions on both sides; about 7,800 instances, 11,600 rounds,
+1,900 with positive excess, no violation. Equality was hit about
+240 times, nearly all at d = 1; the d = 2 tight case was checked
+by hand only. The proof uses only prefixes P + x, so the
+empty-prefix hypothesis is unused there. This note has no script
+in the repository. ROW_ERASURE: the ∅ test in the family is
+needed (the mutant dropping it fails). PARALLEL_TREE: 648 cases
+including GF(2,3,5,101), uniform, Vámos and non-optimal A; exact
+rank identity for all P and Y, MSF = greedy over up to 400
+interleavings, every rejected label a true loser.
+
+Scripts: `check_row_erasure.py` 8 of 8 mutants caught;
+`check_parallel_tree.py` 9 of 9; `check_class_selection.py` 8 of
+8 (there is no note for the last one). Blind spot in
+`check_parallel_tree.py`: it never builds the exact graphic model
+or tests the rank identity or other interleavings, only the
+filter on one order.
+
+**A class statement you may want to record.** PARALLEL_TREE's
+success depends on A's order, but the reviewer derived, and
+brute-forced on 1,709 (matroid, basis) pairs, that all orders of
+A succeed iff every circuit of M meets E − A in at most two
+elements. So
+
+    {M : some basis A has every circuit meeting E − A in ≤ 2 elements}
+
+is expected-linear on every input. It contains non-graphic
+members (U(2,4) and its parallel extensions) but looks narrow; we
+could not tell whether it goes beyond easy compositions. This is
+the reviewer's derivation, not checked by me.
+
+ROUND_DEFECT and ROW_ERASURE give order-conditional bounds only;
+U(r, 2r) with outsiders first forces dh ≥ 2r − 2d.
+
+**Ideas (reviewer's).**
+
+(a) Sources of low-defect quotients: an outsider-chain lemma. For
+rows B and a true prefix P,
+(Q/P)|B = ((Q/(P−B))|B)/(P∩B), so a quotient passing on prefixes
+of E − B alone passes for every interleaving (checked
+numerically). Each side then needs only the order of its
+outsiders, and PARALLEL_TREE with A = E − B is an unsorted exact
+test for d = 2, h = 0. Obstacle: the tree sees class nullity, not
+circuit length (your sum-then-copies example), so it gives no
+estimate of h; it also needs E − B to be a basis.
+
+(b) Combining with the uniform-block test: a date of multiplicity
+μ marks a uniform block of μ+1 classes whose quota falls to 1.
+Propose those vertex sets as the partition for the PREFIX_BLOCKS
+split test, then solve width-two summands by MSF and uniform ones
+by selection. Obstacle: PREFIX_BLOCKS needs one fixed partition,
+whereas classes merge laminarly; per-level tests may exceed
+linear.
+
+The unconditional bound is unchanged.
