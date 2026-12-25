@@ -420,3 +420,9 @@ import LinearMatroid.CircuitForest
 import LinearMatroid.TreePrices
 import LinearMatroid.TreeSpans
 import LinearMatroid.PrefixCovers
+import LinearMatroid.PrefixUnions
+import LinearMatroid.RangeRelease
+import LinearMatroid.Uncross
+import LinearMatroid.RankSlack
+import LinearMatroid.LocalTimes
+import LinearMatroid.TreePeel

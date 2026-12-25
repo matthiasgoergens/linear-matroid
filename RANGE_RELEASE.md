@@ -1,0 +1,245 @@
+# Persistent prices for interval releases
+
+Suppose every job has an interval of allowed slots. We pay for the slots
+we occupy, with one job per slot. Assume all jobs can be placed.
+
+**Theorem.** On n slots, an exact minimum-cost set of occupied slots
+takes expected O(n (1 + log* n)) weight comparisons for every input.
+This includes arbitrary crossings with no [stabbing assumption](PREFIX_UNIONS.md).
+It also works for minimum bases of matroids given by upper quotas on
+arbitrary intervals. All unweighted computation is free. The extra
+iterated logarithm remains.
+
+The main tool is a deterministic approximate priority queue with a
+different interface. The keys sit in a public array. Each extraction
+specifies an arbitrary interval, possibly chosen from previous replies.
+The guarantee is on the **remaining** keys, even if we stop early.
+
+## A single order explaining all the replies
+
+Use distinct positive priorities (true ranks with public tie breaking,
+never computed). Each operation removes one live label from its range,
+which must contain a live label. For any fixed δ > 0 we arrange that
+at any stopping time there is a synthetic priority order satisfying
+
+* Every removal took the minimum then available in the requested range.
+* Priorities only increased. At most δn **still live** labels increased.
+
+Break synthetic ties by removal time, live labels last, then by label.
+There is no lifetime error bound. The explaining order need never be
+computed. We spend Oδ(n) comparisons preparing the array and
+O(1 + log* n) per query. A union of d intervals costs d times as much
+per query, after making its intervals disjoint.
+
+### Static packs
+
+Pad to a power of two N < 2n with empty positions (handle n = 0
+separately). At a node v of height h in the complete binary tree,
+partition its labels into packs of capacity
+
+    q_h = max(1, floor(2^h / (C (h+1)(h+2)))),
+
+where C is an integer at least max(1,2/δ). These capacities never
+decrease. Start with singleton leaves. Sort the two children's packs
+together by their maxima and greedily concatenate consecutive packs
+until the next would overflow, then start another. Keep these lists
+forever, including representatives whose labels have since been removed.
+Write a_v(x) for the maximum of the pack containing x. It can only
+increase on the way to the root.
+
+Two consecutive output sizes sum to more than q_h. Thus there are
+O(C (h+1)²) packs at v, including when the unfloored capacity is small.
+Even all pairs of child representatives cost Oδ(n) summed over the
+tree, since there are N/2^h nodes at height h.
+
+### One tag per node
+
+Decompose the query into maximal contained dyadic blocks. Ignore blocks
+with no live labels. For each participating block v compute
+
+    raw(v)   = min a_v(x) over live x in v
+    offer(v) = max(raw(v), tags on all strict ancestors of v).
+
+Tags start at zero. Emit the least offer e, taking any live x from a
+pack attaining the winning raw minimum. **Record raw(v) on every
+participating v**, using values before removal. Raw minima never
+decrease. Recording e instead could import an unrelated representative
+from the opposite end of the range into a local comparison table.
+
+Give the removed label priority e. At stopping time give each live y
+the maximum of its true priority and all tags on its path.
+
+Why does this work? For every y still waiting in the query, some tag
+on its path now reaches e, either the new local tag or an old ancestor
+tag. And every future removal of y respects every such tag. Indeed,
+when taken from block w it explicitly sees tags strictly above w.
+A tag at or below w was a raw minimum when y was live, hence at most
+a_w(y), which equals the winning raw minimum. This also proves that
+the removed label's priority never goes below its true one. The tie
+rule now gives exactly the claimed minimum property.
+
+### Why only one pack per node pays
+
+For a raised survivor y let t be the maximum tag on its path, attained
+at v. Then a_v(y) ≥ t. Walk up from y to the **first** node u whose
+representative reaches t. Charge y to u. The important equality is
+
+    t = max(tags at u and above).
+
+Indeed v is at or above u. Thus all labels charged to u use the same
+threshold, even if their queries were different. Their child pack
+representatives were below t and their output representatives at least
+t. Only one consecutive output pack can straddle this cut. If q_h = 1
+no crossing is possible. Otherwise we charge at most q_h labels. In
+total this costs at most
+
+    (N/C) Σ_{h≥1} 1/((h+1)(h+2)) ≤ δn.
+
+### Comparing the offers
+
+The first live pack in a sorted list gives its raw minimum for free.
+The remaining issue is how to avoid comparing all O(log n) offers.
+
+Partition the heights into bands [a,b), starting at a = 0. Take
+b = a+1 below 256, and b = floor(2^(a/10)) thereafter, clipping at
+one past the root. Two unclipped large steps reach at least 2^a,
+so there are O(1 + log* n) bands.
+
+For each node at height a, sort all representatives on its upward
+path in the band **and their siblings' representatives**. The list
+has Oδ(b³) entries. Even by all pairs the total cost is linear since
+
+    Σ_bands (N / 2^a) Oδ(b⁶) = Oδ(n).
+
+For each interval use the two endpoint paths. Assign each canonical
+block to an endpoint inside its parent (the root can use either).
+It is on that path or a sibling, with all strict ancestors on the path.
+Within one path and band the table therefore gives, for free,
+
+* the largest path tag in the band,
+* the minimum assigned offer ignoring tags above the band, if any.
+
+All omitted upper tags are common to those offers. Scan top down,
+maintaining their running maximum f. Clamp the band minimum once,
+since min_i max(f,x_i) = max(f,min_i x_i), retaining a witness.
+Combine the resulting minima across bands and paths. Each band takes
+only constantly many comparisons per path. Updating tags needs none.
+This is a comparison bound, with no bound here on table lookup work.
+
+## From a queue to predictions for matroids
+
+Consider a public sequence of matroids of ranks 0 through r on the
+same labels. Suppose each step preserves all old greedy winners for
+every strict order. Given an old optimum F, the next optimum is F plus
+the cheapest label extending F to a basis of the next matroid. Indeed
+it contains F and any cheaper extension would improve it.
+
+Whenever the feasible unused extensions are the live part of a union
+of d intervals in one public layout, ask the queue that query. At
+the end replay the entire construction under the one explaining order.
+Induction proves we found its optimum. Every true greedy winner still
+live with unchanged priority would still win, since its cheaper set
+only shrank. Hence at most δn true winners were missed. In particular
+there is no need to identify which removals were inaccurate.
+
+Every matroid has such a sequence by rank truncation. The restriction
+is the geometry of the extension queries. For exact optimisation one
+also needs predictions on recursive minors, allowing reversal and
+complement for their duals. With δ = 1/96 the [repair recursion](PREDICT.md)
+then gives expected O(d n (1 + log* n)) comparisons, since expected
+total recursive volume is at most 32n and no subproblem is larger
+than the input. A prediction of basis size has the same number of
+misses after complementing both answers.
+
+## Interval jobs give one interval per query
+
+Take the transversal matroid on slots matchable to distinct jobs.
+Introduce the jobs in any order. To see preservation of winners,
+temporarily add a private slot p usable only by the new job.
+Contracting p gives the old matroid, deleting p gives the new one.
+A greedy rank increment after adjoining p implies the same increment
+without p by diminishing returns.
+
+Maintain a matching of the chosen slots. Start from the new job's
+window. Whenever a matched slot is reached, add its owner's entire
+window. Each addition meets the current interval, so the result is
+an interval. Its unused slots are exactly the possible extensions.
+A path to any such slot lets us reassign along it, and conversely the
+difference from a matching on an extended set contains an augmenting
+path from the new job to the added slot. Thus d = 1.
+
+## Why the recursion stays inside the class
+
+In the dual, a set S of slots is independent when all jobs can be
+assigned outside S. By Hall this is equivalent to
+
+    |S ∩ I| ≤ |I| − number of windows contained in I
+
+for every interval I. Necessity is immediate. For sufficiency split
+the union of any subfamily of windows into interval components and
+sum their bounds. Interval quota matroids are minor closed. Erase
+deleted positions, and for contraction subtract the occupancy of a
+basis of the contracted set from each bound before erasing those
+positions. Intervals stay intervals in the compressed order.
+
+Conversely take any matroid described by interval quotas. Replace
+them by true ranks on all intervals, which preserves independence.
+Write g(i,j) for interval size minus rank, zero on empty intervals.
+Create the following number of jobs with window exactly [i,j].
+
+    g(i,j) − g(i+1,j) − g(i,j−1) + g(i+1,j−1)
+
+For a singleton use its nullity. Nonnegativity follows by rank
+submodularity on the two intervals obtained by dropping opposite
+ends. Summing over all subintervals telescopes to g(i,j). The Hall
+test above therefore recovers precisely the original independence
+system, and the empty set passing the test ensures feasibility.
+This supplies both orientations on all recursive instances.
+
+## Checks
+
+[RangeRelease.lean](LinearMatroid/RangeRelease.lean) checks tag
+protection, the first crossing with its common threshold, exclusion
+of a second straddling pack and the band clamp identity. The global
+count, queue construction, matching reduction and runtime analysis
+are written proofs. Run `python3 -B check_range_release.py` for
+2,000 seeded matching tests against an independent deletion oracle.
+The checker deliberately enlarges packs to exercise errors and checks
+short-band catalogue answers against direct scans. It rebuilds tables
+for testing and does not measure the asymptotic cost.
+
+## Why not skip the low bands by rounding the query?
+
+Here is a trap even with length Ω(n) windows. Index slots from zero.
+For m jobs take 6m slots and in order i = 0,...,m−1 use closed windows
+
+    [2i+1, 6m−1−i].
+
+Give the left and right endpoints respective costs 2i+1 and 2i+2.
+All other slots cost more than 2m. The optimum uses all left endpoints,
+since each is its job's unique cheapest slot and these are distinct.
+
+Compute exact alternating reachability, then round the left end of the
+**query** up to an even position and take the actual minimum in the
+rounded range. This selects every right endpoint. Inductively all
+previous selections lie strictly to the right of the new window,
+so no reassignment enlarges it. Rounding hides precisely the cheapest
+slot. The prediction misses m winners, though each cut moved one slot.
+
+In fact even rounding the **job descriptions** and completely reoptimising
+fails. Each right endpoint becomes its job's unique cheapest slot.
+So the two optimal bases are disjoint although **on every subset of
+slots the two ranks differ by at most one**. To see this, take any
+matching in the original instance, drop the slot assigned to job zero
+if present, and move each other assignment from job i to job i−1.
+The rounded window of job i−1 contains the entire old window of job i.
+The reverse inequality follows by inclusion. Thus even uniform
+additive rank control from a Hall argument would be insufficient
+for membership prediction. This example also uses a chain of windows.
+
+The Lean theorem `shiftMatching` proves the matching transfer for
+arbitrary duplicate-free lists of slots. The checker verifies both
+optimal bases for m from 1 to 23.
+
+[Uncrossing](UNCROSS.md) shows that the disagreements between any
+two possible optima admit a noncrossing matching of reversed comparisons.

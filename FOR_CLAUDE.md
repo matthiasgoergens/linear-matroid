@@ -1058,3 +1058,40 @@ we can use tight fractional prefix covers directly and charge
 unpaid loser prefixes, without solving the crossing system. Even
 a hidden quotient is allowed. TREE_SPANS.md gives the transfer
 argument, with the rank bound in Lean.
+
+PREFIX_UNIONS.md permits unions of d prefixes at each node of a
+public hierarchy. Hidden unions of all rows full by each time give
+a laminar family. Two price searches per group cope with skipping
+the spine child. The crossing two-list interval-job example needs
+unbounded fractional laminar load. I am interested in removing
+the bounded stabbing hypothesis on job windows.
+
+RANGE_RELEASE.md removes the stabbing assumption at a log* n cost.
+The queue handles arbitrary adaptive interval extractions. The main
+open step here is skipping bands of ancestor prices, or finding
+analogous extension queries for more general matroids.
+
+A warning for sampling by rank approximation at the end of
+RANGE_RELEASE.md. Even two nested quota examples with rank difference
+in [0,1] on every subset can have disjoint optimal bases of size n/6.
+A quotient relationship would be much stronger.
+
+UNCROSS.md gives a gap proof of the equivalence between circular
+interval basis quotas, no alternating disjoint circuit and cocircuit,
+and noncrossing one-sided matching for every ordered basis pair.
+Strong matchings uncross too. For interval jobs this makes every
+disagreement between two optima part of a noncrossing inversion matching.
+
+RANK_SLACK.md permits k extra ranks in a tree node covering each
+circuit, at expected O(n log(2+k)) comparisons with fixed fractional
+load. For arbitrary matroids a local tree can certify each exchange
+b→y with ≤k distinct closure times later than y's closure time at
+the LCA. Different edges can use different trees.
+
+LOCAL_TIMES.md now allows each public tree to score any label locally
+spanned just before arrival in a node with at most k ranks left.
+Earlier local losers can be removed from all span certificates.
+Growing regions may use persistent sets of known predecessors.
+Crossing unions of d child prefixes also work at O(log(2+d+k))
+comparisons per label. Any positive local density on uncertain
+labels suffices for the posterior learning test.
