@@ -240,3 +240,26 @@ For i ≠ j, the edges of graph j reversed by πᵢ must contain a
 matching of size at least αn/2 by the cover argument. All those
 edges are absent in graph i. Thus this also proves the preceding
 undirected packing requirement with directional differences.
+
+**The entire array can share any cheap transcript.** Fix any
+experiment T with O(n) expected comparisons, including its coins.
+In the last proof replace conditioning on Y by conditioning on
+(Y,T). The new mean log likelihood ratio is
+
+    (ln 2) (d + I(Z ; T | Y)) ≤ (ln 2) (d + I(G ; T)) = o(n)
+
+by the hard sequence property. Keep the **same product ν** and
+the same event D. All constants in the array argument survive,
+and now a positive fraction of (Y,T) admit the array. In
+particular πᵢ cannot reverse any edge of graph j whose endpoints
+were compared, even transitively, since row j respects that edge.
+
+One can even take a growing number of equal-size order intervals
+on A and force all the reversed matchings to lie **within**
+intervals. Reveal the ordered partition by repeated median selection.
+For each fixed interval count this is linear, hence the information
+is sublinear. Choose the count tending to infinity sufficiently
+slowly by diagonalisation, keeping the information sublinear.
+Every row shares the partition, so no edge across intervals can
+reverse. This argument offers no prescribed growth rate and does
+not let the experiment see Y in advance.
