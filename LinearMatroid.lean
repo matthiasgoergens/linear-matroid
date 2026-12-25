@@ -210,3 +210,4 @@ import LinearMatroid.PathWitness
 import LinearMatroid.BatchSelection
 import LinearMatroid.LabelSquare
 import LinearMatroid.TableRoute
+import LinearMatroid.PairEnergy

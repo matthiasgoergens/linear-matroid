@@ -1237,3 +1237,11 @@ open LinearMatroid
 #print axioms LinearMatroid.TableRoute.lift
 #print axioms LinearMatroid.TableRoute.cross
 #print axioms LinearMatroid.TableRoute.budget
+#print axioms LinearMatroid.PairEnergy.spectral
+#print axioms LinearMatroid.PairEnergy.extend
+#print axioms LinearMatroid.PairEnergy.derivative
+#print axioms LinearMatroid.PairEnergy.absorb
+#print axioms LinearMatroid.PairEnergy.mixed
+#print axioms LinearMatroid.PairEnergy.combine
+#print axioms LinearMatroid.PairEnergy.diffuse
+#print axioms LinearMatroid.PairEnergy.overlap
