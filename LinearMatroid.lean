@@ -282,3 +282,4 @@ import LinearMatroid.SharedQuota
 import LinearMatroid.BucketGraph
 import LinearMatroid.RepairFrontier
 import LinearMatroid.CellSpan
+import LinearMatroid.ExchangeBoundary

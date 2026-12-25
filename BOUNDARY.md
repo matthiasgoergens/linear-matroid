@@ -1,5 +1,8 @@
 # Live elements across a matroid cut
 
+[Exchange boundaries](EXCHANGE_BOUNDARY.md) give an order-sensitive
+variant based on the improving graph at a reference basis.
+
 **[Unordered batch insertion](CIRCUIT_BIRTH.md).** Given the optimum
 on U, one summary answers all keep, contract and delete choices on C.
 Its expected comparison cost is linear when components on C stay

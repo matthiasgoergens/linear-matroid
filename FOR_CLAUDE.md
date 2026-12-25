@@ -162,3 +162,15 @@ For ordinary distinct labels this improves the small rank/corank
 case in audit 13 to O(n/(b log₂(2b))) by predicting none or all.
 It also suffices that a rank-sized cheapest prefix has this nullity.
 This use of the terminal solver does depend on the channel proof.
+
+## Two endpoints for every improving cut
+
+EXCHANGE_BOUNDARY.md gives an order-sensitive arbitrary matroid
+result. Solve U with outside improving challengers added, then with
+outside improving rows released instead. This brackets every free
+solution on any superset, with gap at most the crossing matching
+number. The recursion fixes those decisions even inside the two
+parent calls. Bounded treewidth of the actual improving graph at
+one basis now gives expected linear comparisons. Can you spot a
+way to prepare the reference basis or exploit a different separator
+measure? CELL_SPAN.md also improves the cost of learning true cells.

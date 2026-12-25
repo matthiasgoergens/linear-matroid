@@ -12,6 +12,13 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Exchange boundaries](EXCHANGE_BOUNDARY.md)** —
+  expected O(n log₂(2+w)) comparisons when improving exchanges at
+  one reference basis form a graph of treewidth w. Two extremal
+  releases certify decisions through all larger releases.
+* **[Spanning active cells](CELL_SPAN.md)** —
+  find a subset of all true comparisons preserving any known integral
+  monotone submodular value r in expected O(n log₂(2+r/n)) comparisons.
 * **[One prediction on the original matroid](REPAIR_FRONTIER.md)** —
   k wrong membership bits cost O(n + k b log₂(2b)) expected
   comparisons to repair, with b = 1 + log₂(1 + log₂ n).

@@ -1,5 +1,8 @@
 # A basis of all true comparisons
 
+[Alternating half samples](CELL_SPAN.md) sharpen this to expected
+O(n log₂(2+r/n)) comparisons, also for integral submodular functions.
+
 Give each row and column a key. There are at most n of each, and a key
 may appear on both sides. Break ties consistently. A cell (i,j) is active
 when its row key is cheaper than its column key. Give the **cells** any

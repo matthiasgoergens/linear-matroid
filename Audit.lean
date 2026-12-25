@@ -1592,3 +1592,7 @@ open LinearMatroid
 #print axioms CellSpan.budget
 #print axioms CellSpan.extend
 #print axioms CellSpan.assemble
+#print axioms ExchangeBoundary.stable
+#print axioms ExchangeBoundary.bracket
+#print axioms ExchangeBoundary.gap
+#print axioms ExchangeBoundary.volume
