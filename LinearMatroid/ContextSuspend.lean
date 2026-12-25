@@ -114,5 +114,34 @@ theorem progress (h w : Nat → Nat) (d z g : Nat) (start : h 0 = 0)
     omega)
   omega
 
+/-- Maximising |S| - 97 price(S) bounds *every* residual set,
+including ones depending on the future comparison outcomes. -/
+theorem residual (s union extra b price joint : Nat)
+    (opt : union + 97*b ≤ s + 97*joint)
+    (disjoint : union = s + extra)
+    (subadd : joint ≤ b + price) : extra ≤ 97*price := by omega
+
+/-- The initial suspension and the best nominee wave give a common
+score z. The starting price b can itself be paid out of that score. -/
+theorem priced (h w : Nat → Nat) (s b d z g : Nat)
+    (opt : 97*b ≤ s) (loss : s ≤ 96*b + z) (start : h 0 = b)
+    (step : ∀ i, i < d → h (i+1) ≤ h i + w i)
+    (nom : ∀ i, i < d → w i ≤ 96*h i + z)
+    (covered : g + b ≤ s + h d) :
+    g ≤ 97*z + 2*(97^d*z) := by
+  have bound (i : Nat) (le : i ≤ d) :
+      96*h i + z ≤ 97^i*(97*z) := by
+    induction i with
+    | zero => simp only [start, Nat.pow_zero, Nat.one_mul]; omega
+    | succ i ih =>
+      have := step i le
+      have := nom i le
+      specialize ih (by omega)
+      rw [Nat.pow_succ,Nat.mul_comm (97^i),Nat.mul_assoc]
+      omega
+  have a := bound d (Nat.le_refl _)
+  rw [← Nat.mul_assoc,Nat.mul_comm (97^d),Nat.mul_assoc] at a
+  omega
+
 end
 end LinearMatroid.ContextSuspend

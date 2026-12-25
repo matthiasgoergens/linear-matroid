@@ -1291,3 +1291,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ContextSuspend.both
 #print axioms LinearMatroid.ContextSuspend.escapes
 #print axioms LinearMatroid.ContextSuspend.progress
+#print axioms LinearMatroid.ContextSuspend.residual
+#print axioms LinearMatroid.ContextSuspend.priced

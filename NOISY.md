@@ -1,5 +1,9 @@
 # Noisy partial answers suffice
 
+[Context-dependent suspensions](CONTEXT_SUSPEND.md) extend mixed
+nominations to rows with many cheaper alternatives but few possible
+simultaneous winners.
+
 **Theorem.** The following task suffices for Las Vegas expected linear
 comparison optimisation on all matroids. On a matroid supplied as two
 disjoint bases of size q, predict a set W of winners using expected O(q)

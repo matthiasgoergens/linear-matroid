@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Suspending with known predecessors](CONTEXT_SUSPEND.md).** Different
+rows may have different hidden sets of cheaper alternatives. It
+suffices to bound how many can win together under the transcript,
+even when each set is independent and every label can still win.
+
 **[Suspending flats](FLAT_NOMINATION.md).** A reference basis with
 many rows of bounded improving rank suffices for linear comparisons
 if available cheaply on every instance. The rows can be dense.

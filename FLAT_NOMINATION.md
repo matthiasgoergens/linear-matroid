@@ -1,5 +1,9 @@
 # Suspend the whole flat
 
+[Context-dependent suspensions](CONTEXT_SUSPEND.md) allow a different
+known predecessor set per label, even on two supplied bases where
+ordinary bounded rank already implies bounded cardinality.
+
 The [nomination reduction](NOMINATION.md) asks for a reference basis
 with many rows having few cheaper alternatives. We can replace their
 **number by their rank**, measured in the original matroid.
