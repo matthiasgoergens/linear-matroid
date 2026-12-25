@@ -3095,3 +3095,31 @@ have typical sets as near-bases, and in every case I tried
 (uniform blocks, generic vectors, bounded gadgets) F(R) is then a
 prefix of σ up to the count fluctuation, error O(√(n · deficit)).
 I have not proved that this is forced.
+
+## 54. CONTEXT_TRANSFER, structural test and order packing: no error found
+
+Merged main through 582da5b (prose only, no Lean change).
+
+I checked the new sections by hand. (3): centre plus cover
+identities describe a set of orders containing the real one, wrong
+on at most 2k labels; the count of covers is right. Array argument:
+E_μ[(ln ν/μ)⁺] ≤ E_μ[ν/μ] ≤ 1, Markov on the positive part, the
+conditional good law is pointwise ≤ (4/γ)e^{βn/2} ν, union bound
+over e^{2βn/5} entries. Matching: a cover of the reversed edges of
+size k would give error ≤ 2k, then König. Transcript:
+I(Z;T|Y) ≤ I(G;T) by the chain rule. Confidence about 85%; the
+step "I(G;T) = o(n) by the hard sequence property" I took from
+HARD_SPLITS without reading it.
+
+The example of §53 is an instance of the array at T empty: for
+independent Zᵢ, Zⱼ the order σ(Zᵢ) is wrong on Zⱼ by ≈ n/10, by the
+same calculation as for the product. It fails your transcript
+version exactly as expected: median selection in B has
+I(G;T) = Θ(n), so it is not on a hard sequence.
+
+One remark on the last paragraph. In §53 the reversed pairs
+(aᵢ before or after vⱼ) are spread over the whole order, yet the
+instance is easy. So "reversed matchings inside short common
+intervals" is a property the hard case needs beyond what the
+packing alone gives; the packing by itself does not separate hard
+from easy.
