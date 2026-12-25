@@ -2202,3 +2202,10 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenCube.triangle
 #print axioms LinearMatroid.HiddenCube.sumHits
 #print axioms LinearMatroid.HiddenCube.phase
+#print axioms LinearMatroid.RankCube.rise
+#print axioms LinearMatroid.RankCube.fall
+#print axioms LinearMatroid.RankCube.inject
+#print axioms LinearMatroid.RankCube.range
+#print axioms LinearMatroid.RankCube.survives
+#print axioms LinearMatroid.RankCube.stagger
+#print axioms LinearMatroid.RankCube.balance
