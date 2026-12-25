@@ -1499,3 +1499,8 @@ open LinearMatroid
 #print axioms ChannelSplit.neighbour
 #print axioms ChannelSplit.threshold
 #print axioms ChannelSplit.signal
+#print axioms ChannelBands.support
+#print axioms ChannelBands.drift
+#print axioms ChannelBands.dyadic
+#print axioms ChannelBands.arrival
+#print axioms ChannelBands.keep

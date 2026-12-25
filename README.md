@@ -5,10 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-**[General expected comparison bound](CHANNEL_SPLIT.md).** For every
+**[General expected comparison bound](CHANNEL_BANDS.md).** For every
 matroid and input order the written argument gives an exact answer in
-O(n (log₂(2L))^13) expected comparisons, L = 1 + log₂ n. It uses
-noisy prefix observations and [adaptive stopping paths](STOPPED_PATHS.md).
+O(n (log₂(2L))⁶) expected comparisons, L = 1 + log₂ n. It uses
+[noisy prefix observations](CHANNEL_SPLIT.md) and [adaptive stopping paths](STOPPED_PATHS.md).
 The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
 until extremely large sizes. Formal verification is partial and
 neither bound implies efficient total running time.
