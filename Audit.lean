@@ -2249,3 +2249,6 @@ open LinearMatroid
 #print axioms LinearMatroid.WitnessAnchors.fixedList
 #print axioms LinearMatroid.WitnessAnchors.predict
 #print axioms LinearMatroid.WitnessAnchors.vcCap
+#print axioms LinearMatroid.UnsortedAnchors.predict
+#print axioms LinearMatroid.UnsortedAnchors.maximumKey
+#print axioms LinearMatroid.BatchMaximum.maximum

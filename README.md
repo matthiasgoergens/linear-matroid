@@ -5,11 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-[One witness chain per label](WITNESS_ANCHORS.md) gives a sufficient
-condition for exact expected linear comparisons. On every minor,
-bring the expected VC dimension of the possible greedy answers, or
-just the maximum gain in one independent batch, down to O(n/log(2n))
-in expected O(n) comparisons.
+[Unsorted anchors](UNSORTED_ANCHORS.md) reduce the sufficient
+preparation target to expected O(n/log log n) new winners in any
+one independent batch. Round each element to its latest sampled
+predecessor and solve on repeated keys. The same bound on VC dimension
+suffices. This improves the [sorted sample](WITNESS_ANCHORS.md) criterion.
 
 [Independent batches](BATCH_DISTANCE.md) characterise the diameter
 of compatible orders within a factor of two. With sparse anchors this

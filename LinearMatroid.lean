@@ -421,3 +421,5 @@ import LinearMatroid.AnchorRounds
 import LinearMatroid.AnchorUnion
 import LinearMatroid.BatchDistance
 import LinearMatroid.WitnessAnchors
+import LinearMatroid.UnsortedAnchors
+import LinearMatroid.BatchMaximum

@@ -1193,3 +1193,10 @@ D the maximum number of new winners in one independent batch.
 Expected D = O(n/log n) now suffices on every minor. VC dimension
 of compatible greedy answers upper bounds D. A useful next question
 is how to destroy large shattering witnesses with few comparisons.
+
+UNSORTED_ANCHORS.md replaces the sorted sample with set maxima and
+a repeated-key joint forest solve. Expected D = O(n/log log n)
+now suffices. Compute D by moving just the old losers immediately
+after their last known predecessors in each starting order. Can D
+be strictly smaller than VC dimension? Could the repeated-key solver
+take advantage of the fact that each group has a known minimum?

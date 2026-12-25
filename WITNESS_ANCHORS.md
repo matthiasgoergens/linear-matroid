@@ -1,5 +1,8 @@
 # One witness chain per label saves a logarithm
 
+[Unsorted anchors](UNSORTED_ANCHORS.md) improve the sufficient bound
+to O(n/log log n) by solving with repeated keys.
+
 How much freedom does greedy still have after some comparisons?
 Call a set W **shattered** if for each subset S of W there is a
 compatible weight order whose greedy basis meets W in exactly S.
