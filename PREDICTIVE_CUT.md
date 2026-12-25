@@ -7,7 +7,7 @@ basis G, membership probabilities p and size n. Regard sets as binary
 vectors. A cut is A followed by B = E − A.
 
 **If a matching across the cut has Ω(n) pairs with absolute winner
-covariance bounded away from zero, all three statements hold.**
+covariance bounded away from zero, parts 1 and 2 hold. Part 3 holds for any number of such pairs.**
 
 1. Both slacks r(A) − p(A) and r(B) − p(B) are Ω(n).
 2. Any [one-way projection](PROJECTION_CHANNEL.md) from A to B
@@ -55,10 +55,10 @@ allowed to depend on T. Suppose for all inputs u,y and transcripts
 
 Then
 
-    Σ_{i∈B} E [(Zᵢ − pᵢ) fᵢ(Y)] ≤ (1+L) k + √(|B| s).         (1)
+    Σ_{i∈B} E [(Zᵢ − pᵢ) fᵢ(Y)] ≤ max(1,L) k + √(|B| s).         (1)
 
-Replace Z by W at cost at most k. Replacing the tests by fᵢ(U)
-costs at most Lk. Now fᵢ(U) is known before solving the second
+Replace Z by W at cost at most E |W △ Z|. Replacing the tests by
+fᵢ(U) costs at most L E |U △ Y|. Now fᵢ(U) is known before solving the second
 block, so replace Wᵢ by qᵢ inside the expectation and use
 Cauchy–Schwarz. In particular the bound is sublinear for fixed L.
 For a matching use the partner bit with the sign of its covariance

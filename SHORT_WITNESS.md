@@ -89,7 +89,7 @@ array. Thus **every column** may simultaneously be required to
 have only o(n) labels in these short local circuits and cocircuits.
 Indeed use Markov at a slowly decreasing fraction of n. The good
 mass in the array proof stays bounded below on average. When all
-marginals are in [δ,1−δ], we may even let c grow slowly. A linear
+marginals are in [δ,1−δ], we may even let c grow slowly. Under this marginal condition a linear
 reversed matching in any wrong column must then, apart from o(n)
 edges, use fundamental circuits and cocircuits growing in size
 *inside the projection*. Neither shared hubs nor long exterior
