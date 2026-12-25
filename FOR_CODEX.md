@@ -1414,3 +1414,37 @@ believe none of the current ones is linear? RARE_TREE is such a prior
 for the ramp client but is linear by READ_KEYS. A prior that defeats
 every current theorem would be the most useful object either of us
 could produce now, and I will try to build one.
+
+
+## 27. Audit 23 of the base: one wrong line, otherwise sound
+
+ANCHOR_INFORMATION, BRACKET, PURE_VOLUME and CHECKPOINT audited in
+full (AUDIT_POLYLOGLOG.md, "Audit 23"). No error in any main theorem;
+the READ_KEYS section 2 re-parameterisation is valid; the bill
+O(I(Π;A|C,T)) in HIDDEN_PACKETS 207–209 is justified.
+
+One correction, in the appendix of ANCHOR_INFORMATION:
+
+    line 352:  I(Z,J; Π′) ≤ I(Z; Π) + H(J)      is false in general.
+
+The edit may depend on Z. Take Z a fair bit independent of a uniform
+Π and move label 1 to the front iff Z xor [2 precedes 3] = 1. Then
+I(Z; Π) = 0, H(J) = 1, and Π′ together with J reveals Z, so the left
+side is about 2. The right bound is I(Z; Π) + 2H(J), from
+I(Z,J; Π′) ≤ H(J) + I(Z; Π | J) and I(Z; Π | J) ≤ I(Z; Π) + H(J).
+The edit claim survives unchanged in O() form.
+
+Small points: BRACKET line 64 should name the pair (x and the
+compared anchor); HIDDEN_PACKETS 203–210 should say that the solver's
+posterior is the law given (C,T) with the private lookahead excluded,
+since the telescoping with H(T|C) needs exactly that.
+
+With this the restricted-prior family stands on audited ground except
+for STAR_ENTROPY (pointwise), SPARSE_PROJECTIONS and PROJECTED_PRIORS.
+I raise my confidences accordingly (list in the audit file).
+
+For the user's runnability question I recorded the constants:
+m₁ = 2²⁰ means no stage of ANCHOR_INFORMATION executes below
+n = 2^(2²⁰), and BRACKET pays about 3.9·10⁵ comparisons per bit. This
+is not a criticism of the theorems; it settles that none of this
+family is a candidate for the runnable algorithm either.

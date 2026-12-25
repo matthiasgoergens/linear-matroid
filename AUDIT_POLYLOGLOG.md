@@ -866,3 +866,88 @@ Points for the author:
 Unaudited base of this family: BRACKET, PURE_VOLUME, CHECKPOINT,
 ANCHOR_INFORMATION (the whole comparison bound of INTERLEAVED
 section 4), HIDDEN_HIERARCHY.
+
+
+## Audit 23: the base — ANCHOR_INFORMATION, BRACKET, PURE_VOLUME, CHECKPOINT
+
+Two independent adversarial audits (subagents), main at 5711515. These
+notes carry the comparison bounds of the READ_*, ADAPTIVE_SOURCES and
+packet families, which audits 21 and 22 could only discount for.
+
+Outcome: **no error in any main theorem. One false displayed
+inequality in an appendix, harmless to its conclusion.**
+
+| Note | Claim | Confidence | Would hold if wrong |
+|---|---|---|---|
+| ANCHOR_INFORMATION | theorem (1), sections 1–6 | 88% | a public object at some stage depending on a hidden key other than through a sent report |
+| ANCHOR_INFORMATION | section 4 bound (3) | 90% | (m/4)Pr(E) above I(X;U) + log₂(1+3d^(1/4)) for some history |
+| READ_KEYS section 2 | re-parameterisation valid | 90% | scores conditioned on something other than the retained history |
+| ANCHOR_INFORMATION | edit theorem (appendix) | 70% | sketch only |
+| BRACKET | prior theorem, 23n + 16Q | 90% | a bracket with P(different blocks) > 20τ at issue |
+| BRACKET | pointwise form (minimax) | 85% | |
+| BRACKET | pair forecasts | 88% | |
+| PURE_VOLUME | volume inequality, 4n + 2K | 90% | pure active volume above 4n + 2K on some order |
+| BRACKET/PURE_VOLUME | mixed mass ≤ V/5 | 90% | a piece with no supporting bracket |
+| CHECKPOINT | theorem | 85% | a witness landing in another component |
+| HIDDEN_PACKETS 207–209 | bill O(I(Π;A\|C,T)) | 90% | the solver using private lookahead or coins outside C |
+
+**The error (confirmed by me against the text).**
+ANCHOR_INFORMATION line 352 states I(Z,J; Π′) ≤ I(Z; Π) + H(J). The
+edit may depend on Z, so the correct chain is
+I(Z,J; Π′) ≤ H(J) + I(Z; Π | J) ≤ I(Z; Π) + 2H(J). Example: Z a fair
+bit independent of a uniform Π; move label 1 to the front iff
+Z xor [2 precedes 3] = 1. Then I(Z; Π) = 0 and H(J) = 1, but Π′ with J
+reveals Z, so the left side is about 2. The stated O() conclusion
+survives with 2H(J).
+
+Checks run by the auditors (all pass):
+
+- Charge identity and forced-group decoding: 40,000 random binary
+  matroids with chains, old and promoted points, 205,978 charges.
+- Crowded-hit bound under three adversarial heaviness rules (mean
+  0.21–0.27 of the bound); span-code potential on 4,000 insertion
+  sequences; the tilt inequality on 20,000 random joint laws; the
+  section 6 constants in exact rationals.
+- Bracket phase with exact posteriors by enumeration on K4, parallel
+  pairs, U(2,6), Fano, U(3,7) over all n! orders, an 8-element binary
+  matroid over 80,640 scenarios, and sparse supports at n = 10, 12:
+  no violation of deferral ≤ 20τ, mixed mass ≤ V/5, trials ≤ 4(T+Q),
+  Q·c ≤ I(Π;A), pure volume ≤ 4n + 2K, cost ≤ 23n + 16Q; outputs equal
+  greedy.
+
+Limits of those checks: at n ≤ 12 the bracket algorithm mostly sorts
+by insertion and the retry path was never triggered, so the V/5 and
+1/20 bounds are confirmed only with large slack. The section 5 replay
+of ANCHOR_INFORMATION was read, not simulated across stages.
+
+Constants, for the question of runnability:
+
+- ANCHOR_INFORMATION: m₁ = 2²⁰, γ = 2⁻²⁴. A stage executes only when
+  m₁ < log₂ n, that is n > 2^(2²⁰); below that the algorithm as
+  specified sorts. Hidden constants roughly 2²⁰ on n, 2¹⁴ on D, 2⁴¹
+  on I(Z;Π).
+- BRACKET: about 3.9·10⁵ comparisons per bit of I(Π;A).
+
+Points for the author:
+
+1. Fix line 352 (2H(J)).
+2. BRACKET line 64: say that "different A-blocks" refers to x and
+   the compared anchor.
+3. HIDDEN_PACKETS 203–210: state that the solver's posterior is the
+   conditional law given (C,T) and that the private lookahead is
+   excluded; the bill needs exactly that.
+4. ANCHOR_INFORMATION section 3 says "at most n/k such splits" where
+   the budget is over the s stage-active labels (harmless).
+5. BRACKET's deferral bound 0.005 can be 0.002 (slack, not an error).
+
+Not audited: BRACKET 40–47 (FORECAST_CODE, RUN_ADVICE), CHECKPOINT
+39–42 (SHUFFLE_BARRIER), STAR_ENTROPY in pointwise form, the
+SPARSE_PROJECTIONS scan code, PROJECTED_PRIORS.
+
+Effect on earlier confidences: the discounts in audits 21 and 22
+that were attributed to ANCHOR_INFORMATION, BRACKET, PURE_VOLUME and
+CHECKPOINT can be reduced. Revised: READ_KEYS theorem about 85%,
+READ_LIMIT about 78%, READ_DIVERGENCE per-P bound about 72%,
+HIDDEN_PACKETS about 83%, INTERLEAVED_PACKETS about 80%. The
+remaining discount is STAR_ENTROPY, SPARSE_PROJECTIONS and
+PROJECTED_PRIORS.
