@@ -1,5 +1,9 @@
 # Count the winners an outsider will bring in
 
+[Posterior probes](POSTERIOR_FLOOD.md) let the comparison budget
+change after every search. A remaining obstruction requires both
+counters to be unexpectedly large on the same admissions.
+
 The [interval decoder](AMBIGUOUS_FLOOD.md) counted how many times
 an outsider was passed over before it entered a block. Here is a
 second counter with a **linear total value**, even if every outsider
