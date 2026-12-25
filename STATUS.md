@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Weighted gaps in hidden components](CHECKPOINT.md).** Splitting
+components before every median allows separate witness measures
+inside each hidden block component. This escapes a [sorting penalty
+for whole-block descriptions](SHUFFLE_BARRIER.md) even on highly
+connected two-basis instances.
+
 **[Hidden intervals without a stopping test](PURE_VOLUME.md).** A
 single median step after each bracket cut gives a pointwise bound
 by partition surprise plus local stopping distances, even with

@@ -114,3 +114,6 @@ component decompositions before paying for an interval forecast.
 for connectivity, recovery, both basis splits, the middle prefix
 bound and the elementary power bound for whole-packet assignments.
 The construction and entropy argument are written proofs.
+
+[Weighted checkpoints](CHECKPOINT.md) implement this improvement
+inside the recursion without needing to identify the hidden cuts.

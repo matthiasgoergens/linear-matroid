@@ -1344,3 +1344,7 @@ open LinearMatroid
 #print axioms ShuffleBarrier.charge
 #print axioms ShuffleBarrier.lift_half
 #print axioms ShuffleBarrier.prefix_bound
+#print axioms Checkpoint.half
+#print axioms Checkpoint.aggregate
+#print axioms Checkpoint.integrate
+#print axioms Checkpoint.far

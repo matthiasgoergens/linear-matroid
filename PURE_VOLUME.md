@@ -1,5 +1,8 @@
 # Hidden intervals without a stopping test
 
+**Update.** [Weighted gaps](CHECKPOINT.md) allow arbitrary direct
+sum splits and component-specific scores in the same bound.
+
 Take **any** ordered partition A into consecutive intervals of the
 true weight order. There is no requirement on the matroid minors
 inside the intervals. We can combine the short-description and
