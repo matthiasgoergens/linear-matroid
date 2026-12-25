@@ -1859,3 +1859,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PackingDepth.orders
 #print axioms LinearMatroid.PackingDepth.growth
 #print axioms LinearMatroid.PackingDepth.budget
+#print axioms LinearMatroid.PackingDepth.smallSide
+#print axioms LinearMatroid.PackingDepth.giant
+#print axioms LinearMatroid.PackingDepth.survivors

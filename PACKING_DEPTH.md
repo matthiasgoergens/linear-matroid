@@ -18,6 +18,9 @@ both methods at the next level, a matroid must hide **many smaller
 obstructions together in one direct-sum minor**, even after allowing
 a partition of low connectivity.
 
+[A laminar construction](PACKING_LAMINAR.md) reaches all levels
+with the default base case despite having a linear algorithm.
+
 ## The obstruction
 
 All sizes count labels. Start with level 0 consisting of all connected

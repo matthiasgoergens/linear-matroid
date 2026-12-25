@@ -95,4 +95,29 @@ theorem budget (n H z edits triggers misses : Nat)
   exact Seal.errorBudget n H z (edits+triggers) misses pos
     (Nat.le_trans cover (Nat.mul_le_mul_right _ (by decide))) (by omega) (by omega)
 
+
+/-- A cut in a truncated direct sum. Each side has pre-truncation
+rank a or b. If the discarded rank exceeds K, some side is small. -/
+theorem smallSide (a b cap K : Nat) (deficit : cap + K < a+b)
+    (low : min a cap + min b cap ≤ cap + K) :
+    min a cap ≤ K ∨ min b cap ≤ K := by omega
+
+/-- The last step of the first prefix whose rank exceeds K picks
+a block with complement of rank at most K. -/
+theorem giant (before after tail rest cap K : Nat)
+    (small : before ≤ K) (above : K < after)
+    (cut : after ≤ K ∨ tail ≤ K)
+    (subadd : rest ≤ before + tail)
+    (other : rest ≤ K ∨ cap ≤ rest + K)
+    (big : 3*K < cap) : rest ≤ K := by omega
+
+/-- Use units of 1/(2048·2^j). At most eight units of initial
+damage, then one for the new cut. A bad child costs sixteen. -/
+theorem survivors (bad children : Nat) (s : Nat) (pos : 0 < s)
+    (loss : 16 * bad * s ≤ 9 * (children * s)) :
+    4 * bad ≤ 3 * children := by
+  rw [← Nat.mul_assoc] at loss
+  have := Nat.le_of_mul_le_mul_right loss pos
+  omega
+
 end LinearMatroid.PackingDepth
