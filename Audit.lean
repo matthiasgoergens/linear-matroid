@@ -1490,3 +1490,8 @@ open LinearMatroid
 #print axioms StoppedPaths.through_stop
 #print axioms StoppedPaths.test
 #print axioms StoppedPaths.budget
+#print axioms JointSplits.budget
+#print axioms JointSplits.channel
+#print axioms JointSplits.gadget
+#print axioms JointSplits.obstruction
+#print axioms JointSplits.fair

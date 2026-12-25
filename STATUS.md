@@ -13,6 +13,12 @@ by using predictions at every level. Improving the local variance
 exponent from 2 to α in [the epoch lemma](RANDOM_EPOCH.md) would give
 O(n (log₂(2L) + L^(1−1/α))) expected comparisons.
 
+**[Joint information at splits](JOINT_SPLITS.md).** Across the stopped
+paths the total information gained about current answers is O(n log₂(2L))
+bits, or O(n) after independent bit noise. A sufficient tail condition
+gives an O(n log₂(2L)⁴) distributional predictor. A laminar example
+with fair marginals and median splits violates the condition.
+
 **[Erasing a donor row](DONOR.md).** A one-sided sampling inequality
 for monotone submodular functions transfers [block switches](MASK_SWITCH.md)
 to independent samples from the actual optimum's block marginals.
