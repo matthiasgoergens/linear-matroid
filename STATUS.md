@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Repeated greedy tests on hard priors](PROBE_STABILITY.md).** Cheap
+ordered splits must preserve the membership bits from every fixed
+number of locally adaptive random-priority optimisations. A quadratic
+score bound pays for changes across a tree of splits.
+
 **[Filtering a menu of candidate bases](MENU_FILTER.md).** Linear expected
 comparisons suffice at affine dimension O(n / (log n log log n)) over
 any field. A sampling profile also handles nonlinear dependencies.

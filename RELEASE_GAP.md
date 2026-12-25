@@ -1,5 +1,8 @@
 # Splitting before or after a random minor
 
+[Repeated greedy tests](PROBE_STABILITY.md) allow random masks formed
+from a fixed number of adaptive synthetic bases.
+
 **Update.** [A uniform reference basis](FACE_BUDGET.md) gives
 simultaneous control over adversarial releases on hard priors.
 

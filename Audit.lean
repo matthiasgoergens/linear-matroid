@@ -1412,3 +1412,8 @@ open LinearMatroid
 #print axioms MenuFilter.determined
 #print axioms PacketShift.separate
 #print axioms PacketShift.coarse
+#print axioms ProbeStability.charge
+#print axioms ProbeStability.penalise
+#print axioms ProbeStability.recover
+#print axioms ProbeStability.couple
+#print axioms ProbeStability.energy
