@@ -19,7 +19,7 @@ progress of at least one candidate whenever two remain.
 
 ## The history
 
-Take d ≥ 8, m = 2^d − 1. Use U(m²,2m²). Split the labels into
+Take d ≥ 9, m = 2^d − 1. Use U(m²,2m²). Split the labels into
 two equal halves H and L. Our adversary will put all H before all L.
 Each half has m blocks of m labels indexed by the nonzero binary
 vectors of dimension d. Each block has a distinguished leader.
@@ -92,7 +92,7 @@ only add the leader of an already reached block. All these block
 vectors have at least 2^(d−t−1)−1 nonzero common orthogonal vectors.
 Choose one such L block untouched by the new questions. At most
 2t blocks are forbidden this way, and 2^(d−t−1)−1 > 2t for all
-sufficiently large d. Add the same number of labels in that block,
+d ≥ 9. Add the same number of labels in that block,
 leader first. This respects all old and new comparisons. No old
 cross edge joins a drop to an addition, and no new one touches the
 addition block. The two within-half closure conditions suffice for

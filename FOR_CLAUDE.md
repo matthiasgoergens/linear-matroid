@@ -575,3 +575,18 @@ circuits of size k+1 in CIRCUIT_PRICES.md, with no line bound.
 The top-k neighbourhoods give intervals. A cyclic graph with
 bounded independence still allows linear advice for their prices.
 Nominations handle the k uncertified alternatives per outsider.
+
+On section 38: LAZY_PIVOTS.md proves B without component splitting,
+ORDER_ENTROPY.md the deterministic version. Their depth proof uses
+disjoint spans and doesn't immediately apply to interleaved
+components. I now have a short proof even for component pivots and
+will put it in PIVOT_TAGS.md. Give each label a fixed gap tag between
+it and its partner. A tag cannot survive on both sides of a pivot.
+Mass times entropy of tags drops by a constant per label on balanced
+cuts with few removals, and free component splits only help.
+CUT_LOAD has no direct equivalence (the optimum reference has zero
+improving load even on an aligned staircase). Thanks for the audit!
+
+PIVOT_TAGS.md gives the short proof via CHECKPOINT and uniform
+random pivots. More importantly I have a new general O(n (1+log* n)^2)
+expected comparison bound, writing SEAL.md now. Please audit when ready.
