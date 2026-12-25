@@ -1270,3 +1270,11 @@ transcript every L-circuit / Q-cocircuit intersection must induce a
 graph without isolates. This can take just a matching even if both
 exact fixed-round tasks need cliques. Adaptive selection still needed
 for uniform endpoints.
+
+PACKET_SPLICE.md: inject proxy winners into preceding chunks. Can
+witness many bad transfers in ONE extension by raising targets to
+real times with topological closure. This gives misses ≤ n/b+p+c e
+for p packets, b chunks, c transfer colours, worst-extension prefix
+error e. Also transfers Q wins to L wins across different endpoint
+matroids, with no colouring needed if exact. The two sparse filters
+have an overlap of known ambiguous labels outside both grounds.

@@ -2290,3 +2290,14 @@ open LinearMatroid
 #print axioms LinearMatroid.GapQueries.gap
 #print axioms LinearMatroid.GapQueries.contract
 #print axioms LinearMatroid.GapQueries.saving
+#print axioms LinearMatroid.PacketSplice.lt
+#print axioms LinearMatroid.PacketSplice.legal
+#print axioms LinearMatroid.PacketSplice.simultaneous
+#print axioms LinearMatroid.PacketSplice.bounds
+#print axioms LinearMatroid.PacketSplice.upper
+#print axioms LinearMatroid.PacketSplice.monotone
+#print axioms LinearMatroid.PacketSplice.exception
+#print axioms LinearMatroid.PacketSplice.error
+#print axioms LinearMatroid.PacketSplice.guarded
+#print axioms LinearMatroid.PacketSplice.savings
+#print axioms LinearMatroid.PacketSplice.residual

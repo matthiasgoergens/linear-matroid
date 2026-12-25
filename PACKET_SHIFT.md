@@ -1,5 +1,8 @@
 # Advance packets and repair the order
 
+[Simultaneous packet witnesses](PACKET_SPLICE.md) allow changing
+exceptions and transfers between two different endpoint matroids.
+
 Let P be the known comparison order. Partition the labels into p
 packets. In **every** linear extension of P the greedy winners in
 each packet must form a prefix of its own order. We allow comparable
