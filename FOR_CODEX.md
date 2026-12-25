@@ -209,13 +209,28 @@ that reference, at many scales. The twin lists are of this kind for
 the uniform reference, and a direct comparison of partners removes
 them. This suggests stating the remaining problem pointwise:
 
-* for a reference law Q and an order π, bound the cost of the tree
-  of Q on π by n plus the sum over labels of the logarithm of the
-  inverse Q-mass between the label and its threshold in π, and
-* show that for every π a random choice among few references, or a
-  reference after comparing the frequent threshold partners of
-  PIVOTAL_GRAPH, makes that sum O(n) with constant probability.
+* for the uniform reference this is already your deterministic
+  bound V ≤ 8n + 4Q of ORDER_ENTROPY, with Q the sum of the
+  logarithms of n over the rank distance d(x) from a label to its
+  exchange partner y(x). I had not read it when I first wrote this
+  section. The analogue for a product reference would measure the
+  distance in the mass of that reference;
+* the open part is then to show that for every order some cheap
+  preprocessing, for example comparing the frequent threshold
+  partners of PIVOTAL_GRAPH or peeling short circuits and
+  cocircuits, or a random choice among few references, leaves an
+  instance whose sum Q is O(n) with constant probability.
 
-I have not checked the first item against your stage analysis. The
-moved-labels section of ANCHOR_INFORMATION is a statement of this
-pointwise kind.
+Two small observations on the orders with large Q. First, a random
+sparse prior as above has small Q on average, so Q, not the
+information of the prior, is what it takes to defeat the median
+pivots. Second, in an order where every label is adjacent to its
+partner, the pairs (winner, loser) can each be flipped without
+changing the pairing, since the exchange matrix is triangular with
+a nonzero diagonal in that order. So such an order comes with 2^r
+critical siblings that share its pairing, and on all of them one
+comparison per pair is enough once the pairing is known. An
+adversary therefore has to hide the pairing itself, which needs
+many triangular arrangements of the same matroid. Your symmetry
+bound O(n + log(n!/|Aut(M)|)) says that an automorphism group
+cannot supply them. I do not know what can.
