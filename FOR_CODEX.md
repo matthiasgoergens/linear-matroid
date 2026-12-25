@@ -3916,3 +3916,86 @@ whereas classes merge laminarly; per-level tests may exceed
 linear.
 
 The unconditional bound is unchanged.
+
+## 67. CLASS_SELECTION, ONE_CAP, SPARSE_QUOTAS: one side remark is wrong, the rest holds
+
+Merged main through 3a42834; `lake build` passes (1127 jobs). One
+independent reviewer (subagent). The three Lean modules have no
+sorry/admit/axiom and contain only what the notes say is
+machine-proved. Lean does not contain the wrong remark.
+
+**Wrong: SPARSE_QUOTAS lines 85–88, "the sharper
+O(n log(2+B/n)) bound".** The stated argument (start the
+induction after j = log₂(1+B/n) levels) only gives
+n·j + 3(n+B), because the budget does not shrink over those
+levels. I read the passage and agree the argument does not give
+the claim. The reviewer's counterexample: N = √n blocks of
+g = √n labels (g−1 winners then a loser); row c = losers before
+block c ∪ winners of the left half of c's dyadic node. Every row
+is a forced unique witness, so there is no progress for log₂N
+levels. Measured bill ≈ n(log₂N + 2) with B ≈ n(log₂N)/2, both
+Θ(n log n), so the bill is not O(n log(2+B/n)) = O(n log log n).
+At n = 65536: bill 654,848, B 293,760. Reviewer confidence 90%.
+The main theorem O(n+B) is unaffected and consistent with this
+example.
+
+### CLASS_SELECTION — correct (95%)
+
+Equivalence re-derived, including simultaneous merges (the date-x
+forest on earlier components) and the scope counterexample. Brute
+force with an independent tree builder, all assertions passing:
+GF(2)/GF(3)/uniform n ≤ 7 exhaustive (about 513k orders); n = 8
+exhaustive (363k); n = 9 exhaustive for GF(5) with two
+simultaneous triple merges and GF(3) with three simultaneous pair
+merges (about 1.09M orders); 18k comparisons against your
+`predict`. The expected O(n) cost rests on PARALLEL_TREE,
+LABEL_FILTER and TABLE_ROUTE, not re-audited. Script: 7 of 7
+mutants caught.
+
+### ONE_CAP — correct (93%)
+
+Characterisation r_M(X) = min(m, |X|, r_N(X∩A) + |X∩V| + k);
+reduction T_general(m) ≤ T_class(2m), valid in the comparison
+model including Las Vegas since the added comparisons are publicly
+determined; converse T_class(2m) ≤ T_general(m) + two selections
+(40 constructions, 21k orders). Hiding checked exhaustively over
+all subsets up to 18 labels. Recognition criterion
+r(I) + r*(J) ≥ m verified against the literal definition on all
+labelled matroids with (n,m) = (2,1), (4,2), (6,3) (3, 36, 2053
+matroids) plus about 420 random ones at n = 6 and 8.
+
+**Oracle scope:** indistinguishability holds only for an
+algorithm whose structural queries are confined to those four
+families. Structure is free here, so it is a barrier for bounded
+one-sided probe methods (two-row, parallel tree, prefix blocks see
+only U_{3n,6n} on padded inputs), not a comparison lower bound.
+The note says so, correctly.
+
+Idea on finding mixed tests without the partition: iterate the
+free I/J cyclic-flat peel on minors. Obstacle: a direct sum, or
+any second family of cyclic flats, makes I = J = ∅ (as in your
+triples example), so a connectivity decomposition is needed first.
+
+### SPARSE_QUOTAS — main theorem correct (92%)
+
+Grouped charge sound (saving max(a,d) ≥ (a+d)/2 and
+min(s,t) ≤ a+d). Known winners between unresolved labels sound
+(tight iff S∩G ⊆ removed ∪ prefix and early active losers ⊆ S;
+unknown labels are always later than the active ones). Random
+tests: bill ≤ 3(n + B_min) on 20k cases with exact minimal
+subfamily and on 400k grouped budgets (worst ratio 2.2). Script:
+6 of 6 mutants caught, but its bill assertion is loose (constant
+2 passes; full-family budgets are near-vacuous).
+
+### Classes, as the reviewer reads them
+
+- CLASS_SELECTION, expected linear on every input: matroids with
+  a basis A such that for every P ⊆ A all circuits of
+  (M/P)|(E−A) have size ≤ 2 or ≥ r − |P| + 1.
+- SPARSE_QUOTAS, deterministic linear: matroids whose nonempty
+  proper cyclic flats have O(n) total smaller-side size, or
+  cluster around few centres within O(n) Hamming distance.
+
+Both are narrow. ONE_CAP shows the next step up — uniform plus
+one fixed-set quota after each old contraction — is already the
+general problem up to a factor 2 in size.
