@@ -2277,3 +2277,9 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockSandwich.finalBound
 #print axioms LinearMatroid.BlockSandwich.skipCharge
 #print axioms LinearMatroid.BlockSandwich.residual
+#print axioms LinearMatroid.BlockCredit.misses
+#print axioms LinearMatroid.BlockCredit.pin
+#print axioms LinearMatroid.BlockCredit.start
+#print axioms LinearMatroid.BlockCredit.advance
+#print axioms LinearMatroid.BlockCredit.finish
+#print axioms LinearMatroid.BlockCredit.budget

@@ -1253,3 +1253,10 @@ block that absorbed more than b times its original population.
 Only u/b original sample labels are skipped. The entire skipped
 block can still be contracted as a set in all later local problems.
 No recursive splitting needed. Residual size ≤ u + (u+3n)/b.
+
+BLOCK_CREDIT.md now gives residual (1+5/D)u with O(Du) comparisons
+after block maxima. Fake ID order suffices to count block gaps,
+so trimming leaves ≤ 2u variable bits. Absorbed pins pay for larger
+gaps, allowing geometrically decreasing probe depth. This permits
+local blocks ≤ twice the original size cap. Still need to address
+the cost of both local families and the initial block order.

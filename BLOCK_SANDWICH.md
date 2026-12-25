@@ -1,5 +1,8 @@
 # Local problems shared by every possible optimum
 
+[Paying only for outsiders](BLOCK_CREDIT.md) improves the residual
+size to (1 + 5/D)u with O(Du) probes and optional size control.
+
 Suppose we have an ordered sample in an arbitrary matroid. All labels
 in block 1 are cheaper than all labels in block 2, and so on. We
 know nothing about order *inside* a block. Break weight ties by ID.
