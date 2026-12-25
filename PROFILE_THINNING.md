@@ -1,5 +1,10 @@
 # A single matching controls every release
 
+[Imperfect projections](PROFILE_DISTANCE.md) cost one interval
+exception per missing winner. A two-copy scan proves the bound
+simultaneously for all upward closed interval families, even those
+chosen after seeing the merged basis.
+
 Fix a strict cheap-first order, an arbitrary reference basis B and
 the minimum basis G. The [rank profile](RANK_PROFILE.md) pairs each
 wrong row b in B − G with a distinct missing winner x in G − B.

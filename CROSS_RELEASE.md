@@ -1,5 +1,10 @@
 # One projection predicts many smaller ones
 
+[Imperfect projections](PROFILE_DISTANCE.md) cost one interval
+exception per missing winner. A two-copy scan proves the bound
+simultaneously for all upward closed interval families, even those
+chosen after seeing the merged basis.
+
 **[Local projections](LOCAL_RELEASE.md).** For sufficiently many random
 colours, all projected answers together cost expected linear overhead
 plus ordinary solves on minors of total size at most twice the rank.

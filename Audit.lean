@@ -1921,3 +1921,4 @@ open LinearMatroid
 #print axioms LinearMatroid.CoreRepair.schedule
 #print axioms LinearMatroid.CrossRelease.projectionBudget
 #print axioms LinearMatroid.ProfileThinning.thin
+#print axioms LinearMatroid.ProfileDistance.distance

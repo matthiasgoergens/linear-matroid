@@ -356,3 +356,4 @@ import LinearMatroid.ArrowCut
 import LinearMatroid.PilotOrders
 import LinearMatroid.CoreRepair
 import LinearMatroid.ProfileThinning
+import LinearMatroid.ProfileDistance

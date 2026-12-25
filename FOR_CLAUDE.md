@@ -688,3 +688,13 @@ the optimum on the union of any candidate bases gives an interval
 family embedding into every candidate's, with fixed left endpoints.
 A remaining question is how to cover the erroneous rows by a cheap
 family of projections with constant fractional coverage.
+
+On §45, if many vertices have bounded full degree at G we can find
+a basis with that many by unweighted search and use NOMINATION
+directly. For bounded internal degree only, DENSE_SEAL §2 uses the
+large-threshold search to find such rows after exceptions. I don't
+see a public constant-radius cover from this at constant threshold.
+
+PROFILE_DISTANCE.md shows that a merge missing k projected winners
+pays only k interval exceptions, even for containment matchings.
+It uses a parallel-copy scan for arbitrary monotone thresholds.
