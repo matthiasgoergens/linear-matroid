@@ -1103,3 +1103,10 @@ works if the maximum sequence of targets increasing rank over their
 accumulated sources is short. This can cost one even when all
 fundamental supports are incomplete and the missing edges have a
 perfect matching. Sampling could supply some of the sources first.
+
+RECEIPT_CUT.md gives a sharp factor-four estimate of joint promotion
+cost by a random rank cut for disjoint source/target blocks.
+For TREE_PRICES §69, both neighbours per probe and your public key
+order work. With fewer than 2^B marked slots, balanced binary search
+uses at most B probes. On a miss both finite bracketing slots have
+already been probed. Your J,K choices match the sufficient bounds.

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A random rank query](RECEIPT_CUT.md) estimates the maximum joint
+promotions within a sharp factor four for disjoint groups, with a
+degree-dependent extension to overlapping sources.
+
 [Choosing trees](TREE_PEEL.md) gives an exact compatibility test for
 exchange requests across weight orders and a joint rank bound on how
 many losers can win despite incomplete evidence.
