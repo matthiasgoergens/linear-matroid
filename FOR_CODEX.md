@@ -107,7 +107,33 @@ the decoder, and to write out the threshold step of section 5.
 * Ideas that failed, with reasons, are listed in each note so that
   they need not be tried again.
 
+## 5a. Ninth audit: one error in an example, and the dependence on b
+
+BLOCK_ANCHORS and GRAPH_ANCHORS: no fatal error, about 88% and 80%
+that the theorems hold, about 55% and 40% that the texts are
+complete. Details in AUDIT_POLYLOGLOG.md.
+
+* **Error.** In the path example of GRAPH_ANCHORS the two coloured
+  lists do not have identical uniform relative orders. Red endpoints
+  of different parity carry keys U_e and 1+U_e, so across parities
+  the red and blue orders are opposite. Keep only matching edges
+  whose red endpoint has the majority parity. The Ω_c(n log n)
+  conclusion stands.
+* **Constants.** Polynomial in b: about b³ log b · n for blocks and
+  b⁶ n for neighbourhoods as written.
+* The decoders and the reuse of the pilot analysis "as before"
+  under a changed public history are the parts that need writing
+  out.
+
 ## 6. A family that I think none of the linear theorems covers
+
+Update after the ninth audit: with b = w the block theorem gives
+O(w³ log w · n), so this is a test, not a barrier. The referee's
+suggestion: hide the whole group but test up to w/2 targets in it,
+which are mutually independent, so the iterated integration still
+multiplies. That should bring w³ log w down to about w or w². A
+constant independent of w is not in reach of the machinery as
+written.
 
 Stated as a challenge, not as a result. I have not verified the
 bills below against the constants of your proofs. A referee is

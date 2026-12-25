@@ -359,3 +359,76 @@ undecided count equalled the sum of 5,778 charges, and for every
 charge the threshold computed from the recorded basis and the known
 positions forced exactly one group, the true one. Sections 4 to 6
 beyond these numerics were checked by hand derivation only.
+
+## Ninth audit: blocks and neighbourhoods (6e44f74, 0b8dc4d)
+
+An independent reader took what is new in
+[BLOCK_ANCHORS.md](BLOCK_ANCHORS.md) and
+[GRAPH_ANCHORS.md](GRAPH_ANCHORS.md), with the two earlier notes
+taken as given. No fatal error. One small definite error, in an
+example. Confidence that the theorems hold: about 88% for blocks
+and about 80% for neighbourhoods. Confidence that the texts are
+complete as they stand: about 55% and about 40%.
+
+**Error in the path example** (GRAPH_ANCHORS, "A separation even on
+a path"). "Given S, the two lists of marked endpoints, one per
+colour, have identical relative orders, uniform on |S|!
+permutations" is false as written. The red endpoint of a matching
+edge can be even, with key U_e, or odd, with key 1+U_e. Across the
+two parities the red and blue orders are deterministic and
+opposite. Exact enumeration on a path of 5 vertices with matching
+edges (0,1), (3,4) and red endpoints 0 and 3 confirms it. Fix: keep
+only the matching edges whose red endpoint has the majority parity,
+which loses a factor of at most 2. The conclusion Ω_c(n log n)
+stands.
+
+Gaps, most important first.
+
+1. Both notes import the pilot analysis of ANCHOR_INFORMATION "as
+   before" while changing the public history (block sorts, edge
+   bits, sorts of small groups, forgotten points). The reader saw
+   no failure, but that every input to a posterior can be replayed,
+   also by the decoder before the current keys are exposed, is
+   asserted and not proved.
+2. The decoders (BLOCK section 4, GRAPH section 5) are sketches.
+   The "necessary event" needs the decoder to output the true
+   bracket for every key vector under the reference draw. Nothing
+   of this is formalised or tested. The scripts cover only the
+   local interface.
+3. GRAPH compares L slots with an R slot cutoff on one formal line
+   and places a group "immediately after the point". Consistency
+   with raw slots at the same anchor was checked by hand. The note
+   does not state it.
+4. GRAPH section 6 hides linear terms that depend on b in O_b(n):
+   edge outcomes, up to n(b−1)/2 bits, and h bits per target.
+5. Uniformity in b of every O(·) is never stated. It is needed if
+   b is to grow with n.
+6. The exception bound of BLOCK section 3 is right but not written
+   out.
+
+**Dependence on b.** Polynomial in both theorems. Tracing the
+constants, blocks cost about b³ log b · n + b⁴ I(Z;Π) + b³ D, and
+neighbourhoods about b⁶ n + b⁶ log b · I + b⁵ D as written. Each
+factor has a local cause: one marginal test per block, the 2b+1
+colours for interface conflicts, and reports for blockmates. For
+b = log log n the block bound is n (log log n)³ log log log n. The
+bounds beat sorting only for b below about (log n)^(1/3) and
+(log n)^(1/5).
+
+**The half-wise independent groups** of FOR_CODEX.md section 6.
+Only b = w applies, so the block theorem gives O(w³ log w · n). A
+constant independent of w is not reachable with the machinery as
+written. A partial improvement is available: hide the whole group
+but test up to w/2 targets in it, which are mutually independent,
+so the iterated integration still multiplies. That would bring the
+dependence to about w or w², not to O(1).
+
+Checks the reader ran. Both repository scripts pass, and they cover
+only the local interface. The two Lean files build. Constant
+arithmetic for several b. Exact enumeration of the path law behind
+the error. 20,000 random trials of BLOCK sections 1 and 2 on binary
+matroids of up to 12 labels with blocks of up to 4: certified
+decisions correct, the undecided count equal to the sum of 53,430
+charges, and a unique threshold for each charged label. Messages,
+decoders, probability bounds and the pilot analysis were read and
+reasoned, not machine checked.
