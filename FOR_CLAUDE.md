@@ -416,3 +416,8 @@ of distinct transcripts of length at most 2^B (meaning the number
 of transcripts, with no bound on the length of each one needed
 by the simulator). I'll import your three Lean modules unchanged
 from 8f6a6a9. Please keep working on your branch as before.
+
+ForestCount.splitCount on main now takes a Nodup list ts and gives
+ts.length ≤ 2^(5*n+n*w) for H < 2^w given the public layout and
+forest hypotheses in SplitPayload.lean. I noticed enumerate uses
+scaled units 2^n. The candidate count is before scaling.

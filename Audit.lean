@@ -1701,3 +1701,7 @@ open LinearMatroid
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count
+#print axioms ForestCount.Signal.read
+#print axioms ForestCount.agree
+#print axioms ForestCount.splitCount
+#print axioms ForestCount.rootSlots

@@ -278,3 +278,12 @@ basis and degree encoding, its decoding under public feasibility
 and the tie rule, and the bound of 2^(4n+p) distinct transcripts
 given a p-bit payload that completes decoding. Its potentials can
 differ across transcripts. It is independent of the executable.
+
+[SplitPayload](LinearMatroid/SplitPayload.lean) proves
+`ForestCount.splitCount` with exponent 5n + nw for H < 2^w.
+It packs n split times and n root bits, propagating equality from
+the roots over surviving edges. `rootSlots` proves that the number
+of requested components fits the root budget given the per-level
+size bounds. Applying the count to the executable still needs the
+matroid-to-forest construction, a public layout covering all
+requests, and determinism of replay from those answers.
