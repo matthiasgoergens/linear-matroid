@@ -2309,3 +2309,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketAnchors.movement
 #print axioms LinearMatroid.PacketAnchors.path
 #print axioms LinearMatroid.PacketAnchors.cutError
+#print axioms LinearMatroid.PacketFlip.restore
+#print axioms LinearMatroid.PacketFlip.flip
+#print axioms LinearMatroid.PacketFlip.charge

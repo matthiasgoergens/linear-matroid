@@ -1287,3 +1287,11 @@ at rate Θ(1/B), use joint forest on timestamp groups to recover
 proxy packet counts, select local prefixes. Hidden fair thinning
 stages compare successive counts. Colour distinct blocking times,
 not labels. Exact packets also get O(n+p B log B) expected solves.
+
+PACKET_FLIP.md strengthens PACKET_ANCHORS. Conditional on the fine
+sample, force the fine maximiser of a target's pool back into the
+coarse sample. A separated bad pair then witnesses a strict packet
+inversion. At most two preimages per pair, with distinct witnessed
+pairs disjoint at each outcome. Fixed strides 2^j(L+h-j) allow this
+counting without bias. Expected misses ≤ εn+e₀+2Σ E eⱼ on the actual
+rounded orders. This saves log H under the old uniform hypothesis.

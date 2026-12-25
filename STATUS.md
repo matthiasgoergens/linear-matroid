@@ -1,4 +1,9 @@
-# Research status, 25 December 2026
+# Research status, 26 December 2026
+
+[Flipping one coin](PACKET_FLIP.md) replaces the worst-extension
+packet error by the sum of expected errors on rounded orders of
+the actual input. Under the old hypotheses it saves a factor log H
+in the error term.
 
 [The cutoff sweep](WINDOW_SWEEP.md) charges every known comparison
 simultaneously, with arbitrary offsets. It gives a lower bound on

@@ -1,5 +1,10 @@
 # Predicting packet counts with a single sample
 
+[Flipping one coin](PACKET_FLIP.md) replaces the worst-extension
+packet error by the sum of expected errors on rounded orders of
+the actual input. Under the old hypotheses it saves a factor log H
+in the error term.
+
 Take any matroid on n ≥ 1 labels, a partial order R of known
 comparisons and a partition into p packets. Use cheap-first greedy
 with strict keys. For each linear extension, count the minimum
