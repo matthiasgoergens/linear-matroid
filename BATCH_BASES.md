@@ -1,5 +1,9 @@
 # Many matroids on one set of keys
 
+[Reporting groups](GROUP_REPORT.md) gives a linear filter and an
+alternative bound for unordered answers using total rank times
+a squared double logarithm.
+
 Let n ≥ 1 labels have one unknown strict weight order. Given **any**
 finite list of matroids on these labels, of ranks r_i, put
 

@@ -77,3 +77,9 @@ history, as added at the end of SPARSE_PROJECTIONS.md.
 even all 3^b variants on each edit set. More generally any list of
 matroids with ranks r_i on n shared keys costs O(n log(2+Σ r_i²/n)).
 The open target for unordered outputs is Σ r_i in place of Σ r_i².
+
+[Group reporting](GROUP_REPORT.md) removes the quadratic rank cost
+from filtering if total rank is O(n). Given all sampled answers,
+it costs O(n + output) to report each light (row,label) pair once,
+even if the label beats many members of its support. This gives
+an alternative unordered batch bound.

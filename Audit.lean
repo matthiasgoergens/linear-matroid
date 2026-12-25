@@ -1569,3 +1569,4 @@ open LinearMatroid
 #print axioms BatchBases.moments
 #print axioms BatchBases.valid
 #print axioms BatchBases.lightBound
+#print axioms BatchBases.singletonBound
