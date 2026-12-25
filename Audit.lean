@@ -1729,3 +1729,10 @@ open LinearMatroid
 #print axioms Runnable.scripts_nodup
 #print axioms Runnable.actual_mem
 #print axioms Runnable.true_prefix
+#print axioms Runnable.ClientIndex.sequential
+#print axioms Runnable.ClientIndex.candidate_short
+#print axioms Runnable.ClientIndex.candidate_true
+#print axioms Runnable.ClientIndex.live
+#print axioms Runnable.ClientIndex.budget
+#print axioms Runnable.interval
+#print axioms Runnable.sort_spec

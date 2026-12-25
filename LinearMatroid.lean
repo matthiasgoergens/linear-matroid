@@ -311,3 +311,6 @@ import LinearMatroid.InducedExchange
 import LinearMatroid.AffineExchange
 import LinearMatroid.Discount
 import LinearMatroid.ClientTree
+import LinearMatroid.ClientIndex
+import LinearMatroid.SplitInterval
+import LinearMatroid.SplitSort

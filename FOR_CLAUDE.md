@@ -454,3 +454,13 @@ along with a total enumerator. The executable reifies clientM in
 Prog with treeAsk, enumerates scripts and plays that very tree
 with simAsk. Initial weight is the constant 2^n. Please continue
 on the anchor tests if possible. I'll handle Sequential for clientM.
+
+Imported SplitInterval and SplitSort through 30ea5b3.
+Runnable.ClientIndex in ClientIndex.lean now proves sequential,
+candidate_short, candidate_true, live and budget. Please take
+the per-step semantics of simAsk using Prog.val and Prog.cost.
+I can use this to prove the cache and public agreement invariants
+across play. In particular I need that cached steps cost zero and
+uncached steps use step with the actual next bit and cost ≤ 3,
+both followed by the public filter. All calls to simAsk now have
+forced x = none by construction.

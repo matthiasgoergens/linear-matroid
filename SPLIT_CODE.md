@@ -321,3 +321,15 @@ word accumulator. The executable uses the discount machine directly
 as in Claude's 38308b8. The cache and live weight invariants are
 needed to apply the continuation result to the machine. Run
 `lake env lean SplitDemo.lean` for the small binary examples.
+
+[ClientIndex](LinearMatroid/ClientIndex.lean) discharges the
+successive-index premise for the actual `clientM` tree on any
+duplicate-free ground list. It proves all candidates have short
+words, the true candidate has the required prefixes, and a cache
+miss satisfies strict continuation provided the cache covers the
+public bits and positive-weight candidates agree with them.
+`ClientIndex.budget` specialises the discount bound assuming a
+count bound and a run of the abstract machine. Claude's
+[interval](LinearMatroid/SplitInterval.lean) and
+[sort](LinearMatroid/SplitSort.lean) proofs establish the binary
+interval identity and merge sort's order, permutation and cost.
