@@ -1231,3 +1231,9 @@ open LinearMatroid
 #print axioms LinearMatroid.LabelSquare.occupied
 #print axioms LinearMatroid.LabelSquare.avoid
 #print axioms LinearMatroid.LabelSquare.route
+#print axioms LinearMatroid.TableRoute.improve
+#print axioms LinearMatroid.TableRoute.safe
+#print axioms LinearMatroid.TableRoute.route
+#print axioms LinearMatroid.TableRoute.lift
+#print axioms LinearMatroid.TableRoute.cross
+#print axioms LinearMatroid.TableRoute.budget

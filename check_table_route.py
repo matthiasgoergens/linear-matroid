@@ -1,0 +1,49 @@
+"""Check tree bottlenecks and external searches against all pairs."""
+from itertools import permutations, product
+from random import Random
+
+from table_route import build
+
+
+def check(rows, n, order, rng, divisor):
+    weights = {c: i for i, c in enumerate(order)}
+    ids = list({tuple(rows[i]): i for i in range(n)}.values())
+    least = lambda batch: [min(s, key=weights.get) for s in batch]
+    greatest = lambda batch: [max(s, key=weights.get) for s in batch]
+    tree, search = build(rows, ids, order, least, greatest, rng, divisor)
+    adj = {x: [] for x in ids}
+    assert len(tree) == len(ids) - 1
+    for x, y, c in tree:
+        adj[x].append((y, weights[c]))
+        adj[y].append((x, weights[c]))
+
+    def d(x, y):
+        return next((i for i, c in enumerate(order) if rows[x][c] != rows[y][c]), len(order))
+
+    for x in ids:
+        todo = [(x, len(order))]
+        seen = set()
+        while todo:
+            a, k = todo.pop()
+            assert a not in seen and k == d(x, a)
+            seen.add(a)
+            todo.extend((b, min(k, j)) for b, j in adj[a] if b not in seen)
+        assert len(seen) == len(ids)
+    ans = search(range(len(rows)))
+    for x in range(len(rows)):
+        assert ans[x] in ids and d(x, ans[x]) == max(d(x, a) for a in ids)
+
+
+if __name__ == '__main__':
+    rng = Random(87604)
+    cube = list(product(range(2), repeat=3))
+    for mask in range(1, 256):
+        sample = [v for i, v in enumerate(cube) if mask & (1 << i)]
+        for order in permutations(range(3)):
+            check(sample + cube, len(sample), order, rng, 2)
+    for _ in range(1000):
+        n = rng.randint(1, 55)
+        m = rng.randint(1, 20)
+        rows = [[rng.randrange(rng.choice([2, 3, 4])) for _ in range(m)] for _ in range(n+12)]
+        check(rows, n, rng.sample(range(m), m), rng, rng.choice([2, 3, 16]))
+    print('passed 1530 cube instances and 1000 random tables')

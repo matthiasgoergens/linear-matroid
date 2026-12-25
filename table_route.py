@@ -1,0 +1,140 @@
+"""Linear-comparison splitter algorithm. least/greatest are batch oracles.
+All row IDs and column IDs are integers. Symbols must be hashable.
+The prototype favours literal set construction over RAM efficiency.
+"""
+from itertools import combinations
+
+
+def components(edges, marked, threshold):
+    """Steiner tree compressed to paths. Each path asks one batch query."""
+    tree = {}
+    for a, b, c in edges:
+        tree.setdefault(a, {})[b] = {c}
+        tree.setdefault(b, {})[a] = {c}
+    for x in list(tree):
+        # A single pass can leave redundant branches. Prune leaves first.
+        while x in tree and x not in marked and len(tree[x]) == 1:
+            y = next(iter(tree[x]))
+            del tree[y][x]
+            del tree[x]
+            x = y
+    for x in list(tree):
+        if x not in marked:
+            if len(tree[x]) == 2:
+                (a, left), (b, right) = tree.pop(x).items()
+                del tree[a][x], tree[b][x]
+                tree[a][b] = tree[b][a] = left | right
+    return [(x, y, path | {threshold}) for x in tree
+            for y, path in tree[x].items() if x < y]
+
+
+def group(rows, edges, entries, least):
+    """Group (row, anchor, departure) by agreement through departure."""
+    buckets = {}
+    for x, a, i in entries:
+        buckets.setdefault((i, rows[x][i]), []).append((x, a))
+    parents = {}
+
+    def find(k):
+        while k in parents:
+            k = parents[k]
+        return k
+
+    jobs = [(key, a, b, query) for key, pairs in buckets.items()
+            for a, b, query in components(edges, {v for _, v in pairs}, key[0])]
+    for (key, a, b, _), c in zip(jobs, least([j[-1] for j in jobs]), strict=True):
+        if c == key[0]:
+            u, v = find((key, a)), find((key, b))
+            if u != v:
+                parents[u] = v
+    groups = {}
+    for key, pairs in buckets.items():
+        for x, a in pairs:
+            groups.setdefault(find((key, a)), []).append(x)
+    return list(groups.values())
+
+
+def build(rows, ids, columns, least, greatest, rng, divisor=16):
+    """Return (tree edges, batch closest-row function) on nonempty distinct rows."""
+    def diff(x, y, domain):
+        return {c for c in domain if rows[x][c] != rows[y][c]}
+
+    if len(ids) == 1:
+        return [], lambda queries: {x: ids[0] for x in queries}
+
+    sample = rng.sample(ids, max(1, len(ids)//divisor))
+    partial = {c for c in columns if rng.randrange(2)}
+    unique, duplicates = {}, []
+    for x in sample:
+        a = unique.setdefault(tuple(rows[x][c] for c in partial), x)
+        if a != x:
+            duplicates.append((x, a))
+    provisional, _ = build(rows, list(unique.values()), partial, least, greatest, rng, divisor)
+    keep = {c for _, _, c in provisional}
+    for a, b in duplicates:
+        keep.update(diff(a, b, columns))
+    tests = {}
+    for c in set(columns) - keep:
+        labels = {d for a, b, d in provisional if rows[a][c] != rows[b][c]}
+        if labels:
+            tests[c] = labels | {c}
+    for c, last in zip(tests, greatest(list(tests.values())), strict=True):
+        if c != last:
+            keep.add(c)
+
+    tree, search = build(rows, sample, keep, least, greatest, rng, divisor)
+    rest = set(ids) - set(sample)
+    anchors = search(rest)
+    dep = dict(zip(rest, least([diff(x, anchors[x], columns) for x in rest]), strict=True))
+    entries = [(x, anchors[x], dep[x]) for x in rest]
+    children = group(rows, tree, entries, least)
+    pairs = [p for child in children for p in combinations(child, 2)]
+    labels = dict(zip(pairs, least([diff(a, b, columns) for a, b in pairs]), strict=True))
+    labels.update({(b, a): c for (a, b), c in list(labels.items())})
+
+    # Learn all directions within each child's set of distinct splitters.
+    chunks = [{labels[a, b] for a, b in combinations(child, 2)} for child in children]
+    checks = [set(p) for chunk in chunks for p in combinations(chunk, 2)]
+    earlier = {frozenset(q): c for q, c in zip(checks, least(checks), strict=True)}
+    edges = tree.copy()
+    for child, chunk in zip(children, chunks, strict=True):
+        x = child[0]
+        edges.append((x, anchors[x], dep[x]))
+        scores = {c: sum(earlier[frozenset((c, d))] == d for d in chunk if d != c)
+                  for c in chunk}
+        parts = {v: v for v in child}
+        for a, b in sorted(combinations(child, 2), key=lambda p: -scores[labels[p]]):
+            if parts[a] != parts[b]:
+                edges.append((a, b, labels[a, b]))
+                old = parts[b]
+                for v in child:
+                    if parts[v] == old:
+                        parts[v] = parts[a]
+
+    def query(queries):
+        ans = search(queries)
+        # Queries may be arbitrary external rows. Tag them with fresh IDs
+        # for grouping even when they already occur in this layer.
+        external = {~x: x for x in queries}
+        jobs = {tag: diff(x, ans[x], set(dep.values())) for tag, x in external.items()}
+        live = [tag for tag in jobs if jobs[tag]]
+        probes = [(tag, ans[external[tag]], c) for tag, c in
+                  zip(live, least([jobs[t] for t in live]), strict=True)]
+        view = {x: rows[x] for x in rest}
+        view.update({tag: rows[x] for tag, x in external.items()})
+        for bucket in group(view, tree, entries + probes, least):
+            candidates = [x for x in bucket if x in rest]
+            if not candidates:
+                continue
+            for tag in bucket:
+                if tag in external:
+                    x = external[tag]
+                    a = candidates[0]
+                    for b in candidates[1:]:
+                        c = labels[a, b]
+                        if rows[x][c] == rows[b][c]:
+                            a = b
+                    ans[x] = a
+        return ans
+
+    return edges, query
