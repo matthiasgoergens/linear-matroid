@@ -65,6 +65,19 @@ def check(rank, n, rng):
         assert F(mistakes,8) <= value(yes,no)-value(0,0) <= upper
         errors += mistakes
 
+        # SHARP_MASK: reveal the actual subset and charge only pure errors.
+        yes = no = pure = 0
+        for d in queried:
+            y, f = value(yes | d,no), value(yes,no | d)
+            prev = value(yes,no)
+            assert min(y,f) >= prev and y+f-2*prev >= F(1,4)
+            cost = (a & d) in (0,d) and bool(a & d) != (y <= f)
+            pure += cost
+            yes |= d & a
+            no |= d & ~a
+            assert value(yes,no)-prev >= F(cost,8)
+        assert F(pure,8) <= value(yes,no)-value(0,0) <= deficit + r[a]-u(a)
+
     # Test the separation bound on a mask law with correlated labels.
     support = [rng.choice(masks) for _ in range(25)]
     t = min((F(sum(bool(a & (1 << i)) != bool(a & (1 << j)) for a in support),

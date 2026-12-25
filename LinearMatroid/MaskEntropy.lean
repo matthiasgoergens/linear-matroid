@@ -113,3 +113,56 @@ theorem local_saving (W child m z loss scale overhead : Rat)
   grind
 
 end LinearMatroid.MaskEntropy
+
+namespace LinearMatroid.MaskEntropy
+
+variable {α : Type} (mono : Bool → α) (v : List α → Rat)
+
+/-- The transcript records the entire subset of each block. Charge only
+a wrong prediction on an all-in or all-out block. -/
+def charged (p : List α) (x : α) : Prop :=
+  if v (mono true :: p) ≤ v (mono false :: p) then x = mono false else x = mono true
+
+open Classical in
+noncomputable def pureMistakes (p : List α) : List α → Rat
+| [] => 0
+| x :: xs => (if charged mono v p x then 1 else 0) + pureMistakes (x::p) xs
+
+open Classical in
+theorem mixed_forecast (p xs : List α)
+    (ok : ∀ q, q.length < p.length + xs.length →
+      (∀ x, v q ≤ v (x::q)) ∧
+      1 ≤ 4*((v (mono true::q)-v q)+(v (mono false::q)-v q))) :
+    pureMistakes mono v p xs ≤ 8*(v (xs.reverse ++ p)-v p) := by
+  induction xs generalizing p with
+  | nil => simp [pureMistakes]; grind
+  | cons x xs ih =>
+    obtain ⟨inc, gap⟩ := ok p (by simp)
+    specialize ih (x::p) (fun q h => ok q (by simp only [List.length_cons] at *; omega))
+    have one : (if charged mono v p x then (1 : Rat) else 0) ≤ 8*(v (x::p)-v p) := by
+      have := inc x
+      split
+      · rename_i h
+        unfold charged at h
+        split at h <;> subst x <;> grind
+      · grind
+    simp only [pureMistakes,List.reverse_cons,List.append_assoc,List.singleton_append]
+    grind
+
+/-- x = βtK, y = wK. The grid loss is absorbed, even when s = 0. -/
+theorem absorb_grid (x y s : Rat) (width : 1000*y = x)
+    (bound : x ≤ 96*(s+y)) (slack : 0 ≤ s) : x ≤ 107*s := by grind
+
+/-- Apply the entropy cutoff three times to the fourth moment. -/
+theorem fourth_cutoff (θ u : Rat) (hu : 0 ≤ u) (h : u ≤ θ) :
+    θ*u*u*u ≤ θ*θ*θ*θ := by
+  have ht : 0 ≤ θ := by grind
+  have hu2 := Rat.mul_nonneg hu hu
+  have ht2 := Rat.mul_nonneg ht ht
+  have pos : 0 ≤ θ-u := by grind
+  have a := Rat.mul_nonneg (Rat.mul_nonneg ht hu2) pos
+  have b := Rat.mul_nonneg (Rat.mul_nonneg ht2 hu) pos
+  have c := Rat.mul_nonneg (Rat.mul_nonneg ht2 ht) pos
+  grind
+
+end LinearMatroid.MaskEntropy

@@ -163,3 +163,11 @@ The argument leaves the linear comparison question open. In
 particular the fourth power in the informative-node test costs a
 factor k³ in combining levels. The proof is distributional and
 does not assume that any real weights are random.
+
+## Checks
+
+[Lean](LinearMatroid/MaskEntropy.lean) proves the mixed forecast
+inequality given the one-step inequalities, grid absorption and
+the fourth-power cutoff. [Exact rational tests](check_mask_entropy.py)
+check all masks in small examples for both forecasts. The entropy,
+minimax and asymptotic arguments remain written proofs.

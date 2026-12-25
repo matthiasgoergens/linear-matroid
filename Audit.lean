@@ -1451,3 +1451,6 @@ open LinearMatroid
 #print axioms MaskEntropy.high_mass
 #print axioms MaskEntropy.local_saving
 #print axioms RunFrontier.ledger_bound
+#print axioms MaskEntropy.mixed_forecast
+#print axioms MaskEntropy.absorb_grid
+#print axioms MaskEntropy.fourth_cutoff
