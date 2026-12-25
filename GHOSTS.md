@@ -220,6 +220,32 @@ before any comparison.
   later, in the residual, and that variance is not part of one
   telescoping sum with the round that created it.)
 
+**What a first study of case P found.** (An independent reader, by
+reading the channel proofs and checking the finite steps on 400
+random binary matroids with two or three nested prefixes. Stated
+confidence about 75%. Not written out as a proof.)
+
+* A chain version of the local theorem does hold. Let Xᵢ count the
+  prefixes containing label i, T = H(X), θ = T/m and
+  B′ = log₂(4K/θ) for K prefixes. If g ≤ cT/B′ then given the chain
+  one can predict u labels with E u ≥ Ω(T/B′) and the usual errors
+  and block sizes. The slack identity J(X) = ∑ₖ r(Aₖ) = X·1_G holds
+  for any family of prefixes, and the channel, time, spectral and
+  score-window steps use only the covariance and the score gap.
+* The strengthening to E u ≥ Ω(T) of CHANNEL_RETENTION is **not**
+  established for chains. Its occupation bound is specific to bits.
+  Ω(T) distinct labels is false for chains in general, since T can
+  exceed m.
+* So as it stands case P predicts Ω(V_F) labels for V_F B′ bits. That
+  is B′ per predicted label, the same logarithm again. Case P needs
+  either the retention step for chains in the rare regime, or a way
+  to predict from the flags without relocating.
+* In the single-prefix theorem m may be replaced by the number of
+  labels whose bit is not determined. Determined labels have zero
+  covariance rows, zero width and are never active, and every use of
+  m in the proof counts nonzero rows or variance. This supports the
+  compression principle of section 5 without the ghost lemma.
+
 Case I-b is the one the displaced pairs and both examples of
 CHANNEL_MARGINAL fall into when a ghost's partner is also a ghost,
 and case I-a when it is not.
