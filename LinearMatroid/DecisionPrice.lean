@@ -111,3 +111,25 @@ theorem overlapRounds (h w : Nat → Nat) (d z : Nat)
   exact Nat.le_trans (score d (by omega)) (bound d (by omega))
 
 end LinearMatroid.DecisionPrice
+
+namespace LinearMatroid.DecisionPrice
+
+/-- If the probability of no report times one plus the current load
+is at most one, another independent trial preserves this invariant. -/
+theorem missStep (q s p : Rat) (hq : 0 ≤ q) (hs : 0 ≤ s) (hp : 0 ≤ p)
+    (inv : q*(1+s) ≤ 1) :
+    q*(1-p)*(1+(s+p)) ≤ 1 := by
+  have := Rat.mul_nonneg (Rat.mul_nonneg hq hp) (show 0 ≤ s+p by grind)
+  grind
+
+/-- Scale the load by one third. Each unit of capped load earns at
+least a quarter of a distinct report. -/
+theorem cappedLoad (q s y : Rat) (hs : 0 ≤ s)
+    (cap : y ≤ 1) (load : y ≤ 3*s) (inv : q*(1+s) ≤ 1) :
+    y ≤ 4*(1-q) := by
+  by_cases h : q ≤ 3/4
+  · grind
+  have := Rat.mul_le_mul_of_nonneg_right (show 3/4 ≤ q by grind) hs
+  grind
+
+end LinearMatroid.DecisionPrice

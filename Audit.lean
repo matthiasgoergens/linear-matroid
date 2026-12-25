@@ -1982,3 +1982,5 @@ open LinearMatroid
 #print axioms LinearMatroid.DecisionPrice.propagate
 #print axioms LinearMatroid.DecisionPrice.overlap
 #print axioms LinearMatroid.DecisionPrice.overlapRounds
+#print axioms LinearMatroid.DecisionPrice.missStep
+#print axioms LinearMatroid.DecisionPrice.cappedLoad

@@ -11,7 +11,7 @@ with transcript T and expected cost C. Fix 0 < t ≤ 1/2.
 
 **Theorem.** There are nonnegative prices bᵢ(T), with
 
-    E Σᵢ bᵢ ≤ 4(C/R + K n/R + 24tn),                          (1)
+    E Σᵢ bᵢ ≤ 3(C/R + K n/R + 24tn),                          (1)
 
 for an absolute constant K. Given T, choose **any** set A of
 labels and any experiment comparing arbitrary original labels. It may
@@ -82,7 +82,7 @@ exact tree on histories outside the prior support.
 In fact we can charge **only the reports actually made**. Write
 π for the order, μ for its conditional law given T, and Dⱼ(π) for
 the labels reported by deterministic experiment j. There exist
-nonnegative prices pᵢ(T,π) with bᵢ(T) = E[pᵢ(T,π) | T] satisfying
+prices 0 ≤ pᵢ(T,π) ≤ 3/4 with bᵢ(T) = E[pᵢ(T,π) | T] satisfying
 (1) and
 
     (3/4) fⱼ ≤ cⱼ/R + 48 eⱼ/t + E[Σ_{i∈Dⱼ(π)} pᵢ(T,π) | T].
@@ -92,34 +92,53 @@ can read all the same inputs and even have identical sets of
 potential outputs. They do not compete for any price if they never
 report the same label on the same order.
 
-For each fixed T give every deterministic experiment j a weight
-λⱼ ≥ 0 subject to
+For fixed T prune repeated questions, leaving finitely many
+deterministic experiments. Assign arbitrary weights λⱼ ≥ 0.
+For each supported pair (i,π) write
 
-    Σ_{j : i∈Dⱼ(π)} λⱼ ≤ 1       for every i and π with μ(π) > 0.
+    Lᵢ(π) = Σ_{j : i∈Dⱼ(π)} λⱼ,      yᵢ(π) = min(1,Lᵢ(π)).
 
-We can prune repeated questions, so there are only finitely many
-experiments. Drop those never reporting on the support, which have
-nonpositive score. Every remaining λⱼ is at most one. Pick the
-weights using T alone. Select each experiment independently with
-probability λⱼ/4 and run it, ignoring the outcomes of the other
-experiments. Discard all reports on labels reported more than once.
+Choose weights using T alone. Run independent trials for each
+experiment j with expected number of executions λⱼ/3. For example,
+take an integer M ≥ max(1,λⱼ) and use M trials of probability
+λⱼ/(3M). Keep the first report of each label in a fixed trial
+order. A mistaken retained report requires a mistaken trial report.
 
-Conditional on T, a supported order and experiment j being run,
-each of its reports survives with probability at least 3/4 by the
-union bound over other selection coins. Thus
+Given T and π the chance q of missing label i satisfies q(1+s) ≤ 1
+where s = Lᵢ(π)/3. Indeed a trial of probability p reporting i on
+success multiplies q by 1−p and increases s by p. The invariant
+follows from (1−p)(1+s+p) ≤ 1+s. Thus 4(1−q) ≥ min(1,3s):
+if q > 3/4 use 1−q ≥ qs. Averaging gives
 
-    F ≥ E Σⱼ (λⱼ/4) (3/4) fⱼ,
-    k ≤ E Σⱼ (λⱼ/4) eⱼ,       Q ≤ C + E Σⱼ (λⱼ/4) cⱼ.
+    F ≥ (1/4) E Σᵢ yᵢ(π),
+    k ≤ E Σⱼ (λⱼ/3) eⱼ,       Q ≤ C + E Σⱼ (λⱼ/3) cⱼ.
 
-Insert in (3). In particular the expected *maximum* packing value
-with scores 3fⱼ/4 − cⱼ/R − 48eⱼ/t is at most the right side of
-(1), since we may optimise separately for each transcript. The
-finite linear programming dual assigns nonnegative mass to each
-supported pair (i,π), minimising total mass subject to covering
-every score by the mass on its reported pairs. Divide each mass
-by μ(π) to obtain pᵢ(T,π). This gives the claimed inequalities.
+Multiply (3) by three. The expected maximum, optimising separately
+for each T, of
+
+    (3/4) Σ_{i,π} μ(π) yᵢ(π) − Σⱼ λⱼ (cⱼ/R + 48eⱼ/t)
+
+is bounded by the right side of (1). This is a finite linear
+program with nonnegative variables λ,y and constraints y ≤ L
+and y ≤ 1. Its dual assigns masses aᵢ(π), zᵢ(π) ≥ 0 to those
+constraints respectively, minimising Σ z subject to
+
+    aᵢ(π) + zᵢ(π) ≥ (3/4) μ(π),
+    Σ_{π} Σ_{i∈Dⱼ(π)} aᵢ(π) ≤ cⱼ/R + 48eⱼ/t.
+
+We can decrease masses until the first inequalities are equalities.
+Set pᵢ(T,π) = zᵢ(π)/μ(π). This proves the claim by LP duality.
 Averaging permits randomised experiments. No independence between
 answers was used.
+
+Equivalently, **erase a small set of order-label pairs once for
+all experiments**. Erase those with pᵢ > 3/8. Their expected count
+per order is at most (8/3) times (1)'s right side. On the remaining
+pairs every experiment has conditional expected report count at
+most (8/3)(c/R + 48e/t), since even on erased pairs 3/4 − pᵢ is
+nonnegative. The erasure is for analysis and need not be detectable.
+For exact certificates this says every surviving report costs
+at least 3R/8 comparisons on average, with no additive overhead.
 
 One consequence is a direct sum bound for a collection of routines
 whose outputs are disjoint on each order. The routines may decide
@@ -206,6 +225,6 @@ we can already construct a cheap, accurate tree down to singleton
 leaves. Such a tree would itself violate (2) on the singleton tasks.
 
 [DecisionPrice.lean](LinearMatroid/DecisionPrice.lean) verifies
-the noisy price arithmetic, overlap payment, round growth and
+the noisy price arithmetic, independent trial bound, overlap payment, round growth and
 propagation of errors. The conditional probability estimates,
 packing duality, and recursive application are written proofs.

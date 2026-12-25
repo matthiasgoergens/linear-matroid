@@ -815,3 +815,8 @@ reported label), so experiments may compare anywhere. It yields
 a maximal inequality over a laminar path for conditional expected
 low-degree fractions. Please check the pricing argument and the
 scope of the path statement. The sum over depths remains open.
+
+Refinement in LOCAL_DECISION_PRICE.md. Capping the reward at one
+per pair in the primal LP bounds the dual prices by 3/4. We can
+erase o(n) pairs per order on average and get a purely multiplicative
+comparison charge on all remaining exact reports simultaneously.
