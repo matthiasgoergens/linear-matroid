@@ -224,6 +224,8 @@ Case I-b is the one the displaced pairs and both examples of
 CHANNEL_MARGINAL fall into when a ghost's partner is also a ghost,
 and case I-a when it is not.
 
+## 6. Gaps
+
 1. **Fraction that finishes.** (Gap, the main one.) Point four needs
    the expected deviation mass followed per label to be bounded, so
    that a constant fraction of labels never fail. With homogeneous
