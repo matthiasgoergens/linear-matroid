@@ -404,3 +404,4 @@ import LinearMatroid.RangeRelease
 import LinearMatroid.Uncross
 import LinearMatroid.RankSlack
 import LinearMatroid.LocalTimes
+import LinearMatroid.TreePeel

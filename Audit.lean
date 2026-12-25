@@ -2188,3 +2188,5 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalTimes.bill
 #print axioms LinearMatroid.LocalTimes.witness
 #print axioms LinearMatroid.LocalTimes.transfer
+#print axioms LinearMatroid.TreePeel.criterion
+#print axioms LinearMatroid.TreePeel.times
