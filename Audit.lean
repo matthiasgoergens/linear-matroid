@@ -2231,3 +2231,10 @@ open LinearMatroid
 #print axioms LinearMatroid.RangeCube.energy
 #print axioms LinearMatroid.RangeCube.second
 #print axioms LinearMatroid.RangeCube.square
+#print axioms LinearMatroid.CutPrices.adjacent
+#print axioms LinearMatroid.CutPrices.isolated
+#print axioms LinearMatroid.CutPrices.nonneg
+#print axioms LinearMatroid.CutPrices.line
+#print axioms LinearMatroid.CutPrices.monotone
+#print axioms LinearMatroid.CutPrices.collision
+#print axioms LinearMatroid.CutPrices.moment

@@ -1168,3 +1168,8 @@ promotions to certify a prediction with h K² errors for transcript height
 h and cost K of fractionally separating possible exchanges, paying each
 cut its winner count range. Can the square in the single-step inequality
 be improved? The doubled cycle only obstructs removing the height.
+
+CUT_PRICES.md reduces the single-step bound to K√m for m cuts or
+O(K^(3/2) √log(2+K)) by sparsification. The price proof allows arbitrary
+directions, so finding a better simultaneous margin for all possible
+displacements might help.

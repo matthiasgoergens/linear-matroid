@@ -1,5 +1,8 @@
 # Predicting from fractional cuts without forming intersections
 
+[Random cut prices](CUT_PRICES.md) improve the K² promotion bound
+to K√m for m cuts, or O(K^(3/2) √log(2+K)) for any number of cuts.
+
 Let P be the comparisons learned so far, with cheap labels first.
 Let R(A) be the [range of the number of winners](CHAIN_RANGE.md)
 in A over all extensions of P. Give arbitrary subsets A nonnegative

@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random cut prices](CUT_PRICES.md) improve the K² promotion bound
+to K√m for m cuts, or O(K^(3/2) √log(2+K)) for any number of cuts.
+
 [Fractional cuts](RANGE_CUBE.md) predict the basis without taking
 intersections. A cover of possible exchange pairs of range cost K
 allows at most K² new winners when promoting one comparison level.
