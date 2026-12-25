@@ -1,5 +1,10 @@
 # One projection predicts many smaller ones
 
+**[Local projections](LOCAL_RELEASE.md).** For sufficiently many random
+colours, all projected answers together cost expected linear overhead
+plus ordinary solves on minors of total size at most twice the rank.
+A shared repair allows repeated keys and arbitrary predictions.
+
 Fix any rank-q matroid on n labels, any reference basis B and any
 strict weight order. Release T ⊆ B by contracting B − T and keeping
 all other elements available. Write F(T) for the greedy winners,

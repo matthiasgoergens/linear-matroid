@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Local projections](LOCAL_RELEASE.md).** For sufficiently many random
+colours, all projected answers together cost expected linear overhead
+plus ordinary solves on minors of total size at most twice the rank.
+A shared repair allows repeated keys and arbitrary predictions.
+
 **[One projection predicts many](CROSS_RELEASE.md).** One training
 solve and the two-row search miss at most a cubic fraction of the
 union rank in expectation at small test bias. A common filter charges
