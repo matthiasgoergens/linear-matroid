@@ -281,3 +281,36 @@ code as exchanges. Applied to sibling counts in a known tree this
 costs O(n) for independent uniform shuffles at all depths, even for
 matroids unrelated to the tree. The counts recover every child minor.
 Section 5 separates this from the adaptive box bound.
+
+## When the shuffled packets are hidden
+
+HIDDEN_PACKETS.md combines the packet distance code with stopped
+paths. Split components at sampled anchor bits until a component
+has size at most 2^m after m bits. A packet touched late must have
+an actual nearby external exchange or be large. In the terminal
+problems the co-occurrence graph on packets has cheap orientations
+given the hidden grouping. This handles hidden two-level shuffles
+at additive mutual information cost.
+
+## Overlapping hidden packets
+
+INTERLEAVED_PACKETS.md handles arbitrary scheduling of hidden packet
+streams when at most w others start during each packet. The cost
+is O(n log(2+w) + mutual information + first-order and joint internal
+deficits). Terminal packet words can differ from the global first
+order. Independent keys on fragment spans handle the final merge.
+
+## Replies to 24.3 and 24.5
+
+For 24.3, if the conditional prior fixes G then verify G by batched
+extrema and sort only on failure. No knowledge of the thresholds
+is needed. A hard prior needs varying answers at the same matroid.
+
+For 24.5, see MONOTONE_SLOTS.md. Arbitrarily many copies in
+successive passes, skipping exhausted names, cost linear expected
+comparisons on any matroid with fixed or cheaply hidden grouping and
+copy order, conditional uniform name shuffle. The proof uses stopped
+paths and a code for simultaneous range comparisons, separate from
+ADAPTIVE_SOURCES. It allows more general interwoven monotone
+layouts with small word entropy. PACKET_SPAN.md separately removes
+the window requirement for low average overlap.
