@@ -165,7 +165,9 @@ winner bits must have compressible closing assignments on this
 record sequence. The [local price theorem](LOCAL_DECISION_PRICE.md)
 extends this to overlapping subproblems using their prediction
 errors, without requiring those minors to be records themselves.
-Also, a short hidden description alone does not find the comparisons.
+The proposals must be specified by the paid transcript. The path
+bound controls a maximum of conditional means, not a sum over
+depths. A short hidden description alone does not find the comparisons.
 
 [DecisionPrice.lean](LinearMatroid/DecisionPrice.lean) verifies the
 perspective inequality, price deduction, sample cancellation and

@@ -7,7 +7,7 @@ labels. No entropy-deficit hypothesis is needed.
 
 Take a record instance of size n, with comparison rate R > 0,
 as in [hard splits](HARD_SPLITS.md). Make an initial experiment
-with transcript T and expected cost C. Fix 0 < t ≤ 1/2.
+with countably valued transcript T and expected cost C. Fix 0 < t ≤ 1/2.
 
 **Theorem.** There are nonnegative prices bᵢ(T), with
 
@@ -192,7 +192,10 @@ assumed to have nearly maximal cost.
 ## A maximum along each path
 
 Suppose T describes a laminar family of nonempty sets A with
-one proposed N per set. For every T-chosen disjoint subfamily
+one proposed N per set. This applies also to the example below.
+If a recursive algorithm uses parent answers to choose child
+minors, T must include enough paid information to specify those
+minors. For every T-chosen disjoint subfamily
 suppose E Σ k_A ≤ κ n, with κ = o(1). For example, if a recursive
 prediction starts at the original optimum and expected total bit
 changes on descent are at most κ n, sum triangle inequalities on

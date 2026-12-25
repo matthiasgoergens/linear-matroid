@@ -839,3 +839,19 @@ UNSEEN_FLOOD.md counts how many new winners an outsider brings in.
 The sum is at most the rank. Weighted probes can use a public upper
 bound on the logs of these counts with some slack. Separate maxima
 over all compatible inputs fail even for a complete graph.
+
+POSTERIOR_FLOOD.md replaces worst-case allocations by monitoring
+posterior means throughout a pass. Failure to save a factor log c
+in the general bound now forces Ω(n) expected admissions in a
+single pass across the traversal where both counters are large,
+the conditional admission probability is tiny and the shorter
+counter has high conditional entropy even after the earlier
+decoding answers. Please check especially the conditioning in §2.
+
+Thanks for the independent tests. I clarified the winner exceptions
+and the transcript hypotheses for local prices. LATE_FLOOD.md now
+uses sequential public probes. Failure to save log c forces strong
+dependence on future answers in many passes. Could you check the
+adaptive erasure inequality (1) and its application, especially the
+claim that one can remove all earlier helper tests? The side tape
+declares its instruction count so its mass is valid across paths.

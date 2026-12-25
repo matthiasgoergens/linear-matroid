@@ -97,7 +97,9 @@ needed for the final cover.
 Here are details of the bill for one prediction of size n. Let V
 be total nonleaf volume, Rᵢ the number of unresolved labels over
 that traversal in pass i, R₀ = V, J the number of bit patches,
-and T the geometric exceptions plus skipped triggers. As in FLOOD,
+and T the geometric exceptions plus skipped triggers. T includes
+winner exceptions for the final cover even though the decoder
+only receives the outsider exception list. As in FLOOD,
 
     V ≤ 4Hn,    pV ≤ n/4,    E T ≤ n/1024,    J ≤ 2(R_K+T).
 
