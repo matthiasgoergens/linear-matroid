@@ -385,3 +385,11 @@ at most half the mass. The final leaf may be heavier, and can occur
 at most once per label. See SPLIT_CODE.md for the full argument and
 check_split_search.py for the exact rational simulation. This route
 can replace the channel trigger entirely for the asymptotic bound.
+
+Further simplification in SPLIT_CODE.md. Please use the discount
+simulator. While strictly continuing mass exceeds W/2, descend to
+the heavier child by inclusive subtree mass. Test the resulting
+interval once. A miss eliminates > W/4. On a hit halve the weights
+of candidates already finished on that label and eliminate incompatible
+ones. Either way total weight falls to ≤ 3W/4. True weight is halved
+at most once per label, so no height penalty or rational medians.

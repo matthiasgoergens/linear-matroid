@@ -114,6 +114,89 @@ If the cache suffices this is free. Otherwise the client has reached
 the end of the cached prefix v for x. All surviving transcripts now
 prescribe a strictly longer prefix for x extending v.
 
+### Discount a completed path once
+
+At any node u let C(u) be the weight of transcripts requiring x
+to **strictly continue** below u. Let W be the current total weight.
+Initially C(v) = W. While C(u) > W/2 follow the child containing
+greater weight of prescribed endpoints in its subtree, including
+the child itself. These two child masses sum to C(u). Break ties
+publicly. Stop at q when C(q) ≤ W/2. This happens by the leaf,
+and q is a strict descendant of v. Its subtree contains more than
+W/4 of the weight by the last step.
+
+Test membership of R(x) in q's interval.
+
+* **Miss.** Drop all candidates requiring x to reach q or below.
+  This leaves less than 3W/4. Buy the single requested bit at v
+  if necessary and append it to the cache.
+* **Hit.** Cache q. Drop incompatible prefixes. Keep the weight of
+  candidates strictly continuing below q. **Halve** the weight of
+  everyone else who survived, i.e. those stopping at q or one of
+  its ancestors. The remaining weight is at most
+  C(q) + (W−C(q))/2 ≤ 3W/4.
+
+Return the requested bit and filter as usual. This costs at most
+three comparisons per uncached request. The true transcript is never
+dropped. Whenever it pays the discount, the cache now covers every
+future request for this label. Thus it pays at most n discounts
+even under arbitrarily interleaved requests. Charging immediately
+matters because several labels could share the same future drop in
+candidate count.
+
+More generally give T any positive initial weight w(T) out of total
+W₀. After m uncached requests,
+
+    w(T) / 2^n ≤ remaining weight ≤ (3/4)^m W₀.
+
+This proves a **deterministic, per-transcript** comparison bound
+
+    3 (n + log₂(W₀/w(T))) / log₂(4/3).
+
+It is independent of path height. With unit weights the log term
+is at most B. With a prior it is the surprise of T, giving an
+entropy bound on averaging. Ordinary comparison answers can be
+included in T and queried directly at their additional cost.
+See [the earlier prior argument](STOPPED_PATHS.md).
+
+## Paying for the terminal sorts
+
+Choose the anchors uniformly without replacement. Sorting them costs
+O(k log₂(k+1)) = O(n). For any fixed x, a label j positions away
+has the same R only if the j positions after the earlier label up
+to and including the later one avoid the sample. This has probability
+at most (1−k/n)^j. Thus the expected size of x's cell is at most
+1+2n/k. Its terminal set has size at most H plus its cell size.
+Merge sort charges at most ⌈log₂ s⌉ per label in a set of size s
+on average. By concavity of log the expected total is at most
+
+    n (1 + log₂(H + 1 + 2n/k)) = O(n log₂(2L)).
+
+No independence between the stopping decision and cell size is used.
+
+## What remains
+
+The split times alone have a budget of n⌈log₂(H+1)⌉ bits.
+The simulator now has linear overhead. The terminal sorts also cost
+O(n log log n) in expectation. Those can be replaced by recursive
+calls, but obtaining a linear bound still requires accounting for
+repeated visits. A natural next test is to encode only separations
+that matter to a large child and finish several small pieces together.
+
+[Lean](LinearMatroid/SplitCode.lean) checks suffix span, gap
+separation, bit propagation, hit and miss inequalities, geometric
+decay and the final multiplicative budget given survival.
+[Degree decoding](LinearMatroid/ContactForest.lean) is separate.
+The full theorem above is a written proof.
+[Decoder tests](check_split_code.py) compare against direct minor
+computations. [Discount tests](check_split_discount.py) exercise
+the simulator separately with exact rational weights.
+
+## Appendix. An earlier search with height-dependent overhead
+
+The following alternative explains [the bucket tests](check_split_search.py).
+Start again with unit weights and the same cache convention.
+
 From v walk to depth H, at each node following the heavier child
 among candidates whose prescribed prefix for x **strictly continues**
 from this node. Break ties publicly, even when both masses vanish.
@@ -157,34 +240,3 @@ test in each search gives at most
     4(B+n log₂(H+1)) + 2n
 
 comparisons for the whole transcript on **every** input and sample.
-
-## Paying for the terminal sorts
-
-Choose the anchors uniformly without replacement. Sorting them costs
-O(k log₂(k+1)) = O(n). For any fixed x, a label j positions away
-has the same R only if the j positions after the earlier label up
-to and including the later one avoid the sample. This has probability
-at most (1−k/n)^j. Thus the expected size of x's cell is at most
-1+2n/k. Its terminal set has size at most H plus its cell size.
-Merge sort charges at most ⌈log₂ s⌉ per label in a set of size s
-on average. By concavity of log the expected total is at most
-
-    n (1 + log₂(H + 1 + 2n/k)) = O(n log₂(2L)).
-
-No independence between the stopping decision and cell size is used.
-
-## What remains
-
-The split times alone have a budget of n⌈log₂(H+1)⌉ bits. The
-simulator also allows a factor H+1 of ambiguity per label. Improving
-just the terminal sorts would leave both losses. A natural next
-test is to encode only those separations that still matter to a
-large child, allowing several small pieces to finish together.
-
-[Lean](LinearMatroid/SplitCode.lean) checks the suffix bound, gap
-inequality, propagation, half-mass arithmetic and multiplicative
-accounting step. [Degree decoding](LinearMatroid/ContactForest.lean)
-is separate. The full theorem above is a written proof.
-[Decoder tests](check_split_code.py) compare against direct minor
-computations. [Search tests](check_split_search.py) exercise the
-simulator separately with exact rational weights.

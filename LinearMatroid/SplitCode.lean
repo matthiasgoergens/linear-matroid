@@ -64,3 +64,33 @@ theorem account (w v b d : Nat) (miss : 2^b*v ≤ w) (dev : 2^d*v ≤ w) :
   exact Nat.mul_le_mul miss dev
 
 end LinearMatroid.SplitCode
+
+namespace LinearMatroid.SplitCode
+
+theorem missBound (w left right kept : Nat) (walk : w < 2*(left+right))
+    (heavy : left ≤ right) (drop : kept+right ≤ w) : 4*kept ≤ 3*w := by omega
+
+theorem hitBound (w continuing stopped kept : Nat) (stop : 2*continuing ≤ w)
+    (total : continuing+stopped ≤ w) (discount : 2*kept = 2*continuing+stopped) :
+    4*kept ≤ 3*w := by omega
+
+/-- All weights scaled into common integer units. -/
+theorem decay (w : Nat → Nat) (step : ∀ i, 4*w (i+1) ≤ 3*w i) (m : Nat) :
+    4^m*w m ≤ 3^m*w 0 := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Nat.pow_succ, Nat.pow_succ, Nat.mul_assoc]
+    apply Nat.le_trans (Nat.mul_le_mul_left _ (step m))
+    rw [← Nat.mul_assoc, Nat.mul_comm (4^m), Nat.mul_comm (3^m) 3,
+        Nat.mul_assoc, Nat.mul_assoc]
+    exact Nat.mul_le_mul_left _ ih
+
+theorem budget (m n initial final truth : Nat)
+    (steps : 4^m*final ≤ 3^m*initial) (survives : truth ≤ 2^n*final) :
+    4^m*truth ≤ 3^m*(2^n*initial) := by
+  apply Nat.le_trans (Nat.mul_le_mul_left _ survives)
+  rw [Nat.mul_left_comm, Nat.mul_left_comm (3^m)]
+  exact Nat.mul_le_mul_left _ steps
+
+end LinearMatroid.SplitCode

@@ -1672,3 +1672,7 @@ open LinearMatroid
 #print axioms SplitCode.propagate
 #print axioms SplitCode.half
 #print axioms SplitCode.account
+#print axioms SplitCode.missBound
+#print axioms SplitCode.hitBound
+#print axioms SplitCode.decay
+#print axioms SplitCode.budget
