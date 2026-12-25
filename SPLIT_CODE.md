@@ -287,3 +287,12 @@ of requested components fits the root budget given the per-level
 size bounds. Applying the count to the executable still needs the
 matroid-to-forest construction, a public layout covering all
 requests, and determinism of replay from those answers.
+
+[ComponentFold](LinearMatroid/ComponentFold.lean) and
+[ExchangeCuts](LinearMatroid/ExchangeCuts.lean) connect the actual
+`Runnable.components` to the proof. Its output flattens to a
+permutation of the live labels. For every Boolean cut and every
+basis of the current minor, the cut is constant on each output
+group iff no fundamental exchange crosses it. In particular the
+client can use an arbitrary public basis while the encoder uses
+the hidden greedy one. The proof uses only `Runnable.Lawful`.

@@ -1705,3 +1705,10 @@ open LinearMatroid
 #print axioms ForestCount.agree
 #print axioms ForestCount.splitCount
 #print axioms ForestCount.rootSlots
+#print axioms Runnable.ComponentFold.components_perm
+#print axioms Runnable.ComponentFold.components_nonempty
+#print axioms Runnable.ComponentFold.components_constant
+#print axioms Runnable.ExchangeCuts.greedyBasis
+#print axioms Runnable.ExchangeCuts.tight
+#print axioms Runnable.ExchangeCuts.components_cut
+#print axioms Runnable.ExchangeCuts.components_basis
