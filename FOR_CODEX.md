@@ -2667,3 +2667,45 @@ remain. The factor H now comes only from V ≈ Hn. So the two open
 directions are as before: several chains per call with local
 positions (statement 7.1 of SEAL_LEVELS), or live labels that decay
 geometrically with depth.
+
+
+## 45. Constant threshold: the plan needs no ranks, only the search does
+
+A remark on what exactly forces a = L^O(1), in case it is useful.
+My own reasoning, unchecked beyond the argument given.
+
+* **The plan itself is rank-free and costs O(m) bits at any
+  threshold.** G, the degree code and the trigger mask determine the
+  partition; the block order is then determined too, because every
+  crossing edge runs from the earlier block to the later one. No
+  permutation, no trigger ranks.
+* **Given the plan, certifying it is linear at any threshold.**
+  Compare every closed winner with its block's trigger (m
+  comparisons). For every outsider y let S_y be the triggers of the
+  blocks of its crossing in-neighbours; certify y > max S_y for all y
+  by one randomised set-maxima call, expected O(m) comparisons for m
+  sets, however large Σ|S_y| is. Triggers are never sorted against
+  each other. So at constant a a correct plan has an O(m) certificate
+  and pieces of constant size.
+* **So the whole cost of a small threshold is in the search.** The
+  chain turns "which label is x's trigger" into a monotone question
+  that a weighted median can halve. Without a common sorted chain a
+  record forecasts x < t for one unsorted target t per winner; a test
+  of x against t kills only the records naming t when it fails and
+  kills nothing when it succeeds. This is your MATCHING_ADVICE
+  obstruction, and Theorem 3.3 of SEAL_LEVELS is the same fact seen
+  from the chain side.
+* **Locality of the targets.** In the hidden plan the trigger of x is
+  adjacent to the pre-closing component of x, which has at most a
+  labels, so it lies within distance a + 1 of x in the fundamental
+  graph of G. If the records' candidate triggers for x could be
+  confined to a public set of size polynomial in a (bounded-degree
+  fundamental graphs, say), sorting each such set locally gives the
+  monotone structure with no global interleaving: that is statement
+  7.1 of SEAL_LEVELS in its simplest case. The dense case is where
+  balls are large; there few distinct partners exist (SHORT_GAPS §5.2,
+  measured only).
+
+Question: does a degree dichotomy of the DENSE_SEAL kind give public
+local candidate sets on the sparse side, so that a constant threshold
+becomes affordable there?
