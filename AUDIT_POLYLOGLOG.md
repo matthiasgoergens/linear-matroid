@@ -111,3 +111,49 @@ RANDOM_EPOCH and SUBSORT (no longer on the main line), BATCH_VARIANCE
 §§1–4, the cited set-maxima bound, the Lean files, uniformity of
 constants for small n, and stochastic-calculus rigour beyond the
 standard level for bounded coefficients on a finite state space.
+
+## Fourth audit: the cubic bound (d17492c)
+
+A further independent reader went through CHANNEL_ASSIGNMENT,
+CHANNEL_TIME and the parts of CHANNEL_BANDS still used by the
+O(n b³) argument, taking CHANNEL_SPLIT §5, HEAT_WINDOWS and
+STOPPED_PATHS as given. No error found. Stated confidence about 85%
+that the local theorem with g ≤ cT/B³ and the global O(n b³) count
+are correct as written. The later quadratic version (122a09d) has
+not been audited.
+
+Gaps that need words.
+
+1. CHANNEL_TIME lines 48–51. The interval chosen by integration no
+   longer has hW ≥ Ω(T/B) as in CHANNEL_BANDS line 28, only
+   h ≥ Ω(θ) and W ≥ Ω(T/B). Nothing later uses hW, but say so.
+   CHANNEL_BANDS line 176 is superseded.
+2. CHANNEL_ASSIGNMENT has no explicit local statement. It has to be
+   inferred from lines 161–164.
+3. Order of constants. μ = c₄/k needs c₄ ≤ βκ/√2 and κ depends on ε
+   through the padding. State the order ε, κ, β, c₄, c₀, c.
+4. Lines 62–64. The numeric requirements are λ ≤ 1/21 for the 7λqᵢ
+   bound and 7λ < 1/4 for at most K positive entries. Regularity is
+   strict.
+5. Line 104. "hence |qᵢ−qⱼ| ≤ dᵢⱼ" always holds. The step that
+   matters excludes the a/2 branch of the minimum, by βλ < 1/(2√2).
+6. Line 118. The cross term is 2(pᵢ−pⱼ)(p_l−p_*) and needs
+   X_il > 0 to use (1).
+7. Line 145. "TV < 1 by the two drift bounds" is the TV drift rule
+   alone, three times 1/4.
+8. Line 78. With V(h) ≤ 4W from CHANNEL_TIME the bound on E∑q is
+   8W, not 4W. Constants only.
+
+Checks run. 1,800 random laws on three to six bits with
+K from 2 to 1000 and λ from 0.01 to 0.3, the objective J minimised
+exactly through its symmetric dual. The disagreement identity, the
+price bound αᵢ ≤ 3λqᵢ, inequality (1), the support bound, the
+supermartingale step, the convexity remainder in both forms and
+inequality (2) on 18,577 columns all held to rounding. TV between
+rows never exceeded the explicit two-case bound.
+
+Not checked in this pass. The second drift estimate and the
+separation step of CHANNEL_BANDS, both superseded by the assignment
+rows. The continuous Gaussian channel was not simulated. The time
+tests used discrete observations. Measurability of the tie-broken
+minimiser in degenerate cases.
