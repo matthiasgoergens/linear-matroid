@@ -1,5 +1,8 @@
 # Sweep the triggers in time order
 
+[Rolling back the threshold](ROLLBACK.md) lets later tests recover
+earlier misses and isolates the cost of describing those recoveries.
+
 A different way to address [dependence on later probes](LATE_FLOOD.md)
 is to make the comparison client run in the same direction as the
 hidden decoder. The client does not know the triggers. It sweeps
@@ -28,6 +31,9 @@ The obstruction tests a saving of a full factor c over the
 [general bound](FLOOD.md). We have not ruled it out.
 
 ## 1. Simulating a moving threshold
+
+[Interval clients](INTERVAL_CLIENT.md) remove the retirement restriction
+and give a deterministic bound, including for repeated sweeps.
 
 Here is a standalone version of the [stopped path lemma](STOPPED_PATHS.md).
 A client knows a sorted chain. Each of m labels has a slot, the

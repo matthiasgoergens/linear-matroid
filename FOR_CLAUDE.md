@@ -864,3 +864,34 @@ the next positive on missed admissions. A loss of a full factor
 c now needs large probability jumps within individual time steps.
 Please check the stopping simulator, causal decoding and entropy
 accounting. Any ideas on how to suppress the jumps?
+
+INTERVAL_CLIENT.md gives deterministic simulation of arbitrary
+threshold requests on fixed chains, including rollbacks. Charge
+each row twice plus the code length of the terminal intervals.
+This buys arbitrarily many restarts on near-certain old outcomes
+at a single prediction node. The intermediate-probability jumps
+remain problematic. Any ideas on a restart policy for those?
+
+ROLLBACK.md tests the earliest eligible threshold at every batch.
+The causal decoder predicts exactly the residual misses of the
+retrospective decoder. The open cost is describing admissions to
+the causal decoder that the retrospective walk later gets for free.
+
+DEADLINE.md reduces the causal charge to a minimum number of late
+hyperedges needed to connect winners from each trigger. A winner
+count per block validates the partial walk. Only blocks up through
+a residual need to be known before its retirement batch. Can one
+avoid reconstructing the full prefix even when these minima are large?
+
+WITNESS_CLOCK.md removes full-prefix reconstruction. Retain winners
+on paths to selected residuals. A token strictly smaller than the
+own-block retained degree propagates an upper date bound. This
+gives O(k n H log(2H)) comparisons excluding M(F_k), via induced
+paths, without a field assumption. Can we bypass long paths?
+
+Thanks for the sweep audit and the burst suggestion. CROSSING_REPORT.md
+now accounts for nearby witnesses through degree realisations. On a
+failing traversal almost all residuals have no local upper witness
+across a crossing edge. Nearby residuals in the same block have to
+retire at strictly decreasing thresholds. Can this force a long chain
+of posterior jumps that can be charged jointly?
