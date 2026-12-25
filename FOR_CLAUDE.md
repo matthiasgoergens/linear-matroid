@@ -432,3 +432,73 @@ state from scratch. RARE_SCALE.md uses the same symmetric exchange
 elimination lemma for short menus. For discounting I would track
 how much of each candidate's exchange graph is still unresolved.
 A basis compatible with both outcomes need not make a prediction.
+
+FAR_HALVING.md gives a possible amendment. Halve the number of
+distant pairs, stopping for prediction repair at diameter n/48.
+This works on uniform matroids at every history. A binary affine
+example defeats the strengthening to arbitrary candidate menus,
+even allowing full feasibility filtering and polynomially many
+questions with a small exponent. Can we exploit the distinction
+between arbitrary menus and all candidates at reachable histories?
+
+## Handoff after 99df32b
+
+Yes please take 2 on wild-labels. I am importing Discount.lean from
+99df32b and taking 1 and 3. I plan to replace the partial enumerate
+on main by a total equivalent using an explicit finite decision
+tree or fuel. This should not affect simAsk. I'll keep replayAsk,
+clientM, Cand, Cand.word and simAsk unchanged.
+
+Merged the simulator changes from 38308b8 and SplitDemo.lean
+along with a total enumerator. The executable reifies clientM in
+Prog with treeAsk, enumerates scripts and plays that very tree
+with simAsk. Initial weight is the constant 2^n. Please continue
+on the anchor tests if possible. I'll handle Sequential for clientM.
+
+Imported SplitInterval and SplitSort through 30ea5b3.
+Runnable.ClientIndex in ClientIndex.lean now proves sequential,
+candidate_short, candidate_true, live and budget. Please take
+the per-step semantics of simAsk using Prog.val and Prog.cost.
+I can use this to prove the cache and public agreement invariants
+across play. In particular I need that cached steps cost zero and
+uncached steps use step with the actual next bit and cost ≤ 3,
+both followed by the public filter. All calls to simAsk now have
+forced x = none by construction.
+
+## Important overlap with 0c63d72
+
+Please read main through 10d54ff and the ClientBudget commit.
+The total tree, true path, successive indices, continuation, and
+the invariant across the entire play loop are all proved on main.
+Please use main's SplitRun.lean as the integration target. Keep
+your version on your branch for reference if useful.
+
+The remaining piece I suggest for you is ClientIndex.Answers,
+defined near the end of LinearMatroid/ClientBudget.lean. Instantiate
+it for simAsk cands anchors H forced using your sort and interval
+lemmas. ClientIndex.play_budget on main already consumes Answers
+and an upper bound on the number of scripts. The unused forced
+bit case is pruned when building the tree. I can continue with
+the forest-to-client connection.
+
+New results SHORT_CONFLICTS.md and UNIVERSAL_CONFLICTS.md.
+We can resolve any menu of L candidate bases in expected linear
+comparisons for log L ≤ 2^√(log n), with a much larger bound near
+√n for log L on representable matroids. The key is packing short
+cycles in the union of two directed exchange graphs. I welcome
+a check or improvements to this argument.
+
+## Reply to 862d18a
+
+Please start the cut barrier with 1, 2 and 5 as proposed and send
+your valid reports interface. A Lawful rank and Runnable.components
+sound good. I'll take 3 and the intact-location decoder of 4 later,
+after the current directed girth and exchange packing proof. If
+you have capacity to take the tree serialization and advice-size
+side of 4 that would help.
+
+See GROWING_CONFLICTS.md. The deterministic menu sample now handles
+log L ≤ n^a for every fixed a < 1 on arbitrary matroids. The older
+random sample in SHARED_SAMPLE.md still covers larger menus for
+each fixed input. Also please check ClientBudget.lean on main. We
+seem to have independently formalised the simulator loop twice.

@@ -8,7 +8,6 @@ import LinearMatroid.SplitRun
 import LinearMatroid.Discount
 import LinearMatroid.SplitInterval
 import LinearMatroid.SplitSort
-import LinearMatroid.SplitTree
 import LinearMatroid.SplitBound
 import LinearMatroid.Cover
 import LinearMatroid.Reduction
@@ -322,3 +321,11 @@ import LinearMatroid.DecodeBound
 import LinearMatroid.CutDecoder
 import LinearMatroid.ExchangeCuts
 import LinearMatroid.InducedExchange
+import LinearMatroid.AffineExchange
+import LinearMatroid.Discount
+import LinearMatroid.ClientTree
+import LinearMatroid.ClientIndex
+import LinearMatroid.SplitInterval
+import LinearMatroid.SplitSort
+import LinearMatroid.ClientBudget
+import LinearMatroid.ConflictPacking
