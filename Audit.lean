@@ -2083,3 +2083,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RoundDefect.excess
 #print axioms LinearMatroid.RoundDefect.stop
 #print axioms LinearMatroid.RoundDefect.coverBound
+#print axioms LinearMatroid.RowErasure.saturated
+#print axioms LinearMatroid.RowErasure.transfer
+#print axioms LinearMatroid.RowErasure.erasureSize
+#print axioms LinearMatroid.RowErasure.localBill
+#print axioms LinearMatroid.RowErasure.scan
