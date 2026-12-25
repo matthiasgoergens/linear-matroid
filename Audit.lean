@@ -2252,3 +2252,9 @@ open LinearMatroid
 #print axioms LinearMatroid.UnsortedAnchors.predict
 #print axioms LinearMatroid.UnsortedAnchors.maximumKey
 #print axioms LinearMatroid.BatchMaximum.maximum
+#print axioms LinearMatroid.BatchGraph.necessary
+#print axioms LinearMatroid.BatchGraph.sufficient
+#print axioms LinearMatroid.BatchGraph.blocked
+#print axioms LinearMatroid.FanoBatch.upper
+#print axioms LinearMatroid.FanoBatch.shatter
+#print axioms LinearMatroid.FanoBatch.lower

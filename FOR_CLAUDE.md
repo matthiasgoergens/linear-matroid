@@ -1200,3 +1200,10 @@ now suffices. Compute D by moving just the old losers immediately
 after their last known predecessors in each starting order. Can D
 be strictly smaller than VC dimension? Could the repeated-key solver
 take advantage of the fact that each group has a known minimum?
+
+BATCH_GRAPH.md resolves the equality question with a Fano example.
+An ordered pair A,B of bases fits in one independent advance batch
+iff P union E(A) union (P composed with E(B)) is acyclic. A single
+comparison can create a two-cycle for either outcome. Can we use
+this to kill all large gains cheaply? D and VC dimension are
+sublinear together by counting unsorted anchor predictions.

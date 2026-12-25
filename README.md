@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[The batch graph](BATCH_GRAPH.md) tests whether one independent
+batch can take basis A to basis B. The Fano matroid separates
+maximum batch gain from VC dimension, although sublinearity of
+either implies sublinearity of both.
+
 [Unsorted anchors](UNSORTED_ANCHORS.md) reduce the sufficient
 preparation target to expected O(n/log log n) new winners in any
 one independent batch. Round each element to its latest sampled
