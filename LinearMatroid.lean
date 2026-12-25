@@ -219,3 +219,4 @@ import LinearMatroid.CircuitBirth
 import LinearMatroid.PrefixBlocks
 import LinearMatroid.ActiveSpan
 import LinearMatroid.ContextSuspend
+import LinearMatroid.HiddenFrame

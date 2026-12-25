@@ -1293,3 +1293,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ContextSuspend.progress
 #print axioms LinearMatroid.ContextSuspend.residual
 #print axioms LinearMatroid.ContextSuspend.priced
+#print axioms LinearMatroid.HiddenFrame.exception
+#print axioms LinearMatroid.HiddenFrame.monotone
+#print axioms LinearMatroid.HiddenFrame.charge
+#print axioms LinearMatroid.HiddenFrame.forget
+#print axioms LinearMatroid.HiddenFrame.redirect
+#print axioms LinearMatroid.HiddenFrame.smallRank
