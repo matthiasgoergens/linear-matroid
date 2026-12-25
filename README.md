@@ -12,9 +12,10 @@ for every matroid and input order, with randomness only in sampling
 anchors. The enumeration can be exponential. Lean covers selected lemmas.
 
 **[A matching lower bound for reporting all splits](CUT_BARRIER.md).**
-Even adaptive interval cuts down to polylogarithmic component size
+Even adaptive interval cuts down to size n^α for fixed 0 < α < 1
 can force Ω(n log log n) comparisons on nested and outerplanar graphic
-matroids. This holds with the optimum fixed and public.
+matroids. The optimum can be public and n/24 labels can be removed
+individually for free.
 
 **[Earlier general expected comparison bound](CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in

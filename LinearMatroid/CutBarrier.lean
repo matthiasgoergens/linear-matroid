@@ -46,3 +46,20 @@ theorem persists (lo hi a b y : Nat) (inside : lo ≤ a ∧ b ≤ hi)
     y = a ∨ y = b := by omega
 
 end LinearMatroid.CutBarrier
+
+namespace LinearMatroid.CutBarrier
+
+/-- A protected home contains m resident losers and 2m core
+resident winners. Fewer than m removals leave a large component
+and both kinds represented. -/
+theorem core (m w l : Nat) (few : w+l < m) :
+    0 < m-l ∧ m < 2*m-w ∧ 2*m < (2*m-w)+(m-l) := by omega
+
+/-- One charged satellite can be lost per removed satellite, and
+all m satellites of a damaged home are paid by m removed residents. -/
+theorem retained (N m damaged res sat lost kept : Nat)
+    (paid : damaged*m ≤ res) (missing : lost ≤ damaged*m+sat)
+    (half : 2*(lost+kept) = N) :
+    N ≤ 2*kept + 2*(res+sat) := by omega
+
+end LinearMatroid.CutBarrier

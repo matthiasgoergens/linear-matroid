@@ -1680,3 +1680,5 @@ open LinearMatroid
 #print axioms CutBarrier.uniqueScale
 #print axioms CutBarrier.boundary
 #print axioms CutBarrier.persists
+#print axioms CutBarrier.core
+#print axioms CutBarrier.retained

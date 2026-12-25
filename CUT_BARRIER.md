@@ -192,3 +192,68 @@ uniqueness of its scale, boundary and persistence lemmas.
 [Tests](check_cut_barrier.py) exercise the three-choice decoder
 with arbitrary within-location orders. The entropy argument,
 matroid constructions and reduction to one rank tree are written proofs.
+
+## Robustness to settling labels early
+
+Allow the algorithm to remove individual labels at any time by
+contracting winners or deleting losers, without reporting any
+more interval decisions for them. Even give these decisions for
+free. Count only such individual removals, not the ordinary passage
+to the two child minors or finishing a small component. Let R count
+the removed labels, and include the removal choices in the transcript.
+For the same two examples the argument gives
+
+    H(T) ≥ (n/12 − E R) log₂ d − O(n).
+
+In particular settling n/24 labels this way still leaves a double
+logarithmic lower bound. At linear cost the algorithm must bypass
+the split reports for at least n/12 − o(n) labels in expectation.
+
+Here is why an adaptive choice of removals cannot cut through a
+few strategic vertices. For analysis mark **all** removed IDs from
+the start, even if their removals will happen in different branches
+much later. This mask costs at most n bits. Call a home damaged
+if at least m of its residents are marked. Ignore damaged homes as
+sources of charges. Keep all numerical rank slots, including those
+of marked labels and damaged homes.
+
+For a healthy intact home use only its unmarked resident losers
+and its unmarked winners among the first 2m resident path edges
+(the same fixed subset in the nested construction). At least one
+loser and more than m winners survive. These groups form a connected
+core across every collection of healthy intact homes. Every unmarked
+satellite of each such home has an edge to its core. This uses the
+fact that **every** resident chord sees the first 2m resident edges
+of its own and all preceding homes. The chord reaching the last
+edge can disappear without harm.
+
+The graph on the remaining labels is still induced after each
+individual removal. Contracting a basis element preserves precisely
+the other basis exchanges, and deleting a nonbasis element does
+the same. Follow the component of the surviving cores in the rank
+tree. While any healthy location remains intact, this component
+cannot finish even after all permitted removals. At the next cut
+it still contains every unmarked satellite of these homes in the
+interval. Therefore the same decoder works for every charged,
+unmarked satellite with healthy home. A damaged destination causes
+no problem, since the argument uses the home alone.
+
+A damaged home costs at least m marked residents and loses at most
+m charges. Each marked satellite costs at most one further charge.
+Consequently at least N/2 − R charges remain decodable. Send the
+retained mask as before and use full bit indices for all others.
+Taking expected description lengths proves the displayed inequality.
+For randomised comparisons condition on the coins throughout and
+average the inequality for the conditional entropies. The removal
+schedule can depend on earlier comparisons, but cannot depend on
+extra uncharged advice when converting entropy to comparisons.
+
+## Even polynomial terminal sizes
+
+For any fixed 0 < α < 1, replace s by 2^⌈βd⌉ with β > α/(1−α).
+Then m > n^α for sufficiently large d and log d is still
+log log n up to an additive constant. All counts and the robust
+proof are unchanged. Thus even allowing arbitrary solvers for
+components of size n^α fails to save this strategy if too few labels
+can bypass the reports. This statement concerns this new choice of
+parameters, with the same two matroid constructions.
