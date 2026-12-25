@@ -1600,3 +1600,6 @@ open LinearMatroid
 #print axioms BatchCorrection.poolWinner
 #print axioms BatchCorrection.square
 #print axioms BatchCorrection.bill
+#print axioms CutObstruction.crossing
+#print axioms CutObstruction.both
+#print axioms CutObstruction.obstruction

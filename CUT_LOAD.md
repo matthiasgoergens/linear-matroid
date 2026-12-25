@@ -108,3 +108,44 @@ hierarchy with linear expected total charge for every input.
 [Lean](LinearMatroid/BatchCorrection.lean) checks external winner
 persistence and the squared tree bill. The [tests](check_batch_correction.py)
 check both pruned endpoints for every cut of each small instance.
+
+## Even the best tree can be expensive
+
+For a uniform matroid let k = |G − B|. **Every binary hierarchy has
+total load Ω(k log k)** for large k, even if chosen with full knowledge
+of the order. This lower bound concerns the sufficient condition,
+not the comparisons performed. Selection itself takes linear time.
+
+Mark the k expensive rows in B − G and the k cheap outsiders in G − B.
+If U contains a and b marks of these respective types, its first list
+has length at least min(a,k−b). Indeed after contracting external rows
+the free matroid is uniform. Either every marked internal row loses,
+or every marked external outsider wins because it is cheaper than
+a winning row. The dual gives min(b,k−a) in the other direction.
+Writing m = a+b gives
+
+    s(U) ≥ min(m, 2k−m).
+
+Descend from the root while there are more than k marks, always
+choosing the child with more marks (break ties arbitrarily).
+For k ≥ 1 this stops with k/2 ≤ m ≤ k. Throughout this subtree
+each node pays at least its number of marks. For any integer d ≥ 0
+the total charge c in a subtree with m ≤ k marks satisfies
+
+    c + 2^d ≥ d m + 1.
+
+At a leaf use d+1 ≤ 2^d. For d positive at a branch apply the
+inequality at d−1 to both children and add the root's m.
+The case d = 0 is immediate. Taking d = floor(log₂ k) proves
+the claim. [Lean](LinearMatroid/CutObstruction.lean) checks the
+counting implications and tree bound, assuming the uniform
+no-inversion implication in each polarity.
+
+In particular no distribution over bases and trees chosen without
+comparisons can ensure linear expected total load on every order.
+For rank n/2 and a uniform random order, each fixed basis misses
+n/4 winners on average. Since k ≤ n/2, at least a constant probability
+mass has k ≥ n/8. Average over the preparation coins and fix a hard
+order. Even allowing a free choice of tree afterwards cannot help.
+This motivates switching methods locally or first moving the basis
+towards a weight threshold.
