@@ -333,3 +333,13 @@ count bound and a run of the abstract machine. Claude's
 [interval](LinearMatroid/SplitInterval.lean) and
 [sort](LinearMatroid/SplitSort.lean) proofs establish the binary
 interval identity and merge sort's order, permutation and cost.
+
+[ClientBudget](LinearMatroid/ClientBudget.lean) now proves
+`play_budget` for the whole request loop, conditional on the
+number of scripts being ≤ 2^B and the local `Answers` interface.
+Twice the number of comparisons is at most 15(B+n)+24. It proves
+the cache and positive-weight invariants along execution and derives
+strict continuation at every miss. Instantiating `Answers` requires
+the executable anchor tests to implement one step and the public
+filter at cost ≤ 3 per miss and zero per cached answer. The bound
+excludes sorting and any certificate fallback.

@@ -1736,3 +1736,7 @@ open LinearMatroid
 #print axioms Runnable.ClientIndex.budget
 #print axioms Runnable.interval
 #print axioms Runnable.sort_spec
+#print axioms Runnable.ClientIndex.positive
+#print axioms Runnable.ClientIndex.advance
+#print axioms Runnable.ClientIndex.publish_valid
+#print axioms Runnable.ClientIndex.play_budget

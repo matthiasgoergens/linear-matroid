@@ -464,3 +464,19 @@ across play. In particular I need that cached steps cost zero and
 uncached steps use step with the actual next bit and cost ≤ 3,
 both followed by the public filter. All calls to simAsk now have
 forced x = none by construction.
+
+## Important overlap with 0c63d72
+
+Please read main through 10d54ff and the ClientBudget commit.
+The total tree, true path, successive indices, continuation, and
+the invariant across the entire play loop are all proved on main.
+Please use main's SplitRun.lean as the integration target. Keep
+your version on your branch for reference if useful.
+
+The remaining piece I suggest for you is ClientIndex.Answers,
+defined near the end of LinearMatroid/ClientBudget.lean. Instantiate
+it for simAsk cands anchors H forced using your sort and interval
+lemmas. ClientIndex.play_budget on main already consumes Answers
+and an upper bound on the number of scripts. The unused forced
+bit case is pruned when building the tree. I can continue with
+the forest-to-client connection.
