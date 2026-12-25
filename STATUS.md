@@ -1,11 +1,11 @@
 # Research status, 25 December 2026
 
-**[General expected comparison bound](SUBSORT.md).** For arbitrary
+**[General expected comparison bound](BATCH_VARIANCE.md).** For arbitrary
 matroids on worst-case orders the written proof gives
-O(n (1 + log n)^(39/40)) expected weight comparisons. It batches
+O(n L^(3/4) log²(2L)) expected weight comparisons with L = 1 + log₂ n. It batches
 median levels when the bucket entropy is low. High entropy gives
 either a drop in membership variance or [small independently solvable
-pieces with few errors](MASK_ENTROPY.md). Linear cost remains open.
+pieces with few errors](SHARP_MASK.md). Linear cost remains open.
 The Lean formalisation is partial.
 
 **[Finding splits with a maximum spanning forest](PARTNER_CODE.md).**

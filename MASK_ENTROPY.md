@@ -1,5 +1,7 @@
 # Entropy of a nearly tight mask
 
+See the [stronger bound](BATCH_VARIANCE.md) and its [refined mask lemma](SHARP_MASK.md).
+
 Here is the structural lemma behind the [subsorting bound](SUBSORT.md).
 Flip one coin per private parallel pair in a direct sum and include
 both labels or neither. This mask has linear entropy and every basis

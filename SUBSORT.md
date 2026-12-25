@@ -1,5 +1,7 @@
 # Beating sorting for arbitrary matroids
 
+See the [stronger bound](BATCH_VARIANCE.md) and its [refined mask lemma](SHARP_MASK.md).
+
 **Theorem (written proof).** On every fixed input, a Las Vegas
 algorithm finds a minimum basis of any n-element matroid using
 

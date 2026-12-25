@@ -5,9 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-**[General upper bound](SUBSORT.md).** A distributional argument gives
-O(n (1 + log n)^(39/40)) expected comparisons on every input. It
-uses the [entropy of nearly tight masks](MASK_ENTROPY.md). This is
+**[General upper bound](BATCH_VARIANCE.md).** A distributional argument gives
+O(n L^(3/4) log²(2L)) expected comparisons on every input, where L = 1 + log₂ n. It
+uses the [entropy of nearly tight masks](SHARP_MASK.md). This is
 a written proof with selected steps in Lean. It gives no RAM time bound.
 
 * **[Learning splits from threshold partners](PARTNER_CODE.md)** —
