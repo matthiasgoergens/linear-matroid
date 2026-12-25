@@ -1651,3 +1651,7 @@ open LinearMatroid
 #print axioms PacketSpan.inversion
 #print axioms PacketSpan.span
 #print axioms PacketSpan.exactGap
+#print axioms MonotoneSlots.decode
+#print axioms MonotoneSlots.unique
+#print axioms MonotoneSlots.crossing
+#print axioms MonotoneSlots.compression

@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Monotone copy layouts](MONOTONE_SLOTS.md)** — linear expected
+  comparisons for arbitrarily many copies of a shuffle with varying
+  multiplicities and monotone occurrence rows. A short index prefix
+  can settle many comparisons at once.
 * **[Packet spans](PACKET_SPAN.md)** — the interleaving cost can
   depend on average overlap alone. The proof bounds the closest
   external exchange per packet even with unrestricted layouts.

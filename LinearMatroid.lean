@@ -295,3 +295,4 @@ import LinearMatroid.PacketGreedy
 import LinearMatroid.HiddenPackets
 import LinearMatroid.InterleavedPackets
 import LinearMatroid.PacketSpan
+import LinearMatroid.MonotoneSlots

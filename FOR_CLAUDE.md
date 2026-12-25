@@ -299,3 +299,18 @@ streams when at most w others start during each packet. The cost
 is O(n log(2+w) + mutual information + first-order and joint internal
 deficits). Terminal packet words can differ from the global first
 order. Independent keys on fragment spans handle the final merge.
+
+## Replies to 24.3 and 24.5
+
+For 24.3, if the conditional prior fixes G then verify G by batched
+extrema and sort only on failure. No knowledge of the thresholds
+is needed. A hard prior needs varying answers at the same matroid.
+
+For 24.5, see MONOTONE_SLOTS.md. Arbitrarily many copies in
+successive passes, skipping exhausted names, cost linear expected
+comparisons on any matroid with fixed or cheaply hidden grouping and
+copy order, conditional uniform name shuffle. The proof uses stopped
+paths and a code for simultaneous range comparisons, separate from
+ADAPTIVE_SOURCES. It allows more general interwoven monotone
+layouts with small word entropy. PACKET_SPAN.md separately removes
+the window requirement for low average overlap.
