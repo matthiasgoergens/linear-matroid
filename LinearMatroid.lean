@@ -234,3 +234,4 @@ import LinearMatroid.PacketTree
 import LinearMatroid.ScaleRepair
 import LinearMatroid.TwoHeapPath
 import LinearMatroid.TwoHeapRound
+import LinearMatroid.CappedMerge

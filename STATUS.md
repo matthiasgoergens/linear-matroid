@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Dense merges with a small quota defect](CAPPED_MERGE.md).** Use
+the two-heap solver to predict from an entire tree of approximate
+merges and repair with progressively finer trees. Each merge can
+choose its own polarity.
+
 **[Two heaps with transfers](TWO_HEAPS.md).** Three extreme runs
 compress arbitrary paths. One-sided rounding gives deterministic
 linear comparisons for the closure of singletons under direct sum,

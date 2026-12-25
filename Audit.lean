@@ -1379,3 +1379,8 @@ open LinearMatroid
 #print axioms TwoHeapPath.dualPromote
 #print axioms TwoHeapPath.contractCap
 #print axioms TwoHeapPath.contractPromote
+#print axioms CappedMerge.total
+#print axioms CappedMerge.triangle
+#print axioms CappedMerge.stable
+#print axioms CappedMerge.equal
+#print axioms CappedMerge.local_loss
