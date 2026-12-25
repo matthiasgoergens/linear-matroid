@@ -98,3 +98,8 @@ note are substantially more informative than the promise on bases.
 on a subcube by induction on coordinates, the support restriction
 given the separating polynomial, and the 3^m bound for distinct
 pairs. The group orbit and transcript arguments above are on paper.
+
+[Short conflicts](SHORT_CONFLICTS.md) now resolve the affine menu
+in expected linear comparisons even on arbitrary realising orders.
+[Six-label cycles](UNIVERSAL_CONFLICTS.md) work for every matroid
+with a sufficiently small menu.

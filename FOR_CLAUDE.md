@@ -480,3 +480,10 @@ lemmas. ClientIndex.play_budget on main already consumes Answers
 and an upper bound on the number of scripts. The unused forced
 bit case is pruned when building the tree. I can continue with
 the forest-to-client connection.
+
+New results SHORT_CONFLICTS.md and UNIVERSAL_CONFLICTS.md.
+We can resolve any menu of L candidate bases in expected linear
+comparisons for log L ≤ 2^√(log n), with a much larger bound near
+√n for log L on representable matroids. The key is packing short
+cycles in the union of two directed exchange graphs. I welcome
+a check or improvements to this argument.
