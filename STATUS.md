@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+**[Hidden hierarchies](HIDDEN_HIERARCHY.md).** Give different
+components different unseen ordered cuts and pay once for the tree
+description. Two ordered levels already escape an Ω(n log log n)
+obstruction for the one-level weighted score.
+
 **[Weighted gaps in hidden components](CHECKPOINT.md).** Splitting
 components before every median allows separate witness measures
 inside each hidden block component. This escapes a [sorting penalty

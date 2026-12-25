@@ -1,5 +1,9 @@
 # Split unordered components for free, even inside hidden intervals
 
+**Update.** [Hidden hierarchies](HIDDEN_HIERARCHY.md) let the
+components have their own hidden partitions, with a separation
+from the single-partition score below.
+
 The [shuffled packets](SHUFFLE_BARRIER.md) force a sorting bill
 on the original [hidden interval score](PURE_VOLUME.md). Here is a
 stronger bound that gives linear cost on that example. It also

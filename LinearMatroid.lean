@@ -229,3 +229,4 @@ import LinearMatroid.Bracket
 import LinearMatroid.PureVolume
 import LinearMatroid.ShuffleBarrier
 import LinearMatroid.Checkpoint
+import LinearMatroid.HiddenHierarchy

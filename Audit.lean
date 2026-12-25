@@ -1348,3 +1348,7 @@ open LinearMatroid
 #print axioms Checkpoint.aggregate
 #print axioms Checkpoint.integrate
 #print axioms Checkpoint.far
+#print axioms HiddenHierarchy.interval
+#print axioms HiddenHierarchy.swap
+#print axioms HiddenHierarchy.contained
+#print axioms HiddenHierarchy.visits
