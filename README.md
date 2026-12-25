@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Hidden mixtures of independent weights](ANCHOR_INFORMATION.md)** —
+  exact optimisation in O(n + log h + D) expected comparisons for
+  any order prior at KL divergence D from a mixture of h product
+  models. Also tolerates O(n/log n) adversarial moves.
 * **[Exact optimisation for independent nonidentical weights](PRODUCT_EXACT.md)** —
   deterministic, correct on every order, with linear expected
   comparisons for any known product law on the weights.

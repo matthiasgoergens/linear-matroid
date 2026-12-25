@@ -1,5 +1,9 @@
 # Exact matroid optimisation for independent nonidentical weights
 
+**Update.** [Hidden mixtures](ANCHOR_INFORMATION.md) extend this result
+to KL divergence from arbitrary mixtures of independent key models,
+including a bound for adversarial moves.
+
 **Theorem.** Fix any n-element matroid and any independent atomless
 real key laws, one per label. There is a deterministic comparison
 tree returning the minimum basis on **every** strict order, with
@@ -249,6 +253,6 @@ component is atomless, and the original order is preserved almost
 surely. The algorithm still uses only actual comparisons with ID
 tie-breaking.
 
-The worst-input conjecture remains open. Two specific uses of
-independence remain, concentration for disjoint witness sets and
-the final one-coordinate bound against a union of possible gaps.
+The worst-input conjecture remains open. This proof uses independence
+to control disjoint witness sets and to bound the probability that
+one key hits a union of possible gaps.

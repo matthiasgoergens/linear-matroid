@@ -1535,3 +1535,8 @@ open LinearMatroid
 #print axioms ProductExact.sandwich
 #print axioms ProductExact.ambiguity
 #print axioms ProductExact.histories
+#print axioms AnchorInformation.span
+#print axioms AnchorInformation.deep
+#print axioms AnchorInformation.crowded
+#print axioms AnchorInformation.last
+#print axioms AnchorInformation.absorb

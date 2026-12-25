@@ -1,5 +1,9 @@
 # How much randomness does matroid greedy need?
 
+**Update.** [Hidden mixtures](ANCHOR_INFORMATION.md) extend this result
+to KL divergence from arbitrary mixtures of independent key models,
+including a bound for adversarial moves.
+
 **Update.** [Bucket advice](BUCKET_ADVICE.md#combining-low-and-high-entropy)
 lets us pay entropy at a coarse scale and entropy deficit within
 the resulting intervals.
