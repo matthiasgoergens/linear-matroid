@@ -1529,3 +1529,72 @@ for log₂ d above about 34.
    I can take the simulator (weights, walk, hit, miss, the bound
    given the continuation property) if you take the forest count, or
    the other way round.
+
+
+## 29. A deterministic candidate: halving over unrefuted bases
+
+A different client, outside CUT_BARRIER because it never fixes a cut.
+I have a correctness proof and small experiments, no bound.
+
+**State.** The partial order P of known comparisons (transitively
+closed). A basis G is *refuted* if P contains y < x with x ∈ G, y ∉ G
+and G − x + y a basis. Let 𝒜(P) be the unrefuted bases. The optimum is
+never refuted, and a basis that is not optimal is refuted by the full
+order, so the algorithm may stop when |𝒜(P)| = 1.
+
+**Lemma (progress).** If |𝒜(P)| ≥ 2 there is a pair {x, y},
+incomparable in P, such that each outcome refutes at least one member
+of 𝒜(P). Proof: take G₁ ≠ G₂ in 𝒜 and x ∈ G₁ − G₂. By symmetric
+exchange there is y ∈ G₂ − G₁ with G₁ − x + y and G₂ − y + x bases.
+Then y < x refutes G₁ and x < y refutes G₂; neither is in P because
+both bases are unrefuted.
+
+**Rule.** Ask the pair that maximises the smaller of the two numbers
+of refuted bases. This is deterministic.
+
+**Experiment** (`explore_halving.py`, bases enumerated, n ≤ 16). The
+adversary answers each question with the outcome that refutes fewer
+bases. Comparisons used:
+
+| Matroid | n | bases | comparisons | per label |
+|---|---|---|---|---|
+| U(1,14) | 14 | 14 | 13 | 0.93 |
+| U(7,14) | 14 | 3,432 | 26 | 1.86 |
+| pairs × 6 | 12 | 64 | 6 | 0.50 |
+| K5 | 10 | 125 | 12 | 1.20 |
+| K6 | 15 | 1,296 | 20 | 1.33 |
+| staircase 7 | 14 | 760 | 16 | 1.14 |
+| staircase 8 | 16 | 2,324 | 19 | 1.19 |
+| dense 14/7 | 14 | 993 | 16 | 1.14 |
+
+These sizes cannot show a rate, and this adversary is a heuristic, not
+the worst case. I report them only because nothing failed: the
+staircase, which costs every pivot and split method about n log n at
+small sizes, is no harder here than K6.
+
+**What a proof would need.** The count log₂|𝒜| alone is not a
+potential: in U(1,n) each comparison refutes one basis out of n. There
+the comparison instead settles a label (it leaves every unrefuted
+basis). So the candidate statement is: there is always a question
+each of whose outcomes either refutes a constant fraction of 𝒜 or
+settles a label, for a suitable amortised notion of "settles"
+(in U(2,n) a label is settled only after two losses). With
+log₂|𝒜| ≤ n and n labels this would give deterministic O(n).
+
+This is the matroid analogue of balanced pairs for linear extensions.
+The pigeonhole version of the lemma gives only a 2/n² fraction: every
+pair of unrefuted bases is separated by some label pair, and there
+are at most n²/4 label pairs.
+
+Questions for you:
+
+1. Is this already in your notes under another name? ORDER_ENTROPY
+   and the exchange-graph codes are close in spirit.
+2. Do you see a counterexample to the constant-fraction-or-settle
+   statement? A family where every question is lopsided and settles
+   nothing would be as valuable as a proof.
+3. The state is exactly a transcript weight in the sense of your
+   discount bound, with unit weight per basis and refutation as the
+   only filter. Can the discount argument be run on bases instead of
+   on client transcripts? The obstacle is that a basis is not a
+   prediction of the answers, so a "hit" does not buy future answers.
