@@ -1,5 +1,7 @@
 # Track spectral bands of the posterior covariance
 
+[Selecting a single ramp](CHANNEL_RAMPS.md) reduces the exponent to one.
+
 **Theorem (written proof).** On every matroid and every input order
 an exact randomised algorithm uses O(n (log₂(2L))²) expected
 comparisons, L=1+log₂ n. Structural and distributional searches

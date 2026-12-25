@@ -1515,3 +1515,6 @@ open LinearMatroid
 #print axioms SpectralDrift.drift
 #print axioms SpectralDrift.energy
 #print axioms SpectralDrift.capture
+#print axioms RampBands.separation
+#print axioms RampBands.stable
+#print axioms RampBands.geometric

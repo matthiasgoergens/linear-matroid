@@ -8,13 +8,12 @@ We want the **set** of basis elements. A Las Vegas bound is an expectation
 for every fixed input with an always correct answer. No RAM time bound
 follows from a comparison bound.
 
-**[General expected comparison bound](CHANNEL_SPECTRAL.md).** For every
+**[General expected comparison bound](CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in
-O(n (log₂(2L))²) expected comparisons, L = 1 + log₂ n. It uses
+O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 [noisy prefix observations](CHANNEL_SPLIT.md) and [adaptive stopping paths](STOPPED_PATHS.md).
-The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
-until extremely large sizes. Formal verification is partial and
-neither bound implies efficient total running time.
+Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
+allow expensive structural searches and give no efficient total time guarantee.
 
 [Lazy pivot buffers](LAZY_PIVOTS.md) give an instance-sensitive
 bound for every matroid and at most 4n expected comparisons for

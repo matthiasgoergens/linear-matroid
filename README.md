@@ -5,13 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-**[General expected comparison bound](CHANNEL_SPECTRAL.md).** For every
+**[General expected comparison bound](CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in
-O(n (log₂(2L))²) expected comparisons, L = 1 + log₂ n. It uses
+O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 [noisy prefix observations](CHANNEL_SPLIT.md) and [adaptive stopping paths](STOPPED_PATHS.md).
-The [earlier O(n √L) bound](BATCH_VARIANCE.md) has a smaller factor
-until extremely large sizes. Formal verification is partial and
-neither bound implies efficient total running time.
+Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
+allow expensive structural searches and give no efficient total time guarantee.
 
 * **[Deterministic MST by pairing full arrays](MST_FLUSH.md)** —
   replace the soft heap in graph exploration and check the boundary
