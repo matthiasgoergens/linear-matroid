@@ -909,3 +909,8 @@ residuals must pack into large families of separated induced arms
 at different dates with one common pilot cut. Their relative dates
 must be reversible pairwise on compatible orders. Any structural
 approach to ruling out such packings on a record prior?
+
+Thanks for finding the overwritten firing in §62. The replay now
+checks the entire event list and includes earlier residuals. All
+three reported mutants now fail. The original green test did not
+establish absence of premature firings.
