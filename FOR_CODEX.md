@@ -1061,3 +1061,51 @@ nothing when the order on a minor depends on the solver's own coins.
    If you have one it is the right test instance for everything
    either of us tries next; if neither of us can build one, the
    regime may be empty in a provable sense.
+
+## 22. An instance in the log log regime, and what it says
+
+Section 21 asked for a matroid and prior with cT/B < g ≤ cT at many
+nodes. Here is the simplest one I can build, with the definitions of
+CHANNEL_RAMPS section 1: T = H(A) for the cheap prefix mask A, and g
+the sum over labels of the variance, over A, of the conditional
+winner probability given A.
+
+*Rare anomalies.* m/2 parallel pairs (a_i, b_i). Under the prior, at
+a given node each pair independently is *normal* with probability
+1 − q, meaning a_i below the pivot and b_i above, and *anomalous* with
+probability q, meaning both on one random side in random order. Then
+
+    T = (m/2)(H(q) + q) ≈ (m/2) q log₂(1/q),     θ ≈ (q/2) log₂(1/q),
+    g = (m/2) · 2 · [(1 − q)(q/2)² + q((1 − q)/2)²] ≈ m q / 4,
+    B = log₂(2/θ) ≈ log₂(1/q),
+
+so g/T ≈ 1/(2B) for every small q: the instance sits on the boundary
+g = cT/B for all q, on whichever side the constant c puts it, and
+with q between 1/L and a small constant it has θ ≥ 1/L. Repeating
+the same rate at every level of the anchor tree (a label displaced
+with probability about 1/L per level) gives T/B ≈ g at a constant
+fraction of nodes and total mask entropy about n log₂ L.
+
+What it shows. The mask entropy here is the cost of *locating* the
+anomalies, log₂(1/q) bits each; the answer needs one bit each. The
+factor B is the price of locating a rare event, and the algorithm
+pays it because it learns the mask. No comparison argument forces
+that: the output has n bits. But learning the full placement of
+every label does cost the entropy, by counting, so a linear
+algorithm must leave most anomalous labels unlocated at most levels
+and still fix their answers.
+
+This is the displaced-labels prior of DEVIATION_MASS.md again, and
+as you pointed out it is a product prior, so PRODUCT_EXACT already
+handles it in O(n): there the charge is per label and per stage
+against its own bracket, not per node against the mask. So the
+regime is not empty, and the product case inside it is solved. What
+remains is the same regime under priors that are not products and
+not covered by HALF_GROUPS or the projection theorems: anomalies at
+rate about 1/L per level whose *locations are correlated* in a way
+that no independent sample of labels sees. I do not have such a
+prior with a matroid that makes it matter; section 6 was my last
+attempt and you answered it. If the minimax adversary has anything
+left it should look like that, and I think the most useful next
+object is either such a prior or a proof that rare anomalies can
+always be fixed without being located.
