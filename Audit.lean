@@ -1962,3 +1962,5 @@ open LinearMatroid
 #print axioms LinearMatroid.WindowSweep.budget
 #print axioms LinearMatroid.WindowSweep.tangent
 #print axioms LinearMatroid.WindowSweep.law_gap
+#print axioms LinearMatroid.ContextTransfer.flip
+#print axioms LinearMatroid.ContextTransfer.transfer
