@@ -203,3 +203,58 @@ Not checked in this pass. Lean files, HEAT_WINDOWS, the Hessian
 bounds taken from CHANNEL_BANDS and CHANNEL_SPLIT, STOPPED_PATHS
 budgets, CHANNEL_BALLS, CHANNEL_SPECTRAL §§3–6, and display (1) end
 to end with asymptotic constants.
+
+## Sixth audit: retention and range (5386b69)
+
+An independent reader went through CHANNEL_RETENTION and
+CHANNEL_RANGE, taking CHANNEL_RAMPS, SCORE_WINDOWS, LOCAL_CUT and
+STOPPED_PATHS as given. No error found. Stated confidence: about
+88% for the local strengthening E u ≥ Ω(T z³), about 82% for the
+cost O(n log₂(2b) + D), about 80% for the local result of
+CHANNEL_RANGE. CHANNEL_MARGINAL (d7ca386) has not been audited.
+
+Gaps that need words.
+
+1. CHANNEL_RETENTION lines 49–56. With the stated constants
+   C₀ is at least about 3.3·10¹¹, so R = 1 unless h is above
+   about 6900. The h³ gain hides a factor 1/C₀.
+2. Lines 58–70. "Hold unchanged" hides that c₁ shrinks, since the
+   energy is 3W/64 and not W/16, and that C₁ is chosen after it.
+3. Lines 101–110. CHANNEL_RAMPS and CHANNEL_BANDS cite HEAT_WINDOWS
+   §4, which uses one offset per label and sorts the ball. One
+   offset per block is legitimate for three reasons that should be
+   stated: a block has one width, the error bound is linear in
+   labels so only the uniform marginal offset of each label
+   matters, and the fragments of a block at distinct grid points
+   are disjoint with minors fixed by the height, the scores and an
+   unweighted cut.
+4. Lines 113–121. The small solver is exact, so the error
+   accounting is untouched, and adaptivity is covered by
+   STOPPED_PATHS line 134. B ≤ b holds only above density 1/L.
+5. CHANNEL_RANGE lines 13–16. P_j and hence Q average over the
+   time t in [h, 3h/2] as well as over the noise. This is
+   essential and should be explicit. See the test below.
+6. Lines 39 and 99. Existence of z needs c₁ ≤ 2⁻²⁵ and the W/128
+   claim needs 2¹⁸c₁/z ≤ 1/128. They are compatible exactly at
+   c₁ = 2⁻²⁵, with no room.
+
+Checks run. The occupation inequality of CHANNEL_RETENTION §1 by
+quadrature for priors from 1/2 down to 10⁻¹⁶, largest ratio of the
+two sides 0.157. The curvature and tangent bounds on a grid. The
+supremum of ln(1+x³)/x, 1.1244. All exponents in exact rationals.
+
+Test against the displaced pairs of DEVIATION_MASS §2, computed
+for L from 2⁴ to 2¹⁶⁰. The ratio gB/T rises from 0.26 to 0.48 and
+tends to 1/2. The slack is exactly V(t)/2. Blocks are singletons
+and z is 1 or 2. Given A at most about 2m·a labels can be predicted
+while T/(2m·a) grows like B/2, so a prediction of Ω(T) labels
+would be a contradiction. There is none. The hypothesis g ≤ cT/B
+fails for the small c of the proof, and the example shows that
+this theorem would be false with c ≥ 1/2. For CHANNEL_RANGE the
+slack bound forces h of order B, and then Q is about h/100
+because the energy-weighted log variance drifts by t/2 across the
+averaging window. With Q defined at a fixed time the spread would
+be only about √h scales and hypothesis (1) would hold here for
+large L. The reader did not work out whether that would be a real
+contradiction. Either way the time average in gap 5 carries the
+argument.

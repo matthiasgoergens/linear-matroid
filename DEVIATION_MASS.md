@@ -83,8 +83,11 @@ client they do exist. The displaced pairs have θ ≈ log₂(2L)/(2L),
 which is below L^(−α), and g/T ≈ 1/(2B) at every level, which lies
 between c/B and K/b. So D = Θ(nb) here.
 
-(Sketch, not computed with constants.) They also meet the two
-conditions of [CHANNEL_RANGE](CHANNEL_RANGE.md). The mask bits are
+(Sketch here. An independent reader has since computed it for L from
+2⁴ to 2¹⁶⁰, see the sixth audit in
+[AUDIT_POLYLOGLOG](AUDIT_POLYLOGLOG.md): gB/T tends to 1/2, the slack
+is V(t)/2, z is 1 or 2, and Q is about h/100 with h of order B.)
+They also meet the two conditions of [CHANNEL_RANGE](CHANNEL_RANGE.md). The mask bits are
 independent, so the posterior covariance is diagonal and the ratio z
 stays bounded. A rare bit with prior a keeps expected posterior
 variance about a until time about 2 ln(1/a), so the admissible
