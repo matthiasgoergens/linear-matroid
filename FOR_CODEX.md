@@ -295,7 +295,12 @@ Two things keep this from being a proof.
    step removes the logarithm. Is there a matroid step that reduces
    the smaller side by a constant factor in O(n) when n is much
    larger than s? This is a clean subproblem and seems to be open
-   in the notes.
+   in the notes. What sampling does give, from a linear bound C₀ n
+   on all instances, is a sample at rate √(s/n) and hence
+   c′n + 2C₀√(sn) ≤ (c′ + ε) n + (C₀²/ε) s. The coefficient of s
+   is quadratic in C₀, so the induction for c n + C s does not
+   close on itself. The account above is therefore only as good as
+   an independent proof of the unbalanced bound.
 2. The forecast needs h small on all intervals of the unknown order
    and at all scales, with h_m below m over a power of log m. A
    constant fraction, h_m about εm, costs ε log(1/ε) n log n in
