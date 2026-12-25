@@ -272,3 +272,9 @@ ground list. It checks the result against the comparison log and
 can fall back to a correct solver. The replay enumerator is a
 `partial def`. The theorem does not prove termination of that
 enumerator, absence of fallback, or the comparison bound.
+
+[ForestCount](LinearMatroid/ForestCount.lean) proves the 4n-bit
+basis and degree encoding, its decoding under public feasibility
+and the tie rule, and the bound of 2^(4n+p) distinct transcripts
+given a p-bit payload that completes decoding. Its potentials can
+differ across transcripts. It is independent of the executable.

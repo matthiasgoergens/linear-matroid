@@ -1698,3 +1698,6 @@ open LinearMatroid
 #print axioms CountRepair.capacity
 #print axioms CountRepair.fullGroups
 #print axioms Runnable.splitSolve_correct
+#print axioms ForestCount.codeLength
+#print axioms ForestCount.recover
+#print axioms ForestCount.count
