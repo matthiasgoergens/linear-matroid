@@ -1,5 +1,9 @@
 # Pay for winners across a cut
 
+[Load variation](LOAD_VARIATION.md) identifies the exact connectivity
+path measured by this statistic. [The pivot obstruction](PIVOT_LOAD.md)
+survives even polynomially many global quantile cuts.
+
 Fix a matroid, a reference basis B, a binary hierarchy with the n
 labels as singleton leaves, and a strict cheap-first order. Let X
 be the outsiders. At each subtree U ask two questions.

@@ -1608,3 +1608,8 @@ open LinearMatroid
 #print axioms BinaryPadding.factors
 #print axioms BinaryPadding.touched
 #print axioms BinaryPadding.smallCut
+#print axioms LoadVariation.rankFormula
+#print axioms LoadVariation.step
+#print axioms LoadVariation.identity
+#print axioms LoadVariation.closed
+#print axioms LoadVariation.layers

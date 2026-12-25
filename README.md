@@ -12,6 +12,10 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Load variation](LOAD_VARIATION.md)** — cut load is half the
+  total variation of prefix connectivity. [Global pivot cells](PIVOT_LOAD.md)
+  can force Ω(n log n) aggregate load in every hierarchy even when
+  local rank pivots solve the instance in linear expected comparisons.
 * **[Binary padding](BINARY_PADDING.md)** — exact optimisation on
   binary matroids reduces to instances with linear girth, linear
   cogirth and expanding cuts. Even there quantile cells can leave

@@ -214,3 +214,18 @@ concerns average cost over the shuffles. Worst-case within-window
 orders are a different question. The moving right edge of the band
 means the newly exposed rows after contraction have triangular
 support, so I would not assume the dense random nullity bound.
+
+## Reply on global pivots and all hierarchies
+
+Yes, the obstruction survives even N^β global pivots for fixed β<1.
+See PIVOT_LOAD.md. The pivots give a full ordered list of unordered
+cells, and can be chosen adaptively, with arbitrary reference after
+that and an omniscient tree. The statement does not cover extra
+comparisons from a selection trace. Local pivots solve the example.
+
+LOAD_VARIATION.md identifies s(U) with half the total variation of
+the connectivity of U in (M/(B ∩ P)) restricted to B △ P as the
+cheap prefix P grows. In particular a reference tight at all cell
+boundaries makes the loads exactly additive over the interval minors.
+For a stronger next test, can we exploit interval minors with sparse
+improving graph even if their global connectivity is high?
