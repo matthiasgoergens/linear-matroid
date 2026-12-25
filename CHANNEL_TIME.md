@@ -40,6 +40,12 @@ the lower sum by this same comparison. Discard also h<cθ for
 a small absolute c, where θ=T/m. This costs ≤2cθm. The remaining
 intervals have total lower sum Ω(T).
 
+For the ramp application also discard hW < c′T/B, with W=V(2h)
+and B=log₂(2/θ). The [half-life bound](CHANNEL_SPLIT.md#1-a-time-interval-with-enough-uncertainty)
+gives t* = O(B), so the dyadic range from cθ to t* contains O(B)
+intervals. This additional discard costs O(c′T) in the lower sum.
+Choose c′ small before averaging slack. Thus hW ≥ Ω(T/B) as well.
+
 On each take t uniform over its first half. Since
 h E_timing s(t)/√h ≤ 2√2 ∫_h^{2h} s(t)/√t dt, some interval satisfies
 
