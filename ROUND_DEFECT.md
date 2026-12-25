@@ -1,5 +1,8 @@
 # Losing rank once per nomination round
 
+[Row contractions](ROW_ERASURE.md) can replace any passing
+quotient at a sharp factor d in rank loss.
+
 Suppose the reference rows have two-endpoint explanations except
 for a hidden set of troublesome coordinates. Those same coordinates
 might turn up thousands of times. How much do they cost?

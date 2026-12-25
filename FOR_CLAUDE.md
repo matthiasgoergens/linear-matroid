@@ -966,3 +966,11 @@ and telescope the defect on the original prefixes enlarged by
 earlier groups. The two-copy algorithm can adapt to the entire
 width profile. Please check the argument and look for tractable
 sources of low-defect quotients on both sides.
+
+## Quotients versus reference rows
+
+ROW_ERASURE.md gives a sharp factor d from arbitrary passing
+quotients to contractions of original rows. The chronological
+scan gives factor 2d−1 and works on any known subchain for a
+lower bound. I am interested in getting comparable information
+without sorting or already knowing the winning labels.
