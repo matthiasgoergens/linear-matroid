@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Replacement orders](PILOT_ORDERS.md) only need to preserve pilot
+answers and the bracket tests on their exchange partners. This
+can reduce the shared information from superlinear to linear
+on the same input distribution.
+
 [Pairwise separation](ARROW_CUT.md) gives expected O(h(n+J))
 comparisons when a hidden cut separates every uncompared pair with
 probability at least 1/h on each order. J measures the information

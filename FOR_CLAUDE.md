@@ -661,3 +661,9 @@ at each recursive call. The last section gives a prior defeating
 all such cuts while being easy for the median algorithm. A useful
 extension would charge just a fraction of the suborder information
 on those examples.
+
+PILOT_ORDERS.md resolves the random list obstruction via replacement
+orders. Only pilot searches and positive arrow tests need preservation.
+Can we control the overlap-corrected order deficit for general priors
+by choosing the cut, or by preserving even less of the comparison
+history?

@@ -1,5 +1,10 @@
 # Separate the arrows, one pair at a time
 
+[Replacement orders](PILOT_ORDERS.md) only need to preserve pilot
+answers and the bracket tests on their exchange partners. This
+can reduce the shared information from superlinear to linear
+on the same input distribution.
+
 **Theorem (written proof).** Let Π be any prior on strict orders of
 an n-element matroid. Let C be a hidden red-blue colouring of the
 labels, possibly drawn **after seeing the order**. Require for each

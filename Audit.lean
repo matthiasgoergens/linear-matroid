@@ -1912,3 +1912,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ArrowCut.crosses
 #print axioms LinearMatroid.ArrowCut.guess
 #print axioms LinearMatroid.ArrowCut.volume
+#print axioms LinearMatroid.PilotOrders.recover
+#print axioms LinearMatroid.PilotOrders.unique
