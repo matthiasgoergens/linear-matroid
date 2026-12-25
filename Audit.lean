@@ -1554,3 +1554,8 @@ open LinearMatroid
 #print axioms MatchingPilot.hit
 #print axioms MatchingPilot.odds
 #print axioms MatchingPilot.round
+#print axioms StableMatching.optimum
+#print axioms StableMatching.compose
+#print axioms StableMatching.restrictStable
+#print axioms StableMatching.hit
+#print axioms StableMatching.ledger
