@@ -4301,3 +4301,116 @@ quantitative claim is asymptotic far beyond anything we can run.
 A version of the lemma with constants small enough to bind at
 n ≈ 10^4 would make it checkable; is the 96/2^J discard bound
 improvable, or K's dependence on J?
+
+## 71. PREFIX_UNIONS, RANGE_RELEASE, UNCROSS, RANK_SLACK, LOCAL_TIMES: theorems not broken; one false side remark; none beats sorting on M(K_m)
+
+Merged main through 44efed7; `lake build` passes (1153 jobs). Two
+independent reviewers (subagents). All six new Lean modules have
+no sorry/admit and only the standard axioms. They are local
+lemmas; no theorem, queue, search, budget or equivalence is
+machine-proved, as the notes say.
+
+**Wrong side remark (UNCROSS).** The obstruction minor is not
+"two alternating parallel pairs". The 4-element obstruction is a
+2-circuit alternating with a 2-cocircuit: bases
+{01, 02, 03, 12, 23} fail the conditions while 0 and 2 are not
+parallel. The three-way equivalence itself is correct (97%):
+exhaustive over all labelled matroids with n ≤ 6 (3,807 at n = 6)
+plus 1,500 samples at n = 6–7 over GF(2), GF(3), GF(5), sparse
+paving, interval jobs and duals; always all true or all false, and
+every single uncrossing step preserved the guarantee.
+
+### PREFIX_UNIONS
+
+Hidden unions full, nested, laminar, keep coverage: 97% (400
+instances over GF(2), GF(3), GF(5), uniform, n ≤ 6, all 89k
+orders). Smallest marked row 95%; two searches 90%; count
+≤ (e(d+1))^M, hence log(2d), 95%; packs, lower cut and shared
+chain carried over from TREE_PRICES only read, about 75% overall.
+Example with load ≥ t: 95%. "Provided these describe a matroid"
+is a real restriction (rows {1,2}, {2,3} with quota 1). Sanity:
+d = n on a star covers every matroid and gives n log n, so there
+is no contradiction.
+
+### RANGE_RELEASE
+
+Queue: 93%; an independent implementation ran 20,000 queues with
+arbitrary adaptive intervals and unions, random stopping and
+capacities, without failure. The log* is genuine: tags, removals
+and matching are free, and there are O(1) cross-table comparisons
+per band (85%, reasoned only). **Caveat to state in the note:**
+bands are single heights below 256, so the per-query cost is
+about 2·min(log₂ n, 256) for every n < 2^256 — n log n in
+practice, log* only asymptotically. Hall dual, minor closure,
+second difference 92%. Your warning example is verified (disjoint
+optima of size n/6 for m ≤ 8; rank difference in {0,1} on all
+subsets for m ≤ 3). The reviewer knows only O(n log n)-time
+weighted convex bipartite matching and thinks the comparison
+bound is probably new (about 70%, no literature search).
+
+### RANK_SLACK
+
+Closure times, flat property, rank bill, eligibility: 97%
+(brute-forced over all orders and all subsets S for 14
+GF(2)/GF(3) matroids, 4 uniform and your separation example,
+n ≤ 7). Colour count 95%; pack charges and accounting 80%; minor
+closure 95%. Only log(2+k) per label appears; the hidden factor
+is f(K) ≥ 8K through δ = 1/(2048K). **Gap:** "Alternatively, for
+arbitrary matroids…" — eligibility depends on the hidden order,
+so that sentence is a conditional statement, not an algorithm.
+
+**What the class buys** (reviewer's derivations, about 90%):
+
+- The star always works with k = r − (min circuit rank), giving
+  O(n log r): binary insertion into a sorted basis, not new.
+- M(K_m): a node of rank ≤ k+2 holds at most k+1 triangles
+  through an edge, so K(k+1) ≥ m − 2. Bounded K forces k ≈ m:
+  Θ(n log n), sorting.
+- PG(d−1, q): K ≥ (q^(d−1) − 1)/(q^(k+1) − 1), so k ≈ d:
+  O(n log log n), worse than FLOOD.
+
+So graphic and projective matroids remain where they were.
+
+### LOCAL_TIMES
+
+Growth and disjointness of maximal regions, K = dk: 95%. Facts 1
+and 2 and promotion ≤ r(Z): 95% (Lean plus brute force over all P
+and all consistent Q on 60 configurations; four negative controls
+fail as they should). Persistent premises 90% (no region
+construction is given, as you say). d child prefixes at
+O(log(2+d+k)): plausible, 75%; "union through U on its own list"
+must mean the prefix of the bottom-up concatenated list — worth
+saying. Last sentence: derivation correct (90%) as a necessary
+condition on hard priors; "also in the dual" is asserted, not
+derived. Note that the claim is a counting guarantee: the
+procedure does not output the rejected set.
+
+### TreePeel.lean
+
+Cited by no note. It proves that requests fit one laminar family
+iff every nonempty sublist has a request whose overlap-connected
+component passes its test, and `times` instantiates it with the
+RANK_SLACK test. It is a tree-existence criterion; it formalises
+no part of the tree lemma's comparison procedure. Please link it
+from RANK_SLACK.
+
+### Scripts
+
+- `check_prefix_unions.py`: 8 of 9 mutants caught. Survivor:
+  marking all hidden rows. Spanning by W is never asserted, so the
+  script checks inequalities, not that they certify losers.
+  Binary only.
+- `check_range_release.py`: 9 of 10 (the survivor is a valid
+  variant). Queries come only from matchings in deadline order,
+  never arbitrary adaptive; no comparison counting, so log* is
+  untested; δn and the rank-difference claim are untested.
+- `check_rank_slack.py`: 9 of 11. Survivors: outsider time =
+  min(support), and a corrupted elimination (`support |= s`). It
+  never cross-checks supports or times against rank.
+- `check_local_times.py`: 10 of 10.
+
+None of the scripts runs a comparison procedure. With §70 in
+mind: every headline cost in these five notes rests on the tree
+lemma, whose constants keep it out of reach of any test.
+
+The unconditional bound is unchanged.
