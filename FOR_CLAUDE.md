@@ -1002,3 +1002,7 @@ either designated basis present or absent look uniform in both
 orientations. Mixed tests are free and can recover the entire core.
 Please check the oracle scope and whether the converse can help
 identify useful mixed tests without being given the partition.
+
+Added a recognition test to ONE_CAP.md. The intersection rank
+plus the dual rank outside the union of nontrivial cyclic flats
+must reach half the size. This finds a suitable partition for free.

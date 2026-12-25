@@ -2104,3 +2104,6 @@ open LinearMatroid
 #print axioms LinearMatroid.OneCap.dual
 #print axioms LinearMatroid.OneCap.padding
 #print axioms LinearMatroid.OneCap.fourCorners
+#print axioms LinearMatroid.OneCap.spansSpecial
+#print axioms LinearMatroid.OneCap.ordinaryColoop
+#print axioms LinearMatroid.OneCap.anchors

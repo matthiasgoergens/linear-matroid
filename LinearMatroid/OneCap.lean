@@ -142,4 +142,25 @@ theorem fourCorners (hp : p ≤ m) (hk : k ≤ m) (hu : u ≤ k)
   unfold value at *
   omega
 
+/-- A dependent nonspanning set spans every special label. -/
+theorem spansSpecial (dep : value m k p g u v < p+u+v)
+    (proper : value m k p g u v < m) :
+    value m k p g (u+1) v = value m k p g u v := by
+  unfold value at *
+  omega
+
+/-- Each ordinary incoming label in such a set is a coloop there. -/
+theorem ordinaryColoop (proper : value m k p g u (v+1) < m) :
+    value m k p g u (v+1) = value m k p g u v + 1 := by
+  unfold value at *
+  omega
+
+/-- t is the best bound from nonempty proper cyclic flats, with
+all special labels present and all ordinary incoming labels absent. -/
+theorem anchors {t : Nat} (ind : k ≤ m) (low : k ≤ t)
+    (core : g = min m (min (p+k) t) - k) (hu : u ≤ k) :
+    min m (min (p+u+v) (t+v)) = value m k p g u v := by
+  unfold value
+  omega
+
 end LinearMatroid.OneCap

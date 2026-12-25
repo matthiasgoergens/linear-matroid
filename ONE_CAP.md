@@ -70,6 +70,65 @@ The output restricted to A is G. Comparisons with added labels
 can be simulated for free. This doubles the number of labels.
 The argument applies to deterministic and expected bounds alike.
 
+## Finding the two bases without a supplied partition
+
+Here is a recognition criterion using only the unweighted matroid.
+Suppose the size is 2m and the rank is m. Consider the family of
+nonempty proper cyclic flats, meaning flats that are unions of
+circuits. If there are none the matroid is uniform and any split
+works. Otherwise form
+
+    I = intersection of these flats,
+    J = complement of their union.
+
+**Criterion.** A partition with the one-extra-quota property
+exists if and only if
+
+    r_M(I) + r_{M*}(J) ≥ m.
+
+In particular the test uses ranks, since I itself can be dependent.
+For example with a single circuit-hyperplane as the only nontrivial
+cyclic flat, I is that entire circuit.
+
+For necessity, in the lift formula every nonempty proper cyclic
+flat F has rank strictly below both m and |F|. The third term
+therefore controls its rank. Adding any missing special label
+preserves rank, so flatness forces U inside F. Removing any
+ordinary incoming label drops rank, so cyclicity excludes V.
+Thus U lies in I and V in J. They are independent and
+coindependent respectively, proving the inequality.
+
+For sufficiency choose an independent U in I and a coindependent
+V in J with sizes summing to m. The two choices are independent
+of each other because I and J are disjoint. Put B=U∪V and let A
+be the rest. Write k=|U| and N=(M/U)|A. Since deleting V preserves
+rank, N has rank m−k.
+
+To see the rank formula, use the [cyclic flat rank identity](ANCHOR_CHAIN.md).
+For P contained in A let t be the minimum of r(F)+|P minus F|
+over the nonempty proper cyclic flats F. They all contain U and
+avoid V. For any query X with old part P we therefore have
+
+    r_M(X)   = min(m, p+u+v, t+v),
+    g+k      = r_M(P∪U) = min(m, p+k, t).
+
+Since u≤k, substituting g+k for t in the first line preserves
+its value. This is precisely the lift formula and proves that
+A and B are bases. The search may cost exponential machine time
+but takes no weight comparisons.
+
+More generally this last argument needs no size balance. When
+the family is nonempty, take a basis
+of I and a dual basis of J (in the respective restrictions).
+The two selections still work, leaving one core on exactly
+
+    |E| − r_M(I) − r_{M*}(J)
+
+labels. This is a special case of the [anchor chain](ANCHOR_CHAIN.md)
+with an explicit maximum number of labels removable by these two
+outer sets. It also explains why the padding below is detectable
+as soon as unrestricted rank queries are allowed.
+
 ## Hiding the core from large families of rank tests
 
 For any n-label input and integer d ≥ 0 we can use 2(n+2d) labels
@@ -84,7 +143,8 @@ arbitrary subset of either basis and testing up to a third of the
 other basis gives exactly the uniform answers. This includes tests
 chosen adaptively, with no restriction to weight prefixes.
 
-**Proof.** First pad the original rank-r matroid R on E. Add d
+**Proof.** Use the [free padding construction](SHUFFLE_BARRIER.md).
+First pad the original rank-r matroid R on E. Add d
 contractible labels D and d deletable labels F. Use the same lift
 formula with lift index d and truncation rank r+d, now independent
 parameters. For a subset of E∪D∪F containing e, a, f labels of
@@ -132,6 +192,7 @@ on the two bases.
 [Lean](LinearMatroid/OneCap.lean) checks the generic lift and
 truncation rank axioms under monotonicity and the quotient gap,
 the rank identities, prefix selection arithmetic, dual formula,
-padding inequalities and four-case uniformity. The finite set
+padding inequalities, four-case uniformity and the rank arithmetic
+for cyclic flats. The finite set
 instantiation, converse from independence constraints and algorithm
 reductions above are mathematical arguments.
