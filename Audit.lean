@@ -1461,3 +1461,7 @@ open LinearMatroid
 #print axioms ScoreWindows.perturb
 #print axioms ScoreWindows.active
 #print axioms ScoreWindows.fix_one
+#print axioms MaskScale.replay
+#print axioms MaskScale.forecast
+#print axioms MaskScale.defer
+#print axioms MaskScale.fresh

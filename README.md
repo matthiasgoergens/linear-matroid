@@ -6,8 +6,8 @@ a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
 **[General upper bound](BATCH_VARIANCE.md).** A distributional argument gives
-O(n L^(3/4) (log₂(2L))^(3/2)) expected comparisons on every input, where L = 1 + log₂ n. It
-uses the [entropy of nearly tight masks](SCORE_WINDOWS.md). This is
+O(n L^(3/4)) expected comparisons on every input, where L = 1 + log₂ n. It
+uses the [entropy of nearly tight masks](MASK_SCALE.md). This is
 a written proof with selected steps in Lean. It gives no RAM time bound.
 
 * **[Independent block samples](DONOR.md)** — repair a product

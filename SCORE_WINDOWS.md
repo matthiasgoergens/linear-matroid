@@ -120,8 +120,8 @@ most their original potential. The 1-Lipschitz variance function
 charges at most the mean error to switch to the minor's answer.
 
 The old [single-band lemma](SHARP_MASK.md) lost another factor ℓ
-in (4). The new [batched bound](BATCH_VARIANCE.md) saves a square
-root of a log-log factor. The general linear bound remains open.
+in (4). The [scale argument](MASK_SCALE.md) now uses (1) with a different
+price calculation to remove the log-log loss in the [batched bound](BATCH_VARIANCE.md). The general linear bound remains open.
 
 ## Verification
 

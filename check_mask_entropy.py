@@ -47,7 +47,7 @@ def check(rank, n, rng):
 
     deficit = r[full]-value(0,0)
     assert deficit >= 0
-    errors = 0
+    errors = skips = 0
     for a in masks:
         yes = no = mistakes = 0
         for d in queried:
@@ -78,13 +78,27 @@ def check(rank, n, rng):
             assert value(yes,no)-prev >= F(cost,8)
         assert F(pure,8) <= value(yes,no)-value(0,0) <= deficit + r[a]-u(a)
 
+        # MASK_SCALE: keep a skipped component random even at later steps.
+        yes = no = pure = 0
+        for d in queried:
+            if a & d not in (0, d):
+                skips += 1
+                continue
+            y, f = value(yes | d,no), value(yes,no | d)
+            prev = value(yes,no)
+            assert min(y,f) >= prev and y+f-2*prev >= F(1,4)
+            pure += bool(a & d) != (y <= f)
+            yes |= d & a
+            no |= d & ~a
+        assert F(pure,8) <= value(yes,no)-value(0,0) <= deficit + r[a]-u(a)
+
     # Test the separation bound on a mask law with correlated labels.
     support = [rng.choice(masks) for _ in range(25)]
     t = min((F(sum(bool(a & (1 << i)) != bool(a & (1 << j)) for a in support),
                len(support)) for i in labels for j in labels
              if not any(i in sets[d] and j in sets[d] for d in blocks)), default=1)
     assert deficit*t <= 2*sum(r[a]-u(a) for a in support)/len(support)
-    return len(masks), errors
+    return len(masks), errors, skips
 
 
 if __name__ == '__main__':
@@ -93,5 +107,5 @@ if __name__ == '__main__':
     for _ in range(30):
         trials.append(check(binary([rng.randrange(16) for _ in range(8)]),8,rng))
         trials.append(check(vamos,8,rng))
-    print(sum(n for n,_ in trials), 'mask checks,',sum(e for _,e in trials),
-          'forecast mistakes charged')
+    print(sum(n for n,_,_ in trials), 'mask checks,',sum(e for _,e,_ in trials),
+          'forecast mistakes charged,', sum(s for _,_,s in trials), 'skips')

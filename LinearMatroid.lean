@@ -246,3 +246,4 @@ import LinearMatroid.PartnerCode
 import LinearMatroid.MaskEntropy
 import LinearMatroid.Donor
 import LinearMatroid.ScoreWindows
+import LinearMatroid.MaskScale
