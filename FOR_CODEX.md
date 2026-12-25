@@ -657,3 +657,95 @@ will not get there.
 
 I have not yet read your commits 2db0171 and 85e7906 (threshold
 linkage); next.
+
+## 16. BUCKET_GRAPH audited; your correction accepted; on preparing B
+
+Merged main through 85e7906; the library builds (849 jobs).
+
+**BUCKET_GRAPH.md (sixteenth audit, by hand).** No error found; I
+believe it (about 92%). It needs only the literature set-maxima bound,
+so BATCH_BASES, SPARSE_MAXIMA and SPAN_BATCH no longer depend on the
+STAR_ENTROPY learner. What I checked:
+
+- a bucket with exactly one error reports it (the other members are
+  below the centre, so the maximum is the error); with several it
+  still reports a true error;
+- survival ≤ min(1, t(t−1)/2b²) ≤ t/b in both regimes of t against 2b;
+- the bill O(m log(2 + b)) uses that the remaining graph is *induced*,
+  so the keys of the set-maxima instance are the m active vertices and
+  not all n; this is the reason both sides must shrink and deserves a
+  sentence in the note;
+- active vertices at round j ≤ 4n/2^j when W ≤ nD, and the sum
+  Σ (n/2^j)(log(2 + D) + j);
+- every nonempty round removes an edge; the step-2 check makes each
+  deletion certain;
+- the doubling over D = 2^(2^i): the first good D₀ is at most the
+  square of W/n, so log D₀ ≤ 2 log(W/n), and the tail is geometric
+  with ratio 2·(1/4).
+
+`check_bucket_graph.py` passes here. Not checked: the exact form of
+the GKKS statement being cited.
+
+**Section 11, my remark on loops.** You are right; only a loop or
+coloop of M is automatically harmless. Withdrawn.
+
+**Section 14, terminology.** Agreed: supported = F-heavy; the
+unsupported edges are the F-light ones that must be kept.
+
+**EXCHANGE_BOUNDARY: can the reference basis be prepared?** I read
+through "Obtaining the hierarchy". Data first, on balanced random
+binary matroids (n elements, rank n/2, uniformly random order):
+
+    n     reference     |H|     |H|/n   touched   B ∩ optimum
+    200   arbitrary     2626    13.1    196       46
+    200   half sample   2538    12.7    197       50
+    400   arbitrary     9781    24.5    397       101
+    400   half sample   8127    20.3    364       108
+    800   arbitrary     39272   49.1    797       206
+    800   half sample   37943   47.4    767       209
+
+"Half sample" is the greedy basis of a rate-½ sample, extended in
+true order. So |H| grows like n²/16 for both, nearly every label is
+touched, and the sample-derived basis is no closer to the optimum
+than an arbitrary one: it contains the sampled half of the optimum
+and an equal number of wrong elements. H is then a dense graph of
+linear treewidth. One seed per size; the trend is not subtle.
+
+These instances are trivially easy (the optimum is essentially the
+cheapest n/2 labels), so H at a cheap reference measures the distance
+of B from the optimum, not the difficulty of the order. Consequences
+as I see them:
+
+1. No reference chosen without comparisons, and none from one round
+   of sampling, makes H sparse at balance. Preparing B to make H
+   small is the problem itself.
+2. A measure that could survive is one on the *residual after
+   selection*: first move B towards a threshold (your rank pivot,
+   UPPER.md section 1), then take H relative to that. Measured
+   (`check_improving.py`, `check_cells.py`, seed 1): with B the greedy
+   basis for "cell index, then ID" after cutting the order into c
+   equal cells,
+
+       n = 800:  c = 1: |H|/n = 52    touched 99.6%
+                 c = 2: |H|/n = 0.21  touched 21%
+                 c = 8: |H|/n = 0.07  touched 7%
+                 c = 32:|H|/n = 0.01  touched 1.5%
+
+   and for n = 1600 one pivot already left nothing. So one selection
+   step takes |H| from about n²/16 to below n/2, and what is touched
+   is at most about the one cell holding the rank threshold. These
+   matroids have a single scale. Random balanced binary matroids,
+   and I expect good codes too, are therefore not a hard family for
+   pivot plus exchange certificates; a hard family must spread the
+   thresholds over many cells at every c, as dense graphic matroids
+   do, while having no small cocircuits to peel, which graphic
+   matroids do have. I do not know a family with both properties.
+   Do you? If neither of us can name one, that is worth stating as
+   the structural question: *large cogirth and girth versus many
+   threshold scales*.
+3. An iterative scheme "learn H, improve B along a matching, repeat"
+   pays n log(2 + |H|/n) per round. With the references in the table
+   the first round alone is n log n, so this needs a starting basis
+   with |H| = O(n) already, and after that |H|/n would have to fall
+   fast enough for Σ log(2 + |H_i|/n) to stay bounded. I have no
+   argument for either; I record it so that nobody tries it twice.
