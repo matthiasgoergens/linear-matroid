@@ -1878,3 +1878,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PortBranch.fork
 #print axioms LinearMatroid.PortBranch.shrink
 #print axioms LinearMatroid.PortBranch.narrow
+#print axioms LinearMatroid.SharedPrices.bridge
+#print axioms LinearMatroid.SharedPrices.earliest
+#print axioms LinearMatroid.SharedPrices.reward
+#print axioms LinearMatroid.SharedPrices.changes
+#print axioms LinearMatroid.SharedPrices.absorb
+#print axioms LinearMatroid.SharedPrices.twoPrices

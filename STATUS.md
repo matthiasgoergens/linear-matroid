@@ -1,5 +1,10 @@
 # Research status, 25 December 2026
 
+[Sharing basis descriptions](SHARED_PRICES.md) pays for the optimum
+once across adaptive splits. With H = 1 + log* n, sparse internal
+landmarks give O(n H log₂(2H)) expected comparisons. The general
+bound remains O(n H²).
+
 [Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
 comparisons for slot substitution trees with local minor solver
 rate A and slot-group connectivity at most k in each endpoint.

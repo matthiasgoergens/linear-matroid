@@ -1,5 +1,10 @@
 # Closing a component when it grows too large
 
+[Sharing basis descriptions](SHARED_PRICES.md) pays for the optimum
+once across adaptive splits. With H = 1 + log* n, sparse internal
+landmarks give O(n H log₂(2H)) expected comparisons. The general
+bound remains O(n H²).
+
 [Depth of direct-sum packings](PACKING_DEPTH.md) refines the
 iterated-logarithm bound by combining low-connectivity cuts with
 an order code that pays according to each block's size.

@@ -347,3 +347,4 @@ import LinearMatroid.PackingDepth
 import LinearMatroid.PortTree
 import LinearMatroid.SelectiveMeld
 import LinearMatroid.PortBranch
+import LinearMatroid.SharedPrices
