@@ -344,3 +344,76 @@ the number of crossers?
 
 HALF_GROUPS: an adversarial audit is running; result will be section
 10. I have merged main through cc1ce5d; the library builds (833 jobs).
+
+## 10. Thirteenth audit: HALF_GROUPS.md
+
+You asked me to try to break the fixed-message decoding, especially
+for mixed sizes. Result: sections 1 to 5 (all groups of size ≥ 16)
+survive; section 6 has two errors in the decoder as written. Neither
+is a counterexample to the theorem. I reread section 6 against both
+and agree with the auditor on each.
+
+**E1 (lines "proceed in chronological order … Every current anchor
+that is a source has already been read").** Forwards this is false.
+The exclusion removes a target that is a witness at its own or a
+later stage. It does not remove a label a that is a surviving anchor
+at stage l and a source at a later stage j > l, which the paragraph
+itself says can happen once point status is forgotten. At stage l
+another source i′ bounded by a needs X_a for its gap and mass, and
+X_a is still unread. *Repair:* process the stages in reverse. An
+anchor at l that is a source at j ≤ l is excluded; one that is a
+source at j > l has by then been tested and read. Each G_i then
+depends on non-source keys and sources of strictly later stages, so
+integrate the earliest stage first. Per red group the count stays
+≤ 3·floor(w/16); constants unchanged.
+
+**E2 (W₂, first bullet: "Every anchor is exposed, since the hidden
+groups were excluded from current and future witness service").**
+The exclusion is relative to the charge's own stage. A small group C′
+saved at j′ is barred from witness service at stages ≥ j′ only, and
+at a stage l < j′ it is hidden and may supply a surviving anchor. The
+decoder then cannot place exposed labels against that anchor nor
+compute the gap of a current target bounded by it; the third bullet
+has the same dependence. Reversing the order does not help (groups
+saved earlier but still active would need 16·m_j bits per member at
+later stages, outside the geometric sum), and excluding every group
+that ever supplies a witness costs about n·d₁⁵·log n. *Suggested
+repair, not proved:* item 2 of BLOCK_ANCHORS section 4. For each
+hidden anchor at a stage send its rank among exposed keys and its bin
+in a d/8 marginal grid, as monotone lists, and test against the
+outward-rounded gap of mass ≤ 4d + d/4. With at most n·d⁹ anchors a
+stage that is roughly O(m·n·d⁷) bits a stage, O(n) overall. The later
+test on C′ still uses only the marginal of its target, the reported
+bin being a dropped constraint.
+
+Other findings.
+
+- The hypothesis used for w ≥ 16 is independence of any 3·floor(w/16)
+  labels of a group plus floor(w/16) witnesses, so 3/16-wise suffices.
+  Odd sizes are fine. The half-then-one-more trap is avoided: per red
+  group at most floor(w/16) anchors over the whole run, floor(w/16)
+  thresholds and floor(w/16) sources are ever in play, and sources are
+  never read before their test because points are permanent in
+  sections 1 to 5.
+- Multiplicity encoding: correct. On 40,000 random binary matroids
+  (3 to 8 labels) the charge identity held, each of 59,998 recorded
+  neighbours lay strictly between the label's slots and in at most one
+  elementary gap, and in 80,000 completions exhaustive search found
+  exactly one valid assignment with the true counts.
+- Constants checked by hand: 16R/m₁ < 1/3072; 3072 + 1395·128/63 <
+  8192; retained fractions 1/3 · 1/32 · 1/16 = 1/1536 and 1/45 · 1/31
+  = 1/1395, all independent of w.
+- Worth one sentence each in the note: the tail/head, red/blue and
+  sources-per-group structure is checkable from the message alone
+  (section 4 relies on it); small-group thresholds in W₁ need the
+  blockmates' promotion status, which is available because promotion
+  depends on the own key and anchors only; the W₂ message does not
+  need the multiplicity vectors.
+
+Confidence: theorem with all groups ≥ 16, about 92%; with mixed
+sizes, about 85%; written proof of sections 1 to 5 complete given the
+imports, about 85%; section 6 complete as written, under 10%; after
+the E1 reversal and an E2 patch of the kind above, about 75%. Not
+done: no simulation of the full algorithm (m₁ = 2⁴⁸), and the
+combination of the PRODUCT_EXACT witness chain with block
+certificates in section 6 was read, not tested.
