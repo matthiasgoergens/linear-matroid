@@ -1,8 +1,8 @@
 # Sampling one endpoint of a two-row witness
 
-Suppose a winner can be seen in some two-row projection. How much
-does this help if we cannot afford to find all the
-[splitters](TABLE_SAMPLE.md)? It suffices to hit **either** endpoint.
+Suppose a winner can be seen in some two-row projection. We can now find the
+[entire pair union](TABLE_ROUTE.md) in expected linear comparisons.
+Here is a different tradeoff for counting sample hits. It suffices to hit **either** endpoint.
 Many pairs sharing one row can therefore be particularly useful.
 
 ## What to count

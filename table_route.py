@@ -138,3 +138,40 @@ def build(rows, ids, columns, least, greatest, rng, divisor=16):
         return ans
 
     return edges, query
+
+
+def projected_union(rank, basis, candidates, least, greatest, rng):
+    """Union for all one- and two-row releases. Include basis in
+    candidates to obtain certified global winners. No hidden order input.
+    """
+    basis, candidates = frozenset(basis), frozenset(candidates)
+    r = len(basis)
+    choices = {i: {x for x in candidates if rank((basis-{i}) | {x}) == r}
+               for i in basis}
+    active = [i for i in basis if choices[i]]
+    groups = {}
+    for i, w in zip(active, least([choices[i] for i in active]), strict=True):
+        groups.setdefault(w, []).append(i)
+    tag = object()
+    rows = []
+    for w, cell in groups.items():
+        for i in cell:
+            row = {x: (w, frozenset(j for j in cell if j == i or
+                                     rank((basis-{i, j}) | {w, x}) < r))
+                   for x in candidates}
+            row[tag] = w
+            rows.append(row)
+    if not rows:
+        return set()
+
+    def tagged(batch):
+        low = iter(least([s for s in batch if tag not in s]))
+        return [tag if tag in s else next(low) for s in batch]
+
+    def high(batch):
+        top = iter(greatest([s-{tag} for s in batch if s-{tag}]))
+        return [next(top) if s-{tag} else tag for s in batch]
+
+    ids = list({tuple(row.values()): i for i, row in enumerate(rows)}.values())
+    edges, _ = build(rows, ids, candidates | {tag}, tagged, high, rng)
+    return set(groups) | {c for _, _, c in edges if c != tag}

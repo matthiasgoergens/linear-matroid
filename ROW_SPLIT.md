@@ -1,8 +1,7 @@
 # What the union of two-row projections computes
 
-**Update.** [Sampling both sides](TABLE_SAMPLE.md) gives an exact
-O((r+m)(1+log* r)) expected comparison algorithm on arbitrary tables.
-The linear comparison question remains open.
+**Update.** [Batched anchor search](TABLE_ROUTE.md) solves both
+problems in expected O(r+m) comparisons.
 
 Here is a comparison problem without matroid terminology.
 
@@ -26,8 +25,7 @@ for all abstract matroids. For binary matroids the corresponding
 tables can be binary in both directions.
 
 This settles a representation question about the [open two-row
-case](UNION_BARRIER.md). We have no general linear solver for either
-problem. The linear size refers to rows plus columns or ground-set
+case](UNION_BARRIER.md). The linear size refers to rows plus columns or ground-set
 labels. The explicit table may take quadratic space.
 
 [Default nominations](TABLE_ROUNDS.md) give an expected linear

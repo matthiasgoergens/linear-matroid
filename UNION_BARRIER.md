@@ -13,11 +13,9 @@ The same lower bound holds for deciding just whether all designated
 probes belong to U, with an exact yes/no answer.
 
 The construction uses t proportional to n. Direct sums give an
-Ω(n log t) obstruction for growing odd t on laminar matroids. It
-leaves open the case of two-row projections.
-
-[The two-row problem](ROW_SPLIT.md) is equivalent to finding which
-columns refine a row partition, even on nonrepresentable matroids.
+Ω(n log t) obstruction for growing odd t on laminar matroids. For t = 2 the
+[row refinement reduction](ROW_SPLIT.md) and [batched anchor
+search](TABLE_ROUTE.md) now give an expected linear algorithm.
 
 ## What this rules out
 

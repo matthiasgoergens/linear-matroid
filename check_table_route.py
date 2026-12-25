@@ -1,5 +1,5 @@
 """Check tree bottlenecks and external searches against all pairs."""
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from random import Random
 
 from table_route import build
@@ -47,3 +47,30 @@ if __name__ == '__main__':
         rows = [[rng.randrange(rng.choice([2, 3, 4])) for _ in range(m)] for _ in range(n+12)]
         check(rows, n, rng.sample(range(m), m), rng, rng.choice([2, 3, 16]))
     print('passed 1530 cube instances and 1000 random tables')
+
+
+def projections():
+    from check_pair_tower import families, E, SUB
+    from check_batch_repair import scan
+    from table_route import projected_union
+    rng = Random(916)
+    count = 0
+    for bases in families():
+        rank = {s: max(len(s & b) for b in bases) for s in SUB}.__getitem__
+        for b in bases:
+            for candidates in (E-b, E):
+                order = rng.sample(list(candidates), len(candidates))
+                least = lambda batch: [min(s, key=order.index) for s in batch]
+                greatest = lambda batch: [max(s, key=order.index) for s in batch]
+                actual = projected_union(rank, b, candidates, least, greatest, rng)
+                expect = set().union(*(scan(rank, b-set(j), order)
+                                       for size in (1, 2) for j in combinations(b, size)))
+                assert actual == expect
+                if candidates == E:
+                    assert actual <= scan(rank, frozenset(), order)
+                count += 1
+    print('passed', count, 'abstract projection unions')
+
+
+if __name__ == '__main__':
+    projections()

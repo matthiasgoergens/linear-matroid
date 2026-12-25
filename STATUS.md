@@ -1,5 +1,11 @@
 # Research status, 25 December 2026
 
+**[Linear two-row projections](TABLE_ROUTE.md).** For any matroid,
+expected O(n) comparisons find the union of all one- and two-row
+projection answers. Including the basis among the candidates yields
+certified winners. A tree stores first differences implicitly and
+supports batched longest-prefix searches on external rows.
+
 **[Repeated-key prediction and repair](LABEL_SQUARE.md).** Fixed-height
 laminar quotas take expected O(n+r) comparisons on n keys and rank r
 with arbitrarily many occurrences. The repair reduction applies to
@@ -29,11 +35,6 @@ size to report a linear fraction on the median selection problem.
 one nomination batch cover every two-row witness touching the sample.
 On a hardest prior, even adaptively chosen samples face a logarithmic
 coverage bound. Balanced and comb trees separate the two behaviours.
-
-**[Two-row projections in arbitrary matroids](TABLE_SAMPLE.md).**
-Sampling both rows and columns gives O(n (1+log* n)) expected
-comparisons for the exact union of all two-row projection answers.
-No bound on table dimension or linear rank is needed.
 
 **[Descending probes](RARE_PROBE.md).** For m = O(n) arbitrary
 lists and exp(O(m)) records, O(n + m(1+log* n)) expected comparisons

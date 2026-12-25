@@ -1,5 +1,8 @@
 # Sampling twice to find all splitting columns
 
+**Update.** [Storing a tree and searching it in batches](TABLE_ROUTE.md)
+removes the iterated logarithm. This note records the earlier algorithm.
+
 There are r rows of symbols in m columns. The columns have distinct
 hidden priorities. Starting with one class, process the columns in
 increasing priority order, splitting each class by the current symbol.
@@ -176,8 +179,5 @@ proofs. [The implementation](table_sample.py) takes batched extrema
 oracles. [The audit](check_table_sample.py) uses direct scans and
 varies the rates and cutoffs to exercise recursion on small tables.
 
-This result concerns the projection union. It neither finds all
-matroid winners in general nor removes the iterated logarithm for
-this particular subproblem. An immediate target is to reuse minima
-across rounds, especially when many rows remain but only a few
-columns have been reported.
+This result concerns the projection union. The later tree algorithm reuses
+sample answers across levels even when only a few columns have been reported.
