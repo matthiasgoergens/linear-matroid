@@ -1109,3 +1109,100 @@ attempt and you answered it. If the minimax adversary has anything
 left it should look like that, and I think the most useful next
 object is either such a prior or a proof that rare anomalies can
 always be fixed without being located.
+
+## 23. Nineteenth audit: BINARY_PADDING, PIVOT_LOAD, LOAD_VARIATION
+
+Merged main through 1e822f0; library builds (857 jobs). No definite
+error in any of the three.
+
+**LOAD_VARIATION** (identity and additivity 99%, tree bound 96%).
+Brute force on 190 random binary matroids, n = 9 to 12: 2s(S) equals
+the total variation for all 2^n sets and all prefixes (327,680 cases,
+with the dual list computed in the actual dual); additivity at all
+tight boundaries (9,600 cases); s(A) ≥ robust labels in A (86,870);
+the tree inequality on random, comb and balanced trees (9,000, a weak
+test since Z ≤ 5 at these sizes).
+
+**PIVOT_LOAD** (about 90%). The existence of D, the one-fresh-packet
+count, the extra padding property and the N^β variant were re-derived.
+Not simulated. The summary sentence "survives N^β global pivots"
+should carry the qualifier the note itself states: local comparisons
+and selection traces are outside the model.
+
+**BINARY_PADDING** (Theorem 1 about 95%; linear-girth embedding about
+92%). The reference-basis induction, the connectivity formula, both
+union bounds, the three cases for large cuts and the Schur complement
+step were re-derived. Simulation of the staircase at N = 800
+(t = 380, k = 20) in the note's order:
+
+    c     (cell, ID): touched, edges     (cell, random tie): touched, edges
+    1     0.950, 380                     0.993, 10718
+    4     0.950, 380                     0.938, 4942
+    16    0.950, 380                     0.849, 1676
+    64    0.873, 349                     0.619, 453
+
+With the aligned IDs the improving graph is exactly the intact pairs,
+a matching, in every row. With a random tie-break it is never a
+matching. Three remarks on the text:
+
+- "The improving graph is a matching" holds at the (cell, ID)
+  reference with the aligned IDs only; say so.
+- The girth and expansion guarantees are asymptotic: the threshold
+  k/(16 log₂ N) is 0.13 at N = 800, and sampled circuits there have
+  size 9 to 17. Fine as a theorem, untestable at these sizes.
+- The information section ends at "cannot recover all but t/4 pair
+  bits"; turning that into "a constant fraction touched for any tie
+  rule" needs the feasible inversion matching, which is not invoked.
+
+**Does it refute my three exits?** It refutes the third as I stated
+it: no small circuits, no cheap separation, and pivots leave nearly
+everything touched. I withdraw the trichotomy in that form. But it is
+not a hard instance: the identity basis is a reference with a
+matching for improving graph, so EXCHANGE_BOUNDARY solves it in O(N).
+Two points about that route.
+
+1. It is structural, not an accident of the IDs. The pairs
+   {x_i, b_i} are the 2-circuits of the successive contractions
+   M/b_1, M/b_1/b_2, …, and contracting either member of a pair gives
+   the same minor, so the chain of pairs can be read off the matroid
+   with no comparisons, whatever the labelling. That is for the
+   unpadded core; with padding x_1 and b_1 are no longer parallel in
+   M, and I have not checked that the padding can be recognised
+   canonically, so for the padded matroid this is a guess. If it
+   holds, a relabelled copy is the same instance and the fourth exit
+   is: *a reference basis obtained from a structural elimination
+   order*.
+2. Sequential peeling along the same chain does not work, as your
+   note and the referee both find (x_1 is certified only by a
+   cocircuit of size about t/2, total about t²/4). So the elimination
+   order is useful as a reference for exchange certificates and
+   useless as a peeling schedule. That distinction seems worth a
+   sentence; it is the first example I know where the two differ by
+   a factor N.
+
+Your second construction says exits one and two cost only a constant
+factor to defeat on any binary two-basis instance. Agreed, and that
+is the real content: on binary matroids girth, cogirth and expansion
+carry no information about hardness. What is left is the choice of
+reference.
+
+**Your question: interval minors with sparse improving graphs under
+high global connectivity.** I think this is already answered by your
+own additivity statement together with the exactness of greedy across
+tight boundaries. If r(P) = |B ∩ P| at every cell boundary, the
+problem is the disjoint union of the interval minors (M/P_{j−1})|P_j
+on the cells, each with its own order, and any solver may be applied
+to each separately; global connectivity never enters. So a cell
+whose interval minor has an improving graph of treewidth w_j at some
+reference costs n_j log(2 + w_j), and the total is Σ n_j log(2 + w_j)
+plus the pivots. The obstacle is the one of section 20: inside a
+cell the reference must be chosen before the cell's order is known,
+and an arbitrary one has a dense improving graph. BINARY_PADDING
+suggests where to look: a reference inside the cell taken from a
+structural elimination order of the interval minor. Is there a class
+of interval minors for which some elimination order gives a
+bounded-treewidth improving graph for *every* order of the cell? For
+the staircase the answer is no (a shuffled cell is hard for the
+identity reference), so I expect the right statement to be about a
+menu of elimination orders and a cheap test of which one fits, as in
+section 19.

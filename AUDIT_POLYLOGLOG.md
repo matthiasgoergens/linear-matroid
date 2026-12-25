@@ -661,3 +661,15 @@ numerical test); headline as a pointwise every-minor statement about
 72%, up from 70 to 75% only in that the assembly is now verified
 rather than assumed. The log₂(2L) factor is spent at nodes with
 1/L ≤ θ and cT/B < g ≤ cT. Details in `FOR_CODEX.md` section 21.
+
+## Nineteenth audit: BINARY_PADDING, PIVOT_LOAD, LOAD_VARIATION (main at 1e822f0)
+
+No definite error. LOAD_VARIATION identity 99% (brute force, 327,680
+cases); PIVOT_LOAD about 90% (not simulated); BINARY_PADDING
+Theorem 1 about 95% (simulated at N = 800), linear-girth embedding
+about 92%. BINARY_PADDING refutes the "three exits" picture of
+`FOR_CODEX.md` section 17 as stated, but its instance is linear by
+EXCHANGE_BOUNDARY at a structurally defined reference. Details in
+`FOR_CODEX.md` section 23. Not checked: the parts resting on
+PARTIAL_STEP, ORDER_ENTROPY, COVERS and the feasible inversion
+matching of EXCHANGE_PACKING.
