@@ -483,3 +483,47 @@ equality attained. The bound J ≤ I(Z;Π) + E I(Π_A;Π_B | Z) held on
 8 labels in 4 pair blocks with 2 anchors, on 4 binary matroids,
 32 runs, all assertions passed. The Lean file covers only the
 algebra of (4) and one bookkeeping lemma.
+
+## Eleventh audit: crossing matchings and improving cuts (2f4be1d)
+
+An independent reader took [MATCHING_PILOT.md](MATCHING_PILOT.md)
+and [IMPROVING_CUTS.md](IMPROVING_CUTS.md). No error was found.
+Both are statements for every fixed order, with the size k of a
+maximum matching of crossing improving exchanges as parameter.
+Confidence that the statements hold: 95 to 98%. Confidence that the
+texts are complete: 85 to 92%.
+
+Gaps, most important first.
+
+1. The conditional sentence of IMPROVING_CUTS, "if such menus with
+   uniformly linear block solvers are available on every minor, the
+   general linear bound follows", needs menus with a crossing
+   matching of O(n/log n) for every order of every matroid met in
+   the recursion, and linear block solvers. Both are assumed. The
+   second assumption is close to the conjecture unless the blocks
+   are structurally easy. About 75% that the implication holds as
+   stated. PREDICT.md was not audited for it.
+2. The conditioning in the pilot recursion is left to the reader.
+   The pilot at a node is fixed by the tape of its subtree, which
+   is independent of the mask of that node, and the input of the
+   node depends only on ancestors and earlier siblings. With that,
+   E pending ≤ 3 E pilot holds conditionally at each node.
+3. The set maxima bill, the round arithmetic, the forced change and
+   cancellation, and bound (1) were checked by hand and hold.
+
+What the two notes give on test priors, with natural choices of
+basis and blocks at n = 24. Point mass: k = 0. Uniform order on a
+uniform matroid with pair blocks: k linear, so the pilot costs
+n log n and the error bound is useless. Twin lists with adjacent
+twins: k = m − 1, no gain, while SUBORDER_CUT with pair blocks
+gives O(n). Three lists with σ₃ = σ₁∘σ₂: k linear. Doubled cycle:
+k ≤ 2. No statement here gives O(n) for all priors. Solving the
+blocks is never billed.
+
+Checks the reader ran. Both repository scripts pass with the
+figures of the notes. An independent script: 4,000 random cases on
+uniform matroids and vector matroids over three fields with up to
+11 labels, all identities and inequalities of IMPROVING_CUTS held;
+the pilot recursion with real keys on six families, with
+maximality, k/2 ≤ |M| ≤ k and the round recurrence holding in every
+run. The Lean files were read, not rebuilt by the reader.
