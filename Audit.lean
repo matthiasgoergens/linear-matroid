@@ -2213,3 +2213,16 @@ open LinearMatroid
 #print axioms LinearMatroid.CircuitForest.laminar
 #print axioms LinearMatroid.CircuitForest.enclose
 #print axioms LinearMatroid.CircuitForest.necessary
+#print axioms LinearMatroid.TreePrices.monotone
+#print axioms LinearMatroid.TreePrices.exportMark
+#print axioms LinearMatroid.TreePrices.uniquePack
+#print axioms LinearMatroid.TreePrices.preserves
+#print axioms LinearMatroid.TreePrices.links
+#print axioms LinearMatroid.TreePrices.certify
+#print axioms LinearMatroid.TreeSpans.flat
+#print axioms LinearMatroid.TreeSpans.absorbed
+#print axioms LinearMatroid.TreeSpans.earliest
+#print axioms LinearMatroid.TreeSpans.witness
+#print axioms LinearMatroid.TreeSpans.transfer
+#print axioms LinearMatroid.PrefixCovers.bill
+#print axioms LinearMatroid.PrefixCovers.fullNode

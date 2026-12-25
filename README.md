@@ -5,6 +5,22 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Crossing prefix covers](CROSSING_PREFIX.md) need only pay for
+prefixes ending at rejections. A hidden quotient can absorb
+shared rank deficits. A single fixed forest can fail on n/10
+prefixes in expectation.
+
+[Hidden spanning sets](TREE_SPANS.md) give a local test for arbitrary
+matroids and expected linear comparisons for bounded fractional load
+of local circuit covers. Different trees may contribute different
+parts of the same witness.
+
+[Overlapping quota trees](TREE_PRICES.md) give expected linear
+comparisons whenever a fixed number of laminar systems together
+describe matroid independence. Two trees already allow connected
+examples needing exponentially many terms in a minimum of laminar
+rank functions.
+
 [Preserving selected circuits](CIRCUIT_FOREST.md) reduces to
 a component test. Minimal obstructions have unbounded length even
 at rank three. [Tree schedules](QUOTA_FOREST.md) give the full

@@ -79,4 +79,13 @@ if __name__ == '__main__':
                     assert minimum_run(r, rows) == best_laminar(r, rows), (cols, rows)
                     tests += 1
     assert minimum_run(binary([1, 1, 2, 2]), [3, 12]) == 0
+    # Six releases, just beyond the exhaustive cap. Both rows share label 0.
+    rows = (0b00111, 0b11001)
+    # Splitting off the shared loop separates the two parallel pairs.
+    r = binary([0, 1, 1, 2, 2])
+    assert minimum_run(r, rows) == best_laminar(r, rows) == 0
+    # Two lines through a point require the original, unsplit rank baseline.
+    r = binary([1, 2, 3, 4, 5])
+    assert minimum_run(r, rows) == best_laminar(r, rows) == 1
+    tests += 2
     print(tests, 'laminar families passed')
