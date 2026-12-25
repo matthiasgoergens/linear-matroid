@@ -1,5 +1,9 @@
 # Few external threshold partners imply small cuts
 
+[The sharp growth rate](LEAKAGE_RATE.md) for the ratio of maximum
+group-cut connectivity to external threshold mass is Θ(4ᵈ/d^(3/2)).
+Two groups in a binary matroid attain this within a factor of six.
+
 Use independent uniform [0,1] priorities, **with no offsets**, on
 any matroid. Define qᵢⱼ as in [the threshold graph](PIVOTAL_GRAPH.md).
 Partition the ground set into groups of size at most d, d ≥ 1. Put

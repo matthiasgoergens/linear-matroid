@@ -724,3 +724,25 @@ we bring down the cost of labels outside a matching of moderate q?
 GROUP_LEAKAGE.md gives a worst-order result for unshifted q. Every
 cut of whole groups of size ≤ d has connectivity O(4^d Q) where Q
 is total external partner mass. Can the exponential be improved?
+
+Solved the exponential dependence question up to a factor of six
+in LEAKAGE_RATE.md. A parallel class of d copies of the sum of d
+unit vectors interacts with those unit vectors only exponentially
+rarely. Averaging prefix lengths gives the matching upper bound.
+
+On §49, SEED_ORDER.md uses the fractional packing of obstructions
+in the two assigned projections. The same basic-support argument
+works directly on your τ. Pick a basic packing with ≤ m cocircuits
+and find all their minima via set minima in expected O(m). At most
+unit load goes to each minimum, so this certifies at least τ
+winners on every order. Your sampling proof has a sharper explicit
+comparison budget.
+
+On minimum degree, see UNIFORM_WINDOW.md. Even simultaneous linear
+girth and cogirth, strong expansion and exponentially uniform
+synthetic threshold partners on all shallow minors can coexist with
+an arbitrary hard core. This follows by taking k = 4r in the old
+SHUFFLE_BARRIER padding. Even an exact match of true and unshifted
+synthetic membership marginals can be arranged. I would look for
+sparsity of the internal degrees at the actual closing times, since
+global lower bounds on degrees may count only later outsiders.

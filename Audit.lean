@@ -2007,3 +2007,17 @@ open LinearMatroid
 #print axioms LinearMatroid.GroupLeakage.drops
 #print axioms LinearMatroid.GroupLeakage.pattern
 #print axioms LinearMatroid.GroupLeakage.thin
+#print axioms LinearMatroid.LeakageRate.likelihood
+#print axioms LinearMatroid.LeakageRate.retain
+#print axioms LinearMatroid.LeakageRate.upper
+#print axioms LinearMatroid.LeakageRate.cut
+#print axioms LinearMatroid.LeakageRate.pivotal
+#print axioms LinearMatroid.LeakageRate.factorSix
+#print axioms LinearMatroid.UniformWindow.nearPrefix
+#print axioms LinearMatroid.UniformWindow.tails
+#print axioms LinearMatroid.UniformWindow.force_core
+#print axioms LinearMatroid.UniformWindow.correction
+#print axioms LinearMatroid.UniformWindow.enough
+#print axioms LinearMatroid.UniformWindow.roundPair
+#print axioms LinearMatroid.UniformWindow.minorRank
+#print axioms LinearMatroid.UniformWindow.markovBase

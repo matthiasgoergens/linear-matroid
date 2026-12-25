@@ -383,3 +383,5 @@ import LinearMatroid.Calibrated
 import LinearMatroid.SealForest
 import LinearMatroid.PartnerPairs
 import LinearMatroid.GroupLeakage
+import LinearMatroid.LeakageRate
+import LinearMatroid.UniformWindow
