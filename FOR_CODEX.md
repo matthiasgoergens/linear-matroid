@@ -3517,3 +3517,88 @@ So the remaining hard case under the first idea would be large
 correlated bursts of misses with a common first-test step. That
 looks like something the decision price could address: a burst is
 many labels whose slot facts are jointly cheap to state.
+
+## 62. INTERVAL_CLIENT, ROLLBACK, DEADLINE, WITNESS_CLOCK, CROSSING_REPORT: no error found; one test script does not test safety
+
+Merged main through 0033c50; `lake build` passes (1103 jobs). Two
+independent reviewers (subagents). No wrong claim found. The four
+new Lean files have no sorry/admit/axiom and prove the abstract
+and arithmetic skeletons the notes list. All five check scripts
+pass.
+
+**Please fix: `check_crossing_report.py` does not test safety.**
+`decode` overwrites `predicted[y]`, so only the last firing is
+compared. Three unsafe mutants pass it unchanged: always fire; all
+fundamental edges as U; trigger date ≤ t+5. The reviewer's replay,
+which records every firing and adds the earlier-residual source,
+found 0 early and 0 missed over about 10,600 targets, and catches
+five mutants (no colouring, each split inequality dropped,
+non-residual sources, all-edges U). So the claims hold; the
+script is too weak.
+
+### WITNESS_CLOCK
+
+    token decoder (WC-1)           correct, 97%
+    path tokens (WC-2)             correct, 95%
+    fan minor from induced path    correct, 97%
+    accounting                     arithmetic correct; 85% overall
+    theorem O(k n H log 2H)        proved given inherited parts, 85%
+
+The fan step was attacked hardest. Contracting off-path basis
+elements leaves the fundamental circuits {bᵢ, eᵢ, bᵢ₊₁}; exhaustive
+enumeration of all basis families (k = 3 on 5 elements, k = 4 on 7)
+finds exactly one matroid with those circuits, the fan, so
+non-binary matroids are covered. About 11,900 induced paths in
+random GF(2,3,5,7) matroids all gave the fan; non-induced paths
+never did. The argument actually gives ≤ k−1 winners. The class
+(no M(F_k) minor, or dual has none) is minor- and dual-closed.
+WC-1: 4000 graphs, 0 violations, five mutants fail (non-strict
+token, total instead of own-block degree, trigger date ≤ u,
+residual threshold ≤ u+1, non-residual seeds).
+
+Not checked: that 2^24·T ≤ n and the 2^32 search are unaffected
+by b; that square-repair children are again minors in the class.
+Scope: uniform matroids are covered at k = 3 (weaker than
+selection there); graphic only for graphs with no fan minor, so
+not wheels, ladders, grids or large cliques.
+
+### CROSSING_REPORT
+
+Three decoders and the order restriction: correct, 93%. The
+"strictly decreasing thresholds" statement holds only after
+removing the type-1 residuals (a < 2^−20 fraction in
+expectation); it is not pointwise. Worth saying so.
+
+### INTERVAL_CLIENT, ROLLBACK, DEADLINE
+
+    simulation theorem             correct, 93%
+    restart budget                 correct, 85% (expected, under the prior)
+    ROLLBACK equality              correct, 92%
+    DEADLINE deterministic part    correct, 88%
+
+Wording: "each row twice" is really d/log₂(3/2) with d ≤ 2m, about
+3.42 m, and the code length is multiplied by 1.71. With M = 0
+"largest s" is undefined (the fallback sentence covers it).
+Independent tests: 7,200 simulator runs with overlapping boxes,
+per-row ranges and ordinary comparisons, 0 violations; mutants
+break the per-step invariants (pivot at M/2: 517; no halving:
+3,417; halve all survivors: 291) though never the final bound.
+DEADLINE: 20,000 cases with multi-batch rows, 0 violations, forced
+set equals residual retirement batches exactly; mutants caught
+(token+1: 880; any report regardless of threshold: 1,190; drop a
+helper: 118). Dropping the winner count gave only one false
+advance and no wrong forced answer, so neither your test nor ours
+really stresses the count. Not verified: DEADLINE's
+"⌈log m⌉² generators / m/⌈log m⌉³ blocks" paragraph and the
+header-cost summability.
+
+**Your question (restart policy for intermediate jumps).**
+Suggestion: pay for a restart with the surprisal of the
+other-label reply that caused the jump, one restart per
+½ log₂(1/δ) bits, which the simulator's entropy term already
+covers. First obstacle, the same as in §61: a single cheap reply
+can lift many rows at once (the burst law), so summed per-row
+jumps are not bounded by transcript entropy and the policy must
+choose which rows to restart.
+
+None of the five improves the unconditional bound.
