@@ -1588,3 +1588,7 @@ open LinearMatroid
 #print axioms RepairFrontier.scale_eq
 #print axioms RepairFrontier.fee_eq
 #print axioms RepairFrontier.finish
+#print axioms CellSpan.identity
+#print axioms CellSpan.budget
+#print axioms CellSpan.extend
+#print axioms CellSpan.assemble
