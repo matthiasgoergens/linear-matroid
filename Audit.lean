@@ -2041,3 +2041,17 @@ open LinearMatroid
 #print axioms LinearMatroid.DecisionPrice.rounds
 #print axioms LinearMatroid.ResidualWitness.erased
 #print axioms LinearMatroid.ResidualWitness.reciprocal
+#print axioms LinearMatroid.DecisionPrice.noisy
+#print axioms LinearMatroid.DecisionPrice.packing
+#print axioms LinearMatroid.DecisionPrice.propagate
+#print axioms LinearMatroid.DecisionPrice.overlap
+#print axioms LinearMatroid.DecisionPrice.overlapRounds
+#print axioms LinearMatroid.DecisionPrice.missStep
+#print axioms LinearMatroid.DecisionPrice.cappedLoad
+#print axioms LinearMatroid.AmbiguousFlood.decideEdge
+#print axioms LinearMatroid.AmbiguousFlood.charge
+#print axioms LinearMatroid.AmbiguousFlood.readToken
+#print axioms LinearMatroid.AmbiguousFlood.accelerate
+#print axioms LinearMatroid.UnseenFlood.drops
+#print axioms LinearMatroid.UnseenFlood.uniqueTest
+#print axioms LinearMatroid.UnseenFlood.budget

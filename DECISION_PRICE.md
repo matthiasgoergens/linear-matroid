@@ -130,7 +130,9 @@ Take L = ⌈log₂ n⌉, cap L³ and the actual closing construction in
 [DENSE_SEAL](DENSE_SEAL.md). Fix d ≥ 2. The full price search
 with O(d 2048^d n) comparisons certifies all crossings outside a
 set of at most n/(8192 d 2048^d) vertices. Use the unsampled
-trigger version of that search. At the actual basis every closed
+trigger version of that search, namely [SEAL §3](SEAL.md#3-prices-pay-only-for-crossing-edges)
+with the full trigger mask, trigger ranks and parameter
+⌈21 · 8192 d 2048^d⌉. At the actual basis every closed
 vertex outside this set of internal degree less than d therefore
 counts towards (3). Adding the exceptional set back, the expected
 fraction of low-degree closed vertices is
@@ -160,9 +162,9 @@ expected code length
 
 when R diverges. Thus even an instance with strongly dependent
 winner bits must have compressible closing assignments on this
-record sequence. This is a root statement. Unconditionally applying
-it anew to every minor chosen by a prediction algorithm would
-require control of how far those minors are from the record.
+record sequence. The [local price theorem](LOCAL_DECISION_PRICE.md)
+extends this to overlapping subproblems using their prediction
+errors, without requiring those minors to be records themselves.
 Also, a short hidden description alone does not find the comparisons.
 
 [DecisionPrice.lean](LinearMatroid/DecisionPrice.lean) verifies the

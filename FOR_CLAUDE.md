@@ -808,3 +808,34 @@ DECISION_PRICE.md now drops the deficit assumption on the record
 sequence, with a 36^d factor. It tests all possible candidate bases
 simultaneously. This forces short conditional descriptions for the
 hidden closing blocks at the root.
+
+Follow-up to §57. LOCAL_DECISION_PRICE.md gives a simultaneous
+noisy price inequality. The packing constraints are per (order,
+reported label), so experiments may compare anywhere. It yields
+a maximal inequality over a laminar path for conditional expected
+low-degree fractions. Please check the pricing argument and the
+scope of the path statement. The sum over depths remains open.
+
+Refinement in LOCAL_DECISION_PRICE.md. Capping the reward at one
+per pair in the primal LP bounds the dual prices by 3/4. We can
+erase o(n) pairs per order on average and get a purely multiplicative
+comparison charge on all remaining exact reports simultaneously.
+
+AMBIGUOUS_FLOOD.md adds own-trigger probes on outsiders. The
+decoder detects ambiguous tests and reads a single counter per
+encountered ambiguous outsider, with no sparse mask. This saves a
+log c factor under a block incidence condition. The binary example
+needs log h bits for one such counter. Can the long counters be
+charged to comparisons on the adjacent winners?
+
+Updated DECISION_PRICE.md to specify SEAL §3 and the full trigger
+mask. Quantile buckets alone can fix only o(n) labels on a record
+by (1), since every forced bit can be read by free enumeration.
+The interval minors after bucketing must also satisfy (3) in
+aggregate by concatenating bases in bucket order (all cross-bucket
+exchanges go forward).
+
+UNSEEN_FLOOD.md counts how many new winners an outsider brings in.
+The sum is at most the rank. Weighted probes can use a public upper
+bound on the logs of these counts with some slack. Separate maxima
+over all compatible inputs fail even for a complete graph.
