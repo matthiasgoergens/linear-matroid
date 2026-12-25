@@ -52,7 +52,8 @@ h E_timing s(t)/√h ≤ 2√2 ∫_h^{2h} s(t)/√t dt, some interval satisfies
     E_timing s(t) ≤ O(√(g/T) W √h),       W=V(2h).
 
 The interval still has V(h)≤4W, W≥Ω(T/B), h≥Ω(θ) and h≤O(B),
-where B=log₂(2/θ). The 4 in place of 2 changes only absolute
+where B=log₂(2/θ). For the ramp application hW≥Ω(T/B) also
+holds by the extra discard above. The 4 in place of 2 changes only absolute
 constants. These are all the time estimates needed in the band
 proof when using this slack bound. The chosen interval is fixed
 by the prior, independently of all observations.

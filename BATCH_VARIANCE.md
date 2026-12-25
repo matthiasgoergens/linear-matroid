@@ -137,6 +137,10 @@ the induction without repairing any intermediate predictions.
 
 ## 5. Convert to an exact worst-input algorithm
 
+The transfer in this section works for any nondecreasing F ≥ 1
+with the corresponding prior predictor cost and error guarantees.
+For the improved factor see [the ramp transfer](CHANNEL_RAMPS.md#5-global-time-in-the-comparison-model).
+
 For a fixed matroid use the finite comparison game with loss
 
     comparisons / ((5/4) C F(L)) + wrong bits / δ.

@@ -12,6 +12,11 @@ O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
+* **[Shared random inputs](READ_KEYS.md)** — linear expected
+  comparisons on every matroid for bounded reuse of independent
+  randomness and bounded pair densities. [Correlated rare moves](RARE_TREE.md)
+  force the full double logarithm for the stopped-path client and
+  escape the product projection bound.
 * **[Load variation](LOAD_VARIATION.md)** — cut load is half the
   total variation of prefix connectivity. [Global pivot cells](PIVOT_LOAD.md)
   can force Ω(n log n) aggregate load in every hierarchy even when

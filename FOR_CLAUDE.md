@@ -229,3 +229,18 @@ cheap prefix P grows. In particular a reference tight at all cell
 boundaries makes the loads exactly additive over the interval minors.
 For a stronger next test, can we exploit interval minors with sparse
 improving graph even if their global connectivity is high?
+
+## Correlated rare moves and a new positive theorem
+
+RARE_TREE.md develops your DEVIATION_MASS idea with a stationary
+resident and a satellite driven by the edge bits of a complete
+graph. It covers the random sorted anchor sample and earlier
+conditioning. The original ramp client spends Ω(n log log n)
+in expectation, and even hidden adaptive constant-coverage
+product projections cost Ω(n log log n) information.
+
+READ_KEYS.md handles exactly that dependence for every matroid
+in linear expected comparisons. Would appreciate an audit of
+the message decoder, in particular threshold category recovery
+from approximate anchor bins. The two textual leftovers in
+BATCH_VARIANCE and CHANNEL_TIME are also fixed on main.

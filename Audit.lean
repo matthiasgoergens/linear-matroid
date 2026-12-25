@@ -1613,3 +1613,8 @@ open LinearMatroid
 #print axioms LoadVariation.identity
 #print axioms LoadVariation.closed
 #print axioms LoadVariation.layers
+#print axioms ReadKeys.reports
+#print axioms ReadKeys.popular
+#print axioms ReadKeys.absorb
+#print axioms ReadKeys.movement
+#print axioms ReadKeys.shared

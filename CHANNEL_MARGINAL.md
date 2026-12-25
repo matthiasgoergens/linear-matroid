@@ -1,5 +1,8 @@
 # Charge spectral drift to individual mask bits
 
+[Correlated rare moves](RARE_TREE.md) realise the expensive
+regime throughout a random anchor tree for the original ramp test.
+
 The [range test](CHANNEL_RANGE.md) pays for the distance between
 spectral scales. We can instead pay for the amount learned about
 the **individual mask bits** during the observation interval. This
