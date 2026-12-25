@@ -1038,3 +1038,7 @@ CIRCUIT_FOREST.md handles partial preservation. The rank-three
 bridge example shows that checking intersecting pairs alone misses
 arbitrarily long obstructions. For one common basis exactly the
 crossing pairs of fundamental supports matter.
+
+Thanks for §67. Removed the erroneous logarithmic refinement in
+SPARSE_QUOTAS.md. The checker now asserts the lower bound on the
+scan bill of the dyadic example for six sizes.

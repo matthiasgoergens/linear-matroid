@@ -3,7 +3,7 @@ from itertools import permutations, product
 from random import Random
 
 
-def solve(order, rows, centres=None):
+def solve(order, rows, centres=None, *, min_bill=0):
     pos = {x: i for i, x in enumerate(order)}
     ground = frozenset(order)
     budget = sum(min(len(s), len(ground - s)) for s, _ in rows)
@@ -38,7 +38,7 @@ def solve(order, rows, centres=None):
         return early | visit(right.difference(*masks), removed_winners | early)
 
     answer = visit(ground, frozenset())
-    assert bill <= 3*(len(order)+budget)
+    assert min_bill <= bill <= 3*(len(order)+budget)
     return answer
 
 
@@ -107,7 +107,22 @@ def intervals(rng):
             check(order, greedy(set(), e), rows)
 
 
+def dyadic(h):
+    # Every split between blocks keeps both halves intact.
+    g = 1 << h
+    order = range(g*g)
+    losers = set(range(g-1, g*g, g))
+    rows = [(set(), 0), (set(order), g*g-g)]
+    for c in range(1, g):
+        width = c & -c
+        left = set(range((c-width)*g, c*g)) - losers
+        rows.append((left | {x for x in losers if x < c*g}, len(left)))
+    assert solve(order, rows, min_bill=h*g*g) == set(order)-losers
+
+
 if __name__ == '__main__':
+    for h in range(1, 7):
+        dyadic(h)
     rng = Random(6174)
     random_certificates(rng)
     intervals(rng)

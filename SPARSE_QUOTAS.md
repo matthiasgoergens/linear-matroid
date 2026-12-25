@@ -82,10 +82,8 @@ For n ≥ 2, ceil(n/2) ≤ 2n/3. Therefore
 
     n + 3(l+B_left) + 3(r+B_right) ≤ 3(n+B).
 
-Induction pays for every linear scan. The same proof starting
-after the first log₂(1+B/n) levels, rounded up, gives the sharper
-O(n log(2+B/n)) bound because the total active size at any level
-is at most n and the budget never increases.
+Induction pays for every linear scan. The balanced halves also
+give O(n log n), so take the smaller of these two bounds.
 
 For the grouped version, restrict the centres too. If the chosen
 row has distance d from its centre of smaller-side cost a, the
@@ -142,6 +140,31 @@ the entire matroid at rank three. With at least two triples the
 nonempty proper cyclic flats are exactly the triples. Their
 intersection is empty and they cover the ground set. Singleton
 intervals already give a linear bill. That example is also laminar.
+
+## Why the scan bill can grow linearly with B
+
+An earlier version incorrectly claimed O(n log(2+B/n)) by starting
+the induction after several levels. The remaining budget need
+not decrease fast enough. Here is the counterexample from review.
+
+Take g=2^h consecutive blocks of g labels each, n=g², with g−1
+winners followed by one loser in each block. Include the two
+endpoint rows. For each boundary after block c, 1 ≤ c < g,
+take the dyadic node split there. Its row consists of all losers
+through c plus all winners in the left child. Give it quota equal
+to the number of included winners.
+
+This row witnesses every prefix from that boundary through the
+next block's winners. The empty row handles the first winners
+and the full row handles the end. At each dyadic split this is
+the unique minimising row. An earlier row misses the active loser
+at the boundary and a later row still charges for a future winner,
+including when that winner lies beyond the current call. Previously
+solved blocks are all earlier. The split therefore retains both
+halves intact for h levels. The winners contribute at most n/2
+entries per level and the loser entries total O(g²), so B is
+O(n log n), yet the scan bill is at least nh. This concerns the
+specified median algorithm, not a lower bound for all solvers.
 
 ## Limits and checks
 
