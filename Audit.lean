@@ -1820,3 +1820,4 @@ open LinearMatroid
 #print axioms CutOrder.public_optimum
 #print axioms CutOrder.fast_success
 #print axioms CutOrder.coin_tail
+#print axioms MatchingAdvice.cost

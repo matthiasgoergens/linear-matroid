@@ -20,6 +20,11 @@ The trick is to search for *one comparison per outside label*. We
 don't need its slot in C. We don't even know which comparison we
 want, since that depends on the answer to the optimisation problem.
 
+[A limitation](MATCHING_ADVICE.md) applies if the possible opponents
+in a row are unsorted. Even a menu of at most 2^n perfect matchings
+can require Ω(n log* n) comparisons to predict most of the directions
+in a matching named after the probes.
+
 ## The row lemma
 
 A row consists of a target and a known sorted list of other labels.
