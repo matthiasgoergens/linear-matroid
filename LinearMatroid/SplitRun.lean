@@ -196,44 +196,49 @@ def atLeast (anchors : List Nat) (x j : Nat) : Prog Bool :=
     let l ← less x (anchors.getD (j - 1) 0)
     pure (!l)
 
-def simAsk (ts : List Cand) (anchors : List Nat) (H : Nat)
-    (forced : Nat → Option (List Bool)) (x d : Nat) : StateT Sim Prog Bool := do
-  let s ← get
-  let v := s.st.cache x
-  if v.length ≤ d then
-    let q := Discount.target ts Cand.word H s.st x
-    let pad := H - q.length
-    let low := bitsValue q * 2 ^ pad
-    let high := low + 2 ^ pad - 1
-    let c1 ← (atLeast anchors x low : Prog Bool)
-    let hit ← (if c1 then (do
-        let c2 ← atLeast anchors x (high + 1)
-        pure (!c2)) else pure false : Prog Bool)
-    if hit then
-      set { s with st := Discount.stepWith ts Cand.word H true s.st x false }
-    else
-      let lowV := bitsValue v * 2 ^ (H - v.length)
-      let mid := lowV + 2 ^ (H - v.length - 1)
-      let b ← (atLeast anchors x mid : Prog Bool)
-      set { s with st := Discount.stepWith ts Cand.word H false s.st x b }
-  let s ← get
+/-- Is the rank of `x` among the anchors in `[low, hi)`?  At most two
+comparisons. -/
+def hitTest (anchors : List Nat) (x low hi : Nat) : Prog Bool :=
+  atLeast anchors x low >>= fun c1 =>
+  if c1 then atLeast anchors x hi >>= fun c2 => pure (!c2) else pure false
+
+/-- An uncached request: one step of the machine.  At most two
+comparisons decide the test, and on a miss one more buys a bit. -/
+def refine (ts : List Cand) (anchors : List Nat) (H : Nat) (s : Sim) (x : Nat) : Prog Sim :=
+  hitTest anchors x
+    (bitsValue (Discount.target ts Cand.word H s.st x)
+      * 2 ^ (H - (Discount.target ts Cand.word H s.st x).length))
+    (bitsValue (Discount.target ts Cand.word H s.st x)
+      * 2 ^ (H - (Discount.target ts Cand.word H s.st x).length)
+      + 2 ^ (H - (Discount.target ts Cand.word H s.st x).length)) >>= fun hit =>
+  if hit then
+    pure { s with st := Discount.stepWith ts Cand.word H true s.st x false }
+  else
+    atLeast anchors x (bitsValue (s.st.cache x) * 2 ^ (H - (s.st.cache x).length)
+      + 2 ^ (H - (s.st.cache x).length - 1)) >>= fun b =>
+    pure { s with st := Discount.stepWith ts Cand.word H false s.st x b }
+
+/-- Answer bit `d` of `x` from the cache and drop the candidates that
+contradict it.  No comparisons. -/
+def publish (forced : Nat → Option (List Bool)) (s : Sim) (x d : Nat) : Bool × Sim :=
   let bit := (s.st.cache x).getD d false
   match forced x with
-  | some _ => pure bit
+  | some _ => (bit, s)
   | none =>
-    let i := s.answered
-    let wt := s.st.wt
-    set { s with
-      st := { s.st with wt := fun c => if c.ans.getD i (!bit) == bit then wt c else 0 },
-      answered := i + 1 }
-    pure bit
+    (bit, { st := { s.st with
+                    wt := fun c => if c.ans.getD s.answered (!bit) == bit then s.st.wt c else 0 },
+            answered := s.answered + 1 })
+
+def simAsk (ts : List Cand) (anchors : List Nat) (H : Nat)
+    (forced : Nat → Option (List Bool)) (s : Sim) (x d : Nat) : Prog (Bool × Sim) :=
+  (if (s.st.cache x).length ≤ d then refine ts anchors H s x else pure s) >>= fun s1 =>
+  pure (publish forced s1 x d)
 
 /-- Walk the request tree, answering each request with `ask`. -/
-def runTree {α : Type} (ask : Nat → Nat → StateT Sim Prog Bool) : Req α → StateT Sim Prog α
-  | .ret a => pure a
-  | .ask x d k => do
-    let b ← ask x d
-    runTree ask (k b)
+def runTree {α : Type} (ask : Sim → Nat → Nat → Prog (Bool × Sim)) :
+    Req α → Sim → Prog (α × Sim)
+  | .ret a, s => pure (a, s)
+  | .ask x d k, s => ask s x d >>= fun r => runTree ask (k r.1) r.2
 
 /-! ### Sorting and the whole program -/
 
@@ -269,7 +274,7 @@ def splitProg (r : List Nat → Nat) (E sample : List Nat) : Prog (Nat → Bool)
   let cands := (paths forced tree).map (fun l => ({ log := l, wt := 2 ^ E.length } : Cand))
   let init : Sim :=
     { st := { wt := fun c => c.wt, cache := fun x => (forced x).getD [] }, answered := 0 }
-  let res ← (runTree (simAsk cands anchors H forced) tree).run init
+  let res ← runTree (simAsk cands anchors H forced) tree init
   let mut winners : List Nat := []
   for term in res.1 do
     let order ← sortM term.2.length term.2

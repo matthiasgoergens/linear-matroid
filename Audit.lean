@@ -1737,6 +1737,7 @@ open LinearMatroid
 #print axioms Runnable.interval
 #print axioms Runnable.sort_spec
 #print axioms Runnable.true_mem
+#print axioms Runnable.refine_spec
 #print axioms ForestCount.codeLength
 #print axioms ForestCount.recover
 #print axioms ForestCount.count

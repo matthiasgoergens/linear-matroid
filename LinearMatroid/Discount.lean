@@ -282,6 +282,26 @@ theorem walk_spec (wt : α → Nat) (x W H : Nat)
     · rw [walk_stop ts word wt x W (fuel + 1) u h]
       exact ⟨by omega, List.prefix_refl _, fun k => absurd k h⟩
 
+theorem walk_len (wt : α → Nat) (x W H : Nat)
+    (short : ∀ c ∈ ts, (word c x).length ≤ H) :
+    ∀ fuel u, u.length ≤ H → (walk ts word wt x W fuel u).length ≤ H := by
+  intro fuel
+  induction fuel with
+  | zero => intro u hu; exact hu
+  | succ fuel ih =>
+    intro u hu
+    by_cases h : W < 2 * strictBelow ts word wt x u
+    · have lt : u.length < H := by
+        by_cases l : u.length < H
+        · exact l
+        · have := deep ts word wt x H short u (by omega)
+          omega
+      simp only [walk, h, ↓reduceIte]
+      split <;> apply ih <;> simp only [List.length_append, List.length_cons, List.length_nil] <;>
+        omega
+    · rw [walk_stop ts word wt x W (fuel + 1) u h]
+      exact hu
+
 /-! ### One uncached request -/
 
 structure St (α : Type) where
@@ -392,6 +412,25 @@ theorem step_mass (s : St α) (x : Nat) (b : Bool)
       show 4 * tot (missWt word s x (target ts word H s x)) ts ≤ 3 * tot s.wt ts
       unfold below target at *
       omega
+
+/-- With the continuation property and some weight left, the tested
+node is a strict descendant of the cache, within the height. -/
+theorem target_spec (s : St α) (x : Nat)
+    (short : ∀ c ∈ ts, (word c x).length ≤ H)
+    (cont : ∀ c ∈ ts, 0 < s.wt c → Strict (s.cache x) (word c x))
+    (pos : 0 < tot s.wt ts) (hv : (s.cache x).length ≤ H) :
+    s.cache x <+: target ts word H s x ∧
+    (s.cache x).length < (target ts word H s x).length ∧
+    (target ts word H s x).length ≤ H := by
+  have all : strictBelow ts word s.wt x (s.cache x) = tot s.wt ts := by
+    apply tot_congr
+    intro c hc
+    by_cases z : s.wt c = 0
+    · simp [z]
+    · have := cont c hc (by omega)
+      simp [this]
+  obtain ⟨_, a2, a3⟩ := walk_spec ts word s.wt x (tot s.wt ts) H short H (s.cache x) (by omega)
+  exact ⟨a2, (a3 (by omega)).1, walk_len ts word s.wt x (tot s.wt ts) H short H _ hv⟩
 
 /-! ### The true candidate -/
 
