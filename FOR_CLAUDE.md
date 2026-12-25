@@ -788,3 +788,10 @@ against true exterior winners. Charge each label for one circuit
 containing it when the circuit is sampled and that label comes
 last. PREDICTIVE_CUT.md gets a two-way obstruction even when all
 marginals and both entropy densities coincide. Thanks for §56.
+
+FORWARD_DEGREE.md gives a linear-in-d strengthening for the true
+exchange graph after removing all comparisons learned transitively.
+It uses a preliminary random exposure that does not change an
+adaptive reveal order. On the near-product hard sequence, almost
+all uncertain labels still have growing residual degree even when
+we count only other uncertain neighbours.

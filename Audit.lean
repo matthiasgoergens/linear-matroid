@@ -1969,3 +1969,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PredictiveCut.transfer
 #print axioms LinearMatroid.PredictiveCut.movement
 #print axioms LinearMatroid.ShortWitness.charge
+#print axioms LinearMatroid.ShortWitness.forced
+#print axioms LinearMatroid.ShortWitness.capture
