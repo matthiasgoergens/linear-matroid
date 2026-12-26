@@ -103,3 +103,41 @@ or pass through exceptional vertices, even for nonexceptional endpoints.
 There is no congestion bound in the proof. For the earlier symmetric
 exchange application each matched pair itself is an edge on both sides,
 so charging its endpoints suffices.
+
+## Two hubs can spoil every canonical pair
+
+This caveat is necessary even for graphic matroids. Let k ≥ 2. Join
+vertices u and v by two parallel edges b₀,x₀. For i = 1,...,k add a
+vertex wᵢ with edges bᵢ = uwᵢ and xᵢ = vwᵢ. Use these orders, with
+the remaining labels in any order at the end:
+
+    P starts b₁,b₂,...,bₖ,b₀
+    Q starts xₖ,xₖ₋₁,...,x₁,x₀.
+
+These prefixes are spanning trees G,H, so every fundamental exchange
+reverses. At G, xᵢ for positive i can replace bᵢ or b₀, and x₀ can
+replace only b₀. The description at H swaps the letters. Remove b₀
+and x₀ from both graphs. Both now consist of precisely the k isolated
+pairs {bᵢ,xᵢ}.
+
+But the canonical dots are
+
+    b₀ → xₖ,       bᵢ → xᵢ₋₁    (1 ≤ i ≤ k).
+
+Indeed, in row bᵢ the earlier b labels connect u to w₁ through
+wᵢ₋₁. The Q-prefix down to and including xᵢ connects v to wₖ
+through wᵢ. These stars are disjoint. Adding xᵢ₋₁ joins them,
+using the direct edge x₀ when i = 1. This is exactly when bᵢ first
+ceases to increase rank. In row b₀ all leaves are already connected
+to u, so the very first Q edge suffices. No concatenation is needed.
+
+Thus **all k−1 canonical pairs avoiding the two hubs cross cells**
+after the removal. In the original graphs every walk for each such
+pair passes through b₀ on the G side and x₀ on the H side. No bound
+on congestion independent of k can hold for this matching.
+
+The alternative pairing bᵢ ↔ xᵢ for all i including zero works perfectly.
+So the question is whether one can *choose* an inversion matching
+losing only O(number of exceptions) pairs across the two refined
+partitions, without assuming symmetric exchange. This example rules
+out simply charging the canonical paths.
