@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Paired width after comparisons](IDEAL_PAIRS.md) has an exact formula
+on compatible orders, an obstruction to fixed layouts and a subadditive
+bound for matroid unions.
+
 [Localising the defect](IDEAL_CUTS.md) only charges pairs of ideals
 whose differences lie on opposite shores of one tree cut. The global
 defect may be linear, even in a single possible-exchange component.
