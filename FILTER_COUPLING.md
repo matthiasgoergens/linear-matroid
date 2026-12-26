@@ -1,5 +1,10 @@
 # One paid sample, a different extension for each label
 
+[A symmetric rank table on pairs](PAIR_KERNEL.md) lets two selections
+settle three quarters of the labels. The remaining quarter can carry
+an arbitrary balanced matroid. Even on ordinary lifted pairs, choosing
+the sample after comparisons can beat every fixed sampling law.
+
 [Ordinary sampling](SAMPLE_CUT.md) uses the same distribution for
 the recursive call and the rank analysis. These can be separated.
 The new condition is a finite linear programme using only ranks.

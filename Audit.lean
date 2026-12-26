@@ -2631,3 +2631,13 @@ open LinearMatroid
 #print axioms LinearMatroid.FilterCoupling.safe
 #print axioms LinearMatroid.FilterCoupling.transport
 #print axioms LinearMatroid.FilterCoupling.price
+#print axioms LinearMatroid.PairKernel.glued
+#print axioms LinearMatroid.PairKernel.pairRanks
+#print axioms LinearMatroid.PairKernel.recover
+#print axioms LinearMatroid.PairKernel.floorRank
+#print axioms LinearMatroid.PairKernel.dual
+#print axioms LinearMatroid.PairKernel.choose
+#print axioms LinearMatroid.PairKernel.other
+#print axioms LinearMatroid.PairKernel.hidden
+#print axioms LinearMatroid.PairKernel.strip
+#print axioms LinearMatroid.PairKernel.persist

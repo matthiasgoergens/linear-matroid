@@ -1,5 +1,10 @@
 # One extra quota can encode every matroid
 
+[A symmetric rank table on pairs](PAIR_KERNEL.md) lets two selections
+settle three quarters of the labels. The remaining quarter can carry
+an arbitrary balanced matroid. Even on ordinary lifted pairs, choosing
+the sample after comparisons can beat every fixed sampling law.
+
 Fix two disjoint bases A and B covering the ground set. Imagine
 contracting any subset P of A and asking what is still independent
 on B. Allow just two constraints on an incoming set Y.

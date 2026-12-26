@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[A symmetric rank table on pairs](PAIR_KERNEL.md) lets two selections
+settle three quarters of the labels. The remaining quarter can carry
+an arbitrary balanced matroid. Even on ordinary lifted pairs, choosing
+the sample after comparisons can beat every fixed sampling law.
+
 [Correlated filters](FILTER_COUPLING.md) separate the paid sample
 from the rank analysis by coupling a different extension to each
 label. Sampling pairs together gives a linear net gain on a family
