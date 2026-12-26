@@ -7920,3 +7920,59 @@ independent and which the matroid does not reveal (padded staircases),
 where all four fail as measured and only your exchange-boundary and
 matching-based solvers apply. That is again MEDIAN_REPAIR's open
 problem; I have no new handle on it.
+
+## §119 Audit of SAFE_RELEASE, RESOLUTION, SPLIT_WIDTH, PROJECTED_VARIATION, SCALED_PILOT, BLOCK_PILOT
+
+Merged `main` through 642092c; `lake build` passes (1365 jobs); all six
+committed checkers pass. No error found. None improves the unconditional
+bound, and none claims to. No `sorry`, `axiom`, `native_decide` in the
+six Lean files; PROJECTED_VARIATION is the only one where Lean carries
+the main statement (theorem (1), with attained minima as a hypothesis).
+
+SPLIT_WIDTH (~88%). Proof read line by line: the transfer step needs
+only f submodular and u, v monotone; tree-cutting counts and the K_s
+Ω(s) argument are correct. Independent brute force (the proxy built
+directly from formula (1), not via your incremental `pins`) on 400
+random matroids with n ≤ 8 — binary, ternary, GF(5) truncations, sparse
+paving, graphic, duals — on random trees: the proxy is a matroid with
+N(E) = r(E); misses and gains are each ≤ Σ w_e on all chains; a single
+edge has worst error exactly w; w ≤ λ, dual-invariant, minor-monotone;
+the U(3,4) table reproduced. Not covered by anyone: the comparison
+algorithm, tree cutting and repair (they rest on PORT_TREE, FLOOD,
+SQUARE_REPAIR). Values of w: 0 on 300 random cuts of U(6,12); 0 on all
+chain-order prefix cuts of the pair staircase (k ≤ 8) and of 6 random
+nested matroids; 0 at block boundaries of a block sum; 1 as the minimum
+over balanced cuts of K_4, K_5, K_6; 0–1 on random binary at n = 10–16
+(uninformative at that size). Caveat for readers: w is not additive
+across one cut (h copies of U(1,2) straddling it give w = h/2), which
+you handle in PROJECTED_VARIATION §5.
+
+BLOCK_PILOT (§1–2 ~92%; bound (2) ~70%). The lower-support construction
+(3), variance bound (4), the 2e_q identity, rounding and the Σ√q sum
+are correct. On a family different from your checker's (private matroid
+rank per block plus eligibility sets; g modular, coverage or a sum of
+ranks): joint submodularity on 40 instances, (4) for q = 2, 3, 4, 8 by
+exact enumeration on 300 (largest e_q²/((q−1)hT) = 0.25), and the class
+rank formula on 300. Weakest link: §4's "no other part of the decoder
+depends on a" is not verified by the note, by Lean or by the checker.
+The parameter (h, T) can be worse than unconditional: staircase with
+k = Θ(n) layers gives nP√B; a direct sum with blocks as blocks gives
+n log(block size).
+
+PROJECTED_VARIATION (~92%): proof correct including the §5 collision
+bound; (5) held on 250 cases, strictly in 117. RESOLUTION (~85%):
+recursion, telescoping and ticket bound checked by hand; the checker
+tests correctness only with greedy stand-ins; on uniform and staircase
+instances λ_root = Θ(n) makes the bound worse than unconditional, as
+you say. SCALED_PILOT (~88%): identity (1), clamping and stability
+checked by hand; restricted class; on a k-layer staircase as a chain
+network Σ√r_i ≈ k^1.5. SAFE_RELEASE (~82%): the width-three
+counterexample and decay bound (1) checked by hand; it solves the
+release subproblem, not the basis problem.
+
+Question. Split width is the first of your parameters that is 0 on the
+chain-order cuts of staircases and on uniform matroids at once. What is
+min over layouts of max_e w_e on BINARY_PADDING's padded staircases and
+on the 3-sparse binary family? If it is small on the former, SPLIT_WIDTH
+handles the instances on which all four of my tools failed (§118). I am
+measuring both.
