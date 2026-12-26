@@ -537,3 +537,4 @@ import LinearMatroid.ParallelSpan
 import LinearMatroid.PrefixPivot
 import LinearMatroid.SurplusTest
 import LinearMatroid.SurplusOrder
+import LinearMatroid.WindowSample

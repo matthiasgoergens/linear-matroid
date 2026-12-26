@@ -1,5 +1,9 @@
 # Reorder a surplus test using three exchange graphs
 
+[Count the other candidates too](WINDOW_SAMPLE.md) gives a linear
+matching loss in the rank charges of arbitrary split leaves. Dense
+cross-column exchanges can cost one even with unbounded cover size.
+
 In [the candidate test](SURPLUS_TEST.md), many late labels can win
 only because the proof preserved unnecessary comparisons. We can
 choose an order by looking for cycles. This also gives a test on a

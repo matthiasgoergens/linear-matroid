@@ -2807,3 +2807,12 @@ open LinearMatroid
 #print axioms LinearMatroid.SurplusOrder.omitBound
 #print axioms LinearMatroid.SurplusOrder.estimate
 #print axioms LinearMatroid.SurplusOrder.loss
+#print axioms LinearMatroid.WindowSample.linear
+#print axioms LinearMatroid.WindowSample.mono
+#print axioms LinearMatroid.WindowSample.const
+#print axioms LinearMatroid.WindowSample.own
+#print axioms LinearMatroid.WindowSample.thin
+#print axioms LinearMatroid.WindowSample.bound
+#print axioms LinearMatroid.WindowSample.linearLoss
+#print axioms LinearMatroid.WindowSample.leaf
+#print axioms LinearMatroid.WindowSample.combine

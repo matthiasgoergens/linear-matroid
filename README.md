@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Count the other candidates too](WINDOW_SAMPLE.md) gives a linear
+matching loss in the rank charges of arbitrary split leaves. Dense
+cross-column exchanges can cost one even with unbounded cover size.
+
 [Reorder a surplus test](SURPLUS_ORDER.md) bounds matching loss
 by a feedback vertex set of three exchange graphs with precedence
 constraints. Binary examples separate the bounds and exhibit cycles.
