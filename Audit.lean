@@ -2559,3 +2559,17 @@ open LinearMatroid
 #print axioms LinearMatroid.AxisCover.lineBill
 #print axioms LinearMatroid.AxisCover.gap
 #print axioms LinearMatroid.AxisCover.adaptive
+#print axioms LinearMatroid.PricedWitness.dyadic
+#print axioms LinearMatroid.PricedWitness.layers
+#print axioms LinearMatroid.PricedWitness.restrict
+#print axioms LinearMatroid.PricedWitness.inverse
+#print axioms LinearMatroid.PricedWitness.expectation
+#print axioms LinearMatroid.PricedWitness.overhead
+#print axioms LinearMatroid.OrderedMatching.dominance
+#print axioms LinearMatroid.OrderedMatching.endRow
+#print axioms LinearMatroid.OrderedMatching.endKey
+#print axioms LinearMatroid.OrderedMatching.distinctKeys
+#print axioms LinearMatroid.OrderedMatching.distinctRows
+#print axioms LinearMatroid.OrderedMatching.longer
+#print axioms LinearMatroid.OrderedMatching.enters
+#print axioms LinearMatroid.OrderedMatching.replay

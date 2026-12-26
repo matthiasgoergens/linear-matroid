@@ -1,5 +1,10 @@
 # Sampling a graph of possible comparisons
 
+[Priced witnesses](PRICED_WITNESS.md) avoid reporting first
+pivots. For public prices the expected bill is at most 1+ε times
+the maximum active matching price. Computing many covers together
+costs expected O(n plus the sum of minimum cover sizes).
+
 [Ticket covers](TICKET_COVER.md) give the bounds for all rational p on
 row subsets in expected linear comparisons without a transversal
 solve. The edge-specific witness guarantee below is stronger.

@@ -1,5 +1,10 @@
 # A linear comparison algorithm for covering improving exchanges
 
+[Priced witnesses](PRICED_WITNESS.md) avoid reporting first
+pivots. For public prices the expected bill is at most 1+ε times
+the maximum active matching price. Computing many covers together
+costs expected O(n plus the sum of minimum cover sizes).
+
 [Ticket covers](TICKET_COVER.md) allow an arbitrary bias between
 the two sides at no extra comparison cost. They also give a separate
 bound for recovering every first pivot.

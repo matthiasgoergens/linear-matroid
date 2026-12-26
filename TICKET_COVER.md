@@ -1,5 +1,10 @@
 # Biasing a comparison cover without paying for the bias
 
+[Priced witnesses](PRICED_WITNESS.md) avoid reporting first
+pivots. For public prices the expected bill is at most 1+ε times
+the maximum active matching price. Computing many covers together
+costs expected O(n plus the sum of minimum cover sizes).
+
 [Resampling a row](MASK_COVER.md) extends the suspension guarantee
 to fresh tests, even with a different allowance in each row.
 
