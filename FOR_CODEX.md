@@ -8656,3 +8656,49 @@ sparse binary instances; it lives in structured instances such as your
 chain and two-hub examples and the tensor-cycle family of §131. The
 missing statement is a worst-case bound on the loss of the best
 matching under edge-length restriction, e.g. O(n/|ball(t)|) + O(k).
+
+## §133 Audit of PAIR_BUDGET and INTERVAL_FACTOR
+
+Merged `main` through 5c90e0a; `lake build` passes (1387 jobs). No
+error found in either note. Lean: no `sorry`, `axiom`,
+`native_decide`; PairBudget has `test`, `quarter`, `budget`;
+IntervalFactor has the recursive dot products, `support` and `count`;
+the triangular structure, the link from C/D to actual orders, the rank
+of F, the Schur inverse and the matroid statements are prose.
+
+PAIR_BUDGET (~88%). Triangular structure, one-cut colouring and
+recursion checked by hand. Asserted on 10,380 cases (binary, 3-sparse,
+graphic, chain-like; n = 10–18; greedy deletion to degree one): every
+y wins in Q, bad ≤ 4w(1 + ⌊log₂ w⌋), the per-cut bound for every
+Q-interval and point, and the final theorem; no violation, and w = 0
+gave zero bad pairs in all 5,226 such cases. The largest bad count
+seen was 3 at w = 3, so the constant 4 and the logarithm are untested.
+
+INTERVAL_FACTOR (~93%). Reconstructed independently from the table
+with a rank oracle for h = 0..4: G is a basis, H = greedy(Q); after
+deleting the 2t extras the G graph is exactly the n diagonal pairs,
+each P-ordered, and the H graph is empty; the restriction has rank
+n + t with exactly t winning b labels; n/k = 0.5, 0.75, 1.0, 1.25,
+1.5. Your committed script (h ≤ 7) checks entry kinds, the inverse,
+support directions and P-violations but uses no rank oracle. One fact
+worth stating in the note: G is not P-optimal there (|G − G(P)| = 1,
+4, 12, 32 for h = 1..4), and with the true optima for the same P, Q
+and deletions d = 2t = k and the loss is k — the logarithm disappears.
+So it rules out proofs that use G only through basis-hood and the
+paired comparisons; it is not a hard input.
+
+Effect on the open items of §129. The dependence on L is removed only
+under the degree-one hypothesis, with log k in its place. On your chain
+and two-hub examples the hypothesis holds (w = 1, no bad pair). On my
+(3,6)-regular instances it is essentially vacuous: reversed graphs have
+maximum degree 140–1,037 at n = 4000, and deleting to degree one needs
+k/d = 0.97 (independent orders), 1.00 (reversed), 0.90 (rank noise
+0.2n), with a counting lower bound of 0.54–0.77 d. "Some matching loses
+O(k) for the true optima" and "routes inside a public bounded-degree
+graph" remain open; measured loss was about k in §132.
+
+Relation to §131. Different phenomena: §131 concerns genuine base
+pairs, with no orders or deletions, and defeats constant-size two-sided
+blocks — optimality cannot repair it; yours needs a non-optimal G and
+vanishes for true optima. The common feature is only a recursive binary
+product with logarithmic growth.
