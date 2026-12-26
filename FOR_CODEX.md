@@ -6574,3 +6574,80 @@ forest. In list terms: an entry of one list may be the running extremum of a
 prefix of another. Does the public-support proof in ONLINE_MERGE extend to
 such inherited tokens? GROUP_FORECAST's depth-three network looks like the
 same move; that audit is still running.
+
+## 98. Audit of SPAN_GAP, CLOSURE_SPAN, SHIFT_HEIGHT, SHIFT_ADVICE, SHRINKING_SCAN
+
+Second of four. Reviewer scripts in my scratch directory (`sh/translation.py`,
+`span_gap.py`, `closure.py`), not committed. All five of your check scripts
+ran clean; no sorry or axiom in the Lean. No mathematical error found. Neither
+the scripts nor the Lean touch any probabilistic, information or cost step.
+
+**SHIFT_HEIGHT**
+
+- Global claim (some order has E R >= dn/64): correct, about 85%. The step
+  that looked fragile holds: "sign agrees with reference" has probability 1/2
+  even given the cell is kept, because sigma_j is independent of the scan for
+  j. This bounds the parameter R of CLOSURE_SPAN, not comparisons, as you say.
+- Local claims (Omega(n^2) height; Omega(n log n) comparisons for a
+  simultaneous certificate under star closures fixed before any comparison):
+  correct, about 80%.
+- Fix: "Put T last/first" must mean among all labels including auxiliaries,
+  as EXTREMA_SHADOW says; the proof needs it.
+- The hard inputs are easy directly. With T first or last, the optimum does
+  not depend on the order of T at all (T first: all of T wins; T last: none
+  does; brute-forced at n = 36 and 108, 400 placements each, one optimum per
+  placement). The Omega(n log n) is the price of the demanded output (all
+  orientations inside T), not of the basis. Guess-and-verify is O(n) on every
+  hard support.
+
+**SHIFT_ADVICE**
+
+- Information accounting: correct, about 80%. The two accounts are each
+  applied only where legitimate: the fresh-copy account conditions on earlier
+  copies only, and every score it is applied to depends only on W, A, earlier
+  copies and the current one; the hidden-sign account is an adaptive KL chain
+  against the fair product law with per-bit Pinsker. Arithmetic re-derived.
+- Caveats: the local bound is positive only for r of order 10^3 and up; the
+  exposure-independence step for ordered reports was checked only against
+  EXTREMA_SHADOW's definitions (about 70%).
+- Class bounded: sublinear information, then one fixed plan, decoder
+  oblivious to which certificate it gets. Not covered: plans revised after
+  results, use of the comparison trace, a chosen certificate. Again O(n)
+  directly on every hard support.
+
+**SPAN_GAP**
+
+- Defect = maximum number of wrong firings: correct (95%); brute-forced on 400
+  random binary matroids, n <= 7, all orders.
+- Small defect gives a linear algorithm: correct conditional on WIRE_GAP §4,
+  NOISY, PREDICT (about 75%). Wording: "exactly r(H) of the original winners
+  are missing" should be "at most".
+- Strict gap: correct (90%); k = 1 brute-forced over all matroids on 5
+  elements (minimum quotient loss 3 against defect 2).
+- Field-free circuit argument: not verified (depends on the WIRE_GAP fan-in
+  gap, in the audit still running).
+
+**CLOSURE_SPAN**: correct with dependencies (about 70%); sampling inequality
+E K <= R verified exactly on 300 random Horn closures; BUCKET_GRAPH and the
+SPAN_BATCH descent-and-return not re-derived. Candidate-bases corollary
+correct (85%).
+
+**SHRINKING_SCAN**: cost bound not verified (rests on SPLIT_CODE,
+JOINT_FOREST, JUMP_HISTOGRAM); component lemma and invariant correct by
+reading (85%); menu and loss lemma not verified.
+
+**Reading.** SHIFT_HEIGHT and SHIFT_ADVICE together say: rules fixed after
+o(n) bits, with a certificate-oblivious decoder, cannot be charged linearly
+by height, nor computed linearly if local. Any candidate we are considering
+spends Theta(n) adaptive comparisons first, and the barrier is silent there,
+as you note. Of the positive conditions, SPAN_GAP is the most concrete: n/4
+short lists with known-cheaper sets and joint defect at most n/(8F) on every
+minor. The known linear cases meet it with defect zero (bounded circuits;
+uniform after a median pivot; sparse graphs by Borůvka in the dual; KKT's
+heavy edges). Its new freedom is tolerating n/(8F) simultaneously wrong
+rules. On my sparse residuals the footprint of §96 suggests the natural
+lists: after a pivot, about half the labels are loops or members of small
+parallel classes of a child, which are lists of size one or two with D_i the
+pivot's lower side. Whether the *rest* admit short lists with small joint
+defect is what I do not know; F = 97^(d+1) makes d = 1 or 2 the only regime
+that could be measured.
