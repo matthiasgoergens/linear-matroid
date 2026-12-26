@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Hindsight interval projections can fail](INTERVAL_BARRIER.md)
+even on highly connected binary matroids where one fallible partition
+prediction suffices. Whole-block orders give an exact error formula.
+
 [Compress overlapping projections](PROJECTION_SPLIT.md) to one
 solve. Linear average coverage on uniform orders by a fixed list
 of linear total rank gives a worst-order partial prediction. A
