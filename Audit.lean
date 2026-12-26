@@ -2709,3 +2709,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalTransport.transpose
 #print axioms LinearMatroid.LocalTransport.rowSum
 #print axioms LinearMatroid.LocalTransport.endpoints
+#print axioms LinearMatroid.SixProxies.detect
+#print axioms LinearMatroid.SixProxies.single
+#print axioms LinearMatroid.SixProxies.line

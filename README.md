@@ -1,5 +1,14 @@
 # Linear comparisons for matroid optimisation
 
+Can every finite matroid be optimised using an expected linear number of
+element comparisons on every input? **Open in these notes.** We have neither
+a linear algorithm for arbitrary matroids nor a superlinear lower bound.
+This is a research record, not a claim to have settled the literature.
+
+[Choosing a proxy after comparisons](SIX_PROXIES.md) costs exactly
+one comparison per Vámos block for zero error. The same choice
+works with six hidden inputs inside a larger submodular minimum.
+
 [Routing through submodular tables](LOCAL_TRANSPORT.md) extends the
 sparse network bound to hidden variables and arbitrary local matroids.
 Bounded-size union operands with O(n) incidences suffice, and slow
@@ -8,11 +17,6 @@ incidence growth gives linear comparisons.
 [Padding repeated unions](UNION_OBSTRUCTION.md) cannot produce Vámos
 even by minors when every multiplicity is at least three. Arbitrarily
 high multiplicities give exactly the minors of transversal matroids.
-
-Can every finite matroid be optimised using an expected linear number of
-element comparisons on every input? **Open in these notes.** We have neither
-a linear algorithm for arbitrary matroids nor a superlinear lower bound.
-This is a research record, not a claim to have settled the literature.
 
 [Scaling matroid unions](UNION_PILOT.md) gives expected O(n + P r/√d)
 comparisons for the union of d copies of **any** matroid, with union

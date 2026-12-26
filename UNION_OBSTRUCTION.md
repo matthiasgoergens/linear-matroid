@@ -1,5 +1,9 @@
 # Can padding turn every matroid into a repeated union?
 
+[Choosing a proxy after comparisons](SIX_PROXIES.md) costs exactly
+one comparison per Vámos block for zero error. The same choice
+works with six hidden inputs inside a larger submodular minimum.
+
 [Scaling unions](UNION_PILOT.md) helps when each constituent occurs
 many times. Even allowing arbitrarily many auxiliary labels followed
 by arbitrary contractions and deletions, **three or more copies of
