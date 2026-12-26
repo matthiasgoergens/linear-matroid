@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Rematching between greedy disagreements](RESTART.md) handles
+arbitrary alternation when the average prefix imbalance at the
+marked positions is bounded. A single mark can require changing
+arbitrarily many partners.
+
 [Testing entire rows in disjoint windows](ROW_WINDOW.md) gives
 linear matching loss for a bounded number of passes, with arbitrary
 row sizes and a separate penalty for misplaced labels.

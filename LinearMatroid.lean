@@ -530,3 +530,4 @@ import LinearMatroid.RankSplit
 import LinearMatroid.DenseSplit
 import LinearMatroid.Refit
 import LinearMatroid.RowWindow
+import LinearMatroid.Restart

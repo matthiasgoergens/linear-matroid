@@ -1,5 +1,10 @@
 # Testing entire rows in disjoint windows
 
+[Rematching between greedy disagreements](RESTART.md) handles
+arbitrary alternation when the average prefix imbalance at the
+marked positions is bounded. A single mark can require changing
+arbitrarily many partners.
+
 Start with two orders P,Q, greedy bases G,H and d = |G−H|. Contract
 common winners and delete common losers. Remove k labels Z from both
 [reversed exchange graphs](DOT_CELLS.md). Call the remaining components

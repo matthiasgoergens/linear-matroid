@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Rematching between greedy disagreements](RESTART.md) handles
+arbitrary alternation when the average prefix imbalance at the
+marked positions is bounded. A single mark can require changing
+arbitrarily many partners.
+
 [Testing entire rows in disjoint windows](ROW_WINDOW.md) gives
 linear matching loss for a bounded number of passes, with arbitrary
 row sizes and a separate penalty for misplaced labels.

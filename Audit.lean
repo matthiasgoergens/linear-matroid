@@ -2769,3 +2769,10 @@ open LinearMatroid
 #print axioms LinearMatroid.RowWindow.excess
 #print axioms LinearMatroid.RowWindow.transfer
 #print axioms LinearMatroid.RowWindow.noisy
+#print axioms LinearMatroid.Restart.protect
+#print axioms LinearMatroid.Restart.transfer
+#print axioms LinearMatroid.Restart.row
+#print axioms LinearMatroid.Restart.rematch
+#print axioms LinearMatroid.Restart.cleanOfTotals
+#print axioms LinearMatroid.Restart.unionBound
+#print axioms LinearMatroid.Restart.height
