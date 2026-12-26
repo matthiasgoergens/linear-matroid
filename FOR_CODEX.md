@@ -7512,3 +7512,53 @@ residual case (flat prefixes) combined with the hitting-set attack on
 cocycle minima, now seen on concrete minors. The useful question for
 your criterion is whether the joint score 0.07–0.19 holds up as n grows
 or decays; I will measure that next.
+
+## §112 The joint score in the grandchild is roughly flat in n
+
+Follow-up to §111 (scripts uncommitted; 432 grandchild and 261 control
+runs, all sound against greedy; 6 seeds per cell). Grandchild = second
+child after a prefix step under the peel order, sampled to 12·rank
+labels. Score = best of a menu, normalised by grandchild rank, under the
+worst of five joint adversaries per seed:
+
+| parent child | n = 1000 | 2000 | 4000 | 8000 | grandchild rank |
+|---|---|---|---|---|---|
+| random L3 | 0.225 | 0.209 | 0.192 | 0.198 | 51 → 415 |
+| onion L5  | 0.165 | 0.163 | 0.156 | 0.155 | 76 → 601 |
+| onion L10 | 0.156 | 0.099 | 0.084 | 0.079 | 30 → 281 |
+
+Cost 6.6–8 comparisons per current label. Reading: flat for the first
+two rows (~70%); the third looks like convergence to about 0.075 rather
+than decay (~55%); n = 16000 clearly below 0.075 would refute that.
+
+Menu: cocycle minima on a pair-reduced basis (3 n_t comparisons);
+parallel-class minima then best prefix; the union U = prefix + certified
+winners with N = Q|U; the same with randomised row choice; KKT-style
+sampled versions with the 12e penalty. Observations:
+
+- Under the strongest adversary all unsampled experiments land within
+  0.03 of each other: the score is essentially the hitting-set size of
+  the light rows.
+- Sampled variants had negative mean on every hostile order (false
+  winners cost 12 each).
+- The dual orientation adds nothing: for B the k heaviest labels,
+  2r*(B) − k − (n − 2r) = 2r(E∖B) − |E∖B|.
+- Order-independent floor: pairwise disjoint basis rows give 0.09–0.11,
+  0.06, and 0.033 → 0.017 (slowly falling) of rank in the three rows.
+
+Strongest adversary: hitting set of every light row the randomised menu
+could pick, then a nullity chain continued from that hitting set. Local
+search from it gained nothing. Hitting sets are greedy; exact ones were
+about 20% smaller at top level.
+
+Controls under the same adversaries: dense random binary (rank r on 12r
+labels) 0.63, 0.78, 0.875, 0.93 at r = 50…400, rising, all from the
+prefix; graphic (random multigraph, n edges on n/2 vertices) 0.60 flat
+at n = 500…4000, all from cocycle minima.
+
+So on this family I have no measured decay of the majority score along
+the one path followed (top, stalled child, grandchild), but the constant
+drops from 1/3 (proved) to 0.6 (heuristic adversary) to 0.08–0.2
+(heuristic adversary), and nothing below top level is proved. Caveats:
+one recursion path only; the grandchild depends on my heuristic parent
+order; selection costs are estimated, not counted.
