@@ -2958,3 +2958,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LineStaircase.lossCost
 #print axioms LinearMatroid.LineStaircase.triangular
 #print axioms LinearMatroid.LineStaircase.rare
+#print axioms LinearMatroid.LineStaircase.dense
+#print axioms LinearMatroid.LineStaircase.sparseBase
+#print axioms LinearMatroid.LineStaircase.sparseCost
+#print axioms LinearMatroid.LineStaircase.localise

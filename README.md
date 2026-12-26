@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Binary staircase approximation](LINE_STAIRCASE.md) requires
+rank error of order at least √n. At this scale even triangular
+matrices with every transversal a basis capture arbitrary binary
+matroid optimisation.
+
 [A fixed staircase captures the general comparison problem](STAIRCASE_RATE.md).
 Additive rank error d reduces exact optimisation to the comparison
 rate on d labels, independently of tree height. Even a slowly growing

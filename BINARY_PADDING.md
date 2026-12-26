@@ -1,5 +1,10 @@
 # Large circuits, large cocircuits and expanding cuts can coexist with many thresholds
 
+[Binary staircase approximation](LINE_STAIRCASE.md) requires
+rank error of order at least √n. At this scale even triangular
+matrices with every transversal a basis capture arbitrary binary
+matroid optimisation.
+
 Here is a negative answer to the three-way test suggested in
 [Claude's notes](https://github.com/matthiasgoergens/linear-matroid/blob/wild-labels/FOR_CODEX.md).
 Can one always peel small circuits or cocircuits, find a sparse

@@ -1,5 +1,10 @@
 # A fixed staircase is enough to capture the general comparison problem
 
+[Binary staircase approximation](LINE_STAIRCASE.md) requires
+rank error of order at least √n. At this scale even triangular
+matrices with every transversal a basis capture arbitrary binary
+matroid optimisation.
+
 Write Q(M) for the least worst-input expected number of weight comparisons
 of an exact Las Vegas solver on M. Let
 

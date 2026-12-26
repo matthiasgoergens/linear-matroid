@@ -116,4 +116,33 @@ theorem rare (m a s : Nat) (enough : 6*s ≤ a*a) (pos : 0 < a) :
   rw [Nat.mul_succ] at h
   exact Nat.pow_lt_pow_right (by decide) (by omega)
 
+/-- The union over subsets and failure positions leaves at least i
+bits of slack when a² ≥ 9i. -/
+theorem dense (m a i : Nat) (wide : 9*i ≤ a*a) :
+    2^(3*i) * 2^i ≤ (2:Nat)^tax m (m+a) := by
+  have h := triangular m a
+  rw [Nat.mul_succ] at h
+  rw [← Nat.pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+/-- Binomial weight used to count sparse subsets, cleared of denominators. -/
+theorem sparseBase : (65:Nat)^32 < 2 * 64^32 := by decide
+
+theorem sparseCost (i b j prior : Nat) (early : 7*i ≤ 8*b)
+    (few : 32*j ≤ i) (span : prior ≤ j) :
+    3*i ≤ 4*(b-prior) := by omega
+
+/-- The last failed label lies in pair i. A sparse failure would
+be needed if the true rank u were too small. -/
+theorem localise (i u loss : Nat) (few : loss ≤ u)
+    (early : loss ≤ i) (dense : 64 ≤ i → loss*loss ≤ 16*i)
+    (noSparse : 64 ≤ i → i ≤ 32*u) :
+    loss*loss ≤ 512*u := by
+  by_cases h : 64 ≤ i
+  · have := dense h
+    have := noSparse h
+    omega
+  · have z := Nat.mul_le_mul (show loss ≤ 512 by omega) few
+    exact z
+
 end LinearMatroid.LineStaircase
