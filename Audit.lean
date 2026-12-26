@@ -3004,3 +3004,7 @@ open LinearMatroid
 #print axioms LinearMatroid.RouteTimes.entry
 #print axioms LinearMatroid.RouteTimes.localOrder
 #print axioms LinearMatroid.RouteTimes.decode
+#print axioms LinearMatroid.RoutePorts.capacity
+#print axioms LinearMatroid.RoutePorts.defect
+#print axioms LinearMatroid.RoutePorts.combine
+#print axioms LinearMatroid.RoutePorts.survive

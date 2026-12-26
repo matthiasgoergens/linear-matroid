@@ -189,11 +189,52 @@ at most 31m/32. Charge a call by a constant times
 log₂³(2+B/n) n^α m^(1−α) for α = 1/100. Concavity gives contraction
 factor 3^α (31/32)^(1−α) < 1, proving the theorem.
 
+## 5. Large tables with small marginal changes
+
+Here is another sufficient condition, particularly for matroid union.
+Suppose each local marginal varies by at most one across contexts.
+Fix any η > 0. Replace the earlier budget by
+
+    C = n + Σ_i |S_i| + Σ_i w_i log₂^(1+η)(2+|S_i|).
+
+Then **C = O(n) suffices for expected linear comparisons**. For example,
+one may union uniform matroids on disjoint or overlapping s-element
+supports of rank at most s/log₂²(2+s), with linear total incidence.
+The same conclusion holds for arbitrary operands under the same
+rank bound, or with corank in its place. A single unrestricted
+n-element operand can still violate the hypothesis.
+
+In the shortened local flow each variable only sends or only receives,
+in amount equal to the absolute difference of two averaged local greedy
+marginals. Thus one port per incidence suffices regardless of width.
+Use T = ⌈4C/(δm)⌉, α = 1/(1+η), and omit tables of arity greater than
+A = ⌈2^(T^α)⌉ from D. Their total width is at most C/T. The remaining
+local time pairs number at most AC. The same defect and length estimates
+apply since total ports and total traversal mass are at most C.
+Now t = O(T log₂(2+TA)) is polynomial in T. The histogram costs
+O(m log₂(2+AC/m)) = O_η(m T^α) bits. This absorbs the overlap cost
+O(m log₂³(2+t)). All these arguments allow an arbitrarily small
+**constant** δ in §1. With that change the prior loss bound there
+is 14δ, hence expected Hamming error is at most 28δm by the same
+minimax argument.
+
+To sum the costs for any α < 1 use [four-corner repair](SQUARE_REPAIR.md#four-corners).
+Choose a constant sample rate p > 0 so small that
+4^α (4p)^(1−α) < 1 and then take 28δ ≤ p². Recompute the prediction
+on every call. The four children have conditional expected total size
+at most 2pm + 2p²m/p = 4pm. By concavity, their expected sum of
+sizes to power 1−α contracts by the displayed factor. This pays
+O_η(C^α n^(1−α)) comparisons including filters. If desired truncate
+after depth d by sorting the remaining leaves. Their expected sorting
+cost is at most O(n log₂(2+n) (4p)^d), so finite d suffices.
+
 ## What is verified
 
 [Lean](LinearMatroid/RouteTimes.lean) proves the tight-set argument
 and recovery of local comparisons from equal histograms under the
-stated clock axioms. [Local transport](LinearMatroid/LocalTransport.lean)
+stated clock axioms. [Port accounting](LinearMatroid/RoutePorts.lean)
+checks the local defect bound from rectangle hitting, aggregation and
+surviving mass from the three loss budgets. [Local transport](LinearMatroid/LocalTransport.lean)
 and [adaptive prediction](LinearMatroid/AdaptiveBalls.lean) have
 separate partial formalisations. The flow construction, prediction
 reduction and overall complexity proof here are mathematical proofs.
