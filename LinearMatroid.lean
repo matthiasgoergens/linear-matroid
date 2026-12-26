@@ -474,3 +474,4 @@ import LinearMatroid.TicketCover
 import LinearMatroid.MaskCover
 import LinearMatroid.AxisCover
 import LinearMatroid.PricedWitness
+import LinearMatroid.OrderedMatching
