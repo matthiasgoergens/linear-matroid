@@ -257,3 +257,7 @@ It checks inherited stops by enumerating legal subsequences.
 Active stops trigger a recursive thinning and repair, with independent
 pilot choices for individual test rows. The tests cover correctness,
 not comparison costs or shared randomness across rows.
+
+[Translated matchings](SHIFT_HEIGHT.md) force superlinear height
+for fixed closures even for approximate prediction. Local rules
+can require sorting cost to produce any spanning certificate.

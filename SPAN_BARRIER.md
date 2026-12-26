@@ -120,3 +120,6 @@ zero-loss implication, endpoint charge, vertex capacity and (1)
 given common-cell witnesses and the permutation reversing directed
 incidences. The link from adjacent greedy swaps to witnesses, the
 uniform counts and the approximation arguments are written proofs.
+
+[Approximate prediction on binary matroids](SHIFT_HEIGHT.md) can
+require Ω(n log n) active value even with n/96 allowed misses.

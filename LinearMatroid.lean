@@ -467,3 +467,4 @@ import LinearMatroid.HiddenTargets
 import LinearMatroid.JumpHistogram
 import LinearMatroid.ShrinkingScan
 import LinearMatroid.ClosureSpan
+import LinearMatroid.ShiftHeight

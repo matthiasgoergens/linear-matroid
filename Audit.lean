@@ -2445,3 +2445,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ClosureSpan.pack
 #print axioms LinearMatroid.ClosureSpan.coins
 #print axioms LinearMatroid.ClosureSpan.budget
+#print axioms LinearMatroid.ShiftHeight.legal
+#print axioms LinearMatroid.ShiftHeight.covers
+#print axioms LinearMatroid.ShiftHeight.replay
+#print axioms LinearMatroid.ShiftHeight.pair
+#print axioms LinearMatroid.ShiftHeight.bill
+#print axioms LinearMatroid.ShiftHeight.interleave

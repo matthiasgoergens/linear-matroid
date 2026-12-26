@@ -1561,3 +1561,12 @@ closure rules with short legal sequences. For exact optimisation we
 can use all remaining bases as candidates if, across centres, the
 total ordered triangular length of their actual violations is small.
 Can a cheap preparation or an assignment to endpoints enforce this?
+
+## Fixed closures have a barrier
+
+[SHIFT_HEIGHT](SHIFT_HEIGHT.md) gives an obstruction even with
+constant prediction error. On the translation matroid all but one
+coordinate matching can keep their orientations while the remaining
+matching is exposed as independent adjacent pairs. Rules confined to
+directed stars even force sorting cost for computing a certificate.
+Adaptive preparation remains available.

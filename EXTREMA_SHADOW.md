@@ -168,3 +168,7 @@ The distributional and entropy arguments are written proofs.
 subsets and prefix decodings for random report families. They use
 one direction, where retention 1/4 and predecessor probability 1/2
 also work.
+
+[Local closure rules](SHIFT_HEIGHT.md#even-computing-a-certificate-costs-sorting-in-the-local-model)
+give a version of the sorting lower bound for arbitrary implications
+within each directed star.
