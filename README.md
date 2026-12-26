@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Inserting matched labels into the scan](INTERLEAVE.md) saves
+linear rank over placing them at the ends. Two spanning tests give
+the exact minimum charge. At zero cost only local disagreements
+can lie on an obstructing cycle alongside exterior labels.
+
 [Matching outside a smaller problem](EXTERIOR.md) bounds the
 remaining disagreement by placing matched labels on either side
 of a scan. It removes the dense attachments at zero rank cost.

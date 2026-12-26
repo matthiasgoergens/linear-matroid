@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Inserting matched labels into the scan](INTERLEAVE.md) saves
+linear rank over placing them at the ends. Two spanning tests give
+the exact minimum charge. At zero cost only local disagreements
+can lie on an obstructing cycle alongside exterior labels.
+
 [Matching outside a smaller problem](EXTERIOR.md) bounds the
 remaining disagreement by placing matched labels on either side
 of a scan. It removes the dense attachments at zero rank cost.

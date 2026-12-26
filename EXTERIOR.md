@@ -1,5 +1,10 @@
 # Matching outside a smaller problem
 
+[Inserting matched labels into the scan](INTERLEAVE.md) saves
+linear rank over placing them at the ends. Two spanning tests give
+the exact minimum charge. At zero cost only local disagreements
+can lie on an obstructing cycle alongside exterior labels.
+
 [Eight exceptions](SLOT_BARRIER.md) can defeat a cheap tree of rank
 splits followed by the two-position test. Here is a different operation.
 Once we have matched some labels, we no longer need to accommodate

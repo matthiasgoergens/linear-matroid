@@ -541,3 +541,4 @@ import LinearMatroid.WindowSample
 import LinearMatroid.TwoSlots
 import LinearMatroid.SlotBarrier
 import LinearMatroid.Exterior
+import LinearMatroid.Interleave

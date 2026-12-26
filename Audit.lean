@@ -2832,3 +2832,8 @@ open LinearMatroid
 #print axioms LinearMatroid.Exterior.width
 #print axioms LinearMatroid.Exterior.bound
 #print axioms LinearMatroid.Exterior.transfer
+#print axioms LinearMatroid.Interleave.account
+#print axioms LinearMatroid.Interleave.partition
+#print axioms LinearMatroid.Interleave.transfer
+#print axioms LinearMatroid.Interleave.cycleVertex
+#print axioms LinearMatroid.Interleave.gap
