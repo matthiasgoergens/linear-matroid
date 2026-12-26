@@ -1313,3 +1313,31 @@ most Bin(k,u) hits under coupling at freeze rate u. Simultaneous
 two-sided freezing and direct lifting instead have sharp worst-case
 expected distance factor 2u for 0 < u < 1, already on a cycle with
 parallel copies. Small releases need another progress measure.
+
+PACKET_DISAGREEMENT.md. For monotone t ≤ w, among proxy-only
+winners connect x <_R y when w(x)>t(y). Every independent set can
+be switched in a single legal batch keeping other priorities fixed.
+O(n/log log n) rectangles U<V can enforce w(U)<t(V) with linear
+expected comparisons. If uncovered arcs after transitive closure
+have chromatic number h, mistakes ≤ h times maximum batch gain.
+With p packets, a chunks each, also ≤ h(2e+n/a+p) for max packet
+prefix error e. Colour labels, not packets.
+
+KEY_SEAL.md removes log log log n from CORE_REPAIR, giving expected
+O(n + k H log²(2H) log(2H)) comparisons for repeated keys, k total
+count error, H=1+log* n. Seal groups, use two virtual roles per
+group and send counts to reconstruct the basis. A solver expensive
+per error becomes cheap per error but expensive per key via grouped
+prediction and two geometrically weighted thinning paths. Use that
+only at the CORE_REPAIR bottoms and iterate to halve excess rate.
+Also D=O(n/(H² log(2H))) suffices for general linear comparisons
+by predicting the unsorted anchor proxy. No rectangle requirement.
+
+KEY_FLOOD.md improves the sufficient batch-gain target to E D =
+O(n/(H log₂²(2H))) with H=1+log* n. Grouped prediction with
+poly(H) copies now costs the ordinary FLOOD rate. At each pass
+move good keys to their public lower slots after bad ties. The
+new greedy basis needs counts only for bad groups. Tight sets
+prove the same blocks survive and even new exchanges respect
+previous lower certificates. See LinearMatroid/ClockRebase.lean.
+No need to transport occurrence masks through the recursion.

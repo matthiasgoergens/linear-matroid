@@ -1,5 +1,10 @@
 # One flipped coin witnesses a packet error
 
+[Grouped prediction](KEY_SEAL.md#the-same-substitution-for-packets)
+reduces the required average packet size to order H² log₂(2H) and
+the number of thinnings to O(log(2H)) for H = 1 + log* n. Below
+we use the original parameters.
+
 The [packet predictor](PACKET_ANCHORS.md) can be analysed using only
 orders generated from the **actual input**. We save the factor log H
 even under the old worst-extension hypothesis. The algorithm is unchanged.
