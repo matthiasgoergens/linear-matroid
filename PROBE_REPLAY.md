@@ -283,3 +283,6 @@ behaviour simultaneously for all cheap experiments.
 
 [Mutual brackets](MUTUAL_BRACKET.md) require both endpoints to fit
 and allow a public span test on the edge set.
+
+[Adaptive sweeps](SWEEP_REPLAY.md) also have sublinear answer entropy
+when pivots move in a bounded number of monotone streams.

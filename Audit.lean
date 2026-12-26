@@ -2365,3 +2365,4 @@ open LinearMatroid
 #print axioms LinearMatroid.CoreRepair.exactPath
 #print axioms LinearMatroid.MutualBracket.certify
 #print axioms LinearMatroid.MutualBracket.sweep
+#print axioms LinearMatroid.SweepReplay.switches
