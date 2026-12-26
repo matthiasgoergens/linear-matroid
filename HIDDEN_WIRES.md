@@ -186,3 +186,8 @@ and [WireGap.lean](LinearMatroid/WireGap.lean) check further ingredients.
 The circuit application, minor operations and randomised recursive
 composition are written proofs. [Small checks](check_hidden_sample.py)
 now explicitly enumerate simultaneous failures.
+
+[Testing hidden targets](HIDDEN_TARGETS.md) gives another way to
+relax the reference basis requirement. In the bounded improving
+degree case we can search a menu of exp(O(n/log n)) bases without
+specifying the useful fraction of each basis.

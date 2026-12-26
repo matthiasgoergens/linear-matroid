@@ -203,3 +203,7 @@ checks a single-slot approach. If a target survives removing the
 sample optimum and the next minima, its enlarged-row assignment is
 a cheaper removed key. This would allow repeated transversal solves.
 The bundled proof above needs only one.
+
+[Hidden targets](HIDDEN_TARGETS.md) samples targets instead of
+competitors. It suffices that a positive fraction of one plan's
+targets have bounded cost. Their identities need not be listed.

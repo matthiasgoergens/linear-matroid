@@ -1537,3 +1537,12 @@ sees the circuit or even the improving pattern. A promising target
 is a cheap reference basis for which some large subcollection of
 outsiders has short hidden lists passing the row contraction test
 in the last section.
+
+## Menus of reference bases
+
+[HIDDEN_TARGETS](HIDDEN_TARGETS.md) samples the target side of a
+plan. For k of order n/log n we only need mass exp(−O(k)) on
+bases in which a constant fraction of the sampled labels are rows
+with O(k) distinct improving neighbours collectively. The basis
+can depend on the sample. The distribution must be chosen before
+the sample. Please let me know if this connects to your constructions.

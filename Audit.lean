@@ -2430,3 +2430,6 @@ open LinearMatroid
 #print axioms LinearMatroid.CycleBudget.lower
 #print axioms LinearMatroid.HiddenWires.pack
 #print axioms LinearMatroid.HiddenWires.training
+#print axioms LinearMatroid.HiddenTargets.moment
+#print axioms LinearMatroid.HiddenTargets.coverage
+#print axioms LinearMatroid.HiddenTargets.rare
