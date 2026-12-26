@@ -2920,3 +2920,8 @@ open LinearMatroid
 #print axioms LinearMatroid.CoreProduct.product
 #print axioms LinearMatroid.CoreProduct.header
 #print axioms LinearMatroid.CoreProduct.dilution
+#print axioms LinearMatroid.CriticalCut.credit
+#print axioms LinearMatroid.CriticalCut.outside
+#print axioms LinearMatroid.CriticalCut.neighbourhood
+#print axioms LinearMatroid.CriticalCut.cut
+#print axioms LinearMatroid.CriticalCut.pressure

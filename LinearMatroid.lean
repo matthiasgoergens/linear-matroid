@@ -562,3 +562,4 @@ import LinearMatroid.SlotColumns
 import LinearMatroid.AncestorPattern
 import LinearMatroid.Connectors
 import LinearMatroid.CoreProduct
+import LinearMatroid.CriticalCut
