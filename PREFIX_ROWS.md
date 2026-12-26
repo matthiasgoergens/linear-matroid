@@ -1,5 +1,10 @@
 # Two copies and the circuits of an unknown order
 
+[Small row releases](RELEASE_WITNESS.md) certify two thirds of
+the winners in one expected linear batch at hidden prefix width
+two. An adaptive sampling inequality controls the release sizes
+for arbitrary matroids.
+
 [Parallel classes](PARALLEL_TREE.md) give a graphic model for every
 interleaving when the incoming rows have only singleton and pair
 circuits after each prefix of the old basis.
