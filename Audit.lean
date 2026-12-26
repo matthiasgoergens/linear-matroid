@@ -2875,3 +2875,12 @@ open LinearMatroid
 #print axioms LinearMatroid.WireForecast.scan
 #print axioms LinearMatroid.WireForecast.unique
 #print axioms LinearMatroid.WireForecast.budget
+#print axioms LinearMatroid.RecordCaps.witness
+#print axioms LinearMatroid.RecordCaps.triangle
+#print axioms LinearMatroid.RecordCaps.spent
+#print axioms LinearMatroid.RecordCaps.once
+#print axioms LinearMatroid.RecordCaps.gap
+#print axioms LinearMatroid.RecordCaps.rectangle
+#print axioms LinearMatroid.RecordCaps.scan
+#print axioms LinearMatroid.RecordCaps.decode
+#print axioms LinearMatroid.RecordCaps.cost

@@ -143,3 +143,7 @@ for arbitrary valid sequences. The grid reduction, variable
 length variant and comparison algorithm composition are written
 proofs. Run `python3 -B check_wire_forecast.py` to exercise the
 encoder against a decoder that sees only offers and bits.
+
+[Record caps](RECORD_CAPS.md) bypass the per-wire charge using
+earlier reports on the same source's neighbours. The new cost
+depends on local triangular patterns.

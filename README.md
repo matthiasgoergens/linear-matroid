@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reusing earlier upper bounds](RECORD_CAPS.md) charges dense
+graphs by triangular patterns around each target. A finite-plane
+example forces many such charges for this decoder.
+
 [Saving a rejected rank](WIRE_FORECAST.md) extends chronological
 forecasts to reachability networks of arbitrary depth. Every cut
 wire pays once across all targets. Linear-size bounded-depth
