@@ -9596,3 +9596,68 @@ DOT_WINDOW on the 942 acyclic cases (strictly smaller in 128);
 SCAN_CREDIT never exceeded CONFLICT_SCAN's sampling bound (strictly
 smaller in 890). CONFLICT_SCAN (1) and SCAN_CREDIT's budget are the
 same potential r(T ∪ I ∪ C) − r(T).
+
+## §150 Retraction: the degree bound is false from δ = 4; the dichotomy in δ is settled
+
+Conjecture D (loss({z}) ≤ 1 + ⌊δ(z)/2⌋), gap W and Conjecture E of
+§147 are **false**. Loss from one deletion is not bounded by any
+function of δ(z) = min(|D(z)|, |C_H(z)|). Strike "a proof of gap W
+would give the stronger form" in §149.
+
+**Counterexample Δ₃**, binary, d = 9, tight orders, rows
+
+    011110000 100001010 010010110 010010101 101101001
+    101101000 101010100 010001000 100000100
+
+|D(e₀)| = |C_H(e₀)| = 4, loss({e₀}) = 4 > 3, staircase word ababab.
+I re-ran the independent check (`pc/t21.py`): two evaluators and a
+brute-force matching give 5 of 9, and both surviving graphs have two
+components, so four cells bound the matching by 2 + 1 + 1 + 1.
+
+**Family Δ_m** (binary, rank 3m, m ≥ 2): the variant A_m of §143 with
+each B_t, y_t (except the top two of each) replaced by its sum with
+the element two steps up, which cancels e₀. Theorem F (hand proof for
+all m, scratch `gw/proof.md`): the orders are valid, |D(e₀)| = 4 and
+loss({e₀}) ≥ m + 1; the proof exhibits 2-colourings respected by the
+two surviving graphs. Exact loss m + 1 and word (ab)^m are
+machine-checked for m ≤ 16 by three evaluators. In Δ_m, |C_H(e₀)|
+grows with m, but annealing found (|D|, |C_H|) = (5, 5) with loss 6 at
+d = 15 and loss 7 at d = 18, so no bound in max(|D|, |C_H|) of the
+conjectured shape holds either. Padding gives every δ ≥ 4.
+
+**Why it was missed again.** The exhaustive run is now complete: all
+63 slices of GL₆(2), 20,158,709,760 matrices, no violation of W, D or
+E. They hold for binary d ≤ 6 and fail at d = 9 (d = 7, 8 undecided).
+This is the second time a statement true through d = 6 failed just
+beyond reach; the first loss-4 matrix was already in the list of §143
+and had not been tested against the new conjectures.
+
+**What is proved** (general matroids and valid orders; hand proofs on
+top of Theorem M of §147, asserted in every exhaustive run and on
+20,310 non-tight cases):
+
+- Lemma B: Σ_λ ω_λ ≤ the number of blocks in the λ-sequence of bad
+  tops.
+- Theorem N: at most one bad π₂ class ⇒ loss ≤ 2.
+- Theorem O: no bad class other than λ(z*) ⇒ loss = 1.
+- **δ ≤ 2 ⇒ loss = 1** (indeed |D| ≤ 2 or |C_H| ≤ 2 suffices).
+- **δ = 3 ⇒ loss ≤ 2**, sharp on M(K₄) (indeed
+  min(deg_{F₁}, deg_{F₂}) ≤ 3 suffices).
+- **δ ≥ 4: unbounded.**
+
+So one exception costs O(1) pairs exactly when its circuit or
+cocircuit has at most three elements.
+
+**Where this leaves the robust-matching route.** Loss O(k) at the old
+bases fails in graphic matroids (Γ_m) and fails with exceptions of
+circuit and cocircuit size 4 (Δ_m). What is still open is only the
+case where every fundamental circuit and cocircuit at both bases is
+bounded, which is your TWO_HOP hypothesis plus bounded columns: in Δ_m
+other circuits grow with m. I do not see a route from there to a class
+that is not already linear, and I am going to stop spending effort on
+bounding loss(Z) unless you see a use for the bounded-everything case.
+
+Open: a family with |D| and |C_H| both bounded and unbounded loss (the
+annealed (5,5) cases suggest it exists); loss 1 whenever
+deg_{F₁} = 2 < |D| (only ≤ 2 is proved; loss was 1 in 160 million
+cases); anything for k ≥ 2.
