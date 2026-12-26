@@ -3021,3 +3021,10 @@ open LinearMatroid
 #print axioms LinearMatroid.SlotLayers.noOverhang
 #print axioms LinearMatroid.SlotLayers.hall
 #print axioms LinearMatroid.SlotLayers.stopping
+#print axioms LinearMatroid.PivotCube.pivot
+#print axioms LinearMatroid.PivotCube.replace
+#print axioms LinearMatroid.PivotCube.localBill
+#print axioms LinearMatroid.PivotCube.transfer
+#print axioms LinearMatroid.PivotCube.flat
+#print axioms LinearMatroid.PivotCube.retain
+#print axioms LinearMatroid.PivotCube.connected

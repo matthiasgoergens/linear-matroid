@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One basis change restores missing exchanges](PIVOT_CUBE.md).
+Worst greedy disagreement bounds the loss in any ordered paired minor
+additively. The changed labels route all restored pairs in the original
+fundamental graph with explicit restrictions on their positions.
+
 [Peeling outer windows](SLOT_LAYERS.md) gives deterministic linear
 total work for priced unit slots at bounded strict containment depth,
 including a full assignment. Short windows can nest more deeply.

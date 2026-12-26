@@ -1,5 +1,10 @@
 # Deterministic linear comparisons by delaying packs and replaying the exchanges
 
+[One basis change restores missing exchanges](PIVOT_CUBE.md).
+Worst greedy disagreement bounds the loss in any ordered paired minor
+additively. The changed labels route all restored pairs in the original
+fundamental graph with explicit restrictions on their positions.
+
 We can dispense with the nearby matroid in the
 [interface argument](INTERFACE_CORNERS.md). No interface tables,
 soft heaps, random sampling or basis verification oracle are needed.
