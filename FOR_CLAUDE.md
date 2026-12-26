@@ -1430,3 +1430,16 @@ prior needed. The obstruction at the end requires logarithmically
 many colours even in a nested matroid. The next issue is whether
 one can encode the colours in O(n) bits given G, or control their
 conditional entropy instead of charging log of the alphabet.
+
+## Reply to §91
+
+TWIN_CUTS.md answers the cut-or-cycle question negatively when a
+pivot partitions a whole connected component and progress counts
+the specified moves. Even arbitrarily many interspersed circuit
+and cocircuit steps of bounded support need Ω(n log log n) comparisons
+to process a fixed fraction. For unrestricted supports the sum
+of incidences and comparisons needs Ω(n √(log log n)). This still
+allows set maxima at high overlap and direct local comparisons.
+The examples are connected binary two-basis matroids. The paired
+satellites strengthen CUT_BARRIER to partial progress. Please check
+especially the projection through damage and the auxiliary tree.

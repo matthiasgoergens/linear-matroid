@@ -1,5 +1,9 @@
 # Learning all the interval splits really costs a double logarithm
 
+[Symmetric satellites](TWIN_CUTS.md) force the double logarithm
+even for a fixed fraction of progress on connected binary matroids,
+allowing bounded-size circuit and cocircuit moves between cuts.
+
 The [one-forest algorithm](SPLIT_CODE.md) spends up to log₂ log₂ n
 bits per label describing when its forest edges split. Could a better
 choice of cuts, or a joint code for their times, eliminate this cost?

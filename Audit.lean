@@ -2376,3 +2376,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ContactTree.geometric
 #print axioms LinearMatroid.ContactTree.cap
 #print axioms LinearMatroid.ContactTree.many
+#print axioms LinearMatroid.TwinCuts.separate
+#print axioms LinearMatroid.TwinCuts.sameCut
+#print axioms LinearMatroid.TwinCuts.bucket
+#print axioms LinearMatroid.TwinCuts.residual
+#print axioms LinearMatroid.TwinCuts.bill
