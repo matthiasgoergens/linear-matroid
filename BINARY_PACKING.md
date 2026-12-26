@@ -1,5 +1,10 @@
 # Linear comparisons from excluding a fan and a staircase
 
+**Update.** [Three unavoidable families](LAMINAR_OBSTRUCTIONS.md)
+allow the staircase exclusion to be replaced by excluding one laminar
+matroid and the dual of one laminar matroid. This gives exact expected
+linear comparisons.
+
 **Theorem.** Fix p,h. Every n-element matroid with neither M(Fₚ)
 nor Sₕ as a minor admits exact minimum-basis optimisation in
 expected Oₚ,ₕ(n) weight comparisons on every input. Here Fₚ is a

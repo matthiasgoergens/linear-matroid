@@ -1,5 +1,10 @@
 # Research status, 27 December 2026
 
+[Three unavoidable families](LAMINAR_OBSTRUCTIONS.md) characterise
+bounded binary packing height. Excluding one fan, one laminar matroid
+and the dual of one laminar matroid suffices for exact expected linear
+comparisons. The class may contain every nested staircase.
+
 [Linear comparisons from excluding a fan and a staircase](BINARY_PACKING.md).
 A tree of connected direct-sum minors forces a long induced path
 or a large half-graph. Together with packing depth this gives exact

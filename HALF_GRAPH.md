@@ -1,5 +1,10 @@
 # Two obstructions to short directed exchange paths
 
+**Update.** [Three unavoidable families](LAMINAR_OBSTRUCTIONS.md)
+allow the staircase exclusion to be replaced by excluding one laminar
+matroid and the dual of one laminar matroid. This gives exact expected
+linear comparisons.
+
 Take **any** basis and any matching in its fundamental graph.
 Write the matched pairs as (xᵢ,yᵢ), basis label first. Draw i → j
 when xᵢ can be exchanged for yⱼ. We measure the shortest directed
@@ -28,7 +33,8 @@ line length suffices to dispense with the staircase exclusion.
 **Application.** On any such class an obstruction to assigning
 monotone prices to matched pairs always has bounded size. This
 gives a local test in the comparison preparation of §5. The
-exclusions alone do not yet give a linear optimisation theorem.
+[packing argument](BINARY_PACKING.md) now gives linear optimisation
+in expected comparisons under the same exclusions.
 
 ## 1. The path we need
 
