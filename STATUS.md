@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Switch networks](BUTTERFLY.md) force exponential comparison graphs
+at every growing accuracy scale up to order log n, even after a
+small linear comparison budget. This holds for sparse job assignments
+and simple subcubic spanning trees.
+
 [Repair at increasing radii](RADIUS_REPAIR.md) gives expected linear
 comparisons for matching and linkage networks with controlled growth.
 The graph condition only concerns the original presentation. Each

@@ -482,3 +482,4 @@ import LinearMatroid.PriceBridge
 import LinearMatroid.PriceSpan
 import LinearMatroid.Landmarks
 import LinearMatroid.RadiusRepair
+import LinearMatroid.Butterfly

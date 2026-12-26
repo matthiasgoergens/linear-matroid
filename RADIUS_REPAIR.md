@@ -1,5 +1,10 @@
 # From a comparison graph at each accuracy to exact optimisation
 
+[Switch networks](BUTTERFLY.md) force exponential comparison graphs
+at every growing accuracy scale up to order log n, even after a
+small linear comparison budget. This holds for sparse job assignments
+and simple subcubic spanning trees.
+
 There is a way to use short exchange paths without assuming they
 stay short relative to the size of a minor. The trick is to choose
 both the search radius and the sampling rate by **recursion depth**.

@@ -1,5 +1,10 @@
 # A quadratic cost for guessing where to compare
 
+[Switch networks](BUTTERFLY.md) force exponential comparison graphs
+at every growing accuracy scale up to order log n, even after a
+small linear comparison budget. This holds for sparse job assignments
+and simple subcubic spanning trees.
+
 On a binary matroid supplied as two disjoint bases, a single batch
 needs **Ω(n²) expected comparisons** even to [predict](PREDICT.md)
 a rank-sized set missing at most n/96 winners in expectation. This

@@ -2539,3 +2539,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RadiusRepair.liftAgree
 #print axioms LinearMatroid.RadiusRepair.routes
 #print axioms LinearMatroid.RadiusRepair.rates
+#print axioms LinearMatroid.Butterfly.frozen
+#print axioms LinearMatroid.Butterfly.route
+#print axioms LinearMatroid.Butterfly.settings
+#print axioms LinearMatroid.Butterfly.unseen
+#print axioms LinearMatroid.Butterfly.exponent
