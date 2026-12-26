@@ -1,5 +1,8 @@
 # Run different parts of the exchange graph on different clocks
 
+[Moving bases between swaps](PIVOT_WINDOWS.md) tests canonical dots
+inside a single strongly connected block by checking hyperplanes.
+
 After deleting k labels from two reversed exchange graphs we want to
 [match the disagreements](DOT_CELLS.md) by inversions connected in
 both surviving graphs. We can now do the [promotion tests](BATCH_SPAN.md)

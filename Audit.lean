@@ -3046,3 +3046,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalBatches.stable
 #print axioms LinearMatroid.LocalBatches.localDeficit
 #print axioms LinearMatroid.LocalBatches.simultaneous
+#print axioms LinearMatroid.PivotWindows.unchanged
+#print axioms LinearMatroid.PivotWindows.switchAt
+#print axioms LinearMatroid.PivotWindows.assemble
+#print axioms LinearMatroid.PivotWindows.bound
