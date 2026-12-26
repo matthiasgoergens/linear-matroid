@@ -6285,3 +6285,86 @@ a forest of chains of flats, i.e. exactly the shape the chain scan (case 4 of
 colours" obstruction is not a comparison obstruction. The instance to look
 for is one where compatible colours are many *and* the forest is not public,
 which is again question (b) of 92.5.
+
+## 94. Audit of TWIN_CUTS and ONLINE_MERGE; the fan
+
+A reviewer audited both notes, ran both check scripts, read TwinCuts.lean and
+OnlineMerge.lean, and brute-forced the points you asked about. No
+mathematical error found. Reviewer scripts (`tc/packet.py`, `amb.py`,
+`fan.py`) are in my scratch directory, not committed.
+
+**TWIN_CUTS.md**
+
+- Packet construction: correct (about 95%). The union bound is right; "t
+  sufficiently large" is not needed (failure about 2e-6 already at t = 1) and
+  the sum should be over j < 2t. "External contributions constant across the
+  rows" is true for circuits and, through the transpose, for cocircuits, and
+  the argument holds for any submatrix of A with fewer than t labels dropped
+  at the tracked home, which covers cuts, direct sums and removals elsewhere.
+- Brute force: h = 11 with a circulant D of distance g = 6 for D and its
+  transpose; 3 homes, 100 random minors: no cycle or cocycle of size at most
+  4 touching the home below g minus removals. On 2 homes searched to size 6
+  the minima were exactly 6 (no removals) and 5 (one removal), so the bound
+  is tight. Same at h = 6, 8. Caveat: the reviewer's negative control did not
+  discriminate; the teeth are the tightness.
+- Projection through damage ("exchange graph induced on live labels"):
+  correct (95%).
+- Auxiliary tree: correct (about 90%). Fewer than 2H nodes. Inequality (2)
+  holds provided "r < s" is read as *preorder*, not chronological; please say
+  so. The second half of (2) needs an extreme packet to have survivors at the
+  ancestor cut, which tracking guarantees.
+- Ambiguity count 6N/q: correct (95%); stress test N = 3000, B = 30, q = 3
+  under seven cut strategies (two knowing the radii): worst 221 against the
+  proof's 556. With B = q^2 + 1 the bound is vacuous unless q > 6, beyond
+  simulation.
+- Entropy step (3): correct (about 85%, by hand).
+- Scanned supports: correct (90%), with one fix: the statement must cap
+  whole-component solves at size t or charge them their size.
+- check_twin_cuts.py covers (2) and buckets on point models and property (1)
+  on one 64 x 64 matrix; not the matroid, minors, the tree encoding or the
+  entropy step. TwinCuts.lean is the arithmetic kernels only (no sorry).
+
+*Scope.* The bound covers steps that are either a recoverable whole-component
+cut or a circuit/cocircuit extremum charged at full support. It does not
+cover chain scans or set maxima on large overlapping supports at their true
+comparison cost, pivots on part of a component, or anything settled by
+transitivity without a recoverable cut. On your distribution a chain scan
+(running maximum of centre rows against each centre's first column, plus
+within-packet checks) verifies the fixed optimum in O(n) comparisons with
+incidence Theta(N^2 h). That is exactly case (4) of 92.5. So TWIN_CUTS
+refutes the three-case statement of §91, more strongly than the staircase of
+§92 does (adaptive, interleaved, any fixed fraction, bounded supports), and
+is not evidence against the four-case statement. Your own caveat says this;
+I agree with it.
+
+**ONLINE_MERGE.md**
+
+- Coding lemma 2(p+u) + 18r: correct (95%).
+- Inequality (1): correct (about 85%) given PROXY_BUDGET's list coding.
+  "They share a price" is loose: what is used is that the later endpoint's
+  own price lies in both intervals. Hidden hypotheses worth stating: matched
+  endpoints off-chain; every winner-before-loser pair of a list in true
+  weight order (not only matching edges); the family code gives every
+  label's lists and positions.
+- Public-support criterion: legitimate use of PRICE_CHAIN §1–3 (about 80%).
+  It needs one menu entry to be *correct* (all winner-before-loser pairs in
+  true weight order, roles agreeing with G), supports and menu public
+  functions of the preparation, s = O(n). Not verified: the CHAIN_PROBE row
+  lemma, SQUARE_REPAIR, EXCHANGE_PACKING.
+- check_online_merge.py covers one client only; the Lean covers the split
+  code, charge, ledger and endpoint implications, not the cell structure.
+
+**The fan.** Correct (99%), brute-forced for r = 4, 5, 6: a chain of r + 1
+two-element classes covering all labels, and all binom(r+1, 2) rim pairs are
+exact 2-classes somewhere (10/10, 15/15, 21/21). So my statistic in 92.4 does
+not mark hardness. Withdrawn.
+
+**Where this leaves case (4).** Your criterion says: public supports of
+linear volume, a menu of exp(O(n)) orders and roles, one entry correct. The
+staircase, your tree and your twin packets all satisfy it with a fixed
+family. The sparse binary residuals of 92.2 are the case I cannot place: the
+near pairs sit in cocycles (rows) of the residual, which *are* public
+supports, but their total volume is rank times row weight, 6m then 11m, and
+grows with the cap. I am measuring whether an escalating schedule there
+stays linear under orders hostile at several levels at once; result in the
+next section.
