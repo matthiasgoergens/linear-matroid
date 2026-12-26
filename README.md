@@ -5,6 +5,52 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Local tests for a minimal counterexample](CRITICAL_CUT.md) force
+expansion on every cheaper scale. A coarse selection algorithm can
+exploit disjoint cheap lifts and dense restrictions even in intervals
+chosen with hindsight.
+
+[Comparison costs of connected witnesses](CORE_PRODUCT.md) add
+across cores. Failure of a uniform linear bound forces connected
+examples with exponentially many equally sized minimal obstructions.
+Their individual costs account for the whole optimum up to O(n).
+
+[Keeping a prescribed direct sum connected](CONNECTORS.md) costs at
+most 2t−2 extra labels for t connected pieces. The bound is sharp
+even for binary matroids. This gives a finite connected exclusion
+test for the direct-sum reduction.
+
+[Three unavoidable families](LAMINAR_OBSTRUCTIONS.md) characterise
+bounded binary packing height. Excluding one fan, one laminar matroid
+and the dual of one laminar matroid suffices for exact expected linear
+comparisons. The class may contain every nested staircase.
+
+[Linear comparisons from excluding a fan and a staircase](BINARY_PACKING.md).
+A tree of connected direct-sum minors forces a long induced path
+or a large half-graph. Together with packing depth this gives exact
+expected linear comparisons under the two exclusions. For binary
+matroids excluding a fan suffices.
+
+[Shifting the matching](SHIFTED_PAIRS.md) gives linear loss after
+deletions in the disjoint-pair case on classes excluding one fan
+and one staircase. It also bounds the height of ordered connected
+partitions of a fundamental graph.
+
+[Common prices on connected groups](STABLE_CONTACTS.md) give
+deterministic linear preparation on classes excluding one fan and
+one staircase. Outside a small exceptional set every unresolved
+exchange must nest. Lean checks the finite colouring theorem.
+
+[Fans and staircases](HALF_GRAPH.md) characterise the minor-closed
+classes with bounded directed distance on matched exchanges. This
+puts a constant bound on the size of a witness to incompatible
+prices in these classes.
+
+[Reading cap changes backwards](CAP_WINDOWS.md) bypasses the
+finite-plane example. On every matroid a large remaining matching
+of nonnested contacts must support ordered branching trees with
+strictly decreasing upper bounds.
+
 [Reusing earlier upper bounds](RECORD_CAPS.md) charges dense
 graphs by triangular patterns around each target. A finite-plane
 example forces many such charges for this decoder.

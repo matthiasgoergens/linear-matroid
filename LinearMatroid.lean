@@ -578,3 +578,14 @@ import LinearMatroid.MultiReserve
 import LinearMatroid.ReserveLayers
 import LinearMatroid.WireForecast
 import LinearMatroid.RecordCaps
+import LinearMatroid.CapWindows
+import LinearMatroid.HalfGraph
+import LinearMatroid.StableContacts
+import LinearMatroid.ShiftedPairs
+import LinearMatroid.ChainThinning
+import LinearMatroid.PackingComb
+import LinearMatroid.SlotColumns
+import LinearMatroid.AncestorPattern
+import LinearMatroid.Connectors
+import LinearMatroid.CoreProduct
+import LinearMatroid.CriticalCut

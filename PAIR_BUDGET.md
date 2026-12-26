@@ -1,5 +1,10 @@
 # Charging broken pairs to ranks on a line
 
+[Shifting the matching](SHIFTED_PAIRS.md) gives linear loss after
+deletions in the disjoint-pair case on classes excluding one fan
+and one staircase. It also bounds the height of ordered connected
+partitions of a fundamental graph.
+
 [Strong components after deletion](SEED_COMPONENTS.md) share a rank
 budget of k after k exceptions. Matching loss is linear for bounded
 component size and for simple directed cycles of arbitrary length.

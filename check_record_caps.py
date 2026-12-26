@@ -55,7 +55,7 @@ def replay(offers, ranks, stream):
     return total
 
 
-def plane(q):
+def plane_stream(q):
     # q prime. Preload each point and each line's private source.
     n = q*q
     offers = [5*n]*(n) + [3*n-i for i in range(n)]
@@ -69,6 +69,11 @@ def plane(q):
         a, b = divmod(i, q)
         line = {x*q+(a*x+b) % q for x in range(q)}
         rows.append((line | {n+i}, 1, 3*n-i, n+i))
+    return offers, rows
+
+
+def plane(q):
+    offers, rows = plane_stream(q)
     result = replay(offers, [1]*len(offers), rows)
     assert result['old'] == q**3
     return result

@@ -150,3 +150,6 @@ rectangle implications, and the index code. The assembly into
 a preparation, the summation and the example are written proofs.
 Run `python3 -B check_record_caps.py` for independent replay on
 2,000 random streams and the plane construction through q=31.
+
+[Reading the changes from either end](CAP_WINDOWS.md) removes the
+plane obstruction by recovering the last few drops from counts.
