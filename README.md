@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A hidden layout](HIDDEN_LAYOUT.md) requires linear information even
+on a graphic example. A small menu fails with exponentially high
+probability under one distribution of prices.
+
 [Paired width after comparisons](IDEAL_PAIRS.md) has an exact formula
 on compatible orders, an obstruction to fixed layouts and a subadditive
 bound for matroid unions.
