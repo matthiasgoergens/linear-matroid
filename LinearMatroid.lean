@@ -566,3 +566,4 @@ import LinearMatroid.CriticalCut
 import LinearMatroid.ProjectionSplit
 import LinearMatroid.IntervalBarrier
 import LinearMatroid.BlockPrediction
+import LinearMatroid.RankColours

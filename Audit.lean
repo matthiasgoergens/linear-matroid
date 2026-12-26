@@ -2938,3 +2938,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionSplit.certify
 #print axioms LinearMatroid.BranchBarrier.intervalBarrier
 #print axioms LinearMatroid.BlockPrediction.missed
+#print axioms LinearMatroid.RankColours.colour
+#print axioms LinearMatroid.RankColours.discrepancy
