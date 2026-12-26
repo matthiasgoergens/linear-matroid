@@ -5,6 +5,38 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A rank bound on late rejections](RANK_TAIL.md) makes the paired
+reduction robust. Additive rank error e leaves at most 2h+84e
+undecided labels after six small-error repairs.
+
+[A symmetric rank table on pairs](PAIR_KERNEL.md) lets two selections
+settle three quarters of the labels. The remaining quarter can carry
+an arbitrary balanced matroid. Even on ordinary lifted pairs, choosing
+the sample after comparisons can beat every fixed sampling law.
+
+[Correlated filters](FILTER_COUPLING.md) separate the paid sample
+from the rank analysis by coupling a different extension to each
+label. Sampling pairs together gives a linear net gain on a family
+where the ordinary independent filter loses at every rate.
+
+[Single insertions](MASK_BOUNDARY.md) certify additional losers
+whenever two independent filters disagree on many labels. At the
+paid endpoint one solved sample predicts every fresh sample with
+sublinear expected error.
+
+[Two sampling policies](TILT_PAIR.md) convert any fixed prediction
+advantage on two-base matroids into a quadratic improvement in
+certified progress. Repeated replay preserves bit decisions.
+
+[Replaying experiments](MASK_REPLAY.md) removes the restriction on
+seeing the sample. At the sampling endpoint it yields fixed two-base
+instances resisting every linear-cost membership predictor with
+positive constant advantage.
+
+[Paying for exact calls](PAID_DENSITY.md) lowers the critical rank
+fraction bound to 3/4 plus any fixed positive constant. At the
+endpoint a random dual restriction has nearly fair winner marginals.
+
 [Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
 hard sequence if linear optimisation fails. Even an auxiliary problem
 whose winners almost all lift cannot gain a linear rank excess.

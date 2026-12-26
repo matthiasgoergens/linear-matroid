@@ -1,5 +1,9 @@
 # Noisy partial answers suffice
 
+[A rank bound on late rejections](RANK_TAIL.md) makes the paired
+reduction robust. Additive rank error e leaves at most 2h+84e
+undecided labels after six small-error repairs.
+
 [Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
 auxiliary problem. For restrictions the best expected score is
 a distance to a transformed basis polytope at balanced rank.

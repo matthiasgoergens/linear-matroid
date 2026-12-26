@@ -516,3 +516,10 @@ import LinearMatroid.PairOverlap
 import LinearMatroid.PivotDescent
 import LinearMatroid.NoisyCore
 import LinearMatroid.CriticalDensity
+import LinearMatroid.PaidDensity
+import LinearMatroid.MaskReplay
+import LinearMatroid.TiltPair
+import LinearMatroid.MaskBoundary
+import LinearMatroid.FilterCoupling
+import LinearMatroid.PairKernel
+import LinearMatroid.RankTail
