@@ -2731,3 +2731,11 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseWitness.half
 #print axioms LinearMatroid.ReleaseWitness.adaptive
 #print axioms LinearMatroid.ReleaseWitness.sharp
+#print axioms LinearMatroid.ReleaseFold.retain
+#print axioms LinearMatroid.ReleaseFold.uniqueException
+#print axioms LinearMatroid.ReleaseFold.triple
+#print axioms LinearMatroid.ReleaseFold.incidence
+#print axioms LinearMatroid.ReleaseFold.shrink
+#print axioms LinearMatroid.ReleaseFold.iterate
+#print axioms LinearMatroid.ReleaseFold.intersection
+#print axioms LinearMatroid.ReleaseFold.triangle

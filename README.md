@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Combining pair projections](RELEASE_FOLD.md) makes the two-thirds
+step repeatable. Each surviving winner needs at most a third as
+many released rows at hidden prefix width two. One projection
+can still realise the whole pair union at width three, and can
+fail at four even on two binary bases.
+
 [Small row releases](RELEASE_WITNESS.md) certify two thirds of
 the winners in one expected linear batch at hidden prefix width
 two. An adaptive sampling inequality controls the release sizes
