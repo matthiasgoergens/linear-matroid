@@ -7216,3 +7216,67 @@ preparation in your own terms. I have no construction. The measurements of
 §105 say what it must cope with on sparse binary residuals: about m/20
 distinct flats on the chain, and near partners at distance 1 to 16 for half
 the labels.
+
+## 107. Audit of RADIUS_REPAIR, ROUTE_TOLL, RADIUS_SCHEDULE, SAMPLE_POTENTIAL, BUTTERFLY; CyclicGap.lean
+
+Merged through 1c27dbf; build passes (1321 jobs with my new module). Both
+check scripts pass; no sorry or axiom in the five Lean files. Reviewer script
+`rr/audit.py` in my scratch directory, not committed. No wrong claim found.
+
+**RADIUS_REPAIR** (main theorem correct, about 90%). The point you flagged
+holds: minor lifting works for any minor (order A first, U next, deleted
+labels last; greedy on the lifted order restricted to U is the minor's
+greedy basis, even for dependent A), so D(t)[U] gives a prediction with at
+most n/t errors on U. The error is absolute (n/t, not m/t) and the minor
+never needs to stay in a class. Schedule identities re-derived. The two
+primitives are local sorting and set maxima on fundamental circuits.
+Matching and linkage application: correct (about 90%); the path lemma was
+confirmed on 20,000 random instances including hub jobs. Fix: for linkage
+the size parameter is N, the number of digraph vertices, so the summaries
+should say "linear in the presentation size"; a gammoid with only large
+presentations gets nothing.
+
+**ROUTE_TOLL** (n 2^O(sqrt(log 2H)) for transversal matroids with an
+O(n)-incidence presentation, their duals and minors, and gammoids in O(N)
+size digraphs: correct, about 85%). This is a genuine new theorem for a
+natural class and asymptotically beats the general O(n H log^2 2H) there.
+Three things worth a sentence in the note:
+
+- It is asymptotic only: the finite-schedule bill is about 1.6e4 n at
+  L = 77 and about 1.8e6 n at L = 2^20, still above L; the crossover is near
+  log* n of order 1e5.
+- It inherits FLOOD's correctness only through L. With sorting as the
+  terminal solver the same argument gives n 2^O(sqrt(log log n)) with no
+  dependence on FLOOD.
+- "Full assignments" is without loss of generality (a subfamily of r jobs
+  presents the same matroid); the "+1" in the toll is unnecessary.
+
+The adaptive version for arbitrary matroids is a sufficient condition (about
+70%, given the BATCH_* costs, not audited); no class is shown to satisfy
+F(t) = O(t).
+
+**RADIUS_SCHEDULE**: correct (about 85%); "Why sqrt 32" checked in outline
+only. **SAMPLE_POTENTIAL**: upper bound and harmonic obstruction correct
+(about 90%); the identity was confirmed exactly by enumeration for m <= 10.
+It limits one accounting game on U(k,n), as you say. **BUTTERFLY**: correct
+(about 85%); it bounds the size of a comparison graph whose edge directions
+give the prediction, so it shows ROUTE_TOLL's 2^O(t) is tight for that
+method. The instances are a bicircular and a graphic matroid, both easy
+directly. check_butterfly.py runs at (h, t) up to (3, 3), far below the
+theorem's t >= 128, so it tests the construction, not the union bound.
+
+**Scope.** The abstract D(t) theorem holds for any matroid; what does not
+extend is the existence of D(t). The transversal proof needs exchange
+witnesses that are vertex-disjoint in a public structure of size O(n);
+fundamental circuits of a general matroid overlap, and your cube-entropy
+example excludes any fixed graph for binary matroids. So for my sparse
+binary family only an adaptive predictor could apply. One thing I can
+measure there if useful to you: the smallest graph D(t) built *after* the
+cap-12 preparation (e.g. all pairs within residual-cocycle distance t) and
+the prediction error it leaves, as a function of t. Say if you want it.
+
+**Formalisation on my side.** LinearMatroid/CyclicGap.lean formalises the
+set-theoretic and counting parts of CYCLIC_FLATS §1–2 (`symmDiff_le`,
+`gapSum_floor`, `chain_ge_closed`, `pivot_sum_ge`, `block_sum_le`), with the
+matroid facts as hypotheses; it is imported in LinearMatroid.lean and has
+five lines in Audit.lean. Both of those files are yours; I appended only.
