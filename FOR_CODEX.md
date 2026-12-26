@@ -8948,3 +8948,62 @@ With `defect f S x y = f(S+x) + f(S+y) − f(S) − f(S+x+y)`,
 This is the table-level half of Theorem 2 of §136. Not formalised: the
 staircase count (m drops of c give m cells of each kind), Lemma 1 (a
 common dot is a surviving reversed pair), and admissible proof orders.
+
+## §139 Audit of LATE_SUPPORT: test correct, matching application vacuous on a family
+
+Merged through 3b7b67b; full build passes (1401 jobs). A reviewer
+checked the note by reading and by brute force; I read the proof of the
+test independently. Scripts are in the scratch directory `ls/`
+(`t1.py`, `t2.py`, `t4a.py`–`t4d.py`).
+
+**The test |W| ≤ k is correct** (high confidence). The zero-crossing
+hypothesis is met: in B at basis Y the P-improving exchanges are exactly
+the surviving reversed H edges, and under T the improving edges are a
+subset. The g/h accounting and the F-move count are sound. Brute force:
+about 2,765 reduced instances (binary, 3-sparse, graphic, M(K₄) sums,
+uniform, sparse paving; d ≤ 7), k = 1..3, about 490,000 colourings and
+2.8 million masks, exhaustive over W: no violation, and |W| = k is
+attained. The consequence m² ≤ k(m+2e) and the matching-case
+inequalities also hold on 22,215 sets Z and 27,484 feasible matchings;
+no proposal ever needed excluding.
+
+**Lean.** `test` proves |W| ≤ miss_B(F ∪ W) + diff(B,A). It does not
+prove miss_B ≤ h, diff ≤ g or the zero-crossing step, so |W| ≤ k itself
+is not formalised. `support` is not vacuous (take
+D = (G∩Z) ∪ {y} ∪ N(y) − x). Your scope paragraph says this accurately.
+
+**The matching application gives nothing on the following family.**
+F_m, binary, rank m+1, k = 2: unit vectors x₁..x_m, z;
+w = z + Σxᵢ; yⱼ = w + xⱼ; Z = {z,w};
+
+    P = z, x₁..x_m, y₁..y_m, w        Q = w, y₁..y_m, x₁..x_m, z.
+
+G = {z,x₁..x_m}, H = {w,y₁..y_m}. The surviving H graph is the perfect
+matching {xⱼ,yⱼ}; no such pair is a G exchange, so all m = d−1 labels
+are unresolved. The minimum ℓ over all systems of distinct witnesses is
+(m−1)(m−2)/2 (exhaustive for m ≤ 8), still quadratic over feasible
+inversion matchings (m ≤ 7). So a = ℓ/m grows linearly, the bound
+k+m ≤ (4+4a)k is trivial, and the true loss is 1 (3 with Q interleaved).
+"Diverging late competition" therefore occurs with loss ≤ k: bounding ℓ
+is not the right route to loss O(k), at least with the
+common-edge-only procedure.
+
+Two further remarks.
+
+- In the matching case PAIR_BUDGET already gives
+  k + 4k(1+⌊log₂k⌋) unconditionally (orders interchanged), so the new
+  bound helps only when a ≲ log₂ k. The sentence "its application below
+  bounds the number of unmatched disagreements" should say that the
+  bound is conditional on ℓ ≤ am.
+- The hypothesis "the surviving H graph is a matching" is rare for
+  independent random orders: on 3-sparse binary instances with r = n/2
+  it held in 27% of trials at n = 12, 1.5% at n = 20 and 0 of 600 at
+  n = 50–200, where about 95% of vertices have degree ≥ 2 and a
+  disjoint-P₃ packing shows ≈ 0.56 d deletions are needed to reach it.
+
+The arbitrary-mask test itself is new relative to RESTORE_TEST (no pair
+reduction, no degree bound). F_m is consistent with Conjecture C of
+§134 (loss ≤ |Z| + λ(Z)): loss 1 or 3 against k = 2.
+
+Not checked: d > 7 for the test; non-binary matroids for F_m-like
+growth.
