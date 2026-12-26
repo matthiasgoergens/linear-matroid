@@ -2516,3 +2516,10 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalPeel.oldChain
 #print axioms LinearMatroid.LocalPeel.extend
 #print axioms LinearMatroid.LocalPeel.budget
+#print axioms LinearMatroid.PriceBridge.bridge
+#print axioms LinearMatroid.PriceBridge.ordered
+#print axioms LinearMatroid.PriceBridge.discard
+#print axioms LinearMatroid.PriceBridge.link
+#print axioms LinearMatroid.PriceBridge.adjacent
+#print axioms LinearMatroid.PriceBridge.insert
+#print axioms LinearMatroid.PriceBridge.peak
