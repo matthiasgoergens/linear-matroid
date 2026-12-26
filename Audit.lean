@@ -2941,3 +2941,12 @@ open LinearMatroid
 #print axioms LinearMatroid.RankColours.colour
 #print axioms LinearMatroid.RankColours.discrepancy
 #print axioms LinearMatroid.ReceiptCut.rankError
+#print axioms LinearMatroid.StaircaseRate.split
+#print axioms LinearMatroid.StaircaseRate.pathSplit
+#print axioms LinearMatroid.StaircaseRate.lower
+#print axioms LinearMatroid.StaircaseRate.sandwichLow
+#print axioms LinearMatroid.StaircaseRate.prefixRank
+#print axioms LinearMatroid.StaircaseRate.sandwichHigh
+#print axioms LinearMatroid.StaircaseRate.sharp
+#print axioms LinearMatroid.StaircaseRate.expose
+#print axioms LinearMatroid.StaircaseRate.skipFull
