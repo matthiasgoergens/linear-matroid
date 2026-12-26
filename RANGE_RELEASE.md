@@ -1,5 +1,10 @@
 # Persistent prices for interval releases
 
+[Changing resolution](RESOLUTION.md) charges interactions by rank
+loss at each scale. It gives expected linear comparisons under a
+summability condition on arbitrary matroid partitions, or on job
+window lengths, and a related bound for matrix approximations.
+
 [Repair at increasing radii](RADIUS_REPAIR.md) gives expected linear
 comparisons for matching and linkage networks with controlled growth.
 The graph condition only concerns the original presentation. Each

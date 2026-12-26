@@ -5,6 +5,38 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sampling whole blocks](BLOCK_PILOT.md) permits private competition
+and an arbitrary shared submodular cost. It gives linear comparisons
+with bounded blocks and O(n/(H³ log₂⁸(2H))) shared bits, H = 1 + log* n.
+The repeated-key solver also handles polynomially many copies in H
+at the same comparison rate per key as for a single occurrence.
+
+[Scaling capacities on random samples](SCALED_PILOT.md) gives exact
+optimisation in expected O(n + P Σ √f) comparisons for directed
+networks, summing optimal path loads f on finite arcs only. Here
+P = H log₂³(2H), H = 1 + log* n, up to constant factors. This gives
+linear comparisons for n/P² job types with arbitrary eligibility.
+
+[Greedy error under submodular minimisation](PROJECTED_VARIATION.md)
+never increases when replacing a local table. This gives several
+bits per cut with unrelated groupings on different edges, and an
+exact comparison bound for unions of overlapping matroids.
+
+[One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
+the connectivity before and after a prefix, maximised over prefixes.
+The charges add on a tree and give expected linear comparisons for
+bounded width even when ordinary connectivity is unbounded.
+
+[Changing resolution](RESOLUTION.md) charges interactions by rank
+loss at each scale. It gives expected linear comparisons under a
+summability condition on arbitrary matroid partitions, or on job
+window lengths, and a related bound for matrix approximations.
+
+[Safe releases](SAFE_RELEASE.md) preserve every prefix span after
+deleting marked labels in a contraction. At prefix width two every
+maximal safe release returns all obtainable winners. Independent
+marks give doubly exponential decay of the live rank in this subproblem.
+
 [Combining pair projections](RELEASE_FOLD.md) makes the two-thirds
 step repeatable. Each surviving winner needs at most a third as
 many released rows at hidden prefix width two. One projection
