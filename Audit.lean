@@ -2753,3 +2753,9 @@ open LinearMatroid
 #print axioms LinearMatroid.RankSplit.split
 #print axioms LinearMatroid.RankSplit.tree
 #print axioms LinearMatroid.RankSplit.budget
+#print axioms LinearMatroid.DenseSplit.cut
+#print axioms LinearMatroid.DenseSplit.large
+#print axioms LinearMatroid.DenseSplit.oneHole
+#print axioms LinearMatroid.DenseSplit.chunks
+#print axioms LinearMatroid.DenseSplit.pack
+#print axioms LinearMatroid.DenseSplit.rectangle

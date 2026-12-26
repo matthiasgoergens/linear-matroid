@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A single hole defeats cheap splitting](DENSE_SPLIT.md) gives a rational
+example where every cheap tree retains a large leaf with different
+minors. Dense exchanges give a separate matching rule for such leaves.
+
 [Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
 argument to recursive cuts. A complete bipartite set of backward
 exchanges can cost one unit, independent of its vertex cover.

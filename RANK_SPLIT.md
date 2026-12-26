@@ -1,5 +1,9 @@
 # Splitting a strong component at a rank cost
 
+[A single hole defeats cheap splitting](DENSE_SPLIT.md) gives a rational
+example where every cheap tree retains a large leaf with different
+minors. Dense exchanges give a separate matching rule for such leaves.
+
 We can now cut **inside** the [strong components](SEED_COMPONENTS.md)
 left after removing k exceptional labels. At each node choose either
 side of a proposed split L,R to go first. If L goes first the price is

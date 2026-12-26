@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[A single hole defeats cheap splitting](DENSE_SPLIT.md) gives a rational
+example where every cheap tree retains a large leaf with different
+minors. Dense exchanges give a separate matching rule for such leaves.
+
 [Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
 argument to recursive cuts. A complete bipartite set of backward
 exchanges can cost one unit, independent of its vertex cover.
