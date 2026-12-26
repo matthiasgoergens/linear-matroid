@@ -1,5 +1,10 @@
 # One matching inside two exchange partitions
 
+[Promoting batches](BATCH_CELLS.md) gives a robust matching for
+two arbitrary orders with loss at most 3kL after k deletions.
+L is a dependency height bounded by the number of winner runs on
+the disagreement set. Lean checks the coin argument.
+
 [Robust disagreement matching](ROBUST_CELLS.md) tolerates k deleted
 vertices at a cost of at most 3k pairs when one order puts its basis
 first. A shared random cut also handles arbitrary low-connectivity

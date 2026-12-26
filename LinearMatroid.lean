@@ -515,3 +515,4 @@ import LinearMatroid.SixProxies
 import LinearMatroid.AdaptiveBalls
 import LinearMatroid.DotCells
 import LinearMatroid.RobustCells
+import LinearMatroid.BatchCells

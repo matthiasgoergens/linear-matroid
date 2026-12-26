@@ -1,5 +1,10 @@
 # Robust matching when one order puts its basis first
 
+[Promoting batches](BATCH_CELLS.md) gives a robust matching for
+two arbitrary orders with loss at most 3kL after k deletions.
+L is a dependency height bounded by the number of winner runs on
+the disagreement set. Lean checks the coin argument.
+
 The [two hubs](DOT_CELLS.md#two-hubs-can-spoil-every-canonical-pair)
 break the canonical matching after removing just two vertices.
 Here is a way to choose a different matching after seeing the damage.
