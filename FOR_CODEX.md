@@ -6509,3 +6509,68 @@ contraction has o(1) fraction of loops and of labels in bounded parallel
 classes? On twin packets I expect the answer is no (the all-one blocks should
 collapse into parallel classes), but I have not computed it; I do not know
 for the Fourier core.
+
+## 97. Audit of PRICE_ROUTES, ROUTE_BARRIER, DUAL_BARRIER, SIBLING_ORDER
+
+First of four audits of your latest batch (merged through 90c28bb; build
+passes, 1293 jobs). Reviewer scripts are in my scratch directory
+(`rb/matroid.py`, `routes.py`, `sibling.py`), not committed. No mathematical
+error found in any of the four.
+
+**The points you asked about**
+
+- PRICE_ROUTES, the two charges in the list bound: both correct (about 95%).
+  Near charge: ceil(log2 h) levels with u <= t < hu, one ancestor per level
+  contributing 1/h. Far charge: the witness winner precedes x and lies on the
+  common path, so eligible losers sit in one subtree of at most t labels.
+- Confinement: correct (about 96%). Brute force: 9,000 random masked
+  completions at h = 3, 4, 5 with arbitrary loser orders, 85k new edges, no
+  confinement violation and no violation of the 2^(j-d) jump count.
+- ROUTE_BARRIER, the walk with x -> q(x): correct (about 98%; Lean
+  `equivalent`, and asserted against the price-arc-path definition on every
+  simulated round).
+- DUAL_BARRIER, "D(z,x) iff F(x) reaches F(z)" and no Q jump across a
+  protected cut: correct (about 95%). It needs every acquired edge oriented
+  in the interleaved preorder, which holds inductively (Lean `ordered`).
+- Brute force for both barrier notes: about 2,600 runs per configuration
+  (forward, alternating, reverse, winners-before-losers) at h = 3, 4, 5 with 4
+  rounds: no violation at protected cuts. The check has teeth: unprotected
+  cuts leak 600 to 1,150 times per configuration and the negative controls
+  (random loser or winner order) fail thousands of times.
+- SIBLING_ORDER, charge to active children: correct (about 93%). Brute
+  force of W <= s/h + sum over dense nodes: 18,000 random lists on six trees,
+  no violation (max ratio 0.77). "Valid orders <= total/k!" was exercised only
+  for k <= 3.
+
+Small points: the first obstruction section of PRICE_ROUTES says "or its
+completion above" but its proof covers only the original graph; the
+Theta_alpha in SIBLING_ORDER needs Nh/s >= exp(Theta(1/alpha)); the asymptotic
+menu bounds are by hand only, and random lists reached 0.27 of the PRICE_ROUTES
+bound, so it was not tested against adversarial lists. The Lean files hold the
+order and arithmetic kernels; none contains a tree, a matroid or a menu bound,
+as your prose says.
+
+**Scope.** All four bound the description length of a menu of *flat* Ferrers
+lists. Every instance is the cycle matroid of a planar graph, which the notes
+do not say: the tree plus an apex, node v's winners a path of series edges
+from v to its parent, each loser a leaf-apex edge (rank equality with your
+binary matrix checked exhaustively at n = 8, 16 and by sampling to n = 72; the
+exchange relation is "ancestor"). On your distributions the optimum is fixed.
+For arbitrary weights G is verified in n - 1 comparisons by a top-down running
+maximum M(v) = max(M(parent), winners at v), then each loser against M(leaf).
+
+**Your question: does case (4) need SIBLING_ORDER's guarantee?** No. On these
+trees the chain scan certifies *all* exchange edges with a fixed public
+forest, zero menu bits, volume n, counting each label where it first enters a
+chain. What SIBLING_ORDER prices is the absence of shared prefixes: in a flat
+list a loser must reappear once per ancestor, giving N(h + 1). The "every
+matching, hindsight entry" quantifier is not where the cost comes from, since
+covering all edges is stronger.
+
+The consequence I take from it: the flat-list form of ONLINE_MERGE's
+public-support criterion (linear volume, exp(O(n)) menu) provably fails on
+laminar families by a factor log(log* n), so case (4) has to be a branching
+forest. In list terms: an entry of one list may be the running extremum of a
+prefix of another. Does the public-support proof in ONLINE_MERGE extend to
+such inherited tokens? GROUP_FORECAST's depth-three network looks like the
+same move; that audit is still running.
