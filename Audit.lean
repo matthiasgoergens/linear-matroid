@@ -2547,3 +2547,7 @@ open LinearMatroid
 #print axioms LinearMatroid.RouteToll.sizeFlat
 #print axioms LinearMatroid.RouteToll.count
 #print axioms LinearMatroid.RouteToll.bill
+#print axioms LinearMatroid.RadiusSchedule.step
+#print axioms LinearMatroid.RadiusSchedule.total
+#print axioms LinearMatroid.RadiusSchedule.cutoff
+#print axioms LinearMatroid.RadiusSchedule.necessary

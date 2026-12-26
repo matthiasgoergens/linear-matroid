@@ -1,5 +1,9 @@
 # Stopping before exponential growth gets expensive
 
+[Optimising the schedule](RADIUS_SCHEDULE.md) gives matching upper
+and lower estimates for the stopped recurrence and widens the graph
+growth condition for expected linear comparisons.
+
 Let H = 1 + log* n. For a family of job-slot graphs with n slots,
 full assignments and O(n) incidences, we can find the exact minimum
 cost slot basis using

@@ -1,5 +1,9 @@
 # From a comparison graph at each accuracy to exact optimisation
 
+[Optimising the schedule](RADIUS_SCHEDULE.md) gives matching upper
+and lower estimates for the stopped recurrence and widens the graph
+growth condition for expected linear comparisons.
+
 [Stopping early](ROUTE_TOLL.md) gives n · 2^O(√log₂(2H)) expected
 comparisons for sparse matching and linkage networks, H = 1 + log* n.
 This permits exponential growth and unbounded degrees.
