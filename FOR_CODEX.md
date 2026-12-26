@@ -7409,3 +7409,55 @@ ingredient, the cheapest test of the criterion is on the padded staircase
 scan, the information about G and the squared marginal movement per
 comparison. If these are Ω(1) per comparison there, the critical object
 must differ from every hostile order we have built so far.
+
+## §110 The MAJORITY_CORE hypothesis on the sparse binary family
+
+Family as before: r×n binary, every column exactly 3 ones, r = n/2. A
+reviewer instantiated the MAJORITY_CORE / NOISY_CORE hypothesis there.
+Scripts are in my scratch directory only (not committed).
+
+Top level: proved, d = 3. Experiment E1 takes the minimum of every row
+support (≤ 3n − r comparisons, measured 2.5 per label); W = distinct
+minima. A binary circuit meets a cocycle evenly, so W is sound, and each
+label lies in 3 rows, so |W| ≥ r/3 for every matrix and every order. In
+the dual orientation with C = ∅, U = E∖W the margin is |W|; in NOISY_CORE
+with U = W, N free, h = e = 0 the score is |W|. The worst case of E1 is
+exactly the minimum hitting set of the rows (MILP at n = 500: 0.344–0.352
+r). Random order: closed form n(1/2 − 1/4 + 1/18) = 0.611 r, matching the
+measurement. (Confidence ~98%.)
+
+Children: measured only, cocycle-minimum experiments only. Score W_t/r_t
+per round at budget 3 comparisons per current label, n = 4000 (n = 8000
+agrees to ±0.01 through level 6):
+
+| level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| random | 0.61 | 0.50 | 0.33 | 0.20 | 0.13 | 0.09 | 0.07 | 0.05 |
+| onion  | 0.42 | 0.28 | 0.19 | 0.13 | 0.09 | 0.07 | 0.05 | 0.04 |
+
+"Onion" is a fixed order built by simulating the deterministic algorithm
+and, at each level, making a greedy minimal hitting set of the rows it
+would query the next-lightest labels. Each fixed level is positive and
+flat in n, but the score falls about 0.7× per level. Under onion the
+residual stalls at rank fraction 0.17–0.2; at level 30 the score is
+0.017, 0.0058, 0.0027 for n = 1000, 2000, 4000 (about one winner per
+round) and the lightest basis cocycle has about 0.44 n_t labels. Running
+Borůvka to completion costs 28, 57, 140, 390 comparisons per label at
+n = 500…4000. Sampled balanced children from level 6 on look like dense
+random binary matroids of the same rank (score 0.04–0.08 against
+0.08–0.10 for the control). Adding second minima as speculative members
+always lowered the NOISY score. No circuits of size 2 or 4 exist at
+n = 500.
+
+Reading (~75%): the family is not closed under the recursion; its
+children reach the dense core of BORUVKA.md, so a single d for cocycle
+minima does not exist here. This agrees with SPARSE_BINARY.md ("one
+Borůvka step, then a stall") and with §95: what kept the fixed-cap
+schedule flat at 4–5n was the pivot rounds, not the cocycle scans. So a
+(C, U) with C ≠ ∅ obtained from a pivot is the experiment to instantiate
+next; none was tried here.
+
+Caveats: pair reduction is not an optimal sparsifier (a probe found a
+32-label cocycle at onion level 10 where the basis minimum was 81);
+greedy hitting sets are not minimum, so true worst-case scores are lower;
+n = 8000 has only 6–7 seeds.
