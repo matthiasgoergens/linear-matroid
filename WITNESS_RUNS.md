@@ -1,5 +1,10 @@
 # Changing the reference basis after every decision
 
+[Sharing a cover across a tree](SWITCH_COVER.md) charges repeated
+violations once per constant-sign run. A single ordinary cover
+suffices for an arbitrary sequence of feasible unordered swaps
+retired immediately after each batch.
+
 We can abandon the fixed basis that caused the [sorting obstruction](PIVOT_COST.md).
 The price of this freedom is that a label hiding failed comparisons
 can sometimes cause more than one mistake. There is a precise bound

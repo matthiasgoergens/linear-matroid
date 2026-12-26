@@ -1,5 +1,10 @@
 # Matching winners to losers by rectangular ranks
 
+[Stable pivot batches](STABLE_PIVOTS.md) are exactly the ideals of
+a dependency order. Two projections test them without pairing up
+the endpoints. A two-step update also packs local and remaining
+error intervals together into the old profile.
+
 [Thinning the rank profile](PROFILE_THINNING.md) couples every
 release to one matching of errors. Merging m colour
 projections removes at least a 1/m fraction of every prefix deficit

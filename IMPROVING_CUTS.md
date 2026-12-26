@@ -1,5 +1,10 @@
 # Splitting at a reference basis using only improving exchanges
 
+[Sharing a cover across a tree](SWITCH_COVER.md) charges repeated
+violations once per constant-sign run. A single ordinary cover
+suffices for an arbitrary sequence of feasible unordered swaps
+retired immediately after each batch.
+
 [Two extremal releases](EXCHANGE_BOUNDARY.md) give certified decisions
 through every larger block, with at most the crossing matching number
 of undecided labels.

@@ -1,5 +1,10 @@
 # A limit on collecting winners from small row projections
 
+[Sparse binary layers](PROJECTION_LAYERS.md) limit the union of
+small projections even when the release limit grows linearly
+with n for each fixed degree parameter. The obstruction holds
+in both polarities at a fixed reference.
+
 Can the [second-choice trick](SECOND_CHOICE.md) get polynomial
 dependence on the number d of cheaper exchanges by taking larger
 groups of rows? Here is a limit for a specific strategy. It applies

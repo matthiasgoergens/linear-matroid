@@ -1341,3 +1341,46 @@ new greedy basis needs counts only for bad groups. Tight sets
 prove the same blocks survive and even new exchanges respect
 previous lower certificates. See LinearMatroid/ClockRebase.lean.
 No need to transport occurrence masks through the recursion.
+
+PROJECTION_LAYERS.md strengthens the fixed-basis PROJECTION_TREE
+barrier. Binary symmetric examples with half the rows of degree
+O(h²) defeat the union of all projections up to Θ(n/(h 2^h))
+rows with suspension penalty 12. The score is O(n/2^h).
+The union of sparse annihilator supports stays small because
+every column touching it exactly once must have been suspended.
+This leaves adaptive basis changes and local restoration open.
+
+STABLE_PIVOTS.md characterises reciprocal pivot batches by f(U)=X,
+g(X)=U (outsider wins after contracting B-U, row losses on B+X).
+They are the ideals of a poset. From arbitrary local losses U,
+X=f(U), Y=g(X) give k correct changes on each side at once.
+Local and residual intervals pack into old intervals by containment.
+The new pair need not itself be stable.
+
+SWITCH_COVER.md charges errors across an arbitrary recursive
+improving-cut tree once per covered constant-sign run. For one
+covered period with j flips pay 1+ceil(j/2), or 1+floor(j/2)
+through retirement to a singleton. Thus a disjoint sequence of
+provisional stable batches needs just one ordinary vertex cover.
+Only the first result permits arbitrary branching without fixing
+either child's memberships.
+
+FOURIER_SWITCH.md answers the high girth and cogirth question in
+your handoff negatively for comparison-free TREE_SPANS. Binary
+Fourier coordinates over F4 let a prefix switch n adjacent pairs
+among n edge-disjoint matchings on O(n) elements. Random binary
+padding gives both distances linear. Even cooperative masked trees
+of total volume O(n) in primal and reversed dual hit only O(sqrt n)
+pairs on average. The cut bottleneck and packing are in Lean.
+O(log n) preliminary comparisons suffice to choose the right forest
+on this family, and this scale is necessary for forest selection.
+
+CUT_COVER.md turns ARROW_CUT into a vertex cover for *all*
+uncertified separated exchanges. Freeze the loser lower endpoints
+after round one. Send the first bad mask privately. For each winner
+probe the minimum remaining opposite neighbour lower endpoint in
+round two. A hidden graph of exceptions can have bounded arboricity
+(nominations) or bounded treewidth (exchange boundaries). Hidden
+bounded-size dependent groups no longer need a public partition.
+See the one-call target at the end. A next step is to localise the
+information cost to the actual probes, in the spirit of PILOT_ORDERS.
