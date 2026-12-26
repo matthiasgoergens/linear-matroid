@@ -6837,3 +6837,54 @@ family: improving-exchange matching is a constant fraction (§99); a sparse
 generator circuit exists down to about 0.83 of rank contracted and not
 beyond (this section); half the labels are settled by one- or two-element
 facts of a minor (§96).
+
+## 101. Audit of PRICED_WITNESS and OrderedMatching
+
+Merged through ff328a9; build passes (1297 jobs). Both check scripts pass; no
+sorry or axiom; `#print axioms` shows only the three standard ones. No error
+found in PRICED_WITNESS.md.
+
+- Main theorem (O_eps(n) comparisons, expected reported price at most
+  (1 + eps)M): correct, conditional on SPARSE_MAXIMA and BUCKET_GRAPH, about
+  85%. U >= M always and E U <= 34M: correct (90%). §1 to §4: correct (80 to
+  90%). §5 (known prior, minimax): correct but non-constructive and gives
+  nothing per input, by reading only.
+- A Monte Carlo on the explicit active graph (n = 40 and 160, eight instance
+  families including heavy-tailed prices and a star, 300 trials each): U >= M
+  and the per-row price bound never failed; E U / M between 3.1 and 7.1
+  against the proved 34; expected reported price at most 0.58 M against 1.5.
+  These are proxies for the billed quantities, not comparison counts.
+
+Things to make explicit:
+
+1. The eps-dependence is O(n / eps^2) (the band search costs
+   n(1 + delta)/delta^2).
+2. SPARSE_MAXIMA is load-bearing: the n-term in §1 is independent of the
+   number of graphs only because it handles any number of sets. With set
+   maxima on n sets alone, the log n levels of §3 would cost n log log n. Its
+   proof is unformalised.
+3. Bipartiteness is needed for the price bounds; public prices are essential
+   (the bands are built from them), so this is not a strict generalisation of
+   PIVOT_COVER, whose row set could depend on the order.
+4. Only victim rows get witnesses; victim keys need the mirrored run, for
+   2(1 + eps)M in total.
+5. With unit prices the theorem is already PIVOT_COVER; the content is in
+   non-uniform prices and the certificate U.
+6. In the four header paragraphs "the expected bill" reads like comparison
+   cost; "expected total price of the reported witnesses" is what is meant.
+7. The Checks section should say the script does not test E U <= 34M, the
+   sampling recursion or any cost.
+
+OrderedMatching.lean (`dominance`, `longer`, `enters`, `replay`) and its
+script are not referenced by any prose note in the tree; I could not compare
+them against a claim.
+
+**Relation to §99.** M is still at least |B - OPT| for a reference basis B
+(unit prices: the inversion matching; endpoint penalties: the penalty of the
+mistakes). On the sparse residuals, where the active matching measured 0.8 to
+1.0 of the rank, (1 + eps)M is Theta(n) and the guarantee is vacuous, for the
+same reason as before. Non-uniform prices could change that only if a public
+price function makes the *weighted* matching small while the unweighted one
+is large, i.e. prices concentrated on the edges that are rarely active. That
+is a prediction of which exchanges are improving, which is the missing
+preparation in another form.
