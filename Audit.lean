@@ -2502,3 +2502,9 @@ open LinearMatroid
 #print axioms LinearMatroid.OrderedMatching.longer
 #print axioms LinearMatroid.OrderedMatching.enters
 #print axioms LinearMatroid.OrderedMatching.replay
+#print axioms LinearMatroid.UniformBlocker.before
+#print axioms LinearMatroid.UniformBlocker.overwrite
+#print axioms LinearMatroid.UniformBlocker.later
+#print axioms LinearMatroid.UniformBlocker.overlap
+#print axioms LinearMatroid.UniformBlocker.spacing
+#print axioms LinearMatroid.UniformBlocker.disjoint

@@ -475,3 +475,4 @@ import LinearMatroid.MaskCover
 import LinearMatroid.AxisCover
 import LinearMatroid.PricedWitness
 import LinearMatroid.OrderedMatching
+import LinearMatroid.UniformBlocker
