@@ -52,6 +52,25 @@ the selected correction agree with M. Successive differences give
 exactly the greedy winners. In fact this holds simultaneously for
 every order giving the same H.
 
+## The finest independent choices
+
+The components are canonical in the following precise sense. Suppose
+F and G are matroid ranks such that at every set their two values are
+the two values of M and R, in either order. Then **F must choose the
+same side throughout each gap component**, and G chooses the other.
+So no finer partition permits arbitrary independent on/off choices.
+This says nothing about allowing intermediate ranks or requiring
+only one of the two complementary choices to be legal.
+
+Indeed suppose A ⊆ B are gaps, F takes the lower rank at A and G
+the lower rank at B. As long as r_R(A) < r_R(B), add an element of
+B increasing R rank. The new set still has a gap by unit increments
+of M. F cannot switch to R since that would raise F by at least two.
+Thus G continues taking R ranks. On reaching R rank r_R(B) we have
+a subset of B with G rank strictly above that of B, impossible.
+Exchange the names F and G for the reverse case. Lean checks this
+argument as `finest`, including existence of the augmenting element.
+
 ## Equivalent description on bases
 
 Assume equal total rank r. Call an R basis bad if it is dependent in

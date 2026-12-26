@@ -161,3 +161,75 @@ theorem oneCall {β : Type} {F : ι → β → Prop} {best ans : β} {i : ι}
   exact fail (e.symm ▸ ok)
 
 end LinearMatroid.GapComponents
+
+namespace LinearMatroid.GapComponents
+open Classical LocalOrder
+variable {α : Type} {M R F G : Rank α} {A B : Mask α}
+
+private theorem augment (R : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (s : Sub A B) (lt : R.r A < R.r B) : ∃ x, B x ∧ R.r A < R.r (add x A) := by
+  apply Classical.byContradiction
+  intro no
+  have z (t : List α) : tally (LocalOrder.pick R A B) t = 0 := by
+    induction t with
+    | nil => rfl
+    | cons x t ih =>
+      have lost : ¬ LocalOrder.pick R A B x t :=
+        fun w => no ⟨x,w.1,Rank.smaller (fun _ => Or.inl) w.2⟩
+      simp [tally,lost,ih]
+  have e : pool A B xs = B := by
+    funext x
+    simp only [pool,seen,full,true_and]
+    exact propext ⟨fun h => h.elim (s x) id, Or.inr⟩
+  have t := total R A B xs
+  rw [e,z] at t
+  omega
+
+/-- It is impossible to choose opposite ends of a comparable pair
+differently if both complementary rank choices are legal. -/
+private theorem incompatible (xs : List α) (full : ∀ x, x ∈ xs)
+    (choices : ∀ S, (F.r S = M.r S ∧ G.r S = R.r S) ∨
+      (G.r S = M.r S ∧ F.r S = R.r S))
+    (s : Sub A B) (a : gap M R A) (b : gap M R B)
+    (l : F.r A = M.r A ∧ G.r A = R.r A)
+    (u : G.r B = M.r B) : False := by
+  suffices claim : ∀ d : Nat, ∀ S, Sub S B → M.r S < R.r S →
+      F.r S = M.r S → G.r S = R.r S → R.r B ≤ R.r S + d → False by
+    exact claim (R.r B) A s a l.1 l.2 (by omega)
+  unfold gap at b
+  intro d
+  induction d with
+  | zero =>
+    intro S h _ _ g k
+    have := HiddenHierarchy.mono G xs full h
+    omega
+  | succ d ih =>
+    intro S h strict f g k
+    have := HiddenHierarchy.mono G xs full h
+    obtain ⟨x,hx,inc⟩ := augment R xs full h (by omega)
+    have := M.step x S
+    have := F.step x S
+    rcases choices (add x S) with good | bad
+    · exact ih (add x S) (fun z hz => hz.elim (fun e => e.symm ▸ hx) (h z))
+        (by omega) good.1 good.2 (by omega)
+    · omega
+
+theorem finest (xs : List α) (full : ∀ x, x ∈ xs)
+    (choices : ∀ S, (F.r S = M.r S ∧ G.r S = R.r S) ∨
+      (G.r S = M.r S ∧ F.r S = R.r S))
+    (s : Sub A B) (a : gap M R A) (b : gap M R B) :
+    F.r A = M.r A ↔ F.r B = M.r B := by
+  constructor
+  · intro l
+    rcases choices B with w | w
+    · exact w.1
+    rcases choices A with v | v
+    · exact False.elim (incompatible xs full choices s a b v w.1)
+    · unfold gap at a
+      omega
+  · intro u
+    rcases choices A with v | v
+    · exact v.1
+    exact False.elim (incompatible (F := G) (G := F) xs full
+      (fun S => (choices S).symm) s a b v u)
+end LinearMatroid.GapComponents
