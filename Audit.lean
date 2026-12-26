@@ -2734,3 +2734,6 @@ open LinearMatroid
 #print axioms LinearMatroid.AdjacentBudget.bound
 #print axioms LinearMatroid.AdjacentBudget.obstruction
 #print axioms LinearMatroid.TriangularTest.bound
+#print axioms LinearMatroid.MixedTests.triangular
+#print axioms LinearMatroid.MixedTests.chains
+#print axioms LinearMatroid.MixedTests.cover

@@ -521,3 +521,4 @@ import LinearMatroid.IntervalFactor
 import LinearMatroid.DotLayers
 import LinearMatroid.AdjacentBudget
 import LinearMatroid.TriangularTest
+import LinearMatroid.MixedTests

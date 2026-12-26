@@ -1,5 +1,9 @@
 # Charging broken pairs to ranks on a line
 
+[Changing the common basis](MIXED_TESTS.md) reduces a logarithmic
+test-cover lower bound to three tests on a binary family. A general
+pivot criterion gives linear matching loss under a path condition.
+
 [Testing two minors at the same basis](TRIANGULAR_TEST.md) gives linear
 matching loss in the pair case at bounded average backwards degree.
 Two such tests handle a binary family needing arbitrarily many

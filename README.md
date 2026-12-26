@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Changing the common basis](MIXED_TESTS.md) reduces a logarithmic
+test-cover lower bound to three tests on a binary family. A general
+pivot criterion gives linear matching loss under a path condition.
+
 [Testing two minors at the same basis](TRIANGULAR_TEST.md) gives linear
 matching loss in the pair case at bounded average backwards degree.
 Two such tests handle a binary family needing arbitrarily many

@@ -1,5 +1,9 @@
 # Compare both minors at the same basis
 
+[Changing the common basis](MIXED_TESTS.md) reduces a logarithmic
+test-cover lower bound to three tests on a binary family. A general
+pivot criterion gives linear matching loss under a path condition.
+
 In the [disjoint-pair problem](PAIR_BUDGET.md), put aside t ≤ k labels
 from each side as before. We obtain **loss at most (c+1)k** if a
 certain graph on the bad pairs is c-colourable. It suffices to colour
