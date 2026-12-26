@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
+comparisons for fixed accuracy. A reference basis whose improving
+exchanges have maximum matching size bounded away from full rank
+by a constant fraction now suffices for a majority step.
+
 [Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
 when no contraction works in either direction. For ordered buckets
 the best margin equals the minimum overlap of two possible optima.

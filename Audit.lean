@@ -2571,3 +2571,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PairOverlap.Six.examples
 #print axioms LinearMatroid.PairOverlap.Six.fair
 #print axioms LinearMatroid.PairOverlap.overlap
+#print axioms LinearMatroid.PivotDescent.up
+#print axioms LinearMatroid.PivotDescent.down
+#print axioms LinearMatroid.PivotDescent.edge
+#print axioms LinearMatroid.PivotDescent.step
+#print axioms LinearMatroid.PivotDescent.telescope
+#print axioms LinearMatroid.PivotDescent.ratio
+#print axioms LinearMatroid.PivotDescent.margin

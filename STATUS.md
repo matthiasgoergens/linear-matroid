@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
+comparisons for fixed accuracy. A reference basis whose improving
+exchanges have maximum matching size bounded away from full rank
+by a constant fraction now suffices for a majority step.
+
 [Balanced uncertainty](PAIR_OVERLAP.md) separates the two parameters
 on general transcripts. Any two answers share at least n/12 labels,
 yet four possible answers give every label a win exactly twice.

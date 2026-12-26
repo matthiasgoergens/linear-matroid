@@ -1,5 +1,10 @@
 # Find a contraction whose possible winners have a majority
 
+[Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
+comparisons for fixed accuracy. A reference basis whose improving
+exchanges have maximum matching size bounded away from full rank
+by a constant fraction now suffices for a majority step.
+
 [Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
 when no contraction works in either direction. For ordered buckets
 the best margin equals the minimum overlap of two possible optima.
