@@ -3016,3 +3016,8 @@ open LinearMatroid
 #print axioms LinearMatroid.UnionRoutes.combine
 #print axioms LinearMatroid.UnionRoutes.allEdits
 #print axioms LinearMatroid.UnionRoutes.projected
+#print axioms LinearMatroid.SlotLayers.countJobs
+#print axioms LinearMatroid.SlotLayers.countSlots
+#print axioms LinearMatroid.SlotLayers.noOverhang
+#print axioms LinearMatroid.SlotLayers.hall
+#print axioms LinearMatroid.SlotLayers.stopping

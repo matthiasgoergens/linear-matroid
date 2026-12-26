@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Peeling outer windows](SLOT_LAYERS.md) gives deterministic linear
+total work for priced unit slots at bounded strict containment depth,
+including a full assignment. Short windows can nest more deeply.
+
 [Unions with large, overlapping operands](UNION_ROUTES.md) admit
 expected linear comparisons for arbitrary mixtures of paving, dual
 paving and bounded-size matroids with linear total incidence. The

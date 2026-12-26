@@ -1,5 +1,9 @@
 # Persistent prices for interval releases
 
+[Peeling outer windows](SLOT_LAYERS.md) gives deterministic linear
+total work for priced unit slots at bounded strict containment depth,
+including a full assignment. Short windows can nest more deeply.
+
 [Changing resolution](RESOLUTION.md) charges interactions by rank
 loss at each scale. It gives expected linear comparisons under a
 summability condition on arbitrary matroid partitions, or on job
