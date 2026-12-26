@@ -2999,3 +2999,8 @@ open LinearMatroid
 #print axioms LinearMatroid.SlotCache.reset
 #print axioms LinearMatroid.SlotCache.bill
 #print axioms LinearMatroid.SlotCache.total
+#print axioms LinearMatroid.RouteTimes.closed
+#print axioms LinearMatroid.RouteTimes.smallest
+#print axioms LinearMatroid.RouteTimes.entry
+#print axioms LinearMatroid.RouteTimes.localOrder
+#print axioms LinearMatroid.RouteTimes.decode
