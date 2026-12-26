@@ -267,3 +267,7 @@ local bound is also a written proof.
 Run `python3 check_shift_height.py` for small simultaneous contexts,
 exhaustive sign trees with random implication rules and interleaved
 legality checks.
+
+[Advice before choosing rules](SHIFT_ADVICE.md) extends both
+obstructions to arbitrary sublinear preliminary information, with
+a quantitative tradeoff for local rules and ordered reports.

@@ -1570,3 +1570,11 @@ coordinate matching can keep their orientations while the remaining
 matching is exposed as independent adjacent pairs. Rules confined to
 directed stars even force sorting cost for computing a certificate.
 Adaptive preparation remains available.
+
+## How much preparation?
+
+[SHIFT_ADVICE](SHIFT_ADVICE.md) rules out sublinear preparation
+before local closures or ordered prefix reports as a general linear
+method, even with arbitrary advice. A full linear preparation
+remains worth trying. The lower bound uses two information accounts
+to handle cross-copy leakage and adaptive hidden-bit tests.

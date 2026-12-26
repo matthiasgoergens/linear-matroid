@@ -172,3 +172,7 @@ also work.
 [Local closure rules](SHIFT_HEIGHT.md#even-computing-a-certificate-costs-sorting-in-the-local-model)
 give a version of the sorting lower bound for arbitrary implications
 within each directed star.
+
+[Independent switches](SHIFT_ADVICE.md) give a lower bound of
+Ω(n log(n/(a+1))) additional comparisons after a bits of advice,
+even allowing local closure certificates in the same batch.

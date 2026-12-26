@@ -2451,3 +2451,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ShiftHeight.pair
 #print axioms LinearMatroid.ShiftHeight.bill
 #print axioms LinearMatroid.ShiftHeight.interleave
+#print axioms LinearMatroid.ShiftAdvice.replayMany
+#print axioms LinearMatroid.ShiftAdvice.common
+#print axioms LinearMatroid.ShiftAdvice.biased
+#print axioms LinearMatroid.ShiftAdvice.biasBudget
+#print axioms LinearMatroid.ShiftAdvice.globalBound
+#print axioms LinearMatroid.ShiftAdvice.localBound
