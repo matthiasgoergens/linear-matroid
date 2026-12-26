@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Paying for exact calls](PAID_DENSITY.md) lowers the critical rank
+fraction bound to 3/4 plus any fixed positive constant. At the
+endpoint a random dual restriction has nearly fair winner marginals.
+
 [Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
 hard sequence if linear optimisation fails. Even an auxiliary problem
 whose winners almost all lift cannot gain a linear rank excess.

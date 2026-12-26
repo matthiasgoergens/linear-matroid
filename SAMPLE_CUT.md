@@ -1,5 +1,9 @@
 # The two sides of Karger filtering measure a random cut
 
+[Paying for exact calls](PAID_DENSITY.md) lowers the critical rank
+fraction bound to 3/4 plus any fixed positive constant. At the
+endpoint a random dual restriction has nearly fair winner marginals.
+
 Fix a matroid M of rank R on n labels in any fixed strict order. We
 minimise. Include each label independently in S with probability p > 0.
 Write Lₓ for the set strictly cheaper than x. A test against a set A

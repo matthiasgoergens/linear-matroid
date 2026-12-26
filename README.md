@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Paying for exact calls](PAID_DENSITY.md) lowers the critical rank
+fraction bound to 3/4 plus any fixed positive constant. At the
+endpoint a random dual restriction has nearly fair winner marginals.
+
 [Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
 hard sequence if linear optimisation fails. Even an auxiliary problem
 whose winners almost all lift cannot gain a linear rank excess.

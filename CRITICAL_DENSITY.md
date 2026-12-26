@@ -1,5 +1,9 @@
 # A critical rank fraction for partial prediction
 
+[Paying for exact calls](PAID_DENSITY.md) lowers the critical rank
+fraction bound to 3/4 plus any fixed positive constant. At the
+endpoint a random dual restriction has nearly fair winner marginals.
+
 Suppose the general expected linear comparison conjecture fails.
 Then there is **one number θ in [1/2,23/24]** and a sequence of
 matroids with priors on strict orders, n tending to infinity, having

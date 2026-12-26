@@ -2601,3 +2601,12 @@ open LinearMatroid
 #print axioms LinearMatroid.CriticalDensity.threshold
 #print axioms LinearMatroid.CriticalDensity.square
 #print axioms LinearMatroid.CriticalDensity.plateau
+#print axioms LinearMatroid.PaidDensity.clip
+#print axioms LinearMatroid.PaidDensity.shrink
+#print axioms LinearMatroid.PaidDensity.sample
+#print axioms LinearMatroid.PaidDensity.deficit
+#print axioms LinearMatroid.PaidDensity.transport
+#print axioms LinearMatroid.PaidDensity.tilt
+#print axioms LinearMatroid.PaidDensity.feedback
+#print axioms LinearMatroid.PaidDensity.covariance
+#print axioms LinearMatroid.PaidDensity.balance

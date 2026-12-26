@@ -492,3 +492,4 @@ import LinearMatroid.PairOverlap
 import LinearMatroid.PivotDescent
 import LinearMatroid.NoisyCore
 import LinearMatroid.CriticalDensity
+import LinearMatroid.PaidDensity
