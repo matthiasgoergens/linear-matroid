@@ -587,3 +587,5 @@ import LinearMatroid.PivotWindows
 import LinearMatroid.QuotientPaths
 import LinearMatroid.SlotPair
 import LinearMatroid.GapComponents
+import LinearMatroid.IdealGap
+import LinearMatroid.IdealTickets

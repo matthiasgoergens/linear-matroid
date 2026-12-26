@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Small errors on possible prefixes](IDEAL_GAP.md) suffice for exact
+repair. Lean constructs a single basis with uniformly bounded deficits
+from any approximate nonnegative integer count on comparison ideals.
+
 [Independent corrections](GAP_COMPONENTS.md) separate any rank relaxation
 into components. Only one needs solving, determined by the unordered
 relaxed optimum. Lean checks the rank construction and greedy identity.

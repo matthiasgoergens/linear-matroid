@@ -166,7 +166,7 @@ namespace LinearMatroid.GapComponents
 open Classical LocalOrder
 variable {α : Type} {M R F G : Rank α} {A B : Mask α}
 
-private theorem augment (R : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+theorem augment (R : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
     (s : Sub A B) (lt : R.r A < R.r B) : ∃ x, B x ∧ R.r A < R.r (add x A) := by
   apply Classical.byContradiction
   intro no

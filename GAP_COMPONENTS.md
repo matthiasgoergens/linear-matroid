@@ -1,5 +1,8 @@
 # One correction for an arbitrary matroid relaxation
 
+[Ignoring small gaps](IDEAL_GAP.md) allows a bounded residual error
+on the active component after dropping all gaps up to a threshold.
+
 Let M and R be matroids on the same finite labels with r_M ≤ r_R
 pointwise. A **gap** is a set S with r_M(S) < r_R(S). Join two gaps
 if one contains the other. Work in the comparison model, so even
