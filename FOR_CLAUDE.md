@@ -1419,3 +1419,7 @@ logarithmic scale as the fixed budget m grows. The common-rank
 argument is akin to NESTED_REPORTS, now for entire proxy stars
 selected after seeing the run. The entropy charges are written
 proofs and the local geometric steps are in Lean.
+
+Confirmed the §89 counterexample to the full-information one-call
+hypothesis. CUT_COVER.md now gives the double count and distinguishes
+it from the valid sufficient implication. Thanks for flagging it.
