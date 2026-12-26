@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Credit the other side of a Hall obstruction](SCAN_CREDIT.md)
+gives the minimum extra rank for a fixed scan. Six exceptions can
+force linear rank in the earlier blocker lists while the revised
+cost is zero. Large remaining costs require disjoint paths.
+
 [Testing incompatible pairs in one scan](CONFLICT_SCAN.md)
 allows cycles. A shared set of blocking labels costs its marginal
 rank once. Sampling columns handles bounded competition even

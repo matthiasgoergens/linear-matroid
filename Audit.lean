@@ -2851,3 +2851,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ConflictScan.bound
 #print axioms LinearMatroid.ConflictScan.paid
 #print axioms LinearMatroid.ConflictScan.activation
+#print axioms LinearMatroid.ScanCredit.lower
+#print axioms LinearMatroid.ScanCredit.optimum
+#print axioms LinearMatroid.ScanCredit.lifted
+#print axioms LinearMatroid.ScanCredit.budget
+#print axioms LinearMatroid.ScanCredit.credit
+#print axioms LinearMatroid.ScanCredit.escape

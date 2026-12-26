@@ -1,5 +1,10 @@
 # Test many incompatible pairs in one scan
 
+[Credit the other side of a Hall obstruction](SCAN_CREDIT.md)
+gives the minimum extra rank for a fixed scan. Six exceptions can
+force linear rank in the earlier blocker lists while the revised
+cost is zero. Large remaining costs require disjoint paths.
+
 The [route test](DOT_REACH.md) sends matching errors along directed
 paths. Here we can allow cycles. For a proposed obstruction to a
 matching, each label we want to charge gets two short instructions.

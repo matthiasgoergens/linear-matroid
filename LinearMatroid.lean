@@ -546,3 +546,4 @@ import LinearMatroid.TwoHop
 import LinearMatroid.DotWindow
 import LinearMatroid.DotReach
 import LinearMatroid.ConflictScan
+import LinearMatroid.ScanCredit
