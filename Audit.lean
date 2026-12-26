@@ -2780,3 +2780,11 @@ open LinearMatroid
 #print axioms LinearMatroid.UnionObstruction.mono
 #print axioms LinearMatroid.UnionObstruction.transfer
 #print axioms LinearMatroid.UnionObstruction.gap
+#print axioms LinearMatroid.LocalTransport.swap
+#print axioms LinearMatroid.LocalTransport.direction
+#print axioms LinearMatroid.LocalTransport.transpose
+#print axioms LinearMatroid.LocalTransport.rowSum
+#print axioms LinearMatroid.LocalTransport.endpoints
+#print axioms LinearMatroid.SixProxies.detect
+#print axioms LinearMatroid.SixProxies.single
+#print axioms LinearMatroid.SixProxies.line
