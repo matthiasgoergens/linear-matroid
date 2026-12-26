@@ -2981,3 +2981,7 @@ open LinearMatroid
 #print axioms LinearMatroid.InterfaceCorners.endpoints
 #print axioms LinearMatroid.InterfaceCorners.certify
 #print axioms LinearMatroid.InterfaceCorners.segment
+#print axioms LinearMatroid.DelayPacks.reverseStep
+#print axioms LinearMatroid.DelayPacks.triangle
+#print axioms LinearMatroid.DelayPacks.replay
+#print axioms LinearMatroid.DelayPacks.reject
