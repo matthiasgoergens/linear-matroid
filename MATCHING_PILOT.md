@@ -1,5 +1,9 @@
 # Finding a small set of exceptions to a matroid split
 
+If only the exceptions are needed, [random greedy covers](PIVOT_COVER.md)
+give expected size at most 2k in expected linear comparisons for all k.
+The matching below gives a pointwise size guarantee.
+
 [Stable transversal leaves](STABLE_MATCHING.md) improve the logarithmic
 factor below to a double logarithm.
 

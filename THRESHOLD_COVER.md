@@ -1,5 +1,9 @@
 # Sampling a graph of possible comparisons
 
+[Random greedy covers](PIVOT_COVER.md) give the p = 1 bounds for
+row subsets in expected linear comparisons without a transversal
+solve. The edge-specific witness guarantee below is stronger.
+
 Suppose we can specify many potentially useful comparisons. On the
 actual input some point the right way. Can we use many of them while
 limiting the influence of any small collection of misleading labels?

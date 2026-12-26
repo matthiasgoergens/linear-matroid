@@ -2457,3 +2457,11 @@ open LinearMatroid
 #print axioms LinearMatroid.ShiftAdvice.biasBudget
 #print axioms LinearMatroid.ShiftAdvice.globalBound
 #print axioms LinearMatroid.ShiftAdvice.localBound
+#print axioms LinearMatroid.PivotCover.batch
+#print axioms LinearMatroid.PivotCover.split
+#print axioms LinearMatroid.PivotCover.independent
+#print axioms LinearMatroid.PivotCover.earlier
+#print axioms LinearMatroid.PivotCover.equalHits
+#print axioms LinearMatroid.PivotCover.half
+#print axioms LinearMatroid.PivotCover.unique
+#print axioms LinearMatroid.PivotCover.removed

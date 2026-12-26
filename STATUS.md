@@ -1,5 +1,11 @@
 # Research status, 26 December 2026
 
+[Random greedy covers](PIVOT_COVER.md) find a set meeting every
+improving crossing exchange in expected linear comparisons. If the
+largest disjoint family has size k, the expected cover size is at
+most 2k. The row guarantee removes the sampled transversal solve
+from threshold prediction.
+
 [Random release tails](RELEASE_TAIL.md) bound the probability that
 one random contraction misses a whole set of winners. Short release
 witnesses give predictions from noisy prefixes in the real order

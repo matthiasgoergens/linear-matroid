@@ -1,5 +1,8 @@
 # Using a solver with an unreliable order promise
 
+[Random greedy covers](PIVOT_COVER.md) remove the transversal solve
+and improve the sufficient expected deletion tolerance to n/48.
+
 **Update.** [Ordered buckets](BUCKET_ADVICE.md) allow exp(O(n))
 proposals and arbitrary exceptional labels for that family of promises.
 
