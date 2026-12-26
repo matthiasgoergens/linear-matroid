@@ -523,3 +523,4 @@ import LinearMatroid.MaskBoundary
 import LinearMatroid.FilterCoupling
 import LinearMatroid.PairKernel
 import LinearMatroid.RankTail
+import LinearMatroid.JointPrice

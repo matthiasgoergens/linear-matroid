@@ -2721,3 +2721,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RankTail.growth
 #print axioms LinearMatroid.RankTail.killed
 #print axioms LinearMatroid.RankTail.chunk
+#print axioms LinearMatroid.JointPrice.sound
+#print axioms LinearMatroid.JointPrice.dual
+#print axioms LinearMatroid.JointPrice.pentagon
+#print axioms LinearMatroid.JointPrice.amplification
+#print axioms LinearMatroid.JointPrice.threshold
