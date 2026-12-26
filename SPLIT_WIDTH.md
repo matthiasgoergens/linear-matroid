@@ -1,5 +1,10 @@
 # Keeping one bit across a cut of an arbitrary matroid
 
+[Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
+gives deterministic linear comparisons for arbitrary matroids within
+bounded rank error of a bounded-interface submodular table tree.
+The two optimal bases may be disjoint.
+
 [A fixed staircase captures the general comparison problem](STAIRCASE_RATE.md).
 Additive rank error d reduces exact optimisation to the comparison
 rate on d labels, independently of tree height. Even a slowly growing

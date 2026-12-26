@@ -1,5 +1,10 @@
 # A fixed staircase is enough to capture the general comparison problem
 
+[Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
+gives deterministic linear comparisons for arbitrary matroids within
+bounded rank error of a bounded-interface submodular table tree.
+The two optimal bases may be disjoint.
+
 [Binary staircase approximation](LINE_STAIRCASE.md) requires
 rank error of order at least √n. At this scale even triangular
 matrices with every transversal a basis capture arbitrary binary
