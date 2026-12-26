@@ -175,3 +175,13 @@ preserves this bound by the first-crossing argument. Cuts inside a
 gadget have a shore of size at most three. The optional incomparable
 padding attaches by a parallel join. Thus all these examples take
 linear comparisons, including the one with a single exchange component.
+
+## Formal scope
+
+[IdealBlocks.lean](LinearMatroid/IdealBlocks.lean) proves the bit
+sandwich for nested cheaper sets, the survivor bound for the two
+context solves, and preservation of the defect given greedy witnesses
+for full ideals (the minor is extended by loops). It also proves
+width monotonicity given the path factorisation and composition laws.
+The construction of those witnesses and paths, segmentation, layout
+schedule and overall algorithmic bound are written arguments here.
