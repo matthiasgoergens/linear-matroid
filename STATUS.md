@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Testing entire rows in disjoint windows](ROW_WINDOW.md) gives
+linear matching loss for a bounded number of passes, with arbitrary
+row sizes and a separate penalty for misplaced labels.
+
 [Recomputing the optima](REFIT.md) after deleting k labels leaves
 at most 4k reversed-exchange components crossing the old partitions
 across both graphs combined. This gives linear matching loss when

@@ -2762,3 +2762,10 @@ open LinearMatroid
 #print axioms LinearMatroid.Refit.scan
 #print axioms LinearMatroid.Refit.average
 #print axioms LinearMatroid.Refit.crossing
+#print axioms LinearMatroid.RowWindow.replace
+#print axioms LinearMatroid.RowWindow.window
+#print axioms LinearMatroid.RowWindow.charge
+#print axioms LinearMatroid.RowWindow.total
+#print axioms LinearMatroid.RowWindow.excess
+#print axioms LinearMatroid.RowWindow.transfer
+#print axioms LinearMatroid.RowWindow.noisy

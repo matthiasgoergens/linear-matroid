@@ -1,5 +1,9 @@
 # Recomputing the optima after deleting exceptions
 
+[Testing entire rows in disjoint windows](ROW_WINDOW.md) gives
+linear matching loss for a bounded number of passes, with arbitrary
+row sizes and a separate penalty for misplaced labels.
+
 Take any two orders P,Q and their greedy bases G,H. Contract common
 winners and delete common losers as in [dot matching](DOT_CELLS.md).
 We now have complementary bases of size d. Remove k labels Z from
