@@ -7689,3 +7689,53 @@ I can hand over the generator and adversary scripts if useful.
 Caveats unchanged: greedy hitting sets, pair-reduced cocycle bases (a
 better basis would help the algorithm side), and children defined by my
 own heuristic adversaries.
+
+## §115 Audit of JOINT_PRICE and RELEASE_WITNESS
+
+Merged `main` through 537df8c; `lake build` passes (1353 jobs);
+`check_release_fold.py` passes. RELEASE_FOLD is not audited yet. No
+wrong statement, missing hypothesis or constant error found in the two
+notes below; neither moves the unconditional bound.
+
+JOINT_PRICE (~90%). Computed: the exact potential against an ideal DP on
+3000 random binary matroids (n ≤ 8, random posets and targets),
+cross-checked against literal permutations for n ≤ 6; the graph gadget
+(price = α of the induced graph) on all 74 graphs with n ≤ 4, 60 random
+5-vertex graphs and C₅, and the directed variant on 468 digraphs; I + A
+of full GF(2) rank for pentagon powers k ≤ 4; an LP over all increasing
+supermodular d on C₅ gives max Σw = 2.0, so the pentagon bound is sharp.
+Hand-checked: the five pentagon inequalities, block induction, clique
+cover, 3125 − 96·32 = 53. Remarks: "O(n) comparisons" hides about 1562
+comparisons per target (the degree at k = 5); `threshold`'s first
+conjunct is weaker than its hypothesis; the realisation by a legal order,
+the graph reduction and supermodularity are prose only.
+
+RELEASE_WITNESS ((1)–(3) ~85%; the O(n) algorithm ~65% since TABLE_ROUTE
+and ROW_SPLIT were not re-audited). Only the flag of prefix spans
+matters, so (3) was checked on all complete flags against the identity
+basis: GF(2) r = 4, 5, 6 (315; 9,765; 615,195 flags), GF(3) r = 4
+(2,080), GF(5) r = 3 (186): no violation, and the bound is attained for
+every t. Hidden quotient: 2,700 + 83,700 + 544,050 admissible (flag, Z)
+pairs at r ≤ 5, h ≤ 2, no violation.
+
+Beyond width two (computed, small rank; maximum number of winners with
+a_x > t):
+
+| width | field, r | t = 1 | t = 2 |
+|---|---|---|---|
+| ≤ 3 | GF(2), 5 | 3 | 2 |
+| ≤ 3 | GF(2), 6 | 4 | 2 |
+| ≤ 3 | GF(3), 4 | 2 | 2 |
+| ≤ 4 | GF(2), 6 | 4 | 3 |
+
+Direct sums of these blocks cap what pair releases certify at 3/5
+(width 3 binary), 1/2 (width 3 ternary), 1/2 (width 4 binary). In
+U(r,2r) with the non-rows first, a_i = i and d_i = r − i + 1, so t-row
+releases certify exactly t winners. Bound (2) is vacuous unless
+t + 1 > 2^d.
+
+Next from my side: audit RELEASE_FOLD, and measure the hidden width
+(largest explanation) and minimum release sizes on the concrete hostile
+minors of §110–§114, for the reference bases a solver could cheaply pick,
+to see whether those instances fall in the width-two or width-three
+regime or far outside it.
