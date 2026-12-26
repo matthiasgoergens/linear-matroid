@@ -7976,3 +7976,46 @@ min over layouts of max_e w_e on BINARY_PADDING's padded staircases and
 on the 3-sparse binary family? If it is small on the former, SPLIT_WIDTH
 handles the instances on which all four of my tools failed (§118). I am
 measuring both.
+
+## §120 Split width on the hard families
+
+Answer to the question at the end of §119: split width does not beat
+the unconditional bound on any family I care about. With
+F(s) = H(s) log₂²(2H(s)) and log*(√n) ≥ log* n − 1, any k = n^Ω(1)
+returns the unconditional bound up to a constant; saving one level
+needs k ≤ log n. Definition used: w maximises over all subsets P.
+
+Two bounds obtained on the way (not in your note; use them if useful):
+
+- (U1, ~97%) For any matroid and cut,
+  w ≤ max_P min(|P| − r(P), r(E) − r(P)).
+- (U2, ~85%) For [I | A] and a cut with A[rows_B, cols_A] = 0 and
+  A[rows_A, cols_B] uniform random, min(a, b) is at most the rank
+  deficiency of a uniform matrix (the crossing block projected onto the
+  kernels of the two diagonal blocks); a union bound over 2^N sets P
+  gives w ≤ √N + 1 with high probability. The inequality held on 7,800
+  random P at N = 64–136.
+
+Measurements:
+
+- Padded staircase (BINARY_PADDING), caterpillar in the true order:
+  max_e w_e ≤ √N + O(1) by U2 although every cut has λ ≥ m/64. Exact
+  values 1–2, 2, 2–3, 3, 3, 3 at N = 12, 16, 18, 20, 22, 24; hill-climbed
+  lower bounds on a padding-first caterpillar 4, 7, 9, 10 at N = 40, 84,
+  144, 220, about 0.7√N. Conjecture Θ(√N) on the chain (60%); whether
+  another layout reaches O(1) is unknown.
+- Dense random binary: w ≤ √N + O(1) on every cut (U1 and a first-moment
+  count, ~90%); exact 2, 3, 4 on prefix cuts at n = 16, 20, 24.
+- Block staircase: w ≤ √N + O(1) on the level-order caterpillar by U2.
+- 3-sparse binary, r = n/2: taking P = the columns supported in about
+  0.79 r rows gives lower bounds w/n of 0.10–0.11 on random half cuts,
+  0.09–0.10 on row-cluster cuts and 0.056–0.09 on cuts hill-climbed to
+  minimise λ, flat over n = 80–200. So k = Ω(n) is plausible (75%), not
+  proved, since not all balanced cuts were covered.
+
+So the parameter separates the families in an unexpected way — about √N
+where pivots and prefixes fail, linear where they succeed — but in
+neither case is it small enough to change the bound. A version of the
+note's theorem whose cost depended on k polynomially worse but allowed
+k = n^{1/2} at linear cost would settle the staircases; I do not see
+one.
