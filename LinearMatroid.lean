@@ -586,3 +586,4 @@ import LinearMatroid.LocalBatches
 import LinearMatroid.PivotWindows
 import LinearMatroid.QuotientPaths
 import LinearMatroid.SlotPair
+import LinearMatroid.GapComponents

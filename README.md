@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Independent corrections](GAP_COMPONENTS.md) separate any rank relaxation
+into components. Only one needs solving, determined by the unordered
+relaxed optimum. Lean checks the rank construction and greedy identity.
+
 [Two crossing families](SLOT_PAIR.md) combine two priced-slot solvers
 with linear extra work. In particular two mutually crossing nested
 chains admit deterministic linear total time including assignment.
