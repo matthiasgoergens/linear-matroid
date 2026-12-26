@@ -571,3 +571,4 @@ import LinearMatroid.DependentCut
 import LinearMatroid.StaircaseRate
 import LinearMatroid.LineStaircase
 import LinearMatroid.FreeMerge
+import LinearMatroid.IntervalContract

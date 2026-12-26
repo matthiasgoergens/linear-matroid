@@ -191,6 +191,10 @@ path from the new job to the added slot. Thus d = 1.
 
 ## Why the recursion stays inside the class
 
+[Batch contraction](INTERVAL_CONTRACT.md) gives an explicit sweep
+for contracting any set of slots in O(n log(n+1)) total time and
+linear space without a rank table.
+
 In the dual, a set S of slots is independent when all jobs can be
 assigned outside S. By Hall this is equivalent to
 

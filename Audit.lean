@@ -2970,3 +2970,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FreeMerge.transferRank
 #print axioms LinearMatroid.FreeMerge.formula
 #print axioms LinearMatroid.FreeMerge.stable
+#print axioms LinearMatroid.IntervalContract.extend
+#print axioms LinearMatroid.IntervalContract.stop
+#print axioms LinearMatroid.IntervalContract.emit
+#print axioms LinearMatroid.IntervalContract.residual
