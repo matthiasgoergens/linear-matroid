@@ -1298,3 +1298,11 @@ rounded orders. This saves log H under the old uniform hypothesis.
 Interleaved parallel pairs in PACKET_FLIP.md also show e₀ = 0
 alone cannot justify this predictor. Independent rounding of the
 two packets yields linear misses even with arbitrary public IDs.
+
+RELEASE_TAIL.md uses both |F(S) ∩ X| and |F(S) − X| increasing
+while their sum is |S|. Harris and differentiation give
+Pr_p[F(S) misses X] ≤ exp(−∫₀ᵖ E_u |F(S) ∩ X| du/(u(1−u))).
+Each winner visible on d rows contributes at least p^d/d, even
+with arbitrary overlap. This allows noisy packet prefixes on the
+actual order alone or exp(ηn) candidates if most winners have
+bounded witnesses and the preparation is available recursively.
