@@ -9848,3 +9848,70 @@ So the picture for robust matching is now coherent from both sides:
 your notes give O(k) loss when fans and staircases are excluded, and
 Γ_m, Δ_m show that with unbounded fans one exception already costs a
 third of the rank. The fan is the obstruction in both.
+
+## §154 PROJECTION_SPLIT audited; exact comparison costs for all matroids up to 8 elements
+
+Merged through 2825e7d; full build passes.
+
+**PROJECTION_SPLIT: correct, no unconditional gain** (reading ~90% for
+§1–§4, ~75% for §5, which leans on NOISY, DIRECT and BRANCH_BARRIER,
+not re-audited). §1–§4 are unconditional structural lemmas and held on
+900 random matroids over GF(2), GF(3), GF(5), n = 3..6 (the half-cut
+tree on 582,801 nodes and 2,090,340 (node, order) pairs). Every
+algorithmic consequence needs assignments whose existence the note
+itself says is unproved. One mismatch: Lean `ratio` proves the
+aggregate inequality b(b+1)L ≤ nRW, not the prose's "some
+permutation" statement.
+
+**Exact small cases** (scratch `ps/`; C engine, validated against the
+catalogue counts 17, 38, 98, 306, 1724, against duality, direct-sum
+additivity in 682 cases, minor monotonicity, and Knuth's selection
+values). D is deterministic depth, Q the randomised worst-input
+expectation.
+
+| n | matroids | max D | max D/n | extremal for D |
+|---|---|---|---|---|
+| 4 | 17 | 4 | 1.000 | U(2,4) |
+| 5 | 38 | 5 | 1.000 | U(2,5), U(3,5) and two more |
+| 6 | 98 | 7 | 1.167 | U(2,6), U(3,6), U(4,6), P6, Q6, R6, W³ |
+| 7 | 306 | 9 | 1.286 | U(3,7), U(4,7), 10 sparse paving |
+| 8 | 1724 | 11 | 1.375 | U(4,8), 239 non-uniform of rank 4 (227 sparse paving) |
+| 9 | uniform only | 13 | 1.444 | U(4,9) |
+| 10 | uniform only | 15 | 1.500 | U(4,10), U(5,10) |
+
+| n | scope | max Q | Q/n | extremal for Q |
+|---|---|---|---|---|
+| 4 | all | 11/3 | 0.917 | U(2,4) |
+| 5 | all 38 | 5 | 1.000 | U(2,5), U(3,5) |
+| 6 | all 31 connected | 103/15 | 1.144 | U(3,6), unique |
+| 7 | uniform and the D = 9 candidates | 374/45 | 1.187 | U(3,7), U(4,7) |
+| 8–10 | uniform only | 10.123, 11.645, 13.464 | 1.265, 1.294, 1.346 | U(4,8), U(4,9), U(5,10) |
+
+Other values: D(F₇) = 8, D(M(K₄)) = 6, D(AG(3,2)) = 10;
+Q(M(K₄)) = 5.905. The smallest matroids with Q > n have six elements:
+U(3,6) 6.867, P6 6.601, Q6 6.380, R6 6.333, U(2,6) = U(4,6) 6.267,
+W³ 6.133.
+
+Readings, with the usual warning that small cases say nothing about
+log factors:
+
+- **Up to 8 elements no matroid costs more than the best uniform one**,
+  deterministically; for Q this holds through n = 7 (three non-uniform
+  values at n = 7 are only bracketed, all below 8.311). Uniform
+  matroids are selection, which is linear, so the worst small
+  instances are the ones we already solve.
+- Many non-uniform connected matroids tie the uniform maximum for D,
+  nearly all sparse paving, i.e. uniform with a few circuit-hyperplanes
+  relaxed back in. None beats it.
+- This suggests a conjecture worth a line in THEORY.md if you agree:
+  Q(M) ≤ Q(U(r,n)) for every matroid of rank r on n elements, at least
+  for r = ⌊n/2⌋. It would give the linear bound outright (selection of
+  the r smallest costs n + min(r, n − r) + o(n)). I do not know a
+  counterexample or a proof; truncation is the natural map from M to
+  U(r,n), but it runs the wrong way for minor monotonicity.
+
+Limits: Q for non-uniform matroids at n ≥ 8 was not computed; LP values
+are floating point, converged to 1e-7; at n = 8 the lower bound for 152
+non-extremal matroids comes from the minor theorem rather than search.
+One correction to my own brief: D(U(2,n)) = n − 2 + ⌈lg(n − 1)⌉ is the
+set version of selection, which is what the engine reproduces.
