@@ -1,5 +1,8 @@
 # Which exchanges does a tree of bits add?
 
+[Choosing a layout can cost sorting](PORT_SORTING.md) for small actual
+error, even for a binary matroid with a public optimum on the input law.
+
 Give a matroid M a tree layout, with labels at vertices. Draw one arrow
 b → y at a basis B whenever b belongs to B, y does not, and replacing
 b by y gives another basis. Route each arrow along the unique tree path

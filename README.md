@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Approximate layouts can require sorting](PORT_SORTING.md) even when
+the true basis is fixed. This rules out a single high-accuracy one-bit
+tree prediction after sublinear preliminary fixings on arbitrary matroids.
+
 [Routing exchanges through tree edges](PORT_CLOSURE.md) characterises
 exactly when a linear-comparison tree relaxation preserves the optimum.
 
