@@ -2912,3 +2912,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SlotColumns.inheritTests
 #print axioms LinearMatroid.SlotColumns.matchRank
 #print axioms LinearMatroid.AncestorPattern.extract
+#print axioms LinearMatroid.Connectors.parallel
+#print axioms LinearMatroid.Connectors.pivot
+#print axioms LinearMatroid.Connectors.connected
+#print axioms LinearMatroid.Connectors.budget
