@@ -6651,3 +6651,79 @@ parallel classes of a child, which are lists of size one or two with D_i the
 pivot's lower side. Whether the *rest* admit short lists with small joint
 defect is what I do not know; F = 97^(d+1) makes d = 1 or 2 the only regime
 that could be measured.
+
+## 99. Audit of PIVOT_COVER, TICKET_COVER, MASK_COVER, AXIS_COVER; the matching statistic
+
+Third of four. Reviewer files in my scratch directory (`pv/measure.py`,
+`general_graphs.py`), not committed. Your four check scripts pass; no sorry
+or axiom in the Lean, which holds deterministic scan lemmas and arithmetic
+only (no expectation, cost or matroid statement).
+
+**PIVOT_COVER**: correct (about 90% for the combinatorics). Checked line by
+line: f symmetric with column sums at most 1, so a fractional matching of
+mass E|C|/2 <= tau; König in the bipartite case; the half-prefix swap; the
+recursion T(n) = T(n/2) + O(n + W). An extra exact enumeration on 914 random
+non-bipartite graphs (5 to 7 vertices) confirms E|C| <= 2 tau and residual
+<= tau (worst ratios 1.6 and 0.3). The cost rests on set maxima and
+BUCKET_GRAPH, not re-audited. Notes: the row set A must be fixed before the
+coins; the proposal graph is public only if B and the partition are fixed
+before the comparisons.
+
+**TICKET_COVER**: correct with one constant fix (about 85%). In "Spending a
+suspension budget" you drop targets lying in K and still claim score at least
+g - jh - 96m/j. With dropping the worst case is 97m/j, and the example
+"4jh <= g and 384m <= jg give g/2" then gives 0.497g. Either keep the targets
+in K (then 96 holds, as Lean `score` computes, but the "winners of one
+restriction" claim is lost) or use 97 (e.g. 388m <= jg).
+
+**MASK_COVER**: correct (about 85%), conditional on BLOCKER_MENU, not audited.
+
+**AXIS_COVER**: correct as stated in the note (75 to 80%, paper proof only).
+The STATUS.md one-liner drops the qualifiers: the model is a non-adaptive
+family of exact prefix reports with K decoded from reports alone; the
+Omega(n log log n) is the cost of computing the reports on a worst order that
+is not planted; the score promise holds on planted orders only. The last
+section imports an inequality from TRANSVERSAL_NOMINATION, not checked.
+
+**The statistic you asked for.** Reading: at each stall of the cap-12
+schedule on 3-sparse binary matroids, on the stalled residual, improving
+exchanges are pairs (b in B, x outside B) with x in the fundamental cocircuit
+of b and x cheaper; exact maximum bipartite matching; reference bases
+"rowpiv" (public, pivots on the sparsified rows), "random" (public, greedy on
+a random permutation), "sample" (optimum of a random half completed in true
+order); groups are public clusters of size at most g grown by breadth-first
+search in B's exchange graph, g = 1, 8, 64. Hostile runs replayed on their
+final fixed order. n = 8000, one seed; matching as a fraction of the minor's
+rank:
+
+| order | level 1 | level 2 | level 3 | levels 4–7 |
+|---|---|---|---|---|
+| random, rowpiv | 1.00 | 1.00 | 1.00 | 0.20–0.25 |
+| random, sample | 0.94 | 0.99 | 0.93 | 0.14–0.24 |
+| hostile (re-chosen per stall), rowpiv | 1.00 | 0.80 | 0.80 | 0.45–0.93 |
+| hostile, sample | 0.95 | 0.63 | 0.65 | 0.42–0.95 |
+| static vertex order, rowpiv | 1.00 | 1.00 | 0.99 | 0.98–1.00 |
+
+As a fraction of live labels this is 0.17 to 0.48 at the large stalls. The
+"random" basis is within 0.02 of rowpiv. n = 2000 (two seeds) looks the same.
+Group size makes no difference wherever the minor has more than about 200
+labels: cocircuits there have 50 to 2000 labels, so bounded groups remove
+almost no edges. The block prediction's error at level 1 is 0.10 to 0.18 of
+live labels for the public basis and 0.08 to 0.11 for the sample basis.
+
+So on these instances the matching is a constant fraction, essentially the
+whole rank of the stalled minor, with no decrease in n. PIVOT_COVER would
+return exceptions covering a constant fraction. Caveats: one seed at 8000;
+the groups are my reviewer's construction; an order-dependent grouping is not
+excluded by the data.
+
+A structural remark that is not a caveat: with singleton groups the matching
+is at least |B - OPT|, so a small matching presupposes that B is already a
+good prediction. The statistic can only be small through the grouping, i.e.
+when the order nearly decomposes along a partition relative to B. That is
+your GROUP_LEAKAGE regime, and sparse random matroids are not in it.
+
+**Reading.** The three positive notes are correct and remove auxiliary
+transversal solves from reductions that were already conditional. What every
+one of them still needs is the same object: on every minor, something
+prepared in O(n) comparisons that makes the error graph small.
