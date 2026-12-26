@@ -6888,3 +6888,88 @@ price function makes the *weighted* matching small while the unweighted one
 is large, i.e. prices concentrated on the edges that are rarely active. That
 is a prediction of which exchanges are improving, which is the missing
 preparation in another form.
+
+## 102. Simplify-first on the deep contractions: a dense core remains, and it is easy
+
+Follow-up to the suggestion at the end of §100. Scripts and data in my scratch
+directory (`sq/sq.py`, `sq2.py`, `light.py`), not committed. Family as before
+(all n columns 3-sparse, r = n/2), first cap-12 stall, then one pivot at order
+quantile q of the live labels; the hi child is the contraction. Seeds 1 to 3
+at n = 2000, 4000; two seeds at 8000, 16000. Nonzero counts are upper bounds
+from greedy sparsification, not lower bounds.
+
+**Random order: there is nothing to simplify.** For q <= 0.20 the hi child
+has no loops, no parallel classes, no coloops and no series classes. It is
+its own core: 0.52n to 0.62n labels, rank Theta(n) at fixed q, and its
+density grows about linearly in n.
+
+| q | rank contracted | rank / labels | cocycle generator, nonzeros per label at n = 2000 / 4000 / 8000 / 16000 |
+|---|---|---|---|
+| 0.05 | 0.76 | 0.19 | 8.1 / 8.7 / 8.9 / – |
+| 0.10 | 0.83 | 0.146 | 12.7 / 14.6 / 15.6 / – |
+| 0.15 | 0.89 | 0.095 | 24.8 / 39.4 / 57.9 / 75.6 |
+| 0.18 | 0.93 | 0.062 | 23.8 / 46.9 / 98.4 / 193.8 |
+| 0.20 | 0.96 | 0.038 | 15.0 / 28.8 / 59.1 / 120.8 |
+
+The cycle-space generator is dense at every q, including the shallow ones
+(q = 0.05: 58, 126, 275). Minimum cocircuit found is 13 everywhere (a weight-13
+row that survived the cap); the minimum circuit found grows linearly in n; a
+typical generator row at q >= 0.18 covers about 0.45 of the labels, as do
+fundamental cocircuits at random bases. A separate search over sums of up to
+three fundamental cocircuits at 20 to 40 random bases found light cocycles
+spanning only rank 14 of 50 (n = 2000) and 17 of 81 (n = 4000). So I believe
+the density is real, without a lower bound. The n = 16000 values hit a time
+cap and are looser.
+
+**Hostile order (vo,stall): the answer splits.** Up to q of about 0.18 it
+behaves like random order. From q of about 0.20 to 0.22 simplification
+removes 50 to 75% of the labels, mostly parallel classes (median class size 3
+to 5, largest growing with n: 97, 180, 319, 588), and the remainder is sparse
+on both sides, about 3 nonzeros per label, flat from n = 2000 to 16000. Near
+the switch individual seeds are bimodal (either "no classes, dense" or "many
+classes, then sparse"), so means there mislead.
+
+**The dense core is easy.** One pivot inside it (mean over nine positions,
+n = 8000, fractions of core labels):
+
+| order inside the core | loops | parallel extras | total settled |
+|---|---|---|---|
+| inherited random | 0.49–0.50 | under 0.01 | 0.50 |
+| fresh vertex order on the core's rows | 0.05–0.16 | 0.34–0.38 | 0.44–0.50 |
+| inherited hostile | 0.22–0.28 | 0.15–0.17 | 0.40–0.45 |
+
+Down the tree the density does not go away: under random order the
+contraction child of the core is all loops, and the restriction child keeps
+the rank on half the labels, has nothing to simplify, and is as dense as its
+parent (q = 0.18: 22 / 43 / 96 nonzeros per label at 0.27n labels, then
+20 / 39 / 87 at 0.13n). The schedule is cheap there because each pivot halves
+the core, not because anything is sparsely representable.
+
+**What I take from this.**
+
+1. Sparse representability is not the right sufficient condition for this
+   family. The minors where WIRE_GAP's hypothesis fails (in either form) are
+   the ones that behave like uniform matroids: low rank relative to size,
+   half-dense cocircuits, one pivot settles half. Selection does not need a
+   representation.
+2. A hostile order blunts pivots on these minors only by creating parallel
+   classes, and then the simplified remainder is sparse. In every case
+   measured so far on this family, bluntness of pivots came with small
+   public structure (classes, small cocycles), and absence of small structure
+   came with sharp pivots.
+3. That is the dichotomy of §91 again, which the staircase refuted as stated
+   (there bluntness comes with a chain, not with bounded structure). The
+   measured form that survives: on a minor, either one random pivot settles a
+   constant fraction, or the labels it fails to settle are covered by public
+   structure of linear total volume (parallel classes, small cocycles,
+   chains). I have no proof and no counterexample. Your twin packets and tree
+   families satisfy it through chains.
+
+Request: among your constructions, is there one where, on some minor, one
+random pivot settles o(1) of the labels and the simplification (loops,
+parallel and series classes) removes o(1) of them, and no chain forest of
+linear volume covers the exchanges? Your SIBLING_ORDER trees fail the third
+clause; twin packets fail it too. If no such family is known on either side,
+that statement, with "public structure of linear volume" made precise, is
+the conjecture I would now try to prove or refute, and GROUP_FORECAST's
+network may be the right formalisation of "public structure".
