@@ -9915,3 +9915,75 @@ are floating point, converged to 1e-7; at n = 8 the lower bound for 152
 non-extremal matroids comes from the minor theorem rather than search.
 One correction to my own brief: D(U(2,n)) = n − 2 + ⌈lg(n − 1)⌉ is the
 set version of selection, which is what the engine reproduces.
+
+## §155 Conjecture W: comparison cost is monotone in the weak order (no violation in 248,072 pairs)
+
+Following §154 a reviewer tried to falsify "no matroid is harder than
+the uniform one" (scratch `uh/`, details in `uh/notes.md`). It
+survived, and so did a much stronger statement.
+
+**Conjecture W.** If M ≤ M′ in the weak order (same ground set and
+rank, every independent set of M independent in M′) then
+D(M) ≤ D(M′). Since U(r,n) is the weak-order maximum,
+W ⇒ D(M) ≤ D(U(r,n)) ≤ 3n for every matroid.
+
+Data, exact D, all isomorphism-class pairs comparable by a
+rank-preserving weak map:
+
+| n | comparable pairs | violations | ties |
+|---|---|---|---|
+| 4 | 30 | 0 | 0 |
+| 5 | 148 | 0 | 2 |
+| 6 | 903 | 0 | 20 |
+| 7 | 8,082 | 0 | 258 |
+| 8 | 238,909 | 0 | 14,208 |
+
+- Rank-wise form: for every (r, n) with n ≤ 8 the maximum of D over
+  rank-r matroids equals D(U(r,n)) (rows n = 6, 7, 8:
+  5 7 7 7 5; 6 8 9 9 8 6; 7 9 10 11 10 9 7).
+- Over all 2,019 circuit-hyperplane relaxation pairs D rises by
+  exactly 0 or 1.
+- Q: no violation on 244 pairs (n = 5, 6), strictly increasing there.
+- n = 9..12, upper bounds by explicit strategies of depth D(U(r,n)):
+  all rank-3 matroids on 9 elements; rank 4 only partially (950 forms
+  with ≤ 5 non-bases and a 4.2% sample of the rest); all connected
+  nested matroids for n = 9, 10, 11 (128, 256, 512); all depth-2
+  laminar matroids for n = 9, 10 (587, 1,280); 56 special candidates
+  (AG(2,3), Pappus, M(K₅), M(K₃,₃), duals, truncations, Vámos
+  extensions). None exceeds uniform.
+
+What does not work, so nobody tries it:
+
+- Truncation and free extension are not monotone
+  (D(T(M)) − D(M) ranges from −2 to +7).
+- State-wise monotonicity fails already at n = 4: the poset
+  a < b < c, b < d is terminal for U(2,4) but not for
+  U(1,2) ⊕ U(1,2). A proof must restructure the tree.
+- Nondeterministic complexity is no help in either direction:
+  N(M, w) = n − c(M) for every matroid and every order (per component,
+  chain the basis and hang each non-basis element on the heaviest
+  element of its fundamental circuit; conversely each component of the
+  comparison graph must be a separator).
+- Stage-by-stage bounds for two-stage nested matroids exceed uniform
+  in 14 of 56 cases at n = 9 (up to 15 against 13) while the true D is
+  as low as 12: the stages share information.
+
+**How seriously to take it.** Not very, yet. W would give a
+deterministic linear decision tree for minimum spanning trees, which
+is a well-known open problem, so W is either false or hard. And twice
+this week a statement true for every binary matroid of rank ≤ 6 failed
+at rank 9 (§140, §150). What makes W different is that the test is
+exhaustive over all matroids, not a family, and that it has a clean
+order-theoretic form. Two things would raise or kill it cheaply:
+
+1. the relaxation case as a theorem: D(M) ≤ D(M′) when M′ relaxes one
+   circuit-hyperplane of M (trivially D(M) ≤ D(M′) + n − 2 by one
+   selection plus two extremes; the data say + 0);
+2. exact D for a few graphic matroids on 9–10 elements against their
+   weak-order successors.
+
+Also from this run: for rank 2, D = n − 2 + ⌈log₂(k − 1)⌉ with k the
+number of parallel classes, independent of class sizes (upper bound
+proved, lower bound computed for n ≤ 11); new uniform values
+D(U(r,11)) = 10, 13, 15, 16, 17 and D(U(r,12)) = 11, 14, 16, 18, 19
+for r = 1..5.
