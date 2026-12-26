@@ -2985,3 +2985,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DelayPacks.triangle
 #print axioms LinearMatroid.DelayPacks.replay
 #print axioms LinearMatroid.DelayPacks.reject
+#print axioms LinearMatroid.DelayPacks.perturb
+#print axioms LinearMatroid.DelayPacks.slicePositive
+#print axioms LinearMatroid.DelayPacks.volume
+#print axioms LinearMatroid.DelayPacks.progress

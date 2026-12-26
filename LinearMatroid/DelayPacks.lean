@@ -78,3 +78,33 @@ theorem reject (M : Rank α) (E before : Rel α) (live : Mask α)
   exact Nat.not_lt_of_ge (span y hy) (Rank.smaller (fun x e => ok x y e hy) win)
 
 end LinearMatroid.DelayPacks
+
+namespace LinearMatroid.DelayPacks
+
+/-- On a paired slice, rank relative to the preceding prefix is m on
+either side and on the union. Only two oscillation inequalities are
+needed to force connectivity in the comparison matroid. -/
+theorem perturb (base m j0 jA jB jAB d : Nat)
+    (left : base + m + j0 ≤ base + jA + d)
+    (right : base + m + jAB ≤ base + m + jB + d) :
+    j0 + jAB + m ≤ jA + jB + 2*d := by omega
+
+theorem slicePositive (base m j0 jA jB jAB d : Nat)
+    (left : base + m + j0 ≤ base + jA + d)
+    (right : base + m + jAB ≤ base + m + jB + d)
+    (long : 2*d < m) : j0 + jAB < jA + jB := by
+  have := perturb base m j0 jA jB jAB d left right
+  omega
+
+/-- Multiply the pack recurrence by the current capacity. -/
+theorem volume (before after blocks q : Nat)
+    (pairs : 2*after ≤ before+blocks) :
+    (q*2)*after ≤ q*before + q*blocks := by
+  rw [Nat.mul_assoc, ← Nat.mul_add]
+  exact Nat.mul_le_mul_left q pairs
+
+theorem progress (n r lost retained : Nat) (oriented : 2*r ≤ n)
+    (account : n ≤ r + lost + retained) (bound : 4*lost ≤ n) :
+    4*(n-retained) ≤ 3*n := by omega
+
+end LinearMatroid.DelayPacks

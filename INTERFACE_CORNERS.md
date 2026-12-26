@@ -1,5 +1,10 @@
 # Certifying winners using a nearby matroid's exchange graph
 
+[Delaying packs and replaying exchanges](DELAY_PACKS.md) gives
+deterministic O(n log₂(k+2)) comparisons when each layout edge
+separates at most k pairs of any ordered paired minor. This includes
+bounded split width and allows unbounded ordinary connectivity.
+
 Suppose we can solve J and its ranks approximate those of the target
 M. The two cheapest bases can be disjoint even with pointwise error
 one. Nevertheless we can use **who could replace whom in J** to

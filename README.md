@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Delaying packs and replaying exchanges](DELAY_PACKS.md) gives
+deterministic O(n log₂(k+2)) comparisons when each layout edge
+separates at most k pairs of any ordered paired minor. This includes
+bounded split width and allows unbounded ordinary connectivity.
+
 [Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
 gives deterministic linear comparisons for arbitrary matroids within
 bounded rank error of a bounded-interface submodular table tree.

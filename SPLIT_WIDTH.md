@@ -1,5 +1,10 @@
 # Keeping one bit across a cut of an arbitrary matroid
 
+[Delaying packs and replaying exchanges](DELAY_PACKS.md) gives
+deterministic O(n log₂(k+2)) comparisons when each layout edge
+separates at most k pairs of any ordered paired minor. This includes
+bounded split width and allows unbounded ordinary connectivity.
+
 [Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
 gives deterministic linear comparisons for arbitrary matroids within
 bounded rank error of a bounded-interface submodular table tree.
