@@ -290,3 +290,58 @@ price comparisons immediately. The written bound here improves on
 that comparison benchmark. The cited total-time bounds do not
 establish how many price comparisons are necessary. We claim neither
 a total-time improvement nor literature priority.
+
+## A deterministic sweep in total time
+
+[slot_sweep.py](slot_sweep.py) computes the exact occupied set in
+O(n + m log(m+1)) total time and O(n) space for m feasible jobs on n
+slots, using only the endpoints and the slot prices. This separate
+algorithm bypasses both the approximate queue and recursive repair.
+It does not attain their smaller general comparison bound.
+
+Use half-open windows and process jobs by nondecreasing deadline
+(bucket sort). Let F be the occupied slots for the jobs so far. Keep
+
+    D(t) = |{x in F : x ≥ t}| − |{old jobs with release ≥ t}|.
+
+This is nonnegative by feasibility and D(0)=0. For a new window
+[l,r), let z be the last zero of D at or before l. **The eligible
+extensions are exactly the unused slots in [z,r).**
+
+Indeed an added slot x must be below r because all deadlines are
+at most r. By the interval Hall test above only intervals containing
+the new window can become deficient. Their right endpoints can be
+trimmed to r without changing any counts. Thus for every t ≤ l
+we need D(t) + [x ≥ t] ≥ 1. This is precisely x ≥ z. By preservation
+of greedy winners, choosing the cheapest eligible extension maintains
+the optimum. Update D by adding [t ≤ x] − [t ≤ l], a unit signed
+change on one interval. No job assignment needs to be maintained.
+If an assignment is wanted at the end, give each job in deadline
+order its earliest available chosen slot in its window. Swapping
+with that slot's current owner preserves feasibility.
+
+Only test t at window endpoints and zero. Between cuts no job starts,
+so the value at the next cut is at most the value at any intervening
+position. Equivalently each Hall test can tighten its left endpoint to
+the first release it contains. Group slots between consecutive cuts
+and heapify each group. Use a segment tree over groups with a lazy
+range add and subtree minimum for D, and separately the cheapest
+remaining slot. Search right first for a zero in the allowed prefix,
+pruning positive subtrees. The prefix has logarithmically many
+canonical nodes and only one successful descent. All tree operations
+therefore take O(log(m+1)) per job. Each heap pop takes at most
+O(log(n+1)), absorbed since m log(n/m) = O(n). The optional assignment
+can use a second tree with counts of remaining chosen slots per group
+and lists in position order. Empty input needs only a scan.
+
+For a **linear total time** version the remaining obstacles are concrete.
+Even with a constant-time approximate queue, we still need the last
+zero queries and signed updates. Zeros can disappear and return.
+On windows [0,2), [1,2) choosing slot 1 then 0 changes D(1) from
+zero to one and back. A delete-only predecessor structure would lose
+that boundary. Moreover the exact repair route would need efficient
+minor construction and filtering. The direct exact sweep avoids those
+two requirements if its price and boundary operations can be batched.
+
+Run `python3 -B check_range_release.py` to cross-check the sweep against
+the deletion oracle as well as testing the approximate queue.
