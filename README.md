@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Comparison costs of connected witnesses](CORE_PRODUCT.md) add
+across cores. Failure of a uniform linear bound forces connected
+examples with exponentially many equally sized minimal obstructions.
+Their individual costs account for the whole optimum up to O(n).
+
 [Keeping a prescribed direct sum connected](CONNECTORS.md) costs at
 most 2t−2 extra labels for t connected pieces. The bound is sharp
 even for binary matroids. This gives a finite connected exclusion

@@ -140,10 +140,11 @@ components are cheap, including those immediately before the last
 insertion into a triggered block. Thus the proof gives a uniform
 linear bound depending on A and t, a contradiction.
 
-This only forces the **cores** to be expensive. The connected witness
-may be much easier per element. In particular solving instances with
-a known small set of connectors alone does not solve the ambient
-matroid. The theorem localises a necessary configuration for failure.
+[The product lower bound](CORE_PRODUCT.md) shows that the witness
+itself inherits the sum of the core costs plus at least one comparison
+per connector and per join. We can force exponentially many equally
+sized minimal obstructions and match this lower bound to within
+linear overhead. This still leaves the ambient instance open.
 
 [Connectors.lean](LinearMatroid/Connectors.lean) checks parallel
 substitution and the pivot rule from rank axioms, preservation of
