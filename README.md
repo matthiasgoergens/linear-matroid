@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reading cap changes backwards](CAP_WINDOWS.md) bypasses the
+finite-plane example. On every matroid a large remaining matching
+of nonnested contacts must support ordered branching trees with
+strictly decreasing upper bounds.
+
 [Reusing earlier upper bounds](RECORD_CAPS.md) charges dense
 graphs by triangular patterns around each target. A finite-plane
 example forces many such charges for this decoder.

@@ -552,3 +552,4 @@ import LinearMatroid.MultiReserve
 import LinearMatroid.ReserveLayers
 import LinearMatroid.WireForecast
 import LinearMatroid.RecordCaps
+import LinearMatroid.CapWindows

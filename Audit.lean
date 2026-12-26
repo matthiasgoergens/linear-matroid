@@ -2884,3 +2884,11 @@ open LinearMatroid
 #print axioms LinearMatroid.RecordCaps.scan
 #print axioms LinearMatroid.RecordCaps.decode
 #print axioms LinearMatroid.RecordCaps.cost
+#print axioms LinearMatroid.CapWindows.last_iff
+#print axioms LinearMatroid.CapWindows.histogram
+#print axioms LinearMatroid.CapWindows.make
+#print axioms LinearMatroid.CapWindows.window
+#print axioms LinearMatroid.CapWindows.charged
+#print axioms LinearMatroid.CapWindows.reject
+#print axioms LinearMatroid.CapWindows.prefixBudget
+#print axioms LinearMatroid.CapWindows.middle

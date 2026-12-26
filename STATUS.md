@@ -1,5 +1,10 @@
 # Research status, 27 December 2026
 
+[Reading cap changes backwards](CAP_WINDOWS.md) bypasses the
+finite-plane example. On every matroid a large remaining matching
+of nonnested contacts must support ordered branching trees with
+strictly decreasing upper bounds.
+
 [Reusing earlier upper bounds](RECORD_CAPS.md) charges dense
 graphs by triangular patterns around each target. A finite-plane
 example forces many such charges for this decoder.
