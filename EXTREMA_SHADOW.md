@@ -1,5 +1,10 @@
 # One fixed batch of set extrema can cost sorting
 
+[Hidden blockers on coordinate lines](AXIS_COVER.md) separate
+adaptive suspension from choosing the suspension using one fixed
+batch of extrema. On a binary family the costs are O(n) and
+Θ(n log log n) comparisons respectively.
+
 **Update.** [Unordered selections](SELECTION_BARRIER.md) require
 quadratic total quota in one batch. Whether requesting them forces a
 sorting cost in comparisons remains a different question.
@@ -168,3 +173,11 @@ The distributional and entropy arguments are written proofs.
 subsets and prefix decodings for random report families. They use
 one direction, where retention 1/4 and predecessor probability 1/2
 also work.
+
+[Local closure rules](SHIFT_HEIGHT.md#even-computing-a-certificate-costs-sorting-in-the-local-model)
+give a version of the sorting lower bound for arbitrary implications
+within each directed star.
+
+[Independent switches](SHIFT_ADVICE.md) give a lower bound of
+Ω(n log(n/(a+1))) additional comparisons after a bits of advice,
+even allowing local closure certificates in the same batch.

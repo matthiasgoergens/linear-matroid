@@ -123,3 +123,6 @@ advance.
 The remaining cost is concentrated in target probes. To reach O(n)
 for m = Θ(n) by this route, we would need to avoid visiting every
 target at every level or charge those visits to a different budget.
+
+[Blocker subsequences](CLOSURE_SPAN.md#first-blockers-in-arbitrary-lists)
+give an exact alternative when blockers have short increasing subsequences.

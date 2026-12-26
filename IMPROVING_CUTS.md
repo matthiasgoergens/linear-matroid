@@ -9,8 +9,8 @@ retired immediately after each batch.
 through every larger block, with at most the crossing matching number
 of undecided labels.
 
-[Finding an explicit cover](MATCHING_PILOT.md) costs expected O(n + k log(2+k))
-comparisons for crossing matching number k.
+[Finding an explicit cover](PIVOT_COVER.md) costs expected O(n)
+comparisons and gives expected size at most twice the crossing matching number.
 
 [Active comparison spans](ACTIVE_SPAN.md#application-to-any-reference-basis)
 recover all improving components in expected linear comparisons and

@@ -1,5 +1,9 @@
 # Selecting a plan when every proposed minimum can be wrong
 
+[Fresh tests](MASK_COVER.md#consequence-for-matroid-optimisation)
+replace steps 3 and 4 below with a single biased scan followed by
+ordinary nominations. No auxiliary matroid solve is needed.
+
 Minimise on n = 2q labels supplied as two bases of size q. A plan
 lists distinct targets x and, for each, a set Dₓ containing x whose
 complement is a flat. These sets can be fundamental cocircuits at
@@ -203,3 +207,7 @@ checks a single-slot approach. If a target survives removing the
 sample optimum and the next minima, its enlarged-row assignment is
 a cheaper removed key. This would allow repeated transversal solves.
 The bundled proof above needs only one.
+
+[Hidden targets](HIDDEN_TARGETS.md) samples targets instead of
+competitors. It suffices that a positive fraction of one plan's
+targets have bounded cost. Their identities need not be listed.

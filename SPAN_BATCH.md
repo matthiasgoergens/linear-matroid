@@ -135,3 +135,6 @@ linear comparison problem by taking one occurrence per label.
 bounds and truncation test. [OccurrenceFilter.lost](LinearMatroid/OccurrenceFilter.lean)
 checks the essential-element inequality. The algorithms and expected
 cost composition here are written proofs.
+
+[Jump histograms](JUMP_HISTOGRAM.md) give an alternative for ordered
+jumps when only the realised lists are short.

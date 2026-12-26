@@ -135,3 +135,7 @@ and every translation for k = 1,2,3.
 This rules out one way of obtaining an approximate answer. The
 selectors themselves are easy to learn on this distribution, so
 the example leaves the [partial prediction route](NOISY.md) open.
+
+[Information before choosing tests](SHIFT_ADVICE.md) extends the
+advice method to rules across copies and to families of ordered
+reports sharing all their comparisons.

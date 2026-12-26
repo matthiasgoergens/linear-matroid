@@ -1,5 +1,28 @@
 # Research status, 26 December 2026
 
+[Hidden blockers on coordinate lines](AXIS_COVER.md) separate
+adaptive suspension from choosing the suspension using one fixed
+batch of extrema. On a binary family the costs are O(n) and
+Θ(n log log n) comparisons respectively.
+
+[Fresh tests](MASK_COVER.md) let each row sample a different threshold
+and neighbourhood. One scan gives a constant-factor approximation
+to the cost of suspensions plus fresh failures. This removes the
+auxiliary transversal solve from blocker menus with row allowances.
+
+[Biased covers](TICKET_COVER.md) allow an arbitrarily small
+suspension budget without increasing the comparison bound. The
+weighted scan has expected linear total live edges incident to
+vertices arriving in their current dyadic time bucket. Finding
+the first pivot of every victim can still require sorting with
+extreme biases.
+
+[Random greedy covers](PIVOT_COVER.md) find a set meeting every
+improving crossing exchange in expected linear comparisons. If the
+largest disjoint family has size k, the expected cover size is at
+most 2k. The row guarantee removes the sampled transversal solve
+from threshold prediction.
+
 [Random release tails](RELEASE_TAIL.md) bound the probability that
 one random contraction misses a whole set of winners. Short release
 witnesses give predictions from noisy prefixes in the real order

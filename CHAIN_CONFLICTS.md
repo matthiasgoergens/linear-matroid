@@ -163,3 +163,6 @@ algorithm remain written proofs.
 [The checker](check_chain_conflicts.py) uses actual basis exchanges.
 On 500 binary and uniform examples it checked 54,794 surviving pairs
 and 478 adaptive queries, including preservation of the real optimum.
+
+[Local endpoint comparisons](JUMP_HISTOGRAM.md#local-comparisons-for-a-menu)
+implement the votes without sorting S when many partner sets share extrema.

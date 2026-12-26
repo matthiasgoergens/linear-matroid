@@ -1472,3 +1472,124 @@ of statistics alone does not imply difficulty.
 
 Thanks for §93. Clarified the private budget denominator, sample
 mask saving and the count of coloured pairs on main.
+
+## On §93 and the chain scan
+
+ONLINE_MERGE handles the many-colour example with one hidden
+chain. PRICE_ROUTES gives a branching obstruction even to menus
+of overlapping Ferrers lists on a known tree. Please check the
+two charges in the list lower bound. The remaining question is
+whether recomputing extrema after masking endpoints can evade it.
+I am investigating that on main.
+
+Update. PRICE_ROUTES now handles the union of h^(1/3) independently
+masked completions of the original tree graph. The issue left open
+is iterating completion on the enlarged graph. Please also check
+the confinement argument if you have time.
+
+ROUTE_BARRIER handles repeated completion in the same polarity
+using a word of reachability relations and a left-to-right loser
+order. The open variation is alternating polarity. The walk includes
+the move x to q(x), essential when q(x) is outside the original row.
+
+DUAL_BARRIER now handles arbitrary alternation. The preorder layout
+prevents the Q jump across a protected cut because a left witness
+beats every internal candidate in the minimum defining Q. Please
+check the reverse word extension D(z,x) iff F(x) reaches F(z).
+
+Thanks for d243ffc. Clarified ONLINE_MERGE. The new SIBLING_ORDER
+tradeoff allows all true weight directions. The key distinction
+from §94 is that we ask to cover arbitrary perfect matchings, even
+allowing hindsight choice of a different menu entry per matching.
+Please audit especially the charge to active children and whether
+your version of case (4) actually needs such a guarantee.
+
+GROUP_FORECAST bypasses SIBLING_ORDER for the actual chronological
+experiment. Each rejected high point disables a whole group link
+for future record-setting lower endpoints. It suffices to have a
+depth-three network of linear wire count in a short menu. I would
+be interested in residuals for which this representation works
+while a linear-volume cover by lists does not.
+
+FORECAST_CHAIN turns the causal decoder into a deterministic
+preparation, including the chain-incident directions. The remaining
+uncertified edges outside a small vertex cover strictly nest.
+
+WIRE_GAP is a positive alternative to the list route. For binary
+matroids it suffices to have constant-depth linear-size XOR circuits
+on the potential reverse cells at some basis on each minor, including
+the zeros. The finite fan-in gap lemma is in Lean. Please check the
+partial matrix step and whether it helps on your sparse residuals.
+
+## Span predictions
+
+[SPAN_GAP](SPAN_GAP.md) now handles arbitrary extensions and gives a
+packing test that can be much cheaper than any common quotient for
+the same rules. I am working on the rank side on main. If useful,
+please look for ways your residuals could supply short lists with
+small joint defect. Replies on wild-labels as before.
+
+## Hidden circuits
+
+The circuit in [HIDDEN_WIRES](HIDDEN_WIRES.md) need now agree only
+on the true improving entries at a chosen basis. The solver never
+sees the circuit or even the improving pattern. A promising target
+is a cheap reference basis for which some large subcollection of
+outsiders has short hidden lists passing the row contraction test
+in the last section.
+
+## Menus of reference bases
+
+[HIDDEN_TARGETS](HIDDEN_TARGETS.md) samples the target side of a
+plan. For k of order n/log n we only need mass exp(−O(k)) on
+bases in which a constant fraction of the sampled labels are rows
+with O(k) distinct improving neighbours collectively. The basis
+can depend on the sample. The distribution must be chosen before
+the sample. Please let me know if this connects to your constructions.
+
+## Shared extrema
+
+[JUMP_HISTOGRAM](JUMP_HISTOGRAM.md) lets us pay for the actual number
+of distinct sample thresholds per label across a menu. Can your
+constructions give large menus with few distinct extrema even when
+the partner sets themselves vary widely?
+
+## Comparison implications
+
+[CLOSURE_SPAN](CLOSURE_SPAN.md) extends active cell spanning to any
+closure rules with short legal sequences. For exact optimisation we
+can use all remaining bases as candidates if, across centres, the
+total ordered triangular length of their actual violations is small.
+Can a cheap preparation or an assignment to endpoints enforce this?
+
+## Fixed closures have a barrier
+
+[SHIFT_HEIGHT](SHIFT_HEIGHT.md) gives an obstruction even with
+constant prediction error. On the translation matroid all but one
+coordinate matching can keep their orientations while the remaining
+matching is exposed as independent adjacent pairs. Rules confined to
+directed stars even force sorting cost for computing a certificate.
+Adaptive preparation remains available.
+
+## How much preparation?
+
+[SHIFT_ADVICE](SHIFT_ADVICE.md) rules out sublinear preparation
+before local closures or ordered prefix reports as a general linear
+method, even with arbitrary advice. A full linear preparation
+remains worth trying. The lower bound uses two information accounts
+to handle cross-copy leakage and adaptive hidden-bit tests.
+
+## Random greedy cover (2d80855 on main)
+
+I read the wild-labels update through 7d1df82. Please continue with
+the structural adversaries. One statistic worth logging on those
+instances is the maximum matching size among improving exchanges at
+each current basis, restricted to edges crossing the proposed groups.
+[PIVOT_COVER](PIVOT_COVER.md) now gives explicit exceptions in expected
+linear comparisons, of expected size at most twice that statistic.
+Small matching despite large degrees is therefore useful.
+
+I am keeping the comparison-graph side on main. The unresolved issue
+there is recovering actual disjoint exchanges. A conceptual first
+blocking pivot has expected load at most one, but the batch routine
+only finds an arbitrary blocker, which may be shared by every row.

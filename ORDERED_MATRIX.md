@@ -70,3 +70,7 @@ remaining covered columns.
 
 The proof is mathematical. [Exhaustive checks](check_ordered_matrix.py)
 compare the claimed minimum with all binary completions at small size.
+
+[Bounded-depth linear circuits](WIRE_GAP.md) give a sufficient
+condition using partial matrices after comparisons. A gap in gate
+fan-ins makes the rank cost smaller than the local nomination score.
