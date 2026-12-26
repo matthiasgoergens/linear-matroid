@@ -459,3 +459,4 @@ import LinearMatroid.DualBarrier
 import LinearMatroid.SiblingOrder
 import LinearMatroid.GroupForecast
 import LinearMatroid.ForecastChain
+import LinearMatroid.WireGap

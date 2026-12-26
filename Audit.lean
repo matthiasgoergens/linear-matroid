@@ -2415,3 +2415,10 @@ open LinearMatroid
 #print axioms LinearMatroid.ForecastChain.run
 #print axioms LinearMatroid.ForecastChain.gap
 #print axioms LinearMatroid.ForecastChain.limit
+#print axioms LinearMatroid.WireGap.volume
+#print axioms LinearMatroid.WireGap.charge
+#print axioms LinearMatroid.WireGap.band
+#print axioms LinearMatroid.WireGap.gap
+#print axioms LinearMatroid.WireGap.sparse
+#print axioms LinearMatroid.WireGap.expensive
+#print axioms LinearMatroid.WireGap.profit

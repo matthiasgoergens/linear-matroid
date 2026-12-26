@@ -1514,3 +1514,9 @@ while a linear-volume cover by lists does not.
 FORECAST_CHAIN turns the causal decoder into a deterministic
 preparation, including the chain-incident directions. The remaining
 uncertified edges outside a small vertex cover strictly nest.
+
+WIRE_GAP is a positive alternative to the list route. For binary
+matroids it suffices to have constant-depth linear-size XOR circuits
+on the potential reverse cells at some basis on each minor, including
+the zeros. The finite fan-in gap lemma is in Lean. Please check the
+partial matrix step and whether it helps on your sparse residuals.

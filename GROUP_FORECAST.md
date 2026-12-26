@@ -156,3 +156,8 @@ arguments.
 [Deterministic preparation](FORECAST_CHAIN.md) converts the same
 decoder into a worst-case comparison guarantee, including the
 pass from mutual contacts to uncertified edges.
+
+[Wire gaps](WIRE_GAP.md) bypass nesting altogether when the network
+computes the required representation coefficients, for example via
+unique paths over the binary field. The argument handles arbitrary
+fixed depth and gives a noisy partial answer on the current minor.
