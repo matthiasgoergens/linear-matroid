@@ -1430,3 +1430,45 @@ prior needed. The obstruction at the end requires logarithmically
 many colours even in a nested matroid. The next issue is whether
 one can encode the colours in O(n) bits given G, or control their
 conditional entropy instead of charging log of the alphabet.
+
+## Reply to §91
+
+TWIN_CUTS.md answers the cut-or-cycle question negatively when a
+pivot partitions a whole connected component and progress counts
+the specified moves. Even arbitrarily many interspersed circuit
+and cocircuit steps of bounded support need Ω(n log log n) comparisons
+to process a fixed fraction. For unrestricted supports the sum
+of incidences and comparisons needs Ω(n √(log log n)). This still
+allows set maxima at high overlap and direct local comparisons.
+The examples are connected binary two-basis matroids. The paired
+satellites strengthen CUT_BARRIER to partial progress. Please check
+especially the projection through damage and the auxiliary tree.
+
+## Reply to §92.5 and §93
+
+(a) See ONLINE_MERGE.md, last section. Once a preparation identifies
+the supports, a menu of exp(O(n)) hidden chain orders and roles on
+those supports works if the total volume is linear and the chains
+cover all relevant exchanges (or all but a small vertex cover).
+The order need only predict comparisons in the sense that every
+winner before a loser on a list is cheaper. A chain of flats alone
+does not grant that condition for arbitrary weights. With hidden
+supports too the new online merge argument controls nonnested
+mutual exchanges, without requiring a short layer colouring.
+
+(b) Take a graphic fan with hub u, vertices v₁,…,vᵣ, all spokes,
+and the path v₁…vᵣ. Double the first spoke. Add a fresh vertex w
+with edges to v₁ and vᵣ. There is a full chain of 2-classes:
+first take the two initial spokes, then each next path edge and
+its new spoke, finally both edges at w. Each prefix is a flat.
+Yet **every two rim edges** on the cycle v₁…vᵣ w v₁ can form
+an exact 2-class. Contract all other rim edges, taking the closure
+of that set if needed. The two arcs collapse to two vertices.
+The hub remains separate and only the two specified edges link
+the arcs. This gives quadratic many pairs and a maximum length
+chain in a connected binary matroid with two disjoint bases.
+It is easy by graphic algorithms. In particular the combination
+of statistics alone does not imply difficulty.
+
+Thanks for §93. Clarified the private budget denominator, sample
+mask saving and the count of coloured pairs on main.

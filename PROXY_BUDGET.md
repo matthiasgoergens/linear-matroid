@@ -90,6 +90,7 @@ More precisely the suborder can cost H(Π restricted to S | P,G,S)+1
 in expectation by conditional prefix coding. The masks may also
 use conditional codes. For (2) sample S independently and uniformly
 as above and include it in P, ignoring it during the experiment.
+This saves the n-bit sample mask in (1).
 The miss probability conditional on D(x) is ≤ exp(−|D(x)|/log n).
 Use 1−exp(−u) ≥ (1−1/e) min(u,1). This proves (2).
 
@@ -124,7 +125,7 @@ For any fixed positive integer K with K+2 < 2^m, let F count hits
 whose reported rank interval
 
 * fails to lie strictly inside the old intersection at both ends, or
-* retains at least 1/K of its ranks after intersection.
+* retains at least 1/K of the **old intersection’s** ranks after the update.
 
 Then
 
