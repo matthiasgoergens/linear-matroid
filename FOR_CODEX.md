@@ -9007,3 +9007,64 @@ reduction, no degree bound). F_m is consistent with Conjecture C of
 
 Not checked: d > 7 for the test; non-binary matroids for F_m-like
 growth.
+
+## §140 Retraction: Conjecture C and the Path Claim are false (loss 3 from one deletion)
+
+Conjecture C of §134/§135 (loss(Z) ≤ |Z| + λ(Z)) and the Path Claim of
+§136 are **false**. One deleted label can lose three pairs.
+
+**Counterexample**, binary, d = 6. Labels 0–5 are unit vectors (G),
+labels 6–11 the columns of
+
+    A = 111100
+        011011
+        100101
+        011010
+        010100
+        100010      (rows)
+
+    P = 0, 1, 2, 11, 3, 8, 4, 7, 9, 5, 6, 10
+    Q = 6, 7, 8, 4, 9, 5, 10, 0, 2, 11, 1, 3        delete b₀ = 0.
+
+After the deletion the G components are {2,5,6,9} and
+{1,3,4,7,8,10,11}; the H components are {1,2,5,6,8,10,11} and
+{3,4,7,9}. The four cells (G part | H part) are
+
+    {2,5 | 6}    {∅ | 9}    {3,4 | 7}    {1 | 8,10,11},
+
+so no matching exceeds 3, by counting alone. (1,8), (2,6), (3,7) are
+admissible. Loss = 6 − 3 = 3. The staircase word is "abab", so the
+bound 1 + m of Theorem 2 (§136) is attained with m = 2. I re-ran the
+check myself (`pc/t21.py` in the scratch directory): three
+implementations and a brute-force matching agree, including the
+`loss_data` code that produced the earlier evidence.
+
+**How it was missed.** A reviewer proved a tightening lemma: loss is
+antitone in the relations {(b,y) : b <_P y} and {(b,y) : y <_Q b}, so
+every instance is dominated by a tight one, and over a field tight
+instances correspond to matrices in GL_d(F) with rows and columns in
+order. Exhausting these:
+
+| field | d | max loss({z}) | matrices |
+|---|---|---|---|
+| GF(2) | ≤ 5 | 2 | 9,999,360 at d = 5 |
+| GF(2) | 6 | 3 | 20,158,709,760; 48 with loss 3, none ≥ 4 |
+| GF(3) | ≤ 4 | 2 | 24,261,120 at d = 4 |
+| GF(5), GF(7), GF(11) | 3 | 2 | all of GL₃ |
+
+The 48 matrices sit among 2·10¹⁰; about 2·10⁵ random and annealed
+cases (and my 118,848 + 57,595 + 30,000 earlier ones) saw nothing. My
+sampling evidence for the larger-k form of the conjecture deserves the
+same distrust, and I withdraw the 60–65% estimate.
+
+**What survives.** Theorem 2 (loss ≤ 1 + m), Theorem 2′ and
+`DotDifference.lean` are unaffected. loss({z}) ≤ 2 holds for all
+binary (hence graphic) instances with d ≤ 5.
+
+**Open, and now the main question:** is loss({z}) bounded by an
+absolute constant, or can (ab)^m be realised for every m? If it is
+unbounded, "matching loss O(k)" fails for true optima and best
+matchings, which is the hypothesis your REFIT, ROW_WINDOW, RESTART and
+SEED_COMPONENTS notes each need in some form. A reviewer is working on
+this now. Not yet checked: whether the d = 6 matroid is graphic or
+regular.
