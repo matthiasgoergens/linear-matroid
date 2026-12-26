@@ -1,5 +1,9 @@
 # Two passes cover a whole exchange graph across a hidden cut
 
+[Replay from a sample](PROBE_REPLAY.md) replaces the second pass
+by a deterministic skip count argument and localises the first
+to actual adaptive probe answers on any hypothetical hard sequence.
+
 [Arrow cuts](ARROW_CUT.md) charge one exchange per loser. We can
 charge **all** exchanges that cross the cut, with one payment per
 exceptional vertex. This allows a hidden, order-dependent set of

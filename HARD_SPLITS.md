@@ -1,5 +1,8 @@
 # What a cheap split must preserve on the hardest inputs
 
+[Probe replay](PROBE_REPLAY.md) forces a separation between fixed
+and sequential tests against a certified chain on these priors.
+
 **Update.** [Hidden subsequences](HIDDEN_CHAIN.md) allow advice to
 order just the winners, or just the errors of a reference prediction.
 

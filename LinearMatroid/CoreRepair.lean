@@ -59,3 +59,33 @@ theorem schedule (j : Nat) :
   constructor <;> apply Nat.pow_le_pow_right (by decide) <;> omega
 
 end LinearMatroid.CoreRepair
+
+namespace LinearMatroid.CoreRepair
+
+/-- Free rank = number of rows + a - b. A release charges the
+increase in a. The excess is exactly the unused rank allowance. -/
+theorem releaseBill (rows a b rank u d nextB v : Nat)
+    (before : rank + b = rows + a)
+    (after : rank + v + nextB = rows + u + (a+d))
+    (bound : v ≤ u) :
+    a + b + 2*d + (u-v) = (a+d) + nextB := by omega
+
+/-- Restoration charges the increase in b and leaves the rank gain. -/
+theorem restoreBill (rows a b rank d nextA v : Nat)
+    (before : rank + b = rows + a)
+    (after : rank + v + (b+d) = rows + nextA) :
+    a + b + 2*d + v = nextA + (b+d) := by omega
+
+theorem exactPath (total d spare : Nat → Nat)
+    (step : ∀ i, total i + 2*d i + spare i = total (i+1)) (m : Nat) :
+    total 0 + 2*((List.range m).map d).sum + ((List.range m).map spare).sum =
+      total m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    have := step m
+    simp only [List.range_succ,List.map_append,List.sum_append,List.map_cons,
+      List.map_nil,List.sum_cons,List.sum_nil]
+    omega
+
+end LinearMatroid.CoreRepair

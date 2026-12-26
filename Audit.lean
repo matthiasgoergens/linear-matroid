@@ -2427,3 +2427,10 @@ open LinearMatroid
 #print axioms LinearMatroid.CocycleCount.flagNear
 #print axioms LinearMatroid.TreeSum.treeSum
 #print axioms LinearMatroid.TreeSum.root
+#print axioms LinearMatroid.ProbeReplay.firstSafe
+#print axioms LinearMatroid.ProbeReplay.transpose
+#print axioms LinearMatroid.ProbeReplay.budget
+#print axioms LinearMatroid.ProbeReplay.substitute
+#print axioms LinearMatroid.CoreRepair.releaseBill
+#print axioms LinearMatroid.CoreRepair.restoreBill
+#print axioms LinearMatroid.CoreRepair.exactPath
