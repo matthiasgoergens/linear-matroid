@@ -2813,3 +2813,10 @@ open LinearMatroid
 #print axioms LinearMatroid.AdjacentBudget.spend
 #print axioms LinearMatroid.AdjacentBudget.bound
 #print axioms LinearMatroid.AdjacentBudget.obstruction
+#print axioms LinearMatroid.TriangularTest.bound
+#print axioms LinearMatroid.MixedTests.triangular
+#print axioms LinearMatroid.MixedTests.chains
+#print axioms LinearMatroid.MixedTests.cover
+#print axioms LinearMatroid.RestoreTest.restore
+#print axioms LinearMatroid.RestoreTest.test
+#print axioms LinearMatroid.RestoreTest.loss

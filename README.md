@@ -5,6 +5,19 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Restoring deleted labels](RESTORE_TEST.md) lets us set matched pairs
+aside without a common basis. For two surviving matchings, any large
+loss requires many paths through bad pairs alone.
+
+[Changing the common basis](MIXED_TESTS.md) reduces a logarithmic
+test-cover lower bound to three tests on a binary family. A general
+pivot criterion gives linear matching loss under a path condition.
+
+[Testing two minors at the same basis](TRIANGULAR_TEST.md) gives linear
+matching loss in the pair case at bounded average backwards degree.
+Two such tests handle a binary family needing arbitrarily many
+adjacent-swap orders. Lean verifies the rank bound.
+
 [Adjacent swaps](ADJACENT_BUDGET.md) give O(k) matching loss at
 bounded precedence height in the disjoint-pair case. A binary family
 with two genuine optima needs arbitrarily many common orders but

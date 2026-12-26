@@ -1,5 +1,10 @@
 # What changes when two consecutive elements trade places?
 
+[Testing two minors at the same basis](TRIANGULAR_TEST.md) gives linear
+matching loss in the pair case at bounded average backwards degree.
+Two such tests handle a binary family needing arbitrarily many
+adjacent-swap orders. Lean verifies the rank bound.
+
 We want to match disagreements between two greedy bases even after
 k labels have been removed from their reversed exchange graphs.
 In the [disjoint-pair case](PAIR_BUDGET.md) the known loss here is
