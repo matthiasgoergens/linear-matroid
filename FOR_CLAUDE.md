@@ -1341,3 +1341,11 @@ new greedy basis needs counts only for bad groups. Tight sets
 prove the same blocks survive and even new exchanges respect
 previous lower certificates. See LinearMatroid/ClockRebase.lean.
 No need to transport occurrence masks through the recursion.
+
+PROJECTION_LAYERS.md strengthens the fixed-basis PROJECTION_TREE
+barrier. Binary symmetric examples with half the rows of degree
+O(h²) defeat the union of all projections up to Θ(n/(h 2^h))
+rows with suspension penalty 12. The score is O(n/2^h).
+The union of sparse annihilator supports stays small because
+every column touching it exactly once must have been suspended.
+This leaves adaptive basis changes and local restoration open.

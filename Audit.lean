@@ -2334,3 +2334,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ClockRebase.separate
 #print axioms LinearMatroid.ClockRebase.before
 #print axioms LinearMatroid.ClockRebase.step
+#print axioms LinearMatroid.ProjectionLayers.unionSafe
+#print axioms LinearMatroid.ProjectionLayers.touch
+#print axioms LinearMatroid.ProjectionLayers.smallUnion
+#print axioms LinearMatroid.ProjectionLayers.charge

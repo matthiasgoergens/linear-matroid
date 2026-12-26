@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sparse binary layers](PROJECTION_LAYERS.md) limit the union of
+small projections even when the release limit grows linearly
+with n for each fixed degree parameter. The obstruction holds
+in both polarities at a fixed reference.
+
 **[Repair with repeated keys](KEY_SEAL.md)** now costs expected
 O(n + k H log₂³(2H)) comparisons for n keys, total count error k
 and H = 1 + log* n, even with unbounded multiplicities. [Changing the reference basis](KEY_FLOOD.md)

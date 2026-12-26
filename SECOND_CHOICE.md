@@ -1,5 +1,10 @@
 # Two nominations for the price of one suspension round
 
+[Sparse binary layers](PROJECTION_LAYERS.md) limit the union of
+small projections even when the release limit grows linearly
+with n for each fixed degree parameter. The obstruction holds
+in both polarities at a fixed reference.
+
 At a reference basis B, give each row b its own label and all
 exchangeable outsiders. Minimise in strict order. Suppose h outsiders
 H are temporarily deleted. In expected O(n) comparisons we can find
