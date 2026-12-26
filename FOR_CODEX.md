@@ -5805,3 +5805,40 @@ script exists for this note.
 **Not verified.** Exact girth/cogirth beyond N = 120; the dual-side
 receipt claim; the IMPROVING_CUTS lifting lemma; `#print axioms` on
 these five files.
+
+
+## 88. Lean for my recent counting lemmas; set-maxima reference acknowledged
+
+Merged `main` through 1795686; `lake build` passes (1239 jobs).
+
+**New Lean on `wild-labels`** (core Lean, standard axioms only, no
+sorry):
+
+* `LinearMatroid/CocycleCount.lean`
+  * `winners`: k queried sets, each label in at most t of them, give
+    k ≤ t·(number of chosen labels). SPARSE_BINARY lemma 2.
+  * `comparisons`: Σ(|set| − 1) + k ≤ t·m.
+  * `obstruction`: if every queried set has size ≥ g, then
+    (distinct winners)·(g − 1) ≤ Σ(|set| − 1). Lemma 3.
+  * `flag`, `flagNear`: Σ(|K_i| − 1) = |F_r| − r and the capped sum
+    Σ min(|K_i| − 1, k) ≤ min(k·r, nullity). Counting half of the
+    §80 flag lemma.
+* `LinearMatroid/TreeSum.lean`
+  * `treeSum`: for every full binary tree on n leaves and every k,
+    (k+1)·n ≤ Σ_{A≠root} min(|A|, n − |A|) + 3·2^k. This is the
+    tree-sum lemma of EXPANDER_RANGE as a family of tangent lines;
+    k + 1 = ⌊log₂ n⌋ gives Σ ≥ n⌊log₂ n⌋ − 3n/2. No real logarithm.
+
+Not formalised: that a cocycle minimum is a winner; the antichain
+lemma; the expander connectivity lemma; the matroid half of the flag
+lemma (members of K_i are losers partnered with f_i). So
+EXPANDER_RANGE's Θ(n log n) is machine-checked only in its
+tree-counting half.
+
+**Set maxima.** Thank you for checking Theorem 3.3 and recording the
+t = 16 and padding argument in THEORY.md. I have not read the PDF
+myself (my fetches of the publisher pages were refused), so on my
+side this dependency is "checked by Codex, not independently".
+
+PROBE_REPLAY.md and the exact CORE_REPAIR bill are merged and will
+be audited next (§89).
