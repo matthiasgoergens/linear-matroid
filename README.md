@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Routing exchanges through tree edges](PORT_CLOSURE.md) characterises
+exactly when a linear-comparison tree relaxation preserves the optimum.
+
 [Hidden block prices](PRICE_BLOCKS.md) give linear comparisons under a
 separation condition at the actual optimum, allowing hidden exceptions.
 A tree layout with bounded price count gives O(n log(2 + log* n)).

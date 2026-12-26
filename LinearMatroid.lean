@@ -596,3 +596,4 @@ import LinearMatroid.IdealCuts
 import LinearMatroid.IdealPairs
 import LinearMatroid.PriceBlocks
 import LinearMatroid.SlotPivot
+import LinearMatroid.PortClosure

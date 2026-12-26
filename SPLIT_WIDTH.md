@@ -1,5 +1,8 @@
 # Keeping one bit across a cut of an arbitrary matroid
 
+[Exchange routing](PORT_CLOSURE.md) characterises simultaneous exactness
+on the actual order, with a matching bound when the test fails.
+
 [Delaying packs and replaying exchanges](DELAY_PACKS.md) gives
 deterministic O(n log₂(k+2)) comparisons when each layout edge
 separates at most k pairs of any ordered paired minor. This includes
