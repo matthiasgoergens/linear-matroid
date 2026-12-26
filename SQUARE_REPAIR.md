@@ -1,5 +1,10 @@
 # Repairing a prediction with one shared random minor
 
+[Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
+O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
+A harmonic identity limits adaptive sample sizes in the empty-mask
+recursion even on uniform matroids.
+
 [Repair at increasing radii](RADIUS_REPAIR.md) gives expected linear
 comparisons for matching and linkage networks with controlled growth.
 The graph condition only concerns the original presentation. Each

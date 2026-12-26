@@ -2551,3 +2551,5 @@ open LinearMatroid
 #print axioms LinearMatroid.RadiusSchedule.total
 #print axioms LinearMatroid.RadiusSchedule.cutoff
 #print axioms LinearMatroid.RadiusSchedule.necessary
+#print axioms LinearMatroid.SamplePotential.drift
+#print axioms LinearMatroid.SamplePotential.split

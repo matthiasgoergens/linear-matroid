@@ -485,3 +485,4 @@ import LinearMatroid.RadiusRepair
 import LinearMatroid.Butterfly
 import LinearMatroid.RouteToll
 import LinearMatroid.RadiusSchedule
+import LinearMatroid.SamplePotential

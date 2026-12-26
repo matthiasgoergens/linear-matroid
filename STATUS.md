@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
+O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
+A harmonic identity limits adaptive sample sizes in the empty-mask
+recursion even on uniform matroids.
+
 [Optimising the schedule](RADIUS_SCHEDULE.md) gives matching upper
 and lower estimates for the stopped recurrence and widens the graph
 growth condition for expected linear comparisons.
