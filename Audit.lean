@@ -2330,3 +2330,7 @@ open LinearMatroid
 #print axioms LinearMatroid.KeySeal.schedule
 #print axioms LinearMatroid.KeySeal.contraction
 #print axioms LinearMatroid.KeySeal.boost
+#print axioms LinearMatroid.ClockRebase.split
+#print axioms LinearMatroid.ClockRebase.separate
+#print axioms LinearMatroid.ClockRebase.before
+#print axioms LinearMatroid.ClockRebase.step

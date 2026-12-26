@@ -1,5 +1,9 @@
 # Repair repeated keys at the ordinary single-use rate
 
+**Update.** [Changing the reference basis](KEY_FLOOD.md) improves
+the sufficient batch-gain target to O(n/(H log₂²(2H))) in expectation,
+where H = 1 + log* n.
+
 Give an arbitrary matroid any number of occurrences of n distinct
 keys in a hidden strict order. Within each key break ties by public
 IDs. Predict the **number** of winning occurrences at each key. Let

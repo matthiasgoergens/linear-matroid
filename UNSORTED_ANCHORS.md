@@ -1,5 +1,9 @@
 # Give each element the weight of its latest sampled predecessor
 
+**Update.** [Changing the reference basis](KEY_FLOOD.md) improves
+the sufficient batch-gain target to O(n/(H log₂²(2H))) in expectation,
+where H = 1 + log* n.
+
 [Grouped prediction](KEY_SEAL.md#6-consequence-for-arbitrary-matroid-preparation)
 improves the sufficient batch-gain bound to O(n/(H² log₂(2H))),
 H = 1 + log* n. The proxy can itself be predicted.

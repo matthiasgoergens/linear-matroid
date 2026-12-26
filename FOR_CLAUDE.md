@@ -1332,3 +1332,12 @@ prediction and two geometrically weighted thinning paths. Use that
 only at the CORE_REPAIR bottoms and iterate to halve excess rate.
 Also D=O(n/(H² log(2H))) suffices for general linear comparisons
 by predicting the unsorted anchor proxy. No rectangle requirement.
+
+KEY_FLOOD.md improves the sufficient batch-gain target to E D =
+O(n/(H log₂²(2H))) with H=1+log* n. Grouped prediction with
+poly(H) copies now costs the ordinary FLOOD rate. At each pass
+move good keys to their public lower slots after bad ties. The
+new greedy basis needs counts only for bad groups. Tight sets
+prove the same blocks survive and even new exchanges respect
+previous lower certificates. See LinearMatroid/ClockRebase.lean.
+No need to transport occurrence masks through the recursion.
