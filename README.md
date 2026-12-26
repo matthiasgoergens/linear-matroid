@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Eight exceptions can force linearly many false pairs](SLOT_BARRIER.md).
+Even cheap recursive rank splits and a choice of either direction
+cannot rescue exact avoidance. The example has a perfect matching.
+
 [Two positions per label](TWO_SLOTS.md) gives a matching bound
 when the two orders agree on one shore. Choosing an order separately
 for each obstruction helps, but a strongly connected binary example

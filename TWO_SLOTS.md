@@ -1,5 +1,9 @@
 # Two positions per label
 
+[Eight exceptions can force linearly many false pairs](SLOT_BARRIER.md).
+Even cheap recursive rank splits and a choice of either direction
+cannot rescue exact avoidance. The example has a perfect matching.
+
 Suppose we want to match labels chosen by one greedy scan to labels
 chosen by another. We can design an auxiliary scan separately for
 each obstruction to a matching. This distinction matters even in
@@ -198,8 +202,8 @@ The [checker](experiments/two_slots.py) verifies both directions.
 This defeats exact avoidance. It does not contradict robust matching.
 In particular, if deleting s labels from a rectangle makes the test
 pass, the same cardinality bound holds with additive loss s, just
-by applying the theorem to the smaller rectangle. Can one always
-take s = O(k), possibly after cheap rank splits?
+by applying the theorem to the smaller rectangle. The [larger construction](SLOT_BARRIER.md) shows that s can be
+linear in the ground size even after cheap rank splits.
 
 [Lean](LinearMatroid/TwoSlots.lean) checks predecessor containment,
 rank monotonicity, the two loss tests given spanning supports, the

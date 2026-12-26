@@ -2824,3 +2824,7 @@ open LinearMatroid
 #print axioms LinearMatroid.TwoSlots.sameRed
 #print axioms LinearMatroid.TwoSlots.hall
 #print axioms LinearMatroid.TwoSlots.crossed
+#print axioms LinearMatroid.SlotBarrier.propagate
+#print axioms LinearMatroid.SlotBarrier.side
+#print axioms LinearMatroid.SlotBarrier.large
+#print axioms LinearMatroid.SlotBarrier.emptyGroup

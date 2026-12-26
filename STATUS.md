@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Eight exceptions can force linearly many false pairs](SLOT_BARRIER.md).
+Even cheap recursive rank splits and a choice of either direction
+cannot rescue exact avoidance. The example has a perfect matching.
+
 [Two positions per label](TWO_SLOTS.md) gives a matching bound
 when the two orders agree on one shore. Choosing an order separately
 for each obstruction helps, but a strongly connected binary example
