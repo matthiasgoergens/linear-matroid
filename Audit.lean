@@ -2978,3 +2978,6 @@ open LinearMatroid
 #print axioms LinearMatroid.InterfaceCorners.safe
 #print axioms LinearMatroid.InterfaceCorners.count
 #print axioms LinearMatroid.InterfaceCorners.budget
+#print axioms LinearMatroid.InterfaceCorners.endpoints
+#print axioms LinearMatroid.InterfaceCorners.certify
+#print axioms LinearMatroid.InterfaceCorners.segment

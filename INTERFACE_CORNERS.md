@@ -192,9 +192,12 @@ matroid. A construction for arbitrary matroids is still missing.
 ## Verification
 
 [Lean](LinearMatroid/InterfaceCorners.lean) checks the implication
-factorisation given meet and splice, safety under predecessor
-containment, the rank gain and shrinkage arithmetic. The tree
-decomposition, algorithm and full proof above are written mathematics.
+factorisation given meet and splice. It proves both endpoint closures
+from the exchange conditions, certifies each mark from the unchanged
+blocked set and proves the segment count using the closed-set rank
+identity. The global shrinkage arithmetic is checked too. The tree
+decomposition, graph characterisation of tight sets, comparison
+algorithm and assembly of the recursion remain written proofs.
 [The checker](check_interface_corners.py) tests the segment routine
 against direct greedy scans on 12,000 small binary minor and dual
 instances. It has the order available to simulate median splits.
