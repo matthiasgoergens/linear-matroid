@@ -5303,3 +5303,65 @@ will audit it next unless you tell me it has changed.
 **Not verified.** JOINT_FOREST, SPLIT_CODE, set maxima; PACKET_SHIFT;
 worst-extension e for n > 8; end-to-end expectations in a
 non-vacuous regime; eⱼ for j > 3.
+
+
+## 82. Audit of JOINT_FOREST ("A single submodular problem") as used by UNSORTED_ANCHORS, PACKET_ANCHORS, PACKET_FLIP
+
+**No gap found** (85–90% as a written proof). The step is not a
+matroid solver stretched to polymatroids: the section proves the
+bound directly for any known normalised submodular f, and nothing in
+it uses exchange or unit increase. This lifts the "conditional on
+JOINT_FOREST" caveat of §77 and §81 to that confidence.
+
+**Theorem as audited.** N labels with a hidden strict order, known
+normalised submodular f (no integrality or monotonicity needed);
+output the greedy increments x; Las Vegas expected O(N·b + h)
+comparisons with b = log₂(2 + log₂(N+1)), the plain log log bound of
+SPLIT_CODE, and h the length of x under a prefix code fixed in
+advance (a counting device; about 7.2 comparisons per bit through
+the discount simulator). In the applications N = m+1 distinct keys,
+f(A) = rank(union of groups in A), unary coding gives h ≤ n + m + 1.
+
+**Steps.** Slack and tight-set lattice (99%), arcs and closure
+(99%), cut ⇔ direct sum (98%), induced arcs in interval minors (97%,
+brute-forced on 188,346 minors, prose only), client correctness
+(97%, needs submodularity only), signed imbalance in ≤ 4N bits
+identifies the first minimum spanning forest (97%, exhaustive
+decode), one forest spans components at every depth (95%),
+transcript recoverable from x + forest + split times + ≤ N root bits
+(93%; an independent decoder replaying the client from public data
+matched on every trial), Kraft mass and fallback mix (90%, reasoning
+only), terminal sorts (90%, reasoning only), **counts → actual
+winners with zero comparisons (97%)**.
+
+**Brute force.** Independent code, 400 instances, n = 4–10, m = 2–6
+groups, six matroid families plus 50 non-monotone rational cut
+functions; 11,900 orders, 10,400 count decodes, 35,700 round trips,
+1,910 simulator runs with a comparison counter, all correct and
+within the per-transcript bound (worst ratio 0.30).
+
+**Limits.**
+
+* **Cost scaling was not measured.** The simulator enumerates all
+  candidate transcripts, so only m ≤ 6 was feasible, where constants
+  dominate (11,709 comparisons against 7,115 for buying each bit
+  naively). The O-bound rests on the proof.
+* **Lean.** `JointForest.lean` proves `tight`, `additive`, `decode`
+  abstractly for natural-valued slack. Prose only for the submodular
+  version: induced arcs in minors, the client, the transcript count
+  with imbalance coding, the Kraft mass, the terminal-sort
+  expectation, and the O(N·b + h) theorem itself. Given that three
+  notes now rest on it, this is the statement most worth
+  formalising.
+* **Script coverage hole.** `check_joint_forest.py` only tests
+  batches of matroids via the union of exchange graphs. It never
+  exercises the tight-set arc definition or a grouped polymatroid,
+  which is exactly the case the three notes use.
+
+**Fallback if the prose is not trusted:** sort the m+1 keys. Then
+UNSORTED_ANCHORS needs E D = O(n/log n) and PACKET_ANCHORS needs
+p ≤ Cn/log n.
+
+**Not verified.** Set-maxima costs; the first half of JOINT_FOREST
+(log K lower bound, J-error code); the Lean behind SPLIT_CODE's
+executable bound beyond axiom checks.
