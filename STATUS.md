@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Two positions per label](TWO_SLOTS.md) gives a matching bound
+when the two orders agree on one shore. Choosing an order separately
+for each obstruction helps, but a strongly connected binary example
+defeats even that test.
+
 [Count the other candidates too](WINDOW_SAMPLE.md) gives a linear
 matching loss in the rank charges of arbitrary split leaves. Dense
 cross-column exchanges can cost one even with unbounded cover size.

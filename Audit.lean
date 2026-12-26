@@ -2816,3 +2816,11 @@ open LinearMatroid
 #print axioms LinearMatroid.WindowSample.linearLoss
 #print axioms LinearMatroid.WindowSample.leaf
 #print axioms LinearMatroid.WindowSample.combine
+#print axioms LinearMatroid.TwoSlots.shrink
+#print axioms LinearMatroid.TwoSlots.better
+#print axioms LinearMatroid.TwoSlots.blueLoses
+#print axioms LinearMatroid.TwoSlots.redLoses
+#print axioms LinearMatroid.TwoSlots.stable
+#print axioms LinearMatroid.TwoSlots.sameRed
+#print axioms LinearMatroid.TwoSlots.hall
+#print axioms LinearMatroid.TwoSlots.crossed

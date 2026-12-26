@@ -1,5 +1,10 @@
 # Count the candidates outside the obstruction too
 
+[Two positions per label](TWO_SLOTS.md) gives a matching bound
+when the two orders agree on one shore. Choosing an order separately
+for each obstruction helps, but a strongly connected binary example
+defeats even that test.
+
 We want a large matching of inversions inside both surviving
 component partitions after deleting k labels. Here is a test that
 works inside **arbitrary leaves** of a [rank split](RANK_SPLIT.md).
