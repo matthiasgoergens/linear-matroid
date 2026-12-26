@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
+the connectivity before and after a prefix, maximised over prefixes.
+The charges add on a tree and give expected linear comparisons for
+bounded width even when ordinary connectivity is unbounded.
+
 [Changing resolution](RESOLUTION.md) charges interactions by rank
 loss at each scale. It gives expected linear comparisons under a
 summability condition on arbitrary matroid partitions, or on job

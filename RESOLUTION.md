@@ -1,5 +1,10 @@
 # Paying for different parts of a matroid at different resolutions
 
+[One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
+the connectivity before and after a prefix, maximised over prefixes.
+The charges add on a tree and give expected linear comparisons for
+bounded width even when ordinary connectivity is unbounded.
+
 A long job need not charge its comparison bound to every slot. More
 generally a difficult interaction between blocks can pay according
 to how much rank is lost by putting the blocks together. The algorithm

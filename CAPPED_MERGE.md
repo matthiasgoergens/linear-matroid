@@ -1,5 +1,10 @@
 # Allow dense interaction at a merge
 
+[One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
+the connectivity before and after a prefix, maximised over prefixes.
+The charges add on a tree and give expected linear comparisons for
+bounded width even when ordinary connectivity is unbounded.
+
 The [multiscale cut theorem](SCALE_REPAIR.md) charges even a uniform
 matroid for a large cut. Instead we can allow a common quota for
 free and charge only the remaining rank defect. The quota can be

@@ -1,5 +1,10 @@
 # A tree of large local matroids with small interfaces
 
+[One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
+the connectivity before and after a prefix, maximised over prefixes.
+The charges add on a tree and give expected linear comparisons for
+bounded width even when ordinary connectivity is unbounded.
+
 [Arbitrary branching](PORT_BRANCH.md) costs O(n (A + log₂(k+2)))
 comparisons for slot substitution trees with local minor solver
 rate A and slot-group connectivity at most k in each endpoint.

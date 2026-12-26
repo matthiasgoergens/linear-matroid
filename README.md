@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
+the connectivity before and after a prefix, maximised over prefixes.
+The charges add on a tree and give expected linear comparisons for
+bounded width even when ordinary connectivity is unbounded.
+
 [Changing resolution](RESOLUTION.md) charges interactions by rank
 loss at each scale. It gives expected linear comparisons under a
 summability condition on arbitrary matroid partitions, or on job

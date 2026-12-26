@@ -2675,3 +2675,10 @@ open LinearMatroid
 #print axioms LinearMatroid.Resolution.ledger
 #print axioms LinearMatroid.Resolution.triangle
 #print axioms LinearMatroid.Resolution.squareStep
+#print axioms LinearMatroid.SplitWidth.up
+#print axioms LinearMatroid.SplitWidth.down
+#print axioms LinearMatroid.SplitWidth.bound
+#print axioms LinearMatroid.SplitWidth.peak
+#print axioms LinearMatroid.SplitWidth.charge
+#print axioms LinearMatroid.SplitWidth.more
+#print axioms LinearMatroid.SplitWidth.less
