@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Matching outside a smaller problem](EXTERIOR.md) bounds the
+remaining disagreement by placing matched labels on either side
+of a scan. It removes the dense attachments at zero rank cost.
+
 [Eight exceptions can force linearly many false pairs](SLOT_BARRIER.md).
 Even cheap recursive rank splits and a choice of either direction
 cannot rescue exact avoidance. The example has a perfect matching.

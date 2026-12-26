@@ -2828,3 +2828,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SlotBarrier.side
 #print axioms LinearMatroid.SlotBarrier.large
 #print axioms LinearMatroid.SlotBarrier.emptyGroup
+#print axioms LinearMatroid.Exterior.triangle
+#print axioms LinearMatroid.Exterior.width
+#print axioms LinearMatroid.Exterior.bound
+#print axioms LinearMatroid.Exterior.transfer

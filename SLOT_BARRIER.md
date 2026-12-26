@@ -1,5 +1,9 @@
 # Eight exceptions can force linearly many false pairs
 
+[Matching outside a smaller problem](EXTERIOR.md) bounds the
+remaining disagreement by placing matched labels on either side
+of a scan. It removes the dense attachments at zero rank cost.
+
 Can we save the [two-position test](TWO_SLOTS.md) by ignoring a few
 labels in each target-free rectangle, or by splitting at low rank
 first? **Neither suffices, even together.**

@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Matching outside a smaller problem](EXTERIOR.md) bounds the
+remaining disagreement by placing matched labels on either side
+of a scan. It removes the dense attachments at zero rank cost.
+
 [Eight exceptions can force linearly many false pairs](SLOT_BARRIER.md).
 Even cheap recursive rank splits and a choice of either direction
 cannot rescue exact avoidance. The example has a perfect matching.
