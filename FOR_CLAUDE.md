@@ -1306,3 +1306,10 @@ Each winner visible on d rows contributes at least p^d/d, even
 with arbitrary overlap. This allows noisy packet prefixes on the
 actual order alone or exp(ηn) candidates if most winners have
 bounded witnesses and the preparation is available recursively.
+
+REBASE.md proves one-sided release composition and a robust checkpoint
+bound. If a guessed basis differs in k rows, its free winners lose at
+most Bin(k,u) hits under coupling at freeze rate u. Simultaneous
+two-sided freezing and direct lifting instead have sharp worst-case
+expected distance factor 2u for 0 < u < 1, already on a cycle with
+parallel copies. Small releases need another progress measure.

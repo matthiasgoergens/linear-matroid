@@ -2316,3 +2316,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseTail.score
 #print axioms LinearMatroid.ReleaseTail.window
 #print axioms LinearMatroid.ReleaseTail.margin
+#print axioms LinearMatroid.Rebase.compose
+#print axioms LinearMatroid.Rebase.coupling
+#print axioms LinearMatroid.Rebase.loss
