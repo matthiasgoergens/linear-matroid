@@ -1,5 +1,8 @@
 # One round improves every deficient prefix
 
+[Mean-position prices](AREA_GAIN.md) give the optimal posterior choice
+of starting basis and the exact expected area saved by a comparison.
+
 Let B be **any** basis, G the minimum basis in strict weight order, and
 Pᵢ the i cheapest elements. Define
 

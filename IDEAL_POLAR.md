@@ -1,5 +1,8 @@
 # How much do two possible prefixes tell us?
 
+[Pricing comparisons by area](AREA_GAIN.md) gives the precise posterior
+objective when only the sum over prefixes matters.
+
 Close the known comparisons transitively. The possible cheap prefixes
 are the ideals. For a basis B write D(B,S) = r(S) − |B ∩ S|. Consider
 

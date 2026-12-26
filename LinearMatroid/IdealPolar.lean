@@ -138,3 +138,34 @@ theorem meanMiss {d} (b : Picks d) : 2 * sumMiss b = d * 2^d := by
     rw [sumMiss,Nat.succ_mul d,Nat.pow_succ,← Nat.mul_assoc d]
     cases x <;> simp only [Bool.false_eq_true,↓reduceIte] <;> omega
 end LinearMatroid.IdealPolar
+
+namespace LinearMatroid.IdealPolar
+
+/-- Areas are unnormalised sums over orders, with multiplicities.
+Subtracting the cost of the true answer cancels out in the gain. -/
+theorem saving (prior actual left right optimumL optimumR : Int)
+    (split : prior = left + right) (bestL : optimumL ≤ left) (bestR : optimumR ≤ right) :
+    (prior - actual) - (optimumL + optimumR - actual) =
+      (left - optimumL) + (right - optimumR) ∧
+    0 ≤ prior - (optimumL + optimumR) := by omega
+
+/-- Against two optimal branch bases the best pre-query choice
+loses no more than either cost of guessing the wrong branch. -/
+theorem bracket (prior ll lr rl rr : Int)
+    (preL : prior ≤ ll + lr) (preR : prior ≤ rl + rr)
+    (post : ll + rr ≤ prior) :
+    0 ≤ prior - (ll + rr) ∧ prior - (ll + rr) ≤ min (lr - rr) (rl - ll) := by omega
+
+/-- Across posterior leaves the unnormalised gains telescope. -/
+inductive Budget : Nat → Nat → Nat → Prop
+| stop (a : Nat) : Budget a a 0
+| ask {a b c u v i j : Nat} (split : b+c ≤ a)
+    (left : Budget b u i) (right : Budget c v j) :
+    Budget a (u+v) (a-(b+c)+i+j)
+
+theorem telescope {a b g : Nat} (t : Budget a b g) : a = b + g := by
+  induction t with
+  | stop => omega
+  | ask h _ _ ih jh => omega
+
+end LinearMatroid.IdealPolar
