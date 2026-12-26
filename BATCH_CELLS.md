@@ -1,5 +1,9 @@
 # Robust inversion matching by promoting batches
 
+[Strong components after deletion](SEED_COMPONENTS.md) share a rank
+budget of k after k exceptions. Matching loss is linear for bounded
+component size and for simple directed cycles of arbitrary length.
+
 [Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
 test on arbitrary exchange graphs. When one reversed graph is a
 matching, bounded average late competition gives linear matching loss.

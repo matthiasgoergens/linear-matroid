@@ -2746,3 +2746,7 @@ open LinearMatroid
 #print axioms LinearMatroid.JointSeeds.exactTest
 #print axioms LinearMatroid.JointSeeds.parallel
 #print axioms LinearMatroid.JointSeeds.budget
+#print axioms LinearMatroid.SeedCharge.rankBound
+#print axioms LinearMatroid.SeedCharge.clean
+#print axioms LinearMatroid.SeedCharge.localBudget
+#print axioms LinearMatroid.SeedCharge.simple

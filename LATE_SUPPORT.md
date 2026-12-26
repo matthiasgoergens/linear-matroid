@@ -1,5 +1,9 @@
 # Making the last competitor lose
 
+[Strong components after deletion](SEED_COMPONENTS.md) share a rank
+budget of k after k exceptions. Matching loss is linear for bounded
+component size and for simple directed cycles of arbitrary length.
+
 Take two strict orders P,Q, their minimum bases G,H and the
 [reversed exchange graphs](DOT_CELLS.md). Contract common winners
 and delete common losers. We keep the same names for the resulting

@@ -1,5 +1,9 @@
 # How much can two greedy answers disagree?
 
+[Strong components after deletion](SEED_COMPONENTS.md) share a rank
+budget of k after k exceptions. Matching loss is linear for bounded
+component size and for simple directed cycles of arbitrary length.
+
 Suppose we have already compared some weights. Let P contain the known
 strict comparisons, directed from cheaper to dearer. Two matroids M,N
 on the same n labels will be optimised in the **same** unknown order

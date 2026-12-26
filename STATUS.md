@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Strong components after deletion](SEED_COMPONENTS.md) share a rank
+budget of k after k exceptions. Matching loss is linear for bounded
+component size and for simple directed cycles of arbitrary length.
+
 [Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
 disagreement of two greedy answers after any comparison transcript.
 Lean verifies the hitting set and parallel closure characterisations.

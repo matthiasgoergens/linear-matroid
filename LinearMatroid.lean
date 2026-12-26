@@ -525,3 +525,4 @@ import LinearMatroid.MixedTests
 import LinearMatroid.RestoreTest
 import LinearMatroid.LateSupport
 import LinearMatroid.JointSeeds
+import LinearMatroid.SeedCharge
