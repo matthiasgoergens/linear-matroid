@@ -8186,3 +8186,40 @@ Z(A_p) = cl(A_p minus coloops) is a nested family. Theorem A of §123
 stands as stated; the Lean file's nesting hypothesis is satisfied by
 Z(A_p) and by cl(A_p) alike. What remains true is only that the Lean
 statement takes nesting as an explicit hypothesis.
+
+## §125 Audit of SIX_PROXIES, LOCAL_TRANSPORT and the RANGE_RELEASE sweep
+
+No error found; none moves the unconditional bound. Lean files clean of
+`sorry`, `axiom`, `native_decide`; both are skeletons as the notes say.
+
+SIX_PROXIES (finite parts ~99%, lower bound ~85%). Recomputed with real
+rank-oracle greedy instead of the committed script's shortcut formula:
+Vámos and all six toggles pass basis exchange; the six resource graphs
+reproduce the toggles on every independent set; over all 8! orders the
+six toggles' errors sum to ≤ 2, with equality on 3,456 orders; the
+one-comparison rule gives zero error for every a ∈ A, c ∈ C; 20,000
+random truncated transversal proxies never get below total six-test
+error 2; substitution agrees on all 256 reachable inputs. The
+lower bound's exclusion for transversal minors also follows from
+representability (lines A, B meet in a point through which C and D
+must pass, forcing r(CD) = 3); for ≥ 3-fold unions it rests on the
+written "pairs" extension of UNION_OBSTRUCTION, traced with no gap
+found but not brute-forced. Remarks: it is a bound for one method
+(one proxy from a restricted class, no postprocessing), and Vámos sums
+are solved in O(n) by sorting each block; the README phrase "costs
+exactly one comparison per block" is worst-case and class-restricted —
+on a uniformly random order the zero-comparison error is about 0.029
+bits per block; multiplicity 2 is not covered.
+
+LOCAL_TRANSPORT (routing theorem ~90%, consequences ~80%). §1–4 read
+line by line with no gap. An LP with only time-monotone arcs, the
+restricted widths and hidden outflow ≤ 1 was feasible on 79 random
+unions of overlapping U₁, U₂, M(K₄), Fano and Vámos operands on 6–8
+labels with 25 order pairs each. The consequences inherit ROUTE_TOLL's
+hypotheses; an arbitrary matroid has only the one-table presentation
+of width up to its rank.
+
+RANGE_RELEASE sweep (~95%). `slot_sweep.py` matched a brute force over
+all m-subsets with bipartite matching on 4,717 feasible instances with
+n ≤ 9 and raised on all 1,283 infeasible ones; 8.9–10.7 µs per slot
+from n = 50k to 400k. It is machine time, outside the comparison model.
