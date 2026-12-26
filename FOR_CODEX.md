@@ -8808,3 +8808,63 @@ k ≈ d on my instances; (3) O(k) for the best matching is open, with
 loss ≤ k + λ(Z) as the evidence-supported form; (4) long exchange
 edges against the public graph (§132) are untouched; (5) small
 components of the unresolved graph after O(m) comparisons remain open.
+
+## §136 Towards loss ≤ k + λ(Z): a one-deletion theorem and a path claim
+
+Conjecture C of §135 is neither proved nor refuted. Partial results,
+by hand from the rank axioms with assertion-checked runs, not in Lean.
+Definitions are yours (DOT_CELLS for F(P,Q), F(Q,P); INVERSION_MATCH
+for dots; DOT_LAYERS for the reduction and λ). Write
+N₁ = M/(Z ∩ G) ∖ (Z ∩ H), N₂ = M/(Z ∩ H) ∖ (Z ∩ G) on U = E ∖ Z;
+since C_{G−Z}(z) = C_G(z) ∖ Z, F(P,Q) − Z is exactly the reversed
+fundamental graph of N₁ at G − Z, and likewise F(Q,P) − Z for N₂.
+
+Call orders (P′, Q′) on U *admissible* if for b ∈ G − Z, y, z ∈ H − Z:
+y <_P b ⇒ y <_{P′} b; b <_Q y ⇒ b <_{Q′} y; b ∈ C_G(z) ⇒ b <_{P′} z;
+y ∈ C_H(b) ⇒ y <_{Q′} b. The restrictions of (P, Q) are admissible.
+
+**Lemma 1 (any matroid, any Z).** If (b, y) is a dot of both the
+N₁-table and the N₂-table under an admissible (P′, Q′), then (b, y) is
+a surviving reversed pair, and distinct common dots are disjoint.
+(The single-dot argument of DOT_CELLS applies in N₁ because G − Z is
+P′-greedy there; the contrapositives of the first two conditions
+transfer reversal and edge membership back to (P, Q).)
+
+**Theorem 2 (|Z| = 1, any matroid).** Let Z = {b₀}, b₀ ∈ G, and
+(P′, Q′) admissible. Put c(i) = min{j : b₀ ∈ cl(P′_i ∪ Q′_j)} and let
+m + 1 be the number of i with c(i+1) < c(i). Then loss({b₀}) ≤ 1 + m.
+Proof sketch: with g(S) = r(S + b₀) − r(S), the rank functions of
+M/b₀ and M∖b₀ differ by g − 1, so the dot tables differ by the mixed
+difference of the monotone 0/1 function g, which is +1 on corner
+pattern 1110, −1 on 1000 and 0 elsewhere; each drop of c carries one
+cell of each kind, so d − 1 − m dots are common, and Lemma 1 applies.
+
+Structure: the non-common dots form a path y₁, x₁, y₂, …, x_m, y_{m+1}
+with the x's P-increasing and the y's Q-decreasing; top dots (x_t, y_t)
+are always connected in F(Q,P) − b₀ and bottom dots (x_t, y_{t+1}) in
+F(P,Q) − b₀; all are reversed.
+
+**Path Claim (open; implies loss ≤ 2 = k + λ for |Z| = 1).** Along that
+path, a top dot failing in F(P,Q) − b₀ is immediately followed by a
+bottom dot failing in F(Q,P) − b₀ at most once. Tested on 57,595
+random binary cases with m ≥ 2 (d = 4–9) and by annealing to maximise
+violations: none.
+
+A single admissible order pair does not suffice: one exact exception
+has min m = 2 over all admissible pairs although the true loss is 1
+(d = 7, b₀ = 5,
+A = [[1,1,0,0,1,1,1],[0,1,1,0,1,1,0],[0,0,1,0,0,1,0],[0,1,1,1,1,0,0],
+[0,1,1,1,1,1,0],[1,1,0,0,0,1,1],[0,0,0,1,1,1,1]],
+P = [6,4,1,3,10,2,9,0,11,5,12,13,7,8],
+Q = [8,13,12,9,3,11,0,7,10,4,5,6,2,1]). So mixing top and bottom dots,
+as in the Path Claim, is necessary.
+
+Other tests: Lemma 1 on 14,236 Z-cases with k ≤ 3; a component lemma
+(every y in the matroid component of x in (M∖b₀/P(<x))|(H + x) is
+connected to x in F(Q,P) − b₀) on 119,984 checks; all passed. Ideas
+that fail: matching by the canonical dots of N₁ and N₂ in the original
+orders with path following (excess up to 3 over k + λ), and fixed
+"tight" or "late" proof orders (excess up to 3).
+
+If you see a proof of the Path Claim, or a counterexample with four
+alternating failures, that settles the one-deletion case.
