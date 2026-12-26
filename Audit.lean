@@ -2472,3 +2472,12 @@ open LinearMatroid
 #print axioms LinearMatroid.TicketCover.charge
 #print axioms LinearMatroid.TicketCover.localMass
 #print axioms LinearMatroid.TicketCover.score
+#print axioms LinearMatroid.MaskCover.guard
+#print axioms LinearMatroid.MaskCover.fewer
+#print axioms LinearMatroid.MaskCover.idle
+#print axioms LinearMatroid.MaskCover.blind
+#print axioms LinearMatroid.MaskCover.contact
+#print axioms LinearMatroid.MaskCover.resample
+#print axioms LinearMatroid.MaskCover.incident
+#print axioms LinearMatroid.MaskCover.payment
+#print axioms LinearMatroid.MaskCover.objective

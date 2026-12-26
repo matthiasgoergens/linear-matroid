@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Fresh tests](MASK_COVER.md) let each row sample a different threshold
+and neighbourhood. One scan gives a constant-factor approximation
+to the cost of suspensions plus fresh failures. This removes the
+auxiliary transversal solve from blocker menus with row allowances.
+
 [Biased covers](TICKET_COVER.md) allow an arbitrarily small
 suspension budget without increasing the comparison bound. The
 weighted scan has expected linear total live edges incident to

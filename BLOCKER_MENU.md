@@ -1,5 +1,9 @@
 # Selecting a plan when every proposed minimum can be wrong
 
+[Fresh tests](MASK_COVER.md#consequence-for-matroid-optimisation)
+replace steps 3 and 4 below with a single biased scan followed by
+ordinary nominations. No auxiliary matroid solve is needed.
+
 Minimise on n = 2q labels supplied as two bases of size q. A plan
 lists distinct targets x and, for each, a set Dₓ containing x whose
 complement is a flat. These sets can be fundamental cocircuits at

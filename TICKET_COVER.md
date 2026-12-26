@@ -1,5 +1,8 @@
 # Biasing a comparison cover without paying for the bias
 
+[Resampling a row](MASK_COVER.md) extends the suspension guarantee
+to fresh tests, even with a different allowance in each row.
+
 Suppose we are willing to set aside a few keys to make many rows
 work. Give each key D tickets and each row one. Shuffle all tickets
 and run the [random independent set scan](PIVOT_COVER.md), visiting
