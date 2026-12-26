@@ -510,3 +510,4 @@ import LinearMatroid.ScaledPilot
 import LinearMatroid.BlockPilot
 import LinearMatroid.UnionPilot
 import LinearMatroid.UnionObstruction
+import LinearMatroid.LocalTransport

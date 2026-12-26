@@ -1,5 +1,10 @@
 # Stopping before exponential growth gets expensive
 
+[Routing through submodular tables](LOCAL_TRANSPORT.md) extends the
+sparse network bound to hidden variables and arbitrary local matroids.
+Bounded-size union operands with O(n) incidences suffice, and slow
+incidence growth gives linear comparisons.
+
 [Optimising the schedule](RADIUS_SCHEDULE.md) gives matching upper
 and lower estimates for the stopped recurrence and widens the graph
 growth condition for expected linear comparisons.

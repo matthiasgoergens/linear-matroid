@@ -1,5 +1,10 @@
 # Linear comparisons for matroid optimisation
 
+[Routing through submodular tables](LOCAL_TRANSPORT.md) extends the
+sparse network bound to hidden variables and arbitrary local matroids.
+Bounded-size union operands with O(n) incidences suffice, and slow
+incidence growth gives linear comparisons.
+
 [Padding repeated unions](UNION_OBSTRUCTION.md) cannot produce Vámos
 even by minors when every multiplicity is at least three. Arbitrarily
 high multiplicities give exactly the minors of transversal matroids.
