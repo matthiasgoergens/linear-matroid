@@ -561,3 +561,4 @@ import LinearMatroid.PackingComb
 import LinearMatroid.SlotColumns
 import LinearMatroid.AncestorPattern
 import LinearMatroid.Connectors
+import LinearMatroid.CoreProduct

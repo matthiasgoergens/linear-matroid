@@ -2916,3 +2916,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Connectors.pivot
 #print axioms LinearMatroid.Connectors.connected
 #print axioms LinearMatroid.Connectors.budget
+#print axioms LinearMatroid.CoreProduct.restrictTree
+#print axioms LinearMatroid.CoreProduct.product
+#print axioms LinearMatroid.CoreProduct.header
+#print axioms LinearMatroid.CoreProduct.dilution
