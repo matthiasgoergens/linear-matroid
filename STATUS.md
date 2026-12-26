@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Replaying experiments](MASK_REPLAY.md) removes the restriction on
+seeing the sample. At the sampling endpoint it yields fixed two-base
+instances resisting every linear-cost membership predictor with
+positive constant advantage.
+
 [Paying for exact calls](PAID_DENSITY.md) lowers the critical rank
 fraction bound to 3/4 plus any fixed positive constant. At the
 endpoint a random dual restriction has nearly fair winner marginals.

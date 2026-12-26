@@ -1,5 +1,10 @@
 # Charging exact calls inside a partial prediction
 
+[Replaying experiments](MASK_REPLAY.md) removes the restriction on
+seeing the sample. At the sampling endpoint it yields fixed two-base
+instances resisting every linear-cost membership predictor with
+positive constant advantage.
+
 Suppose linear comparison optimisation fails. For **every fixed integer
 d ≥ 2** we can replace the upper endpoint 23/24 in the
 [critical density theorem](CRITICAL_DENSITY.md) by
@@ -181,7 +186,8 @@ deviation differs from it by Z−n/2 = o(n), proving (4).
 
 If T depends arbitrarily on S, the posterior order law can change
 when a coin flips. Then these particular flags need not be monotone.
-We do not have (4) for that setting. For example with two parallel
+The [replay proof](MASK_REPLAY.md) handles this case separately.
+For example with two parallel
 labels in a known order, flag the earlier one for deletion only when
 the later one is **absent**. Neither flag sees its own coin, but the
 later label can survive only when its coin is off on outcomes where
@@ -206,8 +212,8 @@ o(n) membership bits change in expectation. By conditional expectation
 and the triangle inequality, (4) persists on these balanced problems.
 
 The order of quantifiers matters. One experiment on the full instance
-precedes an independent random restriction. This does not yet produce
-one fixed balanced matroid resisting every tailored experiment.
+precedes an independent random restriction. The [replay theorem](MASK_REPLAY.md#one-fixed-balanced-instance-at-each-size)
+now gives fixed instances resisting tailored experiments.
 
 For the varying-d statement, choose a diagonal sequence of critical
 instances with j tending to infinity and n large enough that rounding

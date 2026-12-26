@@ -2610,3 +2610,12 @@ open LinearMatroid
 #print axioms LinearMatroid.PaidDensity.feedback
 #print axioms LinearMatroid.PaidDensity.covariance
 #print axioms LinearMatroid.PaidDensity.balance
+#print axioms LinearMatroid.MaskReplay.insert
+#print axioms LinearMatroid.MaskReplay.sensitivity
+#print axioms LinearMatroid.MaskReplay.collision
+#print axioms LinearMatroid.MaskReplay.packing
+#print axioms LinearMatroid.MaskReplay.transfer
+#print axioms LinearMatroid.MaskReplay.disagreement
+#print axioms LinearMatroid.MaskReplay.centered
+#print axioms LinearMatroid.MaskReplay.refineRisk
+#print axioms LinearMatroid.MaskReplay.resample
