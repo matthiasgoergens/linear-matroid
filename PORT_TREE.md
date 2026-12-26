@@ -1,5 +1,10 @@
 # A tree of large local matroids with small interfaces
 
+[Greedy error under submodular minimisation](PROJECTED_VARIATION.md)
+never increases when replacing a local table. This gives several
+bits per cut with unrelated groupings on different edges, and an
+exact comparison bound for unions of overlapping matroids.
+
 [One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
 the connectivity before and after a prefix, maximised over prefixes.
 The charges add on a tree and give expected linear comparisons for

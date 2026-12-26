@@ -505,3 +505,4 @@ import LinearMatroid.ReleaseFold
 import LinearMatroid.SafeRelease
 import LinearMatroid.Resolution
 import LinearMatroid.SplitWidth
+import LinearMatroid.ProjectedVariation

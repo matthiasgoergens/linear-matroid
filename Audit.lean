@@ -2682,3 +2682,9 @@ open LinearMatroid
 #print axioms LinearMatroid.SplitWidth.charge
 #print axioms LinearMatroid.SplitWidth.more
 #print axioms LinearMatroid.SplitWidth.less
+#print axioms LinearMatroid.ProjectedVariation.sound
+#print axioms LinearMatroid.ProjectedVariation.complete
+#print axioms LinearMatroid.ProjectedVariation.transfer
+#print axioms LinearMatroid.ProjectedVariation.contract
+#print axioms LinearMatroid.ProjectedVariation.triangle
+#print axioms LinearMatroid.ProjectedVariation.collision

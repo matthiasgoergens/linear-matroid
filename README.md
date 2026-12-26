@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Greedy error under submodular minimisation](PROJECTED_VARIATION.md)
+never increases when replacing a local table. This gives several
+bits per cut with unrelated groupings on different edges, and an
+exact comparison bound for unions of overlapping matroids.
+
 [One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
 the connectivity before and after a prefix, maximised over prefixes.
 The charges add on a tree and give expected linear comparisons for

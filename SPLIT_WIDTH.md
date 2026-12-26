@@ -1,5 +1,10 @@
 # Keeping one bit across a cut of an arbitrary matroid
 
+[Greedy error under submodular minimisation](PROJECTED_VARIATION.md)
+never increases when replacing a local table. This gives several
+bits per cut with unrelated groupings on different edges, and an
+exact comparison bound for unions of overlapping matroids.
+
 Let A,B partition the labels of a matroid M. Write λ(N) for the sum
 of the two side ranks minus total rank in any minor N, with the
 partition restricted to that minor. Define the cost of this cut by
