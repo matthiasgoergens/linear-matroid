@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Solving between context changes](IDEAL_BLOCKS.md) gives deterministic
+linear comparisons for arbitrary matroids given bounded ideal defect
+and a comparison order of bounded cut width as defined there.
+
 [Two possible prefixes](IDEAL_POLAR.md) give a sharp bound for
 randomised prefix prediction. Constant pairwise rank defect can still
 force logarithmic expected deficit, even in one graphic component.
