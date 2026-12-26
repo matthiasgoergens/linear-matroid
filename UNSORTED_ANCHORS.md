@@ -1,5 +1,9 @@
 # Give each element the weight of its latest sampled predecessor
 
+[Grouped prediction](KEY_SEAL.md#6-consequence-for-arbitrary-matroid-preparation)
+improves the sufficient batch-gain bound to O(n/(H² log₂(2H))),
+H = 1 + log* n. The proxy can itself be predicted.
+
 We can dispense with sorting the anchors in the [witness chain
 argument](WITNESS_ANCHORS.md). We need just one route, with the
 true order as its starting point. The resulting predictor is itself

@@ -1322,3 +1322,13 @@ expected comparisons. If uncovered arcs after transitive closure
 have chromatic number h, mistakes ≤ h times maximum batch gain.
 With p packets, a chunks each, also ≤ h(2e+n/a+p) for max packet
 prefix error e. Colour labels, not packets.
+
+KEY_SEAL.md removes log log log n from CORE_REPAIR, giving expected
+O(n + k H log²(2H) log(2H)) comparisons for repeated keys, k total
+count error, H=1+log* n. Seal groups, use two virtual roles per
+group and send counts to reconstruct the basis. A solver expensive
+per error becomes cheap per error but expensive per key via grouped
+prediction and two geometrically weighted thinning paths. Use that
+only at the CORE_REPAIR bottoms and iterate to halve excess rate.
+Also D=O(n/(H² log(2H))) suffices for general linear comparisons
+by predicting the unsorted anchor proxy. No rectangle requirement.

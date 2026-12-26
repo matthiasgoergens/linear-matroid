@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+**[Repair with repeated keys](KEY_SEAL.md)** now costs expected
+O(n + k H log₂³(2H)) comparisons for n keys, total count error k
+and H = 1 + log* n, even with unbounded multiplicities. A grouped
+prediction also improves the sufficient batch-gain target to
+O(n/(H² log₂(2H))) with no rectangle hypothesis.
+
 [Independent mistakes](PACKET_DISAGREEMENT.md) can all be switched
 in one batch. Covering comparisons with rectangles and colouring
 the remaining labels gives bounds both with and without packets.

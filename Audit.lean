@@ -2323,3 +2323,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketDisagreement.cut
 #print axioms LinearMatroid.PacketDisagreement.protectedArc
 #print axioms LinearMatroid.PacketDisagreement.budget
+#print axioms LinearMatroid.KeySeal.roles
+#print axioms LinearMatroid.KeySeal.decode
+#print axioms LinearMatroid.KeySeal.grouped
+#print axioms LinearMatroid.KeySeal.dense
+#print axioms LinearMatroid.KeySeal.schedule
+#print axioms LinearMatroid.KeySeal.contraction
+#print axioms LinearMatroid.KeySeal.boost

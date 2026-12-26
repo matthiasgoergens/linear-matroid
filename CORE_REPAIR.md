@@ -1,5 +1,9 @@
 # New winners pay for releasing the rows
 
+[Closing components on keys](KEY_SEAL.md) now gives the ordinary
+single-use rate O(n + k H log₂³(2H)) even for repeated keys. It
+uses the accounting below with both bottom solves replaced.
+
 There are n distinct weight keys in a strict unknown order. They
 may occur arbitrarily many times in a matroid or a batch of matroids.
 For each key predict the **number** of its winning occurrences, with
