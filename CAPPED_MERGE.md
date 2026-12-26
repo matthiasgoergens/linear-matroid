@@ -1,5 +1,10 @@
 # Allow dense interaction at a merge
 
+[Local free product errors](FREE_MERGE.md) add across ordered splits.
+Sublinear power bounds on balanced splits give expected linear
+comparisons, including for typical random triangular binary matrices
+on every weight order.
+
 [One bit across each cut](SPLIT_WIDTH.md) charges the smaller of
 the connectivity before and after a prefix, maximised over prefixes.
 The charges add on a tree and give expected linear comparisons for

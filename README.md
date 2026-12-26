@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Local free product errors](FREE_MERGE.md) add across ordered splits.
+Sublinear power bounds on balanced splits give expected linear
+comparisons, including for typical random triangular binary matrices
+on every weight order.
+
 [Binary staircase approximation](LINE_STAIRCASE.md) requires
 rank error of order at least √n. At this scale even triangular
 matrices with every transversal a basis capture arbitrary binary

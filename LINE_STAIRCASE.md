@@ -1,5 +1,10 @@
 # Binary matroids at the smallest possible staircase error scale
 
+[Local free product errors](FREE_MERGE.md) add across ordered splits.
+Sublinear power bounds on balanced splits give expected linear
+comparisons, including for typical random triangular binary matrices
+on every weight order.
+
 On 2s labels in a fixed layout let S be the staircase with quota i
 on the first i pairs. Layout order and increasing weight order are
 different. Write r for the rank function of a matroid N on these labels.
