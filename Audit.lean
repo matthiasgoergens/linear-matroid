@@ -2688,3 +2688,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectedVariation.contract
 #print axioms LinearMatroid.ProjectedVariation.triangle
 #print axioms LinearMatroid.ProjectedVariation.collision
+#print axioms LinearMatroid.ScaledPilot.transfer
+#print axioms LinearMatroid.ScaledPilot.glue
+#print axioms LinearMatroid.ScaledPilot.light
+#print axioms LinearMatroid.ScaledPilot.deviation

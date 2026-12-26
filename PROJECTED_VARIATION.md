@@ -1,5 +1,11 @@
 # Local errors survive submodular minimisation without amplification
 
+[Scaling capacities on random samples](SCALED_PILOT.md) gives exact
+optimisation in expected O(n + P Σ √f) comparisons for directed
+networks, summing optimal path loads f on finite arcs only. Here
+P = H log₂³(2H), H = 1 + log* n, up to constant factors. This gives
+linear comparisons for n/P² job types with arbitrary eligibility.
+
 Two matroids on the same labels disagree on at most k greedy membership
 bits in every order. Use either as one ingredient in a larger optimisation
 problem. **Can the surrounding problem multiply the error by changing

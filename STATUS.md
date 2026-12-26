@@ -1,5 +1,11 @@
 # Research status, 26 December 2026
 
+[Scaling capacities on random samples](SCALED_PILOT.md) gives exact
+optimisation in expected O(n + P Σ √f) comparisons for directed
+networks, summing optimal path loads f on finite arcs only. Here
+P = H log₂³(2H), H = 1 + log* n, up to constant factors. This gives
+linear comparisons for n/P² job types with arbitrary eligibility.
+
 [Greedy error under submodular minimisation](PROJECTED_VARIATION.md)
 never increases when replacing a local table. This gives several
 bits per cut with unrelated groupings on different edges, and an
