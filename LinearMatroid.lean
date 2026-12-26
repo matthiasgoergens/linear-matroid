@@ -568,3 +568,13 @@ import LinearMatroid.TwoSlots
 import LinearMatroid.SlotBarrier
 import LinearMatroid.Exterior
 import LinearMatroid.Interleave
+import LinearMatroid.TwoHop
+import LinearMatroid.DotWindow
+import LinearMatroid.DotReach
+import LinearMatroid.ConflictScan
+import LinearMatroid.ScanCredit
+import LinearMatroid.TimedPaths
+import LinearMatroid.MultiReserve
+import LinearMatroid.ReserveLayers
+import LinearMatroid.WireForecast
+import LinearMatroid.RecordCaps

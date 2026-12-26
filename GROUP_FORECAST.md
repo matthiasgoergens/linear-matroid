@@ -161,3 +161,7 @@ pass from mutual contacts to uncertified edges.
 computes the required representation coefficients, for example via
 unique paths over the binary field. The argument handles arbitrary
 fixed depth and gives a noisy partial answer on the current minor.
+
+[Saving a rejected rank](WIRE_FORECAST.md) extends the grouped
+argument to arbitrary depth, with a logarithmic cost in path
+length per wire.

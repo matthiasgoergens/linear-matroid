@@ -5,6 +5,50 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reusing earlier upper bounds](RECORD_CAPS.md) charges dense
+graphs by triangular patterns around each target. A finite-plane
+example forces many such charges for this decoder.
+
+[Saving a rejected rank](WIRE_FORECAST.md) extends chronological
+forecasts to reachability networks of arbitrary depth. Every cut
+wire pays once across all targets. Linear-size bounded-depth
+networks give linear comparison preparation.
+
+[Two marks per timed path](MULTI_RESERVE.md) gives a sharp half
+guarantee for disjoint marks. Keeping every path instead gives
+independent layers with a geometric tail. Fully disjoint timed
+paths can still carry rank at least the number of live tests.
+
+[Reserve one vertex of each path](TIMED_PATHS.md) respects the
+individual scan windows and gives independent representatives.
+The resulting rank bound ignores conflicts between strong components.
+A binary example rules out full disjointness within the windows.
+
+[Credit the other side of a Hall obstruction](SCAN_CREDIT.md)
+gives the minimum extra rank for a fixed scan. Six exceptions can
+force linear rank in the earlier blocker lists while the revised
+cost is zero. Large remaining costs require disjoint paths.
+
+[Testing incompatible pairs in one scan](CONFLICT_SCAN.md)
+allows cycles. A shared set of blocking labels costs its marginal
+rank once. Sampling columns handles bounded competition even
+when each competing column is arbitrarily large.
+
+[Rematching with partial orders](DOT_REACH.md) changes the orders
+for each Hall test. After k exceptions an acyclic graph of routes
+between columns of height h gives at most (1+h)k lost pairs.
+This also works with the unresolved edges of a transcript.
+
+[Order windows for crossing dots](DOT_WINDOW.md) bound matching
+loss by counting possible departures and arrivals separately in
+each column. Two exceptions can create quadratically many new
+reversed exchanges while the bound certifies zero crossing dots.
+
+[Where new exchanges can appear](TWO_HOP.md) locates both
+endpoints within two directed steps of a small set in the old
+graphs. This gives linear matching loss for bounded full degrees
+and bounded surviving component size on one side.
+
 [Inserting matched labels into the scan](INTERLEAVE.md) saves
 linear rank over placing them at the ends. Two spanning tests give
 the exact minimum charge. At zero cost only local disagreements

@@ -147,3 +147,7 @@ and the ledger inequality given the surviving record's weight.
 [GroupForecast.lean](LinearMatroid/GroupForecast.lean) checks the
 high-request replay. The composition and simultaneous preparation
 are written proofs.
+
+[Saving a rejected rank](WIRE_FORECAST.md) extends the grouped
+argument to arbitrary depth, with a logarithmic cost in path
+length per wire.
