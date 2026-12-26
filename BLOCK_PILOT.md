@@ -1,5 +1,10 @@
 # Keep local competition together while sampling shared constraints
 
+[Scaling matroid unions](UNION_PILOT.md) gives expected O(n + P r/√d)
+comparisons for the union of d copies of **any** matroid, with union
+rank r, H = 1 + log* n and P = O(H log₂³(2H)). The bound also handles
+mixtures, charging each winner according to its assigned type.
+
 A [single-label sample](SCALED_PILOT.md) can miss the cheaper member
 of each private pair. Sample whole pairs instead. The same idea works
 for unequal blocks, coupled by an arbitrary integer submodular cost.

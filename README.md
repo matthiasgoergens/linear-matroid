@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Scaling matroid unions](UNION_PILOT.md) gives expected O(n + P r/√d)
+comparisons for the union of d copies of **any** matroid, with union
+rank r, H = 1 + log* n and P = O(H log₂³(2H)). The bound also handles
+mixtures, charging each winner according to its assigned type.
+
 [Sampling whole blocks](BLOCK_PILOT.md) permits private competition
 and an arbitrary shared submodular cost. It gives linear comparisons
 with bounded blocks and O(n/(H³ log₂⁸(2H))) shared bits, H = 1 + log* n.

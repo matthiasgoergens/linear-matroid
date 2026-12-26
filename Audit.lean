@@ -2696,3 +2696,6 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockPilot.limit
 #print axioms LinearMatroid.BlockPilot.corrected
 #print axioms LinearMatroid.BlockPilot.charge
+#print axioms LinearMatroid.UnionPilot.couple
+#print axioms LinearMatroid.UnionPilot.delay
+#print axioms LinearMatroid.UnionPilot.errors
