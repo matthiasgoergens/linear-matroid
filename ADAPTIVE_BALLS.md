@@ -259,3 +259,53 @@ The general matroid question remains open. The proof uses the *same*
 pair as an exchange at both bases. Two separate directed matchings,
 even if both use short routes, do not directly give the squared
 probability in step 2.
+
+## Unions with strongly base-orderable operands
+
+There is a useful extension beyond unit-capacity jobs. Let M be the
+union of matroids N_i on supports S_i, extending by loops elsewhere.
+An independent set can be partitioned into independent sets, one per
+operand. Suppose each N_i is strongly base-orderable. That means any
+two bases have a bijection for which swapping **any subset** with its
+image preserves both bases. In particular common elements are paired
+to themselves, since otherwise a singleton exchange duplicates an
+element.
+
+Write r_i for local ranks and d_x for the number of supports containing
+x. With n ground labels use the budget
+
+    B = n + Σ_x ⌈log(1+d_x)⌉ + Σ_i r_i ⌈log(1+|S_i|)⌉.
+
+The same expected O(n log³(2+B/n)) bound holds, including minors and
+duals at original scale. In particular we get **linear comparisons**
+for bounded support sizes and O(n) incidences, regardless of overlap.
+Large rank-one supports also work when their aggregate toll fits.
+In the matching application this improves the degree charge on the
+job side to one logarithm per job even for dense presentations.
+
+To prove this, fix partitions of bases G,H into local independent
+sets I_i,J_i. Extend these independently to local bases and use a
+strong bijection in each operand. Think of extension entries as
+vacancies, even if their labels occur as real entries on the opposite
+side. We may swap any subset of pairs and then erase all vacancies.
+Each resulting local set is independent since it is a subset of
+the corresponding exchanged basis.
+
+Draw an arc from each real I entry to its paired real J entry,
+using a fresh private endpoint for each vacancy. Omit vacancy-vacancy
+pairs. Real labels have outdegree one exactly on G and indegree one
+exactly on H. So the paths starting at G−H must end in H−G or at
+vacancies. Swapping along one path keeps internal real labels assigned
+once on each side. If its endpoint were a vacancy, H would gain the
+starting label without losing anything, contradicting maximality.
+Thus these paths pair all differences, and each path gives a
+symmetric exchange. Strong exchange is used because a path might
+visit one operand several times.
+
+In the label-support incidence graph a path traverses each real label
+at most once across the whole family, and each support at most r_i
+times. Encode the walk at a label by stop or a support, and at a
+support by the next label. The total toll is at most B. The toll is
+unchanged on reversal, since both endpoints pay. Threshold and lift
+as for ordinary matching. This proof requires no procedure for finding
+the paths from comparisons.

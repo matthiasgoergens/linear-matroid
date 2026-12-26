@@ -6,8 +6,10 @@ a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
 [Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
-expected **linear comparisons** for sparse transversal presentations
-and sparse directed linkage networks, even with exponential growth.
+expected **linear comparisons** for sparse transversal presentations,
+sparse directed linkage networks and [sparse unions of bounded-size
+strongly base-orderable matroids](ADAPTIVE_BALLS.md#unions-with-strongly-base-orderable-operands),
+even with exponential growth.
 The proof uses symmetric exchanges and free structural computation.
 
 [Choosing a proxy after comparisons](SIX_PROXIES.md) costs exactly
