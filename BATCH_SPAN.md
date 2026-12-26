@@ -1,5 +1,9 @@
 # Pay for a mark or restart there
 
+[Move the prerequisites of a mark first](PARALLEL_SPAN.md) charges
+the minimum basis weight of the auxiliary matroid for dependency
+depths. A long chain can cost nothing once its rank is covered.
+
 Here is a way to combine [span tests](MARK_SPAN.md), [promotion
 batches](BATCH_CELLS.md) and [restarting](RESTART.md). In particular
 it handles the entire **loopless rank-one** case of the auxiliary

@@ -2787,3 +2787,9 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchSpan.attained
 #print axioms LinearMatroid.BatchSpan.legal
 #print axioms LinearMatroid.BatchSpan.best
+#print axioms LinearMatroid.ParallelSpan.virtualRank
+#print axioms LinearMatroid.ParallelSpan.virtualPick
+#print axioms LinearMatroid.ParallelSpan.deficit
+#print axioms LinearMatroid.ParallelSpan.cost
+#print axioms LinearMatroid.ParallelSpan.batch
+#print axioms LinearMatroid.ParallelSpan.schedule

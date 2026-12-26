@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Move the prerequisites of a mark first](PARALLEL_SPAN.md) charges
+the minimum basis weight of the auxiliary matroid for dependency
+depths. A long chain can cost nothing once its rank is covered.
+
 [Pay for a mark or restart there](BATCH_SPAN.md) bounds matching
 loss by a choice at each marked position. A loopless rank-one
 auxiliary matroid now costs at most four additional pairs even

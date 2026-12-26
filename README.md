@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Move the prerequisites of a mark first](PARALLEL_SPAN.md) charges
+the minimum basis weight of the auxiliary matroid for dependency
+depths. A long chain can cost nothing once its rank is covered.
+
 [Pay for a mark or restart there](BATCH_SPAN.md) bounds matching
 loss by a choice at each marked position. A loopless rank-one
 auxiliary matroid now costs at most four additional pairs even
