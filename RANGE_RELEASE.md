@@ -1,5 +1,8 @@
 # Persistent prices for interval releases
 
+[Laminar slot neighbourhoods](SLOT_TRANSPOSE.md) admit linear-time
+recognition and assignment from interval endpoints alone.
+
 [Skipping nested stretches](SLOT_CROSS.md) gives linear total time when
 strict containment depth is bounded among jobs involved in crossings.
 
