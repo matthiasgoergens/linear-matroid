@@ -2665,3 +2665,13 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseFold.triangle
 #print axioms LinearMatroid.SafeRelease.spans
 #print axioms LinearMatroid.SafeRelease.complete
+#print axioms LinearMatroid.Resolution.includePick
+#print axioms LinearMatroid.Resolution.gap
+#print axioms LinearMatroid.Resolution.block
+#print axioms LinearMatroid.Resolution.increment
+#print axioms LinearMatroid.Resolution.step
+#print axioms LinearMatroid.Resolution.geometric
+#print axioms LinearMatroid.Resolution.ticket
+#print axioms LinearMatroid.Resolution.ledger
+#print axioms LinearMatroid.Resolution.triangle
+#print axioms LinearMatroid.Resolution.squareStep

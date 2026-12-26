@@ -503,3 +503,4 @@ import LinearMatroid.JointPrice
 import LinearMatroid.ReleaseWitness
 import LinearMatroid.ReleaseFold
 import LinearMatroid.SafeRelease
+import LinearMatroid.Resolution

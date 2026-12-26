@@ -1,5 +1,10 @@
 # Reducing optimisation to highly connected minors
 
+[Changing resolution](RESOLUTION.md) charges interactions by rank
+loss at each scale. It gives expected linear comparisons under a
+summability condition on arbitrary matroid partitions, or on job
+window lengths, and a related bound for matrix approximations.
+
 The class of all matroids is minor-closed. Even a *proper* minor-closed
 class can contain all binary matroids (take the binary class itself,
 or all representable matroids). So closure alone does not get us away

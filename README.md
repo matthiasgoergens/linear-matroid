@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Changing resolution](RESOLUTION.md) charges interactions by rank
+loss at each scale. It gives expected linear comparisons under a
+summability condition on arbitrary matroid partitions, or on job
+window lengths, and a related bound for matrix approximations.
+
 [Safe releases](SAFE_RELEASE.md) preserve every prefix span after
 deleting marked labels in a contraction. At prefix width two every
 maximal safe release returns all obtainable winners. Independent
