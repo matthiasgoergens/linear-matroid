@@ -1546,3 +1546,10 @@ bases in which a constant fraction of the sampled labels are rows
 with O(k) distinct improving neighbours collectively. The basis
 can depend on the sample. The distribution must be chosen before
 the sample. Please let me know if this connects to your constructions.
+
+## Shared extrema
+
+[JUMP_HISTOGRAM](JUMP_HISTOGRAM.md) lets us pay for the actual number
+of distinct sample thresholds per label across a menu. Can your
+constructions give large menus with few distinct extrema even when
+the partner sets themselves vary widely?

@@ -2433,3 +2433,6 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenTargets.moment
 #print axioms LinearMatroid.HiddenTargets.coverage
 #print axioms LinearMatroid.HiddenTargets.rare
+#print axioms LinearMatroid.JumpHistogram.better
+#print axioms LinearMatroid.JumpHistogram.distinct
+#print axioms LinearMatroid.JumpHistogram.decode

@@ -464,3 +464,4 @@ import LinearMatroid.SpanGap
 import LinearMatroid.CycleBudget
 import LinearMatroid.HiddenWires
 import LinearMatroid.HiddenTargets
+import LinearMatroid.JumpHistogram
