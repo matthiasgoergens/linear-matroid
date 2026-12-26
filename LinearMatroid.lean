@@ -582,3 +582,4 @@ import LinearMatroid.UnionRoutes
 import LinearMatroid.SlotLayers
 import LinearMatroid.PivotCube
 import LinearMatroid.LongDetours
+import LinearMatroid.LocalBatches

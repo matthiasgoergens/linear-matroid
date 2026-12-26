@@ -1,5 +1,8 @@
 # Robust inversion matching by promoting batches
 
+[Local promotion tests](LOCAL_BATCHES.md) run on independently chosen
+subsequences, sharing one rank charge across compatible events.
+
 [Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
 argument to recursive cuts. A complete bipartite set of backward
 exchanges can cost one unit, independent of its vertex cover.

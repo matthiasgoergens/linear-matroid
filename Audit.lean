@@ -3043,3 +3043,6 @@ open LinearMatroid
 #print axioms LinearMatroid.SlotLayers.fixedLoad
 #print axioms LinearMatroid.SlotLayers.predecessor
 #print axioms LinearMatroid.SlotLayers.roundDepth
+#print axioms LinearMatroid.LocalBatches.stable
+#print axioms LinearMatroid.LocalBatches.localDeficit
+#print axioms LinearMatroid.LocalBatches.simultaneous
