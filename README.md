@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Vary the candidates](SURPLUS_TEST.md) bypasses an unbounded
+contraction cost. In auxiliary rank one at most four further pairs
+are lost if all Y precede the mark, regardless of dependency depth.
+
 [Match the prefix and keep its surplus](PREFIX_PIVOT.md) bypasses
 long prerequisite chains at a rank cost for switching contractions.
 In auxiliary rank one this gives loss at most four beyond the initial

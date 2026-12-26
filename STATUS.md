@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Vary the candidates](SURPLUS_TEST.md) bypasses an unbounded
+contraction cost. In auxiliary rank one at most four further pairs
+are lost if all Y precede the mark, regardless of dependency depth.
+
 [Match the prefix and keep its surplus](PREFIX_PIVOT.md) bypasses
 long prerequisite chains at a rank cost for switching contractions.
 In auxiliary rank one this gives loss at most four beyond the initial

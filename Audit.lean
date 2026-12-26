@@ -2798,3 +2798,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixPivot.distance
 #print axioms LinearMatroid.PrefixPivot.cost
 #print axioms LinearMatroid.PrefixPivot.batch
+#print axioms LinearMatroid.SurplusTest.count
+#print axioms LinearMatroid.SurplusTest.fewer
+#print axioms LinearMatroid.SurplusTest.cost
+#print axioms LinearMatroid.SurplusTest.batch

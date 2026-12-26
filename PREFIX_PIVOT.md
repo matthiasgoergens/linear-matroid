@@ -1,5 +1,9 @@
 # Match the prefix and keep its surplus
 
+[Vary the candidates](SURPLUS_TEST.md) bypasses an unbounded
+contraction cost. In auxiliary rank one at most four further pairs
+are lost if all Y precede the mark, regardless of dependency depth.
+
 [Parallel promotion](PARALLEL_SPAN.md) charges a mark for the depth
 of its prerequisites. Here we can eliminate a long chain even when
 every prerequisite really is needed by that schedule. The price is
