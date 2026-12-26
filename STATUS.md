@@ -1,5 +1,40 @@
 # Research status, 26 December 2026
 
+[Reordering across marks](MARK_SPAN.md) uses a rank-at-most-k
+matroid to decide which labels can move earlier. It can recover
+almost every pair when restarting gives zero, but a rank-one
+example defeats the new rule in both directions.
+
+[Rematching between greedy disagreements](RESTART.md) handles
+arbitrary alternation when the average prefix imbalance at the
+marked positions is bounded. A single mark can require changing
+arbitrarily many partners.
+
+[Testing entire rows in disjoint windows](ROW_WINDOW.md) gives
+linear matching loss for a bounded number of passes, with arbitrary
+row sizes and a separate penalty for misplaced labels.
+
+[Recomputing the optima](REFIT.md) after deleting k labels leaves
+at most 4k reversed-exchange components crossing the old partitions
+across both graphs combined. This gives linear matching loss when
+the recomputed components have bounded size.
+
+[A single hole defeats cheap splitting](DENSE_SPLIT.md) gives a rational
+example where every cheap tree retains a large leaf with different
+minors. Dense exchanges give a separate matching rule for such leaves.
+
+[Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
+argument to recursive cuts. A complete bipartite set of backward
+exchanges can cost one unit, independent of its vertex cover.
+
+[Strong components after deletion](SEED_COMPONENTS.md) share a rank
+budget of k after k exceptions. Matching loss is linear for bounded
+component size and for simple directed cycles of arbitrary length.
+
+[Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
+disagreement of two greedy answers after any comparison transcript.
+Lean verifies the hitting set and parallel closure characterisations.
+
 [Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
 test on arbitrary exchange graphs. When one reversed graph is a
 matching, bounded average late competition gives linear matching loss.

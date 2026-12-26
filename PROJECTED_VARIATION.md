@@ -1,5 +1,9 @@
 # Local errors survive submodular minimisation without amplification
 
+[Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
+disagreement of two greedy answers after any comparison transcript.
+Lean verifies the hitting set and parallel closure characterisations.
+
 [Scaling matroid unions](UNION_PILOT.md) gives expected O(n + P r/√d)
 comparisons for the union of d copies of **any** matroid, with union
 rank r, H = 1 + log* n and P = O(H log₂³(2H)). The bound also handles

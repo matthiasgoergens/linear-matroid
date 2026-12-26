@@ -550,3 +550,11 @@ import LinearMatroid.TriangularTest
 import LinearMatroid.MixedTests
 import LinearMatroid.RestoreTest
 import LinearMatroid.LateSupport
+import LinearMatroid.JointSeeds
+import LinearMatroid.SeedCharge
+import LinearMatroid.RankSplit
+import LinearMatroid.DenseSplit
+import LinearMatroid.Refit
+import LinearMatroid.RowWindow
+import LinearMatroid.Restart
+import LinearMatroid.MarkSpan

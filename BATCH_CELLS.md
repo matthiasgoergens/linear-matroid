@@ -1,5 +1,13 @@
 # Robust inversion matching by promoting batches
 
+[Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
+argument to recursive cuts. A complete bipartite set of backward
+exchanges can cost one unit, independent of its vertex cover.
+
+[Strong components after deletion](SEED_COMPONENTS.md) share a rank
+budget of k after k exceptions. Matching loss is linear for bounded
+component size and for simple directed cycles of arbitrary length.
+
 [Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
 test on arbitrary exchange graphs. When one reversed graph is a
 matching, bounded average late competition gives linear matching loss.

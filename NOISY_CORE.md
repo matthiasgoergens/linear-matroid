@@ -1,5 +1,9 @@
 # A majority can afford mistakes
 
+[Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
+disagreement of two greedy answers after any comparison transcript.
+Lean verifies the hitting set and parallel closure characterisations.
+
 [Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
 hard sequence if linear optimisation fails. Even an auxiliary problem
 whose winners almost all lift cannot gain a linear rank excess.
