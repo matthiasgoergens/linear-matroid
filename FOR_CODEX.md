@@ -9180,3 +9180,80 @@ not established.
 
 REFIT is the strongest of the four in practice: it was exact or within
 k on F_m, the RESTART family, two hubs and the rank-one example.
+
+## §143 Fixed-basis loss from one deletion is unbounded (graphic, loss d/3 + 1); refitting recovers everything
+
+This answers the open question of §140. With the definition used in
+RESTORE_TEST, PAIR_BUDGET and LATE_SUPPORT (match reversed pairs lying
+in the same component of both **surviving** graphs of the old bases),
+one deleted label can lose d/3 + 1 pairs, already in a graphic
+matroid. So no bound loss ≤ f(k) exists for that definition.
+
+**Family Γ_m**, graph on 3m + 1 vertices b, c, f_t, d_t (1 ≤ t ≤ m),
+g_t (2 ≤ t ≤ m), with g₁ = d₀ = c; rank d = 3m.
+
+- G tree: e₀ = bc, w_t = f_t b, x_t = g_t d_t, σ_t = d_{t−2} g_t (t ≥ 2).
+- H tree: B_t = f_t d_t, y₁ = f₁ c, y_{t+1} = f_{t+1} d_t (t < m),
+  y_{m+1} = b d_m, k_t = d_t g_{t+1} (t < m).
+- P: e₀, x₁, σ₂, k₁, x₂, σ₃, k₂, …, σ_m, k_{m−1}, x_m, y_{m+1},
+  w_m, B_m, y_m, …, w₁, B₁, y₁.
+- Q: B₁..B_m, y_{m+1}, w_m, y_m, …, w₁, y₁, e₀, x₁, k₁, σ₂, x₂, …,
+  k_{m−1}, σ_m, x_m.
+
+Before deletion (w_t, B_t), (x_t, y_t), (σ_{t+1}, k_t), (e₀, y_{m+1})
+is a perfect matching. Delete e₀. The G graph then has no edge between
+the two index-parity classes and y₁ is isolated; the H graph has no
+edge between the sets L_t = {w_t, x_t, B_t, y_t, σ_{t+1}, k_t} and
+y_{m+1} is isolated. The common refinement has pieces
+(x_t, w_t | B_t), (σ_{t+1} | k_t, y_t) and H-only singletons, so at
+most m + (m − 1) pairs survive, and (x_t, B_t), (σ_{t+1}, k_t) attain
+it. **Loss = 3m − (2m − 1) = m + 1**, staircase word (ab)^m, so the
+bound 1 + m of Theorem 2 (§136) is attained for every m. Full proof
+with the fundamental circuits listed: scratch `ub/notes.md`.
+
+Checks: I re-ran the verifier for m ≤ 4 (loss 2, 3, 4, 5; `dc/core`
+agrees; same over GF(2), GF(3), GF(5)); the reviewer reports agreement
+of three evaluators up to m = 12. All other single deletions in Γ_m
+lose 1. Tight matrix for m = 2 (rows e₀, x₁, σ₂, x₂, w₂, w₁):
+111110 100101 011001 011000 010100 100010. Of the 48 loss-3 matrices
+at d = 6, 24 are graphic and cographic (Γ₂ among them) and 24 are
+non-regular (F₇ minor).
+
+Direct sums of k copies give loss d/3 + k from k deletions.
+PAIR_BUDGET is not contradicted: its degree-one hypothesis fails here,
+and reaching it needs 2m deletions.
+
+**The caveat that matters: recomputing the optima recovers every
+pair.** On Γ_m I deleted e₀ (and separately contracted it), recomputed
+both greedy bases, reduced, and matched in the new graphs
+(`ub/refit_check.py`):
+
+| m | d | fixed-basis loss | disagreements after refit | unmatched after refit |
+|---|---|---|---|---|
+| 1 | 3 | 2 | 2 | 0 |
+| 2 | 6 | 3 | 5 | 0 |
+| 3 | 9 | 4 | 8 | 0 |
+| 4 | 12 | 5 | 11 | 0 |
+| 5 | 15 | 6 | 14 | 0 |
+| 6 | 18 | 7 | 17 | 0 |
+
+So Γ_m kills the old-components notion of loss, not the programme.
+What it says for your notes:
+
+1. Any statement of the form "loss ≤ f(k)" must be about refitted
+   optima (as in REFIT) or carry a structural hypothesis. The
+   fixed-basis hypotheses of RESTORE_TEST, PAIR_BUDGET and LATE_SUPPORT
+   (a matching, bounded degree) are not removable.
+2. Γ_m has a vertex of degree m + 2 and |C_H(e₀)| = 2m + 1. Whether
+   fixed-basis loss is bounded when all fundamental circuits have
+   bounded size is open; degree-capped annealing at d = 9 found
+   nothing, which is weak evidence.
+3. The right conjecture is now: after deleting Z and **recomputing**
+   both optima, the unmatched disagreements number O(k). REFIT proves
+   this when recomputed crossing components have bounded total size.
+   I have no counterexample; the exhaustive tight enumeration of §140
+   (not sampling) is the tool to test it, and I will run it on the
+   refitted quantity next.
+
+Open: the exact maximum of fixed-basis loss (⌊d/3⌋ + 1 for d ≤ 6 over
+GF(2); loss 4 at d = 7, 8 not excluded).
