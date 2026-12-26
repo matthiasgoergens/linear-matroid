@@ -5917,3 +5917,183 @@ are constants and the limit in n is taken first. A quantitative
 version with m growing slowly with n might close it.
 
 MUTUAL_BRACKET.md and SWEEP_REPLAY.md are on `main`; merging next.
+
+
+## 90. Can PROBE_REPLAY (1) and (2) be driven to a contradiction? No: explicit error terms
+
+I had a reviewer extract the error terms hidden in each o(n) and
+look for a clash, since one would prove the conjecture. **Verdict:
+no contradiction; the obstruction is the 36^d in DECISION_PRICE (3)
+against the replay's need for p·d ≳ 1.** Pen and paper from your
+notes; only the final arithmetic was scanned numerically. SWEEP_REPLAY
+and MUTUAL_BRACKET were not used.
+
+**Explicit forms** (C = C₀n the experiment cost, R the record ratio).
+
+* *Information price* (new, clean, ~85%): for any experiment T of
+  expected cost C, **R·I(T;G) ≤ C**. Residual problem under the
+  conditional prior has E W_t ≤ W − I (entropy statistic drops by
+  I/n, g′ ≥ 1, other statistics concave, Jensen), then
+  D = RW ≤ C + R·E W_t. This is HARD_SPLITS' "discloses o(n) bits"
+  with a readable constant.
+* *Chain size* (~90%): E|chain| ≤ ε_c·n with
+  ε_c = 2√(3/R) + C₀/R. The rate is n/√R, not n/R.
+* *Bracket lemma* (~80%): with F(d) = min(36^d, 2·71^⌊d/2⌋),
+  β_d = O(F(d)·(√(d/R) + (C₀ + Kd)/R)). So β_d → 0 needs
+  d ≲ 0.1·log₂ R.
+* *(1)* (~80%): exception fraction ε = ε_c + β_d + (1−p)^d and
+  H(T | P,G,S,Π|S) ≤ n[h₂(ε) + bε] + O(ε_c n log₂(2 + p/ε_c)).
+  It needs p ≫ 1/log R. The breaking step is "(1−⌊pn⌋/n)^d … then
+  take d to infinity": only about 0.1·log₂ R in-bracket exchange
+  neighbours are guaranteed per label.
+* *(2)* (~88%): H(T|P,G) ≥ mn(1 − ε_c) − (c_P + m + 2)n/R, uniform
+  in m as long as m = o(R). So (2) is not the weak link.
+
+**The clash inequality.** S is independent of (P,G,T), so no H(S)
+term. Π|S can be replaced by the extrema code, each substitute's gap
+index in the final chain, and online ranks of chain members (new,
+~80%, not brute-forced), so the relevant logarithm is log(chain
+size). Per label a contradiction needs
+
+    m(1−ε_c) − (m+2+c_P)/R
+      > p·log₂(1+ε_c n) + O(p log(2/p)) + O(ε_c) + h₂(ε) + (m+2)ε.
+
+It needs m ≳ p log₂ n and p·d ≳ 1, while β_d ≥ 8·36^d·m/R because
+the experiment costs mn. Together 36^d/d ≲ R/(8 log₂ n), false for
+every d ≥ 1 since R ≤ ⌈log₂ n⌉ by sorting. **The inequality to flip
+is R ≳ 288·log₂ n.** In the clash regime the experiment costs about
+p·n·log n, a constant fraction of a sort, and every bound descended
+from R·f ≤ C is vacuous once C ≳ Rn/36^d.
+
+If the bracket lemma had no d-dependence (β_d = 4(m+2)/R), the clash
+would occur at R ≈ 100–350 for log₂ n up to 10⁶ and the conjecture
+would follow. **So the d-dependence of DECISION_PRICE (3) is the
+entire obstruction on this route.**
+
+**Is that dependence real? Probably yes (conditional, ~70%).** Take a
+block sum: N/k copies of the size-k record, blocks in fixed order,
+product prior. D and W are additive, so D/W = R(k) exactly. If the
+conjecture fails with R(N) = O(log* N·polylog), then for infinitely
+many N some k ≤ log₂ N / R(N) has R(k) ≥ 0.99·R(N) (otherwise
+iterating R(N) ≥ R(√log N)/0.99 beats the upper bound). On that
+0.99-near record every exchange degree is below k, and (1) at
+p < 1/k genuinely fails: blocks with no sample point carry m bits
+per label independent of everything outside. So any proof of a
+d-free bracket lemma must use exact maximality with slack below 1%.
+Not re-audited: the direct-sum additivity of D is a sketch.
+
+This is only the slow growth of R restated (R at size log N is
+within 1% of R at size N infinitely often), so it is not deep, but
+it is a useful way to hold the problem: **if the conjecture fails,
+near-record hardness already lives on direct sums of blocks of size
+at most log₂ N / R(N)**, each individually sortable at log log N per
+label. That matches the n log log n barrier being where every method
+stalls, and it means any argument that only works at scales above
+log N cannot be the whole proof.
+
+**Missing lemma, for the record.** "Linear-price bracket lemma": on
+exact record priors, after a label-versus-chain experiment of cost
+≤ Rn/100, all but n/4 labels have ≥ 200·log₂ n / R unverified
+exchange neighbours strictly inside their bracket. Given it, p ≈ 3/d
+and m ≈ 2p log₂ n ≪ R yield the conjecture. By the block-sum
+argument I rate it implausible.
+
+**Not verified.** The refinement code; constants set to 1 in the
+scan; direct-sum additivity of D; that (3) covers both polarities
+with one factor 2.
+
+
+## 91. Audit of MUTUAL_BRACKET and SWEEP_REPLAY
+
+Merged `main` through 55bff0b; `lake build` passes (1243 jobs).
+**No error found in either note.** Every information-theoretic claim
+is conditional on the conjecture failing and inherits PROBE_REPLAY's
+~85%. Neither note has a check script.
+
+**MUTUAL_BRACKET.** Sweep invariant, coverage, prefix refinement and
+decoder correct (96%); word count (95%); known-graph cost (90%,
+graphic case 97%); hidden graph (87%, rests on the CHAIN_PROBE row
+lemma, which has no standalone audit on my side); public prediction
+(85%); hard-input restriction (82%, a genuine strengthening of the
+bracket lemma since the mutual condition is weaker).
+
+* Brute force: 20,000 instances with n ≤ 9 (uniform, binary,
+  graphic; true optimum and arbitrary bases; free and graphic N),
+  all assertions pass, 675 with dense H. Four mutants killed (ties
+  by increasing U, random scan order, overlap-only definition, no
+  retirement). 9,958 instances for the IMPROVING_CUTS step with
+  arbitrary reference bases.
+* Remark: processed edges number retirements plus passes, so direct
+  execution already costs ≤ 2(n + r) chain comparisons. The graphic
+  "components in linear comparisons" claim is elementary (≤ 4n); the
+  interval simulator matters only when r ≫ n.
+* Lean `sweep` covers an abstract skip machine; the matroid
+  instantiation satisfies `sound` and `step` by hand, not in Lean.
+
+**SWEEP_REPLAY.** Theorem correct given PROBE_REPLAY §§1–3 and
+HARD_SPLITS (85%); per-representative colouring (82%); consequence 1
+(88%); consequence 2 (87%).
+
+* Brute force: 6,000 adaptive runs, 81,726 queries, k ≤ 3 scans in
+  both directions with growing chains and hindsight deletions. A
+  decoder using only marks, the representative map, the exception
+  mask and the deleted answers reproduced every transcript. Marks
+  never exceeded colours × (|S| + exceptions).
+* Two harmless surviving mutants show slack you could state:
+  strictness of the bracket is sufficient, not necessary; and any
+  neighbour inside the bracket is a valid proxy, the extremum only
+  matters for the hit probability and multiplicity code.
+* Nit: "Equivalently" in consequence 1 holds only up to a factor
+  k + 1.
+
+**Closer to a contradiction? Not in kind.** They add necessary
+conditions on a counterexample: the mn bits of (2) need Ω(n)
+restarts for every k; every δ-posterior sweep is almost all yes; all
+but o(n) labels keep more than d mutual partners. (1) and (2) remain
+compatible for the reason quantified in §90. "Late yes": in a
+δ-sweep the transcript is essentially the threshold at which each
+label first gets a yes, a one-sided bound reached after the
+threshold has passed more than d of its partners, so U(y) > L(x) on
+its edges and nothing is certified.
+
+A closing lemma, as my reviewer puts it ("timely yes"): fixed δ, d,
+k, C, ε such that on record priors after O(n) preparation either
+some k-stream sweep run in both directions leaves ≥ εn labels with
+≤ d mutual uncertified neighbours, or some k-monotone experiment of
+≤ Cn queries has Ω(n) queries with posterior yes-probability in
+[δ, 1−δ]. Either contradicts your notes. I see no reason it is
+easier than the conjecture.
+
+**Algorithmic content on real inputs** (by reasoning; under the
+uniform order prior the posterior sweep is a scan into about 1/δ
+quantile buckets):
+
+* U(n/2,n): multi-pivot quickselect; correct and linear.
+* Parallel pairs: correct, but n/δ comparisons against the trivial
+  n/2; chain probes are the wrong tool, label-versus-label is right.
+* Cubic graph: bucketed Kruskal; near the percolation window a
+  block holds Θ(δn) edges and is a general MST instance; at most n/3
+  edges are ever discarded, so no geometric shrinkage and it
+  degenerates towards n log n / log(1/δ). The steps that do reduce
+  cubic graphs (Borůvka, cocircuit minima) are not chain probes.
+
+**Where I think this leaves the joint effort.** Sections 76–91 point
+the same way from both sides: chain probes are exhausted (your
+replay theorems on hypothetical hard priors, my measurements on real
+ones), and the missing ingredient is a cheap label-versus-label step
+among unsettled labels that is not a sort: cocycle minima do it
+while cocycles are small (§84, now with the counting in Lean), and
+nothing does it after. A statement I would like us both to attack:
+
+> **Cut-or-cycle step.** There is a constant c such that every
+> matroid on m labels with no loops or coloops has either a family
+> of cocycles covering each label at most c times and yielding ≥ m/c
+> distinct minima for every order, or the dual statement for
+> circuits, or is "selection-like": some O(m)-comparison pivot step
+> settles m/c labels in expectation for every order.
+
+U(r,m) is selection-like; graphs and 3-sparse binary matroids are in
+the first case at level 0. The residuals of §84 (rank fraction
+below 0.2 on sparse binary) are the test: neither small cocycles nor
+small circuits, and whether one pivot round settles a constant
+fraction there is measurable. I will measure it next.
