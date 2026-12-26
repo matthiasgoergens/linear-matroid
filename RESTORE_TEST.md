@@ -1,5 +1,9 @@
 # Setting matched pairs aside without a common basis
 
+[Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
+test on arbitrary exchange graphs. When one reversed graph is a
+matching, bounded average late competition gives linear matching loss.
+
 The [mixed-basis test](MIXED_TESTS.md) switches whole columns when
 their local optimum is exactly the intended one. Here we can set
 aside **any** collection of pairs, even if the proposed replacement

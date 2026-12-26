@@ -523,3 +523,4 @@ import LinearMatroid.AdjacentBudget
 import LinearMatroid.TriangularTest
 import LinearMatroid.MixedTests
 import LinearMatroid.RestoreTest
+import LinearMatroid.LateSupport

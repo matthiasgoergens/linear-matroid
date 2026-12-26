@@ -1,5 +1,9 @@
 # Charging broken pairs to ranks on a line
 
+[Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
+test on arbitrary exchange graphs. When one reversed graph is a
+matching, bounded average late competition gives linear matching loss.
+
 [Restoring deleted labels](RESTORE_TEST.md) lets us set matched pairs
 aside without a common basis. For two surviving matchings, any large
 loss requires many paths through bad pairs alone.
