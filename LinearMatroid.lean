@@ -532,3 +532,4 @@ import LinearMatroid.Refit
 import LinearMatroid.RowWindow
 import LinearMatroid.Restart
 import LinearMatroid.MarkSpan
+import LinearMatroid.BatchSpan

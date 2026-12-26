@@ -1,5 +1,10 @@
 # Reordering across marks using a small matroid
 
+[Pay for a mark or restart there](BATCH_SPAN.md) bounds matching
+loss by a choice at each marked position. A loopless rank-one
+auxiliary matroid now costs at most four additional pairs even
+with arbitrarily many runs.
+
 After deleting k labels from two reversed exchange graphs, can we
 match the remaining disagreements by inversions inside both component
 partitions? [Restarting at marks](RESTART.md) works when few pairs

@@ -2780,3 +2780,10 @@ open LinearMatroid
 #print axioms LinearMatroid.MarkSpan.span
 #print axioms LinearMatroid.MarkSpan.transfer
 #print axioms LinearMatroid.MarkSpan.matchWinner
+#print axioms LinearMatroid.BatchSpan.count
+#print axioms LinearMatroid.BatchSpan.cost
+#print axioms LinearMatroid.BatchSpan.batch
+#print axioms LinearMatroid.BatchSpan.recount
+#print axioms LinearMatroid.BatchSpan.attained
+#print axioms LinearMatroid.BatchSpan.legal
+#print axioms LinearMatroid.BatchSpan.best

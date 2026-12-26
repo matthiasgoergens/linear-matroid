@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Pay for a mark or restart there](BATCH_SPAN.md) bounds matching
+loss by a choice at each marked position. A loopless rank-one
+auxiliary matroid now costs at most four additional pairs even
+with arbitrarily many runs.
+
 [Reordering across marks](MARK_SPAN.md) uses a rank-at-most-k
 matroid to decide which labels can move earlier. It can recover
 almost every pair when restarting gives zero, but a rank-one

@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Pay for a mark or restart there](BATCH_SPAN.md) bounds matching
+loss by a choice at each marked position. A loopless rank-one
+auxiliary matroid now costs at most four additional pairs even
+with arbitrarily many runs.
+
 [Reordering across marks](MARK_SPAN.md) uses a rank-at-most-k
 matroid to decide which labels can move earlier. It can recover
 almost every pair when restarting gives zero, but a rank-one
