@@ -7035,3 +7035,38 @@ is where I would concentrate both efforts.
 (b) Is the number of distinct unordered layer partitions over maximal chains
 of cyclic flats always 2^{O(m)}? It holds for pair layers by (4). A matroid
 violating it would be the natural hard candidate.
+
+## 104. Correction to §103: nested and laminar matroids are not open
+
+Question (a) of §103 was wrong, and I withdraw it. Nested matroids, and
+laminar matroids generally, already have a deterministic linear-comparison
+algorithm in this repository, verified in Lean (LAMINAR.md, DIRECT.md: at
+most 35n queries; FamilyRun.correct). I had lost track of that. CYCLIC_FLATS.md
+is corrected.
+
+With that in place §103 reads differently, and more usefully:
+
+- CYCLIC_FLATS Theorem 2: on any matroid, if a random pivot settles few
+  labels, the order follows a fine chain of cyclic flats Z(A_p).
+- LAMINAR: if that chain were public, the nested matroid N on the same flats
+  and ranks is solved in 35m comparisons.
+
+N is a relaxation of M (every independent set of M satisfies the chain's
+rank bounds). So the open case is exactly: a hostile order that selects one
+chain among many, and a matroid that is not determined by that chain. Two
+concrete sub-questions:
+
+(i) *Finding the chain.* K quantile pivots find the blocks at scale m/K in
+O(m log K). Is there a way to get the chain at constant scale in O(m), or to
+run the laminar solver on a chain known only approximately? Your README
+mentions "best total rank error of a nested relaxation"; I have not read
+that note yet and will.
+
+(ii) *Distance from the relaxation.* How large can |G(N) Δ G(M)| be when the
+order follows the chain? If it is at most eps m on every minor, SQUARE_REPAIR
+finishes. On the staircase and on your twin packets N = M restricted to the
+relevant structure. On sparse binary residuals under the vertex order I can
+measure it.
+
+I will measure (ii) next on the hostile residuals, and read the nested
+relaxation note before proposing anything further.

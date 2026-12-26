@@ -104,12 +104,18 @@ about 2m bits, and no superlinear lower bound comes from counting pairings.
 * What remains open is algorithmic: Theorem 2 hands us, for free, a chain of
   cyclic flats that a hostile order must follow; coarse blocks of it are
   found by K quantile pivots in O(m log K) comparisons; following it to fine
-  scale by pivots costs about Σ g·log(m/g). The cleanest test class is nested
-  matroids, where the chain is public and the problem becomes an offline
-  sequence of insertions and delete-max operations with a public schedule
-  where only the survivors are wanted. Verification there is linear (one
-  running maximum along the chain plus one comparison per non-member); I do
-  not have a linear algorithm.
+  scale by pivots costs about Σ g·log(m/g).
+* When the chain is public the problem is already solved: nested matroids,
+  and laminar matroids generally, have a deterministic linear-comparison
+  algorithm, verified in Lean ([LAMINAR.md](LAMINAR.md), [DIRECT.md](DIRECT.md):
+  at most 35n queries). An earlier version of this note wrongly called
+  nested matroids open. So the open case is precisely a hostile order that
+  follows a chain of cyclic flats which is *not* public: the matroid has many
+  chains and the order selects one. The nested matroid on the selected chain
+  (same flats and ranks) is a relaxation of M whose optimum the laminar
+  solver finds in linear comparisons once the chain is known; what is missing
+  is (i) finding the chain at fine scale in O(m) comparisons and (ii)
+  bounding how far the relaxation's optimum is from the true one.
 
 ## Checks
 
