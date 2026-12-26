@@ -2338,3 +2338,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionLayers.touch
 #print axioms LinearMatroid.ProjectionLayers.smallUnion
 #print axioms LinearMatroid.ProjectionLayers.charge
+#print axioms LinearMatroid.StablePivots.squeeze
+#print axioms LinearMatroid.StablePivots.union
+#print axioms LinearMatroid.StablePivots.intersection
+#print axioms LinearMatroid.StablePivots.pack

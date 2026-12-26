@@ -1349,3 +1349,10 @@ rows with suspension penalty 12. The score is O(n/2^h).
 The union of sparse annihilator supports stays small because
 every column touching it exactly once must have been suspended.
 This leaves adaptive basis changes and local restoration open.
+
+STABLE_PIVOTS.md characterises reciprocal pivot batches by f(U)=X,
+g(X)=U (outsider wins after contracting B-U, row losses on B+X).
+They are the ideals of a poset. From arbitrary local losses U,
+X=f(U), Y=g(X) give k correct changes on each side at once.
+Local and residual intervals pack into old intervals by containment.
+The new pair need not itself be stable.

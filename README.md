@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Stable pivot batches](STABLE_PIVOTS.md) are exactly the ideals of
+a dependency order. Two projections test them without pairing up
+the endpoints. A two-step update also packs local and remaining
+error intervals together into the old profile.
+
 [Sparse binary layers](PROJECTION_LAYERS.md) limit the union of
 small projections even when the release limit grows linearly
 with n for each fixed degree parameter. The obstruction holds

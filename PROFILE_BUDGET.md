@@ -1,5 +1,10 @@
 # Charging a two-sided random minor to the original errors
 
+[Stable pivot batches](STABLE_PIVOTS.md) are exactly the ideals of
+a dependency order. Two projections test them without pairing up
+the endpoints. A two-step update also packs local and remaining
+error intervals together into the old profile.
+
 Take an arbitrary matroid with reference basis B and a strict weight
 order. Release rows S ⊆ B and outsiders T ⊆ E − B. In the local problem
 contract B − S, delete the other outsiders, and start with basis S.
