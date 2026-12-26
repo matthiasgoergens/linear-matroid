@@ -2588,3 +2588,16 @@ open LinearMatroid
 #print axioms LinearMatroid.NoisyCore.root
 #print axioms LinearMatroid.NoisyCore.repair
 #print axioms LinearMatroid.NoisyCore.price
+#print axioms LinearMatroid.CriticalDensity.capped
+#print axioms LinearMatroid.CriticalDensity.survives
+#print axioms LinearMatroid.CriticalDensity.transfer
+#print axioms LinearMatroid.CriticalDensity.contract
+#print axioms LinearMatroid.CriticalDensity.floor_preserved
+#print axioms LinearMatroid.CriticalDensity.trim
+#print axioms LinearMatroid.CriticalDensity.mass
+#print axioms LinearMatroid.CriticalDensity.boost
+#print axioms LinearMatroid.CriticalDensity.complement
+#print axioms LinearMatroid.CriticalDensity.quarter
+#print axioms LinearMatroid.CriticalDensity.threshold
+#print axioms LinearMatroid.CriticalDensity.square
+#print axioms LinearMatroid.CriticalDensity.plateau

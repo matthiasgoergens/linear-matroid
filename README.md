@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
+hard sequence if linear optimisation fails. Even an auxiliary problem
+whose winners almost all lift cannot gain a linear rank excess.
+
 [Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
 auxiliary problem. For restrictions the best expected score is
 a distance to a transformed basis polytope at balanced rank.

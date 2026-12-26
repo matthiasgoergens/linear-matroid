@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
+hard sequence if linear optimisation fails. Even an auxiliary problem
+whose winners almost all lift cannot gain a linear rank excess.
+
 [Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
 auxiliary problem. For restrictions the best expected score is
 a distance to a transformed basis polytope at balanced rank.

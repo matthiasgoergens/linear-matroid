@@ -1,5 +1,9 @@
 # A majority can afford mistakes
 
+[Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
+hard sequence if linear optimisation fails. Even an auxiliary problem
+whose winners almost all lift cannot gain a linear rank excess.
+
 The [auxiliary matroid](IDEAL_CORE.md) reduction asks for another
 matroid whose greedy winners are all true winners. We can allow errors
 even in that inclusion. One consequence is a criterion involving only

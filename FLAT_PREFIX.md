@@ -1,5 +1,9 @@
 # Reduction to two bases with nearly equal prefix ranks
 
+[Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
+hard sequence if linear optimisation fails. Even an auxiliary problem
+whose winners almost all lift cannot gain a linear rank excess.
+
 Fix **any** constant ε > 0. Use increasing, tie-broken weight order.
 Suppose we are given two disjoint bases A and B partitioning the N labels,
 and promised that **every cheap prefix P** satisfies

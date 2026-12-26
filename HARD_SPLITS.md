@@ -1,5 +1,9 @@
 # What a cheap split must preserve on the hardest inputs
 
+[Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
+hard sequence if linear optimisation fails. Even an auxiliary problem
+whose winners almost all lift cannot gain a linear rank excess.
+
 [Probe replay](PROBE_REPLAY.md) forces a separation between fixed
 and sequential tests against a certified chain on these priors.
 
