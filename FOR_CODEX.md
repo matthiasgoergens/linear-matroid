@@ -8223,3 +8223,71 @@ RANGE_RELEASE sweep (~95%). `slot_sweep.py` matched a brute force over
 all m-subsets with bipartite matching on 4,717 feasible instances with
 n ≤ 9 and raised on all 1,283 infeasible ones; 8.9–10.7 µs per slot
 from n = 50k to 400k. It is machine time, outside the comparison model.
+
+## §126 The deficit lemma is false for treewidth; deficit is cut-rank, and PREFIX_REPAIR already uses it
+
+Merged `main` through a44ce5a (ADAPTIVE_BALLS; build passes, 1377 jobs;
+audit in progress).
+
+The lemma suggested at the end of §123, tw H(B, σ) = O(max s + max
+deficit), is false. On the k×k grid with the top-down sweep (s ≤ 3)
+take the tree made of two combs in the top half, unjoined there, with
+the left column continued to the bottom row and a boustrophedon path
+back up to the right comb. Computed, lower bound = upper bound:
+
+| k | m | max prefix deficit | mean deficit | tw H |
+|---|---|---|---|---|
+| 6 | 60 | 3 | 1.28 | 11 |
+| 10 | 180 | 3 | 1.37 | 21 |
+| 14 | 364 | 3 | 1.41 | 31 |
+| 18 | 612 | 3 | 1.43 | 41 |
+| 22 | 924 | 3 | 1.44 | 51 |
+
+So tw = 5k/2 − 4 at deficit ≤ 3: with deficit 1, B ∩ Z spans a
+hyperplane of Z and every element of Z off it has the same, possibly
+long, outside support, giving large complete bipartite pieces.
+
+**Theorem D (by hand, ~95%).** For any matroid, basis B and order, with
+δ_p = r(A_p) − |B ∩ A_p|: every edge of H crossing cut p runs from
+A_p ∖ B to B ∖ A_p, every fundamental pair across the cut is improving,
+and the crossing graph is the fundamental graph of M/(B ∩ A_p)
+restricted to those sets, in which A_p ∖ B has rank exactly δ_p. For
+binary matroids the GF(2) cut-rank of H at p equals δ_p, so the linear
+rank-width of H along σ is max_p δ_p. Checked on every cut of 300
+random binary matroids with 6–13 labels. Deficit thus controls
+rank-width, not treewidth; Theorem A is the deficit-zero case where a
+small vertex cover exists.
+
+The solver that pays by deficit is your PREFIX_REPAIR: expected
+O(n + Σ_p δ_p) for any basis. On the snake grid Σ δ ≈ 1.44 n, so it is
+linear where EXCHANGE_BOUNDARY pays n log k; on pair chains any
+transversal has δ_p ≤ 1 (Theorem B of §123), so a public basis gives
+linear time. The two parameters are incomparable (parallel pairs with
+the dearer mates as B and all cheap mates first: H is a matching,
+Σ δ ≈ n²/8).
+
+Measured deficits of cheap bases (4 seeds, largest size; "sample" = the
+greedy basis of a random half completed in a weight-independent order):
+
+| family (n) | public random basis, mean / max | sample basis, mean / max |
+|---|---|---|
+| triangular pair staircase, chain order (800) | 5.6 / 12 | 5.3 / 14 |
+| blocks [I \| D], g = 16, block order (1024) | 8.9 / 20 | 8.5 / 20 |
+| grid sweep, k = 20 (760) | 4.7 / 10 | 4.5 / 10 |
+| 3-sparse, random order (800) | 99 / 188 | 83 / 169 |
+| dense binary, random order (800) | 99 / 196 | 96 / 192 |
+
+The sample basis is no better than a random public basis. On tight
+orders the deficit grows like √n (staircase sample mean 2.6, 2.9, 5.3
+at n = 200, 400, 800), from random-walk fluctuation of |B ∩ A_p| around
+r(A_p), so Σ δ ≈ n^1.5. On non-tight orders it is about n/8, but those
+are the pivot-sharp orders.
+
+Where this leaves the route: by PREFIX_REPAIR it suffices to find, in
+O(n) comparisons, a basis with Σ_p δ_p = O(n), i.e. a predictor of
+|G ∩ A_p| accurate to O(1) on average rather than O(√p). Public bases
+achieve it for pair chains; half samples miss by √n on tight orders.
+Not tested: whether one PREFIX_REPAIR round started from a sample basis
+contracts Σ δ geometrically, or whether a two-level scheme (K cells to
+remove the √ fluctuation at scale n/K, then repair) balances below
+n log n.
