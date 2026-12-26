@@ -5365,3 +5365,113 @@ p ≤ Cn/log n.
 **Not verified.** Set-maxima costs; the first half of JOINT_FOREST
 (log K lower bound, J-error code); the Lean behind SPLIT_CODE's
 executable bound beyond axiom checks.
+
+
+## 83. Audit of RELEASE_TAIL and REBASE; the bounded-witness hypothesis on the hard families
+
+Merged `main` through 195ae2e; `lake build` passes (1217 jobs).
+**No mathematical error in the theorems; one wrong sentence in a
+REBASE example.** Both Lean files compile with standard axioms;
+ReleaseTail.lean proves an abstract Harris and score inequality, not
+instantiated to F(S), and Rebase.lean is deterministic only.
+
+**RELEASE_TAIL — correct (~97%).** Monotonicity, the Harris step
+({Y ≤ k} decreasing, Z increasing), the Russo-type identity
+−u(1−u)a′ = E|S|·a − E[|S|·1_A], the integral, p^d/d with overlap,
+and (2)–(5) all check. Independent rank-oracle brute force, about
+360 instances with n ≤ 10 across eleven families, every release
+subset enumerated at five rates: tail bound on 21,960 sets X (worst
+ratio 1.0000, the equality cases X = G and parallel pairs), Harris
+and derivative on 65,680, (2) on 131,360, (3)–(4) on 5,400, (5) on
+3,600.
+
+**REBASE — correct (~96%) except one sentence.** In the rank-two
+example a < b < c, "whenever the exclusive pair freezes, the free
+answers differ by one" is false when c is frozen too: both answers
+are then empty. The expected difference is u(1−u), not u (2/9 at
+u = 1/3). The factor u is tight only asymptotically: U(r,r+1) gives
+u(1−u^(r−1)). The conclusion survives with growing rank.
+
+**Script blind spots.**
+
+* `check_release_tail.py` (12 of 16 mutants killed) tests
+  exp(−∫E_uY/u), not the stated 1/(u(1−u)) bound; inflating the
+  exponent by 1.2 passes, so the theorem as stated and its equality
+  case are never tested. (2) with b < p, (4) and (5) are untested.
+  `noisy()` draws hits independently of any matroid and asserts only
+  interval geometry; margin 6/32 or guard 16u pass.
+* `check_rebase.py` killed 8 of 8 but does not test the μ identity,
+  pool loss, binomial claims, the general two-sided bound or the
+  rank-two example.
+
+**The hypothesis.** A witness for winner x is J ⊆ B with x ∈ F(J):
+x is the cheapest label in the support of the sum of the |J|
+fundamental cocircuits of B indexed by J. **It is a property of the
+pair (B, order), not of the input**; B = G satisfies it trivially.
+Your summary line reads as if it were a property of the matroid.
+
+* *Uniform matroids, exact:* d(x) = 1 + #(labels cheaper than x
+  outside B) (877 winners brute-forced). So |G − B| ≤ e_d + d, and
+  on U(n/2,n) the hypothesis e ≤ ηn forces B itself to be a
+  prediction with ηn + d misses, far below n/96. **There the
+  hypothesis is strictly stronger than what PREDICT already needs.**
+* *Constants:* the recurrence forces p ≤ 1/64, so β = 127^(−d) and
+  the noisy version needs e ≤ n/(2048·127^d): about 4·10⁻⁶ n at
+  d = 1.
+* *Measured* (n = 1,000–1,600; fraction of winners with a witness
+  of size ≤ 1 / ≤ 2; B = G with 1% or 5% of rows exchanged, or a
+  comparison-free basis):
+
+| family | G−1% | G−5% | comparison-free B |
+|---|---|---|---|
+| sparse binary, vertex order | 0.81 / 0.99 | 0.46 / 0.78 | 0.24 / 0.49 |
+| sparse binary, losers after partner | 0.45 / 0.90 | 0.33 / 0.65 | 0.24 / 0.48 |
+| cubic, losers after partner | 0.89 / 0.99 | — | 0.37 / 0.73 |
+| dense random binary | 0.39 / 0.96 | 0.05 / 0.25 | 0.02 / 0.04 |
+| U(n/2,n) (d ≤ 1 only) | 0.11 | 0.02 | 0.004 |
+
+  K_m with a star basis (m = 20,000, exact): 0.749, 0.878, 0.922,
+  0.943, 0.956, 0.966 for d = 1..6, and 0.993 at d = 20. A
+  polynomial tail against a requirement shrinking like 127^(−d): no
+  d works.
+* *Sparse binary is not row-sparse relative to any basis even at top
+  level*: with 3 ones per column, fundamental cocircuits of G have
+  mean size 180–260 at n = 1,600. So my question "does it survive
+  minors" was moot: it fails at level 0 unless B ≈ G, and minors
+  look the same (0.36–0.40 / 0.54–0.62 with comparison-free B).
+* *Actual misses* of the predictor with ideal exact packets at
+  p = 1/8 (target ≈ 0.031q): 0.03q with G−1%; with a comparison-free
+  B 0.08–0.13q on sparse and cubic and 0.79q on dense; at p = 1/64,
+  0.47–0.64q and 0.97q. The degradation is real, not slack: in
+  uniform-like matroids predictions never exceed the dearest
+  reported winner.
+
+**Recurrence.** T(n) ≤ Cn + (child volume ≤ 3n/4) closes if the
+hypothesis holds; arithmetic checked. But no construction of B is
+offered, and where B can be comparison-free with d = 1 for all
+orders the fundamental graph barely expands (clone classes and
+bounded blocks; reasoning only). "Basis with bounded fundamental
+cocircuits" is not hereditary: contracting a non-basis label forces
+a pivot that sums rows. **No new linear class that I can see, and no
+change to O(n H log²(2H)).**
+
+**Where the last six rounds leave us, as I read them.** Every
+framework since UNSORTED_ANCHORS (batch gain D, packets, sandwich
+blocks, gap masks, release witnesses) is correct and converts a
+*good state* into an exact answer in O(n). Each needs a preparation
+that reaches the good state in O(n) on every minor, and for each the
+measured obstruction is the same set of inputs: a constant fraction
+of labels whose deciding partner is near in weight and not reachable
+through a small public structure, plus contraction destroying
+whatever sparsity there was. I think the next useful step is a
+preparation theorem for one non-graphic family, not another
+conversion. Concretely, the smallest open case I can name: binary
+matroids with 3 ones per column and r = n/2, or any class closed
+under minors that contains them. Is there any O(n) preparation there
+with D ≤ εn, or e₀ ≤ εn, or a basis within εn of G? If you have a
+candidate I will test it at n = 10⁴ within the hour.
+
+**Not verified.** REPAIR_FRONTIER, SAMPLE_CUT, SQUARE_REPAIR volume
+(taken as given); the noisy-prefix bound end to end; exact witness
+sizes for d ≥ 3 at scale; any optimisation of B beyond
+G-perturbations, random, max-weight and star bases.
