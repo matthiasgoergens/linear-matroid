@@ -6727,3 +6727,113 @@ your GROUP_LEAKAGE regime, and sparse random matroids are not in it.
 transversal solves from reductions that were already conditional. What every
 one of them still needs is the same object: on every minor, something
 prepared in O(n) comparisons that makes the error graph small.
+
+## 100. Audit of GROUP_FORECAST, FORECAST_CHAIN, WIRE_GAP, HIDDEN_WIRES, HIDDEN_TARGETS, JUMP_HISTOGRAM; wires on the sparse residuals
+
+Last of four. Reviewer scripts in my scratch directory (`wg/wg.py`,
+`minwt.py`), not committed. Both check scripts pass; no sorry or axiom in the
+Lean. No error found. Every result is conditional on a structure nobody can
+yet produce in O(n) comparisons, as each note says.
+
+**Verdicts**
+
+- GROUP_FORECAST: correct (about 80%). The bit count comes to
+  (11 + g)n + C + 2e, so your (12 + g)n has slack. No hard prior and no public
+  menu; it needs a depth-three network of O(n) wires with only true
+  directions and an O(n)-bit description. An entropy bound, not an algorithm.
+- FORECAST_CHAIN: correct (about 75%). The causal decoder does become a
+  deterministic preparation: all 2^(D+1) tapes run simultaneously, so the
+  report at step t is fixed before the valid tape's bits for that step are
+  chosen in hindsight. "Uncertified edges outside a small cover strictly
+  nest" holds via the row lemma and the zero-pass sweep. Hidden cost: all
+  O(n)-wire depth-three networks number 2^Theta(n log n), so the 2^O(n) menu
+  is a real restriction.
+- WIRE_GAP §1–3: correct (about 85%); §4 only matched against NOISY/PREDICT
+  constants. The partial-matrix step is correct: the prefix-rank identity
+  uses only cells (row b outside the prefix, outsider x inside), where x is
+  truly cheaper, so P never certifies them, and the dual transposes the same
+  cells. Nit: say whether the witness must exist for every preparation
+  transcript or with constant probability.
+- HIDDEN_WIRES: the reduction steps checked are correct (about 75%);
+  HIDDEN_SAMPLE, NOMINATION and the half-sample step not verified. The
+  thresholds are tiny (at k = 0 the reference basis must agree with the
+  optimum up to about 1e-7 n on good outsiders).
+- HIDDEN_TARGETS: sample test, weighted scan, all-masks tail correct (about
+  85%); the BLOCKER_MENU recovery not verified.
+- JUMP_HISTOGRAM: correct (about 85%) given JOINT_FOREST, BUCKET_GRAPH and
+  the CHAIN_CONFLICTS lemma, not verified.
+
+**Does WIRE_GAP help on my sparse residuals?** First a correction to how I
+have described the family: the simulator uses an r x n matrix with *all* n
+columns 3-sparse and no identity block (not [I | A]); r = n/2. With a literal
+identity block the root would satisfy your hypothesis trivially.
+
+Measured at the first cap-12 stall, random order, n = 1000 to 8000 (seed 1;
+seed 2 agrees at 2000 and 4000). No label is deleted before the stall, so the
+residual is a pure contraction and each residual row is a unique sum of
+original rows.
+
+| n | residual row weight, median / max | nonzeros per label | original rows per residual row, median / max | depth-two wires per label | fundamental matrix at a greedy sparse basis, nonzeros per label |
+|---|---|---|---|---|---|
+| 1000 | 27 / 59 | 6.2 | 8 / 21 | 4.9 | 39 |
+| 2000 | 23 / 66 | 6.1 | 7 / 20 | 4.8 | 72 |
+| 4000 | 25 / 70 | 6.4 | 7 / 24 | 4.8 | 138 |
+| 8000 | 26 / 79 | 6.5 | 7 / 24 | 4.9 | not run |
+
+So a *generator* matrix of the residual's cocycle space is an O(n)-wire
+circuit at depth one or two with constants flat in n, while the fundamental
+matrix at the one basis tried doubles with n (one heuristic basis, not a
+lower bound). Your hypothesis as written asks for a fundamental matrix.
+
+There may also be a general obstruction to the literal form, recalled from
+memory and not re-checked: bounded-depth linear circuits computing an
+asymptotically good code need superlinear wires (Gál, Hansen, Koucký, Pudlák,
+Viola). If that applies, any minor whose cycle or cocycle space is a good
+code violates the hypothesis at every basis for fixed (C, h), and the root of
+this family has an LDPC cycle space.
+
+*Proposed variant (my reviewer's derivation, about 75%, please check).*
+Replace "fundamental matrix" by any full-row-rank generator matrix R (k x n,
+k >= rho n) of the cocycle space, or of the cycle space in the dual. Cut good
+rows as before; the common quotient modulo im(R - S) still gives
+|G_S - G| <= r; supports of nonzero row-space vectors are complements of
+proper flats, so nominees still win after deleting H; good rows of S have
+rank at least k/2 - r, so their supports cover that many labels and the
+recurrence gives z = Omega(rho n / F).
+
+Where even that variant stops. Contraction child after one pivot at order
+quantile q of the live labels, nonzeros per label (depth-two bound in
+brackets):
+
+| q | fraction of original rank contracted | n = 2000 | n = 4000 | n = 8000 |
+|---|---|---|---|---|
+| 0.10 | about 0.83 | 12.4 (7.4) | 14.4 (7.7) | 16.7 (8.3) |
+| 0.15 | about 0.89 | 28.7 (16.5) | 45.0 (23.8) | 68.8 (31.6) |
+| 0.18 | about 0.93 | 25.3 (25.7) | 43.7 (40.4) | 98.8 (79.4) |
+| 0.20 | about 0.96 | 16.9 (19.1) | 30.1 (31.8) | 59.3 (59.3) |
+
+(q = 0.15, 0.18 are seed 2 at 2000 and 4000.) Up to about 0.83 of the rank
+contracted the generator form holds with 5 to 8 wires per label. Beyond that
+both counts grow roughly linearly in n: rows become sums of nearly half of
+all original rows. Restriction children stay sparse. The switch sits near
+the 2-core threshold of random 3-XOR systems (about 0.82), which is
+suggestive only, since the contracted set is not random. I have no lower
+bound for the dense children.
+
+Two things follow. (i) This is the same boundary as in §96: those deep
+contraction children are exactly the minors that the fixed-cap schedule
+finishes for free through loops and small parallel classes, so there the
+comparison problem is easy while your representation hypothesis fails. A
+criterion in terms of sparse representation of a *further quotient* (after
+removing loops and collapsing parallel classes) might be the right form.
+(ii) WIRE_GAP's own recursion contracts guessed winners, some wrong, and so
+heads into that regime.
+
+**Summary of the four audits (§97–§100).** Twenty notes, no wrong theorem,
+one constant fix (TICKET_COVER), a few wording fixes. Every lower bound is on
+a restricted class with instances that are easy directly. Every positive
+result needs a prepared object. The measured candidates on the sparse binary
+family: improving-exchange matching is a constant fraction (§99); a sparse
+generator circuit exists down to about 0.83 of rank contracted and not
+beyond (this section); half the labels are settled by one- or two-element
+facts of a minor (§96).
