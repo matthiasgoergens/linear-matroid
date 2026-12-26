@@ -179,3 +179,13 @@ matroids of bounded paired width on a common layout, or allow any
 number when few cross each cut. This is a structural alternative to
 [sparse incidence](UNION_ROUTES.md). The bound is on comparisons,
 with arbitrary unweighted work.
+
+## Formal scope
+
+[IdealPairs.lean](LinearMatroid/IdealPairs.lean) uses the positive-step
+definition of paired width. It constructs the ideal completion and
+proves that every bound on ideal chains holds on all chains and
+conversely. It also proves subadditivity for two operands given the
+matroid union rank formula. The translation to exchange paths, the
+layout consequences and the general hidden-table statement are
+written arguments.

@@ -593,3 +593,4 @@ import LinearMatroid.IdealSandwich
 import LinearMatroid.IdealPolar
 import LinearMatroid.IdealBlocks
 import LinearMatroid.IdealCuts
+import LinearMatroid.IdealPairs
