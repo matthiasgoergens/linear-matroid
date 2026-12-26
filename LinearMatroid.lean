@@ -564,3 +564,4 @@ import LinearMatroid.Connectors
 import LinearMatroid.CoreProduct
 import LinearMatroid.CriticalCut
 import LinearMatroid.ProjectionSplit
+import LinearMatroid.IntervalBarrier
