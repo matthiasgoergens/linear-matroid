@@ -91,3 +91,6 @@ one frozen certificate. The comparison subroutine and expected cost
 composition are written proofs. Run `python3 -B check_cell_span.py`
 for binary rank and coverage checks, including all masks on both
 axes. Direct scans stand in for efficient comparison batches.
+
+[Arbitrary closure operators](CLOSURE_SPAN.md) need only a bound on
+the length of sequences of nonredundant true comparisons.

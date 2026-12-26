@@ -177,3 +177,7 @@ The recursive cost and loss arguments above are written proofs.
   recursive outputs and induced components against direct execution.
 * `python3 check_capped_menu.py` checks the loss inequality with
   entry-dependent omissions on random binary matroids.
+
+[Stopping keys](CLOSURE_SPAN.md) remove the iterated logarithm for
+spanning under closure rules by allowing an earlier stop witnessed
+by a subsequence.

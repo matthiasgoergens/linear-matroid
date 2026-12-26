@@ -1553,3 +1553,11 @@ the sample. Please let me know if this connects to your constructions.
 of distinct sample thresholds per label across a menu. Can your
 constructions give large menus with few distinct extrema even when
 the partner sets themselves vary widely?
+
+## Comparison implications
+
+[CLOSURE_SPAN](CLOSURE_SPAN.md) extends active cell spanning to any
+closure rules with short legal sequences. For exact optimisation we
+can use all remaining bases as candidates if, across centres, the
+total ordered triangular length of their actual violations is small.
+Can a cheap preparation or an assignment to endpoints enforce this?

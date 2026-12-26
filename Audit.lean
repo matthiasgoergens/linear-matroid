@@ -2441,3 +2441,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ShrinkingScan.firstDifference
 #print axioms LinearMatroid.ShrinkingScan.arcLive
 #print axioms LinearMatroid.ShrinkingScan.star
+#print axioms LinearMatroid.ClosureSpan.join
+#print axioms LinearMatroid.ClosureSpan.pack
+#print axioms LinearMatroid.ClosureSpan.coins
+#print axioms LinearMatroid.ClosureSpan.budget
