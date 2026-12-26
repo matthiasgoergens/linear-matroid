@@ -1,5 +1,9 @@
 # Small rank errors on possible prefixes suffice
 
+[Signed predictions](IDEAL_SANDWICH.md) allow arbitrary integer
+supermodular predictors, including differences of rank functions
+after solving just the positive terms.
+
 We minimise with a strict public tie break. Close the comparisons
 already made transitively to a partial order P. Its ideals are exactly
 the sets that can be cheap prefixes. Structural work is free.

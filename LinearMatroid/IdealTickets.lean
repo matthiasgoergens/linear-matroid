@@ -164,7 +164,7 @@ theorem route (M : Rank α) (p : α → α → Prop)
     simp only [sizeOfMask,tally] at *
     grind
 
-private theorem extendBasis (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+theorem extendBasis (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
     (bs : List α) (ind : M.r (labels bs) = bs.length) :
     ∃ B : List α, M.r (labels B) = B.length ∧ B.length = M.r allItems ∧
       ∀ S, sizeOfMask S bs ≤ sizeOfMask S B := by
