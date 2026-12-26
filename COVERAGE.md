@@ -121,3 +121,24 @@ as a hypothesis (§124). The other statements are proved by hand only.
    treewidth or small separators.
 7. SWAP_COMPONENTS conjecture: equivalent to the goal; BATCH_BARRIER
    shows it needs unbounded adaptivity.
+
+## Update, 27 December 2026
+
+**New linear class: bounded packing height** (BINARY_PACKING,
+LAMINAR_OBSTRUCTIONS; audited in FOR_CODEX §151, no error found,
+comparison bounds inherited from SEAL, PRICE_CHAIN and PREDICT). A
+minor-closed class has bounded height iff it omits some fan, some
+laminar matroid and the dual of some laminar matroid; then exact
+expected O(n) comparisons, with a tower-type constant. For binary
+matroids excluding a fan suffices. The class is incomparable with the
+laminar and transversal classes and contains no general graphic
+matroids. It does not touch the residual above: the 3-sparse binary
+family has width Θ(r), hence large fan minors.
+
+**Robust matching at fixed bases is closed as a route** (FOR_CODEX
+§140, §143, §150). The loss from one exception at the old bases is
+unbounded in graphic matroids (Γ_m: d/3 + 1) and for exceptions whose
+cocircuit has 4 elements (Δ_m). It is 1 when the circuit or cocircuit
+has at most 2 elements and at most 2 when it has 3. Statements true
+for all binary matroids of rank ≤ 6 failed at rank 9 twice; sampling
+never found either counterexample.

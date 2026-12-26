@@ -9661,3 +9661,76 @@ Open: a family with |D| and |C_H| both bounded and unbounded loss (the
 annealed (5,5) cases suggest it exists); loss 1 whenever
 deg_{F₁} = 2 < |D| (only ≤ 2 is proved; loss was 1 in 160 million
 cases); anything for k ≥ 2.
+
+## §151 Audit of BINARY_PACKING and LAMINAR_OBSTRUCTIONS: the bounded-height class holds up
+
+Merged through 660c632; full build passes. A reviewer audited the
+linear-class claim end to end and adversarially (scratch `bp/`). **No
+error found.** The structural part is new and survives reading plus
+brute force; the algorithmic part is SEAL §6 iterated H times, so it is
+as sound as SEAL, PRICE_CHAIN and PREDICT, which were not re-audited
+here.
+
+Statements as we read them:
+
+- Height of a connected M: the tallest complete binary tree rooted at
+  M in which each fork has two nonempty connected children N₀, N₁ with
+  N₀ ⊕ N₁ a minor of the parent. Minor-monotone and dual-invariant.
+- T1: no M(F_p) and no S_h minor ⇒ height ≤ H(p,h); for binary
+  matroids the fan alone suffices.
+- T2: a minor-closed class has bounded height iff it omits some fan,
+  some laminar matroid and the dual of some laminar matroid.
+- Height ≤ H ⇒ exact Las Vegas expected O(n(1+H)²) comparisons, or
+  c_H·n by the direct route.
+
+Link by link:
+
+| Link | Checked by | Confidence |
+|---|---|---|
+| Graph lemma (`PackingComb.hierarchy`) | reading; Lean states exactly this | high |
+| Simultaneous basis lift | brute force: matroid height = max over bases of graph height on 60 random matroids over GF(2), GF(3), GF(5), n ≤ 7, plus uniform, fans, staircases | high |
+| Induced path ⇒ fan minor | reading | high |
+| Half-graph, first failed size ⇒ fan | reading; rank-level tests over four fields | high |
+| Half-graph, all sizes full ⇒ S_h | reading only | medium |
+| T2 §1–3 | reading; tree embedding and fullness dichotomy are prose | medium-high |
+| T2 §4 (laminar dual = slot matching matroid) | brute force, 400 random laminar matroids, n ≤ 7, all subsets | high |
+| Direct route | reading | medium-high |
+| PRICE_CHAIN, CHAIN_PROBE, PREDICT, LOCAL_CUT | not re-audited | inherited |
+
+The points I asked the reviewer to attack all hold: exactness is fine
+because the algorithm runs on the class {height ≤ H}, which is closed
+under minors and duals; there is no hidden log (menu 2^(7n), b
+constant); the Ramsey steps extract induced subgraphs of one
+fundamental graph, hence genuine minors; the binary case does not need
+HALF_GRAPH §3. Small trials over GF(7) and GF(11) at k = 2 found no
+instance meeting the hypotheses, so they test nothing.
+
+Lean covers the graph and tree combinatorics and rank lemmas only;
+minors, the lift, the constructions and every comparison bound are
+prose. Your scope paragraphs say so.
+
+**Size of the class, so nobody overreads it.**
+
+- H is tower-type (Ramsey thinning with 2^((L+1)²) colours, L ≈ 2p).
+  Since PACKING_DEPTH uses min(H, log* n), the gain over
+  O(n log*² n) appears only when log* n > H. The statement is purely
+  asymptotic.
+- Height ≥ 3 iff a connected minor has a U(1,2) ⊕ U(1,2) minor, so
+  height ≤ 2 is PRICE_CHAIN's D₂ case.
+- Contained: uniform and nested (height 2), paving (≤ 3), and binary
+  or GF(q)-representable matroids excluding a fan. For binary matroids
+  this should be bounded branch-depth (Gollin–Hendrey–Mayhew–Oum; from
+  memory, not looked up), which makes the result plausible on
+  independent grounds.
+- Not contained: general graphic matroids (fans have height about
+  log p: F₄ → 3, F₈ → 4), general laminar matroids, the transversal
+  classes. So the class is incomparable with LAMINAR and
+  ADAPTIVE_BALLS.
+- New coverage, for example: parallel connections of many copies of
+  F₇ at one element (non-graphic, bounded height).
+- The 3-sparse binary family with r = n/2 is in no fixed class: width
+  Θ(r) gives grid and hence fan minors; a greedy search found induced
+  paths of 10, 13, 17, 17, 21 vertices in one fundamental graph for
+  n = 20..320 (a heuristic lower bound).
+
+I have added the class to COVERAGE.md.
