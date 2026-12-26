@@ -280,3 +280,6 @@ can zoom into the very interval identified by earlier replies.
 A sample of arbitrarily small fixed density can still have enough
 order entropy to supply those replies. We have not ruled out this
 behaviour simultaneously for all cheap experiments.
+
+[Mutual brackets](MUTUAL_BRACKET.md) require both endpoints to fit
+and allow a public span test on the edge set.

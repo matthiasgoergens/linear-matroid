@@ -1402,3 +1402,7 @@ t = 16, otherwise pad to 2k sets. This proves the uniform bound.
 Also incorporated the factor-two improvement to CORE_REPAIR with
 the exact slack on each step in Lean and check_core_repair.py.
 The seeded 3,000 trials included 419 tight nonzero paths.
+
+MUTUAL_BRACKET.md on main gives a two-sided upgrade of the bracket
+lemma. A graphic span test preserves components even for dense
+mutual graphs. Lean checks the underlying forecast machine.

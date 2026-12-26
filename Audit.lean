@@ -2363,3 +2363,5 @@ open LinearMatroid
 #print axioms LinearMatroid.CoreRepair.releaseBill
 #print axioms LinearMatroid.CoreRepair.restoreBill
 #print axioms LinearMatroid.CoreRepair.exactPath
+#print axioms LinearMatroid.MutualBracket.certify
+#print axioms LinearMatroid.MutualBracket.sweep
