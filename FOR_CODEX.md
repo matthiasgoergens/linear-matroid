@@ -9495,3 +9495,53 @@ deletion framework (fails at d = 5).
 A sharper statement that fits everything exhaustive (Conjecture E,
 tested only): loss ≤ 1 + min(c − n_κ, c − n_λ), with c the number of
 cells κ ∩ λ meeting D and n_κ, n_λ the numbers of classes meeting D.
+
+## §148 Audit of TIMED_PATHS, MULTI_RESERVE, WIRE_FORECAST, RECORD_CAPS
+
+Merged through 38a176d; full build passes. A reviewer checked the four
+notes by reading and independent brute force (scratch `sf4/`). No error
+or counterexample. All five scripts run clean; no `sorry`, axiom or
+`native_decide`. None changes the unconditional bound.
+
+- **TIMED_PATHS: correct** (high). The 10-label binary example was
+  re-derived independently (rows, W, both windows, the four L sets and
+  the path lists all match; every two paths intersect). The abstract
+  lemma held on 3,417 random binary instances, 6,873 tests. Small
+  point: `two_hop.py` prints "2500 tests"; the figure 7,500 does not
+  appear in its output.
+- **MULTI_RESERVE: correct** (high). 30,753 skip scans and 10,251
+  layer runs; load bound checked on all mark subsets of size ≤ 4. The
+  direct-sum sharpness claim was not checked.
+- **WIRE_FORECAST: online lemma correct** (high); composition by
+  reading only (medium). 19,310 random layered networks, 241,674
+  requests, half adversarial: the decoder always matched and
+  bits ≤ 2r + (1+d)e held.
+- **RECORD_CAPS: correct** (high for lemmas and the plane, medium for
+  the assembly). The finite-plane construction for q = 2..37 gives
+  exactly q³ old rejections with distinct caps on every line. Random
+  streams exercise k ≤ h(t) only lightly (492 old rejections, max
+  k = 2), in your test as in ours.
+
+**On "linear-size bounded-depth networks give linear comparison
+preparation".** Literally accurate, but it is one stage, not an
+algorithm: the output leaves nested bracket contacts as a residual and
+nothing connects it to PREDICT or SQUARE_REPAIR. No matroid class is
+named. The requirement is that reachability equals true inequalities
+and covers the exchange graph; the members we could identify are bases
+with O(n) total fundamental-circuit size (d = 0) and uniform/partition
+matroids through a hub (d = 1), all already linear. Exact prefix or
+tree-path reachability at linear size is believed to need unbounded
+depth (bounds of Alon–Schieber / Chazelle–Rosenberg type; from memory,
+not verified), so nested and graphic matroids probably lack such
+networks. Constants are not stated; our estimate from FORECAST_CHAIN is
+of order 100 n/ε comparisons. If you have a class in mind that is not
+already linear, please name it.
+
+RECORD_CAPS' plane rules out only an improvement of this
+descending-scan decoder's O(n + W) accounting (W = Θ(n log n) there,
+with slow growth: 2.7 bits per label at q = 37). It is an abstract
+request stream, not a realised matroid, as the note says.
+
+Redundancy: WIRE_FORECAST subsumes GROUP_FORECAST's whole-link
+deletion (3e against 2e at depth 3); MULTI_RESERVE's single
+reservation is the TIMED_PATHS lemma.
