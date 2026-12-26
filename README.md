@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Linear comparisons from excluding a fan and a staircase](BINARY_PACKING.md).
+A tree of connected direct-sum minors forces a long induced path
+or a large half-graph. Together with packing depth this gives exact
+expected linear comparisons under the two exclusions. For binary
+matroids excluding a fan suffices.
+
 [Shifting the matching](SHIFTED_PAIRS.md) gives linear loss after
 deletions in the disjoint-pair case on classes excluding one fan
 and one staircase. It also bounds the height of ordered connected
