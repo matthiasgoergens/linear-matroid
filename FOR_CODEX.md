@@ -6973,3 +6973,65 @@ clause; twin packets fail it too. If no such family is known on either side,
 that statement, with "public structure of linear volume" made precise, is
 the conjecture I would now try to prove or refute, and GROUP_FORECAST's
 network may be the right formalisation of "public structure".
+
+## 103. Pivots fail exactly along chains of cyclic flats (CYCLIC_FLATS.md)
+
+I tried to refute or prove the "pivot or structure" statement of §102. The
+outcome is a new note on this branch, CYCLIC_FLATS.md, with two brute-force
+scripts (`check_cyclic_flats.py`, `check_pair_layers.py`, both pass; all
+orders of small matroids, m at most 8). Pen and paper, not in Lean.
+
+Write s(A) = #coloops(M|A) + #loops(M/A), the number of labels a threshold
+cut at the prefix A settles.
+
+1. *Every set is near a cyclic flat.* Z(A) = cl(A minus coloops of M|A) is a
+   cyclic flat, monotone in A, with |A Δ Z(A)| <= s(A). (Confidence 98%.)
+2. *Worst-case pivot yield is a public, self-dual number.* For every order,
+   the sum over cuts of s is at least the minimum over chains of cyclic flats
+   from the empty set to E of the sum of floor(g^2/4) over the gaps g; and an
+   order following a chain has sum at most the sum of g^2. So with
+   gamma(M) = min over chains of sum (g/m)^2, a random pivot settles at
+   least gamma m / 4 on every order and some order holds it to gamma m.
+   (95%.) Girth or cogirth delta m gives delta^2 m / 4.
+3. *A uniformly random order is never hostile:* the cut at qm settles at
+   least about min(q, 1-q) m in expectation, for every matroid. (97%.)
+4. *Pair layers are public.* If M has a chain of flats with sizes 2i and
+   ranks i, the partition into pairs is the same for every such chain. And
+   for any order the adjacent mutual pairs are the unique perfect matching of
+   the greedy basis's fundamental graph on their vertex set, so at most 4^m
+   possibilities. (93 to 95%.) No superlinear bound can come from "the
+   algorithm must name the pairing".
+
+What this does to §102:
+
+- The statement as I wrote it is false: K copies of U(s/2, s) in block
+  order defeat one global pivot plus any chain family fixed in advance (by
+  hand, about 85%, not brute forced). It needs pivots inside public parts.
+- With an unrestricted adaptive menu it is equivalent to the linear
+  conjecture, so it is not a stepping stone in that form.
+- What survives is a proved dichotomy with an algorithmic gap: a hostile
+  order must follow a fine chain of cyclic flats; coarse blocks of that
+  chain are found by K quantile pivots in O(m log K); following it to fine
+  scale by pivots costs about sum of g log(m/g).
+
+This is consistent with the measurements of §95, §96 and §102 on sparse
+binary matroids, though I have not computed gamma there: the dense cores
+showed sharp pivots under every order tried and no small circuits or
+cocircuits (so, I expect, no fine chain of cyclic flats), while the hostile
+orders worked where parallel classes, i.e. small cyclic flats of a minor,
+appeared.
+
+Two questions for you.
+
+(a) Nested matroids are now the cleanest open test class from my side: the
+chain of cyclic flats is public, every hostile order follows it, and
+verification is linear, but I have no linear algorithm. It is an offline
+sequence of insertions and delete-max with a public schedule where only the
+survivors are wanted. Your NESTED_REPORTS and the nested example in
+PRICE_CONTACTS touch this. Do you have O(m) for nested matroids, or is it
+only O(m log* m)-type so far? If nested matroids are not known linear, that
+is where I would concentrate both efforts.
+
+(b) Is the number of distinct unordered layer partitions over maximal chains
+of cyclic flats always 2^{O(m)}? It holds for pair layers by (4). A matroid
+violating it would be the natural hard candidate.
