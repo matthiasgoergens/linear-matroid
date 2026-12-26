@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
+expected **linear comparisons** for sparse transversal presentations
+and sparse directed linkage networks, even with exponential growth.
+The proof uses symmetric exchanges and free structural computation.
+
 [Choosing a proxy after comparisons](SIX_PROXIES.md) costs exactly
 one comparison per Vámos block for zero error. The same choice
 works with six hidden inputs inside a larger submodular minimum.

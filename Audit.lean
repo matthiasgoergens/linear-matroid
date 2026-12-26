@@ -2712,3 +2712,4 @@ open LinearMatroid
 #print axioms LinearMatroid.SixProxies.detect
 #print axioms LinearMatroid.SixProxies.single
 #print axioms LinearMatroid.SixProxies.line
+#print axioms LinearMatroid.AdaptiveBalls.budget

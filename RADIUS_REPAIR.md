@@ -1,5 +1,10 @@
 # From a comparison graph at each accuracy to exact optimisation
 
+[Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
+expected **linear comparisons** for sparse transversal presentations
+and sparse directed linkage networks, even with exponential growth.
+The proof uses symmetric exchanges and free structural computation.
+
 [Optimising the schedule](RADIUS_SCHEDULE.md) gives matching upper
 and lower estimates for the stopped recurrence and widens the graph
 growth condition for expected linear comparisons.

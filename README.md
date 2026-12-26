@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
+expected **linear comparisons** for sparse transversal presentations
+and sparse directed linkage networks, even with exponential growth.
+The proof uses symmetric exchanges and free structural computation.
+
 [Choosing a proxy after comparisons](SIX_PROXIES.md) costs exactly
 one comparison per Vámos block for zero error. The same choice
 works with six hidden inputs inside a larger submodular minimum.
