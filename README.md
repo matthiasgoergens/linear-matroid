@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reordering across marks](MARK_SPAN.md) uses a rank-at-most-k
+matroid to decide which labels can move earlier. It can recover
+almost every pair when restarting gives zero, but a rank-one
+example defeats the new rule in both directions.
+
 [Rematching between greedy disagreements](RESTART.md) handles
 arbitrary alternation when the average prefix imbalance at the
 marked positions is bounded. A single mark can require changing

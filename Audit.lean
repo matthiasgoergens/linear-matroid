@@ -2776,3 +2776,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Restart.cleanOfTotals
 #print axioms LinearMatroid.Restart.unionBound
 #print axioms LinearMatroid.Restart.height
+#print axioms LinearMatroid.MarkSpan.fill
+#print axioms LinearMatroid.MarkSpan.span
+#print axioms LinearMatroid.MarkSpan.transfer
+#print axioms LinearMatroid.MarkSpan.matchWinner

@@ -1,5 +1,10 @@
 # Rematching between greedy disagreements
 
+[Reordering across marks](MARK_SPAN.md) uses a rank-at-most-k
+matroid to decide which labels can move earlier. It can recover
+almost every pair when restarting gives zero, but a rank-one
+example defeats the new rule in both directions.
+
 Two orders P,Q have greedy bases G,H with d = |G−H|. Remove k labels
 from the two [reversed exchange graphs](DOT_CELLS.md). We want
 disjoint inversions between the differing basis members, connected in

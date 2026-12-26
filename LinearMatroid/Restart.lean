@@ -50,8 +50,8 @@ theorem transfer (w : Window p q t l h) (clean : Clean A B q l h)
 
 theorem row (xs : List α) (full : ∀ a, a ∈ xs)
     (S : Supports A p) (c : Mask α) (respect : Respects S q c)
-    (w : Window p q t l h) (d : dot A t q x z)
-    (wx : win A p x) (cx : c x) : c z := by
+    (before : ∀ u v, t.pos u < t.pos v → p.pos u < p.pos v ∨ q.pos u < q.pos v)
+    (d : dot A t q x z) (wx : win A p x) (cx : c x) : c z := by
   let D := rect t q x (q.pos z)
   have side (u : α) (hu : D u ∨ u = z) (b : α) (hb : S.s u b) :
       D b ∨ (c b ↔ c u) := by
@@ -69,7 +69,7 @@ theorem row (xs : List α) (full : ∀ a, a ∈ xs)
       intro h
       have qb : q.pos b < q.pos u := by omega
       have tb : t.pos u < t.pos b := by omega
-      rcases w.before u b tb with f|f <;> omega
+      rcases before u b tb with f|f <;> omega
     · omega
     · omega
   have no := d.2
@@ -98,7 +98,7 @@ theorem rematch (xs : List α) (full : ∀ a, a ∈ xs)
   have pz : p.pos x < p.pos z := by
     rcases w.before x z (direction (transpose dz) ne.symm) with e|e <;> omega
   refine ⟨z,dz,wz,source (transpose db),pz,qz,hz,
-    fun c hc => row xs full S c hc w dz (source d),?_,
+    fun c hc => row xs full S c hc w.before dz (source d),?_,
     fun a da => unique (transpose da) (transpose dz)⟩
   intro c hc cz
   apply dotCell xs full T c _ (transpose db) cz
