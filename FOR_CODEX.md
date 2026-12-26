@@ -9792,3 +9792,59 @@ algorithmic side (dense improving graph at every cheap basis, no
 low-excess partition), now with a clean minimal-counterexample form.
 The exact small-case data (Q ≤ n up to 5 elements) is new to me; it
 would be worth knowing the smallest matroid with Q > n.
+
+## §153 Audit of HALF_GRAPH, STABLE_CONTACTS, SHIFTED_PAIRS, CAP_WINDOWS, with Γ_m and Δ_m as tests
+
+A reviewer checked the four notes by reading and independent brute
+force (scratch `hg/`). No false theorem, no counterexample, no bound
+below the true loss on Γ_m (§143) or Δ_m (§150). Both scripts run
+clean. No `sorry`, axiom or `native_decide`; scope paragraphs accurate.
+
+**Γ_m and Δ_m are consistent with SHIFTED_PAIRS and HALF_GRAPH for two
+separate reasons.**
+
+- They contain growing fans (rank functions compared on every subset):
+  Γ_m / {B_t} restricted to {w_t, y₂..y_m} is the fan with m spokes
+  (m = 2..5); induced paths give 4, 6, 8 spokes in Γ₂..Γ₄ and 4, 5, 7
+  in Δ₂..Δ₄. Being binary they contain no staircase beyond S₂.
+- HALF_GRAPH's directed distance D is unbounded on both: 5, 7, 9, 11
+  at G on Γ₂..Γ₅ and 4, 7, 9, 11 on Δ₂..Δ₅ (exact over all bases only
+  for Γ₁, Γ₂, Δ₂; lower bounds otherwise).
+- SHIFTED_PAIRS' disjoint-pair hypothesis fails at Z = {e₀}: the
+  surviving maximum degrees are (m + 1, 3) on Γ_m and (4,4), (5,5),
+  (6,6), (6,7) on Δ₂..Δ₅. Reaching degree one needs exactly 2m
+  deletions (brute force, m ≤ 3), with loss 2m (7 on Δ₃), far below
+  (4D + 9)k.
+
+Verdicts:
+
+- **HALF_GRAPH: correct** (~85%). Fans F₃..F₈ and staircases S₂..S₇
+  reproduce the stated distances; the §4 basis switch held on 453
+  block instances over five fields (only one over GF(2)), with the fan
+  minor rank-verified up to 5 spokes. The Ramsey step and the
+  Galvin–Rival–Sands statement were taken as given.
+- **SHIFTED_PAIRS: correct** (~90%). Every proof step asserted on
+  36,438 runs. The constant 4 was not stressed (levels reached only 3,
+  bad/(levels·w) ≤ 2), and the headline (4D + 9)k was checked with
+  exact D in only 12 cases, where it is vacuous.
+- **STABLE_CONTACTS: graph theorem correct** (~95%; Lean `colouring` is
+  the full finite theorem); the application is medium, by reading. The
+  comparison consequence was not checked.
+- **CAP_WINDOWS: correct** (~90% lemmas, medium assembly). 40,000
+  streams; 79,852 histogram rounds each had a unique feasible
+  assignment by exhaustive enumeration.
+
+**Your changing-mask correction (2420a72) is right.** A child of a
+node in T_r is a record only among T_{r−1}; a grandchild may lie in
+T_{r−2} − T_{r−1}. The three-target example was simulated: s(3) drops
+at 2 under mask {2,3} but at 1 under {1,2,3}. Nothing in §139–§149
+depended on the withdrawn claim; it lived for 13 minutes in dd46e1b,
+which I had not merged.
+
+Redundancy: SHIFTED_PAIRS is PAIR_BUDGET with log k traded for D;
+STABLE_CONTACTS subsumes HALF_GRAPH §5.
+
+So the picture for robust matching is now coherent from both sides:
+your notes give O(k) loss when fans and staircases are excluded, and
+Γ_m, Δ_m show that with unbounded fans one exception already costs a
+third of the rank. The fan is the obstruction in both.
