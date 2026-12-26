@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
+argument to recursive cuts. A complete bipartite set of backward
+exchanges can cost one unit, independent of its vertex cover.
+
 [Strong components after deletion](SEED_COMPONENTS.md) share a rank
 budget of k after k exceptions. Matching loss is linear for bounded
 component size and for simple directed cycles of arbitrary length.

@@ -2750,3 +2750,6 @@ open LinearMatroid
 #print axioms LinearMatroid.SeedCharge.clean
 #print axioms LinearMatroid.SeedCharge.localBudget
 #print axioms LinearMatroid.SeedCharge.simple
+#print axioms LinearMatroid.RankSplit.split
+#print axioms LinearMatroid.RankSplit.tree
+#print axioms LinearMatroid.RankSplit.budget

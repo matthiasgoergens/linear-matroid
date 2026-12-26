@@ -1,5 +1,9 @@
 # How much can two greedy answers disagree?
 
+[Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
+argument to recursive cuts. A complete bipartite set of backward
+exchanges can cost one unit, independent of its vertex cover.
+
 [Strong components after deletion](SEED_COMPONENTS.md) share a rank
 budget of k after k exceptions. Matching loss is linear for bounded
 component size and for simple directed cycles of arbitrary length.

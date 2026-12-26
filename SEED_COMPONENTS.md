@@ -1,5 +1,9 @@
 # Localising disagreement after deleting the exceptions
 
+[Splitting at a rank cost](RANK_SPLIT.md) extends the strong component
+argument to recursive cuts. A complete bipartite set of backward
+exchanges can cost one unit, independent of its vertex cover.
+
 The [earlier decomposition](BATCH_CELLS.md) uses strong components
 before removing exceptional labels. Here we split **after deletion**.
 This can break one large component into many pieces. Their two local
