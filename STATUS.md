@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Uniform first blockers](UNIFORM_BLOCKER.md) cost Θ(n log log n)
+expected comparisons in the worst case even on a fan with a fixed
+optimum. The cover alone takes expected linear comparisons.
+
 [Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
 exchanges in any public priority order. Decreasing prices give a
 factor-two approximation at every cardinality budget. The required
