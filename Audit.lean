@@ -2619,3 +2619,10 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskReplay.centered
 #print axioms LinearMatroid.MaskReplay.refineRisk
 #print axioms LinearMatroid.MaskReplay.resample
+#print axioms LinearMatroid.TiltPair.proxy
+#print axioms LinearMatroid.TiltPair.telescope
+#print axioms LinearMatroid.TiltPair.regret
+#print axioms LinearMatroid.TiltPair.addition
+#print axioms LinearMatroid.TiltPair.pair
+#print axioms LinearMatroid.TiltPair.optimum
+#print axioms LinearMatroid.TiltPair.endpoint

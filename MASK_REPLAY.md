@@ -1,5 +1,9 @@
 # Moving comparisons before a random restriction
 
+[Two sampling policies](TILT_PAIR.md) convert any fixed prediction
+advantage on two-base matroids into a quadratic improvement in
+certified progress. Repeated replay preserves bit decisions.
+
 The dependence gap in [paid density](PAID_DENSITY.md) can be closed.
 **At the sampling endpoint there is a fixed sequence of matroids
 partitionable into two bases with priors on which every linear-cost

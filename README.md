@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Two sampling policies](TILT_PAIR.md) convert any fixed prediction
+advantage on two-base matroids into a quadratic improvement in
+certified progress. Repeated replay preserves bit decisions.
+
 [Replaying experiments](MASK_REPLAY.md) removes the restriction on
 seeing the sample. At the sampling endpoint it yields fixed two-base
 instances resisting every linear-cost membership predictor with

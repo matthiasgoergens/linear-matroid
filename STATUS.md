@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Two sampling policies](TILT_PAIR.md) convert any fixed prediction
+advantage on two-base matroids into a quadratic improvement in
+certified progress. Repeated replay preserves bit decisions.
+
 [Replaying experiments](MASK_REPLAY.md) removes the restriction on
 seeing the sample. At the sampling endpoint it yields fixed two-base
 instances resisting every linear-cost membership predictor with
