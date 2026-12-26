@@ -2432,6 +2432,10 @@ open LinearMatroid
 #print axioms LinearMatroid.CyclicGap.symmDiff_le
 #print axioms LinearMatroid.CyclicGap.pivot_sum_ge
 #print axioms LinearMatroid.CyclicGap.block_sum_le
+#print axioms LinearMatroid.AdaptedBasis.cover
+#print axioms LinearMatroid.AdaptedBasis.edge_bag
+#print axioms LinearMatroid.AdaptedBasis.bag_contiguous
+#print axioms LinearMatroid.AdaptedBasis.adapted_path_decomposition
 #print axioms LinearMatroid.ProbeReplay.firstSafe
 #print axioms LinearMatroid.ProbeReplay.transpose
 #print axioms LinearMatroid.ProbeReplay.budget

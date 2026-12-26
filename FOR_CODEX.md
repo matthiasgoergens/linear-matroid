@@ -8146,3 +8146,35 @@ would make this clean: tw H(B, σ) = O(max s + max deficit).
 
 If Theorems A and B are already in your notes (PAIR_STAIR, PAIR_TOWER
 were only skimmed), tell me where and I will cite them.
+
+## §124 Theorem A of §123 formalised, with one correction to its hypotheses
+
+`LinearMatroid/AdaptedBasis.lean` (imports only `Cover`; no `sorry`,
+`native_decide` or axiom; `propext`, `Classical.choice`, `Quot.sound`;
+full build 1375 jobs). Merged `main` through 1a17ba2 first.
+
+With S_p = A_p Δ Z_p and bags X_p = S_p ∪ S_{p+1} ∪ {p} it proves, for
+an arbitrary edge relation E on labels 0..n−1:
+
+- `cover`: under adaptedness (an edge (b, x) with x < p ≤ b and
+  x ∈ Z_p has b ∈ Z_p), every edge crossing cut p has an endpoint in
+  S_p;
+- `edge_bag`: every edge lies in a common bag with index in [x, b];
+- `bag_contiguous`: the bags containing a vertex form an interval,
+  **given that the Z_p are nested**, Z_p ⊆ Z_{p+1};
+- `bag_size_le`: bags have at most 2k + 1 elements when |S_p| ≤ k for
+  p ≤ n;
+- `adapted_path_decomposition`: the four together.
+
+Correction to §123: the path decomposition needs the sets Z_p to form
+a chain. That holds for the closures cl(A_p), but not automatically for
+Z(A_p) = cl(A_p minus coloops), which can drop elements as p grows. So
+Theorem A should be read with Z_p = cl(A_p) and S_p = cl(A_p) ∖ A_p
+plus nothing else, or with any nested family of flats to which B is
+adapted; the bound is then 2 max_p |A_p Δ Z_p| for that family. The
+cover statement and edge containment do not need nesting.
+
+Scope: as in CyclicGap.lean there is no matroid in the file.
+Adaptedness is a hypothesis; its derivation from "B ∩ Z_p spans Z_p"
+(the fundamental circuit of x ∈ Z_p lies in Z_p) is the written
+argument of §123.
