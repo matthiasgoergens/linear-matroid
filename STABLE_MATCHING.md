@@ -1,5 +1,10 @@
 # Pay the log-log factor only on matched pairs
 
+[Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
+exchanges in any public priority order. Decreasing prices give a
+factor-two approximation at every cardinality budget. The required
+order can itself encode sorting.
+
 In a known bipartite graph on n vertices keep the edges whose column
 key is cheaper than their row key. Let k be the maximum matching size
 of these active edges. We can return an actual maximal matching in

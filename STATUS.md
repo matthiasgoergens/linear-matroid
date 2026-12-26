@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
+exchanges in any public priority order. Decreasing prices give a
+factor-two approximation at every cardinality budget. The required
+order can itself encode sorting.
+
 [Priced witnesses](PRICED_WITNESS.md) avoid reporting first
 pivots. For public prices the expected bill is at most 1+ε times
 the maximum active matching price. Computing many covers together
