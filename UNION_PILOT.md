@@ -1,5 +1,10 @@
 # Scale the number of copies of an arbitrary matroid
 
+[Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
+gives exact expected linear comparisons for O(n) bounded-arity,
+bounded-width tables with unrestricted variable degrees. This includes
+unions of arbitrary bounded-size matroids with O(n) total incidences.
+
 [Routing through submodular tables](LOCAL_TRANSPORT.md) extends the
 sparse network bound to hidden variables and arbitrary local matroids.
 Bounded-size union operands with O(n) incidences suffice, and slow

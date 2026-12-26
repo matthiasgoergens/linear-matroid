@@ -1,5 +1,10 @@
 # Learning where two possible answers can disagree
 
+[Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
+gives exact expected linear comparisons for O(n) bounded-arity,
+bounded-width tables with unrestricted variable degrees. This includes
+unions of arbitrary bounded-size matroids with O(n) total incidences.
+
 [One matching inside two exchange partitions](DOT_CELLS.md) works
 for **every matroid**. Each disagreement pair is connected by reversed
 exchanges at both bases. The paths can differ. Lean proves this from

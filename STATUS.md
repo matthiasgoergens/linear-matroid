@@ -1,5 +1,10 @@
 # Research status, 27 December 2026
 
+[Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
+gives exact expected linear comparisons for O(n) bounded-arity,
+bounded-width tables with unrestricted variable degrees. This includes
+unions of arbitrary bounded-size matroids with O(n) total incidences.
+
 [Three unavoidable families](LAMINAR_OBSTRUCTIONS.md) characterise
 bounded binary packing height. Excluding one fan, one laminar matroid
 and the dual of one laminar matroid suffices for exact expected linear

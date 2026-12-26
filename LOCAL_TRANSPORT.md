@@ -1,5 +1,10 @@
 # Routing greedy disagreements through arbitrary submodular tables
 
+[Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
+gives exact expected linear comparisons for O(n) bounded-arity,
+bounded-width tables with unrestricted variable degrees. This includes
+unions of arbitrary bounded-size matroids with O(n) total incidences.
+
 [Adaptive comparisons](ADAPTIVE_BALLS.md#unions-with-strongly-base-orderable-operands)
 remove the growth restriction for sparse unions with bounded-size
 strongly base-orderable operands. The argument below allows arbitrary
