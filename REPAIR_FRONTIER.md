@@ -1,5 +1,10 @@
 # One prediction on the original instance
 
+[Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
+O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
+A harmonic identity limits adaptive sample sizes in the empty-mask
+recursion even on uniform matroids.
+
 [Joint repair](JOINT_REPAIR.md) charges the linear term once across
 all rows, plus a double times a triple logarithm per erroneous bit.
 

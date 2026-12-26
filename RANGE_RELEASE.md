@@ -1,5 +1,10 @@
 # Persistent prices for interval releases
 
+[Repair at increasing radii](RADIUS_REPAIR.md) gives expected linear
+comparisons for matching and linkage networks with controlled growth.
+The graph condition only concerns the original presentation. Each
+recursive minor can use a larger radius.
+
 [Hidden landmarks](LANDMARKS.md) give one linear comparison pass for
 all distance scales. Outside one small exceptional set, unresolved
 interval quota exchanges have short paths in the closure time tree,

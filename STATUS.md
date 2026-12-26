@@ -1,5 +1,28 @@
 # Research status, 26 December 2026
 
+[Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
+O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
+A harmonic identity limits adaptive sample sizes in the empty-mask
+recursion even on uniform matroids.
+
+[Optimising the schedule](RADIUS_SCHEDULE.md) gives matching upper
+and lower estimates for the stopped recurrence and widens the graph
+growth condition for expected linear comparisons.
+
+[Stopping early](ROUTE_TOLL.md) gives n · 2^O(√log₂(2H)) expected
+comparisons for sparse matching and linkage networks, H = 1 + log* n.
+This permits exponential growth and unbounded degrees.
+
+[Switch networks](BUTTERFLY.md) force exponential comparison graphs
+at every growing accuracy scale up to order log n, even after a
+small linear comparison budget. This holds for sparse job assignments
+and simple subcubic spanning trees.
+
+[Repair at increasing radii](RADIUS_REPAIR.md) gives expected linear
+comparisons for matching and linkage networks with controlled growth.
+The graph condition only concerns the original presentation. Each
+recursive minor can use a larger radius.
+
 [Hidden landmarks](LANDMARKS.md) give one linear comparison pass for
 all distance scales. Outside one small exceptional set, unresolved
 interval quota exchanges have short paths in the closure time tree,
