@@ -460,3 +460,5 @@ import LinearMatroid.SiblingOrder
 import LinearMatroid.GroupForecast
 import LinearMatroid.ForecastChain
 import LinearMatroid.WireGap
+import LinearMatroid.SpanGap
+import LinearMatroid.CycleBudget

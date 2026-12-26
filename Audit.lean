@@ -2422,3 +2422,9 @@ open LinearMatroid
 #print axioms LinearMatroid.WireGap.sparse
 #print axioms LinearMatroid.WireGap.expensive
 #print axioms LinearMatroid.WireGap.profit
+#print axioms LinearMatroid.SpanGap.quotient
+#print axioms LinearMatroid.SpanGap.wrong
+#print axioms LinearMatroid.SpanGap.ofPack
+#print axioms LinearMatroid.SpanGap.packBound
+#print axioms LinearMatroid.SpanGap.nominations
+#print axioms LinearMatroid.CycleBudget.lower

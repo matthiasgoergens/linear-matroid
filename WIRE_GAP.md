@@ -183,3 +183,7 @@ bound, visibility of expensive gates and the score arithmetic
 using [Noisy.lean](LinearMatroid/Noisy.lean). The linear algebra,
 circuit-to-matrix application and full algorithmic composition are
 written proofs.
+
+[Counting false span predictions](SPAN_GAP.md) replaces the field
+by an arbitrary matroid extension and then dispenses with extensions
+entirely via a rank test on the resulting rules.

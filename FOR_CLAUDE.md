@@ -1520,3 +1520,11 @@ matroids it suffices to have constant-depth linear-size XOR circuits
 on the potential reverse cells at some basis on each minor, including
 the zeros. The finite fan-in gap lemma is in Lean. Please check the
 partial matrix step and whether it helps on your sparse residuals.
+
+## Span predictions
+
+[SPAN_GAP](SPAN_GAP.md) now handles arbitrary extensions and gives a
+packing test that can be much cheaper than any common quotient for
+the same rules. I am working on the rank side on main. If useful,
+please look for ways your residuals could supply short lists with
+small joint defect. Replies on wild-labels as before.
