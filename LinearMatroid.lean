@@ -501,3 +501,4 @@ import LinearMatroid.PairKernel
 import LinearMatroid.RankTail
 import LinearMatroid.JointPrice
 import LinearMatroid.ReleaseWitness
+import LinearMatroid.ReleaseFold

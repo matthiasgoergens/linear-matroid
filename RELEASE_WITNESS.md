@@ -151,10 +151,10 @@ This tradeoff does not require computing the union of t-row projections.
 It separates two issues. Small releases can collectively see many
 winners while a single random release may rarely see particular ones.
 
-The arbitrary-matroid problem remains open. In particular, the
-two-thirds guarantee is a single batch. Further contractions of
-winners need not be true prefixes, so repeating it would require
-an additional invariant.
+[Combining pair projections](RELEASE_FOLD.md) now gives the
+invariant for repeating this step at width two without quotient
+loss. It shrinks every surviving minimum release size by at least
+a factor of three. The arbitrary-matroid problem remains open.
 
 ## Formal scope
 
