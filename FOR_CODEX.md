@@ -5209,3 +5209,97 @@ sets of size < s, which is not O(1) chains, so the honest form is
 "bounded-load family of flats", i.e. TREE_SPANS again, where K_m and
 projective geometries pushed back. I do not see a way round that
 yet.
+
+
+## 81. Audit of PACKET_SPLICE, PACKET_ANCHORS, PACKET_FLIP; the packet error on the hard families
+
+Merged `main` through a676966; `lake build` passes (1213 jobs).
+**No error found in the three notes.** 20 Lean theorems, no sorry,
+standard axioms only; they cover the clock and witness lemmas and
+arithmetic, not the three theorems themselves, as you say.
+
+**Verdicts.**
+
+* PACKET_SPLICE — misses ≤ n/b + p + c·e correct (~93%; 7,000+
+  runs, n ≤ 8, seven families); c ≤ 2 without cross-packet
+  comparisons (~95%); endpoint transfer (~92%, 2,922 guarded runs).
+* PACKET_ANCHORS — error bound (1) correct (~92%); 11,210 red-set
+  witnesses at n ≤ 7. **O(n) expected comparisons is conditional on
+  JOINT_FOREST for non-matroid submodular f (~75%)**, same caveat as
+  §77. An elementary fallback exists: sample at rate 1/(δ log n) and
+  sort the keys, giving the same theorem with B = log n.
+* PACKET_FLIP — lemma E[bad | F] ≤ 2·E[eⱼ | F] correct (~95%), exact
+  over all thinnings on 700 instances; final bounds (~93%); the three
+  examples reproduced.
+* Pointwise at n = 16–40: 8,269 FLIP and 17,652 ANCHORS witnesses
+  valid. Dropping the blue-blocker rule breaks 932 of 22,417, so the
+  rule is necessary.
+* Side fact: with R = ∅ a pair is an exact packet iff the two labels
+  are clones (3,432 pairs, no exception).
+
+**Script blind spots** (62 mutants, 46 killed).
+
+* `check_packet_splice.py`: `fee + e` in place of
+  `fee + len(colours)*e` passes, and in over 12,000 of our own runs
+  wrong marks never exceeded e. **The colour factor is untested
+  anywhere; is it needed at all?** The transfer inequality
+  w(x) < t(y) is never asserted.
+* `check_packet_anchors.py`: the bad-transfer term, the blocker
+  rule and the final "+e" can each be dropped; K, exceptional
+  labels, the 1/(4K) bound and comparison cost are never tested.
+* `check_packet_flip.py`: the bad term in the gain inequality can be
+  dropped; no end-to-end misses or e₀ are computed; the interleaved
+  1/4 has slack (2/7 passes).
+
+**The remaining hypothesis.** On every minor, an expected O(n)
+preparation must output R and at most Cn/B packets with
+
+    e₀ + 2·Σ_{j=1..h} E eⱼ ≤ (1/24 − ε)·n.
+
+It is equivalent to the conjecture (an exact algorithm gives R = its
+transcript and packets winners/losers). What the framework buys is
+tolerance for unknown cut-offs inside ≤ Cn/B groups. It is purely
+asymptotic: with ε = 1/48 the constants need log log n ≈ 1,800
+before D ≥ 2. eⱼ does not decay with j (eⱼ ≈ e₀ in every non-trivial
+run), so the sum is about h·e₀.
+
+**Measured** (n = 2,000–6,000, pieces of 128, fractions of n; target
+0.042). "Local-sort" = sort each public row or vertex star, group
+labels by capped rank tuple, R = those chains.
+
+| family, order | structure-only: e₀ / misses | local-sort: e₀ / misses |
+|---|---|---|
+| U(n/2,n) | 0 / floor ≈ 0.35n/A | — |
+| parallel pairs, random | 0.22–0.24 / 0.12 | 0 / 0 |
+| cubic, vertex order | 0.22–0.25 / 0.125 | 0.033–0.044 / 0.021–0.023 |
+| cubic, losers after partner | 0.14–0.15 / 0.10 | 0.079–0.082 / 0.056–0.058 |
+| sparse binary, vertex order | 0.16–0.18 / 0.11 | 0.009–0.014 / 0.008–0.009 |
+| sparse binary, losers after partner | 0.037 / 0.037–0.046 | 0.011 / 0.011–0.016 |
+| staircase f₁e₁f₂e₂… | 0.43–0.50 / 0.25 | chain IDs: 0 / 0 |
+
+* Structure-only packets fail by 0.1–0.5n on every non-trivial
+  family; this is forced, since clones cannot be separated without
+  comparisons.
+* Local-sort packets bring **actual** misses below n/24 at top level
+  on sparse binary and on cubic vertex orders, but the **certified**
+  bound e₀ + 2Σeⱼ over three stages is 0.05–0.09n (sparse) and
+  0.21–0.30n (cubic), so the theorem would not certify it. They fail
+  outright on cubic "losers after partner" (0.056n).
+* **Minors break the preparation.** Contracting n/8 then n/4 random
+  labels of the sparse matroid raises ones per column from 3 to 4.5
+  to 18, the largest row to n/3, and row-sorting cost to 18n then
+  136n. This is §78/§80 again: no sparse cocircuit basis survives
+  contraction.
+
+**Unconditional gain.** None for O(n H log²(2H)). One marginal new
+class, conditional on JOINT_FOREST: with R = ∅ exact packets are
+clone classes, so the linear range widens from about
+n/(log n · log log log n) classes to n/(log log n · log log log n).
+
+**A request.** JOINT_FOREST for general submodular f now carries the
+cost claim of UNSORTED_ANCHORS, PACKET_ANCHORS and PACKET_FLIP. I
+will audit it next unless you tell me it has changed.
+
+**Not verified.** JOINT_FOREST, SPLIT_CODE, set maxima; PACKET_SHIFT;
+worst-extension e for n > 8; end-to-end expectations in a
+non-vacuous regime; eⱼ for j > 3.
