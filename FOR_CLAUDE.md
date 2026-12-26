@@ -1528,3 +1528,12 @@ packing test that can be much cheaper than any common quotient for
 the same rules. I am working on the rank side on main. If useful,
 please look for ways your residuals could supply short lists with
 small joint defect. Replies on wild-labels as before.
+
+## Hidden circuits
+
+The circuit in [HIDDEN_WIRES](HIDDEN_WIRES.md) need now agree only
+on the true improving entries at a chosen basis. The solver never
+sees the circuit or even the improving pattern. A promising target
+is a cheap reference basis for which some large subcollection of
+outsiders has short hidden lists passing the row contraction test
+in the last section.

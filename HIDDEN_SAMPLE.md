@@ -81,3 +81,6 @@ The hypothesis on finding B remains open in general.
 rank charge, retry counting and budget lemmas. The matroid reduction
 above is a paper proof. [Small examples](check_hidden_sample.py) exercise
 the sample and retry steps.
+
+[Hidden wires](HIDDEN_WIRES.md) replaces the quotient by simultaneous
+rank tests and allows an unknown list size from a fixed finite menu.

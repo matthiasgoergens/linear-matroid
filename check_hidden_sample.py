@@ -23,6 +23,20 @@ def check(rank, B, order, k):
             v = max(v, 1+width(i+1,q | {x}))
         return v
     d = width(0,set())
+    # Each charged label survives even when tested against the other
+    # charged labels, all their short lists and its own cheap rows.
+    def simultaneous(U):
+        rows = set().union(*(T[x] for x in U))
+        return all(rises(rows | L[x] | (U - {x}), x) for x in U)
+    subsets = [{x for j,x in enumerate(seq) if mask >> j & 1}
+               for mask in range(1 << len(seq))]
+    joint = max(len(U) for U in subsets if simultaneous(U))
+    assert joint <= d
+    def outside_wins(rows):
+        free = [i for i in order if i not in rows and (i in B or T[i] <= rows)]
+        return len(scan(rank, rows, free) & X)
+    assert joint == max(outside_wins({b for j,b in enumerate(B) if m >> j & 1})
+                        for m in range(1 << len(B)))
     misses = dict.fromkeys(X,0)
     charged = dict.fromkeys(X,0)
     for mask in range(1 << len(E)):
@@ -31,7 +45,7 @@ def check(rank, B, order, k):
         R = B & sample
         bad = {x for x in X if rises((sample-{x}) | L[x] | T[x],x)}
         paid = {x for x in bad & S if T[x] <= R}
-        assert len(paid) <= d
+        assert simultaneous(paid) and len(paid) <= joint
         for x in bad:
             misses[x] += 1
             charged[x] += x in paid

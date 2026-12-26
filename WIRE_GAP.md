@@ -187,3 +187,7 @@ written proofs.
 [Counting false span predictions](SPAN_GAP.md) replaces the field
 by an arbitrary matroid extension and then dispenses with extensions
 entirely via a rank test on the resulting rules.
+
+[Hidden wires](HIDDEN_WIRES.md) removes the requirement to certify
+the omitted comparisons. At a chosen reference basis, it suffices
+that a circuit exists for the actual improving part of the matrix.

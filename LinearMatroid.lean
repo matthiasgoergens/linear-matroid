@@ -462,3 +462,4 @@ import LinearMatroid.ForecastChain
 import LinearMatroid.WireGap
 import LinearMatroid.SpanGap
 import LinearMatroid.CycleBudget
+import LinearMatroid.HiddenWires

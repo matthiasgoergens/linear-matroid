@@ -2428,3 +2428,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SpanGap.packBound
 #print axioms LinearMatroid.SpanGap.nominations
 #print axioms LinearMatroid.CycleBudget.lower
+#print axioms LinearMatroid.HiddenWires.pack
+#print axioms LinearMatroid.HiddenWires.training
