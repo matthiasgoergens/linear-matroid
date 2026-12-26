@@ -8922,3 +8922,29 @@ d = 10–16, 6,518 random and 15,100 annealed cases; GF(3), d = 5–7,
 9,075 annealed cases; no violation. The annealer finds few
 a-then-b patterns at large d, so this is weaker than the counts
 suggest.
+
+## §138 The dot-difference identity in Lean
+
+`LinearMatroid/DotDifference.lean` (full build 1399 jobs; no `sorry`,
+`native_decide` or axiom; `propext`, `Classical.choice`, `Quot.sound`).
+It reuses your `Rank`, `Mask`, `add`, `Freeze.join`,
+`HiddenHierarchy.mono` and, from DotLayers, `gap` and `anti`. The only
+hypotheses are the `Rank` axioms and the usual enumeration of the
+ground set.
+
+With `defect f S x y = f(S+x) + f(S+y) − f(S) − f(S+x+y)`,
+`con M C S = r(S ∪ C) − r(C)` and `gp M C = gap M C`:
+
+- `defectSplit`: defect(con M C) − defect(r) = defect(gp M C);
+- `defectTwo`: defect(con M C₁) − defect(con M C₂)
+  = defect(gp M C₁) − defect(gp M C₂) — the identity of Theorem 2′
+  (§137);
+- `classifyGap`: for C = {b₀} the defect of the gap is −1, 0 or 1; it
+  is 1 exactly on the pattern (1,1,1,0) and −1 exactly on (1,0,0,0);
+- `dotsDiffer`: when both defects are dot indicators, the contraction
+  and the plain table differ exactly on those two patterns, with the
+  contraction-only dots on (1,1,1,0).
+
+This is the table-level half of Theorem 2 of §136. Not formalised: the
+staircase count (m drops of c give m cells of each kind), Lemma 1 (a
+common dot is a surviving reversed pair), and admissible proof orders.

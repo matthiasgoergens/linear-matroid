@@ -2436,6 +2436,9 @@ open LinearMatroid
 #print axioms LinearMatroid.AdaptedBasis.edge_bag
 #print axioms LinearMatroid.AdaptedBasis.bag_contiguous
 #print axioms LinearMatroid.AdaptedBasis.adapted_path_decomposition
+#print axioms LinearMatroid.DotDifference.defectTwo
+#print axioms LinearMatroid.DotDifference.classifyGap
+#print axioms LinearMatroid.DotDifference.dotsDiffer
 #print axioms LinearMatroid.ProbeReplay.firstSafe
 #print axioms LinearMatroid.ProbeReplay.transpose
 #print axioms LinearMatroid.ProbeReplay.budget
