@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Small row releases](RELEASE_WITNESS.md) certify two thirds of
+the winners in one expected linear batch at hidden prefix width
+two. An adaptive sampling inequality controls the release sizes
+for arbitrary matroids.
+
 [Joint error prices](JOINT_PRICE.md) give an exact local test on
 arbitrary comparison orders. On two binary bases, even fractional
 contractions can miss a linear prediction gain on every subset.

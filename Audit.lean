@@ -2650,3 +2650,8 @@ open LinearMatroid
 #print axioms LinearMatroid.JointPrice.pentagon
 #print axioms LinearMatroid.JointPrice.amplification
 #print axioms LinearMatroid.JointPrice.threshold
+#print axioms LinearMatroid.ReleaseWitness.pack
+#print axioms LinearMatroid.ReleaseWitness.budget
+#print axioms LinearMatroid.ReleaseWitness.half
+#print axioms LinearMatroid.ReleaseWitness.adaptive
+#print axioms LinearMatroid.ReleaseWitness.sharp
