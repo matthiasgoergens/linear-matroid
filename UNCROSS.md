@@ -1,5 +1,10 @@
 # Which matroids let us draw the exchanges without crossings?
 
+[Repair at increasing radii](RADIUS_REPAIR.md) gives expected linear
+comparisons for matching and linkage networks with controlled growth.
+The graph condition only concerns the original presentation. Each
+recursive minor can use a larger radius.
+
 [Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
 on both sides of a nested exchange matching. One deterministic
 transcript serves monotone price assignments on every interval.

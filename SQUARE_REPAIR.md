@@ -1,5 +1,10 @@
 # Repairing a prediction with one shared random minor
 
+[Repair at increasing radii](RADIUS_REPAIR.md) gives expected linear
+comparisons for matching and linkage networks with controlled growth.
+The graph condition only concerns the original presentation. Each
+recursive minor can use a larger radius.
+
 [Batch correction](BATCH_CORRECTION.md) uses just two arrows for
 many predictions sharing one weight order.
 

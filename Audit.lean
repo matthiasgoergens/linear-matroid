@@ -2534,3 +2534,8 @@ open LinearMatroid
 #print axioms LinearMatroid.Landmarks.up
 #print axioms LinearMatroid.Landmarks.down
 #print axioms LinearMatroid.Landmarks.uniquePack
+#print axioms LinearMatroid.RadiusRepair.monotone
+#print axioms LinearMatroid.RadiusRepair.liftWin
+#print axioms LinearMatroid.RadiusRepair.liftAgree
+#print axioms LinearMatroid.RadiusRepair.routes
+#print axioms LinearMatroid.RadiusRepair.rates
