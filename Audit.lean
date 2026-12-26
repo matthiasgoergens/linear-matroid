@@ -2837,3 +2837,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Interleave.transfer
 #print axioms LinearMatroid.Interleave.cycleVertex
 #print axioms LinearMatroid.Interleave.gap
+#print axioms LinearMatroid.TwoHop.absorb
+#print axioms LinearMatroid.TwoHop.roots
+#print axioms LinearMatroid.TwoHop.locate
+#print axioms LinearMatroid.TwoHop.neighborhoods

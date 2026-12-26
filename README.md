@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Where new exchanges can appear](TWO_HOP.md) locates both
+endpoints within two directed steps of a small set in the old
+graphs. This gives linear matching loss for bounded full degrees
+and bounded surviving component size on one side.
+
 [Inserting matched labels into the scan](INTERLEAVE.md) saves
 linear rank over placing them at the ends. Two spanning tests give
 the exact minimum charge. At zero cost only local disagreements

@@ -1,5 +1,10 @@
 # One matching inside two exchange partitions
 
+[Where new exchanges can appear](TWO_HOP.md) locates both
+endpoints within two directed steps of a small set in the old
+graphs. This gives linear matching loss for bounded full degrees
+and bounded surviving component size on one side.
+
 [Broken dots form decreasing subsequences](DOT_LAYERS.md).
 Removing Z can disconnect at most λ(Z) pairs from any increasing
 sequence of canonical dots across both graphs combined. Lean checks

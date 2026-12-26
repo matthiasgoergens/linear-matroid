@@ -1,5 +1,10 @@
 # Recomputing the optima after deleting exceptions
 
+[Where new exchanges can appear](TWO_HOP.md) locates both
+endpoints within two directed steps of a small set in the old
+graphs. This gives linear matching loss for bounded full degrees
+and bounded surviving component size on one side.
+
 [Testing entire rows in disjoint windows](ROW_WINDOW.md) gives
 linear matching loss for a bounded number of passes, with arbitrary
 row sizes and a separate penalty for misplaced labels.
