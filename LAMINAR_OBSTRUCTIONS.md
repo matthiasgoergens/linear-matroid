@@ -198,6 +198,15 @@ linear-comparison question remains open.
 
 ## Verification
 
+[AncestorPattern.lean](LinearMatroid/AncestorPattern.lean) proves
+`extract` from the connected regions, bounded induced diameter and
+symmetry of the graph. It uses [the nonzero entry](LinearMatroid/PackingComb.lean)
+to obtain arbitrary finite heights of the pattern in Section 1.
+In its recursive definition the root row meets every column,
+the private column misses all descendant rows, and the child
+blocks are disjoint and anticomplete. The dummy argument ensures
+contacts are actual edges.
+
 [SlotColumns.lean](LinearMatroid/SlotColumns.lean) verifies the
 rank argument in Section 3. The theorem `projected` derives spanning
 from full rank after contraction and containment in the allowed

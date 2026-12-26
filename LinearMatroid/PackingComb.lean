@@ -185,16 +185,20 @@ theorem long {L : Nat} (short : Diameter E L) (p : Paths R Sep E B) (a : Nat →
     (m := L+2) ⟨by omega,p.last _ _ (steps _ (by omega))⟩
   omega
 
-theorem bounded (bits : List (B × B)) (all : ∀ x, x ∈ bits) (L m : Nat) :
+def Hit (p : Paths R Sep E B) (X : Region α) (r s : B) :=
+  ∀ i j k l, X i → X j → X k → X l → R i j → R j k → R k l →
+    Touch E (p.p i j r) (p.p k l s)
+
+theorem positive (bits : List (B × B)) (all : ∀ x, x ∈ bits) (L m : Nat) :
     ∃ n, ∀ (α V : Type) (R Sep : α → α → Prop) (E : V → V → Prop),
       Order R Sep → (∀ i j k, R i j → R j k → R i k) →
-      Diameter E L → ¬ Half E m → Paths R Sep E B →
-      ∀ X, ¬ Tree R Sep n X := by
+      Diameter E L → ∀ p : Paths R Sep E B,
+      ∀ X, Tree R Sep n X → ∃ Y r s, Tree R Sep m Y ∧ Hit p Y r s := by
   classical
   let t := 2*m+L+4
   obtain ⟨n,ok⟩ := many bits 4 (2*t+2)
   refine ⟨n,?_⟩
-  intro α V R Sep E ord trans short no p X tree
+  intro α V R Sep E ord trans short p X tree
   let f : B × B → List α → Bool := fun b xs => match xs with
     | [i,j,k,l] => decide (Touch E (p.p i j b.1) (p.p k l b.2))
     | _ => false
@@ -212,22 +216,16 @@ theorem bounded (bits : List (B × B)) (all : ∀ x, x ∈ bits) (L m : Nat) :
       simp [Chain,List.pairwise_cons,ai,aj,ak,al,ij,ik,il,jk,jl,kl])
     change decide (Touch E (p.p i j r) (p.p k l s)) = z at e
     simp [← e]
+  apply Classical.byContradiction
+  intro no
   have zero (r s : B) (i j k l) (ai : Y i) (aj : Y j) (ak : Y k) (al : Y l)
       (ij : R i j) (jk : R j k) (kl : R k l) : ¬ Touch E (p.p i j r) (p.p k l s) := by
     intro yes
     obtain ⟨z,w⟩ := uniform r s
     have one := (w _ _ _ _ ai aj ak al ij jk kl).mp yes
-    apply no
-    apply stagger (n := t) (fun i => p.p (a i) (b i) r) (fun j => p.p (c j) (d j) s)
-      (by unfold t; omega)
-    · intro i j le lt
-      obtain ⟨ya,yb,_⟩ := h.mem i (by omega)
-      obtain ⟨_,_,yc,yd⟩ := h.mem j lt
-      exact (w _ _ _ _ ya yb yc yd (h.ab _ (by omega)) (h.same i j le lt) (h.cd j lt)).mpr one
-    · intro i j le lt
-      exact p.separate _ _ _ _ (h.apart i j le lt).1 (h.cd _ (by omega)) (h.ab _ lt) r s
-    · intro i j le lt
-      exact p.separate _ _ _ _ (h.apart i j le lt).2 (h.cd _ (by omega)) (h.cd _ lt) s s
+    obtain ⟨Z,sub,tz⟩ := truncate u (m := m) (by unfold t; omega)
+    exact no ⟨Z,r,s,tz,fun a b c d ma mb mc md ab bc cd =>
+      (w a b c d (sub a ma) (sub b mb) (sub c mc) (sub d md) ab bc cd).mpr one⟩
   have down (i j : Nat) (lt : i < j) (le : j < t) : R (a i) (a j) :=
     trans _ _ _ (h.ab i (by omega)) (h.next i j lt le)
   apply long short p a (fun i hi => down _ _ (by omega) (by unfold t; omega))
@@ -236,6 +234,30 @@ theorem bounded (bits : List (B × B)) (all : ∀ x, x ∈ bits) (L m : Nat) :
   exact zero r s _ _ _ _ (h.mem i (by omega)).1 (h.mem (i+1) (by omega)).1
     (h.mem j (by omega)).1 (h.mem (j+1) lim).1 (down _ _ (by omega) (by omega))
     (down _ _ lt (by omega)) (down _ _ (by omega) lim)
+
+theorem bounded (bits : List (B × B)) (all : ∀ x, x ∈ bits) (L m : Nat) :
+    ∃ n, ∀ (α V : Type) (R Sep : α → α → Prop) (E : V → V → Prop),
+      Order R Sep → (∀ i j k, R i j → R j k → R i k) →
+      Diameter E L → ¬ Half E m → Paths R Sep E B →
+      ∀ X, ¬ Tree R Sep n X := by
+  classical
+  let t := 2*m+L+4
+  obtain ⟨n,ok⟩ := positive bits all L (2*t+2)
+  refine ⟨n,?_⟩
+  intro α V R Sep E ord trans short no p X tree
+  obtain ⟨Y,r,s,u,w⟩ := ok α V R Sep E ord trans short p X tree
+  obtain ⟨a,b,c,d,h⟩ := comb t u
+  apply no
+  apply stagger (n := t) (fun i => p.p (a i) (b i) r) (fun j => p.p (c j) (d j) s)
+    (by unfold t; omega)
+  · intro i j le lt
+    obtain ⟨ya,yb,_⟩ := h.mem i (by omega)
+    obtain ⟨_,_,yc,yd⟩ := h.mem j lt
+    exact w _ _ _ _ ya yb yc yd (h.ab _ (by omega)) (h.same i j le lt) (h.cd j lt)
+  · intro i j le lt
+    exact p.separate _ _ _ _ (h.apart i j le lt).1 (h.cd _ (by omega)) (h.ab _ lt) r s
+  · intro i j le lt
+    exact p.separate _ _ _ _ (h.apart i j le lt).2 (h.cd _ (by omega)) (h.cd _ lt) s s
 
 private theorem trace {U : Region V} {x y : V} {n : Nat} (w : Walk E U x y n) :
     ∃ f : Nat → V, f 0 = x ∧ f n = y ∧ (∀ i, U (f i)) ∧
@@ -253,6 +275,32 @@ private theorem trace {U : Region V} {x y : V} {n : Nat} (w : Walk E U x y n) :
       · simpa [show ¬ n+1 ≤ n by omega] using covered (n+1) (by omega)
       intro i le
       simpa [le] using covered i (by omega)
+
+theorem pathChoice {L : Nat} (U : α → Region V) (diam : Diameter E L)
+    (ne : ∀ i, ∃ x, U i x)
+    (conn : ∀ i x y, U i x → U i y → ∃ k, Walk E (U i) x y k)
+    (sub : ∀ i j, R i j → Inc (U j) (U i))
+    (sep : ∀ i j, Sep i j → ∀ x y, U i x → U j y → ¬ Touch E y x) :
+    Nonempty (Paths R Sep E (Fin (L+1))) := by
+  let B := Fin (L+1)
+  let v := fun i => Classical.choose (ne i)
+  have mem (i) : U i (v i) := Classical.choose_spec (ne i)
+  have make (i j : α) : ∃ f : B → V, (∀ b, U i (f b)) ∧ (R i j →
+      (∃ b, f b = v i) ∧ (∃ b, f b = v j) ∧
+      ∀ Y : Region V, (∀ b, Y (f b)) → ∃ k, Walk E Y (v i) (v j) k) := by
+    by_cases h : R i j
+    · obtain ⟨t,w⟩ := conn i _ _ (mem i) (sub i j h _ (mem j))
+      obtain ⟨k,le,path⟩ := diam _ _ _ t w
+      obtain ⟨f,first,last,inside,go⟩ := trace path
+      exact ⟨fun b => f b.val,fun _ => inside _,fun _ =>
+        ⟨⟨⟨0,by omega⟩,first⟩,⟨⟨k,by omega⟩,last⟩,fun Y hit =>
+          ⟨k,go Y (fun i hi => hit ⟨i,by omega⟩)⟩⟩⟩
+    exact ⟨fun _ => v i,fun _ => mem i,fun e => False.elim (h e)⟩
+  let p := fun i j => Classical.choose (make i j)
+  have spec := fun i j => Classical.choose_spec (make i j)
+  exact ⟨⟨v,p,fun i j h => ((spec i j).2 h).1,fun i j h => ((spec i j).2 h).2.1,
+     fun i j h => ((spec i j).2 h).2.2,
+     fun i j k l s _ _ b c => sep i k s _ _ ((spec i j).1 c) ((spec k l).1 b)⟩⟩
 
 /-- Uniform height bound from induced diameter and exclusion of a
 bipartite half-graph, with no path choices in the hypotheses. -/
@@ -274,23 +322,6 @@ theorem hierarchy (L m : Nat) :
   obtain ⟨n,no⟩ := bounded bits full L m
   refine ⟨n,?_⟩
   intro α V R Sep E U ord trans diam noHalf ne conn sub sep
-  let v := fun i => Classical.choose (ne i)
-  have mem (i) : U i (v i) := Classical.choose_spec (ne i)
-  have make (i j : α) : ∃ f : B → V, (∀ b, U i (f b)) ∧ (R i j →
-      (∃ b, f b = v i) ∧ (∃ b, f b = v j) ∧
-      ∀ Y : Region V, (∀ b, Y (f b)) → ∃ k, Walk E Y (v i) (v j) k) := by
-    by_cases h : R i j
-    · obtain ⟨t,w⟩ := conn i _ _ (mem i) (sub i j h _ (mem j))
-      obtain ⟨k,le,path⟩ := diam _ _ _ t w
-      obtain ⟨f,first,last,inside,go⟩ := trace path
-      exact ⟨fun b => f b.val,fun _ => inside _,fun _ =>
-        ⟨⟨⟨0,by omega⟩,first⟩,⟨⟨k,by omega⟩,last⟩,fun Y hit =>
-          ⟨k,go Y (fun i hi => hit ⟨i,by omega⟩)⟩⟩⟩
-    exact ⟨fun _ => v i,fun _ => mem i,fun e => False.elim (h e)⟩
-  let p := fun i j => Classical.choose (make i j)
-  have spec := fun i j => Classical.choose_spec (make i j)
-  exact no α V R Sep E ord trans diam noHalf
-    ⟨v,p,fun i j h => ((spec i j).2 h).1,fun i j h => ((spec i j).2 h).2.1,
-     fun i j h => ((spec i j).2 h).2.2,
-     fun i j k l s _ _ b c => sep i k s _ _ ((spec i j).1 c) ((spec k l).1 b)⟩
+  obtain ⟨p⟩ := pathChoice U diam ne conn sub sep
+  exact no α V R Sep E ord trans diam noHalf p
 end LinearMatroid.PackingComb

@@ -2911,3 +2911,4 @@ open LinearMatroid
 #print axioms LinearMatroid.SlotColumns.realise
 #print axioms LinearMatroid.SlotColumns.inheritTests
 #print axioms LinearMatroid.SlotColumns.matchRank
+#print axioms LinearMatroid.AncestorPattern.extract
