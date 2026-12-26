@@ -163,3 +163,7 @@ log₂ L = O(n) and k sufficiently small for [repair](SQUARE_REPAIR.md).
 If the supports are hidden too, the algorithm cannot simply run
 one local chain for each guessed support. Equation (1) still
 applies because it only asks the decoder to do that work.
+
+[Routing prices](PRICE_ROUTES.md) adds paths of inferred directions
+and gives matching upper and lower bounds for the cost of describing
+Ferrers lists on branching trees.

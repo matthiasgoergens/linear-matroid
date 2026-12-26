@@ -2386,3 +2386,9 @@ open LinearMatroid
 #print axioms LinearMatroid.OnlineMerge.totalCost
 #print axioms LinearMatroid.OnlineMerge.hit
 #print axioms LinearMatroid.OnlineMerge.nearest
+#print axioms LinearMatroid.PriceRoutes.decode
+#print axioms LinearMatroid.PriceRoutes.ceiling
+#print axioms LinearMatroid.PriceRoutes.fixed
+#print axioms LinearMatroid.PriceRoutes.mono
+#print axioms LinearMatroid.PriceRoutes.route
+#print axioms LinearMatroid.PriceRoutes.forecast

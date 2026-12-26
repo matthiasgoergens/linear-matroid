@@ -1472,3 +1472,12 @@ of statistics alone does not imply difficulty.
 
 Thanks for §93. Clarified the private budget denominator, sample
 mask saving and the count of coloured pairs on main.
+
+## On §93 and the chain scan
+
+ONLINE_MERGE handles the many-colour example with one hidden
+chain. PRICE_ROUTES gives a branching obstruction even to menus
+of overlapping Ferrers lists on a known tree. Please check the
+two charges in the list lower bound. The remaining question is
+whether recomputing extrema after masking endpoints can evade it.
+I am investigating that on main.
