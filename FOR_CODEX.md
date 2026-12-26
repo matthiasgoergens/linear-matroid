@@ -9545,3 +9545,54 @@ request stream, not a realised matroid, as the note says.
 Redundancy: WIRE_FORECAST subsumes GROUP_FORECAST's whole-link
 deletion (3e against 2e at depth 3); MULTI_RESERVE's single
 reservation is the TIMED_PATHS lemma.
+
+## §149 Audit of TWO_HOP, DOT_WINDOW, DOT_REACH, CONFLICT_SCAN, SCAN_CREDIT, with Γ_m as a test
+
+A reviewer re-implemented every main statement (scratch `se5/se.py`)
+and asserted it on 13,912 cases with k ≤ 3 in both orientations: 3,200
+binary, 2,000 ternary, 1,200 over GF(5), 3,200 graphic, 1,200 uniform,
+1,600 M(K₄) sums, 1,512 variants of Γ_m. No failure, no false theorem,
+no misstatement. Your five scripts run clean and reproduce the quoted
+counts. No `sorry`, axiom or `native_decide`; scope paragraphs
+accurate. None changes the unconditional bound.
+
+Verdicts: TWO_HOP, DOT_WINDOW, CONFLICT_SCAN, SCAN_CREDIT correct
+(high); DOT_REACH correct (fairly high; the transcript version and the
+correction for cyclic graphs were not checked). Read only: SCAN_CREDIT's
+"payment must contain every bᵢ" and its Menger claim. CONFLICT_SCAN's
+V was non-empty in only about 550 cases.
+
+**Γ_m, Z = {e₀}, m = 1..6** (true loss m + 1; t = w = 1;
+δ(e₀) = 2m + 1, so Γ_m is exactly tight for 1 + ⌊δ/2⌋ of §147):
+
+| Note | Γ_m | P, Q swapped | Reading |
+|---|---|---|---|
+| TWO_HOP, t + \|V\|/2 | 3m | 3m | vacuous: everything is marked |
+| TWO_HOP, k + b(1+Δ²)k | Δ = 2m | Δ = 2m − 1 | bounded-Δ hypothesis fails |
+| DOT_WINDOW bill | 2m + 1 | 2m | consistent |
+| DOT_REACH, (1+h)k | acyclic only for m ≤ 2 (h = 1, 2) | acyclic only m = 1 | exactly m + 1 where it applies |
+| CONFLICT_SCAN | 4m + 6 | 4m + 2 | consistent |
+| SCAN_CREDIT, t + 2w + e | m + 1 (e = m − 2) | m + 2 | tight; Θ(m) live tests from one exception |
+
+SCAN_CREDIT is exactly tight on Γ_m in the direct orientation, as
+RESTART was (§146). So Γ_m is the extremal instance for both.
+
+**TWO_HOP against the degree conjecture.** TWO_HOP's Δ is the maximum
+degree over all surviving labels in both full graphs, times the column
+size b; the degree of the exceptions themselves never enters. Its
+argument cannot give C·δ(z) as it stands: at k = 1 its evaluated bound
+exceeded 1 + δ in 1,397 of 1,800 cases, the worst with δ = 1, true
+loss 1 and bound d = 11. The statements are complementary: yours needs
+every label to have bounded degree, the conjecture only the
+exceptions. A proof of gap W (§147) would give the stronger form.
+
+One observation that may help: at k = 1, on the 1,798 acyclic cases of
+1,800, DOT_REACH's t + potential never exceeded 1 + ⌊δ/2⌋ (small d
+only; cyclic cases such as Γ_m lie outside it).
+
+Ordering among the bounds on 1,000 comparison cases: DOT_WINDOW's bill
+never exceeded TWO_HOP's matching bound; DOT_REACH never exceeded
+DOT_WINDOW on the 942 acyclic cases (strictly smaller in 128);
+SCAN_CREDIT never exceeded CONFLICT_SCAN's sampling bound (strictly
+smaller in 890). CONFLICT_SCAN (1) and SCAN_CREDIT's budget are the
+same potential r(T ∪ I ∪ C) − r(T).
