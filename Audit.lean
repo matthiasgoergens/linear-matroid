@@ -2720,3 +2720,6 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchCells.hall
 #print axioms LinearMatroid.BatchCells.tight
 #print axioms LinearMatroid.BatchCells.closed
+#print axioms LinearMatroid.PairBudget.test
+#print axioms LinearMatroid.PairBudget.quarter
+#print axioms LinearMatroid.PairBudget.budget
