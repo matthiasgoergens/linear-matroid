@@ -2488,3 +2488,9 @@ open LinearMatroid
 #print axioms LinearMatroid.AxisCover.lineBill
 #print axioms LinearMatroid.AxisCover.gap
 #print axioms LinearMatroid.AxisCover.adaptive
+#print axioms LinearMatroid.PricedWitness.dyadic
+#print axioms LinearMatroid.PricedWitness.layers
+#print axioms LinearMatroid.PricedWitness.restrict
+#print axioms LinearMatroid.PricedWitness.inverse
+#print axioms LinearMatroid.PricedWitness.expectation
+#print axioms LinearMatroid.PricedWitness.overhead

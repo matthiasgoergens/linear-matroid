@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Priced witnesses](PRICED_WITNESS.md) avoid reporting first
+pivots. For public prices the expected bill is at most 1+ε times
+the maximum active matching price. Computing many covers together
+costs expected O(n plus the sum of minimum cover sizes).
+
 [Hidden blockers on coordinate lines](AXIS_COVER.md) separate
 adaptive suspension from choosing the suspension using one fixed
 batch of extrema. On a binary family the costs are O(n) and
