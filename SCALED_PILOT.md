@@ -1,5 +1,11 @@
 # Learn on a smaller network and test against the original weights
 
+[Sampling whole blocks](BLOCK_PILOT.md) permits private competition
+and an arbitrary shared submodular cost. It gives linear comparisons
+with bounded blocks and O(n/(H³ log₂⁸(2H))) shared bits, H = 1 + log* n.
+The repeated-key solver also handles polynomially many copies in H
+at the same comparison rate per key as for a single occurrence.
+
 Suppose there are n slots with arbitrary prices. Each job type j
 needs c_j slots and specifies an arbitrary set of eligible slots.
 The lists can overlap in any way. With h types and r = Σ c_j ≤ n,

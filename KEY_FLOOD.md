@@ -1,5 +1,11 @@
 # Change the basis to save the message
 
+[Sampling whole blocks](BLOCK_PILOT.md) permits private competition
+and an arbitrary shared submodular cost. It gives linear comparisons
+with bounded blocks and O(n/(H³ log₂⁸(2H))) shared bits, H = 1 + log* n.
+The repeated-key solver also handles polynomially many copies in H
+at the same comparison rate per key as for a single occurrence.
+
 Write H = 1 + log* n and B = ⌈H log₂²(2H)⌉. Here is a weaker
 **sufficient condition** for exact expected linear comparisons on
 arbitrary matroids. On every minor of size n, in expected O(n)

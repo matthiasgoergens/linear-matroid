@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sampling whole blocks](BLOCK_PILOT.md) permits private competition
+and an arbitrary shared submodular cost. It gives linear comparisons
+with bounded blocks and O(n/(H³ log₂⁸(2H))) shared bits, H = 1 + log* n.
+The repeated-key solver also handles polynomially many copies in H
+at the same comparison rate per key as for a single occurrence.
+
 [Scaling capacities on random samples](SCALED_PILOT.md) gives exact
 optimisation in expected O(n + P Σ √f) comparisons for directed
 networks, summing optimal path loads f on finite arcs only. Here

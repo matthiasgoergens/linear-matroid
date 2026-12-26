@@ -507,3 +507,4 @@ import LinearMatroid.Resolution
 import LinearMatroid.SplitWidth
 import LinearMatroid.ProjectedVariation
 import LinearMatroid.ScaledPilot
+import LinearMatroid.BlockPilot

@@ -2692,3 +2692,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ScaledPilot.glue
 #print axioms LinearMatroid.ScaledPilot.light
 #print axioms LinearMatroid.ScaledPilot.deviation
+#print axioms LinearMatroid.BlockPilot.modular
+#print axioms LinearMatroid.BlockPilot.limit
+#print axioms LinearMatroid.BlockPilot.corrected
+#print axioms LinearMatroid.BlockPilot.charge
