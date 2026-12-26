@@ -2626,3 +2626,5 @@ open LinearMatroid
 #print axioms LinearMatroid.TiltPair.pair
 #print axioms LinearMatroid.TiltPair.optimum
 #print axioms LinearMatroid.TiltPair.endpoint
+#print axioms LinearMatroid.MaskBoundary.boundary
+#print axioms LinearMatroid.MaskBoundary.majority

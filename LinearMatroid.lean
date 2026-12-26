@@ -495,3 +495,4 @@ import LinearMatroid.CriticalDensity
 import LinearMatroid.PaidDensity
 import LinearMatroid.MaskReplay
 import LinearMatroid.TiltPair
+import LinearMatroid.MaskBoundary

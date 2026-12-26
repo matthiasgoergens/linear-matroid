@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Single insertions](MASK_BOUNDARY.md) certify additional losers
+whenever two independent filters disagree on many labels. At the
+paid endpoint one solved sample predicts every fresh sample with
+sublinear expected error.
+
 [Two sampling policies](TILT_PAIR.md) convert any fixed prediction
 advantage on two-base matroids into a quadratic improvement in
 certified progress. Repeated replay preserves bit decisions.

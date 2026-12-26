@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Single insertions](MASK_BOUNDARY.md) certify additional losers
+whenever two independent filters disagree on many labels. At the
+paid endpoint one solved sample predicts every fresh sample with
+sublinear expected error.
+
 [Two sampling policies](TILT_PAIR.md) convert any fixed prediction
 advantage on two-base matroids into a quadratic improvement in
 certified progress. Repeated replay preserves bit decisions.

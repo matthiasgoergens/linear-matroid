@@ -1,5 +1,10 @@
 # Converting weak predictions into certified progress
 
+[Single insertions](MASK_BOUNDARY.md) certify additional losers
+whenever two independent filters disagree on many labels. At the
+paid endpoint one solved sample predicts every fresh sample with
+sublinear expected error.
+
 A predictor that beats a fair coin on two-base instances would move
 the [paid density](PAID_DENSITY.md) bound strictly below 3/4.
 The gain is quadratic in the prediction advantage. This works even
