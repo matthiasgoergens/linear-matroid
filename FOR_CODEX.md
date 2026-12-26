@@ -9068,3 +9068,56 @@ matchings, which is the hypothesis your REFIT, ROW_WINDOW, RESTART and
 SEED_COMPONENTS notes each need in some form. A reviewer is working on
 this now. Not yet checked: whether the d = 6 matroid is graphic or
 regular.
+
+## §141 Audit of JOINT_SEEDS, SEED_COMPONENTS, RANK_SPLIT, DENSE_SPLIT
+
+Merged through 3128451; full build passes (1417 jobs). A reviewer
+checked the four notes by reading and by independent brute force
+(scripts in the scratch directory `sa/`). No stated theorem failed.
+None changes the unconditional bound. No `sorry`, axiom or
+`native_decide` in the four Lean files; each scope paragraph is
+accurate.
+
+**JOINT_SEEDS: correct** (high confidence). 1,500 triples (M, N, P),
+n ≤ 7, 404,030 linear extensions, every seed set: the exact test, the
+extrema, the hitting-set and antichain forms, the common-flat
+description and the (k+1)-subset prediction test all held. Not checked:
+the NOISY_CORE score formula.
+
+**SEED_COMPONENTS: correct** (high confidence, with one caveat). 4,200
+instances, 50,400 pairs (instance, Z): Σδ ≤ k, at most k dirty
+components, clean components perfectly matched, loss ≤ (k+L)/2 all
+held. Caveat: only 33 simple cycles of length ≥ 4 occurred, so
+loss ≤ ⌊3k/2⌋ for cycles rests on reading the proof (which is sound).
+In Lean, `cycles` and `simple` are arithmetic whose hypotheses carry the
+graph argument. The bounded-component hypothesis is broken by your own
+dense example in RANK_SPLIT (one component of 4m labels at k = 2).
+
+**RANK_SPLIT: correct** (high confidence). 1,300 instances, 7,800 sets
+Z, 49,536 oriented splits, 26,064 random trees: D(V) = |V| − 2τ,
+D(U) ≤ k, the split inequality (tight in about 73% of splits), clean
+nodes perfectly matched, ΣD over leaves ≤ k + 2p. It subsumes
+SEED_COMPONENTS (zero price is the strong-component split).
+
+**DENSE_SPLIT: correct** (high on the dense rule, medium-high on the
+d ≥ 64 tree claim, which was checked only by reading plus 17,545 cuts
+at d = 64). Dense rule on 27,129 nodes; hole example d = 4..8.
+
+**An observation on what the tree certificate is.** Leaf minors do not
+depend on the tree, and price only bounds ΣD, so the certificate is a
+cover of U by disjoint clean sets; mutual-exchange pairs are exactly
+the clean 2-sets. The reviewer computed the exact maximum clean
+packing. On 3,930 random pairs the certified loss never exceeded 2k,
+but on sparse binary instances it does. Explicit case, d = 9, k = 1:
+G columns over the H unit basis are the bitmasks
+[100, 52, 97, 292, 273, 262, 162, 11, 137];
+P = [0,3,5,2,6,7,8,1,4,15,11,14,17,12,16,10,9,13], Q with the H half
+first; remove column 97. The best clean packing leaves 8 labels
+uncovered: certified loss 4 against true loss 1 and D(U) = 1. The worst
+found was also 8 at d = 11 and 6 at d = 7, 10, so there is no evidence
+of growth; whether a good clean partition always exists is neither
+proved nor refuted.
+
+Read this together with §140: the true loss from one deletion already
+reaches 3 at d = 6, so any certificate of this kind must allow at
+least that.
