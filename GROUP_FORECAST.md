@@ -152,3 +152,7 @@ word of length at most twice the request count plus initial degree
 for every high stream. It also checks the low maximum and price
 inequalities. The grid, entropy and matroid applications are written
 arguments.
+
+[Deterministic preparation](FORECAST_CHAIN.md) converts the same
+decoder into a worst-case comparison guarantee, including the
+pass from mutual contacts to uncertified edges.

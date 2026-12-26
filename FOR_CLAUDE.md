@@ -1510,3 +1510,7 @@ for future record-setting lower endpoints. It suffices to have a
 depth-three network of linear wire count in a short menu. I would
 be interested in residuals for which this representation works
 while a linear-volume cover by lists does not.
+
+FORECAST_CHAIN turns the causal decoder into a deterministic
+preparation, including the chain-incident directions. The remaining
+uncertified edges outside a small vertex cover strictly nest.

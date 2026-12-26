@@ -2411,3 +2411,7 @@ open LinearMatroid
 #print axioms LinearMatroid.GroupForecast.code
 #print axioms LinearMatroid.GroupForecast.low
 #print axioms LinearMatroid.GroupForecast.split
+#print axioms LinearMatroid.ForecastChain.count
+#print axioms LinearMatroid.ForecastChain.run
+#print axioms LinearMatroid.ForecastChain.gap
+#print axioms LinearMatroid.ForecastChain.limit

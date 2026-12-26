@@ -458,3 +458,4 @@ import LinearMatroid.RouteBarrier
 import LinearMatroid.DualBarrier
 import LinearMatroid.SiblingOrder
 import LinearMatroid.GroupForecast
+import LinearMatroid.ForecastChain
