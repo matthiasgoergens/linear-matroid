@@ -1,5 +1,10 @@
 # The interval budget alone really loses a logarithm
 
+[Short paths can lose a logarithm](LONG_DETOURS.md). With two true
+optima on a binary matroid, imposing any fixed path length loses
+Ω(k log k) extra pairs after k exceptions, even for a matching
+against disjoint paths.
+
 The [pair bound](PAIR_BUDGET.md) used surprisingly little of the
 optimality of G. For G it sufficed to know that
 

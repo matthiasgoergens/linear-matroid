@@ -1,5 +1,10 @@
 # One basis change restores many missing exchanges
 
+[Short paths can lose a logarithm](LONG_DETOURS.md). With two true
+optima on a binary matroid, imposing any fixed path length loses
+Ω(k log k) extra pairs after k exceptions, even for a matching
+against disjoint paths.
+
 Compare arbitrary matroids A,B on the same labels. Write D for the
 maximum symmetric difference of their greedy answers on a **common**
 order. The [joint seed formula](JOINT_SEEDS.md) computes D from

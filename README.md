@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Short paths can lose a logarithm](LONG_DETOURS.md). With two true
+optima on a binary matroid, imposing any fixed path length loses
+Ω(k log k) extra pairs after k exceptions, even for a matching
+against disjoint paths.
+
 [One basis change restores missing exchanges](PIVOT_CUBE.md).
 Worst greedy disagreement bounds the loss in any ordered paired minor
 additively. The changed labels route all restored pairs in the original

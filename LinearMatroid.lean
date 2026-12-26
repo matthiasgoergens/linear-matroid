@@ -581,3 +581,4 @@ import LinearMatroid.RoutePorts
 import LinearMatroid.UnionRoutes
 import LinearMatroid.SlotLayers
 import LinearMatroid.PivotCube
+import LinearMatroid.LongDetours

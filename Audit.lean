@@ -3028,3 +3028,14 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotCube.flat
 #print axioms LinearMatroid.PivotCube.retain
 #print axioms LinearMatroid.PivotCube.connected
+#print axioms LinearMatroid.LongDetours.cancel
+#print axioms LinearMatroid.LongDetours.inverse
+#print axioms LinearMatroid.LongDetours.noRight
+#print axioms LinearMatroid.LongDetours.blocks
+#print axioms LinearMatroid.LongDetours.distance
+#print axioms LinearMatroid.LongDetours.obstruction
+#print axioms LinearMatroid.LongDetours.count
+#print axioms LinearMatroid.LongDetours.size
+#print axioms LinearMatroid.LongDetours.testBound
+#print axioms LinearMatroid.LongDetours.padding
+#print axioms LinearMatroid.LongDetours.telescope
