@@ -2870,3 +2870,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ReserveLayers.half
 #print axioms LinearMatroid.ReserveLayers.tail
 #print axioms LinearMatroid.ReserveLayers.schedule
+#print axioms LinearMatroid.WireForecast.cross
+#print axioms LinearMatroid.WireForecast.saved_bounds
+#print axioms LinearMatroid.WireForecast.scan
+#print axioms LinearMatroid.WireForecast.unique
+#print axioms LinearMatroid.WireForecast.budget

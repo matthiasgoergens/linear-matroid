@@ -550,3 +550,4 @@ import LinearMatroid.ScanCredit
 import LinearMatroid.TimedPaths
 import LinearMatroid.MultiReserve
 import LinearMatroid.ReserveLayers
+import LinearMatroid.WireForecast

@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Saving a rejected rank](WIRE_FORECAST.md) extends chronological
+forecasts to reachability networks of arbitrary depth. Every cut
+wire pays once across all targets. Linear-size bounded-depth
+networks give linear comparison preparation.
+
 [Two marks per timed path](MULTI_RESERVE.md) gives a sharp half
 guarantee for disjoint marks. Keeping every path instead gives
 independent layers with a geometric tail. Fully disjoint timed

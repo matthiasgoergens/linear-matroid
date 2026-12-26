@@ -1,4 +1,9 @@
-# Research status, 26 December 2026
+# Research status, 27 December 2026
+
+[Saving a rejected rank](WIRE_FORECAST.md) extends chronological
+forecasts to reachability networks of arbitrary depth. Every cut
+wire pays once across all targets. Linear-size bounded-depth
+networks give linear comparison preparation.
 
 [Two marks per timed path](MULTI_RESERVE.md) gives a sharp half
 guarantee for disjoint marks. Keeping every path instead gives
