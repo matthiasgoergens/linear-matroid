@@ -1,5 +1,10 @@
 # Linear comparisons through sparse submodular tables
 
+[Unions with large, overlapping operands](UNION_ROUTES.md) admit
+expected linear comparisons for arbitrary mixtures of paving, dual
+paving and bounded-size matroids with linear total incidence. The
+same holds for rank errors O(s/log₂²(2+s)) from uniform on s labels.
+
 Consider any matroid rank given by
 
     r(X) = min_Z F(X ∪ Z),       F(U) = Σ_i f_i(U ∩ S_i).

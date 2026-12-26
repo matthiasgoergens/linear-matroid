@@ -3008,3 +3008,7 @@ open LinearMatroid
 #print axioms LinearMatroid.RoutePorts.defect
 #print axioms LinearMatroid.RoutePorts.combine
 #print axioms LinearMatroid.RoutePorts.survive
+#print axioms LinearMatroid.UnionRoutes.peak
+#print axioms LinearMatroid.UnionRoutes.saturation
+#print axioms LinearMatroid.UnionRoutes.propagate
+#print axioms LinearMatroid.UnionRoutes.invert
