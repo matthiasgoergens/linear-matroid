@@ -95,3 +95,76 @@ theorem stopping (n h t : Nat) (V : Nat → Nat)
     omega
 
 end LinearMatroid.SlotLayers
+
+namespace LinearMatroid.SlotLayers
+
+def covers (i j : Job) : Prop := i.l ≤ j.l ∧ j.r ≤ i.r
+def surrounds (i j : Job) : Prop := i.l < j.l ∧ j.r < i.r
+def apart (i j : Job) : Prop := i.r ≤ j.l ∨ j.r ≤ i.l
+
+def sheltered (marked : Job → Prop) (js : List Job) (j : Job) : Prop :=
+  ∃ i ∈ js, marked i ∧ covers i j
+
+/-- When inserting an exposed job, every earlier job is inside or disjoint.
+Exposed jobs are restored in reverse containment order. -/
+theorem exposed {marked : Job → Prop} {js : List Job} {i j : Job}
+    (hj : j ∈ js) (free : ¬ sheltered marked js j)
+    (cross : ¬ apart i j → ¬ covers i j → ¬ covers j i → marked j)
+    (order : covers i j → ¬ covers j i → sheltered marked js i) :
+    covers j i ∨ apart i j := by
+  by_cases c : covers j i
+  · exact .inl c
+  by_cases a : apart i j
+  · exact .inr a
+  exfalso
+  apply free
+  by_cases h : covers i j
+  · obtain ⟨k,hk,m,d⟩ := order h c
+    exact ⟨k,hk,m,Nat.le_trans d.1 h.1,Nat.le_trans h.2 d.2⟩
+  exact ⟨j,hj,cross a h c,Nat.le_refl _,Nat.le_refl _⟩
+
+/-- The number of occupied slots under an exposed window cannot depend
+on the old assignment. -/
+theorem fixedLoad (j : Job) (pairs : List (Job × Nat))
+    (valid : ∀ p ∈ pairs, p.1.l ≤ p.2 ∧ p.2 < p.1.r)
+    (sep : ∀ p ∈ pairs, covers j p.1 ∨ apart p.1 j) :
+    (pairs.map Prod.snd).countP (mid j.l j.r) =
+    (pairs.map Prod.fst).countP (inside j.l j.r) := by
+  induction pairs with
+  | nil => rfl
+  | cons p ps ih =>
+    have v := valid p List.mem_cons_self
+    have s := sep p List.mem_cons_self
+    have e : mid j.l j.r p.2 = inside j.l j.r p.1 := by
+      unfold mid inside
+      congr 1
+      apply propext
+      unfold covers apart at s
+      omega
+    specialize ih (fun q h => valid q (List.mem_cons_of_mem _ h))
+      (fun q h => sep q (List.mem_cons_of_mem _ h))
+    simp [List.countP_cons, e, ih]
+
+/-- After removing exposed jobs and one outer layer, each survivor
+has a strictly surrounding marked predecessor. -/
+theorem predecessor {marked : Job → Prop} {js : List Job} {j : Job}
+    (core : ∃ i, sheltered marked js i ∧ surrounds i j) :
+    ∃ k ∈ js, marked k ∧ surrounds k j := by
+  obtain ⟨i,⟨k,hk,m,d⟩,s⟩ := core
+  exact ⟨k,hk,m,Nat.lt_of_le_of_lt d.1 s.1,Nat.lt_of_lt_of_le s.2 d.2⟩
+
+inductive Above (marked : Job → Prop) : Nat → Job → Prop
+  | zero (j) : Above marked 0 j
+  | step {n i j} : Above marked n i → marked i → surrounds i j → Above marked (n+1) j
+
+theorem roundDepth {marked : Job → Prop} {round : Nat → List Job}
+    (peel : ∀ t j, j ∈ round (t+1) →
+      ∃ i, sheltered marked (round t) i ∧ surrounds i j)
+    (t : Nat) (j : Job) (h : j ∈ round t) : Above marked t j := by
+  induction t generalizing j with
+  | zero => exact .zero j
+  | succ t ih =>
+    obtain ⟨k,hk,m,s⟩ := predecessor (peel t j h)
+    exact .step (ih k hk) m s
+
+end LinearMatroid.SlotLayers

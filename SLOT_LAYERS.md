@@ -1,5 +1,8 @@
 # Priced slots by peeling outer windows
 
+[Skipping nested stretches](SLOT_CROSS.md) gives linear total time when
+strict containment depth is bounded among jobs involved in crossings.
+
 Given n slots with arbitrary comparable prices, assign m compulsory unit
 jobs to distinct slots in their half-open windows [l,r) at minimum total
 price. Charge for the assignment and **all** the bookkeeping. Reject

@@ -1,5 +1,8 @@
 # Persistent prices for interval releases
 
+[Skipping nested stretches](SLOT_CROSS.md) gives linear total time when
+strict containment depth is bounded among jobs involved in crossings.
+
 [Peeling outer windows](SLOT_LAYERS.md) gives deterministic linear
 total work for priced unit slots at bounded strict containment depth,
 including a full assignment. Short windows can nest more deeply.

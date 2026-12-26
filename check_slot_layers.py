@@ -2,15 +2,17 @@
 from itertools import combinations_with_replacement, product
 from random import Random
 from slot_layers import schedule
+import slot_cross
 from slot_sweep import occupied
 
 
 def check(cost, jobs, feasible=None):
     for hybrid in (True, False):
-        test(cost, jobs, feasible, hybrid)
+        test(schedule, cost, jobs, feasible, hybrid)
+        test(slot_cross.schedule, cost, jobs, feasible, hybrid)
 
 
-def test(cost, jobs, feasible, hybrid):
+def test(schedule, cost, jobs, feasible, hybrid):
     try:
         a = schedule(cost, jobs, hybrid=hybrid)
     except ValueError:

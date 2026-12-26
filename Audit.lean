@@ -3039,3 +3039,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LongDetours.testBound
 #print axioms LinearMatroid.LongDetours.padding
 #print axioms LinearMatroid.LongDetours.telescope
+#print axioms LinearMatroid.SlotLayers.exposed
+#print axioms LinearMatroid.SlotLayers.fixedLoad
+#print axioms LinearMatroid.SlotLayers.predecessor
+#print axioms LinearMatroid.SlotLayers.roundDepth
