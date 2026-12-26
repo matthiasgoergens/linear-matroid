@@ -2511,3 +2511,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainJoin.join
 #print axioms LinearMatroid.ChainJoin.single
 #print axioms LinearMatroid.ChainJoin.residual
+#print axioms LinearMatroid.LocalPeel.pad
+#print axioms LinearMatroid.LocalPeel.chunk
+#print axioms LinearMatroid.LocalPeel.oldChain
+#print axioms LinearMatroid.LocalPeel.extend
+#print axioms LinearMatroid.LocalPeel.budget

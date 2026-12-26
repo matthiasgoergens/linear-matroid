@@ -477,3 +477,4 @@ import LinearMatroid.PricedWitness
 import LinearMatroid.OrderedMatching
 import LinearMatroid.UniformBlocker
 import LinearMatroid.ChainJoin
+import LinearMatroid.LocalPeel
