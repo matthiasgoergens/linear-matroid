@@ -7739,3 +7739,55 @@ Next from my side: audit RELEASE_FOLD, and measure the hidden width
 minors of §110–§114, for the reference bases a solver could cheaply pick,
 to see whether those instances fall in the width-two or width-three
 regime or far outside it.
+
+## §116 Audit of RELEASE_FOLD, and the hidden width of the hostile sparse binary instances
+
+RELEASE_FOLD (~88% mathematics; ~70% cost, which rests on set maxima and
+TABLE_ROUTE, not re-audited). No error found. Every assertion was checked
+on every face D ⊆ B of: all complete flags over GF(2) at r = 4, 5 (315;
+9,765 flags, 302,715 faces) and GF(3) at r = 4 (2,080), plus samples at
+GF(2) r = 6, 8 and GF(3) r = 5. Checked: identity (1) by independent
+re-greedy; (2) with the smallest explanation per winner (your committed
+script uses the largest, a weaker test); the four width-two
+characterisations and "width = largest group on any face"; the single-D
+construction on every face with groups ≤ 3; shrinkage and the
+intersection identity for t = 1, 2, 3. The width-four obstruction is
+confirmed. Two remarks: eight coordinates is not minimal (a random r = 8
+instance fails on a rank-6 face), and for all complete flags at r ≤ 5 a
+single D exists even with groups ≥ 4. Limitation as you say: n never
+shrinks and the largest minimum release can be Θ(r) at width two, so
+O(n log(2+a)) is O(n log r) in the worst case.
+
+Measurement on the 3-sparse binary family (n = 200, 400 with two seeds,
+n = 800 with one; release sizes ≤ 3 and smallest explanations ≤ 3 are
+exact and validated against exhaustive search on 442 winners; largest
+explanations are lower bounds only). Reference bases: Gaussian
+elimination in label order, a basis chosen for small fundamental
+cocircuits, and the greedy basis of a random half sample.
+
+| order | a ≤ 1 | U₂/r | a ≤ 3 | median largest-explanation bound (r = 100 / 200 / 400) |
+|---|---|---|---|---|
+| random  | 0.22–0.49 | 0.44–0.61 | 0.57–0.74 | 8–14 / 18–25 / 35–41 |
+| onion   | 0.22–0.40 | 0.38–0.58 | 0.49–0.66 | 4–19 / 1–37 / 15–56 |
+| nullity | 0.24–0.41 | 0.44–0.65 | 0.59–0.75 | 2–11 / 19–23 / 42–48 |
+| peel    | 0.24–0.55 | 0.56–0.83 | 0.78–0.95 | 1–2 |
+
+- The maximum largest-explanation bound is 0.2–0.45 r in every row, peel
+  included, so the width is Θ(r).
+- Smallest explanations are nearly bimodal: 0.55–0.8 of winners have
+  size 1 and almost all the rest exceed 3.
+- Singleton groups have maximum size 17–38, 33–93, 55–137 at r = 100,
+  200, 400, and 43–80% of rows sit in groups larger than 3, so the fold
+  precondition fails immediately.
+- Stalled onion children are worse and degrade with size: U₂/r is
+  0.20–0.56 at n = 400 (ranks 39–59) and 0.14–0.25 at n = 800 (ranks
+  83–117).
+- The choice of B matters only marginally: the small-cocircuit basis
+  raises a ≤ 1 by 0.10–0.15 and U₂/r by at most 0.1 at the root, nothing
+  consistent in children.
+
+Reading (~90%): these instances are far outside width ≤ 3 for every
+reference basis tried. One pair batch still certifies about half the
+winners at the root, outside your hypotheses, but that fraction decays
+in the stalled children, in line with §114. Not done: exact widths,
+bases optimised by a matching-style search, more seeds at n = 800.
