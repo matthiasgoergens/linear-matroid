@@ -2989,3 +2989,5 @@ open LinearMatroid
 #print axioms LinearMatroid.DelayPacks.slicePositive
 #print axioms LinearMatroid.DelayPacks.volume
 #print axioms LinearMatroid.DelayPacks.progress
+#print axioms LinearMatroid.DelayPacks.lineStep
+#print axioms LinearMatroid.DelayPacks.lineBound

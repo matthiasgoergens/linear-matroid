@@ -248,3 +248,52 @@ The layout, scheduling and structural claims are written proofs.
 `python3 -B check_delay_packs.py` for all 40,320 orders of Vámos,
 1,000 binary examples and larger uniform and paired instances.
 The tests also check the surviving edges and every charged triangle.
+
+## Limit for binary and other bounded-line classes
+
+There is a converse to p ≤ λ when one excludes a fixed long line
+in M or its dual. If either excludes U(2,q+2) as a minor, q ≥ 2,
+then on every cut
+
+    λ + 1 ≤ (q+1)^p.
+
+In particular, bounded maximum p on a subcubic layout is equivalent
+to bounded branch-width on binary matroids. This restriction concerns
+the maximum, leaving open the usefulness of the aggregate bound (1).
+Without the exclusion, uniform matroids separate these parameters
+even after optimising the layout. A subcubic tree has a balanced
+edge (walk toward a side bigger than two thirds until there is none,
+then take the largest branch), but p is at most one on every edge.
+
+**Proof.** Dualise if necessary so the line exclusion holds on the
+dual. Reduce to a minor in which each side is a basis of size
+r = λ. Indeed, from side A contract a basis over B, and from B
+contract a basis over A. The chosen sets are jointly independent
+since the first is independent over all of B and the second is
+independent. Both sides now span, the remaining rank is λ, and
+we may restrict each side to a basis.
+
+Induct on r. Rank zero is immediate and for rank one we have a
+crossing pair. At rank r ≥ 2 the dual has rank r on 2r elements.
+Contract r−2 independent elements there. Of the r+2 labels left,
+let L be the number of nonloops and a the largest parallel class.
+Then L ≤ (q+1)a. The nonloops outside this class are a cocircuit
+in the rank-two contraction, hence a circuit in the original
+two-basis restriction. Its size L−a is positive and it must cross
+the cut since each side is independent.
+
+Use that circuit as the first slice. After contracting it, both sides
+still span the remaining rank r' = r+1−(L−a). We have
+
+    r+2 = L + (r+2−L) ≤ (q+1)(a + r+2−L) = (q+1)(r'+1).
+
+Restrict each side to a basis again. By the slice characterisation
+the residual parameter is at most p−1. Apply induction to conclude.
+This uses the [short circuit argument](LINE_STAIRCASE.md) with the
+additional requirement that the circuit cross the specified cut.
+
+[Lean](LinearMatroid/DelayPacks.lean) checks the numerical induction
+step. [The cut checker](check_paired_cut.py) compares the slice,
+parallel-pair and triangular exchange tests on all 128 unoriented
+Vámos cuts and 600 binary cuts, including the binary inequality
+on the latter.

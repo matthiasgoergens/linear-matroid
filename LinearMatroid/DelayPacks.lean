@@ -108,3 +108,30 @@ theorem progress (n r lost retained : Nat) (oriented : 2*r ≤ n)
     4*(n-retained) ≤ 3*n := by omega
 
 end LinearMatroid.DelayPacks
+
+namespace LinearMatroid.DelayPacks
+
+/-- Contract a shortest circuit supplied by a largest parallel class of
+the dual rank-two minor. Both sides still span the remaining rank. -/
+theorem lineStep (q r nonloops largest rest : Nat)
+    (size : nonloops ≤ r+2)
+    (classes : nonloops ≤ (q+1)*largest)
+    (circuit : rest + (nonloops-largest) = r+1) :
+    r+2 ≤ (q+1)*(rest+1) := by
+  have h : nonloops ≤ (q+1)*(nonloops-(nonloops-largest)) := by
+    by_cases a : largest ≤ nonloops
+    · rwa [show nonloops-(nonloops-largest) = largest by omega]
+    · rw [show nonloops-(nonloops-largest) = nonloops by omega, Nat.succ_mul]
+      omega
+  have e : rest+1 = (nonloops-(nonloops-largest))+(r+2-nonloops) := by omega
+  rw [e,Nat.mul_add,Nat.succ_mul q (r+2-nonloops)]
+  omega
+
+theorem lineBound (q r rest p : Nat)
+    (shrink : r+2 ≤ (q+1)*(rest+1))
+    (tail : rest+1 ≤ (q+1)^p) :
+    r+1 ≤ (q+1)^(p+1) := by
+  rw [Nat.pow_succ,Nat.mul_comm]
+  exact Nat.le_trans (by omega : r+1 ≤ (q+1)*(rest+1)) (Nat.mul_le_mul_left _ tail)
+
+end LinearMatroid.DelayPacks
