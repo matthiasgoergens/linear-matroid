@@ -37,6 +37,9 @@ from any approximate nonnegative integer count on comparison ideals.
 into components. Only one needs solving, determined by the unordered
 relaxed optimum. Lean checks the rank construction and greedy identity.
 
+[Restore one family](SLOT_PIVOT.md) solves priced slots for arbitrarily
+many mutually crossing nested chains in deterministic linear total time.
+
 [Two crossing families](SLOT_PAIR.md) combine two priced-slot solvers
 with linear extra work. In particular two mutually crossing nested
 chains admit deterministic linear total time including assignment.

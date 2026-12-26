@@ -1,5 +1,8 @@
 # Solve two crossing families by relaxing one at a time
 
+[Restoring one family](SLOT_PIVOT.md) handles any number of mutually
+crossing nested chains in linear total time.
+
 On n priced slots assign compulsory unit jobs to distinct slots in their
 half-open windows at minimum total price. Fix one strict order throughout,
 breaking price ties by slot index. A and B are two nonempty job families.
