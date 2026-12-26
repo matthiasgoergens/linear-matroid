@@ -1,5 +1,9 @@
 # A sorted subset buys membership predictions
 
+[Local peeling](LOCAL_PEEL.md) produces a sorted list for every
+interval simultaneously. For exchanges only one endpoint needs
+to be on the list. The other can lie anywhere in that interval.
+
 **[Certifying a sorted subset](CHAIN_SANDWICH.md).** With u unsorted
 labels, 3Du comparisons leave at most u/D known exceptions on the
 chain. One ordinary minor suffices. This improves the total size of

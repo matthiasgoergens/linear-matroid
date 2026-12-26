@@ -117,3 +117,30 @@ if __name__ == '__main__':
                     c = local_chain(stamp, rank, l, s)
                     assert all(reach[b] >> a & 1 for a, b in zip(c, c[1:]))
     print("Verified interval lists against oracle transcripts")
+
+    def nested_greedy(r, order):
+        owner = {}
+        def extend(slot, seen):
+            for j in range(r):
+                if j <= slot < 2*r-j and j not in seen:
+                    seen.add(j)
+                    if j not in owner or extend(owner[j], seen):
+                        owner[j] = slot
+                        return True
+            return False
+        return {slot for slot in order if extend(slot, set())}
+
+    for m in range(2, 10):
+        r = m*m
+        for width in (1, m):
+            for right_first in (False, True):
+                order = []
+                for i in range(0, r, width):
+                    left = list(reversed(range(i, i+width)))
+                    right = [2*r-1-x for x in left]
+                    order.extend(right+left if right_first else left+right)
+                answer = set(range(r, 2*r) if right_first else range(r))
+                assert nested_greedy(r, order) == answer
+        wrong = [x for j in reversed(range(r)) for x in (j, 2*r-1-j)]
+        assert nested_greedy(r, wrong) != set(range(r))
+    print('Verified outer-first nested schedules and detected inner-first error')

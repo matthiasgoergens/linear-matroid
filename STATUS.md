@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Local peeling](LOCAL_PEEL.md) produces a sorted list for every
+interval simultaneously. For exchanges only one endpoint needs
+to be on the list. The other can lie anywhere in that interval.
+
 [Deterministic chain joins](CHAIN_JOIN.md) certify almost all of
 every monotone subsequence simultaneously in linear comparisons.
 The local version limits disagreements on disjoint intervals even

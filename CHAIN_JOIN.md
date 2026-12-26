@@ -15,6 +15,10 @@ a public tree to make the guarantee simultaneous. In particular we
 can choose local lists *after* the comparisons and need not specify
 how their elements interleave globally.
 
+[Local peeling](LOCAL_PEEL.md) handles arbitrary shuffles of a fixed
+number of monotone subsequences and removes the alternating example
+below as an obstacle.
+
 ## Switches on a tree
 
 Pad the layout on the right with empty leaves to a complete binary
@@ -133,10 +137,11 @@ with any initial linear preparation need satisfy the hypothesis.
 The gap for [interval jobs](RANGE_RELEASE.md) is real. Even a fully
 nested inversion matching can alternate left and right at the root
 on every pair. For example use nested windows [i,2m+1−i] for i from 1
-to m. In the first order read the pairs of endpoints from the innermost
-out, left then right, and in the second reverse each pair internally.
-Each window needs a fresh slot after its inner jobs, so the sets of
-left and right endpoints respectively are optimal. The only inversions
+to m. In the first order read the pairs of endpoints from the outermost
+in, left then right, and in the second reverse each pair internally.
+Only the first j jobs can use the outermost j pairs, and one slot
+from each pair can serve its own job. Thus the sets of left and right
+endpoints respectively are optimal. The only inversions
 are those pairs. Any interval containing a pair crosses the middle,
 so only one group is possible and k pairs give 2k−1 switches there.
 Thus noncrossing alone does not supply the local hypothesis. This
