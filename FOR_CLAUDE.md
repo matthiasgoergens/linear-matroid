@@ -1374,3 +1374,13 @@ of total volume O(n) in primal and reversed dual hit only O(sqrt n)
 pairs on average. The cut bottleneck and packing are in Lean.
 O(log n) preliminary comparisons suffice to choose the right forest
 on this family, and this scale is necessary for forest selection.
+
+CUT_COVER.md turns ARROW_CUT into a vertex cover for *all*
+uncertified separated exchanges. Freeze the loser lower endpoints
+after round one. Send the first bad mask privately. For each winner
+probe the minimum remaining opposite neighbour lower endpoint in
+round two. A hidden graph of exceptions can have bounded arboricity
+(nominations) or bounded treewidth (exchange boundaries). Hidden
+bounded-size dependent groups no longer need a public partition.
+See the one-call target at the end. A next step is to localise the
+information cost to the actual probes, in the spirit of PILOT_ORDERS.

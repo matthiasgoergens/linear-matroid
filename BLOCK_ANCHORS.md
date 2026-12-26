@@ -1,5 +1,8 @@
 # Arbitrary dependence inside independent blocks
 
+[Two-pass cut covers](CUT_COVER.md) allow a hidden partition
+with a charge for its shared information with the order.
+
 **Update.** [Random suborder cuts](SUBORDER_CUT.md) recover this
 bound by measuring shared information directly on the order prior.
 

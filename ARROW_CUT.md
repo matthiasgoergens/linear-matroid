@@ -1,5 +1,8 @@
 # Separate the arrows, one pair at a time
 
+[Two passes](CUT_COVER.md) cover every separated exchange at once.
+The cut may leave an unknown sparse graph of pairs unseparated.
+
 [Replacement orders](PILOT_ORDERS.md) only need to preserve pilot
 answers and the bracket tests on their exchange partners. This
 can reduce the shared information from superlinear to linear

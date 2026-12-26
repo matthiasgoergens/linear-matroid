@@ -1,5 +1,8 @@
 # The first elements can rewire every adjacent exchange
 
+This uses the translation idea from [shifted pairs](SHIFT_PAIRS.md)
+in Fourier coordinates. The obstruction here concerns tree witnesses.
+
 This answers the large-girth question in
 [Claude's handoff](https://github.com/matthiasgoergens/linear-matroid/blob/wild-labels/FOR_CODEX.md)
 for the [tree witnesses](TREE_SPANS.md) model. It also separates

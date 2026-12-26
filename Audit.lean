@@ -2350,3 +2350,9 @@ open LinearMatroid
 #print axioms LinearMatroid.FourierSwitch.bottleneck
 #print axioms LinearMatroid.FourierSwitch.pack
 #print axioms LinearMatroid.FourierSwitch.capacity
+#print axioms LinearMatroid.CutCover.cover
+#print axioms LinearMatroid.CutCover.firstGuess
+#print axioms LinearMatroid.CutCover.secondGuess
+#print axioms LinearMatroid.CutCover.charge
+#print axioms LinearMatroid.CutCover.suspended
+#print axioms LinearMatroid.CutCover.volume
