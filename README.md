@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Two crossing families](SLOT_PAIR.md) combine two priced-slot solvers
+with linear extra work. In particular two mutually crossing nested
+chains admit deterministic linear total time including assignment.
+
 [Short paths can lose a logarithm](LONG_DETOURS.md). With two true
 optima on a binary matroid, imposing any fixed path length loses
 Ω(k log k) extra pairs after k exceptions, even for a matching

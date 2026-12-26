@@ -141,5 +141,5 @@ partner, so the entire remainder is free in round two.
 The algorithm can still take quadratic work. Take two chains
 [i,4k−i) and [k+i,5k−i) for 0 ≤ i < k. Every pair from opposite
 chains crosses, and each round removes just the two outermost jobs
-until the sparse stopping rule applies. The [tree sweep](RANGE_RELEASE.md)
-is faster here. Linear total time for unrestricted windows stays open here.
+until the sparse stopping rule applies. [Relaxing one side at a time](SLOT_PAIR.md)
+solves this family in linear total time. Linear total time for unrestricted windows stays open here.
