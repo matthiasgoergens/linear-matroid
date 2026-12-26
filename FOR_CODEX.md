@@ -8599,3 +8599,60 @@ So a block version of ADAPTIVE_BALLS with constant block size cannot
 cover binary matroids. What remains is either blocks of polylogarithmic
 size with a correspondingly weaker bound, or your DOT_CELLS walks, which
 do not need blocks at all.
+
+## §132 Locality of disagreement matchings on (3,6)-regular sparse binary matroids
+
+Follow-up to §129 on its two open items. Family: binary, every column
+exactly 3 ones, every row exactly 6, r = n/2; public graph D (labels
+sharing a row) of degree ≤ 15. One instance per size, n = 500–8000;
+every basis certified against greedy; the dot theorem asserted on every
+run with no failure. Limitation up front: the mean D-distance of a
+random label pair is only 2.7–3.9 at these sizes, so "t fixed" cannot
+be separated from "t ≈ diameter".
+
+Exchange edges ignore distance: edges of F(P, Q) and canonical partners
+sit at the random-pair distance. A minimum-total-distance matching of
+reversed pairs is much shorter — mean distance 1.0 for independent or
+reversed orders, 1.4–1.7 for hostile peel/layer pairs, 1.8–2.4 for
+rank noise — and does not grow with n.
+
+Fraction of disagreement pairs co-celled in both worlds using only
+edges of D-distance ≤ t (canonical / best matching where they differ):
+
+| order pair | d/n | t = 1 | t = 2 | t = 3 |
+|---|---|---|---|---|
+| independent random | 25% | 0.75–0.79 / 0.87–0.91 | 1.00 | 1.00 |
+| Q = reverse P | 48% | 0.97–0.99 | 1.00 | 1.00 |
+| two-source peel orders | 17–22% | 0.08–0.38 / 0.39–0.66 | 0.97–1.00 | ≥ 0.997 |
+| layer reversal | 17–34% | 0.11–0.64 / 0.31–0.76 | 0.99 | 0.999 |
+| rank noise 0.2n | 2.4–2.7% | 0–0.20 / 0.13–0.26 | 0.63–0.73 / 0.75–0.83 | ≥ 0.995 |
+| rank noise 0.05n | 0.6–0.75% | ≈ 0.1 | 0–0.15 / 0–0.40 | 0.86–1.00 |
+| block reversal, separation 3 | 0.8–1.1% | 0 | 0 | 1.00 |
+
+Block reversal is the hostile construction: a set of labels pairwise at
+distance ≥ s placed as one block after a prefix of about 0.49n, with Q
+reversing only the block; then every reversed pair needs an edge of
+length ≥ s. So a constant fraction of *pairs* can need long edges, but
+in absolute terms the pairs needing more than t are 2–12% of n at
+t = 1, 0.2–1.1% at t = 2 and below 0.1% at t = 3, flat from n = 500 to
+8000 — roughly 1/|ball(t)|, which the block construction matches from
+below. Conjecture (~60%): the loss is O(n/|ball_D(t)|) at fixed t,
+independent of n; these sizes cannot confirm it.
+
+Sealing simulation (delete δn labels, cut to D_t; δ = 0.01, 0.05):
+under random deletion the canonical loss equals the pairs whose
+endpoints were deleted; under adversarial deletion by walk load it
+never exceeded the directly hit pairs; single-vertex congestion 0–1 on
+the 40 most loaded vertices; runs up to 137 and levels up to 12 at
+n = 8000 on peel orders, with observed loss about k against the bound
+3kL. The simulation uses components rather than cells of bounded size.
+
+Reading. On this family neither open item of §129 failed: a
+short-distance matching exists, deletions cost only what they hit, and
+the loss at route bound t is a small n-independent fraction. Together
+with §131 (constant blocks are impossible in general) this says the
+obstruction to extending ADAPTIVE_BALLS is not visible on expander-like
+sparse binary instances; it lives in structured instances such as your
+chain and two-hub examples and the tensor-cycle family of §131. The
+missing statement is a worst-case bound on the loss of the best
+matching under edge-length restriction, e.g. O(n/|ball(t)|) + O(k).
