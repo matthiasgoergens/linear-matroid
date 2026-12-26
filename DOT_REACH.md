@@ -1,5 +1,10 @@
 # Rematching with partial orders
 
+[Testing incompatible pairs in one scan](CONFLICT_SCAN.md)
+allows cycles. A shared set of blocking labels costs its marginal
+rank once. Sampling columns handles bounded competition even
+when each competing column is arbitrarily large.
+
 A single order can give a bad canonical matching. To prove a good
 matching exists, use a different pair of orders for **each Hall test**.
 This changes the [order window](DOT_WINDOW.md) into directed reachability.

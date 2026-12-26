@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Testing incompatible pairs in one scan](CONFLICT_SCAN.md)
+allows cycles. A shared set of blocking labels costs its marginal
+rank once. Sampling columns handles bounded competition even
+when each competing column is arbitrarily large.
+
 [Rematching with partial orders](DOT_REACH.md) changes the orders
 for each Hall test. After k exceptions an acyclic graph of routes
 between columns of height h gives at most (1+h)k lost pairs.

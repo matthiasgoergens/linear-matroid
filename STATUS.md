@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Testing incompatible pairs in one scan](CONFLICT_SCAN.md)
+allows cycles. A shared set of blocking labels costs its marginal
+rank once. Sampling columns handles bounded competition even
+when each competing column is arbitrarily large.
+
 [Rematching with partial orders](DOT_REACH.md) changes the orders
 for each Hall test. After k exceptions an acyclic graph of routes
 between columns of height h gives at most (1+h)k lost pairs.

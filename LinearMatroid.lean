@@ -545,3 +545,4 @@ import LinearMatroid.Interleave
 import LinearMatroid.TwoHop
 import LinearMatroid.DotWindow
 import LinearMatroid.DotReach
+import LinearMatroid.ConflictScan

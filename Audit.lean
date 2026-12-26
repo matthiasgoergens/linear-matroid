@@ -2848,3 +2848,6 @@ open LinearMatroid
 #print axioms LinearMatroid.DotReach.exposure
 #print axioms LinearMatroid.DotReach.hall
 #print axioms LinearMatroid.DotReach.potential
+#print axioms LinearMatroid.ConflictScan.bound
+#print axioms LinearMatroid.ConflictScan.paid
+#print axioms LinearMatroid.ConflictScan.activation
