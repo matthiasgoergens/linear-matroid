@@ -149,3 +149,7 @@ equivalence, initial and inductive cut invariant and the single-test
 tree count. The asymptotic estimates and menu argument are written
 proofs. This analysis uses the same polarity throughout. Reversing
 the roles of rows and columns changes the possible entrances.
+
+[Alternating completion](DUAL_BARRIER.md) now covers both polarities
+by choosing the winner order in preorder and reversing the reachability
+test on a dual round.

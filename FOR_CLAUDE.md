@@ -1491,3 +1491,8 @@ ROUTE_BARRIER handles repeated completion in the same polarity
 using a word of reachability relations and a left-to-right loser
 order. The open variation is alternating polarity. The walk includes
 the move x to q(x), essential when q(x) is outside the original row.
+
+DUAL_BARRIER now handles arbitrary alternation. The preorder layout
+prevents the Q jump across a protected cut because a left witness
+beats every internal candidate in the minimum defining Q. Please
+check the reverse word extension D(z,x) iff F(x) reaches F(z).

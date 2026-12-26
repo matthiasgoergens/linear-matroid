@@ -2400,3 +2400,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RouteBarrier.initial
 #print axioms LinearMatroid.RouteBarrier.advance
 #print axioms LinearMatroid.RouteBarrier.tollBound
+#print axioms LinearMatroid.RouteBarrier.dualAdvance
+#print axioms LinearMatroid.RouteBarrier.floorPrice
+#print axioms LinearMatroid.RouteBarrier.alternating

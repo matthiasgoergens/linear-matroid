@@ -455,3 +455,4 @@ import LinearMatroid.TwinCuts
 import LinearMatroid.OnlineMerge
 import LinearMatroid.PriceRoutes
 import LinearMatroid.RouteBarrier
+import LinearMatroid.DualBarrier
