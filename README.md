@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Match the prefix and keep its surplus](PREFIX_PIVOT.md) bypasses
+long prerequisite chains at a rank cost for switching contractions.
+In auxiliary rank one this gives loss at most four beyond the initial
+reduction when the prefix switch preserves columns.
+
 [Move the prerequisites of a mark first](PARALLEL_SPAN.md) charges
 the minimum basis weight of the auxiliary matroid for dependency
 depths. A long chain can cost nothing once its rank is covered.

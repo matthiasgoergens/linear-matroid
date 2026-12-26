@@ -1,5 +1,10 @@
 # Move the prerequisites of a mark first
 
+[Match the prefix and keep its surplus](PREFIX_PIVOT.md) bypasses
+long prerequisite chains at a rank cost for switching contractions.
+In auxiliary rank one this gives loss at most four beyond the initial
+reduction when the prefix switch preserves columns.
+
 The [pay or restart rule](BATCH_SPAN.md) pays for every run before
 a mark, even if most of those runs have nothing to do with it.
 We can instead pay for the depth of its dependencies. The schedule

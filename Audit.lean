@@ -2793,3 +2793,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ParallelSpan.cost
 #print axioms LinearMatroid.ParallelSpan.batch
 #print axioms LinearMatroid.ParallelSpan.schedule
+#print axioms LinearMatroid.PrefixPivot.triangle
+#print axioms LinearMatroid.PrefixPivot.changeBase
+#print axioms LinearMatroid.PrefixPivot.distance
+#print axioms LinearMatroid.PrefixPivot.cost
+#print axioms LinearMatroid.PrefixPivot.batch
