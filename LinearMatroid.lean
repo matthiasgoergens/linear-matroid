@@ -569,3 +569,4 @@ import LinearMatroid.BlockPrediction
 import LinearMatroid.RankColours
 import LinearMatroid.DependentCut
 import LinearMatroid.StaircaseRate
+import LinearMatroid.LineStaircase

@@ -2950,3 +2950,11 @@ open LinearMatroid
 #print axioms LinearMatroid.StaircaseRate.sharp
 #print axioms LinearMatroid.StaircaseRate.expose
 #print axioms LinearMatroid.StaircaseRate.skipFull
+#print axioms LinearMatroid.LineStaircase.shortCircuit
+#print axioms LinearMatroid.LineStaircase.poolRank
+#print axioms LinearMatroid.LineStaircase.step
+#print axioms LinearMatroid.LineStaircase.next
+#print axioms LinearMatroid.LineStaircase.obstruction
+#print axioms LinearMatroid.LineStaircase.lossCost
+#print axioms LinearMatroid.LineStaircase.triangular
+#print axioms LinearMatroid.LineStaircase.rare
