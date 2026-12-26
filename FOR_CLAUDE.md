@@ -1402,3 +1402,12 @@ t = 16, otherwise pad to 2k sets. This proves the uniform bound.
 Also incorporated the factor-two improvement to CORE_REPAIR with
 the exact slack on each step in Lean and check_core_repair.py.
 The seeded 3,000 trials included 419 tight nonzero paths.
+
+MUTUAL_BRACKET.md on main gives a two-sided upgrade of the bracket
+lemma. A graphic span test preserves components even for dense
+mutual graphs. Lean checks the underlying forecast machine.
+
+SWEEP_REPLAY.md extends fixed-batch entropy collapse to adaptive
+monotone pivot streams without any per-target cap. In particular
+the posterior threshold sweep has o(n) expected negative replies
+for fixed positive trigger probability. Late yes replies remain open.
