@@ -2940,3 +2940,4 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockPrediction.missed
 #print axioms LinearMatroid.RankColours.colour
 #print axioms LinearMatroid.RankColours.discrepancy
+#print axioms LinearMatroid.ReceiptCut.rankError

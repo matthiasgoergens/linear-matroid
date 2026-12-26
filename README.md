@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Rank approximation by shallow quota trees](RANK_COLOURS.md)
+controls worst-order greedy error on arbitrary matroids. Two
+constructive rank tests per layer suffice to witness a large error.
+A second proof allows overlapping prerequisites and dependent masks.
+
 [Hindsight interval projections can fail](INTERVAL_BARRIER.md)
 even on highly connected binary matroids where one fallible partition
 prediction suffices. Whole-block orders give an exact error formula.

@@ -1,5 +1,9 @@
 # Exact interval projections can lose to one fallible prediction
 
+[Colouring whole blocks](RANK_COLOURS.md) bounds the formula
+by two rank discrepancies and the nullity of the prediction.
+This extends to bounded-height laminar approximations.
+
 On a family of binary matroids with n labels and two supplied bases,
 
 * there is an order on which even hindsight choices of t weight

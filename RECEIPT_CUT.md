@@ -1,5 +1,9 @@
 # A sharp random cut estimate for incomplete exchange evidence
 
+[Dependent predictions](RANK_COLOURS.md) allow arbitrary source
+masks and unequal ranks, with a signed correction for the missing
+rank. This gives a rank approximation theorem for shallow quotas.
+
 Suppose we intend to certify only some comparisons between a basis
 B and outsiders D. How many outsiders might still win together?
 [Joint promotions](TREE_PEEL.md) gives an exact sequence test.
