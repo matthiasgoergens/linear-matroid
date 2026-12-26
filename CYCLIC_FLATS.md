@@ -3,7 +3,12 @@
 Model as elsewhere on this branch: the matroid M on m labels is known, the
 strict weight order is hidden, only comparisons cost. All statements here are
 pen-and-paper proofs; the two scripts named at the end check them by brute
-force on small matroids. Nothing here is formalised in Lean.
+force on small matroids. [CyclicGap.lean](LinearMatroid/CyclicGap.lean)
+formalises the set-theoretic and counting parts of §1 and §2
+(`symmDiff_le`, `gapSum_floor`, `chain_ge_closed`, `pivot_sum_ge`,
+`block_sum_le`); it defines no matroid, closure or cyclic flat, so the facts
+that Z(A) is a cyclic flat and that the Z(A_p) form a chain enter there as
+hypotheses. §3 to §5 are not formalised.
 
 Throughout M is loopless and coloopless. For a set A write
 

@@ -468,6 +468,7 @@ import LinearMatroid.FourierSwitch
 import LinearMatroid.CutCover
 import LinearMatroid.CocycleCount
 import LinearMatroid.TreeSum
+import LinearMatroid.CyclicGap
 import LinearMatroid.ProbeReplay
 import LinearMatroid.MutualBracket
 import LinearMatroid.SweepReplay

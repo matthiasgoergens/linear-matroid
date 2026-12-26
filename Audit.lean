@@ -2427,6 +2427,11 @@ open LinearMatroid
 #print axioms LinearMatroid.CocycleCount.flagNear
 #print axioms LinearMatroid.TreeSum.treeSum
 #print axioms LinearMatroid.TreeSum.root
+#print axioms LinearMatroid.CyclicGap.gapSum_floor
+#print axioms LinearMatroid.CyclicGap.chain_ge_closed
+#print axioms LinearMatroid.CyclicGap.symmDiff_le
+#print axioms LinearMatroid.CyclicGap.pivot_sum_ge
+#print axioms LinearMatroid.CyclicGap.block_sum_le
 #print axioms LinearMatroid.ProbeReplay.firstSafe
 #print axioms LinearMatroid.ProbeReplay.transpose
 #print axioms LinearMatroid.ProbeReplay.budget
