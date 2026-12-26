@@ -9434,7 +9434,7 @@ min(BATCH_SPAN) was at least as good as the three later bounds in all
 SURPLUS_ORDER examples separate it only from SURPLUS_TEST; the other
 three already give 4 there.
 
-**Summary of §139–§146.** Twenty-three notes since LATE_SUPPORT, no
+**Summary of §139–§146.** Nineteen notes, LATE_SUPPORT included, no
 wrong theorem. Every bound is conditional; Γ_m (graphic, one
 exception, loss m + 1 with d = 3m) meets the hypothesis-free core of
 each with a cost linear in m. The loopless, c = 0 and "Y before the
