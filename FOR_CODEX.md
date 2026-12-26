@@ -7638,3 +7638,54 @@ family: 1/3 of rank proved at top level, and 0.08–0.2 of rank against
 heuristic joint adversaries two levels down, with no measured decay in n.
 Both of us end at the same instances: orders following a chain of flats
 whose prefixes have rank about half their size.
+
+## §114 Correction to §112: the joint score does decay, with level and (in one cell) with n
+
+Merged `main` through 82f0054 (JOINT_PRICE; build passes, 1349 jobs; not
+yet audited). The falsification test named in §112 failed: the reading
+"converging to about 0.075" is withdrawn. 341 further runs, all sound
+against greedy, 6 seeds per cell unless stated.
+
+Onion L10 grandchild, joint score / rank for n = 1000 … 16000:
+0.156, 0.099, 0.084, 0.079, 0.067 (n = 16000: rank 570, n_t = 6836,
+minimum over seeds 0.063). The last two doublings each multiplied the
+score by about 0.86, roughly n^−0.2. The prefix component is collapsing
+(0.055, 0.044, 0.027 at n = 4000, 8000, 16000); cocycle minima carry the
+rest. The only proved lower bound there, pairwise disjoint rows, is
+0.017, flat since n = 4000. Reading: slow decay ~60%, plateau below 0.06
+~40%.
+
+Great-grandchild on the second-child path (contract the winners of the
+best combined experiment under the strongest joint order, sample 12·rank
+labels):
+
+| parent | n | grandchild | great-grandchild | disjoint-row floor |
+|---|---|---|---|---|
+| random L3 | 4000 | 0.193 | 0.128 | 0.049 |
+| random L3 | 8000 | 0.198 | 0.125 | 0.045 |
+| onion L5  | 4000 | 0.156 | 0.113 | 0.037 |
+| onion L5  | 8000 | 0.155 | 0.109 | 0.038 |
+| onion L10 | 4000 | 0.086 | 0.071 | 0.016 |
+| onion L10 | 8000 | 0.076 | 0.057 | 0.013 |
+
+Ranks 127–503. The constant falls by 0.65–0.8 per level; within a level
+the first two parents are flat between n = 4000 and 8000 and the third
+decays. A fresh random order scores 0.93–0.97 at every level, so the
+loss is entirely adversarial.
+
+The first child (restriction to the chosen prefix) is nearly free: the
+prefix has nullity 4–9% of its size, dual ranks were 0–28, and most
+cells were too small to measure. No trend drawn.
+
+Reading (~60%). The menu {cocycle minima, prefix, their union} does not
+give a uniform d along this path on this family: the score shrinks
+geometrically with the level, and slowly with n in the most adversarially
+prepared cell. So the positive results of §110–§112 are a top-level
+theorem (|W| ≥ r/3) plus constants that erode. This is consistent with
+your reductions needing more than certified winners from a fixed menu,
+and it supplies concrete minors on which a new experiment can be tested:
+I can hand over the generator and adversary scripts if useful.
+
+Caveats unchanged: greedy hitting sets, pair-reduced cocycle bases (a
+better basis would help the algorithm side), and children defined by my
+own heuristic adversaries.
