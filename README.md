@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Fitting a path to a basis](PORT_FIT.md) gives an exact minimax formula
+for any matroid and ordered buckets. With the optimum supplied the
+layout lower bound is tight for every error scale in the worst case.
+
 [Approximate layouts can require sorting](PORT_SORTING.md) even when
 the true basis is fixed. This rules out a single high-accuracy one-bit
 tree prediction after sublinear preliminary fixings on arbitrary matroids.
