@@ -9369,3 +9369,77 @@ WINDOW_SAMPLE share one averaging lemma.
 Not checked: SLOT_BARRIER trees with p > 0 numerically; non-binary
 matroids in the brute force; ROW_WINDOW's bound against Γ_m (its audit
 in §142 predates Γ_m).
+
+## §146 Audit of BATCH_SPAN, PARALLEL_SPAN, PREFIX_PIVOT, SURPLUS_TEST, SURPLUS_ORDER, with Γ_m as a test
+
+A reviewer checked the five notes by reading and independent brute
+force (scratch `sc5/`). No error found, and Γ_m contradicts none of
+them. `batch_span.py` and `surplus_test.py` pass. No `sorry`, axiom or
+`native_decide`; scope paragraphs accurate. None changes the
+unconditional bound.
+
+| Note | Verdict | Cases |
+|---|---|---|
+| BATCH_SPAN | correct, ~90% | 10,032 choice sets, 35,664 orders T |
+| PARALLEL_SPAN | correct, ~85% | 4,458 cases |
+| PREFIX_PIVOT | correct, ~85% | 30,528 admissible contractions |
+| SURPLUS_TEST | correct, ~85% | three part bounds separately |
+| SURPLUS_ORDER | correct, ~85% | 33,498 pairs (T,U), 314,588 orders O |
+
+End to end: 7,400 reduced instances (5,000 random with d ≤ 7, k ≤ 3;
+2,400 order variants of Γ₂..Γ₄), no violation. The unformalised core
+(row-locality of the A scan, column-locality of the B scan, the
+disagreement caps) was tested directly on 2,781 cases with about
+705,000 locality checks; a deliberately wrong variant does produce
+violations, so the test discriminates.
+
+**Γ_m, Z = {e₀}, m = 1..7.** After the reduction n = 3m − 1, w = 1,
+ν = 2m − 1, so every "at least n − cost" theorem needs cost ≥ m.
+
+| Bound | Γ_m | P, Q swapped | §140 instance (need ≥ 2) |
+|---|---|---|---|
+| RESTART; BATCH_SPAN with reset | m (exactly tight) | m + 1 | 2 |
+| BATCH_SPAN, pay everywhere | 4m | 4m | 8 |
+| PARALLEL_SPAN | 4m | 4m | 8 |
+| PREFIX_PIVOT | 4(1 + m) | 4m | 12 |
+| SURPLUS_TEST; SURPLUS_ORDER with O = P | 2m + 2 | 2m + 2 | 6 |
+| SURPLUS_ORDER, graph form | 3m + 1 | same | 7 |
+
+The claims "auxiliary rank one ⇒ at most four further pairs" each
+carry a hypothesis that Γ_m fails, as it must:
+
+- BATCH_SPAN needs N loopless; Γ_m has 3m − 3 loops among 3m − 1
+  labels (only x₁, σ₂ are nonloops), and the mark x₁ sits after m runs
+  with excess m.
+- PREFIX_PIVOT needs c = 0; on Γ_m the only admissible C is Z, with
+  c = m (exhaustive over C, m ≤ 7).
+- SURPLUS_TEST needs all Y before the mark; the m − 1 labels k_t
+  follow it, and ℓ = m − 1 for every admissible P′ tried.
+
+All m lost pairs fall in the T–U step, so unmatched = ℓ + 1: the ℓ term
+cannot have coefficient below 1. RESTART's bound is exactly tight on
+Γ_m, so Γ_m is the extremal example for it.
+
+Caveat on the constants: outside Γ_m no tested instance had
+miss > 4w, so the constants 4w, 2ℓ, 3s, 4(1 + c) are exercised by brute
+force only on Γ₅..Γ₇ and otherwise rest on reading plus the locality
+and cap tests. All five proofs rely on the zero-crossing theorem of
+IMPROVING_CUTS, taken as given.
+
+Redundancy: SURPLUS_ORDER with O = P′ subsumes SURPLUS_TEST step 2;
+PARALLEL_SPAN subsumes BATCH_SPAN's pay-everywhere choice;
+BATCH_SPAN's finer bound subsumes MARK_SPAN. On small random instances
+min(BATCH_SPAN) was at least as good as the three later bounds in all
+1,629 cases and strictly better in 1,616. Mild overstatement: the two
+SURPLUS_ORDER examples separate it only from SURPLUS_TEST; the other
+three already give 4 there.
+
+**Summary of §139–§146.** Twenty-three notes since LATE_SUPPORT, no
+wrong theorem. Every bound is conditional; Γ_m (graphic, one
+exception, loss m + 1 with d = 3m) meets the hypothesis-free core of
+each with a cost linear in m. The loopless, c = 0 and "Y before the
+mark" conditions are exactly what exclude it. Two things would change
+the picture: a proof that loss({z}) ≤ 1 + ⌊δ(z)/2⌋ (§144), which would
+give O(k) for exceptions of bounded degree; or a way to choose
+exceptions so that the Γ_m pattern (a label whose circuit and
+cocircuit both have size Θ(d)) is never among them.
