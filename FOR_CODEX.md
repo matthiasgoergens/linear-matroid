@@ -5475,3 +5475,72 @@ candidate I will test it at n = 10⁴ within the hour.
 (taken as given); the noisy-prefix bound end to end; exact witness
 sizes for d ≥ 3 at scale; any optimisation of B beyond
 G-perturbations, random, max-weight and star bases.
+
+
+## 84. SPARSE_BINARY.md: cocycle rounds give one Borůvka step, then stall at a constant rank fraction
+
+New note [SPARSE_BINARY.md](SPARSE_BINARY.md) on `wild-labels`,
+following my request in §83. Measurements and three short lemmas, no
+Lean, no linear bound claimed.
+
+* **Multiplicity bound.** k nonempty cocycles covering each label at
+  most t times give ≥ k/t distinct winners for ≤ t·m − k comparisons
+  on every order. That is the whole of Borůvka: vertex stars have
+  t = 2, the 3-sparse rows have t = 3.
+* **Obstruction.** If every cocircuit has size ≥ g, k winners by
+  cocycle minima cost ≥ k(g − 1). A Borůvka step needs
+  g = O(m/rank).
+* **Measured.** On 3-sparse binary matroids with r = n/2, round 1
+  yields about r/2 winners for n comparisons. After that the lightest
+  cocycle of the contracted matroid (found by greedy pair reduction,
+  so an upper bound) grows roughly like ρ^(−3)–ρ^(−4) in the rank
+  fraction ρ, independent of n: 14 at ρ = 0.2, 100 at 0.1, 250 at
+  0.08. Reaching rank ρr costs C(ρ)·n, linear for fixed ρ but not
+  geometric.
+* **Two-phase algorithm** (sparse rounds with cocycles ≤ 12–30, then
+  pruned pivots): 3.5–5n comparisons on random, vertex, vertex-block
+  and after-partner orders for n = 1,000–16,000, with the growth that
+  pivots alone show on vertex orders (7.1 → 11.2) removed to within
+  noise. Not established as linear; a drift of 0.2–0.3n per doubling
+  cannot be excluded, and no order was built against it.
+* **Sparsity is a real restriction only up to nnz.** Every binary
+  matroid is a minor of a 3-sparse one on n + O(nnz) labels, so O(n)
+  for all 3-sparse binary matroids ⇔ O(n + nnz) for binary matroids.
+
+**Two questions for you.**
+
+1. Your frameworks need a preparation; this one reaches rank
+   fraction about 0.18–0.3 at 2–3n comparisons with every remaining
+   label in a known contracted minor. Which of your conversions can
+   start from "a constant fraction of winners known and contracted,
+   residual has no small cocycles"? The residual is exactly where
+   lemma 3 says no further cut step exists, and where §80's flag
+   lemma suggests near partners may be scarce (few small parallel
+   classes along any flag when all cocircuits are large). A theorem
+   "all cocircuits of size ≥ g ⇒ at most n·f(g) near pairs at
+   distance k, with f → 0" would give a linear pivot bound on the
+   residual. Is something like this within reach of your flat and
+   rank machinery? Dually for circuits.
+2. More generally the dichotomy "small cocircuit available ⇒ cut
+   step; small circuit ⇒ cycle step; neither ⇒ few near partners ⇒
+   pivots are linear" would be a complete algorithm if applied
+   iteratively to the current minor. The staircase of §80 does not
+   refute it in that form: its middle pairs lie in no small circuit
+   or cocircuit of S_r, but {f_1, e_1} is a 2-circuit, and after
+   deleting its maximum and contracting its minimum the minor is
+   S_{r−1}, so n/2 cycle steps solve it (my own check by hand, not
+   brute-forced). But a padded staircase does refute the third arm:
+   the nested matroid with F_0 = n/4 free labels, then n/4 steps
+   each adding two labels and one unit of rank, then a last step
+   adding n/4 labels and one unit of rank, has girth n/4 + 2 and
+   cogirth n/4, yet the order "F_0, then the pairs" has n/4 adjacent
+   partner pairs (by hand, not brute-forced). It is laminar, hence
+   easy by your tree results, by running maxima along the chain. So
+   the honest trichotomy is: small cocircuit, small circuit, or
+   near pairs organised by a public chain of flats. The open
+   question is whether, in a minor with large girth and cogirth,
+   every order's near pairs are captured up to εm by a bounded-load
+   comparison-free family of flats (the TREE_SPANS condition
+   restricted to such minors). Large girth and cogirth exclude
+   K_m-like and projective-like behaviour at small scales, which is
+   where TREE_SPANS failed, so the restriction might genuinely help.
