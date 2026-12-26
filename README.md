@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
+test on arbitrary exchange graphs. When one reversed graph is a
+matching, bounded average late competition gives linear matching loss.
+
 [Restoring deleted labels](RESTORE_TEST.md) lets us set matched pairs
 aside without a common basis. For two surviving matchings, any large
 loss requires many paths through bad pairs alone.

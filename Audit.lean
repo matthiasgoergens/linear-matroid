@@ -2823,3 +2823,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RestoreTest.restore
 #print axioms LinearMatroid.RestoreTest.test
 #print axioms LinearMatroid.RestoreTest.loss
+#print axioms LinearMatroid.LateSupport.charge
+#print axioms LinearMatroid.LateSupport.test
+#print axioms LinearMatroid.LateSupport.density

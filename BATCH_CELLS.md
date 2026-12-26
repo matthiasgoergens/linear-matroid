@@ -1,5 +1,9 @@
 # Robust inversion matching by promoting batches
 
+[Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
+test on arbitrary exchange graphs. When one reversed graph is a
+matching, bounded average late competition gives linear matching loss.
+
 [Broken dots form decreasing subsequences](DOT_LAYERS.md).
 Removing Z can disconnect at most λ(Z) pairs from any increasing
 sequence of canonical dots across both graphs combined. Lean checks
