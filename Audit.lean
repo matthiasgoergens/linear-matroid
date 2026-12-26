@@ -2723,3 +2723,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PairBudget.test
 #print axioms LinearMatroid.PairBudget.quarter
 #print axioms LinearMatroid.PairBudget.budget
+#print axioms LinearMatroid.IntervalFactor.diagonal
+#print axioms LinearMatroid.IntervalFactor.support
+#print axioms LinearMatroid.IntervalFactor.count

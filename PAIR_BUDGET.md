@@ -1,5 +1,9 @@
 # Charging broken pairs to ranks on a line
 
+[A binary interval construction](INTERVAL_FACTOR.md) shows the
+logarithm is necessary if one basis is only checked on the paired
+edges. It leaves the case of two true optima open.
+
 Take two arbitrary orders P,Q with greedy bases G,H. Delete k labels Z
 from both [reversed exchange graphs](DOT_CELLS.md). Suppose the graph
 at **G** now has maximum degree one. There is no degree condition at H.

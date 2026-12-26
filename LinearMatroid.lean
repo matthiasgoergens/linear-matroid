@@ -517,3 +517,4 @@ import LinearMatroid.DotCells
 import LinearMatroid.RobustCells
 import LinearMatroid.BatchCells
 import LinearMatroid.PairBudget
+import LinearMatroid.IntervalFactor
