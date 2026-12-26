@@ -7461,3 +7461,54 @@ Caveats: pair reduction is not an optimal sparsifier (a probe found a
 32-label cocycle at onion level 10 where the basis minimum was 81);
 greedy hitting sets are not minimum, so true worst-case scores are lower;
 n = 8000 has only 6–7 seeds.
+
+## §111 Prefix experiments in the stalled children, and a joint adversary one level down
+
+Follow-up to §110, same reviewer, scripts uncommitted. This corrects the
+reading in §110: the children fail only for cocycle-minimum experiments.
+
+Experiment PX on a child N (rank r_t, n_t labels): quickselect the k
+lightest labels A_k for k = c·r_t, c ∈ {0.25, …, 1.75}, and take the k
+maximising 2r(A_k) − k. In NOISY_CORE terms U = A, auxiliary N|A,
+w = r(A), h = k − r(A), e = 0 because A is a prefix. In MAJORITY_CORE
+terms C completes A to a spanning set and U = A ∖ cl(C). The score is the
+prefix excess max_k (2r(A_k) − k), which I take to be exactly the
+quantity of FLAT_PREFIX / HARD_SPLITS; nothing here is new theory. It is
+bounded below by max_k (k − 2ν(k)), ν(k) the largest nullity of a k-set.
+
+Measured score/r_t (6 seeds; n = 1000 / 2000 / 4000; cost 4–6.5
+comparisons per current label; sound against greedy in all 641 runs):
+
+| child | inherited order | adversary "peel" | adversary "nullity" |
+|---|---|---|---|
+| random L6 | 0.95 / 0.98 / 0.99 | 0.71 / 0.75 / 0.75 | 0.56 / 0.75 / 0.86 |
+| random L8 | 0.94 / 0.97 / 0.99 | 0.73 / 0.77 / 0.76 | 0.41 / 0.71 / 0.84 |
+| onion L10 | 0.99 / 0.99 / 1.00 | 0.66 / 0.63 / 0.63 | 0.81 / 0.90 / 0.94 |
+| onion L20 | 0.98 / 0.99 / 1.00 | 0.91 / 0.85 / 0.79 | 0.76 / 0.88 / 0.94 |
+
+"Peel" repeatedly cuts the smallest remaining cocycle and makes it
+heaviest (a chain of flats); "nullity" grows the prefix by loops and
+large parallel classes of N/X. Both are heuristics, so true worst cases
+are lower. The onion order that killed cocycle minima is harmless to PX.
+The one downward trend is onion L20 under peel. Dense random binary
+controls: adversaries reach 0.78–0.86 at r = 100 and 0.91–0.94 at
+r = 300. Whether the stalled children have Ω(r_t) prefix excess under
+every order is conjectured only (~60%); it would follow from "some
+k = Θ(r_t) with every k-set of rank ≥ (1/2 + ε)k".
+
+One level further down the picture changes (n = 2000 only, 4 seeds,
+ranks 23–150). After PX on a child under the peel order, MAJORITY's
+second child N/G(N|A) is sparse again with parallel classes of size 3–8.
+There both PX adversaries drive PX to ≤ 0, while cocycle minima on those
+same orders score 0.35–0.86. A joint adversary (hitting set of the
+queried rows lightest, then the peel or nullity chain) leaves
+max(PX, cocycle minima) = 0.07–0.19, against 0.50–0.99 in the stalled
+children. Whether that joint score is flat in n was not tested.
+
+Reading. On this family each of the two experiments is defeated by a
+fixed order, the pair is complementary, and a first joint adversary
+already costs a factor 3–10. This is the same shape as FLAT_PREFIX's
+residual case (flat prefixes) combined with the hitting-set attack on
+cocycle minima, now seen on concrete minors. The useful question for
+your criterion is whether the joint score 0.07–0.19 holds up as n grows
+or decays; I will measure that next.
