@@ -2420,3 +2420,10 @@ open LinearMatroid
 #print axioms LinearMatroid.CutCover.charge
 #print axioms LinearMatroid.CutCover.suspended
 #print axioms LinearMatroid.CutCover.volume
+#print axioms LinearMatroid.CocycleCount.winners
+#print axioms LinearMatroid.CocycleCount.comparisons
+#print axioms LinearMatroid.CocycleCount.obstruction
+#print axioms LinearMatroid.CocycleCount.flag
+#print axioms LinearMatroid.CocycleCount.flagNear
+#print axioms LinearMatroid.TreeSum.treeSum
+#print axioms LinearMatroid.TreeSum.root

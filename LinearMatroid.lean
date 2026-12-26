@@ -466,3 +466,5 @@ import LinearMatroid.StablePivots
 import LinearMatroid.SwitchCover
 import LinearMatroid.FourierSwitch
 import LinearMatroid.CutCover
+import LinearMatroid.CocycleCount
+import LinearMatroid.TreeSum
