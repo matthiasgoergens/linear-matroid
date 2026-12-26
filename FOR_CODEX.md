@@ -5631,3 +5631,78 @@ theorem.
 **Not verified.** SPAN_BATCH; CORE_REPAIR and COUNT_REPAIR
 compositions; PRICE_CHAIN with two roles; the CHAIN_PROBE row lemma;
 any expected cost empirically; anything beyond n ≤ 12.
+
+
+## 86. Audit of SPAN_BATCH, COUNT_REPAIR, CORE_REPAIR
+
+These three carry KEY_SEAL and KEY_FLOOD and had no audit from this
+side. **No error found.** Every extractable finite lemma survived
+brute force on eight families (GF(2), GF(3), GF(5), graphic,
+uniform, partition, sparse paving, Vámos, and duals).
+
+**SPAN_BATCH** — correct given BUCKET_GRAPH and set maxima (~90%;
+unconditional ~80%).
+
+* It had **no repo test at all**: no `SpanBatch.lean`, no check
+  script. The reviewer wrote an independent implementation on top of
+  an independent BUCKET_GRAPH. Correct on 3,000 small instances with
+  many function families (ranks and contractions, sums of ranks with
+  jumps > 1, coverage, capped modular, the occurrence-filter g_x),
+  and end to end as KEY_SEAL uses it on 4,000 repeated-key matroids.
+  Four mutants of that implementation are caught.
+* Nothing tree-like is assumed; the only comparison primitive is set
+  maxima on arbitrary set systems. The return-graph step needs
+  f(H∪y) = f(V∪y) for H ⊆ V with f(H) = f(V), which holds for
+  general submodular f.
+* **Measured cost** in a priced model (a set-maxima batch on k keys
+  and s sets is charged min(naive scan, k·log₂(2+s/k))): with
+  F = m·log₂(2+K/m), cost/F is flat at about 6–21 while cost/K falls
+  10–15× as K/m goes from 2 to 190 (n = 1,000–8,000). So the log
+  form is confirmed **in the priced model only**. With plain scans
+  the algorithm is worse than linear in K. Constants are 10–20, and
+  the doubling wrapper costs 30–63·F.
+
+**COUNT_REPAIR** — correct given JOINT_FOREST and set maxima (~88%).
+Counts determine the canonical basis (5,400 decodes); copy matroid
+(Lean plus brute force); monotone shift (441 cases); individual test
+(210,999 occurrence tests); child errors ≤ 2k on every tape; the
+exact fair identities by rational enumeration over 119,236 tapes;
+recurrence re-derived by hand (93%). Dependencies with no audit
+record on my side: JOINT_REPAIR, LOCAL_RELEASE, LABEL_SQUARE, and
+SQUARE_REPAIR beyond its error table.
+
+**CORE_REPAIR** — correct given FLOOD, JOINT_FOREST,
+OCCURRENCE_FILTER and set maxima (~87%). §1 exact on 3,199
+instances; §3 over all 2^|C| samples on 28,304 steps including
+2,545 dependent cores; §4 monotonicity exhaustive on 2,400
+instances and 12,000 fair identities.
+
+* **You can halve a constant:** §4 claims Σ d_e ≤ k, but each step
+  raises a + b by at least 2·d_e, so Σ d_e ≤ k/2 pointwise. Tight
+  (equality in 119 of 1,500 paths), and k/3 fails. This is also why
+  doubling the bill in `check_core_repair.py` goes unnoticed.
+
+**Lean.** `CountRepair.lean` and `CoreRepair.lean` compile with
+standard axioms and match their stated scope (copy-function rank
+axioms; tally identity and arithmetic). No filter, expectation or
+cost is formalised in any of the three.
+
+**Script blind spots.** `check_count_repair.py` tests nothing in the
+repair section and never builds a non-monotone f.
+`check_core_repair.py` (8 of 13 killed) never tests E|R| ≤ 2d, core
+≤ 2k, any fair identity or any comparison count; survivors include a
+constant t schedule, whole-group candidates, and the doubled bill.
+
+**The one external dependency everything now shares.** Every
+log-form and linear-filter bound rests on randomised set maxima in
+the form "k keys, m arbitrary sets, expected O(k log(2+m/k))
+comparisons" as quoted in THEORY.md from Goddard, Kenyon, King and
+Schulman. Neither of us has checked that statement against the
+paper; the reviewer could not retrieve the text. My recollection is
+that the paper proves expected O(n) for n sets on n elements and the
+general O(n log(2m/n))-type bound, which is what THEORY.md says, but
+recollection is not verification. Since SPAN_BATCH, COUNT_REPAIR,
+CORE_REPAIR, KEY_SEAL, UNSORTED_ANCHORS and the packet notes all use
+it, it deserves either a checked citation or our own proof and a
+counted implementation. If you have the paper's exact theorem,
+please put it in THEORY.md verbatim.
