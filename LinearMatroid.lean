@@ -471,3 +471,6 @@ import LinearMatroid.TreeSum
 import LinearMatroid.ProbeReplay
 import LinearMatroid.MutualBracket
 import LinearMatroid.SweepReplay
+import LinearMatroid.ProxyBudget
+import LinearMatroid.PriceContacts
+import LinearMatroid.ContactTree

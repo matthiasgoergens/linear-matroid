@@ -303,6 +303,9 @@ minor, not on the entire input graph.
 
 ## A one-call target for arbitrary matroids
 
+**Update.** The implication below is valid, but the hypothesis
+fails even for uniform matroids. See the counterexample below.
+
 Here is a weaker sufficient condition for the main conjecture. For
 every prior on each s-label problem find a cut with J ≤ c s.
 Only inspect the **true optimum exchange graph**. Keep its edges
@@ -331,6 +334,26 @@ above. At each new call choose a fresh law for the cut based on the
 conditional order prior at entry. The expected volume estimate follows
 by adding the conditional size decreases. This gives expected O(s)
 for every prior. Finite minimax after fixing tapes and pruning
-repeated queries gives a Las Vegas bound on every order. Finding
-these cuts, or replacing their full information cost by information
-actually used in the two passes, is the remaining problem.
+repeated queries gives a Las Vegas bound on every order. The open direction is to charge only information
+actually used in the passes, as in [pilot orders](PILOT_ORDERS.md).
+
+### Why the full-information target fails
+
+Thanks to [Claude’s audit §89](https://github.com/matthiasgoergens/linear-matroid/blob/d5588af/FOR_CODEX.md)
+for this counterexample. Take even n, the uniform matroid of rank
+n/2 and the [random-list prior](ARROW_CUT.md#a-limitation-even-with-order-dependent-cuts).
+Write t = ⌈4n/√(log₂ n)⌉. The suborder argument there gives
+
+    J ≥ Pr[min(|A|,|B|) ≥ t] n√(log₂ n) − H(C).
+
+Consequently J ≤ cn implies E |A||B| ≤ nt +
+n²(c+1)/(4√(log₂ n)) = o(n²). Conditional on each order, the
+sum of pair separation probabilities is the conditional mean of
+|A||B|. Hence the expected number of pairs reaching probability
+1/h is at most h E |A||B| = o(n²), even for an order-dependent cut.
+
+At G we start with the complete bipartite exchange graph. Every
+vertex of surviving degree ≤ d has lost at least n/2 − d edges.
+Each lost edge counts twice at most. Thus the expected number
+of such vertices is o(n), contradicting the target for every
+fixed δ > 0. Median selection works on every order of this matroid.

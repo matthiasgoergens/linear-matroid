@@ -286,3 +286,7 @@ and allow a public span test on the edge set.
 
 [Adaptive sweeps](SWEEP_REPLAY.md) also have sublinear answer entropy
 when pivots move in a bounded number of monotone streams.
+
+[Proxy budgets](PROXY_BUDGET.md) go in the reverse direction.
+High report entropy limits how many targets any small sample can
+hit, and forces successive hits sharing a proxy to nest.

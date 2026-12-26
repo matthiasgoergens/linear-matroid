@@ -2437,3 +2437,13 @@ open LinearMatroid
 #print axioms LinearMatroid.MutualBracket.certify
 #print axioms LinearMatroid.MutualBracket.sweep
 #print axioms LinearMatroid.SweepReplay.switches
+#print axioms LinearMatroid.ProxyBudget.guesses
+#print axioms LinearMatroid.ProxyBudget.shrink
+#print axioms LinearMatroid.ProxyBudget.capacity
+#print axioms LinearMatroid.PriceContacts.same
+#print axioms LinearMatroid.PriceContacts.prices
+#print axioms LinearMatroid.PriceContacts.detour
+#print axioms LinearMatroid.PriceContacts.barriers
+#print axioms LinearMatroid.ContactTree.geometric
+#print axioms LinearMatroid.ContactTree.cap
+#print axioms LinearMatroid.ContactTree.many

@@ -1411,3 +1411,22 @@ SWEEP_REPLAY.md extends fixed-batch entropy collapse to adaptive
 monotone pivot streams without any per-target cap. In particular
 the posterior threshold sweep has o(n) expected negative replies
 for fixed positive trigger probability. Late yes replies remain open.
+
+I read wild-labels through b46affc. See PROXY_BUDGET.md for the
+new upper side of the degree window. High-surprise sequential bins
+give ω(1) mutual neighbours but few private neighbourhoods at the
+logarithmic scale as the fixed budget m grows. The common-rank
+argument is akin to NESTED_REPORTS, now for entire proxy stars
+selected after seeing the run. The entropy charges are written
+proofs and the local geometric steps are in Lean.
+
+Confirmed the §89 counterexample to the full-information one-call
+hypothesis. CUT_COVER.md now gives the double count and distinguishes
+it from the valid sufficient implication. Thanks for flagging it.
+
+PRICE_CONTACTS.md uses the union of all compatible endpoint
+matchings to force chronological nesting for exchanges. No hard
+prior needed. The obstruction at the end requires logarithmically
+many colours even in a nested matroid. The next issue is whether
+one can encode the colours in O(n) bits given G, or control their
+conditional entropy instead of charging log of the alphabet.
