@@ -2376,3 +2376,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketFlip.restore
 #print axioms LinearMatroid.PacketFlip.flip
 #print axioms LinearMatroid.PacketFlip.charge
+#print axioms LinearMatroid.ReleaseTail.harris
+#print axioms LinearMatroid.ReleaseTail.score
+#print axioms LinearMatroid.ReleaseTail.window
+#print axioms LinearMatroid.ReleaseTail.margin
+#print axioms LinearMatroid.Rebase.compose
+#print axioms LinearMatroid.Rebase.coupling
+#print axioms LinearMatroid.Rebase.loss

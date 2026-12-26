@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Releasing a basis in stages](REBASE.md) preserves free winners.
+Freezing both sides can nearly double the number of mistakes even
+on a graph, despite improving the weight.
+
 [Unordered sample blocks](BLOCK_CONFLICTS.md) replace the sorting
 factor log n by log(2+p) for deterministic menu prediction, where p
 measures triangular exchange patterns between candidates. Local

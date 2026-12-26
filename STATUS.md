@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Random release tails](RELEASE_TAIL.md) bound the probability that
+one random contraction misses a whole set of winners. Short release
+witnesses give predictions from noisy prefixes in the real order
+or an exponential menu, without sorting any sample.
+
 [Flipping one coin](PACKET_FLIP.md) replaces the worst-extension
 packet error by the sum of expected errors on rounded orders of
 the actual input. Under the old hypotheses it saves a factor log H
