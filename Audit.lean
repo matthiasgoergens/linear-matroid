@@ -2962,3 +2962,11 @@ open LinearMatroid
 #print axioms LinearMatroid.LineStaircase.sparseBase
 #print axioms LinearMatroid.LineStaircase.sparseCost
 #print axioms LinearMatroid.LineStaircase.localise
+#print axioms LinearMatroid.FreeMerge.bracket
+#print axioms LinearMatroid.FreeMerge.highCount
+#print axioms LinearMatroid.FreeMerge.lowCount
+#print axioms LinearMatroid.FreeMerge.count
+#print axioms LinearMatroid.FreeMerge.peak
+#print axioms LinearMatroid.FreeMerge.transferRank
+#print axioms LinearMatroid.FreeMerge.formula
+#print axioms LinearMatroid.FreeMerge.stable
