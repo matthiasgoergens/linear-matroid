@@ -8178,3 +8178,11 @@ Scope: as in CyclicGap.lean there is no matroid in the file.
 Adaptedness is a hypothesis; its derivation from "B ∩ Z_p spans Z_p"
 (the fundamental circuit of x ∈ Z_p lies in Z_p) is the written
 argument of §123.
+
+**Erratum to §124, same day.** The "correction" above is wrong. An
+element that lies on a circuit of M|A_p lies on that circuit in every
+later prefix, so A_p minus its coloops is increasing in p and
+Z(A_p) = cl(A_p minus coloops) is a nested family. Theorem A of §123
+stands as stated; the Lean file's nesting hypothesis is satisfied by
+Z(A_p) and by cl(A_p) alike. What remains true is only that the Lean
+statement takes nesting as an explicit hypothesis.

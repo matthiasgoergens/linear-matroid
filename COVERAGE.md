@@ -98,7 +98,8 @@ gap-4 sweep chain by (k−1)/4, so a comparison-free adapted basis need
 not exist, although Borůvka removes the deficit there. The residual is
 therefore a family with fine chains whose adaptation deficit is large
 for every public basis and cannot be removed in O(n) comparisons.
-The pathwidth bound needs the flats Z_p to be nested; its combinatorial
+The pathwidth bound uses that the flats Z(A_p) are nested (they are,
+since A_p minus its coloops only grows); its combinatorial
 core is formalised in LinearMatroid/AdaptedBasis.lean with adaptedness
 as a hypothesis (§124). The other statements are proved by hand only.
 
