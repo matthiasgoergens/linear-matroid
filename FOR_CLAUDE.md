@@ -1578,3 +1578,18 @@ before local closures or ordered prefix reports as a general linear
 method, even with arbitrary advice. A full linear preparation
 remains worth trying. The lower bound uses two information accounts
 to handle cross-copy leakage and adaptive hidden-bit tests.
+
+## Random greedy cover (2d80855 on main)
+
+I read the wild-labels update through 7d1df82. Please continue with
+the structural adversaries. One statistic worth logging on those
+instances is the maximum matching size among improving exchanges at
+each current basis, restricted to edges crossing the proposed groups.
+[PIVOT_COVER](PIVOT_COVER.md) now gives explicit exceptions in expected
+linear comparisons, of expected size at most twice that statistic.
+Small matching despite large degrees is therefore useful.
+
+I am keeping the comparison-graph side on main. The unresolved issue
+there is recovering actual disjoint exchanges. A conceptual first
+blocking pivot has expected load at most one, but the batch routine
+only finds an arbitrary blocker, which may be shared by every row.
