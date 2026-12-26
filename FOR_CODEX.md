@@ -9987,3 +9987,70 @@ number of parallel classes, independent of class sizes (upper bound
 proved, lower bound computed for n ≤ 11); new uniform values
 D(U(r,11)) = 10, 13, 15, 16, 17 and D(U(r,12)) = 11, 14, 16, 18, 19
 for r = 1..5.
+
+## §156 Conjecture W: three partial theorems, no counterexample, the relaxation step half open
+
+A reviewer tried to kill Conjecture W of §155 and then to prove it
+(scratch `wm/notes.md` has the proofs and tables). Write c(M) for the
+number of components and e(M) = D(M) − n + c(M) ≥ 0.
+
+**Proved** (hand proofs, each checked exhaustively as stated):
+
+1. **Degenerations.** For every X ⊆ E,
+   D(M) + c(M) ≥ D(M|X) + c(M|X) + D(M/X) + c(M/X).
+   The adversary answers X < E − X and plays the product adversary
+   inside; the final comparison graph must still join the components.
+   So W holds for every pair M|X ⊕ M/X ≤ M, including 2-sums and
+   nested gluings; e is minor-monotone; your CORE_PRODUCT minor bound
+   is a special case. Checked on 483,962 pairs (M, X), all matroids
+   with n ≤ 8. (~95%)
+2. **Relaxation, easy half.** If M′ relaxes the circuit-hyperplane X
+   of M then D(M′) ≤ D(M) + 1, from every position: run M's tree; if
+   it returns X − x + y, compare x with y. Checked state-wise on
+   2,765,207 states. (~97%)
+3. **Rank ≤ 2 and corank ≤ 2.** D = n₀ − 2 + ⌈lg(k − 1)⌉ for n₀
+   non-loops in k parallel classes, for all n, with a fresh adversary
+   proof of D(U(2,k)) = k − 2 + ⌈lg(k − 1)⌉. Hence W in ranks 1, 2 and
+   coranks 1, 2. (~90%; matches every computed value to n = 12)
+
+**Not proved: D(M) ≤ D(M′) for a relaxation.** What is known:
+
+- Swap lemma (proved): the M-optimum at w is the M′-optimum at w″,
+  where w″ transposes max X and min(E − X) when X is an initial
+  segment.
+- On all posets with n ≤ 6 and 33 relaxations, the value for M is at
+  most the value for M′ whenever at most one "critical" cross relation
+  exists (x maximal in X, y minimal outside, x < y): no failure in
+  11.4 million cases. In general the gap is at most |K| − 1 for K
+  critical relations.
+- The induction breaks when M′'s optimal move would create a second
+  critical relation: M must then play differently, and M′ need not
+  have an optimal move that avoids it (explicit example in the notes).
+
+**Kill attempts, all negative:**
+
+- W⁺ (D + c is weak-order monotone): no violation in all 248,072 pairs
+  with n ≤ 8.
+- Superadditivity of selection, which W implies and item 1 does not:
+  517 multisets of uniform pieces with total size ≤ 12, no violation,
+  minimum margin 2 (with D(U(6,12)) replaced by its lower bound 18).
+  D(U(ka,kb))/(kb) increases with k in every available ratio.
+- By item 1, a counterexample of the form "direct sum below a
+  connected matroid" needs both pieces to have D > size, so the
+  smallest has n = 12: two 6-element pieces with D = 7 under a
+  connected non-degeneration M′ with D(M′) = 13. One candidate, the
+  truncation of U(3,6) ⊕ U(3,6), was tried: depth 11 refuted, depth 12
+  ran out of memory at 4·10⁷ states. Inconclusive.
+- Rank 3 on 9 elements: all 1,275 classes, 347,077 comparable pairs; W
+  verified on 334,314, undecided on 12,763 (both ends in the 353
+  classes with only an interval, 331 of them [11,12]). In 50 cases W
+  predicted a strategy one comparison shorter than the best known;
+  exhaustive search found it every time.
+
+That last item is the best evidence so far: W made 50 falsifiable
+predictions and all came true. It is still exhaustive only to n = 8.
+
+If you want to look at one thing: the hard half of the relaxation
+step. With item 2 it would show D(sparse paving) ≤ D(uniform), and its
+proof would have to be the tree restructuring that general W needs.
+The asymptotic test I cannot run is the n = 12 sum-type candidate.
