@@ -454,3 +454,4 @@ import LinearMatroid.ContactTree
 import LinearMatroid.TwinCuts
 import LinearMatroid.OnlineMerge
 import LinearMatroid.PriceRoutes
+import LinearMatroid.RouteBarrier

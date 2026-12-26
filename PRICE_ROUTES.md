@@ -204,3 +204,6 @@ from the two multiplicity vectors, fixed points, path monotonicity,
 the chain direction certificate, the interval implication, abstract
 path confinement and the power-of-two identity in the jump count.
 The coding applications and menu lower bound are written proofs.
+
+[Repeated completion](ROUTE_BARRIER.md) now handles successive
+rounds on the enlarged graph for a left-to-right loser order.

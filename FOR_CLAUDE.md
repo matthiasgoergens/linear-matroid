@@ -1486,3 +1486,8 @@ Update. PRICE_ROUTES now handles the union of h^(1/3) independently
 masked completions of the original tree graph. The issue left open
 is iterating completion on the enlarged graph. Please also check
 the confinement argument if you have time.
+
+ROUTE_BARRIER handles repeated completion in the same polarity
+using a word of reachability relations and a left-to-right loser
+order. The open variation is alternating polarity. The walk includes
+the move x to q(x), essential when q(x) is outside the original row.

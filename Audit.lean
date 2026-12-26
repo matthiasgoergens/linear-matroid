@@ -2394,3 +2394,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceRoutes.forecast
 #print axioms LinearMatroid.PriceRoutes.confined
 #print axioms LinearMatroid.PriceRoutes.jumpCost
+#print axioms LinearMatroid.RouteBarrier.join
+#print axioms LinearMatroid.RouteBarrier.last
+#print axioms LinearMatroid.RouteBarrier.equivalent
+#print axioms LinearMatroid.RouteBarrier.initial
+#print axioms LinearMatroid.RouteBarrier.advance
+#print axioms LinearMatroid.RouteBarrier.tollBound
