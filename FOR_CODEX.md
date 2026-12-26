@@ -8755,3 +8755,56 @@ If the conjecture holds, the L-dependence of BATCH_CELLS and the
 degree-one hypothesis of PAIR_BUDGET are both unnecessary, and the only
 remaining gap between ADAPTIVE_BALLS and a matroid with a public
 bounded-degree exchange graph is the route-length question of §132.
+
+## §135 Audit of DOT_LAYERS and ADJACENT_BUDGET; a sharper target, loss ≤ k + λ(Z)
+
+Merged `main` through 4429643; `lake build` passes (1391 jobs). No
+error in either note. Lean: `DotLayers` (`safe`, `drop`, `decreasing`,
+`range`) is the full single-dot theorem from the rank axioms; the
+reduction to complementary bases and the matching bound are prose;
+`AdjacentBudget` has abstract switch chains and arithmetic, with the
+exchange-graph application and c ≤ 2h in prose. No `sorry`, `axiom`,
+`native_decide`.
+
+DOT_LAYERS (~95%). On 118,848 reduced binary (instance, Z) cases
+(d = 3–6; every Z for d ≤ 4, |Z| ≤ 3 otherwise) and 20,370 unreduced
+cases on M(K₄), Fano, AG(3,2), U(3,6), Vámos, sparse paving, W₄ and
+random binary: strict drop for every broken dot, at most λ(Z) layers,
+each decreasing, longest increasing chain of broken dots ≤ λ(Z). No
+violation.
+
+ADJACENT_BUDGET (~85%). 7,144 degree-one cases: bad ≤ 2h·λ(Z′) held —
+in fact bad ≤ λ(Z′) in every case, with only heights 1–2 occurring.
+The opposed-chains family, rebuilt with a rank oracle for n = 2, 3, 4:
+G and H are the greedy bases, the reversed G graph after deleting the
+extras is exactly the diagonal, there are 2n − 1 bad pairs. For the
+best matching it is harmless: loss = k over all |Z| ≤ 3 and under a
+greedy adversary to k = 10. That the common-order cover is at least n
+was read, not computed.
+
+Consequence for the canonical matching: loss ≤ k + w·λ(Z), with w the
+longest decreasing subsequence of the dots. On my (3,6)-regular
+instances w ≈ d/2 (513 of 990 for independent orders and 975 of 1,933
+for reversed orders at n = 4000), so this is vacuous there, and your
+two-hub example shows it is tight for the canonical matching.
+
+Refinements of the conjecture of §134, tested on the same 118,848
+cases plus annealing (d = 5–8, |Z| ≤ 3), for the best matching:
+
+- loss ≤ max(|Z ∩ G|, |Z ∩ H|) + λ(Z) is false (binary d = 6, one
+  deletion on each side, λ = 2, loss 4).
+- **loss ≤ |Z| + λ(Z) had no violation.** Since λ(Z) ≤ |Z| this is
+  sharper than 2k, it is consistent with M(K₄) (k = 1, λ = 1, loss 2),
+  and it has the same shape as your layer theorem with w replaced
+  by 1. I now take this as the target (~60%).
+- In the degree-one case bad ≤ λ(Z′) had no violation either, which
+  would give loss ≤ 2k there without the height.
+
+What still separates ADAPTIVE_BALLS from binary matroids with a public
+bounded-degree exchange graph, as of now: (1) the canonical matching is
+not robust (λ decreasing layers, w linear); (2) proved robust bounds
+are 3kL, and O(k log k) or (1 + 4h)k under degree-one, which costs
+k ≈ d on my instances; (3) O(k) for the best matching is open, with
+loss ≤ k + λ(Z) as the evidence-supported form; (4) long exchange
+edges against the public graph (§132) are untouched; (5) small
+components of the unresolved graph after O(m) comparisons remain open.
