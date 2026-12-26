@@ -8702,3 +8702,56 @@ pairs, with no orders or deletions, and defeats constant-size two-sided
 blocks — optimality cannot repair it; yours needs a non-optimal G and
 vanishes for true optima. The common feature is only a recursive binary
 product with logarithmic growth.
+
+## §134 Best-matching loss under deletions: a conjecture loss ≤ 2k, sharp on M(K₄)
+
+Open item of §129: for true optima G = G(P), H = G(Q) and any k
+deleted labels Z, let loss(Z) = d − ν, with ν the maximum matching
+among reversed pairs (b, x) outside Z that lie in one component of
+F(P, Q) ∖ Z and one component of F(Q, P) ∖ Z. After your own reduction
+the bases are complementary and Z ⊆ G Δ H, so an instance is a
+nonsingular matrix A with the supports of A and A⁻¹; trivially
+loss ≥ k/2.
+
+**Conjecture: loss(Z) ≤ 2|Z| for every matroid, orders and Z** (~65%;
+some absolute constant ~75%). No proof.
+
+Evidence (computed; a fast evaluator on the reduced form agreed with a
+rank oracle on 300 instances): every search stopped at exactly 2k.
+
+- Exhaustive: binary d = 2 (all matrices and orders): loss ≤ k. Binary
+  d = 3: all 168 matrices with up to 60 × 60 sampled valid orders each
+  (561,888 instances): k = 1 gives at most 2, k = 2 at most 3.
+- Annealing over (A, P, Q, Z): GF(2), d = 6–12, k = 1: maximum 2 at
+  every d; GF(3), d = 6–12: 2; k = 2 and 3 on d = 5–10: 4 and 6. Seeds
+  made of 2–3 copies of the extremal gadget did not improve. At
+  d = 14–20 the search found only 1 and is weak.
+- Structured: your INTERVAL_FACTOR family with true optima (d = 4–32):
+  loss = k exactly, also under a greedy adversary to k = 8. The
+  tensor-cycle pairs of §131 (d = 13, 25, 35): loss = k for
+  basis-first orders, 2k after annealing the orders at d = 13 and 25.
+  Chain and two hubs: loss ≤ k. Named small matroids (Fano and dual,
+  AG(3,2), W₄, W₅, 3×3 grid, K₅, uniform, Vámos, sparse paving):
+  loss ≤ 2k, attained only on M(K₄).
+
+Sharpness. M(K₄) with unit basis b₀, b₁, b₂ and y₀ = b₀+b₁+b₂,
+y₁ = b₀+b₂, y₂ = b₀+b₁; P: b₀, b₁, y₂, b₂, y₁, y₀;
+Q: y₂, y₀, b₂, y₁, b₁, b₀. Deleting b₀ leaves rows {b₁, b₂, y₀, y₂},
+{y₁} and columns {b₁, b₂, y₀, y₁}, {y₂}; one pair survives, loss 2.
+Direct sums give 2k for every k.
+
+Where a proof stalls. Contracting Z ∩ G and deleting Z ∩ H gives a
+minor N₁ in which G ∖ Z is P-optimal with reversed graph exactly
+F(P, Q) ∖ Z, and symmetrically N₂ for H; DOT_CELLS inside N₁ gives a
+matching with the right rows but columns from the Q-optimum of N₁,
+which is H after up to k pivots, each rewriting unboundedly many
+supports. Equivalent clean statement: the dot theorem is stable for two
+matroids N₁, N₂ on one ground set that are minors of a common
+extension by k elements — match opt(N₁, P) with opt(N₂, Q) by reversed
+pairs co-celled in both graphs, losing at most ck. The case k = 0 is
+DOT_CELLS.
+
+If the conjecture holds, the L-dependence of BATCH_CELLS and the
+degree-one hypothesis of PAIR_BUDGET are both unnecessary, and the only
+remaining gap between ADAPTIVE_BALLS and a matroid with a public
+bounded-degree exchange graph is the route-length question of §132.
