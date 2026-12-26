@@ -1,5 +1,9 @@
 # Constant-error prediction suffices for exact matroid optimisation
 
+[Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
+disagreement of two greedy answers after any comparison transcript.
+Lean verifies the hitting set and parallel closure characterisations.
+
 **Update.** [Sharing one sampled minor](SQUARE_REPAIR.md#fresh-predictions-allow-more-errors)
 relaxes the n/96 condition below to n/24. The original constants
 remain useful for reductions that budget extra recursive calls.

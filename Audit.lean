@@ -2743,3 +2743,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LateSupport.charge
 #print axioms LinearMatroid.LateSupport.test
 #print axioms LinearMatroid.LateSupport.density
+#print axioms LinearMatroid.JointSeeds.exactTest
+#print axioms LinearMatroid.JointSeeds.parallel
+#print axioms LinearMatroid.JointSeeds.budget

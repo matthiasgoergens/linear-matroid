@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
+disagreement of two greedy answers after any comparison transcript.
+Lean verifies the hitting set and parallel closure characterisations.
+
 [Making the last competitor lose](LATE_SUPPORT.md) bounds every masked
 test on arbitrary exchange graphs. When one reversed graph is a
 matching, bounded average late competition gives linear matching loss.
