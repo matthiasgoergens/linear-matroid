@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Balanced uncertainty](PAIR_OVERLAP.md) separates the two parameters
+on general transcripts. Any two answers share at least n/12 labels,
+yet four possible answers give every label a win exactly twice.
+
 [Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
 when no contraction works in either direction. For ordered buckets
 the best margin equals the minimum overlap of two possible optima.

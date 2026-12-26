@@ -2563,3 +2563,11 @@ open LinearMatroid
 #print axioms LinearMatroid.IdealCore.bucket
 #print axioms LinearMatroid.IdealCore.Eight.obstruction
 #print axioms LinearMatroid.IdealCore.Eight.firstThree
+#print axioms LinearMatroid.PairOverlap.increase
+#print axioms LinearMatroid.PairOverlap.protect
+#print axioms LinearMatroid.PairOverlap.normalize
+#print axioms LinearMatroid.PairOverlap.half
+#print axioms LinearMatroid.PairOverlap.Six.noSplit
+#print axioms LinearMatroid.PairOverlap.Six.examples
+#print axioms LinearMatroid.PairOverlap.Six.fair
+#print axioms LinearMatroid.PairOverlap.overlap

@@ -1,5 +1,9 @@
 # A majority of winners from another matroid
 
+[Balanced uncertainty](PAIR_OVERLAP.md) separates the two parameters
+on general transcripts. Any two answers share at least n/12 labels,
+yet four possible answers give every label a win exactly twice.
+
 A comparison transcript can support a useful recursive call even
 when **no contraction** achieves a positive [majority](MAJORITY_CORE.md).
 The call may solve a different matroid on some labels. We can test

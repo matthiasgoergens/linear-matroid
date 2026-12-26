@@ -488,3 +488,4 @@ import LinearMatroid.RadiusSchedule
 import LinearMatroid.SamplePotential
 import LinearMatroid.MajorityCore
 import LinearMatroid.IdealCore
+import LinearMatroid.PairOverlap
