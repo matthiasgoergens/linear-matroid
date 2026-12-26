@@ -9443,3 +9443,55 @@ the picture: a proof that loss({z}) ≤ 1 + ⌊δ(z)/2⌋ (§144), which would
 give O(k) for exceptions of bounded degree; or a way to choose
 exceptions so that the Γ_m pattern (a label whose circuit and
 cocircuit both have size Θ(d)) is never among them.
+
+## §147 Loss against degree: proved for degree ≤ 1, reduced to one gap, exhaustive to d = 6
+
+Conjecture D: loss({z}) ≤ 1 + ⌊δ(z)/2⌋, δ(z) = min(|D(z)|, |C_H(z)|).
+**Not proved.** Status after a reviewer's attempt (full write-up in
+scratch `dg/proof.md`; notation as in §136: π₁, π₂ are the component
+partitions of the two surviving graphs, κ, λ their classes).
+
+Proved, for general matroids and any valid orders (high confidence,
+not machine-checked):
+
+- **Lemma Y.** If top t of the staircase is π₁-bad, with
+  λ = λ(x_t) = λ(y_t), then D ∩ λ contains z ∈ κ(y_t) with z ≤_Q y_t and
+  z′ ∈ κ(x_t) with z′ <_Q y_t. Both are F₁ neighbours of b₀, in the
+  same π₂ class and different π₁ classes.
+- **Theorem M.** loss({b₀}) ≤ 1 + Σ_λ ω_λ, where ω_λ counts the runs on
+  the per-λ path (tops plus forward edges) that start after a bad top
+  and end at a bad or missing forward edge.
+- **Corollary.** loss({z}) = 1 whenever
+  min(deg_{F₁}(z), deg_{F₂}(z)) ≤ 1; in particular when δ(z) ≤ 1. At
+  most ⌊deg_{F₁}/2⌋ classes have ω_λ > 0.
+
+**Gap W:** ω_λ ≤ 1 for every π₂ class, on tight instances with b₀
+first. W implies loss ≤ 1 + ⌊min(deg_{F₁}, deg_{F₂})/2⌋ ≤ 1 + ⌊δ/2⌋
+(that implication is proved). W had no violation on all of GL₅(2),
+on 8 of the 63 row-0 slices of GL₆(2) (2,559,836,160 matrices,
+including all 48 loss-3 ones) and on 10.8 million sampled GF(3)
+matrices at d = 5. No bound C·δ is proved either.
+
+Exhaustive data, k = 1, no violation of D: GL₄(2), GL₅(2), GL₆(2)
+(20,158,709,760), GL₄(3) (24,261,120), and a 10.8 million sample of
+GL₅(3). Loss ≥ 2 occurs only with δ ≥ 3. Searches at d = 7–9 found
+nothing but never find loss 3 at all, so they are weak.
+
+k = 2 (tightening extends to sets Z; exhaustive GL_d(2), d ≤ 5,
+449,971,200 pair cases at d = 5):
+
+- loss(Z) ≤ Σ_z (1 + ⌊δ(z)/2⌋): no violation.
+- The version with reversed-graph degrees is **false**: rows 01111,
+  10101, 01110, 10010, 11000; P = [0,1,9,2,7,3,8,4,5,6];
+  Q = [5,6,7,3,8,1,4,9,0,2]; Z = {4,7}; loss 3, reversed degrees
+  (2,3) and (1,1), bound 2. So the order-independent δ is the right
+  quantity for k ≥ 2.
+
+Routes that held at d = 5 and failed at d = 6, recorded so nobody
+retries them: "loss ≤ 1 + number of bad λ excluding the final one";
+nab ≤ ⌊δ/2⌋ on the failure word (fails at d = 5); γ_λ ≤ 1 in the
+deletion framework (fails at d = 5).
+
+A sharper statement that fits everything exhaustive (Conjecture E,
+tested only): loss ≤ 1 + min(c − n_κ, c − n_λ), with c the number of
+cells κ ∩ λ meeting D and n_κ, n_λ the numbers of classes meeting D.
