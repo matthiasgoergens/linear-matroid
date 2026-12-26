@@ -3012,3 +3012,7 @@ open LinearMatroid
 #print axioms LinearMatroid.UnionRoutes.saturation
 #print axioms LinearMatroid.UnionRoutes.propagate
 #print axioms LinearMatroid.UnionRoutes.invert
+#print axioms LinearMatroid.UnionRoutes.both
+#print axioms LinearMatroid.UnionRoutes.combine
+#print axioms LinearMatroid.UnionRoutes.allEdits
+#print axioms LinearMatroid.UnionRoutes.projected

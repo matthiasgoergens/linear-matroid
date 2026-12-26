@@ -92,6 +92,35 @@ use a partition matroid and charge O(h) for maximum absolute rank
 error h, by [rank colours](RANK_COLOURS.md). The partition may be
 different at every operand.
 
+### The same argument inside a network
+
+One may start with **any** presentation of a matroid rank by a
+submodular minimum. Suppose the input labels x appear only in the
+penalties [x present, z_x absent], one per label. Allow arbitrary
+sharing of the hidden bits. Besides the operand ranks, allow O(n)
+integer submodular tables of bounded arity and marginal range at
+most one. Subtract the projection's value at the empty input.
+
+The conclusion of §1 is unchanged. Indeed each substituted and
+projected cost remains an integer submodular function, and each
+visible marginal lies between zero and one by testing the same
+hidden choices at two inputs differing by a single label. After
+normalisation this gives a matroid rank. Variation contracts under
+projection and the extra tables add O(n) ports. This permits
+interactions among the hidden variables beyond a matroid union.
+
+The [Lean theorem `UnionRoutes.projected`](LinearMatroid/UnionRoutes.lean)
+handles all uniform substitutions together. For a term evaluated on
+a hidden subset X its local error is
+
+    min(|X| − rank(X), quota − rank(X)).
+
+The two arguments increase and decrease respectively. The theorem
+bounds both directed variations of the projected difference by the
+sum of local errors, assuming the rank growth inequalities, the two
+joint submodularity hypotheses and attained minima. It does not
+require distinct or disjoint supports.
+
 ## 2. Symmetric exchanges in place of approximation
 
 On each operand of support size s consider any two bases I,J.

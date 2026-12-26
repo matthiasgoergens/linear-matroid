@@ -66,3 +66,77 @@ theorem invert {p q P Q : α → Nat} {x y : α}
   omega
 
 end LinearMatroid.UnionRoutes
+
+namespace LinearMatroid.UnionRoutes
+open SplitWidth ProjectedVariation
+variable {α β : Type}
+
+/-- A local substitution on a hidden mask. Size counts the active
+members of this operand's support. -/
+structure Edit (β : Type) where
+  size : Mask β → Int
+  rank : Mask β → Int
+  quota : Int
+  error : Nat
+  above : ∀ X, rank X ≤ min (size X) quota
+  mono : ∀ X Y, le X Y → rank X ≤ rank Y
+  growth : ∀ X Y, le X Y → rank Y - rank X ≤ size Y - size X
+  near : ∀ X, min (size X) quota - rank X ≤ error
+
+def gap (e : Edit β) (Y : Mask β) := min (e.size Y) e.quota - e.rank Y
+
+theorem both (e : Edit β) :
+    Cap (gap e) e.error ∧ Cap (fun X => -gap e X) e.error := by
+  have eq : gap e = fun X => min (e.size X - e.rank X) (e.quota - e.rank X) := by
+    funext X
+    unfold gap
+    omega
+  rw [eq]
+  apply peak
+  · intro X; have := e.above X; omega
+  · intro X Y h; have := e.growth X Y h; omega
+  · intro X Y h; have := e.mono X Y h; omega
+  · intro X; have := e.near X; omega
+
+def amount (es : List (Edit β)) (Y : Mask β) := (es.map fun e => gap e Y).sum
+def bill (es : List (Edit β)) := (es.map Edit.error).sum
+
+theorem combine {f g : Mask β → Int} {k m : Nat} (a : Cap f k) (b : Cap g m) :
+    Cap (fun X => f X + g X) (k+m) := by
+  obtain ⟨p,h⟩ := complete a
+  obtain ⟨q,j⟩ := complete b
+  apply sound (p := fun X => p X + q X)
+  constructor
+  · intro X; have := h.bounds X; have := j.bounds X; omega
+  · intro X Y l; have := h.up X Y l; have := j.up X Y l; omega
+  · intro X Y l; have := h.rest X Y l; have := j.rest X Y l; omega
+
+theorem allEdits (es : List (Edit β)) :
+    Cap (amount es) (bill es) ∧ Cap (fun X => -amount es X) (bill es) := by
+  induction es with
+  | nil =>
+    have z : Cap (fun _ : Mask β => 0) 0 := by
+      apply sound (p := fun _ => 0)
+      constructor <;> simp
+    exact ⟨z,by simpa [amount,bill] using z⟩
+  | cons e es ih =>
+    constructor
+    · exact combine (both e).1 ih.1
+    · simpa only [amount,bill,List.map_cons,List.sum_cons,Int.neg_add] using
+        combine (both e).2 ih.2
+
+/-- Uniformising arbitrarily many overlapping terms in a joint
+submodular minimum, with no assumption on intermediate minima. -/
+theorem projected (es : List (Edit β)) (finiteMin : ∀ c : Mask β → Int, ∃ m, Opt c m)
+    (f g : Mask α → Mask β → Int) (F G : Mask α → Int)
+    (edits : ∀ X Y, g X Y - f X Y = amount es Y)
+    (sf : Joint f) (sg : Joint g)
+    (lo : ∀ X, Opt (f X) (F X)) (hi : ∀ X, Opt (g X) (G X)) :
+    Cap (fun X => G X - F X) (bill es) ∧ Cap (fun X => F X - G X) (bill es) := by
+  have h := allEdits es
+  exact ⟨contract _ _ h.1 (fun _ y => y) (fun _ _ _ _ _ l => l)
+      finiteMin f g F G edits sf sg lo hi,
+    contract _ _ h.2 (fun _ y => y) (fun _ _ _ _ _ l => l)
+      finiteMin g f G F (by intro X Y; have := edits X Y; omega) sg sf hi lo⟩
+
+end LinearMatroid.UnionRoutes
