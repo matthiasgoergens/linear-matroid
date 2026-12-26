@@ -69,4 +69,37 @@ theorem pressure (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
   rw [Nat.mul_sub]
   omega
 
+/-- Couple a sampled witness X to its retained subset Y. Earlier
+context grows from B to C when the cheap end of a slice is trimmed. -/
+theorem trimRank (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (B C X Y : Mask α) (bc : Sub B C) (yx : Sub Y X) :
+    inc M C Y ≤ inc M B X := by
+  have h := falling M xs full bc Y
+  have e := HalfGraph.mono M xs full (X := join B Y) (Y := join B X)
+    (fun i p => p.imp_right (yx i))
+  unfold inc at *
+  omega
+
+/-- The loss is at most the number of trimmed labels even when the
+new score must be clipped at zero. A list represents equally likely
+old masks, with multiplicities for the coupled trimmed masks. -/
+theorem trimScore {β : Type} (masks : List β) (old new : β → Nat)
+    (h : ∀ z, new z ≤ old z) (x y lost : Nat) (sizes : x ≤ y+lost) :
+    masks.length*x - 4*(masks.map old).sum ≤
+      (masks.length*y - 4*(masks.map new).sum) + masks.length*lost := by
+  have le : (masks.map new).sum ≤ (masks.map old).sum := by
+    induction masks with
+    | nil => simp
+    | cons z l ih =>
+      simp only [List.map_cons,List.sum_cons]
+      exact Nat.add_le_add (h z) ih
+  have e := Nat.mul_le_mul_left masks.length sizes
+  rw [Nat.mul_add] at e
+  omega
+
+/-- An interval's expected benefit after paying for the sample. -/
+theorem net (total kept paid fixed : Nat)
+    (half : 2*paid = total) (filter : fixed + 2*kept = total) :
+    2*fixed + 4*kept = total + 2*paid := by omega
+
 end LinearMatroid.CriticalCut

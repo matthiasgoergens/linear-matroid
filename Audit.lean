@@ -2925,3 +2925,6 @@ open LinearMatroid
 #print axioms LinearMatroid.CriticalCut.neighbourhood
 #print axioms LinearMatroid.CriticalCut.cut
 #print axioms LinearMatroid.CriticalCut.pressure
+#print axioms LinearMatroid.CriticalCut.trimRank
+#print axioms LinearMatroid.CriticalCut.trimScore
+#print axioms LinearMatroid.CriticalCut.net
