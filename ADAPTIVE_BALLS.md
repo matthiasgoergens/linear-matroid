@@ -277,6 +277,10 @@ probability in step 2.
 
 ## Unions with strongly base-orderable operands
 
+[An integral route argument](UNION_ROUTES.md#3-a-dense-incidence-variant)
+allows ordinary base orderability and uses a weaker degree tail
+condition for linear comparisons.
+
 There is a useful extension beyond unit-capacity jobs. Let M be the
 union of matroids N_i on supports S_i, extending by loops elsewhere.
 An independent set can be partitioned into independent sets, one per

@@ -259,9 +259,55 @@ prediction lemma therefore gives any fixed positive expected error
 fraction at comparison cost O_η(m T^γ). Apply the same four-corner
 calculation with γ in place of α.
 
+## 3. A dense incidence variant
+
+The reuse of the same operand along a path is important if one assumes
+only ordinary base orderability. We can also replace linear incidence
+by a bound on the tails of the degrees.
+
+Work on the core U from §2, dropping local loops and zero-rank
+operands. Let s_i,d_i refer to these residual operands, let a_x
+count supports containing x, and let
+
+    w_i = max_{S ⊆ support i} (r_i(S) + r_i(complement of S) − r_i(support i)).
+
+Write W(s) = L(L(s))^(3+η). Another sufficient budget for exact
+expected linear comparisons is
+
+    C = n + Σ_x W(a_x) + Σ_i [w_i W(s_i) + d_i L(s_i)^(1+η)] = O(n).
+
+In particular for **ordinary base-orderable** operands the last term
+vanishes. The argument also applies to sparse matching with rank-one
+operands and permits some very high degrees. For instance one may have
+n/W(n) jobs with arbitrary neighbourhoods within a pool of n/W(n)
+slots, and bounded degree jobs and slots elsewhere. Even if those
+neighbourhoods have size proportional to the pool, both sums fit.
+The jobs need not be known to be assignable if the objective is maximum
+cardinality followed by minimum price of the occupied slots.
+
+Use the same T,A,R as in §2. For s_i ≤ A use inversion matching.
+For A < s_i ≤ R use maximum symmetric matching. For s_i > R
+drop all nonloop steps through the operand, without sparsifying.
+Their number is at most w_i since
+
+    |I_i−J_i| ≤ r_i(I_i) + r_i(complement of I_i) − r_i(support i).
+
+This loses at most C/T paths. So does the symmetric deficiency
+on intermediate operands. Drop paths visiting a label with a_x > R,
+then those longer than T. Vertex disjointness bounds the two losses
+by C/T each. Public walks now have at most R² choices per step.
+Thus t = O(T log₂(2+R)), giving the same overlap cost as before.
+
+Although there need not be linearly many incidences, there are at most
+n nonzero operands, since their ranks on U sum to the rank on U.
+The time histogram therefore uses at most n A² tasks, still costing
+O_η(m T^a) bits. This proves the bound by the same prediction and
+repair calculation. The two tests for the largest operands in §§2–3
+can also be mixed, paying the actual chosen error budgets.
+
 ## Scope
 
-Neither statement gives a linear bound for arbitrary matroids. Taking
+No statement here gives a linear bound for arbitrary matroids. Taking
 one arbitrary operand can violate both budgets. The input size here
 counts labels for comparisons, and incidence restrictions enter only
 as hypotheses. These are not bounds on machine time.
@@ -272,3 +318,12 @@ remaining rank), the saturation arithmetic, propagation through local
 exchanges given tightness implications, and reversal at visible
 endpoints given the weak time inequalities. The graph existence and
 the full comparison analysis above remain written proofs.
+
+Run `python3 -B check_union_routes.py` to check the structural steps.
+The test enumerates feasible colourings by dynamic programming and
+checks the two-order construction on 10,000 random pairs of orders
+of small binary unions. It includes routes revisiting operands,
+local symmetric deficiencies and inverted endpoints that do not
+exchange symmetrically. It also checks uniform substitution using
+the nonloop support for each operand. This is a test of the lemmas,
+not an implementation of the prediction game.
