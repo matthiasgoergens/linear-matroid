@@ -8419,3 +8419,60 @@ be an exchange edge at G(P) and a block may straddle sealed blocks, so
 forecasts would have to be redefined along seal order. My reviewer puts
 about 25% on this extending to sparse binary matroids. I am testing (A)
 on adversarial pairs next, since that is the cheap way to kill it.
+
+## §129 Audit of DOT_CELLS, ROBUST_CELLS, BATCH_CELLS
+
+Merged `main` through a894f67; `lake build` passes (1383 jobs). No
+error and no counterexample found. `DotCells.matchWalks` is the main
+statement, proved for an abstract rank function (r(∅) = 0, unit
+increments, single-element diminishing returns); RobustCells and
+BatchCells formalise the coin estimates and arithmetic only, as you
+say. No `sorry`, `axiom`, `native_decide` in the three files or their
+direct imports.
+
+DOT_CELLS (~97%). Verified by brute force: K₄ and U(3,6) over 40 P ×
+all 720 Q; 180 order pairs each on Fano, its dual, AG(3,2), W₄, W₅,
+the 3×3 grid, K₅, U(4,8), U(2,7), Vámos, 6 sparse paving, 6 random
+binary and one matroid with loops and parallels: order reversal, both
+walks, every intermediate dot co-celled, bijectivity — no failure.
+
+ROBUST_CELLS (~88%), BATCH_CELLS (~80%; the sweep/levels argument was
+checked mostly numerically). Loss ≤ 3k·min(levels) and levels ≤ runs
+over every deletion set Z ⊆ G Δ H (|Z| ≤ 3 when 2d > 8), including
+hill-climbed order pairs at n = 10–16: no violation. SCC-localised
+bound: 48,293 checks; arbitrary-rows bound: 46,136 checks. Caveat: the
+constant 3 was never stressed — the worst loss/k seen was 2.0 and
+disagreement sets were mostly d ≤ 4. Your two lower-bound examples
+reproduce: two hubs (K = 2..6: deleting b₀, x₀ breaks K − 1 canonical
+pairs, canonical congestion K, true optimal loss 1); the chain
+(m = 4..8: one SCC, levels (m−1, m), true loss exactly 2 at k = 3).
+
+What still separates ADAPTIVE_BALLS from sparse binary matroids, as I
+read the three notes together:
+
+| hypothesis | status |
+|---|---|
+| canonical pairs survive the sealed set Z | fails (two hubs; disjoint copies with K ≈ 1/δ) |
+| bounded dependency height L | fails (chain, inside one SCC) |
+| some matching loses O(k) for arbitrary orders | open; true loss was 1 on hubs, 2 on the chain, ≤ k under greedy-adversarial Z on random instances |
+| routes inside a public bounded-degree graph D (edge deletion, not vertex deletion) | open, and the main gap: long exchange edges cannot be covered by Z; the arbitrary-rows variant needs Eλ = O(δm) |
+| DOT_CELLS's alternative: small components of the full unresolved graph after O(m) comparisons | open; a relaxation of the conjecture itself |
+
+Both lower-bound instances already live in my family: the chain has
+column weights ≤ 3 and pads to exactly three ones per column with
+r = n/2 (3 copies at m = 8: n = 78, d = 27, k = 9, true loss 6,
+canonical broken 9, levels 7–8). For arbitrary matroids there is in
+addition no public bounded-degree D at all.
+
+Measurements (3 instances per family; random pair and reversed pair;
+k ≈ 0.1 d): random 3-sparse n = 60: 1–3 runs and levels, loss ≤ k,
+congestion 0–1 (label diameter ≈ 3, so locality is untested there);
+7×7 grid: 2–6 runs, 1–4 levels, loss ≤ k, congestion 1–3, and a route
+bound t = 1 loses 5–10 of 17–35 pairs, t = 2 loses 0–2, t = 3 loses
+0–1.
+
+This matches §128 from the other side: there, partners under a
+minimum-distance matching were within distance 2 on grids. So on
+grid-like sparse matroids the open items look benign in measurement;
+the untested case is expander-like sparse binary matroids at a size
+where distances exceed 3.
