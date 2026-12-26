@@ -2793,3 +2793,10 @@ open LinearMatroid
 #print axioms LinearMatroid.SixProxies.single
 #print axioms LinearMatroid.SixProxies.line
 #print axioms LinearMatroid.AdaptiveBalls.budget
+#print axioms LinearMatroid.DotCells.matchWalks
+#print axioms LinearMatroid.RobustCells.quarter
+#print axioms LinearMatroid.RobustCells.deficiency
+#print axioms LinearMatroid.BatchCells.bound
+#print axioms LinearMatroid.BatchCells.hall
+#print axioms LinearMatroid.BatchCells.tight
+#print axioms LinearMatroid.BatchCells.closed

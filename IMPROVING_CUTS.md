@@ -1,5 +1,10 @@
 # Splitting at a reference basis using only improving exchanges
 
+[Robust disagreement matching](ROBUST_CELLS.md) tolerates k deleted
+vertices at a cost of at most 3k pairs when one order puts its basis
+first. A shared random cut also handles arbitrary low-connectivity
+partitions. Lean checks the sampling argument.
+
 [Sharing a cover across a tree](SWITCH_COVER.md) charges repeated
 violations once per constant-sign run. A single ordinary cover
 suffices for an arbitrary sequence of feasible unordered swaps

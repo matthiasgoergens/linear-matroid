@@ -5,6 +5,21 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Promoting batches](BATCH_CELLS.md) gives a robust matching for
+two arbitrary orders with loss at most 3kL after k deletions.
+L is a dependency height bounded by the number of winner runs on
+the disagreement set. Lean checks the coin argument.
+
+[Robust disagreement matching](ROBUST_CELLS.md) tolerates k deleted
+vertices at a cost of at most 3k pairs when one order puts its basis
+first. A shared random cut also handles arbitrary low-connectivity
+partitions. Lean checks the sampling argument.
+
+[One matching inside two exchange partitions](DOT_CELLS.md) works
+for **every matroid**. Each disagreement pair is connected by reversed
+exchanges at both bases. The paths can differ. Lean proves this from
+the rank axioms.
+
 [Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
 expected **linear comparisons** for sparse transversal presentations,
 sparse directed linkage networks and [sparse unions of bounded-size
