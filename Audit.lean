@@ -2366,3 +2366,6 @@ open LinearMatroid
 #print axioms LinearMatroid.MutualBracket.certify
 #print axioms LinearMatroid.MutualBracket.sweep
 #print axioms LinearMatroid.SweepReplay.switches
+#print axioms LinearMatroid.ProxyBudget.guesses
+#print axioms LinearMatroid.ProxyBudget.shrink
+#print axioms LinearMatroid.ProxyBudget.capacity

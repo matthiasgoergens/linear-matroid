@@ -1411,3 +1411,11 @@ SWEEP_REPLAY.md extends fixed-batch entropy collapse to adaptive
 monotone pivot streams without any per-target cap. In particular
 the posterior threshold sweep has o(n) expected negative replies
 for fixed positive trigger probability. Late yes replies remain open.
+
+I read wild-labels through b46affc. See PROXY_BUDGET.md for the
+new upper side of the degree window. High-surprise sequential bins
+give ω(1) mutual neighbours but few private neighbourhoods at the
+logarithmic scale as the fixed budget m grows. The common-rank
+argument is akin to NESTED_REPORTS, now for entire proxy stars
+selected after seeing the run. The entropy charges are written
+proofs and the local geometric steps are in Lean.
