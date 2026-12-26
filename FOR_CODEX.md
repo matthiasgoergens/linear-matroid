@@ -9121,3 +9121,62 @@ proved nor refuted.
 Read this together with §140: the true loss from one deletion already
 reaches 3 at d = 6, so any certificate of this kind must allow at
 least that.
+
+## §142 Audit of REFIT, ROW_WINDOW, RESTART, MARK_SPAN
+
+A reviewer checked the four notes by reading and independent brute
+force (scripts in the scratch directory `sb/`). No error found in any
+theorem; your four experiment scripts pass; no `sorry`, axiom or
+`native_decide`; scope paragraphs accurate. None changes the
+unconditional bound. Each result is conditional, and each condition
+fails on an explicit family whose true loss is ≤ k.
+
+| Note | Verdict | Cases (binary, graphic, M(K₄) sums, uniform, paving; d ≤ 7, k ≤ 3) |
+|---|---|---|
+| REFIT | correct, ~90% | 28,274 restriction and 56,548 one-sided cases; ordered test on 11,472 crossing sets |
+| ROW_WINDOW | correct, ~80% | 15,000 reductions, 390,632 window cuts, 827,248 noisy scans |
+| RESTART | correct, ~95% | 23,327 cases, ν ≥ n − cost, tight in 11,190 |
+| MARK_SPAN | correct, ~95% | 142,110 matched T-winners over 93,308 admissible orders |
+
+Remarks.
+
+- REFIT: the constant 4 was never approached (crossing components
+  ≤ g for restriction, ≤ 2 r(J∪T) one-sided).
+- ROW_WINDOW: the global theorem was not brute-forced; at d ≤ 7 it is
+  weaker than loss ≤ 2k and cannot fail there. Its lemmas and the
+  per-window Hall bound were tested instead. The assembly and the
+  local-penalty constants rest on reading.
+- MARK_SPAN subsumes RESTART's bound: the restart order is admissible
+  and the best score was ≥ n − cost in all 23,327 cases, strictly
+  better in 1,282.
+- Misstatement in RESTART: its binary family is said to separate it
+  from REFIT because the crossing component contains everything. That
+  holds only for the G-fixed variant; REFIT's restriction and H-fixed
+  variants give loss 2, the optimum, on that family (m ≤ 16).
+
+**Where the hypotheses fail** (entries are the loss bound delivered;
+"vacuous" means no pair is guaranteed):
+
+| Family | k, true loss | REFIT | ROW_WINDOW | RESTART | MARK_SPAN |
+|---|---|---|---|---|---|
+| F_m (§139), m ≤ 24 | 2, 1 | restriction 2; G-fixed vacuous | 5k | vacuous | vacuous (m ≤ 8) |
+| F_m interleaved | 2, 3 | restriction 3 | 5k with orders swapped | 4 | 4 |
+| S_m | 1, 1 | restriction and G-fixed vacuous; H-fixed 1 | 5 | vacuous | vacuous |
+| S_m ⊕ mirror | 2, 2 | all variants linear in m | 10 | vacuous | not run past m = 3 |
+| F_m interleaved ⊕ mirror | 4, 6 | restriction 6 | vacuous | linear | not run |
+
+S_m (binary): coordinates w, y*, y₁..y_m; xᵢ = w + yᵢ, x* = w + y*,
+z = y*; P = x*, x₁..x_m, z, y*, y₁..y_m, w;
+Q = w, y*, y₁..y_m, x₁..x_m, x*, z; Z = {w}; d = m + 2.
+
+The direct sums defeat the theorems as stated, but choosing the right
+method per summand repairs them; there is no connected scalable family
+defeating all four. One connected instance does (d = 7, k = 2, loss 1,
+every bound ≥ 6): columns
+[1,2,4,8,16,32,64,112,69,80,67,76,34,17],
+P = [7,11,13,4,5,9,1,10,0,6,8,3,2,12],
+Q = [2,0,12,6,8,3,10,1,9,5,11,4,7,13], Z = {6,13}. Growth with d is
+not established.
+
+REFIT is the strongest of the four in practice: it was exact or within
+k on F_m, the RESTART family, two hubs and the rank-one example.
