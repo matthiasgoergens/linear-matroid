@@ -153,12 +153,20 @@ Each child is adjacent to the parent's matched source, and
 
     u(right) < u(left) < z(s(t)) ≤ u(t).
 
-On the all-left branch there are **no** edges from an ancestor's
-matched source to a strict descendant below its immediate child.
-Such a descendant belongs to the mask used at the ancestor,
-precedes that child, and has a smaller upper endpoint, contradicting
-the child's strict record. The same reasoning applies to any run
-of left steps. We do not claim the entire tree is induced.
+**Correction to the no-shortcut claim in the first version.**
+A left child's record forbids a shortcut to an earlier, cheaper
+descendant only if that descendant belongs to the mask used for
+the child selection. At a node in Tᵣ the child is taken from Tᵣ₋₁
+but the grandchild can be in Tᵣ₋₂ outside Tᵣ₋₁. Thus the tree
+statement allows chords, even on a run of left steps.
+
+For example take three matching targets at times 1,2,3 with upper
+endpoints 1,2,3 and every edge present. With mask {2,3} the source
+matched to 3 can see a first decrease at 2. With mask {1,2,3}
+the source matched to 2 can see a first decrease at 1. Take the
+original offers equal to the respective matched upper endpoints.
+The source at 3 is adjacent to 1 as well. This tests the inference
+from left records alone, not the full preparation theorem.
 
 Consequently if these ordered trees are excluded at some fixed
 depth, linear preparation suffices to leave only nested exchanges
@@ -185,3 +193,7 @@ but has none left. The competing point sources are inactive at
 their line queries since they drop there and already dropped at
 preload. Only the 2q² preload rejections remain, compared with
 2q²+q³ previously. This counts rejected values, not all bits.
+
+[Fans and staircases](HALF_GRAPH.md) characterise paths that
+really do lack forward shortcuts. Applying that characterisation
+directly to the tree above would require an additional argument.

@@ -2892,3 +2892,10 @@ open LinearMatroid
 #print axioms LinearMatroid.CapWindows.reject
 #print axioms LinearMatroid.CapWindows.prefixBudget
 #print axioms LinearMatroid.CapWindows.middle
+#print axioms LinearMatroid.HalfGraph.late
+#print axioms LinearMatroid.HalfGraph.escape
+#print axioms LinearMatroid.HalfGraph.advance
+#print axioms LinearMatroid.HalfGraph.band
+#print axioms LinearMatroid.HalfGraph.noChord
+#print axioms LinearMatroid.HalfGraph.distance
+#print axioms LinearMatroid.HalfGraph.localTest

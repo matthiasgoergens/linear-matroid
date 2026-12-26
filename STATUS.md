@@ -1,5 +1,10 @@
 # Research status, 27 December 2026
 
+[Fans and staircases](HALF_GRAPH.md) characterise the minor-closed
+classes with bounded directed distance on matched exchanges. This
+puts a constant bound on the size of a witness to incompatible
+prices in these classes.
+
 [Reading cap changes backwards](CAP_WINDOWS.md) bypasses the
 finite-plane example. On every matroid a large remaining matching
 of nonnested contacts must support ordered branching trees with

@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Fans and staircases](HALF_GRAPH.md) characterise the minor-closed
+classes with bounded directed distance on matched exchanges. This
+puts a constant bound on the size of a witness to incompatible
+prices in these classes.
+
 [Reading cap changes backwards](CAP_WINDOWS.md) bypasses the
 finite-plane example. On every matroid a large remaining matching
 of nonnested contacts must support ordered branching trees with
