@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Hidden blockers on coordinate lines](AXIS_COVER.md) separate
+adaptive suspension from choosing the suspension using one fixed
+batch of extrema. On a binary family the costs are O(n) and
+Θ(n log log n) comparisons respectively.
+
 [Fresh tests](MASK_COVER.md) let each row sample a different threshold
 and neighbourhood. One scan gives a constant-factor approximation
 to the cost of suspensions plus fresh failures. This removes the

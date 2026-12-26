@@ -1,5 +1,10 @@
 # One fixed batch of set extrema can cost sorting
 
+[Hidden blockers on coordinate lines](AXIS_COVER.md) separate
+adaptive suspension from choosing the suspension using one fixed
+batch of extrema. On a binary family the costs are O(n) and
+Θ(n log log n) comparisons respectively.
+
 **Update.** [Unordered selections](SELECTION_BARRIER.md) require
 quadratic total quota in one batch. Whether requesting them forces a
 sorting cost in comparisons remains a different question.

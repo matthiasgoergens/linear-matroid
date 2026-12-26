@@ -2481,3 +2481,10 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskCover.incident
 #print axioms LinearMatroid.MaskCover.payment
 #print axioms LinearMatroid.MaskCover.objective
+#print axioms LinearMatroid.AxisCover.unique
+#print axioms LinearMatroid.AxisCover.lower
+#print axioms LinearMatroid.AxisCover.triangular
+#print axioms LinearMatroid.AxisCover.hidden
+#print axioms LinearMatroid.AxisCover.lineBill
+#print axioms LinearMatroid.AxisCover.gap
+#print axioms LinearMatroid.AxisCover.adaptive

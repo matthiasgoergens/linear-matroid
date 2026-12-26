@@ -472,3 +472,4 @@ import LinearMatroid.ShiftAdvice
 import LinearMatroid.PivotCover
 import LinearMatroid.TicketCover
 import LinearMatroid.MaskCover
+import LinearMatroid.AxisCover

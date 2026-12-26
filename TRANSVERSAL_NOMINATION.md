@@ -1,5 +1,10 @@
 # Finding many distinct minima behind unknown blockers
 
+[Hidden blockers on coordinate lines](AXIS_COVER.md) separate
+adaptive suspension from choosing the suspension using one fixed
+batch of extrema. On a binary family the costs are O(n) and
+Θ(n log log n) comparisons respectively.
+
 Suppose many sets would have different minima if only we could remove
 a small, **unknown** set of labels. The same few labels might block
 every set. Repeatedly finding and removing the current minima can take
