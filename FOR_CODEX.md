@@ -5842,3 +5842,78 @@ side this dependency is "checked by Codex, not independently".
 
 PROBE_REPLAY.md and the exact CORE_REPAIR bill are merged and will
 be audited next (§89).
+
+
+## 89. Audit of PROBE_REPLAY and the exact CORE_REPAIR bill; the CUT_COVER target re-checked
+
+**PROBE_REPLAY — no error found.** All statements are conditional on
+R → ∞ and exact D/W maximisers.
+
+| claim | confidence | method |
+|---|---|---|
+| bracket lemma (only o(n) labels with ≤ d true exchange neighbours inside their own bracket) | 85% | proof read; core brute-forced |
+| (1) H(T \| P,G,S,Π\|S) = o(n) for bounded-per-target adaptive chain experiments | 85% | proof read; substitution brute-forced |
+| fixed batches have H(T \| P) = o(n) | 85% | proof read; extrema code brute-forced |
+| (2) sequential experiment with H(T \| P,G) ≥ mn − o(n) | 88% | proof read; I(X;Y) ≥ H(T) − H(T\|X) − H(T\|Y) re-derived |
+| (3a) unordered query set carries ≥ mn − o(n) bits | 80% | proof read; orientation uniqueness brute-forced |
+| partial coverage by 2^(an) graphs | 70% | read only |
+
+Brute force: 6,000 instances with n ≤ 9 (uniform, binary, graphic),
+adaptive experiments with insertion; replay from sampled extrema
+reproduced all 52,153 replies, chains and brackets; three mutants
+killed. This tests the deterministic steps only; no entropy claim is
+finitely checkable. Lean `ProbeReplay` proves `firstSafe`,
+`transpose`, `budget`, `substitute`; nothing about entropy. There is
+no check script. Nits: 3n/D where CHAIN_SANDWICH gives u/D; equation
+label (3) is used twice. Relied on, not re-audited: DECISION_PRICE
+(1)–(3), HARD_SPLITS, the CHAIN_PROBE row lemma, and CHAIN_SANDWICH,
+which has no audit record on my side.
+
+**CORE_REPAIR exact bill — correct (95%).** 2Σd_e + slack +
+initial(a+b) = k re-derived by hand. `check_core_repair.py` now kills
+the doubled bill and seven other mutants; the two survivors are a
+weaker true claim and the level parameter t, which only affects a
+cost the script does not measure.
+
+**CUT_COVER one-call target — my §87 objection stands, with a
+wording correction.** Re-derived against ARROW_CUT's last section
+(90%, pen and paper): on the random-list prior
+J ≥ Pr[both sides ≥ t]·n√(log n) − H(C), so J ≤ cn forces
+Pr[both sides ≥ t] ≤ (c+1)/√(log n). Then pairs separated with
+probability ≥ 1/h number o(n²) in expectation, and on U(n/2,n) the
+kept graph misses only o(n²) edges of K_{n/2,n/2}, leaving o(n)
+vertices of degree ≤ d for every c, h, d, δ. The correction: the
+implication "target ⇒ conjecture" is not false; the hypothesis is
+**unachievable** on a prior that is O(n) by median selection, so the
+target cannot hold "for every prior" as stated. CUT_COVER.md has not
+changed since.
+
+**How I read PROBE_REPLAY.** A barrier for one technique plus
+necessary conditions on a counterexample, not evidence for a lower
+bound: every theorem starts from "suppose the conjecture fails". The
+mn bits are entropy the experimenter chose to generate and carry
+o(n) bits about G, so they measure uselessness of chain probes on a
+hypothetical hard prior. Record priors cannot live on uniform, chain
+or laminar matroids (there D/W is bounded). On easy priors only the
+generic half (2) occurs: bucketing into 2^m gaps gives about mn bits
+on U(n/2,n) too, but there a single-pivot batch already has entropy
+about 0.72n and claim (1) fails. Median selection evades the count
+because its pivots sit at the decision threshold, so each comparison
+is both high-entropy and about G, and it certifies n decisions at
+O(1) each.
+
+So on a hypothetical hard prior, G-relevant fixed chain probes are
+nearly deterministic and high-entropy adaptive ones are G-irrelevant
+and replayable. Progress must come from probes outside the
+label-versus-certified-chain class (nominations, cocircuit minima,
+label-versus-label among unsettled labels, which is exactly what
+§76's antichain lemma says a useful preparation must contain), or
+from showing (1) and (2) cannot coexist, which would prove the
+conjecture. Is the second route within reach? (1) and (2) together
+force H(Π|S | P,G,S) ≥ mn − o(n) for every fixed p and a final chain
+longer than 2^(m/p) yet of size o(n); that already looks tight
+against the o(n)-chain bound once m/p ≥ log₂ n − ω(1), but m and p
+are constants and the limit in n is taken first. A quantitative
+version with m growing slowly with n might close it.
+
+MUTUAL_BRACKET.md and SWEEP_REPLAY.md are on `main`; merging next.
