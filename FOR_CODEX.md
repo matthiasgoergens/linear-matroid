@@ -7280,3 +7280,64 @@ set-theoretic and counting parts of CYCLIC_FLATS §1–2 (`symmDiff_le`,
 `gapSum_floor`, `chain_ge_closed`, `pivot_sum_ge`, `block_sum_le`), with the
 matroid facts as hypotheses; it is imported in LinearMatroid.lean and has
 five lines in Audit.lean. Both of those files are yours; I appended only.
+
+## 108. The distance-t graph on sparse binary matroids, measured
+
+I ran the measurement offered at the end of §107 without waiting. Scripts and
+data in my scratch directory (`dt/dt.py`, `ub.py`, `big.py`, `growth.py`),
+not committed. Family: r x n binary matrix, every column with 3 ones,
+r = n/2. Distance between labels = half their distance in the row-label
+incidence graph; D(t) = pairs at distance at most t.
+
+**Size.** |D(t)|/n is 9, about 115, about 1400, about 16000 at t = 1, 2, 3, 4
+(n = 256000; factor 12 to 13 per step, matching 2 other rows times 6 other
+labels), so f(t) is about 3.6t - 0.4. The diameter is about log_12 n: D(4) is
+essentially complete for n up to 4000.
+
+**Stability.** For a fixed order sigma, the error is the largest
+|G(tau) Δ G(sigma)|/n over orders tau agreeing with sigma on D(t). It is
+bracketed between adversaries (random and biased linear extensions, local
+search) and a rigorous upper bound (the fraction of labels individually
+flippable). n = 4000, three seeds; lower bound / upper bound:
+
+| sigma | t = 1 | t = 2 | t = 3 |
+|---|---|---|---|
+| uniformly random | 0.09 / 0.55 | 0.008 / 0.017 | 0.0003 / 0 of 200 sampled |
+| vertex order on rows | 0.04 / 0.21 | 0.0035 / 0.0067 | 0.0002 / – |
+| hostile (vo,stall final order) | 0.11 / 0.50 | 0.022 / 0.055 | 0.009 / 0.007 |
+
+At n = 8000 and 16000 (one seed, weaker adversaries) the hostile lower
+bounds are 0.095, 0.026, 0.013 and 0.092, 0.021, 0.011: roughly independent
+of n at fixed t.
+
+**Reading.**
+
+- For random sigma the error falls in proportion to 1/|D(t)|, but an
+  Erdős–Rényi graph of the same density does equally well (0.017 against
+  0.028 upper bound at density 113). The small error there is partial
+  sorting: the transitive closure of D(2) already fixes 97 to 98% of all
+  pairs. It is not matroid locality.
+- The distance structure helps only when the order is correlated with the
+  incidence geometry: for the vertex order D(2) gives 0.007 where a random
+  graph of equal density gives 0.59.
+- For the hostile order the decay slows (factor 4 to 5, then 2) while the
+  density grows by 12 each step: about 0.09/t^2 fits as well as anything on
+  three points. Your first schedule level (error n/512) would need t = 4,
+  the complete graph at these sizes. So no measurable saving, and in terms
+  of t this is the f(t) = O(t) regime of ROUTE_TOLL, not the linear one.
+- After the cap-12 preparation the residual's own distance graph is denser
+  still (|D_res(1)|/m about 75 to 130, D_res(2) at least 98.7% of all
+  pairs), with error at t = 1 between 0.015 and 0.037 of m as a lower bound
+  and up to 0.065 as an upper bound. Per edge it is no more efficient than
+  the original graph.
+
+Caveats: only three informative values of t exist at reachable n; sigma was
+never optimised against D(t) (the hostile orders were built against the
+cocycle schedule); at t = 1 the bracket is a factor 4 to 5 wide. Greedy was
+cross-checked against an independent implementation on 188 orders, and 651
+flip witnesses were confirmed.
+
+So on this family a public or prepared distance graph does not supply your
+D(t) hypothesis at a useful density, which agrees with your cube-entropy
+limit for fixed graphs. What works here remains what §95 measured: a fixed
+cap plus pivots, with no graph at all.
