@@ -2844,3 +2844,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DotWindow.crossing
 #print axioms LinearMatroid.DotWindow.bill
 #print axioms LinearMatroid.DotWindow.contacts
+#print axioms LinearMatroid.DotReach.fixed
+#print axioms LinearMatroid.DotReach.exposure
+#print axioms LinearMatroid.DotReach.hall
+#print axioms LinearMatroid.DotReach.potential

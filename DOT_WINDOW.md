@@ -1,5 +1,10 @@
 # When thousands of new exchanges cost no pairs
 
+[Rematching with partial orders](DOT_REACH.md) changes the orders
+for each Hall test. After k exceptions an acyclic graph of routes
+between columns of height h gives at most (1+h)k lost pairs.
+This also works with the unresolved edges of a transcript.
+
 After removing exceptions, an exchange graph can acquire a complete
 bipartite graph of new reversed exchanges. Even so, the canonical
 matching may stay entirely inside the old components. Here is a

@@ -544,3 +544,4 @@ import LinearMatroid.Exterior
 import LinearMatroid.Interleave
 import LinearMatroid.TwoHop
 import LinearMatroid.DotWindow
+import LinearMatroid.DotReach

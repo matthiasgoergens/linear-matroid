@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Rematching with partial orders](DOT_REACH.md) changes the orders
+for each Hall test. After k exceptions an acyclic graph of routes
+between columns of height h gives at most (1+h)k lost pairs.
+This also works with the unresolved edges of a transcript.
+
 [Order windows for crossing dots](DOT_WINDOW.md) bound matching
 loss by counting possible departures and arrivals separately in
 each column. Two exceptions can create quadratically many new

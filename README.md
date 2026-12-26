@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Rematching with partial orders](DOT_REACH.md) changes the orders
+for each Hall test. After k exceptions an acyclic graph of routes
+between columns of height h gives at most (1+h)k lost pairs.
+This also works with the unresolved edges of a transcript.
+
 [Order windows for crossing dots](DOT_WINDOW.md) bound matching
 loss by counting possible departures and arrivals separately in
 each column. Two exceptions can create quadratically many new
