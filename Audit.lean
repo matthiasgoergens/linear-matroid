@@ -2628,3 +2628,6 @@ open LinearMatroid
 #print axioms LinearMatroid.TiltPair.endpoint
 #print axioms LinearMatroid.MaskBoundary.boundary
 #print axioms LinearMatroid.MaskBoundary.majority
+#print axioms LinearMatroid.FilterCoupling.safe
+#print axioms LinearMatroid.FilterCoupling.transport
+#print axioms LinearMatroid.FilterCoupling.price

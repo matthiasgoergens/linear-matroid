@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Correlated filters](FILTER_COUPLING.md) separate the paid sample
+from the rank analysis by coupling a different extension to each
+label. Sampling pairs together gives a linear net gain on a family
+where the ordinary independent filter loses at every rate.
+
 [Single insertions](MASK_BOUNDARY.md) certify additional losers
 whenever two independent filters disagree on many labels. At the
 paid endpoint one solved sample predicts every fresh sample with

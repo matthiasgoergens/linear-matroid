@@ -1,5 +1,10 @@
 # When two samples disagree, certify more labels
 
+[Correlated filters](FILTER_COUPLING.md) separate the paid sample
+from the rank analysis by coupling a different extension to each
+label. Sampling pairs together gives a linear net gain on a family
+where the ordinary independent filter loses at every rate.
+
 The ordinary [sample filter](SAMPLE_CUT.md) certifies every label
 rejected by the sample. There is a second source of certificates
 at the same comparison cost. Test **all single insertions** and
