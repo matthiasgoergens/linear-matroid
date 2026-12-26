@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Keeping a prescribed direct sum connected](CONNECTORS.md) costs at
+most 2t−2 extra labels for t connected pieces. The bound is sharp
+even for binary matroids. This gives a finite connected exclusion
+test for the direct-sum reduction.
+
 [Three unavoidable families](LAMINAR_OBSTRUCTIONS.md) characterise
 bounded binary packing height. Excluding one fan, one laminar matroid
 and the dual of one laminar matroid suffices for exact expected linear
