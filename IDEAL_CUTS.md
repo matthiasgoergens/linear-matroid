@@ -162,3 +162,14 @@ the plain g columns and deleting the first layer and x,y exposes
 the arbitrary binary matrix with columns hᵢ as a minor. Thus a
 promise about prices can make the comparison bound insensitive to
 an unrestricted minor of linear size.
+
+## Formal scope
+
+[IdealCuts.lean](LinearMatroid/IdealCuts.lean) proves the survivor
+bound for a segment directly from the local cut inequalities, a
+bound h on colour changes along chains, the prefix rank identity
+and the stated segment hypotheses. It constructs the run numbering,
+lifts the two ideals, handles retired runs and telescopes the grid.
+Use h = 2bd. Deriving that chain bound from the tree, producing
+the segment hypotheses and prefix witnesses, and the overall
+comparison accounting are written arguments.

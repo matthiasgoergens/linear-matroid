@@ -31,23 +31,29 @@ theorem disagreements (h : Sub A U) (xs : List α) :
     simp only [tally]
     split <;> split <;> split <;> first | omega | grind
 
-theorem survivors (hk : Bound M p k) (h : Sub A U) (dis : ∀ x, S x → ¬ U x)
-    (a : ideal p (cup A S)) (u : ideal p U)
+theorem survivorsOfDefect (h : Sub A U)
+    (hd : M.r (cup A S) + M.r U ≤ M.r A + M.r (cup U S) + k)
     (xs : List α) (full : ∀ x, S x → x ∈ xs) :
     tally (fun x t => pick M A S x t ∧ ¬ pick M U S x t) xs ≤ k := by
   have e : ∀ C, pool C S xs = cup C S := by
     intro C; funext x; simp only [pool,seen,cup]; grind
+  have l := total M A S xs
+  have r := total M U S xs
+  rw [e] at l r
+  have := disagreements (M := M) (S := S) h xs
+  omega
+
+theorem survivors (hk : Bound M p k) (h : Sub A U) (dis : ∀ x, S x → ¬ U x)
+    (a : ideal p (cup A S)) (u : ideal p U)
+    (xs : List α) (full : ∀ x, S x → x ∈ xs) :
+    tally (fun x t => pick M A S x t ∧ ¬ pick M U S x t) xs ≤ k := by
   have f : cap (cup A S) U = A := by
     funext x; unfold cap cup; specialize h x; grind
   have g : cup (cup A S) U = cup U S := by
     funext x; unfold cup; specialize h x; grind
   have d := hk _ _ a u
   rw [f,g] at d
-  have l := total M A S xs
-  have r := total M U S xs
-  rw [e] at l r
-  have := disagreements (M := M) (S := S) h xs
-  omega
+  exact survivorsOfDefect h d xs full
 
 def traceOrder (p : α → α → Prop) (L : Mask α) (x y : α) :=
   L x ∧ L y ∧ p x y
