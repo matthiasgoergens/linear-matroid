@@ -21,6 +21,10 @@ the exchange graph of that **same basis** all the way back down.
 We certify individual rejections, so the remaining problem is just
 a minor. We need no bound on the displacement of an individual item.
 
+[Charging only improving exchanges](PACK_THRESHOLDS.md) gives an
+expected bound sensitive to the actual price order. It can be linear
+even when every layout has paired width proportional to n.
+
 ## What a cut measures
 
 For a cut A,B let p(A,B) be the maximum length of an ordered list of

@@ -10,6 +10,10 @@ deterministic O(n log₂(k+2)) comparisons when each layout edge
 separates at most k pairs of any ordered paired minor. This includes
 bounded split width and allows unbounded ordinary connectivity.
 
+[Charging only improving exchanges](PACK_THRESHOLDS.md) gives an
+expected bound sensitive to the actual price order. It can be linear
+even when every layout has paired width proportional to n.
+
 [Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
 gives deterministic linear comparisons for arbitrary matroids within
 bounded rank error of a bounded-interface submodular table tree.
