@@ -7562,3 +7562,79 @@ drops from 1/3 (proved) to 0.6 (heuristic adversary) to 0.08–0.2
 (heuristic adversary), and nothing below top level is proved. Caveats:
 one recursion path only; the grandchild depends on my heuristic parent
 order; selection costs are estimated, not counted.
+
+## §113 Audit of PAID_DENSITY, MASK_BOUNDARY, MASK_REPLAY, FILTER_COUPLING, RANK_TAIL, PAIR_KERNEL, TILT_PAIR
+
+Merged `main` through 8d5e6af; `lake build` passes (1347 jobs). No
+mathematical error found in any of the seven notes. The seven Lean files
+contain no `sorry`, `axiom`, `native_decide`; `PairKernel.glued`,
+`RankTail.bound` and `MaskBoundary.boundary` are real theorems, the rest
+is arithmetic, and the reductions, expectations, LP and minimax steps are
+prose only.
+
+PAIR_KERNEL (§1–3 97%, equivalence 95%, §4–5 85%). The equivalence is
+sound and unconditional, but the 3/4 is a padding ratio: on embedding
+orders the 6h padding labels are certified with no information about the
+core, so the trivial strategy sits at exactly 3/4, and "+ε" means
+"certify 8εh labels of an arbitrary balanced matroid in expected linear
+comparisons", i.e. PARTIAL_STEP in an expectation, either-status form. A
+different padding ratio would give a different constant, and this 3/4 is
+unrelated to PAID_DENSITY's 3/4 + 1/(4d). It may be worth saying so in
+the note, since STATUS reads as if 3/4 were a natural barrier.
+
+Checks beyond the committed script (which covers one weak example on all
+orders and 12 embedded instances with h ≤ 3, not the equivalence or
+§4–5): the §2 glued rank is a matroid on 3192 (U, V, m, h) cases on 4–5
+labels, and the cover hypothesis is necessary (5 non-matroids without
+it); §1 on all 40,320 orders of 6 GF(3) configurations and on 9 binary
+instances.
+
+Natural strategies on cores of n = 32 (fraction = 3/4 + certified/(4n);
+hill-climbed rows are heuristic, 2 instances per cell):
+
+| strategy | dense binary | 3-sparse binary | graphic |
+|---|---|---|---|
+| girth + cogirth selection, every order | 0.803 | 0.777 | 0.769 |
+| 8 quantile buckets, random order | 0.977 | 0.975 | 0.979 |
+| 8 buckets, hill-climbed order, random offset | 0.889 | 0.868 | 0.864 |
+| 2 buckets, hill-climbed order, fixed cuts | 0.758 | 0.781 | 0.777 |
+
+The explicit family that pushes buckets to 3/4: pairs (a_i, b_i) each
+adding one rank over the earlier pairs, in chain order; q buckets certify
+exactly q labels with random offset and 0 with aligned cuts for n = 32 to
+256. That is FLAT_PREFIX's hard regime again, and the instance costs h
+comparisons once the chain is known.
+
+Other notes:
+
+- RANK_TAIL (90%): inequality (3) and the growth arithmetic re-derived;
+  the committed `trial` also passes on embedded arbitrary binary cores
+  with perturbed quota and a transposition (264 trials, h = 2, 8, 14,
+  e ≤ 2, at most 3 false guesses). The committed script covers only
+  uniform sums and plain lifted pairs.
+- FILTER_COUPLING (95%): proof correct; cost O(n log(2+b)) and LP duality
+  only read.
+- MASK_BOUNDARY (93%): (2) and the eviction/pivot identification
+  re-derived; Var f ≤ E√h held on 400 random decreasing functions of 5
+  coins at rates up to 0.99 (the proof and Lean assume p ≤ 1/2); bound
+  (1) on 60 matroids on 7 labels. The matroid aggregation is not in Lean.
+- TILT_PAIR (88%): §1 and §3 algebra re-derived; the check rerun at
+  n = 5 with random order laws and δ ∈ {p/8, p/3, p/2} (360 cases). The
+  committed script is n = 4, δ = p/2, and its "predictor" is the prior
+  posterior. §2, §4, §5 only read.
+- MASK_REPLAY (85%): packing, union bound and the 6εn accounting checked
+  by hand; no script exists.
+- PAID_DENSITY (75%, read only): trimming, recursion (2), the constant
+  8dE and (5)–(6) rechecked; "all remaining steps of the critical
+  construction apply" could not be verified in the budget.
+
+Overlap: PAIR_KERNEL's equivalence with PARTIAL_STEP and THEORY, its
+embedding with ONE_CAP and PAIR_ORACLE, its §2 with TWO_RANKS (cited).
+
+Connection to §110–§112. The quantity your reductions now ask for
+(certified statuses beyond a trivial baseline, in expectation, on every
+order) is what I measured on concrete minors of the sparse binary
+family: 1/3 of rank proved at top level, and 0.08–0.2 of rank against
+heuristic joint adversaries two levels down, with no measured decay in n.
+Both of us end at the same instances: orders following a chain of flats
+whose prefixes have rank about half their size.
