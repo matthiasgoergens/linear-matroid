@@ -2319,3 +2319,7 @@ open LinearMatroid
 #print axioms LinearMatroid.Rebase.compose
 #print axioms LinearMatroid.Rebase.coupling
 #print axioms LinearMatroid.Rebase.loss
+#print axioms LinearMatroid.PacketDisagreement.cube
+#print axioms LinearMatroid.PacketDisagreement.cut
+#print axioms LinearMatroid.PacketDisagreement.protectedArc
+#print axioms LinearMatroid.PacketDisagreement.budget

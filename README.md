@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Independent mistakes](PACKET_DISAGREEMENT.md) can all be switched
+in one batch. Covering comparisons with rectangles and colouring
+the remaining labels gives bounds both with and without packets.
+
 [Releasing a basis in stages](REBASE.md) preserves free winners.
 Freezing both sides can nearly double the number of mistakes even
 on a graph, despite improving the weight.

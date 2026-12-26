@@ -437,3 +437,4 @@ import LinearMatroid.PacketAnchors
 import LinearMatroid.PacketFlip
 import LinearMatroid.ReleaseTail
 import LinearMatroid.Rebase
+import LinearMatroid.PacketDisagreement
