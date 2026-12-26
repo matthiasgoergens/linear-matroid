@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Robust disagreement matching](ROBUST_CELLS.md) tolerates k deleted
+vertices at a cost of at most 3k pairs when one order puts its basis
+first. A shared random cut also handles arbitrary low-connectivity
+partitions. Lean checks the sampling argument.
+
 [One matching inside two exchange partitions](DOT_CELLS.md) works
 for **every matroid**. Each disagreement pair is connected by reversed
 exchanges at both bases. The paths can differ. Lean proves this from

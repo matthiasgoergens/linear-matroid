@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Robust disagreement matching](ROBUST_CELLS.md) tolerates k deleted
+vertices at a cost of at most 3k pairs when one order puts its basis
+first. A shared random cut also handles arbitrary low-connectivity
+partitions. Lean checks the sampling argument.
+
 [One matching inside two exchange partitions](DOT_CELLS.md) works
 for **every matroid**. Each disagreement pair is connected by reversed
 exchanges at both bases. The paths can differ. Lean proves this from

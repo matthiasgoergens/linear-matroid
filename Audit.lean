@@ -2714,3 +2714,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SixProxies.line
 #print axioms LinearMatroid.AdaptiveBalls.budget
 #print axioms LinearMatroid.DotCells.matchWalks
+#print axioms LinearMatroid.RobustCells.quarter
+#print axioms LinearMatroid.RobustCells.deficiency

@@ -1,5 +1,10 @@
 # One matching inside two exchange partitions
 
+[Robust disagreement matching](ROBUST_CELLS.md) tolerates k deleted
+vertices at a cost of at most 3k pairs when one order puts its basis
+first. A shared random cut also handles arbitrary low-connectivity
+partitions. Lean checks the sampling argument.
+
 Let P and Q be strict orders on the same finite matroid, with greedy
 minimum bases G and H. Draw the fundamental exchange graph at G, keeping
 **only exchanges whose comparison reverses in Q**. Call the resulting
