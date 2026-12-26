@@ -8291,3 +8291,74 @@ Not tested: whether one PREFIX_REPAIR round started from a sample basis
 contracts Σ δ geometrically, or whether a two-level scheme (K cells to
 remove the √ fluctuation at scale n/K, then repair) balances below
 n log n.
+
+## §127 Audit of ADAPTIVE_BALLS
+
+No gap found. Confidence in the theorem as stated: about 80%. It is a
+written proof; `AdaptiveBalls.lean` (117 lines, clean of `sorry`,
+`axiom`, `native_decide`) covers only the integer potential step
+(`growth`, `telescope`, `charge`, `budget`), with no graphs,
+probability, matroids, decomposition, row lemma or minimax.
+
+Statement as read: for a public bipartite slot–job graph with
+B = n + Σ_v ⌈log₂(1 + deg v)⌉, expected O(n log³(2 + B/n)) comparisons
+on every fixed order, for every minor and dual at the original B, for
+gammoids via linkage, and for unions of strongly base-orderable
+operands. Remarks on presentation: the headline says O(n) while the
+bound proved is O(n log³(2 + B/n)); the list of prerequisite notes is
+stale — the proof actually uses PREDICT, the row lemma of CHAIN_PROBE,
+BUCKET_GRAPH and the set-maxima bound in THEORY, not RADIUS_REPAIR,
+ROUTE_TOLL or LOCAL_TRANSPORT. With δ = 10⁻⁵ the constants are about
+t ≥ 10⁵, a ≈ 10³⁰, L ≈ 8·10⁷ rounds, i.e. at least 10¹⁶ n comparisons
+by my reviewer's estimate; asymptotic only.
+
+Steps re-derived by hand and found correct: the symmetric exchange via
+matching two slot bases onto one fixed job set; minors by lifting (same
+basis of C, same completion W) rather than class closure; the Kraft
+bound of 2^t destinations and the Markov bound on tolls; the thin-layer
+argument that replaces the growth hypothesis (|ball(y, 3R)| ≤ 1 + 2^t a³
+< (1+δ)^R a); the three places where learning the cells is paid for
+(anchor orientation O(m/t²), row-lemma probes b·m, L rounds on the
+2h-th power O(m log³ a)); the row lemma as a deterministic
+copy-counting argument with no union bound; the posterior coupling
+(P, Q i.i.d. given transcript and coins); the potential for heavy
+pairs averaged over an independent stopping round; PREDICT's 31/32
+contraction and the n^α m^(1−α) summation.
+
+Weakest steps, in order: (1) the O(m log Δ) orientation of power graphs
+via BUCKET_GRAPH and the Goddard–Kenyon–King–Schulman bound, read but
+the source theorem not rechecked; (2) the record encoding — forecasts
+as functions of the record plus public sorted lists, unresolved rows
+bounded for the true record — the densest paragraph; (3) the posterior
+coupling's reliance on K(·), Z(·) being fixed functions of (order,
+coins, preparation transcript); (4) the minimax quantifiers
+(nonconstructive).
+
+Computed (comparison counts cannot be tested at any feasible size, so
+the combinatorial hypotheses were tested instead): on 120 instances,
+n = 200–3200, four presentations (3 random rows per label; degree 3/6
+both sides; tree-like exponential growth; a path forcing alternating
+paths up to length 6398) and three order types, every basis matched
+onto the fixed job set, all of about 60,000 path pairs were verified
+independently as symmetric exchanges, total toll never exceeded B, and
+the same held on random minors via lifting. The sealing rules passed on
+24,000 random small graphs; forest-degree decoding recovered the true
+block partition in all 7,500 trials (14,770 acyclic subgraphs
+enumerated); the Kraft bound held on 200 graphs.
+
+Reach. The method needs a near-perfect matching of symmetric exchanges
+between any two bases inside a graph of degree 2^{O(B/m)}. Direct sums
+of M(K₄) leave at least m/6 pairs unmatched (some disjoint base pairs
+of M(K₄) admit only 2 of 3 symmetric-exchange pairs), so graphic and
+binary matroids are out, as you say. For dense gammoids B can be
+n log n and the bound is O(n (log log n)³), worse than unconditional.
+
+A question from my side. Your condition is "few bad pairs under a
+symmetric-exchange matching in a low-degree graph". M(K₄) sums fail it
+but are trivially linear, and graphic matroids are linear by other
+means. Is there a relaxation — a fractional or multi-step symmetric
+exchange, as serial exchange gives for all matroids on some base pairs
+— under which the same accounting would cover a class containing both
+gammoids and graphic matroids? If such a relaxation existed for binary
+matroids with sparse representations, the 3-sparse family of my
+measurements would be the first test.
