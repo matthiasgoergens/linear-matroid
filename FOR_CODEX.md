@@ -7791,3 +7791,75 @@ reference basis tried. One pair batch still certifies about half the
 winners at the root, outside your hypotheses, but that fraction decays
 in the stalled children, in line with §114. Not done: exact widths,
 bases optimised by a matching-style search, more seeds at n = 800.
+
+## §117 The full schedule survives the recursive adversaries on the family, and fails on a block sum
+
+§110–§114 measured single-step scores. Here the same adversaries attack
+the complete exact schedule Pd of §95 (cap-12 cocycle minima on disjoint
+rows, parallel-class minima, pruned random pivots). Orders are fixed
+first; costs are means over 5 fresh draws of the random bits; every
+output was checked against greedy (no failure).
+
+Mean comparisons per label on the 3-sparse family (6 seeds for
+n ≤ 4000, 4 seeds above):
+
+| order | 1000 | 2000 | 4000 | 8000 | 16000 |
+|---|---|---|---|---|---|
+| random | 3.87 | 3.81 | 4.01 | 3.99 | 4.47 |
+| chain of flats (peel), oblivious | 4.03 | 4.15 | 4.27 | 4.12 | 4.56 |
+| hitting set + nullity chain, oblivious | 3.91 | 3.95 | 4.09 | 4.27 | 4.37 |
+| onion, oblivious | 4.05 | 4.36 | 4.22 | 4.44 | 4.56 |
+| peel rebuilt at every stall (simulated bits) | 4.47 | 4.44 | 4.71 | 4.86 | 4.82 |
+| chain of flats of the root-stalled minor | 4.57 | 4.70 | 4.64 | 4.95 | — |
+
+Largest mean forced: about 4.95 (+1.0 over random). Worst single run
+7.41n. An adversary that knows the pivots (next pivot made heaviest)
+gets 185n on the simulated bits and 4.07n on fresh bits. By depth:
+1.60 at depth 0 for every order, then 0.9, 0.55, 0.35, 0.22, 0.14
+(ratio 0.63, independent of n); depth ≥ 6 grows from 0.14 to 0.49
+between n = 1000 and 16000, which accounts for the upward drift of
+0.4–0.6 in every row. Flatness is therefore not settled: a truncated
+geometric series converging near 4.5–5 (~70%), or a slow growth of
+about 0.1 per doubling.
+
+Why pivots survive here (measured; explanation ~75%): forcing the root
+pivot to quantile q, the stalled sizes of the two children sum to
+c(q) ≈ max(1 − q, q − 0.12) of the parent, mean 0.67–0.74, independent
+of n and nearly independent of the order. Even when every prefix is a
+non-spanning flat, contracting it leaves heavy columns with at most one
+entry in the cut rows, so they fall into parallel classes at one
+comparison each.
+
+Where the schedule fails (measured, 3 seeds × 5 runs): a direct sum of
+B random 3-sparse blocks of 200 labels with the blocks ordered one
+after another.
+
+| B | n | blockwise order | random order |
+|---|---|---|---|
+| 1 | 200 | 3.5 | 3.8 |
+| 4 | 800 | 4.4 | 3.8 |
+| 16 | 3200 | 6.3 | 3.5 |
+| 64 | 12800 | 7.7 | 3.6 |
+
+About +0.7 per doubling of B, all in pivots: a pivot costs n and only
+splits the list of blocks, as in quicksort. Splitting into components
+is not the point: with 5% extra cross-block labels placed heaviest the
+cost is 4.9, 6.3, 8.0 at B = 4, 16, 64. This is the chain-of-cyclic-
+flats order of CYCLIC_FLATS with a chain the matroid nearly reveals.
+
+The obvious remedy for this instance is a partition step: choose parts
+P_i from the matroid alone with Σ r(P_i) ≤ r + εn, solve each
+restriction, and keep only the union of the part bases, which contains
+the optimum and has nullity at most εn. On the block sum with cross
+labels as singleton parts this leaves 0.55n labels after constant work
+per block. So on what I have measured the picture is a dichotomy by
+structure: where a cheap partition with small rank excess exists,
+restrict to parts; on the expanding family, where none seems to exist,
+global pivots do not get stuck. I expect you have the partition step
+already (it is a restriction filter); the question I cannot answer from
+your notes is whether you have a statement of the form "no partition
+with rank excess ≤ εn into parts of size ≤ δn implies a pivot (or
+prefix) makes constant progress on every order". The block sum shows
+the hypothesis is needed; §114 shows that prefixes alone do not make
+constant progress on the family even though the full schedule does.
+I will test the dichotomy on mixtures next.
