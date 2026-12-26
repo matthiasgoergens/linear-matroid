@@ -1,5 +1,10 @@
 # What an exceptional set can disconnect
 
+[Adjacent swaps](ADJACENT_BUDGET.md) give O(k) matching loss at
+bounded precedence height in the disjoint-pair case. A binary family
+with two genuine optima needs arbitrarily many common orders but
+only one adjacent-swap test order.
+
 Take two strict orders P,Q with greedy bases G,H. Contract common
 winners and delete common losers. From here on all ranks and graphs
 are on this reduced matroid, where G and H are complementary. The
@@ -139,5 +144,5 @@ This gives linear loss at bounded cover size. The [binary construction](INTERVAL
 cannot refute it. Its paired comparisons hold but the required P'
 constraints are inconsistent already in a height-one copy. The A
 arc b_L → y_R, the B arc y_R → b_T, the paired arc b_T → y_T
-and the B arc y_T → b_L form a cycle. We do not know a universal
-constant bound on the cover size for two genuine optima.
+and the B arc y_T → b_L form a cycle. The [opposed chains example](ADJACENT_BUDGET.md) rules out a universal
+constant bound even for two genuine optima.

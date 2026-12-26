@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Adjacent swaps](ADJACENT_BUDGET.md) give O(k) matching loss at
+bounded precedence height in the disjoint-pair case. A binary family
+with two genuine optima needs arbitrarily many common orders but
+only one adjacent-swap test order.
+
 [Broken dots form decreasing subsequences](DOT_LAYERS.md).
 Removing Z can disconnect at most λ(Z) pairs from any increasing
 sequence of canonical dots across both graphs combined. Lean checks
