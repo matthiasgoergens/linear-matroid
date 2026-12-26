@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Joint error prices](JOINT_PRICE.md) give an exact local test on
+arbitrary comparison orders. On two binary bases, even fractional
+contractions can miss a linear prediction gain on every subset.
+
 [A rank bound on late rejections](RANK_TAIL.md) makes the paired
 reduction robust. Additive rank error e leaves at most 2h+84e
 undecided labels after six small-error repairs.
