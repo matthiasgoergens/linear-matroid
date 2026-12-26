@@ -159,3 +159,68 @@ Both greedy answers persist. At G the reversed exchanges are just
 the diagonal pairs. With no deletions bᵢ is a prerequisite of yᵢ₊₁,
 and yᵢ belongs to its H support. There are d levels. The pairing is
 easy here, so large height alone is no lower bound.
+
+## Charge only the component containing an exception
+
+There is a useful preprocessing step before measuring height. Work on
+the complementary bases, **before removing Z**. Combine both full
+exchange graphs, directing each arc from a member of the corresponding
+basis to an outsider. Take strongly connected components D in a
+topological order. These are different from the rows and columns.
+
+Each prefix U of components is tight for both bases:
+
+    r(U) = |G ∩ U| = |H ∩ U|.
+
+Indeed every support of a label in U stays in U. Conversely a set
+tight for both bases is predecessor closed, since a spanning subset
+of a basis must contain the fundamental support. Thus these components
+are the finest possible blocks in such a chain. The Lean lemmas
+`tight` and `closed` verify both directions from the rank axioms.
+
+For each D contract the preceding prefix and restrict to D. Both
+restricted bases survive and the local fundamental graphs are exactly
+induced. To see this at G, contract its prefix members, delete the
+now-loop prefix outsiders and keep the G basis on D. No later G
+element occurs in the support of a D outsider, so dropping later
+elements does not affect its remaining support. The argument at H
+is identical. All local exchanges therefore retain their weight
+directions, certifying both greedy answers even when P,Q interleave
+the components.
+
+Apply the theorem separately, using the better direction locally.
+If d_D is the local rank, k_D the local exceptional count and L_D
+the local height, the total number of missed pairs is at most
+
+    Σ_D min(d_D, 3 k_D L_D).
+
+The local surviving components refine the original surviving ones.
+In particular, pieces with no exceptions cost nothing at arbitrary
+height. In the triangular example above every diagonal pair is one
+strong component, so the long dependency chain disappears entirely.
+
+### A long chain inside a single strong component
+
+For m ≥ 4 add a hub coordinate 0. Over the binary field use the unit
+basis b₀,...,bₘ and the columns
+
+    y₀ = b₁ + ... + bₘ,      yᵢ = b₀ + b₁ + ... + bᵢ  (1 ≤ i ≤ m).
+
+The inverse equations are
+
+    b₀ = y₀ + yₘ,    b₁ = y₀ + y₁ + yₘ,    bᵢ = yᵢ₋₁ + yᵢ  (2 ≤ i ≤ m).
+
+Take P to be b₀, then the successive pairs bᵢ,yᵢ for i from 1 to m,
+then y₀. Take Q to be y₀,y₁, then yᵢ,bᵢ for i from 2 to m,
+then b₁,b₀. The formulas certify both greedy bases. All vertices
+are strongly connected: every positive b reaches y₀, which reaches
+b₀, which reaches all positive y, and each positive y reaches its b.
+
+Delete b₀,y₀,b₁. Both surviving reversed graphs consist of isolated
+diagonal pairs for i ≥ 2 and the singleton y₁. Yet for 2 ≤ i < m
+the arc bᵢ → yᵢ₊₁ crosses rows and is common in order, forcing the
+dependency yᵢ → yᵢ₊₁. In the opposite direction the H exchange
+yᵢ → bᵢ₊₁ forces bᵢ → bᵢ₊₁ by the same rule. Both heights are at
+least m−1. The true matching misses exactly two pairs. Consequently
+even localisation and choosing the better direction leave a genuine
+gap in this estimate.

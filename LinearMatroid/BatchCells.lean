@@ -1,3 +1,4 @@
+import LinearMatroid.DotCells
 import LinearMatroid.SampleCut
 
 /-! Coin coupling in BATCH_CELLS.md. Only within-part predecessors
@@ -111,6 +112,45 @@ theorem bound (cs : List β) (bs : List α) (full : ∀ b ∈ bs, t.row b ∈ cs
 theorem hall (d x y k n : Nat) (hy : x+y ≤ d + 2*k*(n+1) + k*n) :
     x+y+k ≤ d+3*k*(n+1) := by
   simp only [Nat.mul_add,Nat.mul_one,Nat.mul_assoc] at *
+  omega
+
+/-- A prefix with no incoming fundamental arc is tight. -/
+theorem tight (M : Rank α) (p : InversionMatch.Order α) (xs : List α)
+    (full : ∀ x, x ∈ xs) (U : Mask α)
+    (closed : ∀ z b, U z → DotCells.fund M p z b → U b) :
+    M.r U = M.r (fun b => InversionMatch.win M p b ∧ U b) := by
+  let B : Mask α := fun b => InversionMatch.win M p b ∧ U b
+  have zero (l : List α) : tally (LocalOrder.pick M B U) l = 0 := by
+    induction l with
+    | nil => rfl
+    | cons z l ih =>
+      have no : ¬ LocalOrder.pick M B U z l := by
+        intro h
+        apply Nat.not_lt_of_ge ((DotCells.canonical xs full M p).span z)
+        refine Rank.smaller ?_ h.2
+        exact fun b hb => Or.inl ⟨hb.1,closed z b h.1 hb⟩
+      simp [tally,no,ih]
+  have e : LocalOrder.pool B U xs = U := by
+    funext b
+    simp only [LocalOrder.pool,B,seen,full,true_and]
+    grind
+  have a := LocalOrder.total M B U xs
+  rw [zero,e,Nat.add_zero] at a
+  exact a.symm
+
+/-- Conversely a fundamental support cannot escape a tight prefix. -/
+theorem closed (M : Rank α) (p : InversionMatch.Order α) (xs : List α)
+    (full : ∀ x, x ∈ xs) (U : Mask α)
+    (eq : M.r U = M.r (fun b => InversionMatch.win M p b ∧ U b))
+    (z b : α) (hz : U z) (hb : DotCells.fund M p z b) : U b := by
+  apply Classical.byContradiction
+  intro no
+  let B : Mask α := fun x => InversionMatch.win M p x ∧ U x
+  have inc : M.r B < M.r (add z B) :=
+    Rank.smaller (fun x hx => ⟨hx.1,fun e => no (e ▸ hx.2)⟩) hb.2
+  have upper := HiddenHierarchy.mono M xs full (A := add z B) (B := U)
+    (fun x hx => hx.elim (fun e => e.symm ▸ hz) (fun a => a.2))
+  change M.r U = M.r B at eq
   omega
 
 end
