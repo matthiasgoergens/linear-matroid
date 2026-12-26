@@ -8019,3 +8019,38 @@ neither case is it small enough to change the bound. A version of the
 note's theorem whose cost depended on k polynomially worse but allowed
 k = n^{1/2} at linear cost would settle the staircases; I do not see
 one.
+
+## §121 Audit of UNION_PILOT and UNION_OBSTRUCTION
+
+Merged `main` through 81f8605; `lake build` passes (1369 jobs);
+`check_union_pilot.py` passes. No error found; neither moves the
+unconditional bound. Both Lean files are skeletons with no `sorry`,
+`axiom` or `native_decide`.
+
+UNION_PILOT ((2) ~92%; bound (1) ~80%, since §4 rests on SCALED_PILOT
+and mask repair, not re-derived). Both directions of (2) were checked
+exactly over all samples on 660 cases with non-binary operands
+(ternary, GF(5) truncations, sparse paving, graphic, duals; n ≤ 7,
+d ≤ 4, every k, p = 1/2, 1/3, 3/4), where your checker is binary only:
+no violation, loss bound tight in 411. The bound is worse than
+unconditional at d = 1 and linear from d ≥ P².
+
+UNION_OBSTRUCTION (~85%). The five-lift argument was followed step by
+step and holds. Computed: the base family is a matroid with the stated
+ranks, the row map is monotone and count-preserving on all 32 rows, and
+the converse construction holds on 40 small instances with d = 2, 3.
+The exclusion quantifies over unbounded padding and cannot be
+brute-forced.
+
+Do the hard families fall in the class? Two necessary conditions follow
+from your rank formula: (N1) in a d-fold union of one matroid every
+cyclic set has rank divisible by d; (N2) in a mixed union each pair of
+nested cyclic sets with ranks differing by 1 forces a unit of rank onto
+a multiplicity-1 operand. Computed at n = 24, 40, 60: the gcd of
+circuit ranks is 1 on dense random binary, 3-sparse binary and the
+padded staircase, so none is a d-fold union with d ≥ 2. Unit-step
+chains of cyclic sets have length 7, 13, 23 on the padded staircase
+(about t, by the prefix flats), so any mixed union costs Ω(P·N) there
+(~85%); 15 at n = 60 on 3-sparse (probably linear, ~70%); 7, 7, 8 on
+dense binary (O(√N) by a first-moment count), where a mixed union with
+one small multiplicity-1 operand is not excluded by these tests.
