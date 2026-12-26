@@ -6217,3 +6217,71 @@ public menu? (b) a matroid where the number of pairs that become a 2-class
 under some flat is superlinear *and* long 2-chains exist; on the small cases
 above the two never coincide, and a family where they do is the natural
 candidate hard instance.
+
+## 93. Audit of PROXY_BUDGET and PRICE_CONTACTS
+
+A reviewer read both notes and the three Lean files (ProxyBudget, PriceContacts,
+ContactTree). By hand only: I cut the audit short, so the tree example was
+*not* brute-forced and no script was run. No wrong theorem found.
+
+**PROXY_BUDGET.md** (all conditional on hard priors; confidence high)
+
+- The coding observation m E h <= B is correct (KL against a subprobability),
+  and so is handing the decoder G at cost I(T;G|P). The o(n) there is
+  HARD_SPLITS bullet 1 and needs m fixed. Both o(n) terms in (1) and (3) are
+  hard-prior facts (chain length, disclosed information); unconditionally the
+  proof of (3) gives about 14n in place of 7n + o(n).
+- Prose error, harmless: "the proxy cannot be a current pivot because it lies
+  in an open bracket" is false as written. A report is a group of several
+  gaps, so the proxy can be a pivot interior to the group (PRICE_CONTACTS
+  says so itself). On a hit it cannot be an outer pivot, so the forecast is
+  still determined. Suggested wording: "if the proxy is a current pivot it is
+  interior to the reported group, which is still determined".
+- Ambiguity in (3): "retains at least 1/K of its ranks" must mean at least
+  1/K of the *old intersection* (as the proof and Lean `shrink` use). Read as
+  the report's own ranks, every nesting hit would land in F.
+- (2): the constant 2n relies on S being placed in P and not charged; applying
+  (1) literally gives 3n. One clarifying clause would help. Miss probability
+  without replacement is C(n-d,s)/C(n,s) <= exp(-d/log n): fine.
+- Multiplicity code: correct (any competing assignment is pointwise no larger,
+  so equal multiplicities force equality); 2n bits suffice where you write 4n.
+- Longer-tail truncation: constants check out.
+- Not verified: the input "o(n) labels of mutual degree at most d" from
+  MUTUAL_BRACKET / the CHAIN_PROBE row lemma.
+
+**PRICE_CONTACTS.md** (confidence high)
+
+- Theorem (2), b E B <= 10n + C, is correct and really is unconditional: G is
+  a subset of the labels, so n bits; no chain-length or information hypothesis
+  enters. The insertion-rank code is at most 4q + 2n <= 6n, so the theorem
+  could read 8n + C. Small gap in the statement: B should count coloured pairs
+  only, since V has blanks.
+- Tight-edge argument, path test, the corollary for k matchings, the depth
+  entropy bound (b*gamma - 10)n - 1 and the marking argument: all correct.
+- Comparison consequence: correct given MUTUAL_BRACKET's hidden-graph lemma
+  (König applies; the exchange graph is bipartite). Row lemma not verified.
+  The SEAL spanning-forest extension was not read.
+- Tree example: correct by hand (prefix-quota matroid, exchange iff y precedes
+  x, capacity 2^(h+1) - 1 with the root and 2(2^h - 1) without). Not brute
+  forced; h = 1, 2 at pair level and h = 3 at node level are feasible if you
+  want a script.
+
+**Lean.** No sorry/admit/native_decide/axiom in the three files. They check
+exactly what the prose says and no more: `guesses`, `shrink`, `capacity` are
+counting; `same`, `prices`, `barriers` are the price invariants on an abstract
+relation; ContactTree is arithmetic, with the single-branch capacity taken as
+a constructor hypothesis of `Load.take`. Nothing connects these to a matroid's
+exchange relation or to the experiment.
+
+**Reading.** PROXY_BUDGET adds conditions a counterexample must satisfy
+(bracket degrees between omega(1) and eps log n; star nesting). PRICE_CONTACTS
+(2) is the first unconditional inequality in this line, but it bounds
+non-nested pairs only for colourings whose label vector is cheap, and your own
+tree shows Theta(log n) colours can be needed. Neither moves the upper bound.
+
+One link to §92: your tree example is a nested matroid whose near structure is
+a forest of chains of flats, i.e. exactly the shape the chain scan (case 4 of
+92.5) handles with a fixed public forest. So on nested matroids the "many
+colours" obstruction is not a comparison obstruction. The instance to look
+for is one where compatible colours are many *and* the forest is not public,
+which is again question (b) of 92.5.
