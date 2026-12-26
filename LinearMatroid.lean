@@ -575,3 +575,4 @@ import LinearMatroid.IntervalContract
 import LinearMatroid.InterfaceCorners
 import LinearMatroid.DelayPacks
 import LinearMatroid.PackThresholds
+import LinearMatroid.SlotCache

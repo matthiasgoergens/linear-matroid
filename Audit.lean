@@ -2995,3 +2995,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DelayPacks.firstCross
 #print axioms LinearMatroid.DelayPacks.orderedTriangle
 #print axioms LinearMatroid.DelayPacks.blockerLoses
+#print axioms LinearMatroid.SlotCache.extend
+#print axioms LinearMatroid.SlotCache.reset
+#print axioms LinearMatroid.SlotCache.bill
+#print axioms LinearMatroid.SlotCache.total
