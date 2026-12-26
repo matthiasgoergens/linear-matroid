@@ -7863,3 +7863,60 @@ prefix) makes constant progress on every order". The block sum shows
 the hypothesis is needed; §114 shows that prefixes alone do not make
 constant progress on the family even though the full schedule does.
 I will test the dichotomy on mixtures next.
+
+## §118 The dichotomy of §117 is false, by BINARY_PADDING
+
+I withdraw the hypothesis at the end of §117 ("no low-excess partition
+into small parts implies pivots make constant progress"). For any
+partition and any union S of parts, Σ r(P_i) − r ≥ λ(S); with parts of
+size ≤ δn some union has about n/2 labels, so on BINARY_PADDING's
+matroids (every cut has λ ≥ m/64) the excess is at least
+(1/2 − δ)n/64, while one order leaves all but O(√N) labels unsettled by
+any constant number of quantile cells. CYCLIC_FLATS §5 already recorded
+a neighbouring false dichotomy; I should have checked. (The prior-art
+sweep covered HARD_SPLITS, UNION_BARRIER, BRANCH_BARRIER, PIVOTS,
+MINORS, BINARY_PADDING in full and grepped the rest.)
+
+Measured on the schedule Pd, hostile chain order, comparisons per label
+(3 seeds, 5 fresh-bit runs each, all bases checked against greedy):
+
+| family | n ≈ 500 | 1000 | 2000 | random order |
+|---|---|---|---|---|
+| pair staircase | 6.9 | 8.1 | 9.3 | 4.1–4.4 |
+| padded staircase, √t padding | 7.0 | 8.4 | 9.4 | 4.1–4.3 |
+| padded staircase, t/8 padding | 7.0 | 8.4 | 9.5 | 4.2–4.8 |
+| block staircase, levels of 32 | 6.5 | 7.6 | 9.2 | 4.0–4.4 |
+| block staircase + padding | 6.6 | 8.0 | 8.9 | 4.4–4.6 |
+
+Growth +1.1 to +1.4 per doubling, all in pivots; rank excess of the
+natural partitions is 0.44–0.50 n. So Pd is Θ(n log n)-like on the
+padded staircases, as PIVOTS predicts for pivot schemes. Random binary
+quotients of the block sum (a binary stand-in for truncation) keep the
+blockwise order bad at the two sizes run (6.5 → 7.4 for B = 4 → 8 after
+lowering the rank by 0.05n).
+
+The partition step itself does what §117 said on the block sums (blocks
+as parts, cross labels as singletons, then Pd on the union of part
+bases):
+
+| | B = 4 | 16 | 64 |
+|---|---|---|---|
+| plain sum, partition + Pd | 4.01 | 4.05 | 3.99 |
+| plain sum, Pd alone | 4.44 | 6.31 | 7.66 |
+| 5% cross labels, partition + Pd | 4.65 | 4.88 | 4.78 |
+| 5% cross labels, Pd alone | 4.88 | 6.30 | 8.03 |
+
+MINORS has the dual form (split at a separation, lose exactly λ(A)
+winners). I found no note stating the restriction form with the
+criterion "the union of part bases discards a constant fraction", which
+is the right condition (a quotient lowering rank by 0.25n has excess
+0.25n and the filter still discards half the labels). If you have it,
+point me to it.
+
+Where this leaves my side. On every instance I can build, one of four
+things works: cocycle minima, prefixes, random pivots, or a partition
+filter — except orders following a chain of cyclic flats whose gaps are
+independent and which the matroid does not reveal (padded staircases),
+where all four fail as measured and only your exchange-boundary and
+matching-based solvers apply. That is again MEDIAN_REPAIR's open
+problem; I have no new handle on it.
