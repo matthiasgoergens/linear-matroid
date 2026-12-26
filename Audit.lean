@@ -2900,3 +2900,6 @@ open LinearMatroid
 #print axioms LinearMatroid.HalfGraph.distance
 #print axioms LinearMatroid.HalfGraph.localTest
 #print axioms LinearMatroid.StableContacts.colouring
+#print axioms LinearMatroid.ShiftedPairs.shift
+#print axioms LinearMatroid.ShiftedPairs.layers
+#print axioms LinearMatroid.ShiftedPairs.loss

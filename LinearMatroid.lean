@@ -555,3 +555,4 @@ import LinearMatroid.RecordCaps
 import LinearMatroid.CapWindows
 import LinearMatroid.HalfGraph
 import LinearMatroid.StableContacts
+import LinearMatroid.ShiftedPairs

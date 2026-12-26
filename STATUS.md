@@ -1,5 +1,10 @@
 # Research status, 27 December 2026
 
+[Shifting the matching](SHIFTED_PAIRS.md) gives linear loss after
+deletions in the disjoint-pair case on classes excluding one fan
+and one staircase. It also bounds the height of ordered connected
+partitions of a fundamental graph.
+
 [Common prices on connected groups](STABLE_CONTACTS.md) give
 deterministic linear preparation on classes excluding one fan and
 one staircase. Outside a small exceptional set every unresolved
