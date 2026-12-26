@@ -1,5 +1,10 @@
 # A linear comparison algorithm for covering improving exchanges
 
+[Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
+comparisons for fixed accuracy. A reference basis whose improving
+exchanges have maximum matching size bounded away from full rank
+by a constant fraction now suffices for a majority step.
+
 [Uniform first blockers](UNIFORM_BLOCKER.md) cost Θ(n log log n)
 expected comparisons in the worst case even on a fan with a fixed
 optimum. The cover alone takes expected linear comparisons.

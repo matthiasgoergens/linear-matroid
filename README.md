@@ -5,6 +5,28 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
+hard sequence if linear optimisation fails. Even an auxiliary problem
+whose winners almost all lift cannot gain a linear rank excess.
+
+[Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
+auxiliary problem. For restrictions the best expected score is
+a distance to a transformed basis polytope at balanced rank.
+
+[Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
+comparisons for fixed accuracy. A reference basis whose improving
+exchanges have maximum matching size bounded away from full rank
+by a constant fraction now suffices for a majority step.
+
+[Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
+when no contraction works in either direction. For ordered buckets
+the best margin equals the minimum overlap of two possible optima.
+
+[Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
+condition for expected linear comparisons. In the smaller orientation
+find a list covering the projected winners with more winners than
+surplus candidates by a linear margin.
+
 [Sharing a cover across a tree](SWITCH_COVER.md) charges repeated
 violations once per constant-sign run. A single ordinary cover
 suffices for an arbitrary sequence of feasible unordered swaps

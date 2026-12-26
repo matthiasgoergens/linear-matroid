@@ -1,5 +1,31 @@
 # Research status, 26 December 2026
 
+[Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
+hard sequence if linear optimisation fails. Even an auxiliary problem
+whose winners almost all lift cannot gain a linear rank excess.
+
+[Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
+auxiliary problem. For restrictions the best expected score is
+a distance to a transformed basis polytope at balanced rank.
+
+[Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
+comparisons for fixed accuracy. A reference basis whose improving
+exchanges have maximum matching size bounded away from full rank
+by a constant fraction now suffices for a majority step.
+
+[Balanced uncertainty](PAIR_OVERLAP.md) separates the two parameters
+on general transcripts. Any two answers share at least n/12 labels,
+yet four possible answers give every label a win exactly twice.
+
+[Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
+when no contraction works in either direction. For ordered buckets
+the best margin equals the minimum overlap of two possible optima.
+
+[Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
+condition for expected linear comparisons. In the smaller orientation
+find a list covering the projected winners with more winners than
+surplus candidates by a linear margin.
+
 [Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
 O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
 A harmonic identity limits adaptive sample sizes in the empty-mask
