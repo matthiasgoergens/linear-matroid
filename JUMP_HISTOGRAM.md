@@ -190,3 +190,7 @@ different partner sets alone no longer forces us to sort S.
 Run `python3 check_jump_histogram.py` for small exhaustive order
 checks with coverage functions and random binary matroid checks
 of the local conflict count.
+
+[Shrinking scans](SHRINKING_SCAN.md) extend the bound to arbitrary
+history-dependent deletions and allow a different exceptional set
+of missing endpoints in each candidate.

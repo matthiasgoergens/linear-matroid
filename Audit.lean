@@ -2436,3 +2436,8 @@ open LinearMatroid
 #print axioms LinearMatroid.JumpHistogram.better
 #print axioms LinearMatroid.JumpHistogram.distinct
 #print axioms LinearMatroid.JumpHistogram.decode
+#print axioms LinearMatroid.ShrinkingScan.initial
+#print axioms LinearMatroid.ShrinkingScan.uniqueKeys
+#print axioms LinearMatroid.ShrinkingScan.firstDifference
+#print axioms LinearMatroid.ShrinkingScan.arcLive
+#print axioms LinearMatroid.ShrinkingScan.star
