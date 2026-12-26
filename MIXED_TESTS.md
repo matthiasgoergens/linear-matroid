@@ -1,5 +1,9 @@
 # Change the common basis before testing
 
+[Restoring deleted labels](RESTORE_TEST.md) lets us set matched pairs
+aside without a common basis. For two surviving matchings, any large
+loss requires many paths through bad pairs alone.
+
 In the [pair problem](PAIR_BUDGET.md) we want O(k) unmatched pairs
 after removing k labels from two reversed exchange graphs. Three
 ways to spend a rank budget are [common orders](DOT_LAYERS.md),

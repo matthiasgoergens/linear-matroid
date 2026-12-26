@@ -1,5 +1,9 @@
 # Charging broken pairs to ranks on a line
 
+[Restoring deleted labels](RESTORE_TEST.md) lets us set matched pairs
+aside without a common basis. For two surviving matchings, any large
+loss requires many paths through bad pairs alone.
+
 [Changing the common basis](MIXED_TESTS.md) reduces a logarithmic
 test-cover lower bound to three tests on a binary family. A general
 pivot criterion gives linear matching loss under a path condition.

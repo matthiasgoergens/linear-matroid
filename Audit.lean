@@ -2737,3 +2737,6 @@ open LinearMatroid
 #print axioms LinearMatroid.MixedTests.triangular
 #print axioms LinearMatroid.MixedTests.chains
 #print axioms LinearMatroid.MixedTests.cover
+#print axioms LinearMatroid.RestoreTest.restore
+#print axioms LinearMatroid.RestoreTest.test
+#print axioms LinearMatroid.RestoreTest.loss
