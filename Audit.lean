@@ -2903,3 +2903,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ShiftedPairs.shift
 #print axioms LinearMatroid.ShiftedPairs.layers
 #print axioms LinearMatroid.ShiftedPairs.loss
+#print axioms LinearMatroid.ChainThinning.many
+#print axioms LinearMatroid.PackingComb.bounded
+#print axioms LinearMatroid.PackingComb.hierarchy

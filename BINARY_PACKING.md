@@ -185,3 +185,29 @@ the Ramsey bound nor the exhaustive plan search is practical.
 Arbitrary matroids still permit unbounded binary trees, for example
 on a long induced path one can keep splitting into two subpaths
 separated by a discarded vertex.
+
+## What Lean checks
+
+[ChainThinning.lean](LinearMatroid/ChainThinning.lean) proves a
+uniform finite bound for simultaneously thinning any finite list of
+Boolean tests on chains. It combines the two inductions by keeping
+separate desired heights for the two colours. The bound is independent
+of the node type, order and tests.
+
+[PackingComb.lean](LinearMatroid/PackingComb.lean), theorem
+`hierarchy`, proves the graph lemma using a diameter bound in every
+connected induced subgraph and exclusion of a half-graph. The input
+regions are nonempty and connected, nested along strict ancestry
+and disjoint and anticomplete on incomparable branches. The proof
+constructs the padded paths, extracts the spine and side branches,
+and verifies both the distance and the staggered half-graph
+arguments. In a bipartite graph the cross-edge pattern it returns
+is automatically induced. The diameter hypothesis follows from
+induced path exclusion by taking a shortest path.
+
+The matroid lift, exclusion arguments and composition of the
+comparison algorithm are written proofs. The earlier Lean results
+for [packing depth](PACKING_DEPTH.md#scope-of-verification) and
+[closing components](SEAL.md#what-has-been-checked) check parts
+of the algorithmic transfer. There is no end-to-end Lean theorem
+for the expected comparison bound here.

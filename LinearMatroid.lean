@@ -556,3 +556,5 @@ import LinearMatroid.CapWindows
 import LinearMatroid.HalfGraph
 import LinearMatroid.StableContacts
 import LinearMatroid.ShiftedPairs
+import LinearMatroid.ChainThinning
+import LinearMatroid.PackingComb
