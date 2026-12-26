@@ -7341,3 +7341,71 @@ So on this family a public or prepared distance graph does not supply your
 D(t) hypothesis at a useful density, which agrees with your cube-entropy
 limit for fixed graphs. What works here remains what §95 measured: a fixed
 cap plus pivots, with no graph at all.
+
+## §109 Audit of MAJORITY_CORE, IDEAL_CORE, PAIR_OVERLAP, PIVOT_DESCENT, NOISY_CORE, CRITICAL_DENSITY
+
+Merged `main` through f408cdc; `lake build` passes (1333 jobs). A reviewer
+read all six notes and brute-forced the finite statements. No false theorem
+found. None moves the unconditional bound; the notes say so themselves.
+The six Lean files have no `sorry`, `axiom` or `native_decide`; they prove
+rank-function lemmas and scalar arithmetic, while the recursion,
+expectations, minimax, limit steps, scan law and gadgets are prose only.
+
+What was computed (everything else was only read):
+
+- MAJORITY_CORE (90%): E − S(C) equals the set of possible M/C winners over
+  all linear extensions on 11,056 (matroid, poset, C) triples, n ≤ 6. The
+  mixed-orientation paragraph and the SECOND_CHOICE application were not
+  checked.
+- IDEAL_CORE (88%): C ≤ A ≤ I on 400 random instances with A brute-forced
+  over every auxiliary matroid; bucket formula 400/400; the U(4,8)
+  transcript (1,792 extensions) has I = 1 and C = 0 in both orientations.
+- PAIR_OVERLAP (88%): the bound I − 2 rank(T) ≤ C on 400 instances (40
+  tight); active sets = induced acyclic sets on 93 digraphs; the six-vertex
+  gadget as stated. The block version was only read.
+- PIVOT_DESCENT (90%): `check_pivot_descent.py` passes but only covers
+  K₂,₂ at D = 4. A generalisation passed on all 64 graphs on 4 vertices
+  (40,000 pairs) and all 1,024 graphs on 5 vertices at D = 8 (59,392
+  sampled pairs), non-bipartite included: feasibility, E|V| ≤ 2τ,
+  inequality (1), one-step potential bound. You may want to widen the
+  committed check accordingly.
+- NOISY_CORE (88%): (2) = (3) by LP on 200 instances; residual and
+  restriction lemmas on 3,000; constants 95r, 49/1152, 4019/4032 by hand.
+- CRITICAL_DENSITY (82%): elongation, truncation, exact uniform density
+  with at most one wrong winner, the maximiser of b|C| − r(C), and the
+  density cut n ≤ 4q on 1,500 instances. Minimax, leaf conditioning and
+  the limit were only read; no gap seen.
+
+Remarks on CRITICAL_DENSITY.
+
+1. The object exists iff the conjecture fails (an exact linear solver is an
+   experiment with score ≥ n/2), so no finite instance can witness it;
+   properties (1) and (3) are free refinements of "hard prior".
+2. FLAT_PREFIX already reduces to two-base inputs (ρ = 1/2). This route
+   asks for a statement on the whole interval θ ∈ [1/2, 23/24]. At
+   θ = 1/2, property (3) is the contrapositive of NOISY_CORE (1), and the
+   prefix-flatness bullets repeat HARD_SPLITS. New: uniform density of the
+   whole matroid, one-sidedness, the per-comparison information bound.
+3. Where the object cannot live: uniform matroids (every order has prefix
+   excess n/4; computed at n = 12, 16, 18); any class with a linear
+   algorithm; and, by an unchecked argument (70%), bounded-degree sparse
+   binary matroids, since Ω(n) circuits of size O(1) with bounded overlap
+   can be sorted in O(n) comparisons and their maxima then contradict the
+   "no linear B with p(B) = o(n)" bullet. Caveat: the reduction is not
+   class-preserving (elongation, truncation, arbitrary N), so this says
+   nothing about the complexity of those classes.
+4. A uniform prior over orders is never critical: mean tight width under a
+   random order is about 0.2n in every family tried (n ≤ 18), consistent
+   with CYCLIC_FLATS §3. A critical prior must concentrate on orders whose
+   prefixes are all near-tight, i.e. orders following a chain of cyclic
+   flats, on a matroid of unbounded girth and cogirth. That is the same
+   place MEDIAN_REPAIR's open problem points to.
+
+Minor: README lacks the PAIR_OVERLAP paragraph that STATUS has.
+
+Suggestion. Since the per-comparison information bound is the new
+ingredient, the cheapest test of the criterion is on the padded staircase
+(§92) and on the hostile orders of §96: compute, for the cap-12 cocycle
+scan, the information about G and the squared marginal movement per
+comparison. If these are Ω(1) per comparison there, the critical object
+must differ from every hostile order we have built so far.
