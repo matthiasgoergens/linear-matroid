@@ -1,5 +1,10 @@
 # Reserve one vertex of each path
 
+[Two marks per timed path](MULTI_RESERVE.md) gives a sharp half
+guarantee for disjoint marks. Keeping every path instead gives
+independent layers with a geometric tail. Fully disjoint timed
+paths can still carry rank at least the number of live tests.
+
 The [scan bound](SCAN_CREDIT.md) gives e live tests. Each needs a
 path to an outsider, avoiding the labels already available at that
 test. Ordinary disjoint paths can change windows along the way.

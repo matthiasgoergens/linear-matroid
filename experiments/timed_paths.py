@@ -1,6 +1,7 @@
 """Full binary counterexample to vertex-disjoint timed escapes."""
 from interval_factor import inverse, indices
 from rank_split import rank
+from multi_reserve import check
 
 
 def example():
@@ -78,6 +79,8 @@ def example():
     paths = {x:walk(x,allowed) for x,allowed in live.items()}
     assert paths == {'x':{'xad','xbh','xabh'},'y':{'yabh'}}
     assert all(set(s)&set(t) for s in paths['x'] for t in paths['y'])
+    assert all({s[1],s[-1]} & {t[1],t[-1]} for s in paths["x"] for t in paths["y"])
+    check([(z,(U-live[z]) | I) for z in ("y","x")],I | N,X-N,L,r)
     print({k:sorted(t) for k,t in paths.items()})
 
 
@@ -119,6 +122,7 @@ def reserve(X,Y,I,J,row,col,p,q,r,greedy,S):
             tests.append((x,T))
         for j in part[x]:
             pool |= (F[j] | {j}) & L.get(x,set()) & (D | S)
+    check(tests,K | Z,D,L,r)
     for first in (True,False):
         booked = set()
         for x,T in tests:

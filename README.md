@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Two marks per timed path](MULTI_RESERVE.md) gives a sharp half
+guarantee for disjoint marks. Keeping every path instead gives
+independent layers with a geometric tail. Fully disjoint timed
+paths can still carry rank at least the number of live tests.
+
 [Reserve one vertex of each path](TIMED_PATHS.md) respects the
 individual scan windows and gives independent representatives.
 The resulting rank bound ignores conflicts between strong components.

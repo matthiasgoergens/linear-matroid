@@ -2862,3 +2862,11 @@ open LinearMatroid
 #print axioms LinearMatroid.TimedPaths.reserve
 #print axioms LinearMatroid.TimedPaths.internal
 #print axioms LinearMatroid.TimedPaths.singleton
+#print axioms LinearMatroid.MultiReserve.pack
+#print axioms LinearMatroid.MultiReserve.cap
+#print axioms LinearMatroid.MultiReserve.two
+#print axioms LinearMatroid.MultiReserve.whole
+#print axioms LinearMatroid.ReserveLayers.independent
+#print axioms LinearMatroid.ReserveLayers.half
+#print axioms LinearMatroid.ReserveLayers.tail
+#print axioms LinearMatroid.ReserveLayers.schedule
