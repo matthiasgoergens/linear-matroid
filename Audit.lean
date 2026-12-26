@@ -2641,3 +2641,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PairKernel.hidden
 #print axioms LinearMatroid.PairKernel.strip
 #print axioms LinearMatroid.PairKernel.persist
+#print axioms LinearMatroid.RankTail.bound
+#print axioms LinearMatroid.RankTail.growth
+#print axioms LinearMatroid.RankTail.killed
+#print axioms LinearMatroid.RankTail.chunk

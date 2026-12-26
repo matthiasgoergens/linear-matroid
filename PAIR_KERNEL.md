@@ -1,5 +1,9 @@
 # A symmetric rank table with an arbitrary residual matroid
 
+[A rank bound on late rejections](RANK_TAIL.md) makes the paired
+reduction robust. Additive rank error e leaves at most 2h+84e
+undecided labels after six small-error repairs.
+
 Partition 8h labels into m = 4h pairs, h ≥ 1. Suppose the rank of
 the union of **any** j pairs is
 

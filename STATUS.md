@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[A rank bound on late rejections](RANK_TAIL.md) makes the paired
+reduction robust. Additive rank error e leaves at most 2h+84e
+undecided labels after six small-error repairs.
+
 [A symmetric rank table on pairs](PAIR_KERNEL.md) lets two selections
 settle three quarters of the labels. The remaining quarter can carry
 an arbitrary balanced matroid. Even on ordinary lifted pairs, choosing
