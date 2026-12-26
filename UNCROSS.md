@@ -1,5 +1,10 @@
 # Which matroids let us draw the exchanges without crossings?
 
+[Deterministic chain joins](CHAIN_JOIN.md) certify almost all of
+every monotone subsequence simultaneously in linear comparisons.
+The local version limits disagreements on disjoint intervals even
+when their relative order is arbitrary.
+
 The [interval release algorithm](RANGE_RELEASE.md) suggested looking at
 the **disagreements** between two possible answers in the public slot
 order. Here is a structural test on an arbitrary matroid with a fixed

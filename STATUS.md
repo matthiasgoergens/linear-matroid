@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Deterministic chain joins](CHAIN_JOIN.md) certify almost all of
+every monotone subsequence simultaneously in linear comparisons.
+The local version limits disagreements on disjoint intervals even
+when their relative order is arbitrary.
+
 [Uniform first blockers](UNIFORM_BLOCKER.md) cost Θ(n log log n)
 expected comparisons in the worst case even on a fan with a fixed
 optimum. The cover alone takes expected linear comparisons.

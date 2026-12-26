@@ -1,5 +1,10 @@
 # Sorting almost all of an unknown subsequence
 
+[Deterministic chain joins](CHAIN_JOIN.md) certify almost all of
+every monotone subsequence simultaneously in linear comparisons.
+The local version limits disagreements on disjoint intervals even
+when their relative order is arbitrary.
+
 Suppose someone hands us a menu of ordered lists of labels. One of
 them, S, is in the true weight order. We don't know which one, and
 the labels outside S may be interleaved arbitrarily. Can we recover

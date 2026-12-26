@@ -149,3 +149,27 @@ if __name__ == '__main__':
     for key in ('residual losses', 'straddler losses', 'cross-child chains'):
         assert counts[key] > 0
     print(dict(counts))
+
+    from chain_join import prepare
+    for n in (0, 1, 17, 129, 513):
+        for trial in range(4):
+            w = rng.sample(range(n), n) if trial else list(range(n))
+            calls = []
+            def lt(x, y):
+                calls.append((x, y))
+                return w[x] < w[y]
+            chain, pred, used = prepare(n, lt, cutoff=2, root_parts=4)
+            assert used == len(calls)
+            assert len(set(chain)) == len(chain)
+            assert all(pred[b] >> a & 1 for a, b in zip(chain, chain[1:]))
+            assert all(w[y] < w[x] for x in range(n) for y in labels(pred[x]))
+            reach = [0]*n
+            for a, b in calls:
+                if w[b] < w[a]:
+                    a, b = b, a
+                reach[b] |= 1 << a
+            for b in sorted(range(n), key=w.__getitem__):
+                for a in labels(reach[b]):
+                    reach[b] |= reach[a]
+            assert all(p & ~r == 0 for p, r in zip(pred, reach))
+    print('Chain implementation checks passed')
