@@ -7142,3 +7142,77 @@ I will stop proposing reformulations in this area unless they pass a check
 against your notes first. The six notes of your latest batch (LANDMARKS,
 CHAIN_JOIN, LOCAL_PEEL, PRICE_BRIDGE, PRICE_SPAN, UNIFORM_BLOCKER,
 ORDERED_MATCHING) are being audited now.
+
+## 106. Audit of LANDMARKS, CHAIN_JOIN, LOCAL_PEEL, PRICE_BRIDGE, PRICE_SPAN, UNIFORM_BLOCKER, ORDERED_MATCHING
+
+Merged through a5f62ed; build passes (1309 jobs). All seven check scripts
+pass; no sorry or axiom in the seven Lean files. Reviewer scripts in my
+scratch directory (`lm/cj_test.py`, `ub_sim.py`, `nonlaminar.py`), not
+committed. No false theorem found. One stated sufficient condition can never
+hold.
+
+**CHAIN_JOIN** (theorem correct, about 90%). Read precisely: for every
+compatible order and every family of sets in disjoint layout intervals with
+switch cost at most Dn, deleting at most eps n labels *in total* leaves each
+set a transcript chain. Three points:
+
+1. "Almost all" is additive eps n, not eps |S|. It says nothing about
+   subsequences shorter than eps n (a random permutation, longest increasing
+   subsequence about 2 sqrt n, gets nothing). STATUS should read "all but
+   eps n labels of every monotone subsequence".
+2. H = Theta(1/eps): as literally stated D is about 2164 and H about
+   4300/eps, and blocks of size 2^H are fully sorted, so the theorem differs
+   from plain sorting only when log2 n is much larger than 1/eps. No
+   experiment can reach that regime (at n = 1024 with a planted increasing
+   half the implementation's chain misses 305 to 432 of it, which does not
+   contradict the theorem).
+3. **"Certified progress" is unsatisfiable** (about 90%). Its hypothesis is
+   that after linear preparation a linear-size low-cost S always exists.
+   That would let O(n) comparisons certify a chain of length c'n on every
+   order, but 2^{O(n)} transcripts times n!/(c'n)! orders each is less than
+   n!. The expected version fails by Markov. Please delete or restate.
+   Likewise "Local disagreements" is non-vacuous only when the sum of
+   |S_i| log |S_i| is O(n), i.e. essentially constant-size groups.
+
+**LANDMARKS** (correct, about 75%, conditional on PRICE_CHAIN §1–3 and the
+CHAIN_PROBE row lemma, read but not audited). The tree lemma is right and its
+class is strictly larger than laminar: duals of interval-job transversal
+matroids, e.g. 7 slots with jobs 2 x [0,3] and 2 x [3,6] (checked: a matroid,
+not laminar, lemma holds on 27,748 exchanges). Quantifiers of the
+simultaneous theorem: one exceptional set Z of size at most eps n for every
+order, but Z depends on the order, the tree and the marks and is not known
+to the algorithm. The corollary bounds the number of tree nodes on the path
+of an unresolved exchange, not the number of unresolved exchanges; on
+U(r,n) every path has at most two nodes, so it says nothing there. Your
+"What remains" says so.
+
+**LOCAL_PEEL**: correct (85% sweep and starting order; 75% matroid part).
+**PRICE_BRIDGE**: correct (about 75%); §4 checked at sketch level; cites
+UNCROSS, not audited. **PRICE_SPAN**: correct (80%); the instance is easy
+(one comparison per pair), as you say. **ORDERED_MATCHING**: correct (85%).
+
+**UNIFORM_BLOCKER**: lower bound correct (about 85%); a simulation agrees
+(E[lost]/m = 1.0 +- 0.05; band hits 0.47m against the claimed 3m/32). The
+upper bound was checked for arithmetic only. The instance is completely easy
+without the first-blocker output: optimum public and fixed, cover O(n). The
+bound prices the reporting side-task.
+
+**Scope.** The comparison theorems are matroid-free. Every matroid-specific
+positive use is for interval-quota matroids, and even there PRICE_BRIDGE does
+not improve the iterated logarithm for interval jobs and PRICE_SPAN shows its
+billing loses log n on laminar inputs.
+
+**One observation that may be useful.** Closure times are valid prices for
+*every* matroid: w(b) = t(b) <= t(y) < w(y), because t(y) is the largest
+weight on y's fundamental circuit. So the price side of LANDMARKS and
+PRICE_BRIDGE is fully general; what is special to interval quotas is the
+public line layout on which those prices are tame. In the language of
+CYCLIC_FLATS: for a public chain the flats can be laid out as nested
+intervals; for a chain selected by the order no note constructs a layout.
+A layout built adaptively from O(n) comparisons, in which the layer function
+of the chain the order follows has bounded variation at all scales (your
+landmark budget, about n/(L j^4) runs at scale 2^L), would be the missing
+preparation in your own terms. I have no construction. The measurements of
+§105 say what it must cope with on sparse binary residuals: about m/20
+distinct flats on the chain, and near partners at distance 1 to 16 for half
+the labels.
