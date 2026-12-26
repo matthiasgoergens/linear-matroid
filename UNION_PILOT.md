@@ -1,5 +1,9 @@
 # Scale the number of copies of an arbitrary matroid
 
+[Padding repeated unions](UNION_OBSTRUCTION.md) cannot produce Vámos
+even by minors when every multiplicity is at least three. Arbitrarily
+high multiplicities give exactly the minors of transversal matroids.
+
 Let N be **any** matroid on n labels. We want the cheapest maximum-size
 set that can be coloured with d colours, each colour independent in N.
 For example N may be graphic and we want as many edges as possible

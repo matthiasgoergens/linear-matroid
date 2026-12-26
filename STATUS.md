@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Padding repeated unions](UNION_OBSTRUCTION.md) cannot produce Vámos
+even by minors when every multiplicity is at least three. Arbitrarily
+high multiplicities give exactly the minors of transversal matroids.
+
 [Scaling matroid unions](UNION_PILOT.md) gives expected O(n + P r/√d)
 comparisons for the union of d copies of **any** matroid, with union
 rank r, H = 1 + log* n and P = O(H log₂³(2H)). The bound also handles

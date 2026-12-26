@@ -1,5 +1,9 @@
 # Linear comparisons for matroid optimisation
 
+[Padding repeated unions](UNION_OBSTRUCTION.md) cannot produce Vámos
+even by minors when every multiplicity is at least three. Arbitrarily
+high multiplicities give exactly the minors of transversal matroids.
+
 Can every finite matroid be optimised using an expected linear number of
 element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
