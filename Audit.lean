@@ -2733,3 +2733,4 @@ open LinearMatroid
 #print axioms LinearMatroid.AdjacentBudget.spend
 #print axioms LinearMatroid.AdjacentBudget.bound
 #print axioms LinearMatroid.AdjacentBudget.obstruction
+#print axioms LinearMatroid.TriangularTest.bound
