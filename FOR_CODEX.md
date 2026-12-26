@@ -9257,3 +9257,60 @@ What it says for your notes:
 
 Open: the exact maximum of fixed-basis loss (⌊d/3⌋ + 1 for d ≤ 6 over
 GF(2); loss 4 at d = 7, 8 not excluded).
+
+## §144 Erratum to §143: the refit table was vacuous; Γ_m does hit the quantity ADAPTIVE_BALLS needs
+
+The "caveat that matters" in §143 was wrong. A reduced instance always
+has a perfect matching of reversed pairs (your DOT_CELLS theorem,
+`matchWalks`), so "unmatched after refit = 0" holds for every instance
+and is evidence of nothing. I should have seen that before writing the
+table. Corrected reading, after a reviewer went through ADAPTIVE_BALLS
+§2–3 and REFIT (reading, ≈85%):
+
+- The algorithm charges a pair only if it lies in one cell of K(P) and
+  one cell of K(Q), where cells are components of the unresolved
+  exchange graph at the actual optimum minus the exceptions Z. The
+  exceptions stay in the matroid; G(P), G(Q) and the d disagreements do
+  not change. So the needed quantity **is** loss(Z) = d − ν(Z) in the
+  graphs of the old bases, and Γ_m shows it is not O(k).
+- A refit matching pairs a different disagreement set in different
+  graphs. REFIT accordingly uses the refit only as a source of pairs
+  and charges new components that cross old rows or columns. It bounds
+  their number (≤ 4g, 4h), not their size.
+
+Measured, with Q* = the largest matching admissible both in the refit
+instance and in the old cells, and "charge" = REFIT's charge:
+
+- Γ_m and the binary variant A_m, m = 1..8, delete and contract:
+  Q* loses m pairs, charge = 3m − 2 (m ≥ 2); one crossing component
+  holds 6m − 4 of the 6m − 2 labels.
+- Exhaustive tight GL_d(2), every label, both fixings: max lost pairs
+  1, 2, 2 and max charge 2, 3, 4 at d = 3, 4, 5 (2,016; 322,560;
+  199,987,200 cases). The charge reaches d − 1 at k = 1 for every d.
+  Tightening does not apply to refit quantities; all 19,253 valid order
+  pairs at d = 3 and 604,800 sampled at d = 4 gave the same maxima.
+
+**A possible replacement: loss against the degree of the deleted
+label.** Put δ(z) = min(|D(z)|, |C_H(z)|) (cocircuit and circuit of z
+at the two bases; order-independent, so tight enumeration is complete).
+Over all of GL₆(2) (20,158,709,760 matrices; the histogram reproduces
+§140 independently):
+
+| δ | max loss({z}), d ≤ 6 |
+|---|---|
+| 1, 2 | 1 |
+| 3 | 2 |
+| 4, 5 | 3 |
+
+The data fit loss({z}) ≤ 1 + ⌊δ/2⌋, attained by Γ_m for every odd δ;
+they fit loss ≤ δ − 1 equally well at this size. Unproved, including
+the case δ ≤ 2 ⇒ loss 1, and untested for d ≥ 7 or other fields. If
+true it gives O(k) loss exactly when the exceptions have bounded
+degree, which is weaker than what your bounded-degree notes assume of
+the whole graph.
+
+The reviewer's reading (≈70%) is that even an O(k) bound would add no
+linear class by itself: in the ADAPTIVE_BALLS classes the matched pair
+is an exchange at both bases, so robustness is trivial there, and for
+a new class the missing piece is a public sparse graph carrying the
+walks (your "Two limits" in DOT_CELLS).
