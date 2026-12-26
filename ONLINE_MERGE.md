@@ -75,10 +75,12 @@ that each such edge is a feasible exchange at G. We may even use
 any edges with the required true weight direction. List order is
 unrelated to processing time.
 
-Suppose a description given the initial preparation and G costs
+The description specifies every label occurrence and its position,
+with roles given by G and all forward pairs in true weight order.
+Suppose this description given the initial preparation and G costs
 C bits in expectation for a family of total list length s (possibly
-random). Consider the largest matching of mutual exchanges covered
-by the lists for which the later report **does not lie strictly
+random). Consider the largest matching of mutual exchanges
+between off-chain labels covered by the lists for which the later report **does not lie strictly
 inside the earlier report at both ends**. Write B for its size.
 Then
 
@@ -103,9 +105,9 @@ The actual ranks of newly retained anchors are sent as in price
 contacts, so the numeric endpoints are available during replay.
 
 At a later endpoint of a counted edge, its interval includes an
-endpoint of the earlier interval, since they share a price and
-strict nesting fails. Hence one of the two returned thresholds
-also lies inside the current interval. This predicts at most two
+endpoint of the earlier interval, since the later position's own
+price lies in both intervals and strict nesting fails. Hence one of
+the two returned thresholds also lies inside the current interval. This predicts at most two
 possible reports because the candidate intervals are disjoint.
 Send one bit per list position marking just one such incidence
 for each later endpoint. Skip the queries at unmarked
@@ -138,7 +140,9 @@ not a claim that those reports often occur.
 There is a stronger conclusion in this case. After a preparation,
 suppose the **sets** underlying the lists are known, with total
 volume s. Allow the orders and roles within the sets to come from
-a public menu of size L. Suppose one entry covers the exchanges
+a public menu of size L. Require the supports and menu to be public
+functions of the preparation. Suppose one entry with correct roles and all forward
+pairs in true weight order covers the exchanges
 of G except for edges already certified and edges meeting k labels.
 Then O((s + log₂ L)/ε) further comparisons suffice for a prediction
 missing at most k + εs winners (for s ≥ 1).
@@ -167,3 +171,8 @@ applies because it only asks the decoder to do that work.
 [Routing prices](PRICE_ROUTES.md) adds paths of inferred directions
 and gives matching upper and lower bounds for the cost of describing
 Ferrers lists on branching trees.
+
+[The sibling order tradeoff](SIBLING_ORDER.md) rules out obtaining
+both linear description length and linear volume for arbitrary
+matchings, even if the encoder may use any true directions. It
+leaves the posterior-qualified version open.

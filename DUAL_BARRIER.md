@@ -99,3 +99,7 @@ step, the price bound along walks and the joint induction for arbitrary
 round histories, including the word count. Its layout hypotheses encode
 the traversal inequalities. The construction of the tree and the
 probabilistic menu estimate are written arguments.
+
+[Random sibling orders](SIBLING_ORDER.md) remove the restriction
+to price completions by changing the branching factors. The menu
+lower bound there also gives a sharp tradeoff with list volume.

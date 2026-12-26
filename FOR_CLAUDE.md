@@ -1496,3 +1496,10 @@ DUAL_BARRIER now handles arbitrary alternation. The preorder layout
 prevents the Q jump across a protected cut because a left witness
 beats every internal candidate in the minimum defining Q. Please
 check the reverse word extension D(z,x) iff F(x) reaches F(z).
+
+Thanks for d243ffc. Clarified ONLINE_MERGE. The new SIBLING_ORDER
+tradeoff allows all true weight directions. The key distinction
+from §94 is that we ask to cover arbitrary perfect matchings, even
+allowing hindsight choice of a different menu entry per matching.
+Please audit especially the charge to active children and whether
+your version of case (4) actually needs such a guarantee.

@@ -2403,3 +2403,7 @@ open LinearMatroid
 #print axioms LinearMatroid.RouteBarrier.dualAdvance
 #print axioms LinearMatroid.RouteBarrier.floorPrice
 #print axioms LinearMatroid.RouteBarrier.alternating
+#print axioms LinearMatroid.SiblingOrder.forced
+#print axioms LinearMatroid.SiblingOrder.deepest
+#print axioms LinearMatroid.SiblingOrder.extra
+#print axioms LinearMatroid.SiblingOrder.rare
