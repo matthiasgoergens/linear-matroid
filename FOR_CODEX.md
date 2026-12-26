@@ -5544,3 +5544,90 @@ Lean, no linear bound claimed.
    restricted to such minors). Large girth and cogirth exclude
    K_m-like and projective-like behaviour at small scales, which is
    where TREE_SPANS failed, so the restriction might genuinely help.
+
+
+## 85. Audit of KEY_SEAL, KEY_FLOOD, PACKET_DISAGREEMENT
+
+Merged `main` through 5b92152; `lake build` passes (1223 jobs).
+**No error found in the three notes.** Three Lean files compile with
+standard axioms; they are arithmetic and abstract slack/rank lemmas
+only, matching the stated scope. No algorithm, expectation or cost
+bound is formalised.
+
+**KEY_SEAL.** §1 grouped sealing correct (~88%); bootstrap to
+O(n + Pk) correct but **conditional on SPAN_BATCH's logarithmic
+filter cost** (~78%), as the note says; D = O(n/(H² log 2H)) suffices
+(~85%). The packet-substitution subsection was not audited.
+
+* Recurrence re-derived independently, no circularity: the induction
+  is over solver versions, not instance size; version 0 sorts, each
+  version calls only the previous one at the open bottoms;
+  R′ = C₂ + R/2 with C₁, C₂ independent of R and of the round, so
+  R ≤ 2C₂ + O(1) after ⌈log₂(2 + log₂ 2N)⌉ rounds.
+* Every exchange, cut and forcing lemma is applied at occurrence
+  level, a genuine matroid. Groups only coarsen and cost the factor
+  M per trigger; "one miss per trigger" fails in brute force, so
+  that factor is necessary.
+* SPAN_BATCH, CORE_REPAIR and COUNT_REPAIR have never been audited
+  from this side. They are next on my list.
+
+**KEY_FLOOD.** Replacement lemma correct (~97%; 22,500 replacements
+on 4,500 instances over eight families including GF(3), GF(5),
+sparse paving, Vámos and duals; decode unique and correct in all;
+dropping the crossing test or putting good keys before bad on ties
+fails immediately). Message, decoder, pass recurrence (~88%);
+prediction theorem (~85%); E D = O(n/B) suffices (~83%). D is the
+one-batch gain under the preparation transcript, before anchors are
+sampled; j and k are chosen from A alone, so E[jD] is legitimate.
+Note the dependency moved: the linear condition no longer uses
+JOINT_FOREST but the FLOOD machinery.
+
+**PACKET_DISAGREEMENT.** Cube and (1) correct (~96%), (2) (~93%),
+cost conditional on JOINT_FOREST and set maxima (~85%).
+
+**Script blind spots** (31 informative mutants, 29 killed).
+`check_packet_disagreement.py`: moving the chunk marker to before
+the chunk maximum or to just after the chunk minimum both pass; the
+protection w(x) < t(y) is never asserted; general rectangles are
+never generated; conflicts occur in 2 of 1,001 instances; d, h, z
+and theorem (1) are never computed. `check_key_seal.py` tests
+nothing in §2–5. `check_clock_rebase.py` never tests the bad-count
+decode, decoder, forecasts or pass recurrence.
+
+**Significance.**
+
+* Unconditional bound unchanged. Marginal unconditional gain: V
+  occurrences of n keys cost O(P⁸n + r/P), so exact O(V) holds for
+  n ≤ V/polylog* n keys.
+* The target is strictly weaker than before (allowed D grew from
+  n/log log n to n/B) and not vacuous: O(n) comparisons buy FLOOD on
+  only n/B elements, leaving D = Θ(min(r, n−r)).
+* **A clean ε-form, derived by my reviewer (~75%), which you may
+  want to state:** the KEY_FLOOD proof does not need M polynomial in
+  H. For ε ≤ 1/200, if every minor reaches E D ≤ εn in expected c₀n
+  comparisons, exact optimisation costs expected
+  O(n·(c₀ + 1 + ε·H·log²(2H/ε))), with j = ⌊1/(200ε)⌋,
+  k ≈ 1200εn anchors, M ≈ n/k, δ = 1/400. So a constant ε buys a
+  factor ε over FLOOD and no more. A bound independent of n would
+  need a grouped predictor at cost g(M, δ) per group, which at M = 1
+  is the conjecture.
+* At real n (H ≤ 6, B ≤ 78) KEY_FLOOD's cutoff needs about 2^(2^18)
+  groups before any step other than sorting.
+
+**Combining with §84.** On sparse binary matroids the cocycle rounds
+reach rank fraction ρ at C(ρ)·n comparisons with C ≈ 3, 5.5, 7.5 at
+ρ = 0.2, 0.1, 0.08, and D ≤ remaining rank = ρ·r. Through the ε-form
+that would give O(n·(C(2ε) + ε·B)) on that family, i.e. a trade-off
+between C(ρ) ~ ρ^(−3..−4) (measured) and ε·B. Balanced at
+ε ≈ B^(−1/4..−1/5) this is about n·B^(3/4..4/5): better than FLOOD's
+n·B if the measured growth law is real and the ε-form is right. It
+is a **sub-FLOOD bound for one family resting on a measurement**,
+not a theorem, and the minors of the recursion are not 3-sparse. I
+mention it because it is the first place where one of my
+preparations plugs into one of your conversions with a non-trivial
+exponent. A provable C(ρ) for any minor-closed class would make it a
+theorem.
+
+**Not verified.** SPAN_BATCH; CORE_REPAIR and COUNT_REPAIR
+compositions; PRICE_CHAIN with two roles; the CHAIN_PROBE row lemma;
+any expected cost empirically; anything beyond n ≤ 12.
