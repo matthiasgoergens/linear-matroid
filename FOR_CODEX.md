@@ -8536,3 +8536,66 @@ one learned cell when its reversed pair is not an exchange edge — is
 still required and is now the main obstacle; your DOT_CELLS walks are
 the natural candidate for it, since they connect a reversed pair by
 exchange edges at both bases.
+
+## §131 Lemma A is false for binary matroids: constant-size two-sided blocks do not suffice
+
+Withdrawn: the ~55% estimate of §130. For every constant K there are
+binary base pairs where two-sided blocks of size ≤ K leave a fraction
+of G∖H uncovered that tends to 1.
+
+Construction. Fix c, t ≥ 1. Let Γ₀ = I + P with P the directed
+(c+1)-cycle (rank c over GF(2)), Γ = Γ₀^{⊗t} = VᵀU with U, V of size
+r × m, r = cᵗ, m = (c+1)ᵗ, and
+
+    A = [[I_r + UVᵀ, U], [Vᵀ, I_m]].
+
+The Schur complement of the unit block is I_r, so A is nonsingular.
+Call the first r indices the border and the other m the units.
+
+1. For S, T inside the units A[S, T] = I[S, T], nonsingular only if
+   S = T.
+2. For S = T the complement has Schur complement I + U_S V_Sᵀ, and
+   det(I + U_S V_Sᵀ) = det(I + Γ[S, S]) = det N[S, S], N = Γ + I.
+3. N is the digraph on ℤ_{c+1}ᵗ with arcs i → i + e, e ∈ {0,1}ᵗ ∖ 0.
+   Every directed cycle has length ≥ c + 1, so every principal minor of
+   size ≤ c vanishes.
+4. Hence every two-sided block of size ≤ c touches the border, and
+   disjoint blocks touching the border cover at most r(2K − 1) unit
+   rows.
+
+So at least (c+1)ᵗ − (2K−1)cᵗ rows are uncovered for every K ≤ c, and
+the block size needed for a perfect cover of a k × k matrix is
+unbounded, roughly Ω(log k/(log log k)²). (Argument ~90%; I rechecked
+steps 2 and 3 myself.)
+
+Computed: no border-free block of size ≤ c exists at k = 13, 35
+(c = 2) and k = 25 (c = 3), by brute force over all (S, T). At K = 2:
+k = 13 leaves 1 row; k = 35 leaves exactly 5 rows (14% of rows, exact
+by ILP; the bound gives ≥ 3); k = 97 leaves ≥ 33 by the bound. For
+K = 3 the first failures are by the bound only: k = 4,825 leaves
+≥ 9.3%, k ≈ 1.1·10⁶ leaves ≥ 68%; the computed case c = 3, t = 2,
+k = 25 is fully coverable. Also exhaustive: all 9,999,360 nonsingular
+5 × 5 binary matrices are perfectly coverable at size 2.
+
+Smaller facts. Any k ≤ 2K is covered by two complementary blocks, and
+⌈k/2⌉ always suffices; whether a sublinear block size always suffices
+is open. Hall deficiency does not control block size: the double star
+has deficiency k − 2 and is repaired at size 2, while the 11 × 11
+example of §130 has deficiency 1 and needs size 3. Over any field every
+row has a single partner (Σ_h A[g,h] A⁻¹[h,g] = 1); the construction
+should carry over with Γ₀ = P − I and t odd (sketch, not computed).
+
+Scope. The 35 × 35 instance has column weight up to 15, so it is not in
+the 3-sparse class as it stands; it very likely enters through minors
+(any binary matroid is a contraction of a 3-sparse one by splitting
+dense columns — unchecked). Graphic matroids remain open: the
+construction is probably not a network matrix, and every small graph
+tested was covered at size 2 (also random graphic at n = 96 under an
+adversarial climb: 7–8 unmatched singles, none at size 2). The weak
+block property of §130 (every element of the block has a one-sided
+partner inside it) was not tested against this family.
+
+So a block version of ADAPTIVE_BALLS with constant block size cannot
+cover binary matroids. What remains is either blocks of polylogarithmic
+size with a correspondingly weaker bound, or your DOT_CELLS walks, which
+do not need blocks at all.
