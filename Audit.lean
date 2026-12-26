@@ -2528,3 +2528,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceSpan.high
 #print axioms LinearMatroid.PriceSpan.grid
 #print axioms LinearMatroid.PriceSpan.spans
+#print axioms LinearMatroid.Landmarks.refine
+#print axioms LinearMatroid.Landmarks.separate
+#print axioms LinearMatroid.Landmarks.first
+#print axioms LinearMatroid.Landmarks.up
+#print axioms LinearMatroid.Landmarks.down
+#print axioms LinearMatroid.Landmarks.uniquePack

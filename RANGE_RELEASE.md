@@ -1,5 +1,10 @@
 # Persistent prices for interval releases
 
+[Hidden landmarks](LANDMARKS.md) give one linear comparison pass for
+all distance scales. Outside one small exceptional set, unresolved
+interval quota exchanges have short paths in the closure time tree,
+even if they span many slots.
+
 [Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
 on both sides of a nested exchange matching. One deterministic
 transcript serves monotone price assignments on every interval.

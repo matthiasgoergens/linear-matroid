@@ -1,5 +1,10 @@
 # Local prices without locally sorted weights
 
+[Hidden landmarks](LANDMARKS.md) give one linear comparison pass for
+all distance scales. Outside one small exceptional set, unresolved
+interval quota exchanges have short paths in the closure time tree,
+even if they span many slots.
+
 [Local peeling](LOCAL_PEEL.md) could handle an interval when many
 labels were already in monotone order. Here **only their prices have
 to be monotone**. The weights can oscillate arbitrarily around those
