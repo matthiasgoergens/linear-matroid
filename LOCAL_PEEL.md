@@ -1,5 +1,9 @@
 # One chain for every interval
 
+[Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
+on both sides of a nested exchange matching. One deterministic
+transcript serves monotone price assignments on every interval.
+
 Fix any public layout of n labels. Deterministic Oε(n) comparisons
 produce, for **every** nonempty layout interval I, a certified sorted
 list C(I) inside I. Simultaneously in every compatible order,

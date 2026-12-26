@@ -1,5 +1,9 @@
 # Persistent prices for interval releases
 
+[Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
+on both sides of a nested exchange matching. One deterministic
+transcript serves monotone price assignments on every interval.
+
 Suppose every job has an interval of allowed slots. We pay for the slots
 we occupy, with one job per slot. Assume all jobs can be placed.
 
