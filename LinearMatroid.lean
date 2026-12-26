@@ -558,3 +558,4 @@ import LinearMatroid.StableContacts
 import LinearMatroid.ShiftedPairs
 import LinearMatroid.ChainThinning
 import LinearMatroid.PackingComb
+import LinearMatroid.SlotColumns

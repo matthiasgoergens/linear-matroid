@@ -195,3 +195,21 @@ a parallel pair as a minor, so height is bounded here.
 The classification concerns a structural parameter. It gives no
 superlinear lower bound when the parameter grows. The general
 linear-comparison question remains open.
+
+## Verification
+
+[SlotColumns.lean](LinearMatroid/SlotColumns.lean) verifies the
+rank argument in Section 3. The theorem `projected` derives spanning
+from full rank after contraction and containment in the allowed
+flat. Theorems `choose` and `realise` give one representative per
+pool satisfying (1) for all earlier tests. Theorems `inheritTests`
+and `matchRank` show that every sublist is independent exactly when
+it can be assigned distinct slots. Lean uses both directions of
+(1) to prove this last equivalence directly, without Hall's theorem.
+The pool hypotheses include distinctness within a pool and the
+spanning property for every d-element sublist. The application
+reserves disjoint pools and reads the list in reverse choice order.
+
+The chain rank dichotomy, tree embedding, laminar dual identification
+and transfer to comparisons remain written arguments. See also the
+[earlier graph formalisation](BINARY_PACKING.md#what-lean-checks).

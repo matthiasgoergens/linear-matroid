@@ -2906,3 +2906,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainThinning.many
 #print axioms LinearMatroid.PackingComb.bounded
 #print axioms LinearMatroid.PackingComb.hierarchy
+#print axioms LinearMatroid.SlotColumns.projected
+#print axioms LinearMatroid.SlotColumns.choose
+#print axioms LinearMatroid.SlotColumns.realise
+#print axioms LinearMatroid.SlotColumns.inheritTests
+#print axioms LinearMatroid.SlotColumns.matchRank
