@@ -1,5 +1,10 @@
 # Research status, 27 December 2026
 
+[Common prices on connected groups](STABLE_CONTACTS.md) give
+deterministic linear preparation on classes excluding one fan and
+one staircase. Outside a small exceptional set every unresolved
+exchange must nest. Lean checks the finite colouring theorem.
+
 [Fans and staircases](HALF_GRAPH.md) characterise the minor-closed
 classes with bounded directed distance on matched exchanges. This
 puts a constant bound on the size of a witness to incompatible

@@ -2899,3 +2899,4 @@ open LinearMatroid
 #print axioms LinearMatroid.HalfGraph.noChord
 #print axioms LinearMatroid.HalfGraph.distance
 #print axioms LinearMatroid.HalfGraph.localTest
+#print axioms LinearMatroid.StableContacts.colouring

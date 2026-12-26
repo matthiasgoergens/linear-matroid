@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Common prices on connected groups](STABLE_CONTACTS.md) give
+deterministic linear preparation on classes excluding one fan and
+one staircase. Outside a small exceptional set every unresolved
+exchange must nest. Lean checks the finite colouring theorem.
+
 [Fans and staircases](HALF_GRAPH.md) characterise the minor-closed
 classes with bounded directed distance on matched exchanges. This
 puts a constant bound on the size of a witness to incompatible
