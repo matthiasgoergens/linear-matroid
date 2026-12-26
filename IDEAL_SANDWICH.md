@@ -1,5 +1,9 @@
 # Signed rank predictions on possible prefixes
 
+[Random starting bases](IDEAL_POLAR.md) extend the comparison bound to
+real coefficients and give a sharp logarithmic separation between
+pairwise submodularity defect and simultaneous expected deficit.
+
 The [ticket argument](IDEAL_GAP.md) extends to **arbitrary integer
 supermodular functions**. This permits a signed sum of rank predictions
 with quite different algorithms on the positive and negative terms.

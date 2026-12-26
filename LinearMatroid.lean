@@ -590,3 +590,4 @@ import LinearMatroid.GapComponents
 import LinearMatroid.IdealGap
 import LinearMatroid.IdealTickets
 import LinearMatroid.IdealSandwich
+import LinearMatroid.IdealPolar
