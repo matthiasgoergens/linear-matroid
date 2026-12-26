@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
+auxiliary problem. For restrictions the best expected score is
+a distance to a transformed basis polytope at balanced rank.
+
 [Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
 comparisons for fixed accuracy. A reference basis whose improving
 exchanges have maximum matching size bounded away from full rank

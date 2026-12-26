@@ -1,5 +1,9 @@
 # A majority of winners from another matroid
 
+[Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
+auxiliary problem. For restrictions the best expected score is
+a distance to a transformed basis polytope at balanced rank.
+
 [Balanced uncertainty](PAIR_OVERLAP.md) separates the two parameters
 on general transcripts. Any two answers share at least n/12 labels,
 yet four possible answers give every label a win exactly twice.

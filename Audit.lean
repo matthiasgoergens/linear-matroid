@@ -2578,3 +2578,13 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotDescent.telescope
 #print axioms LinearMatroid.PivotDescent.ratio
 #print axioms LinearMatroid.PivotDescent.margin
+#print axioms LinearMatroid.NoisyCore.residual
+#print axioms LinearMatroid.NoisyCore.remaining
+#print axioms LinearMatroid.NoisyCore.lift
+#print axioms LinearMatroid.NoisyCore.errors
+#print axioms LinearMatroid.NoisyCore.restriction
+#print axioms LinearMatroid.NoisyCore.debit
+#print axioms LinearMatroid.NoisyCore.terminal
+#print axioms LinearMatroid.NoisyCore.root
+#print axioms LinearMatroid.NoisyCore.repair
+#print axioms LinearMatroid.NoisyCore.price

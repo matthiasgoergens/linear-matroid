@@ -1,5 +1,9 @@
 # Noisy partial answers suffice
 
+[Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
+auxiliary problem. For restrictions the best expected score is
+a distance to a transformed basis polytope at balanced rank.
+
 [Context-dependent suspensions](CONTEXT_SUSPEND.md) extend mixed
 nominations to rows with many cheaper alternatives but few possible
 simultaneous winners.

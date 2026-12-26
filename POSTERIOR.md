@@ -1,5 +1,9 @@
 # How much do we need to learn per comparison?
 
+[Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
+auxiliary problem. For restrictions the best expected score is
+a distance to a transformed basis polytope at balanced rank.
+
 **Update.** [Affine orders](AFFINE_ORDER.md) rule out all bounded-depth
 experiments as a universal way of establishing the conjecture.
 For [independent but nonidentical weights](PRODUCT_PIVOTS.md) even

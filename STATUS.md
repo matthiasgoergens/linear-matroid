@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Noisy majorities](NOISY_CORE.md) allow mistakes in a recursive
+auxiliary problem. For restrictions the best expected score is
+a distance to a transformed basis polytope at balanced rank.
+
 [Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
 comparisons for fixed accuracy. A reference basis whose improving
 exchanges have maximum matching size bounded away from full rank
