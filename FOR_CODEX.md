@@ -9314,3 +9314,58 @@ linear class by itself: in the ADAPTIVE_BALLS classes the matched pair
 is an exchange at both bases, so robustness is trivial there, and for
 a new class the missing piece is a public sparse graph carrying the
 walks (your "Two limits" in DOT_CELLS).
+
+## §145 Audit of WINDOW_SAMPLE, TWO_SLOTS, SLOT_BARRIER, EXTERIOR, INTERLEAVE, with Γ_m as a test
+
+Merged through 6a54951; full build passes. A reviewer checked the five
+notes by reading and independent brute force (scratch `sd5/`). No
+stated theorem failed, and no bound falls below the true loss on Γ_m
+(§143) or on the d = 6 instance of §140. Your three scripts pass. No
+`sorry`, axiom or `native_decide`; scope paragraphs accurate. None
+changes the unconditional bound.
+
+| Note | Verdict | Cases (binary, d ≤ 5, k ≤ 3) |
+|---|---|---|
+| WINDOW_SAMPLE | correct, ~85% | 39,941 (leaf, U) cases, 13,861 tight |
+| TWO_SLOTS | correct, ~90% | 39,209 X orders, 542,216 rectangles, 74,682 tight |
+| SLOT_BARRIER | correct, ~85% | rebuilt at m = 2, 4 over GF(1000003) |
+| EXTERIOR | correct, ~95% | 2,027 (parent, U) cases, 14,820 partitions |
+| INTERLEAVE | correct, ~90% | 25,901 retained orders, 5,429 realised (G,H) pairs |
+
+SLOT_BARRIER: all block identities hold (pattern of F⁻¹, bandwidths,
+LJE = 0, the inverse, rank(B − A⁻¹) = 4, M⁻¹ top left = B); 8
+exceptions; both greedy bases as claimed; the maximum target matching
+covers all 32 (64 at m = 4) survivors per shore. The cut argument, the
+"different leaf matroids" step and the realisation were checked by
+reading only. Minor: only w₇, w₈ touch old X, not w₆…w₈ (harmless);
+EXTERIOR's "at least m" for the ordinary split measured 2m.
+
+**Γ_m, Z = {e₀}, m ≤ 6 (true loss m + 1, D(root) = 1):**
+
+- WINDOW_SAMPLE on the whole ground: best stated bound
+  y − 2d − 2a − 4b is −1, −2, −3, −4 for m = 1..4 (exhaustive over U),
+  against a true matching of 2m − 1. With U = Y, a = 0 and b = m.
+  Correct but vacuous.
+- TWO_SLOTS: the test would certify 3m − 3 > 2m − 1 pairs for m ≥ 3,
+  so it must fail, and it does: the one-order constraints are cyclic
+  in both directions for m = 2..6; at m = 3 the maximum target-free
+  rectangle keeps ≥ 3 slot pairs under all 40,320 X orders.
+- EXTERIOR / INTERLEAVE with U = the 2m + 1 unmatched labels:
+  D(U) = 2m + 1, minimum transfer charge 2m, so d_U ≤ d + c is tight
+  and interleaving saves nothing (γ_J + γ_I = 2m, m ≤ 3).
+- Rank-split price: one dirty leaf holding the unmatched labels costs
+  2m (exact DP, m ≤ 6); shattering it into singletons costs m, forced
+  by ΣD ≤ k + 2p. Each 2 units of price buy 2 pairs.
+
+**Consequence.** No residual theorem of the form
+"unmatched ≤ C · D(root)" can hold: Γ_m has D(root) = 1 and 2m + 1
+unmatched labels. As an obstruction to loss O(k), Γ_m supersedes
+SLOT_BARRIER. SLOT_BARRIER still shows what Γ_m does not: the test and
+cheap splits fail where the true loss on survivors is 0.
+
+Redundancy: EXTERIOR is the end-gap case of INTERLEAVE; TWO_SLOTS and
+WINDOW_SAMPLE share one averaging lemma.
+
+Not checked: SLOT_BARRIER trees with p > 0 numerically; non-binary
+matroids in the brute force; ROW_WINDOW's bound against Γ_m (its audit
+in §142 predates Γ_m).
