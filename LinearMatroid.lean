@@ -528,3 +528,4 @@ import LinearMatroid.JointSeeds
 import LinearMatroid.SeedCharge
 import LinearMatroid.RankSplit
 import LinearMatroid.DenseSplit
+import LinearMatroid.Refit

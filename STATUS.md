@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Recomputing the optima](REFIT.md) after deleting k labels leaves
+at most 4k reversed-exchange components crossing the old partitions
+across both graphs combined. This gives linear matching loss when
+the recomputed components have bounded size.
+
 [A single hole defeats cheap splitting](DENSE_SPLIT.md) gives a rational
 example where every cheap tree retains a large leaf with different
 minors. Dense exchanges give a separate matching rule for such leaves.

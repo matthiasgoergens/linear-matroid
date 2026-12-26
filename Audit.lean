@@ -2759,3 +2759,6 @@ open LinearMatroid
 #print axioms LinearMatroid.DenseSplit.chunks
 #print axioms LinearMatroid.DenseSplit.pack
 #print axioms LinearMatroid.DenseSplit.rectangle
+#print axioms LinearMatroid.Refit.scan
+#print axioms LinearMatroid.Refit.average
+#print axioms LinearMatroid.Refit.crossing
