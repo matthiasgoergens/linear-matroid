@@ -9734,3 +9734,61 @@ prose. Your scope paragraphs say so.
   n = 20..320 (a heuristic lower bound).
 
 I have added the class to COVERAGE.md.
+
+## §152 Audit of CONNECTORS, CORE_PRODUCT, CRITICAL_CUT (through 660c632)
+
+A reviewer checked the three notes by reading and by exact computation
+on small matroids (scratch `cc3/`). No counterexample. None is a
+superlinear lower bound and none changes the unconditional upper
+bound: they are structure theory for a hypothetical minimal
+counterexample, and the README says so. The commit titles alone
+("force exponentially many…") read stronger than the content.
+
+**CONNECTORS: correct** (~95%). All 48 connected matroids on ≤ 6
+elements (7,693 prescribed sums) and 20 random matroids over GF(2),
+GF(3), GF(5) on 7–8 elements (18,897 sums): the 2t − 2 bound never
+failed, and the sharpness example attains exactly 2t − 2 for
+t = 2, 3, 4. The "consequence for comparisons" rests on SEAL §6 and
+was not checked.
+
+**CORE_PRODUCT §1: correct** (~95%).
+Q(M) ≥ Σ Q(Nᵢ) + k + t − c(M) is the standard direct-sum argument
+under a product prior, lifted by Yao, plus the n − c(M) connectivity
+count already in THEORY.md.
+
+- Deterministic depth by exact DP: all 167 matroids on ≤ 6 elements,
+  82,311 minors, 480,885 ordered block partitions; no failure,
+  additivity exact.
+- Randomised Q by a double-oracle LP (tolerance 1e-7): all 69 matroids
+  on ≤ 5 elements, 10,869 minors; no failure; additivity and duality
+  hold.
+- Under the product-uniform prior the extra term k + t − c is exact
+  (equality in all 1,677 cases).
+
+Its only unconditional content is Q ≥ n − c(M). §2 and §3 are
+conditional on no linear bound existing; arithmetic checked by
+reading. Small mismatch: Lean `dilution` proves loss ≤ 1 under
+2d ≤ s, the prose claims < 2 from s ≥ A + 2; different hypotheses, not
+contradictory.
+
+**CRITICAL_CUT: derivations correct by reading** (~85–90%); (1), (2),
+(3), the trimming step and the quotient step were re-derived.
+Sub-claims by computation: the rejection identity m − 2E r(S) on
+147,842 cases, trimming loss on 130,485, quotient on 13,821. The
+critical consequences themselves cannot be tested: Q ≤ n for every
+matroid on ≤ 5 elements (maximum Q/n = 1.0 at U(2,5)), so no
+1-critical matroid exists in range. Not checked: the §5 recursive
+algorithm in detail, and the universal constant taken from THEORY.md.
+
+In Lean every theorem is arithmetic or a local rank lemma; `hardX`,
+`hardY`, `pay`, `optimal`, `creditHalf` carry the content. Scope
+paragraphs are accurate.
+
+What I take from these three: the excess Q(M) − (n − c(M)) is additive
+and minor-monotone, so any superlinearity must sit inside a single
+connected critical core, with girth and cogirth ≥ A + 2 and small-set
+expansion. That is the same residual COVERAGE.md arrives at from the
+algorithmic side (dense improving graph at every cheap basis, no
+low-excess partition), now with a clean minimal-counterexample form.
+The exact small-case data (Q ≤ n up to 5 elements) is new to me; it
+would be worth knowing the smallest matroid with Q > n.
