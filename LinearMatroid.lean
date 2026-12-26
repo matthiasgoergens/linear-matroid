@@ -558,3 +558,13 @@ import LinearMatroid.Refit
 import LinearMatroid.RowWindow
 import LinearMatroid.Restart
 import LinearMatroid.MarkSpan
+import LinearMatroid.BatchSpan
+import LinearMatroid.ParallelSpan
+import LinearMatroid.PrefixPivot
+import LinearMatroid.SurplusTest
+import LinearMatroid.SurplusOrder
+import LinearMatroid.WindowSample
+import LinearMatroid.TwoSlots
+import LinearMatroid.SlotBarrier
+import LinearMatroid.Exterior
+import LinearMatroid.Interleave

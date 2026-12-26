@@ -1,5 +1,9 @@
 # Splitting a strong component at a rank cost
 
+[Matching outside a smaller problem](EXTERIOR.md) bounds the
+remaining disagreement by placing matched labels on either side
+of a scan. It removes the dense attachments at zero rank cost.
+
 [A single hole defeats cheap splitting](DENSE_SPLIT.md) gives a rational
 example where every cheap tree retains a large leaf with different
 minors. Dense exchanges give a separate matching rule for such leaves.

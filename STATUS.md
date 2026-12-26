@@ -1,5 +1,49 @@
 # Research status, 26 December 2026
 
+[Inserting matched labels into the scan](INTERLEAVE.md) saves
+linear rank over placing them at the ends. Two spanning tests give
+the exact minimum charge. At zero cost only local disagreements
+can lie on an obstructing cycle alongside exterior labels.
+
+[Matching outside a smaller problem](EXTERIOR.md) bounds the
+remaining disagreement by placing matched labels on either side
+of a scan. It removes the dense attachments at zero rank cost.
+
+[Eight exceptions can force linearly many false pairs](SLOT_BARRIER.md).
+Even cheap recursive rank splits and a choice of either direction
+cannot rescue exact avoidance. The example has a perfect matching.
+
+[Two positions per label](TWO_SLOTS.md) gives a matching bound
+when the two orders agree on one shore. Choosing an order separately
+for each obstruction helps, but a strongly connected binary example
+defeats even that test.
+
+[Count the other candidates too](WINDOW_SAMPLE.md) gives a linear
+matching loss in the rank charges of arbitrary split leaves. Dense
+cross-column exchanges can cost one even with unbounded cover size.
+
+[Reorder a surplus test](SURPLUS_ORDER.md) bounds matching loss
+by a feedback vertex set of three exchange graphs with precedence
+constraints. Binary examples separate the bounds and exhibit cycles.
+
+[Vary the candidates](SURPLUS_TEST.md) bypasses an unbounded
+contraction cost. In auxiliary rank one at most four further pairs
+are lost if all Y precede the mark, regardless of dependency depth.
+
+[Match the prefix and keep its surplus](PREFIX_PIVOT.md) bypasses
+long prerequisite chains at a rank cost for switching contractions.
+In auxiliary rank one this gives loss at most four beyond the initial
+reduction when the prefix switch preserves columns.
+
+[Move the prerequisites of a mark first](PARALLEL_SPAN.md) charges
+the minimum basis weight of the auxiliary matroid for dependency
+depths. A long chain can cost nothing once its rank is covered.
+
+[Pay for a mark or restart there](BATCH_SPAN.md) bounds matching
+loss by a choice at each marked position. A loopless rank-one
+auxiliary matroid now costs at most four additional pairs even
+with arbitrarily many runs.
+
 [Reordering across marks](MARK_SPAN.md) uses a rank-at-most-k
 matroid to decide which labels can move earlier. It can recover
 almost every pair when restarting gives zero, but a rank-one
