@@ -1,5 +1,10 @@
 # Robust inversion matching by promoting batches
 
+[Charging broken pairs to ranks](PAIR_BUDGET.md) bounds the loss
+after k deletions by O(k log(1+k)) for arbitrary orders when one
+surviving reversed graph has maximum degree one. The bound is
+independent of the promotion height.
+
 Take **any two orders** P,Q with greedy minimum bases G,H. Delete k
 vertices Z from each of the [two reversed exchange graphs](DOT_CELLS.md),
 using the union if the deletions differ. Call their surviving components

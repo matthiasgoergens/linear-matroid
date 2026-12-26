@@ -5,6 +5,15 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A binary interval construction](INTERVAL_FACTOR.md) shows the
+logarithm is necessary if one basis is only checked on the paired
+edges. It leaves the case of two true optima open.
+
+[Charging broken pairs to ranks](PAIR_BUDGET.md) bounds the loss
+after k deletions by O(k log(1+k)) for arbitrary orders when one
+surviving reversed graph has maximum degree one. The bound is
+independent of the promotion height.
+
 [Promoting batches](BATCH_CELLS.md) gives a robust matching for
 two arbitrary orders with loss at most 3kL after k deletions.
 L is a dependency height bounded by the number of winner runs on
