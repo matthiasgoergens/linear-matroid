@@ -5,6 +5,115 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Approximate layouts can require sorting](PORT_SORTING.md) even when
+the true basis is fixed. This rules out a single high-accuracy one-bit
+tree prediction after sublinear preliminary fixings on arbitrary matroids.
+
+[Routing exchanges through tree edges](PORT_CLOSURE.md) characterises
+exactly when a linear-comparison tree relaxation preserves the optimum.
+
+[Hidden block prices](PRICE_BLOCKS.md) give linear comparisons under a
+separation condition at the actual optimum, allowing hidden exceptions.
+A tree layout with bounded price count gives O(n log(2 + log* n)).
+
+[A hidden layout](HIDDEN_LAYOUT.md) requires linear information even
+on a graphic example. A small menu fails with exponentially high
+probability under one distribution of prices.
+
+[Paired width after comparisons](IDEAL_PAIRS.md) has an exact formula
+on compatible orders, an obstruction to fixed layouts and a subadditive
+bound for matroid unions.
+
+[Localising the defect](IDEAL_CUTS.md) only charges pairs of ideals
+whose differences lie on opposite shores of one tree cut. The global
+defect may be linear, even in a single possible-exchange component.
+
+[Solving between context changes](IDEAL_BLOCKS.md) gives deterministic
+linear comparisons for arbitrary matroids given bounded ideal defect
+and a comparison order of bounded cut width as defined there.
+
+[Two possible prefixes](IDEAL_POLAR.md) give a sharp bound for
+randomised prefix prediction. Constant pairwise rank defect can still
+force logarithmic expected deficit, even in one graphic component.
+
+[Small errors on possible prefixes](IDEAL_GAP.md) suffice for exact
+repair. Lean constructs a single basis with uniformly bounded deficits
+from any approximate nonnegative integer count on comparison ideals.
+
+[Independent corrections](GAP_COMPONENTS.md) separate any rank relaxation
+into components. Only one needs solving, determined by the unordered
+relaxed optimum. Lean checks the rank construction and greedy identity.
+
+[Restore one family](SLOT_PIVOT.md) solves priced slots for arbitrarily
+many mutually crossing nested chains in deterministic linear total time.
+
+[Two crossing families](SLOT_PAIR.md) combine two priced-slot solvers
+with linear extra work. In particular two mutually crossing nested
+chains admit deterministic linear total time including assignment.
+
+[Short paths can lose a logarithm](LONG_DETOURS.md). With two true
+optima on a binary matroid, imposing any fixed path length loses
+Ω(k log k) extra pairs after k exceptions, even for a matching
+against disjoint paths.
+
+[One basis change restores missing exchanges](PIVOT_CUBE.md).
+Worst greedy disagreement bounds the loss in any ordered paired minor
+additively. The changed labels route all restored pairs in the original
+fundamental graph with explicit restrictions on their positions.
+
+[Peeling outer windows](SLOT_LAYERS.md) gives deterministic linear
+total work for priced unit slots at bounded strict containment depth,
+including a full assignment. Short windows can nest more deeply.
+
+[Unions with large, overlapping operands](UNION_ROUTES.md) admit
+expected linear comparisons for arbitrary mixtures of paving, dual
+paving and bounded-size matroids with linear total incidence. The
+same holds for rank errors O(s/log₂²(2+s)) from uniform on s labels.
+
+[Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
+gives exact expected linear comparisons for O(n) bounded-arity,
+bounded-width tables with unrestricted variable degrees. This includes
+unions of arbitrary bounded-size matroids with O(n) total incidences.
+
+[Delaying packs and replaying exchanges](DELAY_PACKS.md) gives
+deterministic O(n log₂(k+2)) comparisons when each layout edge
+separates at most k pairs of any ordered paired minor. This includes
+bounded split width and allows unbounded ordinary connectivity.
+
+[Charging only improving exchanges](PACK_THRESHOLDS.md) gives an
+expected bound sensitive to the actual price order. It can be linear
+even when every layout has paired width proportional to n.
+
+[Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
+gives deterministic linear comparisons for arbitrary matroids within
+bounded rank error of a bounded-interface submodular table tree.
+The two optimal bases may be disjoint.
+
+[Local free product errors](FREE_MERGE.md) add across ordered splits.
+Sublinear power bounds on balanced splits give expected linear
+comparisons, including for typical random triangular binary matrices
+on every weight order.
+
+[Binary staircase approximation](LINE_STAIRCASE.md) requires
+rank error of order at least √n. At this scale even triangular
+matrices with every transversal a basis capture arbitrary binary
+matroid optimisation.
+
+[A fixed staircase captures the general comparison problem](STAIRCASE_RATE.md).
+Additive rank error d reduces exact optimisation to the comparison
+rate on d labels, independently of tree height. Even a slowly growing
+allowance can encode arbitrary instances with essentially no loss in
+the comparison rate.
+
+[Rank approximation by shallow quota trees](RANK_COLOURS.md)
+controls worst-order greedy error on arbitrary matroids. Two
+constructive rank tests per layer suffice to witness a large error.
+A second proof allows overlapping prerequisites and dependent masks.
+
+[Hindsight interval projections can fail](INTERVAL_BARRIER.md)
+even on highly connected binary matroids where one fallible partition
+prediction suffices. Whole-block orders give an exact error formula.
+
 [Compress overlapping projections](PROJECTION_SPLIT.md) to one
 solve. Linear average coverage on uniform orders by a fixed list
 of linear total rank gives a worst-order partial prediction. A

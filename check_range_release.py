@@ -5,7 +5,7 @@ direct scans and checks short-band tables against those scans.
 """
 from collections import Counter, defaultdict
 from random import Random
-from slot_sweep import occupied as sweep_slots
+from slot_sweep import occupied as sweep_slots, cached_occupied
 
 
 def optimum(jobs, keys):
@@ -170,6 +170,7 @@ def check(cost, jobs, factor):
     assert optimum(jobs, synthetic) == set(owner)
     true = optimum(jobs, cost)
     assert sweep_slots(cost, jobs) == true
+    assert cached_occupied(cost, jobs) == true
     raised = {x for x in range(n) if x not in owner and peak[x] > cost[x]}
     assert true - owner.keys() <= raised
     stats['misses'] = len(true - owner.keys())

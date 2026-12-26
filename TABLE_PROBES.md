@@ -1,5 +1,10 @@
 # Read the interface bits instead of listing the item types
 
+[Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
+gives deterministic linear comparisons for arbitrary matroids within
+bounded rank error of a bounded-interface submodular table tree.
+The two optimal bases may be disjoint.
+
 [Large local matroids on a tree](PORT_TREE.md) give an
 O(n (A + log₂(d+2))) comparison bound for local solver rate A
 and at most d incident bits. This handles long chains of slot

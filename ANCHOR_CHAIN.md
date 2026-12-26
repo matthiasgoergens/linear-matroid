@@ -1,5 +1,10 @@
 # Combining arbitrary local basis solvers with one nested heap
 
+[Local free product errors](FREE_MERGE.md) add across ordered splits.
+Sublinear power bounds on balanced splits give expected linear
+comparisons, including for typical random triangular binary matrices
+on every weight order.
+
 [Selective meld](SELECTIVE_MELD.md) lets the winners on one
 side compete with the losers on the other. This handles arbitrary
 trees of direct sums and free products at linear comparison cost

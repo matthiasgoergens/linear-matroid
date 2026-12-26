@@ -1,5 +1,24 @@
 # Keeping one bit across a cut of an arbitrary matroid
 
+[Exchange routing](PORT_CLOSURE.md) characterises simultaneous exactness
+on the actual order, with a matching bound when the test fails.
+
+[Delaying packs and replaying exchanges](DELAY_PACKS.md) gives
+deterministic O(n log₂(k+2)) comparisons when each layout edge
+separates at most k pairs of any ordered paired minor. This includes
+bounded split width and allows unbounded ordinary connectivity.
+
+[Certifying winners from a nearby exchange graph](INTERFACE_CORNERS.md)
+gives deterministic linear comparisons for arbitrary matroids within
+bounded rank error of a bounded-interface submodular table tree.
+The two optimal bases may be disjoint.
+
+[A fixed staircase captures the general comparison problem](STAIRCASE_RATE.md).
+Additive rank error d reduces exact optimisation to the comparison
+rate on d labels, independently of tree height. Even a slowly growing
+allowance can encode arbitrary instances with essentially no loss in
+the comparison rate.
+
 [Greedy error under submodular minimisation](PROJECTED_VARIATION.md)
 never increases when replacing a local table. This gives several
 bits per cut with unrelated groupings on different edges, and an

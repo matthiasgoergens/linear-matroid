@@ -1,5 +1,15 @@
 # Research status, 27 December 2026
 
+[Unions with large, overlapping operands](UNION_ROUTES.md) admit
+expected linear comparisons for arbitrary mixtures of paving, dual
+paving and bounded-size matroids with linear total incidence. The
+same holds for rank errors O(s/log₂²(2+s)) from uniform on s labels.
+
+[Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
+gives exact expected linear comparisons for O(n) bounded-arity,
+bounded-width tables with unrestricted variable degrees. This includes
+unions of arbitrary bounded-size matroids with O(n) total incidences.
+
 [Three unavoidable families](LAMINAR_OBSTRUCTIONS.md) characterise
 bounded binary packing height. Excluding one fan, one laminar matroid
 and the dual of one laminar matroid suffices for exact expected linear

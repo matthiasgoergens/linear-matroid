@@ -1,5 +1,10 @@
 # Local errors survive submodular minimisation without amplification
 
+[Unions with large, overlapping operands](UNION_ROUTES.md) admit
+expected linear comparisons for arbitrary mixtures of paving, dual
+paving and bounded-size matroids with linear total incidence. The
+same holds for rank errors O(s/log₂²(2+s)) from uniform on s labels.
+
 [Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
 disagreement of two greedy answers after any comparison transcript.
 Lean verifies the hitting set and parallel closure characterisations.

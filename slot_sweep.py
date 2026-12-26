@@ -109,3 +109,36 @@ class Sweep:
 
 def occupied(cost, jobs):
     return Sweep(cost, jobs).run()
+
+
+def cached_occupied(cost, jobs):
+    """O(n + sum of window lengths) time, including structural work."""
+    n = len(cost)
+    buckets = [[] for _ in range(n+1)]
+    for l, r in jobs:
+        if not 0 <= l < r <= n:
+            raise ValueError("invalid window")
+        buckets[r].append(l)
+    slack = [0]*(n+1)
+    best = [None]*(n+1)
+    used = [False]*n
+
+    def include(a, i):
+        if used[i]:
+            return a
+        item = cost[i], i
+        return item if a is None else min(a, item)
+
+    for r, starts in enumerate(buckets):
+        for l in starts:
+            a = best[l]
+            for i in range(l, r):
+                a = include(a, i)
+            if a is None:
+                raise ValueError("infeasible")
+            _, x = a
+            used[x] = True
+            for t in range(min(l, x)+1, r):
+                slack[t] += (t <= x) - (t <= l)
+                best[t] = include(best[t-1], t-1) if slack[t] else None
+    return {i for i in range(n) if used[i]}

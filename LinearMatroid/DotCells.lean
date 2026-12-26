@@ -99,7 +99,7 @@ private theorem modBasis (M : Rank α) (p : Order α) (U V : Mask α)
   have endp (D : Mask α) : pre p p.size D = D := by funext b; simp [pre,p.bound]
   simpa only [endp] using step p.size
 
-private theorem prefRank (M : Rank α) (p : Order α) (i : Nat) :
+theorem prefRank (M : Rank α) (p : Order α) (i : Nat) :
     M.r (pre p i (win M p)) = M.r (fun z => p.pos z < i) := by
   induction i with
   | zero => congr 1; funext b; simp [pre]
@@ -125,6 +125,31 @@ private theorem prefRank (M : Rank α) (p : Order α) (i : Nat) :
       rw [show (fun z => p.pos z < i+1) = (fun z => p.pos z < i) by
         funext z; have h : p.pos z ≠ i := fun a => t ⟨z,a⟩; apply propext; omega]
       exact ih
+
+/-- Dependence in a second matroid persists along the winning subsequence. -/
+theorem winnerGap (M R : Rank α) (p : Order α) (i : Nat)
+    (h : M.r (pre p i (win R p)) < R.r (pre p i (win R p))) :
+    M.r (win R p) < R.r (win R p) := by
+  have more (d : Nat) :
+      M.r (pre p (i+d) (win R p)) < R.r (pre p (i+d) (win R p)) := by
+    induction d with
+    | zero => exact h
+    | succ d ih =>
+      let j := i+d
+      rw [← Nat.add_assoc]
+      by_cases a : ∃ x, p.pos x = j ∧ win R p x
+      · obtain ⟨x,e,w⟩ := a
+        rw [mass R p j _ (fun _ u => u) e w, bump p j _ e w]
+        have := M.step x (pre p j (win R p))
+        subst j
+        omega
+      rw [stay p j _ (fun x e w => a ⟨x,e,w⟩)]
+      exact ih
+  have eq : pre p (i+p.size) (win R p) = win R p := by
+    funext x
+    have := p.bound x
+    simp [pre,show p.pos x < i+p.size by omega]
+  simpa only [eq] using more p.size
 
 variable (xs : List α) (full : ∀ x, x ∈ xs)
 include xs full

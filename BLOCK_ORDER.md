@@ -36,6 +36,9 @@ of using just a single rank query per trial.
 All expectations here can be enumerated for free if the internal
 information is already known. We charge separately for obtaining it.
 
+When predictions are prefixes in each block, the
+[best whole-block permutation](INTERVAL_BARRIER.md) attains b exactly.
+
 ## Contracting one prefix pays for all remaining blocks
 
 Fix an optimal interleaving Q attaining b. Write G for its greedy

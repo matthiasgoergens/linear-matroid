@@ -1,5 +1,15 @@
 # Learning where two possible answers can disagree
 
+[Unions with large, overlapping operands](UNION_ROUTES.md) admit
+expected linear comparisons for arbitrary mixtures of paving, dual
+paving and bounded-size matroids with linear total incidence. The
+same holds for rank errors O(s/log₂²(2+s)) from uniform on s labels.
+
+[Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
+gives exact expected linear comparisons for O(n) bounded-arity,
+bounded-width tables with unrestricted variable degrees. This includes
+unions of arbitrary bounded-size matroids with O(n) total incidences.
+
 [One matching inside two exchange partitions](DOT_CELLS.md) works
 for **every matroid**. Each disagreement pair is connected by reversed
 exchanges at both bases. The paths can differ. Lean proves this from
@@ -266,6 +276,10 @@ even if both use short routes, do not directly give the squared
 probability in step 2.
 
 ## Unions with strongly base-orderable operands
+
+[An integral route argument](UNION_ROUTES.md#3-a-dense-incidence-variant)
+allows ordinary base orderability and uses a weaker degree tail
+condition for linear comparisons.
 
 There is a useful extension beyond unit-capacity jobs. Let M be the
 union of matroids N_i on supports S_i, extending by loops elsewhere.

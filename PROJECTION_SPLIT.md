@@ -221,6 +221,10 @@ Use [noisy prediction](NOISY.md) on the resulting independent set.
 This last reduction is a sufficient condition. We have no proof
 that the required assignments exist on arbitrary matroids.
 
+[A binary obstruction](INTERVAL_BARRIER.md) rules out both
+hindsight criteria for laminar projections on general matroids.
+The same examples admit a cheap noisy partition prediction.
+
 ## Verification
 
 [ProjectionSplit.lean](LinearMatroid/ProjectionSplit.lean) proves the

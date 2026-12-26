@@ -1,5 +1,15 @@
 # Persistent prices for interval releases
 
+[Laminar slot neighbourhoods](SLOT_TRANSPOSE.md) admit linear-time
+recognition and assignment from interval endpoints alone.
+
+[Skipping nested stretches](SLOT_CROSS.md) gives linear total time when
+strict containment depth is bounded among jobs involved in crossings.
+
+[Peeling outer windows](SLOT_LAYERS.md) gives deterministic linear
+total work for priced unit slots at bounded strict containment depth,
+including a full assignment. Short windows can nest more deeply.
+
 [Changing resolution](RESOLUTION.md) charges interactions by rank
 loss at each scale. It gives expected linear comparisons under a
 summability condition on arbitrary matroid partitions, or on job
@@ -191,6 +201,10 @@ path from the new job to the added slot. Thus d = 1.
 
 ## Why the recursion stays inside the class
 
+[Batch contraction](INTERVAL_CONTRACT.md) gives an explicit sweep
+for contracting any set of slots in O(n log(n+1)) total time and
+linear space without a rank table.
+
 In the dual, a set S of slots is independent when all jobs can be
 assigned outside S. By Hall this is equivalent to
 
@@ -345,3 +359,56 @@ two requirements if its price and boundary operations can be batched.
 
 Run `python3 -B check_range_release.py` to cross-check the sweep against
 the deletion oracle as well as testing the approximate queue.
+
+## A linear sweep in the number of eligible pairs
+
+There is a simpler implementation with no search trees.
+For windows [l,r) write e = Σ(r−l), the number of eligible job-slot
+pairs. [cached_occupied](slot_sweep.py) takes **O(n+m+e) total time**
+and O(n+m) space, including all price comparisons. This gives linear
+time in compact input size for bounded average window length, with
+arbitrary crossings, unbounded maximum length and arbitrary prices.
+For feasible inputs m ≤ n. For dense windows the preceding tree
+bound can be better. Choose between them from the endpoints alone.
+
+Use the same deadline sweep. At each boundary t keep D(t) and cache
+the cheapest unused slot in [z(t),t), where z(t) is the last zero
+through t. Empty ranges have no offer. Initially all caches are empty.
+The recurrence is local. If D(t) is zero, clear the cache. Otherwise
+combine the preceding cache with slot t−1 if unused.
+
+For [l,r), combine the cache at l with a scan of [l,r). This gives
+exactly the cheapest eligible extension by the preceding Hall argument.
+Fail if there is none. Mark the chosen x used and repair in increasing
+order at
+
+    min(l,x) < t < r.
+
+At each such t add [t ≤ x] − [t ≤ l] to D(t) and recompute the cache
+by the recurrence. Earlier entries cannot see the change. At and beyond
+r all slack is zero because every processed release and chosen slot
+is below r. In particular a reset at r stops propagation.
+
+Why can we afford to start the repair at a distant x? Put Φ = Σ D(t).
+It starts at zero, stays nonnegative and changes by x−l. The two
+scans together cost at most
+
+    (r−l) + (r−min(l,x)−1) + ΔΦ ≤ 3(r−l)
+
+after adding the potential change. A long left move spends exactly
+the distance it moves, paid for by previous right moves. An unsuccessful
+last query only scans its own window. Bucket sorting costs O(n+m).
+The implementation never has to sum the potential.
+
+This returns the occupied set. To produce an assignment as well,
+visit jobs in deadline order, scanning their own windows for the
+first remaining occupied slot. The same exchange argument as above
+proves correctness and these extra scans cost at most e.
+
+[Lean](LinearMatroid/SlotCache.lean) checks the suffix recurrence,
+reset and amortised scan count given the potential balance. The
+Hall argument and correspondence with the program are on paper.
+Run `python3 -B check_slot_cache.py` for exhaustive binary prices
+and window multisets through n = 4 and m = n+1, including infeasible
+instances. The random tests in `check_range_release.py` check both
+implementations against the independent oracle.
