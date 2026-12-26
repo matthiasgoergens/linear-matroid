@@ -26,15 +26,23 @@ on each recursive call. The [earlier graphic example](HIDDEN_LAYOUT.md)
 required linear information for low width. Here the obstruction grows
 to sorting cost for a different goal.
 
+[A shifted layout](PORT_SHIFT.md) matches the membership bound on
+this input family and characterises all one-bit path relaxations by
+two-sided quotas.
+
 ## Two sets of anchors
 
-Use a binary m by m matrix A such that every submatrix with at least
+Use an invertible binary m by m matrix A such that every submatrix with at least
 m/2 rows and k ≥ 16 columns has rank at least k/8. To see existence,
 take independent fair entries. For fixed h rows and k columns, at most
 2^((h+k) floor(k/8)) submatrices have rank at most floor(k/8), by
 factoring them through that dimension. The failure probability is at
 most 2^(−hk+(h+k)k/8) ≤ 2^(−mk/4), since h ≥ m/2 and h+k ≤ 2m.
-There are at most 4^m choices. Fix a successful matrix by free search.
+There are at most 4^m choices. The probability of invertibility is
+the product of 1−2^(−i) for i from 1 through m by exposing columns.
+It is at least 1/4 by taking out the first factor and subtracting the
+sum of the remaining failure probabilities from one. Thus for large
+m we can fix a successful invertible matrix by free search.
 
 Take four groups S,B,Y,T of m columns each, represented over GF(2) by
 

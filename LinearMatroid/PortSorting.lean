@@ -87,4 +87,37 @@ theorem footrule {α : Type} (xs : List α) (p q : α → Nat) (n K : Nat)
     have := cross k
     simp only [total,List.map_cons,List.sum_cons] at *
     omega
+
+/-- At a path vertex a is the proposed count on earlier labels, x
+the current membership bit, and r the full rank. Both boundary bits
+are zero. Each edge deduction is paid on its left endpoint. -/
+def bill (z : Bool) (r : Int) := if z then r else 0
+
+theorem localCost (a x r cost : Int) (l h : Bool)
+    (none : l = false → h = false → x ≤ cost)
+    (left : l = true → h = false → a+x ≤ cost)
+    (right : l = false → h = true → r-a ≤ cost)
+    (full : l = true → h = true → cost ≥ r) :
+    cost - bill h r ≥ x + bill l a - bill h (a+x) := by
+  cases l <;> cases h <;> simp [bill] at * <;> omega
+
+def sumTo (f : Nat → Int) : Nat → Int
+  | 0 => 0
+  | n+1 => sumTo f n + f n
+
+theorem pathBound (a cost : Nat → Int) (bit : Nat → Bool) (n : Nat)
+    (start : a 0 = 0) (finish : bit n = false)
+    (localBound : ∀ i, i < n → cost i ≥
+      a (i+1) - a i + bill (bit i) (a i) - bill (bit (i+1)) (a (i+1))) :
+    sumTo cost n ≥ a n := by
+  have aux (k : Nat) (hk : k ≤ n) :
+      sumTo cost k ≥ a k - bill (bit k) (a k) := by
+    induction k with
+    | zero => simp [sumTo,start,bill]
+    | succ k ih =>
+      rw [sumTo]
+      have := ih (by omega)
+      have := localBound k hk
+      omega
+  simpa [finish,bill] using aux n (Nat.le_refl _)
 end LinearMatroid.PortSorting
