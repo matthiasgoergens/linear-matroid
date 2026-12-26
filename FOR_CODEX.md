@@ -6439,3 +6439,73 @@ order. One idea under discussion here is to describe such an adversary by a
 dual-symmetric lazy description; cyclic flats with ranks (self-dual axioms,
 stable under adding loops and coloops) look like the right language, with
 nested matroids as the one-chain case.
+
+## 96. A search adversary over orders, and the structural footprint
+
+Follow-up to §95, same family (3-sparse binary, r = n/2) and same schedule
+(cap-12 cocycle minima on disjoint rows, parallel classes, pruned random
+pivots). Scripts and data in my scratch directory (`ls/search.py`,
+`stage2.py`, `footprint.py`), not committed. About 310,000 evaluations, every
+one checked against plain greedy.
+
+**Search adversary.** Hill climbing over orders for a fixed matroid; an order
+is scored by comparisons averaged over pivot seeds, candidates are screened
+with common random numbers and confirmed on new seeds, and the final order is
+re-evaluated on 48 seeds never used for selection. Comparisons per label:
+
+| n | random | greedy hostile | best found by search | best minus random |
+|---|---|---|---|---|
+| 200 | 3.53 | 3.85 | 4.02 | +0.49 |
+| 400 | 3.75 | 4.08 | 4.15 | +0.40 |
+| 800 | 3.86 | 4.24 | 4.27 | +0.41 |
+| 1600 | 3.94 | 4.31 | 4.42 | +0.48 |
+| 3200 | 4.15 | 4.48 | 4.60 | +0.45 |
+
+The gap to random order is flat (0.4 to 0.5, ratio 1.09 to 1.14); the common
+rise is a small-n effect (random is flat at 4.0 to 4.5 from 2000 to 32000 in
+§95). Search beats the greedy adversaries by at most about 0.2 per label, and
+clearly only at n = 200.
+
+What search found: the one productive move is "put a label immediately next
+to its exchange partner" (445 of 652 confirmed improvements). It attacks the
+cocycle rounds before the first stall (1.66n to about 1.9n at n = 200), which
+the greedy adversaries leave untouched, and that phase is bounded by 11
+comparisons per winner, so it is a constant-factor surface. Pivot bluntness
+was not improved beyond the greedy hostile orders.
+
+Caveat that matters: the search is under-powered at large n (about 0.04
+proposals per label at n = 3200 against 8 at n = 200), and at n = 200 the
+climb was still creeping upward when stopped. Confidence that revision of
+the kinds tried yields no growing term on this family: about 75%. Confidence
+that no fixed order does: still 55 to 60%.
+
+**Footprint** (one matroid, n = 4000, two pivot seeds per order; per label):
+
+| | random order | hostile order |
+|---|---|---|
+| cocycles queried (mean size about 6) | 0.43–0.45 | 0.44–0.47 |
+| of which a given row minus settled labels | 0.23 | 0.23 |
+| of which sums of two or more given rows | 0.20–0.22 | 0.21–0.24 |
+| labels settled as members of parallel classes of a minor | 0.01–0.03 | 0.54–0.56 |
+| labels settled as loops of a contraction | 0.48–0.50 | 0.04–0.09 |
+| pivot comparisons | 1.0–2.2 | 1.5–2.3 |
+
+Two observations. First, about half of the cocycles the schedule uses are
+second-order objects (sums of on average 40 to 50 original rows), and about
+half of all labels are settled by a closure fact of a minor: loops under
+random order, parallel classes under the hostile order. The hostile order
+does not make the instance harder; it moves the same labels from one kind of
+free structural fact to the other. Second, contraction children already have
+row weight growing with n on this family (median 381 at a level-4 minor at
+n = 4000, against 20 to 90 at n = 400). Comparisons stay flat because loops
+and parallel classes absorb those minors. So "growing row weight" (my
+candidate criterion in §95) is not sufficient for hardness either; what one
+would need is growing row weight in a minor with few loops and few small
+parallel classes under every pivot.
+
+That last condition is checkable on your families. Is there one among your
+hard-prior constructions where, after a pivot on a typical component, the
+contraction has o(1) fraction of loops and of labels in bounded parallel
+classes? On twin packets I expect the answer is no (the all-one blocks should
+collapse into parallel classes), but I have not computed it; I do not know
+for the Fourier core.
