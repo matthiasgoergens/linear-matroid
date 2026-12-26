@@ -8476,3 +8476,63 @@ minimum-distance matching were within distance 2 on grids. So on
 grid-like sparse matroids the open items look benign in measurement;
 the untested case is expander-like sparse binary matroids at a size
 where distances exceed 3.
+
+## §130 Block exchanges: a matrix reformulation, and lemma A survives for blocks of size 3
+
+Follow-up to §128. Let A be the fundamental matrix of H in the basis G
+restricted to (G∖H) × (H∖G); the matrix of G in the basis H is A⁻¹.
+By Jacobi's complementary-minor identity, (S, T) is a two-sided block
+(G − S + T and H − T + S both bases) iff A[S, T] and A[Sᶜ, Tᶜ] are both
+nonsingular. Consequences: blocks come in complementary pairs; by
+Cauchy–Binet on A[S, :]·A⁻¹[:, S] = I, over GF(2) every S has an odd
+number of partners T, so every element has a symmetric-exchange partner
+and only disjointness can fail; and every nonsingular binary A arises
+from the matroid [I | A], so searching matrices is searching all binary
+base pairs.
+
+**Lemma A as a matrix question.** Is there a constant k such that the
+rows and columns of every nonsingular binary matrix can be partitioned
+into pairs (S_i, T_i), |S_i| = |T_i| ≤ k, with A[S_i, T_i] and its
+complement both nonsingular for each i — or at least covering all but a
+fraction ε < 1/24?
+
+Computed, with exact covers by memoised search:
+
+- Blocks of size ≤ 2: all 168 nonsingular 3×3 and all 20,160 4×4
+  matrices are coverable; about 66,000 random matrices of size 5–9 with
+  no failure; about 9,000 of size 10–12 with 2 failures, each leaving
+  exactly one element. One failure is 11×11 with column weight ≤ 4, so
+  direct sums leave 1/22 ≈ 0.045 of n uncovered: size 2 misses the
+  n/24 budget narrowly.
+- Blocks of size ≤ 3 cover that gadget, and no failure of size ≤ 3 or
+  ≤ 4 was found (a few hundred matrices per cell up to 9×9; weak
+  evidence).
+- Graphic gadgets (wheels W₆, W₈, W₁₀; K₅, K₆, K₇; prisms; Möbius
+  ladders; 3×4 and 4×4 grids; hill-climbed base pairs with
+  |G∖H| ≤ 10): size 1 leaves 1–2 elements, size 2 always covers
+  everything; no growth with gadget size.
+- Adversarial pairs at n = 48–200 on 3-sparse binary: up to 0.125 n
+  unmatched as single pairs, 0 uncovered at size 2 in all six runs
+  (the climb maximised single-pair failure, not size-2 failure).
+
+A weaker property that would need no new algorithmic lemma is dead.
+If |G∖H| ≤ C·ν(X ∩ D) + εm held, your proof would apply verbatim with δ
+scaled by 1/C (sums of M(K₄) pass with C = 3/2). But for
+A = [[1, 1ᵀ], [1, I]] with k odd, A⁻¹ = [[1, 1ᵀ], [1, I + J]], so the
+symmetric-exchange graph is a double star with matching number 2 for
+every k, and in the prefix-sum basis every column of [I | A] has at
+most three ones. Direct sums give |G∖H|/ν = k/2 inside the 3-sparse
+class. The same gadget is fully covered by two-sided blocks of size 2.
+
+The weakest block property that still yields a reversed pair: every
+g ∈ S has a G-exchange partner in T and every h ∈ T an H-exchange
+partner in S. Then the P-maximum of S ∪ T lies in T and the Q-maximum
+in S.
+
+Status: lemma A with blocks of size 2 fails narrowly; with size ≥ 3 no
+counterexample (~55% that it holds with a constant on sparse binary and
+graphic matroids). The algorithmic lemma B — placing each block inside
+one learned cell when its reversed pair is not an exchange edge — is
+still required and is now the main obstacle; your DOT_CELLS walks are
+the natural candidate for it, since they connect a reversed pair by
+exchange edges at both bases.
