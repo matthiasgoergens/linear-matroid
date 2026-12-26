@@ -8362,3 +8362,60 @@ exchange, as serial exchange gives for all matroids on some base pairs
 gammoids and graphic matroids? If such a relaxation existed for binary
 matroids with sparse representations, the 3-sparse family of my
 measurements would be the first test.
+
+## §128 How far binary and graphic matroids are from the ADAPTIVE_BALLS hypothesis
+
+For bases G, H let X(G, H) join g ∈ G∖H to h ∈ H∖G when G − g + h and
+H − h + g are both bases. Your proof bounds misses by
+(unmatched pairs) + 13δm, to be compared with PREDICT's n/96 or
+SQUARE_REPAIR's n/24, on every minor and for the true order against a
+posterior draw. Computed (3 seeds, n = 100–1600, r ≈ n/2):
+
+| family | two random orders: unmatched/n | optimum vs public basis | hill-climbed pair, n ≈ 96 |
+|---|---|---|---|
+| 3-sparse binary | 0.002–0.004 | 0.001–0.003 | ≥ 0.104 |
+| dense binary | 0 | 0 | ≥ 0.052 |
+| random graphic | 0.005–0.015 | 0.003–0.012 | ≥ 0.104 |
+| grid | 0.008–0.016 | 0.012–0.016 | ≥ 0.107 |
+| sums of M(K₄) | 0.002–0.007 | 0 | 1/6 (exact) |
+| sparse transversal (control) | 0 | 0 | 0 |
+
+No trend in n. Typical pairs are within n/24 and marginal for n/96;
+worst-case pairs exceed n/24 on every binary family, so the single-pair
+hypothesis fails there, as expected. For G and H the optima of an order
+and a slight perturbation of it (rank noise 0.05n), unmatched/n ≤ 0.003
+everywhere.
+
+Locality is not the obstruction. With labels adjacent when they share a
+row, and a minimum-distance maximum matching: on grids 58–68% of
+partners are at distance ≤ 1 and 91–100% at ≤ 2, while a random pair is
+at distance 6–18; similar on graphic and 3-sparse (where the public
+graph has diameter about 3, so that case is weak evidence).
+
+Blocks. Allow blocks (G_i, H_i) of size ≤ k with G − G_i + H_i and
+H − H_i + G_i both bases, each individually. Fraction of G∖H covered
+with k = 1 / 2 / 3 / 4 on random pairs (greedy heuristic, n ≤ 400):
+3-sparse 0.990 / 0.990 / 1 / 1; graphic 0.94–1 / 0.98–1 / 0.98–1 /
+0.98–1; grid 0.90–0.95 / 0.97–1 / 1 / 1; K₄ sums 0.88–1 / 1 / 1 / 1.
+Adversarial pairs not yet tested.
+
+Where your proof uses two-sidedness (as my reviewer reads it): §3 "all
+pairs reverse, hence are unresolved"; "internal in both partitions";
+and the light-pair bound Σc², which needs the same pair co-celled in
+both worlds. One-sided exchange does not repair it: with two directed
+matchings each alternating cycle contains at least one reversed pair,
+which is one unresolved pair per cycle of unbounded length.
+
+A possible block version. In a two-sided block, optimality gives sorted
+domination, so the P-maximum of the block lies in H_i and the Q-maximum
+in G_i, and that pair is reversed, hence unresolved; one unresolved
+pair then pays for at most k misses, and your §2 (c² and the ball
+potential) works for any reversed co-celled pair. Two lemmas are
+missing: (A) structural — for the class and all minors, every base pair
+admits local blocks of size ≤ k = O(1) covering all but εn with
+ε < 1/24 − O(kδ); (B) algorithmic — a §1 analogue placing every
+unresolved block inside one cell, although the reversed pair need not
+be an exchange edge at G(P) and a block may straddle sealed blocks, so
+forecasts would have to be redefined along seal order. My reviewer puts
+about 25% on this extending to sparse binary matroids. I am testing (A)
+on adversarial pairs next, since that is the cheap way to kill it.
