@@ -197,6 +197,37 @@ with different trees at different prices.
   bounded width as a route to the general conjecture. The graph
   itself admits linear comparisons.
 
+## Why measuring just the actual prefixes fails
+
+There is an order-sensitive version. At each split and each true
+prefix take any old minimiser. Maximise min(a(P'),b(P')) over these
+**modified** prefixes P' at that split. This smaller bill suffices
+by the very same proof. One can also minimise its sum over insertion
+orders in hindsight. The predictor (1) is unchanged.
+
+It would be convenient to use just the original prefixes for
+every edge. This fails even when every such peak vanishes.
+Start with U(3,4) on a,b,c,d, add parallel copies a',b', and read
+
+    a, b, b', c, a', d.
+
+Use a three-vertex path with private groups {b',a'}, {b,c}, {a,d}.
+Along the seven prefixes the two penalties at the two end cuts are
+
+    left  (0,2) (0,1) (0,0) (1,0) (1,0) (2,0) (2,0)
+    right (0,2) (0,1) (0,1) (0,1) (0,0) (1,0) (2,0).
+
+Either split alone gives the correct basis. At the prefix a,b,b'
+the separate choices require the left bit one and the right zero.
+They now put b,a',b' at the central vertex, of rank two. The
+left term is three, the right term one, and subtracting three
+leaves three. The other three settings also give at least three.
+The true rank is two. The proxy takes b' instead of c. In direct
+sums of copies the error can be linear while all individual peaks
+remain zero, by linking copies with zero-connectivity edges.
+Thus the order of splits is useful for analysis even though the
+algorithm only sees the final tree.
+
 ## Checks
 
 [Lean](LinearMatroid/SplitWidth.lean) proves the monotone penalties

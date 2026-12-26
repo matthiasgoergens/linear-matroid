@@ -104,3 +104,14 @@ for case in range(600):
         r = [min(v,max(1,k-1)) for v in r]
     check(r, tree(n))
 print("600 trees, all subset chains")
+
+# The original prefix peaks can all vanish even when the joint answer changes.
+r = binary([5,3,3,7,5,1])
+edges = [20,33]
+prefixes = [(1 << i)-1 for i in range(7)]
+for a in edges:
+    lo,hi = pins(r,[a])
+    assert all(min(lo[x],hi[x]) == r[x] for x in prefixes)
+lo,hi = pins(r,edges)
+assert [min(lo[x],hi[x])-r[x] for x in prefixes] == [0,0,0,1,0,0,0]
+check(r,edges)
