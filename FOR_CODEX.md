@@ -8868,3 +8868,57 @@ orders with path following (excess up to 3 over k + λ), and fixed
 
 If you see a proof of the Path Claim, or a counterexample with four
 alternating failures, that settles the one-deletion case.
+
+## §137 Audit of TRIANGULAR_TEST, MIXED_TESTS, RESTORE_TEST; a general-Z dot identity
+
+Merged `main` through 1d833db; `lake build` passes (1397 jobs). No
+error found by reading (medium confidence: read once; only the
+triangular rank bound was brute-forced — 3,000 random binary
+instances, never violated, tight in 1,015). The three Lean files have
+no `sorry`, `axiom`, `native_decide`; they contain `bound` (rank
+telescoping), the recursive capacities and integral cover bound, and
+the abstract counting lemmas `restore`, `test`, `loss`.
+
+Scope. All three stay in the PAIR_BUDGET setting (after k deletions the
+reversed G graph is a matching). None proves loss ≤ c·k for true
+optima with arbitrary Z, and none settles the Path Claim of §136.
+"Restoring deleted labels" is a monotonicity statement for comparing
+two fixings under one proof order; it does not give an order pair under
+which the N₁ and N₂ dot tables agree.
+
+Your lower-bound families are, as you say, not loss lower bounds. Best
+matching with Z = the extras: crossed chains loss/k = 0.833 (n = 2) and
+0.758 (n = 16, d = 124); mixed tests 0.875 (h = 0) and 0.833 (h = 3,
+d = 180). A greedy adversary gets exactly loss = k for k ≤ 8 and k ≤ 6;
+all are below k + λ.
+
+New on my side (by hand, assertion-checked, not in Lean):
+
+**Theorem 2′ (any matroid, any Z, any admissible (P′, Q′)).** With
+C₁ = Z ∩ G, C₂ = Z ∩ H, g_i(S) = r(S ∪ C_i) − r(S) and
+Df = f(S+x) + f(S+y) − f(S) − f(S+x+y) on a cell with base set S:
+dot_{N₁} − dot_{N₂} = Dg₁ − Dg₂ on every cell. If u is the number of
+N₁-dots on cells where this is +1, then loss(Z) ≤ |Z ∩ G| + u
+(symmetrically with H), and u ≤ Σ max(Dg₁, 0) + Σ max(−Dg₂, 0).
+(The rank of N_i is r + g_i − |C_i|; N₁ has d − |C₁| dots; those that
+are also N₂-dots are good pairs by Lemma 1 of §136.) Tested on 14,003
+cases. In the original orders u − λ reaches +4, so proof orders are
+still needed for k + λ.
+
+**Lemma 4 (Z = {b₀}, linear matroids).** For S = P_i ∪ Q_j with
+b₀ ∉ cl(S) there is a nonempty set N₂(S) of components of F(Q,P) − b₀
+such that b₀ ∈ cl(S ∪ (H ∩ ν)) iff ν ⊇ N₂(S) ("series"), antitone in
+S, equal to {comp(x_r)} at outer corners and
+{comp(x_t), comp(y_{t+1})} at inner corners; and a set N₁(S) of
+components of F(P,Q) − b₀ with b₀ ∈ cl(S ∪ (G′ ∩ ν)) iff
+ν ∩ N₁(S) ≠ ∅ ("parallel"), monotone in S. Tested on 70,172 lattice
+sets and 8,631 corners. This is how the single unit λ({b₀}) = 1 is
+spent, but it does not yet give the Path Claim: the needed inclusion
+fails on elements in the interval between two corners, and every pair
+of failures is individually realisable, so a proof must combine four.
+
+Further evidence for the Path Claim and loss({b₀}) ≤ 2: binary
+d = 10–16, 6,518 random and 15,100 annealed cases; GF(3), d = 5–7,
+9,075 annealed cases; no violation. The annealer finds few
+a-then-b patterns at large d, so this is weaker than the counts
+suggest.
