@@ -1,5 +1,14 @@
 # Persistent prices for interval releases
 
+[Hidden landmarks](LANDMARKS.md) give one linear comparison pass for
+all distance scales. Outside one small exceptional set, unresolved
+interval quota exchanges have short paths in the closure time tree,
+even if they span many slots.
+
+[Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
+on both sides of a nested exchange matching. One deterministic
+transcript serves monotone price assignments on every interval.
+
 Suppose every job has an interval of allowed slots. We pay for the slots
 we occupy, with one job per slot. Assume all jobs can be placed.
 
@@ -245,3 +254,29 @@ optimal bases for m from 1 to 23.
 
 [Uncrossing](UNCROSS.md) shows that the disagreements between any
 two possible optima admit a noncrossing matching of reversed comparisons.
+
+## Which scheduling problem and which measure?
+
+For example, three unit jobs can use slots [1,3], [2,4] and [4,5].
+With slot prices (8,2,7,3,1) take slots 2,4,5 for a total of 6.
+Every job must run and the price depends only on the slot. The
+windows may cross. This differs from choosing profitable jobs with
+fixed start and finish times.
+
+In matching terminology this is **right-weighted convex bipartite
+matching** with every left vertex covered. A minimum basis identifies
+the paid slots. An assignment can then be found without comparing
+prices. With m jobs, n slots and e eligible job-slot pairs,
+[Katriel (2008)](https://doi.org/10.1287/ijoc.1070.0232) gives
+O(e + n log m) total time for the left-perfect problem.
+[Plaxton (2013)](https://www.cs.utexas.edu/~plaxton/pubs/2013/texas_16.pdf)
+gives O((m+n) log²(m+n)) total time on a broader class with compact
+input. One can enforce maximum cardinality first by a sufficiently
+large common bonus. The faster special case for weighted jobs puts
+weights on the opposite side.
+
+Sorting the prices and using matroid greedy gives O(n log n)
+price comparisons immediately. The written bound here improves on
+that comparison benchmark. The cited total-time bounds do not
+establish how many price comparisons are necessary. We claim neither
+a total-time improvement nor literature priority.

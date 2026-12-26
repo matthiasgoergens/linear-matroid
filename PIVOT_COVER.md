@@ -1,5 +1,9 @@
 # A linear comparison algorithm for covering improving exchanges
 
+[Uniform first blockers](UNIFORM_BLOCKER.md) cost Θ(n log log n)
+expected comparisons in the worst case even on a fan with a fixed
+optimum. The cover alone takes expected linear comparisons.
+
 [Priced witnesses](PRICED_WITNESS.md) avoid reporting first
 pivots. For public prices the expected bill is at most 1+ε times
 the maximum active matching price. Computing many covers together

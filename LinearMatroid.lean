@@ -498,3 +498,9 @@ import LinearMatroid.MaskCover
 import LinearMatroid.AxisCover
 import LinearMatroid.PricedWitness
 import LinearMatroid.OrderedMatching
+import LinearMatroid.UniformBlocker
+import LinearMatroid.ChainJoin
+import LinearMatroid.LocalPeel
+import LinearMatroid.PriceBridge
+import LinearMatroid.PriceSpan
+import LinearMatroid.Landmarks

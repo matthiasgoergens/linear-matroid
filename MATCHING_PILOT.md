@@ -1,5 +1,10 @@
 # Finding a small set of exceptions to a matroid split
 
+[Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
+exchanges in any public priority order. Decreasing prices give a
+factor-two approximation at every cardinality budget. The required
+order can itself encode sorting.
+
 If only the exceptions are needed, [random greedy covers](PIVOT_COVER.md)
 give expected size at most 2k in expected linear comparisons for all k.
 The matching below gives a pointwise size guarantee.

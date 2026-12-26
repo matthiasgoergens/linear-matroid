@@ -1,5 +1,34 @@
 # Research status, 26 December 2026
 
+[Hidden landmarks](LANDMARKS.md) give one linear comparison pass for
+all distance scales. Outside one small exceptional set, unresolved
+interval quota exchanges have short paths in the closure time tree,
+even if they span many slots.
+
+[Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
+on both sides of a nested exchange matching. One deterministic
+transcript serves monotone price assignments on every interval.
+[The enclosing spans](PRICE_SPAN.md) can still cost Θ(n log n) on
+laminar quotas when the layout is fixed.
+
+[Local peeling](LOCAL_PEEL.md) produces a sorted list for every
+interval simultaneously. For exchanges only one endpoint needs
+to be on the list. The other can lie anywhere in that interval.
+
+[Deterministic chain joins](CHAIN_JOIN.md) certify almost all of
+every monotone subsequence simultaneously in linear comparisons.
+The local version limits disagreements on disjoint intervals even
+when their relative order is arbitrary.
+
+[Uniform first blockers](UNIFORM_BLOCKER.md) cost Θ(n log log n)
+expected comparisons in the worst case even on a fan with a fixed
+optimum. The cover alone takes expected linear comparisons.
+
+[Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
+exchanges in any public priority order. Decreasing prices give a
+factor-two approximation at every cardinality budget. The required
+order can itself encode sorting.
+
 [Priced witnesses](PRICED_WITNESS.md) avoid reporting first
 pivots. For public prices the expected bill is at most 1+ε times
 the maximum active matching price. Computing many covers together

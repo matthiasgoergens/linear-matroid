@@ -1,5 +1,10 @@
 # Charging witnesses without finding the first pivot
 
+[Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
+exchanges in any public priority order. Decreasing prices give a
+factor-two approximation at every cardinality budget. The required
+order can itself encode sorting.
+
 Suppose we want a cheap witness for every row reported by a
 [random greedy cover](PIVOT_COVER.md). The first pivot to retire a
 row gives a useful accounting identity. We can exploit that identity

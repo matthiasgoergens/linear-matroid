@@ -1,5 +1,18 @@
 # Which matroids let us draw the exchanges without crossings?
 
+[Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
+on both sides of a nested exchange matching. One deterministic
+transcript serves monotone price assignments on every interval.
+
+[Local peeling](LOCAL_PEEL.md) produces a sorted list for every
+interval simultaneously. For exchanges only one endpoint needs
+to be on the list. The other can lie anywhere in that interval.
+
+[Deterministic chain joins](CHAIN_JOIN.md) certify almost all of
+every monotone subsequence simultaneously in linear comparisons.
+The local version limits disagreements on disjoint intervals even
+when their relative order is arbitrary.
+
 The [interval release algorithm](RANGE_RELEASE.md) suggested looking at
 the **disagreements** between two possible answers in the public slot
 order. Here is a structural test on an arbitrary matroid with a fixed
