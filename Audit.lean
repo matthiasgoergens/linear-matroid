@@ -2974,3 +2974,7 @@ open LinearMatroid
 #print axioms LinearMatroid.IntervalContract.stop
 #print axioms LinearMatroid.IntervalContract.emit
 #print axioms LinearMatroid.IntervalContract.residual
+#print axioms LinearMatroid.InterfaceCorners.factor
+#print axioms LinearMatroid.InterfaceCorners.safe
+#print axioms LinearMatroid.InterfaceCorners.count
+#print axioms LinearMatroid.InterfaceCorners.budget

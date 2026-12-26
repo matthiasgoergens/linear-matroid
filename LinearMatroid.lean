@@ -572,3 +572,4 @@ import LinearMatroid.StaircaseRate
 import LinearMatroid.LineStaircase
 import LinearMatroid.FreeMerge
 import LinearMatroid.IntervalContract
+import LinearMatroid.InterfaceCorners
