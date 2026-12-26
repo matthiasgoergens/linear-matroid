@@ -1,5 +1,10 @@
 # Stopping before exponential growth gets expensive
 
+[Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
+expected **linear comparisons** for sparse transversal presentations
+and sparse directed linkage networks, even with exponential growth.
+The proof uses symmetric exchanges and free structural computation.
+
 [Routing through submodular tables](LOCAL_TRANSPORT.md) extends the
 sparse network bound to hidden variables and arbitrary local matroids.
 Bounded-size union operands with O(n) incidences suffice, and slow

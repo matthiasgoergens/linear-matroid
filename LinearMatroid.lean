@@ -537,3 +537,4 @@ import LinearMatroid.UnionPilot
 import LinearMatroid.UnionObstruction
 import LinearMatroid.LocalTransport
 import LinearMatroid.SixProxies
+import LinearMatroid.AdaptiveBalls

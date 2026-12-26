@@ -1,5 +1,10 @@
 # Routing greedy disagreements through arbitrary submodular tables
 
+[Adaptive comparisons](ADAPTIVE_BALLS.md#unions-with-strongly-base-orderable-operands)
+remove the growth restriction for sparse unions with bounded-size
+strongly base-orderable operands. The argument below allows arbitrary
+operands.
+
 Let a matroid rank have the presentation
 
     r(X) = min_Z Σ_i f_i((X ∪ Z) ∩ S_i).
