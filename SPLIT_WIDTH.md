@@ -1,5 +1,11 @@
 # Keeping one bit across a cut of an arbitrary matroid
 
+[A fixed staircase captures the general comparison problem](STAIRCASE_RATE.md).
+Additive rank error d reduces exact optimisation to the comparison
+rate on d labels, independently of tree height. Even a slowly growing
+allowance can encode arbitrary instances with essentially no loss in
+the comparison rate.
+
 [Greedy error under submodular minimisation](PROJECTED_VARIATION.md)
 never increases when replacing a local table. This gives several
 bits per cut with unrelated groupings on different edges, and an

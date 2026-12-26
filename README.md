@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A fixed staircase captures the general comparison problem](STAIRCASE_RATE.md).
+Additive rank error d reduces exact optimisation to the comparison
+rate on d labels, independently of tree height. Even a slowly growing
+allowance can encode arbitrary instances with essentially no loss in
+the comparison rate.
+
 [Rank approximation by shallow quota trees](RANK_COLOURS.md)
 controls worst-order greedy error on arbitrary matroids. Two
 constructive rank tests per layer suffice to witness a large error.

@@ -1,5 +1,11 @@
 # When does getting the ranks right suffice?
 
+[A fixed staircase captures the general comparison problem](STAIRCASE_RATE.md).
+Additive rank error d reduces exact optimisation to the comparison
+rate on d labels, independently of tree height. Even a slowly growing
+allowance can encode arbitrary instances with essentially no loss in
+the comparison rate.
+
 Two rank functions can differ by at most one everywhere and have
 [disjoint optimal bases](RANGE_RELEASE.md#why-not-skip-the-low-bands-by-rounding-the-query).
 There is a useful exception when **one** rank function comes from
