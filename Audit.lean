@@ -2991,3 +2991,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DelayPacks.progress
 #print axioms LinearMatroid.DelayPacks.lineStep
 #print axioms LinearMatroid.DelayPacks.lineBound
+#print axioms LinearMatroid.DelayPacks.onePack
+#print axioms LinearMatroid.DelayPacks.firstCross
+#print axioms LinearMatroid.DelayPacks.orderedTriangle
+#print axioms LinearMatroid.DelayPacks.blockerLoses

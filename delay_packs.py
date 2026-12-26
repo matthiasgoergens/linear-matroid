@@ -12,7 +12,7 @@ def bits(mask):
         mask ^= x
 
 
-def certify(rank, ground, levels, less):
+def prepare(rank, ground, levels, less):
     sort_key = cmp_to_key(lambda a, b: -1 if less(a[-1], b[-1]) else 1)
     packs = [(i,) for i in bits(ground)]
     history = []
@@ -37,6 +37,11 @@ def certify(rank, ground, levels, less):
     neighbors = {y: sum(x for x in bits(basis)
                         if rank((basis ^ x) | y) == rank(basis))
                  for y in bits(ground ^ basis)}
+    return history, basis, neighbors
+
+
+def certify(rank, ground, levels, less):
+    history, basis, neighbors = prepare(rank, ground, levels, less)
     safe = ground ^ basis
     witnesses = []
     for stage in reversed(history):
