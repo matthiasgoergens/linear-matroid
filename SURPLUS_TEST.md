@@ -1,5 +1,9 @@
 # Vary the candidates instead of contracting the prefix
 
+[Reorder a surplus test](SURPLUS_ORDER.md) bounds matching loss
+by a feedback vertex set of three exchange graphs with precedence
+constraints. Binary examples separate the bounds and exhibit cycles.
+
 The contraction price in [the prefix method](PREFIX_PIVOT.md) can
 be arbitrarily large even in auxiliary rank one. We can bypass it
 by watching which **basis labels** lose when we insert candidates.

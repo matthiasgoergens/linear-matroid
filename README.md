@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reorder a surplus test](SURPLUS_ORDER.md) bounds matching loss
+by a feedback vertex set of three exchange graphs with precedence
+constraints. Binary examples separate the bounds and exhibit cycles.
+
 [Vary the candidates](SURPLUS_TEST.md) bypasses an unbounded
 contraction cost. In auxiliary rank one at most four further pairs
 are lost if all Y precede the mark, regardless of dependency depth.

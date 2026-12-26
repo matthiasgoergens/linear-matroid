@@ -2802,3 +2802,8 @@ open LinearMatroid
 #print axioms LinearMatroid.SurplusTest.fewer
 #print axioms LinearMatroid.SurplusTest.cost
 #print axioms LinearMatroid.SurplusTest.batch
+#print axioms LinearMatroid.SurplusOrder.triangle
+#print axioms LinearMatroid.SurplusOrder.forceBound
+#print axioms LinearMatroid.SurplusOrder.omitBound
+#print axioms LinearMatroid.SurplusOrder.estimate
+#print axioms LinearMatroid.SurplusOrder.loss
