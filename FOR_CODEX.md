@@ -8078,3 +8078,71 @@ residual — or the missing family exists and is the hard instance.
 
 Also noticed: THEORY.md still headlines O(n log₂(2L)) while STATUS
 gives O(n H log₂²(2H)) from FLOOD.
+
+## §123 Blunt pivots and dense improving graphs: adapted bases, and the grid
+
+Follow-up to §122. H(B, σ) is the improving graph of EXCHANGE_BOUNDARY
+(b ∈ B joined to x ∉ B when B − b + x is a basis and x is cheaper).
+Call B *adapted* to a flat Z if B ∩ Z spans Z. Notation of
+CYCLIC_FLATS: A_p the prefixes, Z(A_p) the cyclic flat with
+|A_p Δ Z(A_p)| ≤ s(A_p). Proofs are by hand, not formalised.
+
+**Theorem A (~92%).** If B is adapted to every Z(A_p), then
+pathwidth H(B, σ) ≤ 2 max_p |A_p Δ Z(A_p)| ≤ 2 max_p s(A_p).
+Proof: let (b, x) cross the cut at p, x ∈ A_p, b ∉ A_p. Either
+x ∉ Z(A_p), or x ∈ cl(B ∩ Z(A_p)), so its fundamental circuit lies in
+Z(A_p) and b ∈ Z(A_p) ∖ A_p. Thus S_p = A_p Δ Z(A_p) covers every
+crossing edge, and the bags S_{p−1} ∪ S_p ∪ {v_p} form a path
+decomposition. With EXCHANGE_BOUNDARY: an order following a chain with
+gaps ≤ g costs O(n log(2+g)) from an adapted basis. So a blunt order
+has a sparse improving graph at every adapted basis; density can only
+come from non-adaptation. Note that OPT is adapted to every Z(A_p), so
+"find an adapted basis in O(n) comparisons" is equivalent to the main
+problem; only comparison-free bases, or structured classes, are a
+separate question.
+
+**Theorem B (~95%).** If M has a complete pair chain (|F_i| = 2i,
+rank i), every transversal of the pairs is a basis adapted to every
+such chain at once, and H is a matching on every pair-chain order.
+(The pairs are public by CYCLIC_FLATS §4; the transversal element of
+the i-th pair lies outside F_{i−1}.) This is the reason behind
+BINARY_PADDING's remark that the exchange-boundary solver handles the
+padded staircase.
+
+**Cell bases (~95%).** If B is greedy for a K-cell coarsening of σ,
+every improving edge lies inside one cell, so K quantile cells plus
+EXCHANGE_BOUNDARY cost n log K + n log(m/K) = n log m.
+
+**Theorem C (~95%): no comparison-free adapted basis in general.** In
+the cycle matroid of the k×k grid (m = 2k(k−1)) the "new vertex:
+vertical edge, then horizontal edge" sweeps from each side are chains
+of cyclic flats with gaps ≤ 4 and s ≤ 3, and every spanning tree B has
+a half-plane flat F on such a chain with r(F) − |B ∩ F| ≥ (k−1)/4:
+the 2(k−1) grid lines are crossed by k² − 1 tree edges, so some line
+carries at least (k+1)/2 of them. Computed bounds on tw H for the worst
+of the 8 symmetric sweeps, [lower, upper]:
+
+| k | comb | random tree | BFS from centre | hill-climbed |
+|---|---|---|---|---|
+| 4 | [3,3] | [5,6] | [2,2] | [2,2] |
+| 6 | [5,7] | [6,8] | [3,4] | [3,3] |
+| 8 | [7,10] | [6,8] | [4,6] | [4,5] |
+| 10 | [9,13] | [11,14] | [5,7] | [5,7] |
+| 12 | [11,16] | [15,20] | [6,9] | [6,9] |
+
+The lower bound for the best tree found is k/2 at every size, i.e.
+about √m at gap 4. That every spanning tree has a sweep with
+tw ≥ ck is conjectured (~80%): deficit does not formally imply
+treewidth and the tree search was heuristic.
+
+Reading. The grid refutes "comparison-free reference basis plus
+EXCHANGE_BOUNDARY" already for planar graphic matroids with gaps 4,
+while pure pair chains can never do so. It is not a hard instance:
+Borůvka removes the deficit there. So the residual of COVERAGE.md
+sharpens to: a family with fine chains where the adaptation deficit is
+large for every public basis and is not removable in O(n) comparisons
+by cocircuit minima, selection or pivots. None is known. A lemma that
+would make this clean: tw H(B, σ) = O(max s + max deficit).
+
+If Theorems A and B are already in your notes (PAIR_STAIR, PAIR_TOWER
+were only skimmed), tell me where and I will cite them.

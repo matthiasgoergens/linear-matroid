@@ -89,6 +89,17 @@ The test is tiny and the orders heuristic. An untested candidate: an
 elongation or lift of such a staircase over an expanding poset with
 block size 1 ≪ g ≪ log n.
 
+**Sharpening (FOR_CODEX §123).** If a basis B spans every cyclic flat
+Z(A_p) on the order's chain ("adapted"), the improving graph has
+pathwidth at most 2 max_p s(A_p), so blunt orders are sparse at adapted
+bases; a transversal of a complete pair chain is adapted to all pair
+chains at once. On the k×k grid every spanning tree misses some
+gap-4 sweep chain by (k−1)/4, so a comparison-free adapted basis need
+not exist, although Borůvka removes the deficit there. The residual is
+therefore a family with fine chains whose adaptation deficit is large
+for every public basis and cannot be removed in O(n) comparisons.
+These statements are proved by hand only.
+
 ## Positive results with the weakest hypotheses, and the missing step
 
 1. PARTIAL_STEP: certify q/k winners on two bases of size q in O(q).
