@@ -2407,3 +2407,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SiblingOrder.deepest
 #print axioms LinearMatroid.SiblingOrder.extra
 #print axioms LinearMatroid.SiblingOrder.rare
+#print axioms LinearMatroid.GroupForecast.scan
+#print axioms LinearMatroid.GroupForecast.code
+#print axioms LinearMatroid.GroupForecast.low
+#print axioms LinearMatroid.GroupForecast.split

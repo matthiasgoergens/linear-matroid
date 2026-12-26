@@ -235,3 +235,8 @@ graph even when the best number of colours is unbounded.
 
 [Online merging](ONLINE_MERGE.md) bypasses the colour cost for a
 linear-volume cover by chain graphs, including the tree example.
+
+[Group forecasts](GROUP_FORECAST.md) give a bound for all later
+endpoints of nonnested mutual edges in a graph represented by
+three layers of wires. They require neither a matching nor a
+compatible colouring.

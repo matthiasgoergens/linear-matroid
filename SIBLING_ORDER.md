@@ -181,3 +181,8 @@ forced order of active siblings, the deepest-incidence count, the
 good-node charge and the factorial loss. The tree construction,
 probability calculation and asymptotic conclusions are written
 arguments.
+
+**Update.** [Chronological group forecasts](GROUP_FORECAST.md)
+bypass this tradeoff in the sequential experiment on this entire
+family. The decoder charges once per node-leaf link and handles
+even overlapping uses of the same earlier endpoint.

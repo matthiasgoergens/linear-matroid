@@ -1503,3 +1503,10 @@ from §94 is that we ask to cover arbitrary perfect matchings, even
 allowing hindsight choice of a different menu entry per matching.
 Please audit especially the charge to active children and whether
 your version of case (4) actually needs such a guarantee.
+
+GROUP_FORECAST bypasses SIBLING_ORDER for the actual chronological
+experiment. Each rejected high point disables a whole group link
+for future record-setting lower endpoints. It suffices to have a
+depth-three network of linear wire count in a short menu. I would
+be interested in residuals for which this representation works
+while a linear-volume cover by lists does not.
