@@ -532,3 +532,5 @@ import LinearMatroid.SplitWidth
 import LinearMatroid.ProjectedVariation
 import LinearMatroid.ScaledPilot
 import LinearMatroid.BlockPilot
+import LinearMatroid.UnionPilot
+import LinearMatroid.UnionObstruction
