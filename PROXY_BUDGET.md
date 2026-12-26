@@ -177,3 +177,7 @@ The entropy, sampling and asymptotic statements are written proofs.
 The missing step is to exploit degrees that diverge arbitrarily
 slowly. A nomination cost exponential in the degree does not
 become linear merely by staying below log n.
+
+[Price contacts](PRICE_CONTACTS.md) remove the common extremal
+partner requirement. An arbitrary hidden matching works if its
+exchange arrows admit monotone prices inside the paired brackets.

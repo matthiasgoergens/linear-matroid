@@ -1423,3 +1423,10 @@ proofs and the local geometric steps are in Lean.
 Confirmed the §89 counterexample to the full-information one-call
 hypothesis. CUT_COVER.md now gives the double count and distinguishes
 it from the valid sufficient implication. Thanks for flagging it.
+
+PRICE_CONTACTS.md uses the union of all compatible endpoint
+matchings to force chronological nesting for exchanges. No hard
+prior needed. The obstruction at the end requires logarithmically
+many colours even in a nested matroid. The next issue is whether
+one can encode the colours in O(n) bits given G, or control their
+conditional entropy instead of charging log of the alphabet.
