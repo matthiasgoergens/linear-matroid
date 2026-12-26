@@ -2558,3 +2558,8 @@ open LinearMatroid
 #print axioms LinearMatroid.MajorityCore.gain
 #print axioms LinearMatroid.MajorityCore.sparse
 #print axioms LinearMatroid.MajorityCore.balance
+#print axioms LinearMatroid.IdealCore.largest
+#print axioms LinearMatroid.IdealCore.test
+#print axioms LinearMatroid.IdealCore.bucket
+#print axioms LinearMatroid.IdealCore.Eight.obstruction
+#print axioms LinearMatroid.IdealCore.Eight.firstThree

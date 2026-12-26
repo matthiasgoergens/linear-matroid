@@ -487,3 +487,4 @@ import LinearMatroid.RouteToll
 import LinearMatroid.RadiusSchedule
 import LinearMatroid.SamplePotential
 import LinearMatroid.MajorityCore
+import LinearMatroid.IdealCore

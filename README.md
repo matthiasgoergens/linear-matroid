@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
+when no contraction works in either direction. For ordered buckets
+the best margin equals the minimum overlap of two possible optima.
+
 [Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
 condition for expected linear comparisons. In the smaller orientation
 find a list covering the projected winners with more winners than

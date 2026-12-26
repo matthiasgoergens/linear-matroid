@@ -1,5 +1,9 @@
 # Find a contraction whose possible winners have a majority
 
+[Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
+when no contraction works in either direction. For ordered buckets
+the best margin equals the minimum overlap of two possible optima.
+
 Here is a target for the arbitrary matroid problem. It asks for a
 set of possible winners. We need not decide any of their identities
 as actual winners, even in the contraction.

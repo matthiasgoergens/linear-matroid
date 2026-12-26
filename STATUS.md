@@ -1,5 +1,9 @@
 # Research status, 26 December 2026
 
+[Auxiliary matroids](IDEAL_CORE.md) can guarantee a majority even
+when no contraction works in either direction. For ordered buckets
+the best margin equals the minimum overlap of two possible optima.
+
 [Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
 condition for expected linear comparisons. In the smaller orientation
 find a list covering the projected winners with more winners than
