@@ -2928,3 +2928,11 @@ open LinearMatroid
 #print axioms LinearMatroid.CriticalCut.trimRank
 #print axioms LinearMatroid.CriticalCut.trimScore
 #print axioms LinearMatroid.CriticalCut.net
+#print axioms LinearMatroid.ProjectionSplit.half
+#print axioms LinearMatroid.ProjectionSplit.drop
+#print axioms LinearMatroid.ProjectionSplit.account
+#print axioms LinearMatroid.ProjectionSplit.profit
+#print axioms LinearMatroid.ProjectionSplit.deletion
+#print axioms LinearMatroid.ProjectionSplit.leftover
+#print axioms LinearMatroid.ProjectionSplit.ratio
+#print axioms LinearMatroid.ProjectionSplit.certify
