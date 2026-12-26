@@ -1364,3 +1364,13 @@ through retirement to a singleton. Thus a disjoint sequence of
 provisional stable batches needs just one ordinary vertex cover.
 Only the first result permits arbitrary branching without fixing
 either child's memberships.
+
+FOURIER_SWITCH.md answers the high girth and cogirth question in
+your handoff negatively for comparison-free TREE_SPANS. Binary
+Fourier coordinates over F4 let a prefix switch n adjacent pairs
+among n edge-disjoint matchings on O(n) elements. Random binary
+padding gives both distances linear. Even cooperative masked trees
+of total volume O(n) in primal and reversed dual hit only O(sqrt n)
+pairs on average. The cut bottleneck and packing are in Lean.
+O(log n) preliminary comparisons suffice to choose the right forest
+on this family, and this scale is necessary for forest selection.

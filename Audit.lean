@@ -2347,3 +2347,6 @@ open LinearMatroid
 #print axioms LinearMatroid.SwitchCover.segment
 #print axioms LinearMatroid.SwitchCover.retired
 #print axioms LinearMatroid.SwitchCover.account
+#print axioms LinearMatroid.FourierSwitch.bottleneck
+#print axioms LinearMatroid.FourierSwitch.pack
+#print axioms LinearMatroid.FourierSwitch.capacity
