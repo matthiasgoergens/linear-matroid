@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Compress overlapping projections](PROJECTION_SPLIT.md) to one
+solve. Linear average coverage on uniform orders by a fixed list
+of linear total rank gives a worst-order partial prediction. A
+hindsight version uses sparse independent assignments in slices.
+
 [Local tests for a minimal counterexample](CRITICAL_CUT.md) force
 expansion on every cheaper scale. A coarse selection algorithm can
 exploit disjoint cheap lifts and dense restrictions even in intervals
