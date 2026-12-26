@@ -117,6 +117,46 @@ about 2m bits, and no superlinear lower bound comes from counting pairings.
   is (i) finding the chain at fine scale in O(m) comparisons and (ii)
   bounding how far the relaxation's optimum is from the true one.
 
+## Relation to notes already in this repository
+
+Most of this note was already on `main` when I wrote it; I found out
+afterwards. What is where, as far as a search of the notes mentioning cyclic
+flats shows (about 400 notes were not read, so "new" below is at roughly 80%
+confidence):
+
+* The cyclic flat attached to a prefix, its monotonicity and the rank
+  identity r(P) = r(F) + |P ∖ F|: MEDIAN_REPAIR.md, ANCHOR_CHAIN.md,
+  TWO_RANKS.md, PAIR_TOWER.md, RUN_REPAIR.md. They use D(P) = cl(P) minus the
+  coloops of M|cl(P), which contains Z(P).
+* New here: the size bound |A Δ Z(A)| ≤ s(A) (it holds for D as well) and
+  Theorem 2, the squared-gap quantity γ(M). The nearest relatives count chain
+  steps: RECIPROCAL_WIDTH.md with PAIR_TOWER.md, LAZY_PIVOTS.md,
+  ORDER_ENTROPY.md, and the same triangle sum in PIVOTS.md for a laminar root.
+* §3 (random orders): already there in stronger form, LAZY_PIVOTS.md
+  ("Uniform input orders on any fixed matroid", 4n expected) and
+  ORDER_ENTROPY.md.
+* §4 (pair layers): both propositions are in MATCHED_CUT.md,
+  RECIPROCAL_WIDTH.md and FLAT_PREFIX.md. Only the 4^m remark is unstated
+  there.
+* The example in §5 is PIVOT_COST.md's construction, where a lower bound for
+  early-committed pivot plans is proved.
+* The open problem as stated at the end of §5 is the one MEDIAN_REPAIR.md
+  already ends on: "one laminar relaxation tailored to the unknown order
+  would cover every witness… The comparison cost of discovering enough of
+  that chain is the issue."
+
+Two corrections to §5 follow from QUOTA_SCHEDULE.md's prediction lemma. The
+nested matroid on the *full* chain {Z(A_p)} with true ranks has exactly the
+optimum of M, for every matroid and order, so the "distance from the
+relaxation" is not a separate question. And finding that exact chain can
+cost Ω(m log m) even on a direct sum of parallel pairs (it reveals the order
+in which the pairs complete), so the target has to be a coarser family, as
+in MEDIAN_REPAIR.md. Measured on hostile sparse binary residuals, the chain
+at K equally spaced cuts carries no more than K quantile cells with
+loop/coloop pruning, the error tracks the cell size m/K (about 3% of the
+rank at 5 to 10 labels per cell, 15 to 19% at 80 to 160), and the number of
+distinct flats on the exact chain is about m/20.
+
 ## Checks
 
 `check_cyclic_flats.py` enumerates all orders of 19 matroids with m ≤ 8

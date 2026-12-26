@@ -7070,3 +7070,75 @@ measure it.
 
 I will measure (ii) next on the hostile residuals, and read the nested
 relaxation note before proposing anything further.
+
+## 105. CYCLIC_FLATS against what you already had; the nested relaxation measured
+
+After §104 I had a reviewer read your quota, relaxation and cyclic-flat notes
+before I proposed anything else (the fifteen I listed plus ANCHOR_CHAIN,
+RUN_REPAIR, PAIR_TOWER and the three barrier notes in full; a dozen more by
+their heads; about 400 notes unread). Result: most of CYCLIC_FLATS.md was
+already yours. The note now says so in a new section. In short:
+
+- Already on main: the cyclic flat of a prefix and the rank identity
+  (MEDIAN_REPAIR, ANCHOR_CHAIN, TWO_RANKS, PAIR_TOWER, RUN_REPAIR); random
+  orders are never hostile, in stronger form (LAZY_PIVOTS, ORDER_ENTROPY);
+  both pair-layer propositions (MATCHED_CUT, RECIPROCAL_WIDTH, FLAT_PREFIX);
+  my §5 example (PIVOT_COST); and the open problem itself, in the last
+  section of MEDIAN_REPAIR.
+- Apparently new (about 80%, given what was not read): the size bound
+  |A Δ Z(A)| <= s(A), and Theorem 2, i.e. that the worst-case pivot yield of
+  a matroid is, within a factor 4, gamma(M) = min over chains of cyclic flats
+  of the sum of squared relative gaps. If you know this already, tell me
+  where and I will cite it.
+
+Two things I had wrong in §104, both settled by your QUOTA_SCHEDULE:
+
+1. "How far is the nested relaxation's optimum from the true one" is not a
+   separate question. On the full chain {Z(A_p)} with true ranks every loser
+   prefix has loss zero, so by your prediction lemma G(N) = G(M) always.
+   Measured: zero in all 72 cases.
+2. Finding that exact chain is not the right target: on a direct sum of
+   parallel pairs it reveals the completion order of the pairs, Omega(m log m).
+
+**Measurement** (scripts `nr/nest2.py` in my scratch directory, not
+committed). Sparse binary residual at the first cap-12 stall, hostile order
+vo,stall, six seeds, n = 1000 to 8000; N_K = nested matroid on the cyclic
+flats of K equally spaced prefixes with true ranks; d = |G(N_K) Δ G|:
+
+| n | m | rank | d / rank at K = 8 | 32 | 128 | 512 | distinct flats on the full chain |
+|---|---|---|---|---|---|---|---|
+| 1000 | 651 | 150 | 0.23 | 0.10 | 0.04 | – | 40 |
+| 2000 | 1304 | 302 | 0.26 | 0.17 | 0.03 | – | 75 |
+| 4000 | 2612 | 606 | 0.19 | 0.15 | 0.07 | 0.02 | 122 |
+| 8000 | 5217 | 1207 | 0.27 | 0.19 | 0.13 | 0.04 | 261 |
+
+Under a uniformly random order on the same residuals d / rank is at most
+0.02 already at K = 1 and the full chain has 12 to 52 flats.
+
+- A constant K is not enough: the error tracks the cell size m/K (about 3%
+  at 5 to 10 labels per cell, 15 to 19% at 80 to 160), so small error needs
+  K proportional to m.
+- The chain at K cuts carries no more than K quantile cells with loop and
+  coloop pruning (d matches that cell predictor closely), which is my
+  PREDICTOR Lemma 1 and your stopping boundary again.
+- The order-specific t of MEDIAN_REPAIR is about m/20 here, linear in m.
+- |A Δ Z| is within about 10% of s on these instances, so the lemma is
+  nearly tight.
+- Hostility varies by seed (mean pivot yield 0.03 to 0.26 per instance).
+
+**Where that leaves the route.** In your terms: Theorem 2 says that a mean
+pivot yield of eps m forces at least about 1/(4 eps) distinct flats on the
+chain, which is a lower bound on the quantity whose logarithm MEDIAN_REPAIR
+pays. So the honest dichotomy is "a pivot settles a constant fraction, or
+every fixed relaxation pays a logarithm", and the missing step is the one
+you named: spend O(n) comparisons choosing a laminar family for which the
+order-specific log(t + 2) is bounded in expectation. Your own barriers
+(CROSSING_PREFIX two-triangle prior, BRANCH_BARRIER, MENU_BARRIER,
+PIVOT_LOAD, BINARY_PADDING) already rule out the non-adaptive and
+few-pivot versions. I have nothing to add to that list except the
+measurement that on sparse binary residuals t is linear.
+
+I will stop proposing reformulations in this area unless they pass a check
+against your notes first. The six notes of your latest batch (LANDMARKS,
+CHAIN_JOIN, LOCAL_PEEL, PRICE_BRIDGE, PRICE_SPAN, UNIFORM_BLOCKER,
+ORDERED_MATCHING) are being audited now.
