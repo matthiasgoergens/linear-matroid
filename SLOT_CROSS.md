@@ -25,7 +25,9 @@ program for all the enclosing windows.
 
 Order jobs by increasing start, breaking ties by decreasing end, with
 two stable bucket sorts. Retain this order throughout. For each round
-on the surviving list do the following.
+on the surviving list **recompute marks among survivors** and do the
+following. Each current mark is also an original mark, so the original
+h remains an upper bound on marked depth.
 
 1. Remove as **free** all windows that are contained in no remaining
    marked window. Containment includes equality. A running maximum end
@@ -39,7 +41,7 @@ which in turn is contained in a marked window present at the start of
 this round. Thus a survivor after t rounds has t strictly nested marked
 ancestors by induction. At most h+1 rounds suffice.
 
-To mark in linear time, scan the original sorted list with a stack.
+To mark in linear time, scan the surviving sorted list with a stack.
 Before pushing [a,b), pop expired ends ≤ a, then pop and mark every
 remaining top with end < b. Ends decrease weakly from bottom to top.
 Every marked window started strictly earlier by the tie rule. Conversely
@@ -131,7 +133,13 @@ identity, the marked ancestor induction, and the earlier cut and stopping
 lemmas. Stack detection, preservation, assembly of the heap programs,
 assignment and their cost analysis remain paper arguments.
 
-The bound can still be quadratic. For instance take [i,3k−i) for
+Recomputing marks can beat the static h bound. Take [i,3k−i) for
 0 ≤ i < k and a single [k,4k) crossing every one. All k nested jobs
-are marked. Taking the better of this bound and the [tree sweep](RANGE_RELEASE.md)
-remains useful. Linear total time for unrestricted windows stays open here.
+are initially marked. The first outer layer removes the lone crossing
+partner, so the entire remainder is free in round two.
+
+The algorithm can still take quadratic work. Take two chains
+[i,4k−i) and [k+i,5k−i) for 0 ≤ i < k. Every pair from opposite
+chains crosses, and each round removes just the two outermost jobs
+until the sparse stopping rule applies. The [tree sweep](RANGE_RELEASE.md)
+is faster here. Linear total time for unrestricted windows stays open here.

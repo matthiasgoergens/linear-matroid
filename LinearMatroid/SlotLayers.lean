@@ -158,13 +158,15 @@ inductive Above (marked : Job → Prop) : Nat → Job → Prop
   | step {n i j} : Above marked n i → marked i → surrounds i j → Above marked (n+1) j
 
 theorem roundDepth {marked : Job → Prop} {round : Nat → List Job}
+    {current : Nat → Job → Prop}
+    (original : ∀ t i, current t i → marked i)
     (peel : ∀ t j, j ∈ round (t+1) →
-      ∃ i, sheltered marked (round t) i ∧ surrounds i j)
+      ∃ i, sheltered (current t) (round t) i ∧ surrounds i j)
     (t : Nat) (j : Job) (h : j ∈ round t) : Above marked t j := by
   induction t generalizing j with
   | zero => exact .zero j
   | succ t ih =>
     obtain ⟨k,hk,m,s⟩ := predecessor (peel t j h)
-    exact .step (ih k hk) m s
+    exact .step (ih k hk) (original t k m) s
 
 end LinearMatroid.SlotLayers

@@ -113,9 +113,12 @@ def schedule(cost, jobs, choose=reference, tree=slow_tree, *, hybrid=True):
     if len(jobs) > n:
         raise ValueError("infeasible")
     ids = order = ordering(n, jobs)
-    marked = crossed(n, jobs, order)
     layers = []
     while ids and (not hybrid or sum(jobs[i][1]-jobs[i][0] for i in ids) > (1+len(layers))*n):
+        flags = crossed(n, [jobs[i] for i in ids], range(len(ids)))
+        marked = [False]*len(jobs)
+        for i, flag in zip(ids, flags):
+            marked[i] = flag
         free, outer, ids = peel(jobs, ids, marked)
         layers.append((free, outer))
     used = [False]*n
