@@ -2508,3 +2508,6 @@ open LinearMatroid
 #print axioms LinearMatroid.UniformBlocker.overlap
 #print axioms LinearMatroid.UniformBlocker.spacing
 #print axioms LinearMatroid.UniformBlocker.disjoint
+#print axioms LinearMatroid.ChainJoin.join
+#print axioms LinearMatroid.ChainJoin.single
+#print axioms LinearMatroid.ChainJoin.residual

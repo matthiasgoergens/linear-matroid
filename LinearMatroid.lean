@@ -476,3 +476,4 @@ import LinearMatroid.AxisCover
 import LinearMatroid.PricedWitness
 import LinearMatroid.OrderedMatching
 import LinearMatroid.UniformBlocker
+import LinearMatroid.ChainJoin
