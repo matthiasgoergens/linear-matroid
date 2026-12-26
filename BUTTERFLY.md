@@ -1,5 +1,9 @@
 # Exponential comparison graphs are sometimes necessary
 
+[Stopping early](ROUTE_TOLL.md) gives n · 2^O(√log₂(2H)) expected
+comparisons for sparse matching and linkage networks, H = 1 + log* n.
+This permits exponential growth and unbounded degrees.
+
 The [increasing-radius algorithm](RADIUS_REPAIR.md) makes predictions
 by learning the directions of a public graph. Does a better choice
 of graph remove its growth assumption?

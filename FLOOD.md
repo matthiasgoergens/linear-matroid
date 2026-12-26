@@ -1,5 +1,9 @@
 # Reuse the transcript to recover the hidden blocks
 
+[Stopping early](ROUTE_TOLL.md) gives n · 2^O(√log₂(2H)) expected
+comparisons for sparse matching and linkage networks, H = 1 + log* n.
+This permits exponential growth and unbounded degrees.
+
 **Theorem (written proof).** For H = 1 + log* n, every n-element
 matroid admits exact minimum basis optimisation in expected
 

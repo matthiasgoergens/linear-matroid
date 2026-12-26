@@ -1,5 +1,9 @@
 # From a comparison graph at each accuracy to exact optimisation
 
+[Stopping early](ROUTE_TOLL.md) gives n · 2^O(√log₂(2H)) expected
+comparisons for sparse matching and linkage networks, H = 1 + log* n.
+This permits exponential growth and unbounded degrees.
+
 [Switch networks](BUTTERFLY.md) force exponential comparison graphs
 at every growing accuracy scale up to order log n, even after a
 small linear comparison budget. This holds for sparse job assignments

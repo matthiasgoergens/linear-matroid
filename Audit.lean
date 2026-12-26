@@ -2544,3 +2544,6 @@ open LinearMatroid
 #print axioms LinearMatroid.Butterfly.settings
 #print axioms LinearMatroid.Butterfly.unseen
 #print axioms LinearMatroid.Butterfly.exponent
+#print axioms LinearMatroid.RouteToll.sizeFlat
+#print axioms LinearMatroid.RouteToll.count
+#print axioms LinearMatroid.RouteToll.bill
