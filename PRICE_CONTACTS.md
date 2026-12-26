@@ -40,7 +40,7 @@ empty intersection. Call the matching compatible if
     Lᵢ ≤ Uⱼ whenever i can reach j, including i = j.             (1)
 
 **Theorem.** Colour the pairs in any way so each colour separately
-satisfies (1) on its induced graph. Let B be the number of pairs
+satisfies (1) on its induced graph. Let B be the number of coloured pairs
 that are not nested. Suppose the vector V specifying just a colour
 or blank at each **label** can be sent at expected cost C bits
 given P,G. Then
@@ -232,3 +232,6 @@ in advance, including the depths. More generally it is the
 uncertainty of the assignment that matters. A useful next target
 is to predict compatible layers from G and the unweighted exchange
 graph even when the best number of colours is unbounded.
+
+[Online merging](ONLINE_MERGE.md) bypasses the colour cost for a
+linear-volume cover by chain graphs, including the tree example.

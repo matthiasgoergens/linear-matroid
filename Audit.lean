@@ -2381,3 +2381,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TwinCuts.bucket
 #print axioms LinearMatroid.TwinCuts.residual
 #print axioms LinearMatroid.TwinCuts.bill
+#print axioms LinearMatroid.OnlineMerge.read
+#print axioms LinearMatroid.OnlineMerge.cost
+#print axioms LinearMatroid.OnlineMerge.totalCost
+#print axioms LinearMatroid.OnlineMerge.hit
+#print axioms LinearMatroid.OnlineMerge.nearest
