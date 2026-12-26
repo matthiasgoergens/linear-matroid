@@ -1,6 +1,7 @@
 """Test TWO_HOP.md on binary matroids, including the actual dot pairs."""
 from random import Random
 from rank_split import rank
+from dot_window import bill
 
 
 def greedy(universe, pos, initial, r):
@@ -83,6 +84,9 @@ def trial(rng, d):
                for x, y in dots.items())
     broken = {x for x, y in dots.items() if col[x] != col[y]}
 
+    contacts = {(y,x) for y in Y for x in X if hy[x] & J and any(y in hy[i] for i in I)}
+    assert added <= contacts
+    assert len(broken) <= bill(X,Y,p,q,col,added) <= bill(X,Y,p,q,col,contacts)
     for pos in (p, q, {z: rng.random() for z in ground}):
         roots = X - greedy(X, pos, W, r)
         back = Y - greedy(Y, pos, W, dual)

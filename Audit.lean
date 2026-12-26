@@ -2841,3 +2841,6 @@ open LinearMatroid
 #print axioms LinearMatroid.TwoHop.roots
 #print axioms LinearMatroid.TwoHop.locate
 #print axioms LinearMatroid.TwoHop.neighborhoods
+#print axioms LinearMatroid.DotWindow.crossing
+#print axioms LinearMatroid.DotWindow.bill
+#print axioms LinearMatroid.DotWindow.contacts

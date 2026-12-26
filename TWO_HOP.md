@@ -1,5 +1,10 @@
 # Where new exchanges can appear
 
+[Order windows for crossing dots](DOT_WINDOW.md) bound matching
+loss by counting possible departures and arrivals separately in
+each column. Two exceptions can create quadratically many new
+reversed exchanges while the bound certifies zero crossing dots.
+
 Fix two optimal bases, remove k exceptional labels from the two
 exchange graphs, and recompute the second optimum while preserving
 the first. A new exchange at the second basis can join formerly

@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Order windows for crossing dots](DOT_WINDOW.md) bound matching
+loss by counting possible departures and arrivals separately in
+each column. Two exceptions can create quadratically many new
+reversed exchanges while the bound certifies zero crossing dots.
+
 [Where new exchanges can appear](TWO_HOP.md) locates both
 endpoints within two directed steps of a small set in the old
 graphs. This gives linear matching loss for bounded full degrees
