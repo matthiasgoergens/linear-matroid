@@ -205,26 +205,17 @@ private theorem splitRank (S : Supports M p) (U V A : Mask α)
   have := t V
   omega
 
-theorem dotCell (S : Supports M p) (c : Mask α) (hc : Respects S q c)
-    {x y : α} (d : dot M p q x y) (cx : c x) : c y := by
+/-- A rank drop over any mask respecting the support cut forces
+the two labels onto the same side. -/
+theorem parallelCell (S : Supports M p) (c A : Mask α) {x y : α}
+    (side : ∀ z, A z ∨ z = y → ∀ b, S.s z b → A b ∨ (c b ↔ c z))
+    (wx : win M p x) (ax : M.r A < M.r (add x A))
+    (no : ¬M.r (add y A) < M.r (add x (add y A))) (cx : c x) : c y := by
   apply Classical.byContradiction
   intro cy
-  let A := rect p q x (q.pos y)
   let U : Mask α := fun b => win M p b ∧ (A b ∨ c b)
   let V : Mask α := fun b => win M p b ∧ (A b ∨ ¬c b)
   have uv : join U V = win M p := by funext b; simp only [join,U,V]; grind
-  have side (z : α) (hz : A z ∨ z = y) (b : α) (hb : S.s z b) :
-      A b ∨ (c b ↔ c z) := by
-    by_cases h : A b
-    · exact Or.inl h
-    right
-    have e := S.early z b hb
-    by_cases eq : z = b
-    · subst z; rfl
-    have ne : q.pos z ≠ q.pos b := fun f => eq (q.inj f)
-    apply hc z b hb
-    simp only [A,rect] at h hz
-    rcases hz with h'|rfl <;> omega
   have vr (z : α) (hz : A z ∨ z = y) (cz : ¬c z) : M.r (add z V) ≤ M.r V := by
     apply Nat.le_of_not_gt
     intro inc
@@ -241,11 +232,10 @@ theorem dotCell (S : Supports M p) (c : Mask α) (hc : Respects S q c)
       exact fun b hb => ⟨S.ins z b hb,(side z (.inl hz) b hb).imp_right fun h => h.mpr cz⟩
     exact Or.inr (vr z (.inl hz) cz)
   have cut := splitRank xs full S U V A uv (by simp only [U,V]; grind) split
-  have ax : M.r A < M.r (add x A) := d.1
   have ux : Sub (add x A) (join A U) := by
     intro b hb
     rcases hb with rfl|h
-    · exact Or.inr ⟨source d,Or.inr cx⟩
+    · exact Or.inr ⟨wx,Or.inr cx⟩
     exact Or.inl h
   have drop := dr M xs full ux V
   have big := mono M xs full (A := win M p) (B := join (join A U) V) (by
@@ -257,11 +247,28 @@ theorem dotCell (S : Supports M p) (c : Mask α) (hc : Respects S q c)
   have := vr y (.inr rfl) cy
   have grow := mono M xs full (A := add x (join A V)) (B := add x (add y (join A V)))
     (fun _ h => h.imp_right Or.inr)
+  apply no
+  exact Rank.smaller (B := add y (join A V)) (fun _ h => h.imp_right Or.inl) (by omega)
+
+theorem dotCell (S : Supports M p) (c : Mask α) (hc : Respects S q c)
+    {x y : α} (d : dot M p q x y) (cx : c x) : c y := by
+  let A := rect p q x (q.pos y)
+  have side (z : α) (hz : A z ∨ z = y) (b : α) (hb : S.s z b) :
+      A b ∨ (c b ↔ c z) := by
+    by_cases h : A b
+    · exact Or.inl h
+    right
+    have e := S.early z b hb
+    by_cases eq : z = b
+    · subst z; rfl
+    have ne : q.pos z ≠ q.pos b := fun f => eq (q.inj f)
+    apply hc z b hb
+    simp only [A,rect] at h hz
+    rcases hz with h'|rfl <;> omega
   have no := d.2
   unfold live at no
   rw [nextRect] at no
-  apply no
-  exact Rank.smaller (B := add y (join A V)) (fun _ h => h.imp_right Or.inl) (by omega)
+  exact parallelCell xs full S c A side (source d) d.1 no cx
 
 theorem pathCell (S : Supports M p) (c : Mask α) (hc : Respects S q c)
     {x y : α} (h : Path M p q x y) (cx : c x) : c y := by

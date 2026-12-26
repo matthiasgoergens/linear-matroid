@@ -2806,3 +2806,10 @@ open LinearMatroid
 #print axioms LinearMatroid.IntervalFactor.diagonal
 #print axioms LinearMatroid.IntervalFactor.support
 #print axioms LinearMatroid.IntervalFactor.count
+#print axioms LinearMatroid.DotLayers.safe
+#print axioms LinearMatroid.DotLayers.drop
+#print axioms LinearMatroid.DotLayers.range
+#print axioms LinearMatroid.DotLayers.decreasing
+#print axioms LinearMatroid.AdjacentBudget.spend
+#print axioms LinearMatroid.AdjacentBudget.bound
+#print axioms LinearMatroid.AdjacentBudget.obstruction

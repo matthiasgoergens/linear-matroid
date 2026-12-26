@@ -1,5 +1,10 @@
 # Robust inversion matching by promoting batches
 
+[Broken dots form decreasing subsequences](DOT_LAYERS.md).
+Removing Z can disconnect at most λ(Z) pairs from any increasing
+sequence of canonical dots across both graphs combined. Lean checks
+the rank and connectivity argument.
+
 [Charging broken pairs to ranks](PAIR_BUDGET.md) bounds the loss
 after k deletions by O(k log(1+k)) for arbitrary orders when one
 surviving reversed graph has maximum degree one. The bound is
