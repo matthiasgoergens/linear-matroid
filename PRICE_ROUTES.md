@@ -141,20 +141,66 @@ bound. This is exp(−Ω(N log h)). Conditioning on the perfect
 matching event costs at most exp(2N). A union bound proves the
 menu claim since log h = Θ(log log N).
 
-To keep the obstruction after completion, give every node a
-private extra loser adjacent to its local winners and a new
-winner adjacent only to that loser. Match the new pairs locally.
-Put all private losers before ordinary losers, after all winners.
-Now f maps each winner to its node's private loser, and q maps
-each ordinary loser to the latest private loser on its root path.
-Every arc goes down the tree. Completion adds no ordinary
-winner-to-ordinary-loser edges. The extra O(L) pairs cannot
-supply a constant fraction. Restrict any list back to ordinary
-labels for the counting argument. Here completion uses the full
-endpoint masks. Recomputing maps on selected submatchings or
-using other hidden true directions is outside this lower bound.
+## Even after choosing submatchings
+
+In fact allow the encoder to select up to h^(1/3) arbitrary pairs
+of endpoint masks, recompute f and q separately on each induced
+graph and take the **union** of the completed graphs and the
+original. Every forward edge of every list must belong to this
+union. The masks may depend on the matching and need not be paid
+for. The same Ω(N log h) menu bound holds. We keep the original
+tree unchanged and use any fixed strict rank order as above.
+
+**Confinement.** Fix one mask pair, dropping isolated vertices.
+For a retained winner y at v let A be the highest retained winner
+node on its ancestor path (including v) with the same minimum
+selected loser as v. No retained winner strictly above A chooses
+any loser below A. If it did, that loser would have to be the
+minimum below A as well, contradicting the choice of A.
+
+Consequently any row whose f is below A has its entire neighbourhood
+below A. On an edge from such a row to x, q(x) is also below A.
+Indeed every candidate from strictly above A is cheaper than the
+minimum below A, whereas this row supplies a candidate at least as
+expensive as that minimum. Thus every path starting at f(y) stays
+below A. If it reaches q(x), some row chose q(x) and is adjacent
+to x, so x itself lies below A. Here 'below' includes the node.
+
+**Few long jumps.** Set d = floor((log₂ h)/2). At depth j ≥ d,
+at most 2^(j−d) nodes can jump up at least d levels in one mask.
+For each ancestor at depth j−d, the jumping nodes below it would
+all have to contain that ancestor subtree's unique cheapest
+selected loser, whether or not that ancestor has a retained
+winner. At most one can. The winner mass at these nodes is at
+most L/2^d per level. Across all masks discard the union of these
+winners and the first d levels. This costs at most
+
+    N h^(1/3) / 2^d + dL = o(N).
+
+**A common graph for the rest.** Move every remaining winner up
+exactly d levels. All allowed list edges now go to descendants.
+At each new node with t leaves there are at most t moved winners,
+since its 2^d old nodes each had t/2^d. Each specific loser is
+hit by any one of these winners with probability at most 2^d/(ht)
+in the original independent experiment. Thus the same list argument
+bounds the expected hits after deletion by
+
+    cN 2^d (2+log₂ h)/h = O(N log h / √h).
+
+For a fixed menu entry union bound over at most 2^N possible
+discard sets, retaining only those for which the remaining lists
+respect this common graph. This avoids any independence assumption
+on the masks. To cover αN pairs we still need at least αN/2
+surviving hits for large h. The tail remains exp(−Ω(N log h)),
+even after the union bound and conditioning. This proves the claim.
+
+The argument allows separate completions of induced subgraphs.
+It leaves open iterating completion on the previously enlarged
+graph, using new true directions, or exploiting the probabilities
+of the reports themselves.
 
 [PriceRoutes.lean](LinearMatroid/PriceRoutes.lean) checks decoding
 from the two multiplicity vectors, fixed points, path monotonicity,
-the chain direction certificate and the interval implication.
+the chain direction certificate, the interval implication, abstract
+path confinement and the power-of-two identity in the jump count.
 The coding applications and menu lower bound are written proofs.

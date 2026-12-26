@@ -2392,3 +2392,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceRoutes.mono
 #print axioms LinearMatroid.PriceRoutes.route
 #print axioms LinearMatroid.PriceRoutes.forecast
+#print axioms LinearMatroid.PriceRoutes.confined
+#print axioms LinearMatroid.PriceRoutes.jumpCost

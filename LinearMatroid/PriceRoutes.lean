@@ -70,3 +70,30 @@ theorem forecast (l r L R w z p : Nat) (both : l ≤ w ∧ z ≤ r ∧ L ≤ w �
   OnlineMerge.hit l r L R p (by omega) (by omega) fail
 
 end LinearMatroid.PriceRoutes
+
+namespace LinearMatroid.PriceRoutes
+variable {Y X : Type} {E : Y → X → Prop} {f : Y → X} {q : X → X}
+
+/-- A path stays in a region if any row choosing into it
+also has the head of each of its arcs there. A column outside
+cannot point back into the region when rows are confined. -/
+theorem confined (S : X → Prop)
+    (rows : ∀ y x, S (f y) → E y x → S x)
+    (cols : ∀ y x, S (f y) → E y x → S (q x))
+    (attained : ∀ x, options E f x (q x))
+    {u x : X} (walk : Path E f q u (q x)) (start : S u) : S x := by
+  have closed : ∀ {v w}, Path E f q v w → S v → S w := by
+    intro v w p hp
+    induction p with
+    | stay => exact hp
+    | step e => exact cols _ _ hp e
+    | join _ _ i j => exact j (i hp)
+  obtain ⟨y, hy, eq⟩ := attained x
+  exact rows y x (eq.symm ▸ closed walk start) hy
+
+/-- Charge the exceptional nodes by doubling at each tree level. -/
+theorem jumpCost (depth d t : Nat) (ok : d ≤ depth) :
+    2^d * (2^(depth-d) * t) = 2^depth * t := by
+  rw [← Nat.mul_assoc, ← Nat.pow_add, Nat.add_sub_of_le ok]
+
+end LinearMatroid.PriceRoutes

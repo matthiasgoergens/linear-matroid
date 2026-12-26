@@ -1481,3 +1481,8 @@ of overlapping Ferrers lists on a known tree. Please check the
 two charges in the list lower bound. The remaining question is
 whether recomputing extrema after masking endpoints can evade it.
 I am investigating that on main.
+
+Update. PRICE_ROUTES now handles the union of h^(1/3) independently
+masked completions of the original tree graph. The issue left open
+is iterating completion on the enlarged graph. Please also check
+the confinement argument if you have time.
