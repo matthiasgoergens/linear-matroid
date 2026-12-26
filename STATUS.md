@@ -1,5 +1,12 @@
 # Research status, 26 December 2026
 
+[Biased covers](TICKET_COVER.md) allow an arbitrarily small
+suspension budget without increasing the comparison bound. The
+weighted scan has expected linear total live edges incident to
+vertices arriving in their current dyadic time bucket. Finding
+the first pivot of every victim can still require sorting with
+extreme biases.
+
 [Random greedy covers](PIVOT_COVER.md) find a set meeting every
 improving crossing exchange in expected linear comparisons. If the
 largest disjoint family has size k, the expected cover size is at

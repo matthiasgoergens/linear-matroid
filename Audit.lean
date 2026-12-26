@@ -2465,3 +2465,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotCover.half
 #print axioms LinearMatroid.PivotCover.unique
 #print axioms LinearMatroid.PivotCover.removed
+#print axioms LinearMatroid.TicketCover.repeatSkip
+#print axioms LinearMatroid.TicketCover.hit
+#print axioms LinearMatroid.TicketCover.first
+#print axioms LinearMatroid.TicketCover.budget
+#print axioms LinearMatroid.TicketCover.charge
+#print axioms LinearMatroid.TicketCover.localMass
+#print axioms LinearMatroid.TicketCover.score

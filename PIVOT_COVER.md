@@ -1,5 +1,9 @@
 # A linear comparison algorithm for covering improving exchanges
 
+[Ticket covers](TICKET_COVER.md) allow an arbitrary bias between
+the two sides at no extra comparison cost. They also give a separate
+bound for recovering every first pivot.
+
 Given a graph of proposed comparisons on n labels, call an edge active
 if the proposal is wrong. The graph may be directed, with either
 direction proposed on different edges. Use the undirected graph H of

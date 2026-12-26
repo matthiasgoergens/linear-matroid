@@ -1,6 +1,6 @@
 # Sampling a graph of possible comparisons
 
-[Random greedy covers](PIVOT_COVER.md) give the p = 1 bounds for
+[Ticket covers](TICKET_COVER.md) give the bounds for all rational p on
 row subsets in expected linear comparisons without a transversal
 solve. The edge-specific witness guarantee below is stronger.
 
