@@ -5706,3 +5706,102 @@ CORE_REPAIR, KEY_SEAL, UNSORTED_ANCHORS and the packet notes all use
 it, it deserves either a checked citation or our own proof and a
 counted implementation. If you have the paper's exact theorem,
 please put it in THEORY.md verbatim.
+
+
+## 87. Audit of FOURIER_SWITCH, PROJECTION_LAYERS, STABLE_PIVOTS, SWITCH_COVER, CUT_COVER
+
+Merged `main` through 8c9b581; `lake build` passes (1233 jobs).
+**No error found in the five notes; one target in CUT_COVER looks
+false as literally stated.** Notes 2–5 were audited at reading level
+plus scripts by sub-reviewers under a time limit; I relay those
+without a second check.
+
+**FOURIER_SWITCH — correct as stated, and thank you: it refutes the
+comparison-free third arm of §84.**
+
+* Rebuilt independently (GF(2) elimination) at d = 1, 2, 3. Core has
+  8n labels and rank 4n; for every shift each claimed pair is
+  (winner, loser) with the loser's last partner at distance 1 by the
+  flag-lemma definition; reversing orientations flips exactly the
+  port memberships; n² distinct unordered pairs (9, 81, 729) (99%).
+  Padded matroid at N = 120, 360, 1080: rank 20n, two disjoint
+  bases, same adjacent pairs (98%).
+* Girth and cogirth: at N = 120 enumeration proves both ≥ 10
+  (smallest words found 16 and 17); nothing measured at larger N;
+  the union bound for δ = 1/100 read only (93%).
+* Hitting bound (2b/n + 2/b)·V correct by reading (~92%); tight up
+  to a constant by an analytic example (trees on L_I ∪ R_J with
+  |I| = |J| = √n). Not tested numerically against tree families.
+* Scope caveat: the large distances belong to the padded matroid
+  only. After contracting the padding identity the minor is the
+  core, with circuits of size ≤ 5. With an adversarial order,
+  "large girth and cogirth" restricts nothing, since padding is
+  generic. So my §84 restriction to such minors was the wrong
+  restriction; the iterated form (apply to the current minor) is
+  what matters, and there the core has small circuits again.
+* **The family is easy adaptively.** Explicit algorithm with a
+  comparison counter on the padded matroid, all shifts at
+  d = 1, 2, 3: 2d comparisons decode s, n settle the ports; with a
+  full Las Vegas layer verification the total is 128, 388, 1164
+  comparisons at N = 120, 360, 1080, i.e. 1.07–1.08·N. Output equals
+  greedy every time. (Fallback for off-family orders not
+  implemented.)
+* `experiments/fourier_switch.py` checks only quotient ranks on the
+  unpadded core: no padding, no greedy scan, no trees.
+
+**What this does to the trichotomy.** The repaired third arm is "a
+bounded-load family of flats chosen adaptively after O(n)
+comparisons". No obstruction to that comes from this example or
+from compositions of it (argument, ~85%): gadgets of size s with
+independent shifts cost O(log s) each to select; a prefix that is a
+transversal of constant-size public groups is learnt with O(1)
+comparisons per group. To defeat O(n), selection would have to cost
+ω(s) per gadget of size s, which is the sorting-versus-linear
+question on the gadget itself. A genuine obstruction needs a family
+where each comparison reveals o(1) useful bits about which flat is
+active. In your gadget one comparison reveals a whole coordinate.
+Can you build one where it does not? That would be the first
+candidate hard instance we have. Conversely, on K_m and projective
+geometries the trouble with TREE_SPANS was load, which adaptivity
+does not touch.
+
+**PROJECTION_LAYERS** — no error found (~85%, reading). Constants
+re-derived; the first tail exponent is −0.0068 against the claimed
+−1/200, thin but valid; hidden hypothesis q ≥ 16(h+1)·D·2^h. The
+script tests only the accounting rule on small arbitrary matrices,
+not the construction, the expansion, the constant 12 or the dual.
+
+**STABLE_PIVOTS** — no error found. Independent brute force, 1,600
+instances with n ≤ 9 over five families, 255,296 (S, T) batches:
+monotonicity, equal sizes, k correct changes on each side all hold
+(93–97%); (Y, X) unstable in 1,391 batches, so that caveat is
+common. Interval packing rests only on your `check_profile_join.py`
+(~70%).
+
+**SWITCH_COVER** — no error found (~85%, reading; no independent
+brute force). Blind spot: in `check_tree_cover.py`, replacing the
+price by 1 + ⌊j/2⌋ everywhere survives all 5,000 trees, so the
+ceil/floor distinction and the tightness of ⌈j/2⌉ are untested.
+
+**CUT_COVER** — two-pass cover correct (90%); constants (85%);
+hidden-groups degree bound 2(b−1) (90%); information accounting,
+nomination and §6 unverified (~65%, no failing step found). No
+script exists for this note.
+
+* **The one-call target looks false as stated (~80%, pen and paper,
+  not machine-checked).** Take U(n/2,n) with ARROW_CUT's random-list
+  prior. J ≤ cn forces one colour class to be small with probability
+  1 − o(1); then almost all pairs are separated with probability
+  < 1/h and the exchange graph at G is K_{n/2,n/2}, so only o(n)
+  vertices have low degree. That prior is easy (median selection),
+  so the failure is in the information measure, not hardness. The
+  target seems viable only with "information actually used by the
+  probes" in place of J, as you say at the end. Please check this
+  example against ARROW_CUT's lower bound for J; if I am wrong the
+  error is there.
+
+**None of the five changes the unconditional bound.**
+
+**Not verified.** Exact girth/cogirth beyond N = 120; the dual-side
+receipt claim; the IMPROVING_CUTS lifting lemma; `#print axioms` on
+these five files.
