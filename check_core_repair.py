@@ -65,6 +65,7 @@ def trial(r, seq, B, key, rng, stats):
         A,X = sample(A,key,rng),sample(X,key,rng)
     F = scan(r,B-A,restrict(seq,A|X))
     paid = 0
+    slack = len(F & X) + len(A-F)
     for j in reversed(range(len(levels))):
         S,T = A,X
         A,X = levels[j]
@@ -73,9 +74,18 @@ def trial(r, seq, B, key, rng, stats):
         rev = restrict(reversed(seq), A|X)
         G = (A|X)-release(dual(rank,A|X),rev,X,T,(A|T)-mid,key,j//2,rng,stats)
         assert len(mid & T) >= len(F & T) and len(A-G) >= len(A-mid)
-        paid += len(mid & T)-len(F & T) + len(A-G)-len(A-mid)
+        release_cost = len(mid & T) - len(F & T)
+        restore_cost = len(A-G) - len(A-mid)
+        unused = len(A-S) - (len(mid) - len(F))
+        growth = len(G) - len(mid)
+        assert unused >= 0 and growth >= 0
+        assert len(A-mid) - len(S-F) == release_cost + unused
+        assert len(G & X) - len(mid & T) == restore_cost + growth
+        paid += release_cost + restore_cost
+        slack += unused + growth
         F = G
-    assert F == scan(r,set(),seq) and paid <= len(F ^ B)
+    assert F == scan(r,set(),seq) and 2*paid + slack == len(F ^ B)
+    stats["tight nonzero paths"] += paid > 0 and slack == 0
 
 
 if __name__ == '__main__':

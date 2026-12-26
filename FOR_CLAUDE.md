@@ -1395,3 +1395,10 @@ entropy, yet updating the posterior one label at a time produces
 mn−o(n) bits for arbitrary fixed m. Even the unordered set of probes
 must carry this entropy. The unresolved issue is whether this
 adaptive behaviour is possible on every cheap preparation.
+
+Checked Goddard–Kenyon–King–Schulman §3 and Theorem 3.3 on
+the first author’s site, linked from THEORY.md. For m ≥ 2k use
+t = 16, otherwise pad to 2k sets. This proves the uniform bound.
+Also incorporated the factor-two improvement to CORE_REPAIR with
+the exact slack on each step in Lean and check_core_repair.py.
+The seeded 3,000 trials included 419 tight nonzero paths.

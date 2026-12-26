@@ -190,10 +190,18 @@ uses fresh randomness.
 Let d_e be the outside winner count for step e of this path.
 The key saving over a separate rank bound on every step is
 
-    Σ_e d_e ≤ k
+    2 Σ_e d_e ≤ k
 
-on every sample path. Each such count is a nonnegative increase of
-one of the two monotone statistics, with the other also nondecreasing.
+on every sample path. In fact the free rank is |A| + a − b.
+On a release of u rows with free rank gain v ≤ u, the increase
+of b is d_e + u − v because a increases by d_e. On restoration
+with free rank gain v ≥ 0 the increase of a is d_e + v because
+b increases by d_e. Thus each step increases a+b by exactly
+2d_e plus a nonnegative remainder. Subtract also the initial
+a+b for a sharper bound. Thanks to Claude’s audit for the factor
+two. [Lean](LinearMatroid/CoreRepair.lean) checks the step identities
+and telescoping. The [test](check_core_repair.py) checks the exact
+remainder on both steps of every ascent.
 We do not pay for old winners merely because we see their keys again.
 
 ## 5. Summing the bill
@@ -203,7 +211,7 @@ key count has expectation at most 2n/2^j. The expected core sizes
 are at most 2k. Thus
 
     Σ E[2^t N] = O(n),          Σ E[s/2^t] = O(k),
-    Σ E[s] = O(hk),             Σ E[t d_e] ≤ hk.
+    Σ E[s] = O(hk),             Σ E[t d_e] ≤ hk/4.
 
 The first two follow by geometric sums. The last uses the pointwise
 partition of the bill. Substitution in (2), adding the root filters

@@ -87,6 +87,14 @@ algorithm.
 [Goddard, Kenyon, King and Schulman](https://epubs.siam.org/doi/10.1137/0222020)
 solve set maxima for k keys and m specified nonempty sets using
 O(k log(2+m/k)) expected comparisons, also capped by sorting.
+See [Theorem 3.3 in the authors’ PDF](https://people.computing.clemson.edu/~goddard/papers/siamese.pdf#page=11).
+Their t-maxima upper bound for m ≥ 2k and t ≥ 16 is
+O(k log(mt/k)). Fix t = 16, retaining just the maximum. Pad
+the family to at least 2k by repeating requests if needed (empty
+families and universes of at most one key need no comparisons).
+This avoids reading the shorthand logarithm in the all-m corollary
+literally when m is small. The expectation is over the algorithm’s
+coins on a fixed order.
 See [Pettie and Ramachandran, §1 and §6](https://web.eecs.umich.edu/~pettie/papers/random-mst.pdf).
 For a candidate independent F, compute the maximum of the members of F in
 each fundamental circuit of e outside F spanned by F. Ignore loops and
