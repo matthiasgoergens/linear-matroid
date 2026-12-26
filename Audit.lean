@@ -2523,3 +2523,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceBridge.adjacent
 #print axioms LinearMatroid.PriceBridge.insert
 #print axioms LinearMatroid.PriceBridge.peak
+#print axioms LinearMatroid.PriceSpan.forced
+#print axioms LinearMatroid.PriceSpan.append
+#print axioms LinearMatroid.PriceSpan.high
+#print axioms LinearMatroid.PriceSpan.grid
+#print axioms LinearMatroid.PriceSpan.spans

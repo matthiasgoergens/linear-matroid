@@ -3,6 +3,8 @@
 [Local prices](PRICE_BRIDGE.md) allow arbitrarily scrambled weights
 on both sides of a nested exchange matching. One deterministic
 transcript serves monotone price assignments on every interval.
+[The enclosing spans](PRICE_SPAN.md) can still cost Θ(n log n) on
+laminar quotas when the layout is fixed.
 
 [Local peeling](LOCAL_PEEL.md) produces a sorted list for every
 interval simultaneously. For exchanges only one endpoint needs

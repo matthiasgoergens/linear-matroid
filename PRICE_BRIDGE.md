@@ -241,7 +241,8 @@ That example uses jobs, so take the quota orientation or simply
 reverse the two orders and orient each pair accordingly. It leaves
 a spatial issue. Grouping a noncrossing matching by the first dyadic
 cut separating the endpoints pays O(n log n) total span in general
-by summing n per depth. We have no linear span guarantee, and this
+by summing n per depth. [A laminar construction](PRICE_SPAN.md)
+forces this full bill for every grouping in a fixed layout. This
 argument does not improve the [iterated logarithm](RANGE_RELEASE.md)
 for unrestricted interval jobs or settle arbitrary matroids.
 

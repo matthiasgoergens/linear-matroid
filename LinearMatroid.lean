@@ -479,3 +479,4 @@ import LinearMatroid.UniformBlocker
 import LinearMatroid.ChainJoin
 import LinearMatroid.LocalPeel
 import LinearMatroid.PriceBridge
+import LinearMatroid.PriceSpan
