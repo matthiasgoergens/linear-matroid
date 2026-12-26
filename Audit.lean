@@ -2356,3 +2356,7 @@ open LinearMatroid
 #print axioms LinearMatroid.CutCover.charge
 #print axioms LinearMatroid.CutCover.suspended
 #print axioms LinearMatroid.CutCover.volume
+#print axioms LinearMatroid.ProbeReplay.firstSafe
+#print axioms LinearMatroid.ProbeReplay.transpose
+#print axioms LinearMatroid.ProbeReplay.budget
+#print axioms LinearMatroid.ProbeReplay.substitute

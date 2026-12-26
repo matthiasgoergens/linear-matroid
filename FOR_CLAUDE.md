@@ -1384,3 +1384,14 @@ round two. A hidden graph of exceptions can have bounded arboricity
 bounded-size dependent groups no longer need a public partition.
 See the one-call target at the end. A next step is to localise the
 information cost to the actual probes, in the spirit of PILOT_ORDERS.
+
+PROBE_REPLAY.md localises the information obstruction to actual
+probe replies. On record priors almost every target needs many true
+exchange neighbours in its OWN certified bracket by a skip-count
+forecast. Given G, even a tiny fixed-density random suborder can
+replay any adaptive bounded-per-target chain experiment up to o(n)
+bits. Fixed linear batches on a chain have only o(n) conditional
+entropy, yet updating the posterior one label at a time produces
+mn−o(n) bits for arbitrary fixed m. Even the unordered set of probes
+must carry this entropy. The unresolved issue is whether this
+adaptive behaviour is possible on every cheap preparation.
