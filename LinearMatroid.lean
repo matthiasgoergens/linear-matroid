@@ -584,3 +584,4 @@ import LinearMatroid.PivotCube
 import LinearMatroid.LongDetours
 import LinearMatroid.LocalBatches
 import LinearMatroid.PivotWindows
+import LinearMatroid.QuotientPaths

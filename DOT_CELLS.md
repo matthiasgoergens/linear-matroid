@@ -1,5 +1,9 @@
 # One matching inside two exchange partitions
 
+[Repair after contraction](QUOTIENT_PATHS.md) bounds rematching loss
+by the cells visited by alternating paths when the occupied cells
+form a forest, with an extension to sparse cycles.
+
 [Where new exchanges can appear](TWO_HOP.md) locates both
 endpoints within two directed steps of a small set in the old
 graphs. This gives linear matching loss for bounded full degrees
