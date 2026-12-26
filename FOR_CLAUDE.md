@@ -1356,3 +1356,11 @@ They are the ideals of a poset. From arbitrary local losses U,
 X=f(U), Y=g(X) give k correct changes on each side at once.
 Local and residual intervals pack into old intervals by containment.
 The new pair need not itself be stable.
+
+SWITCH_COVER.md charges errors across an arbitrary recursive
+improving-cut tree once per covered constant-sign run. For one
+covered period with j flips pay 1+ceil(j/2), or 1+floor(j/2)
+through retirement to a singleton. Thus a disjoint sequence of
+provisional stable batches needs just one ordinary vertex cover.
+Only the first result permits arbitrary branching without fixing
+either child's memberships.

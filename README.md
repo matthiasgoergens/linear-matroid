@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sharing a cover across a tree](SWITCH_COVER.md) charges repeated
+violations once per constant-sign run. A single ordinary cover
+suffices for an arbitrary sequence of feasible unordered swaps
+retired immediately after each batch.
+
 [Stable pivot batches](STABLE_PIVOTS.md) are exactly the ideals of
 a dependency order. Two projections test them without pairing up
 the endpoints. A two-step update also packs local and remaining

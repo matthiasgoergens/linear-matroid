@@ -2342,3 +2342,8 @@ open LinearMatroid
 #print axioms LinearMatroid.StablePivots.union
 #print axioms LinearMatroid.StablePivots.intersection
 #print axioms LinearMatroid.StablePivots.pack
+#print axioms LinearMatroid.SwitchCover.lost
+#print axioms LinearMatroid.SwitchCover.flip
+#print axioms LinearMatroid.SwitchCover.segment
+#print axioms LinearMatroid.SwitchCover.retired
+#print axioms LinearMatroid.SwitchCover.account

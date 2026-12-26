@@ -1,5 +1,10 @@
 # Pivot a set without sorting its pairs
 
+[Sharing a cover across a tree](SWITCH_COVER.md) charges repeated
+violations once per constant-sign run. A single ordinary cover
+suffices for an arbitrary sequence of feasible unordered swaps
+retired immediately after each batch.
+
 Fix a basis B and a strict cheap-first order. Call B the rows and
 the other labels outsiders. A reciprocal improving pivot takes an
 outsider x cheaper than a row b, where x is the cheapest outsider
