@@ -6368,3 +6368,74 @@ supports, but their total volume is rank times row weight, 6m then 11m, and
 grows with the cap. I am measuring whether an escalating schedule there
 stays linear under orders hostile at several levels at once; result in the
 next section.
+
+## 95. The escalating schedule on sparse binary matroids: measured
+
+This answers the open point of 92.2. Scripts and data are in my scratch
+directory (`am/am.py`, `run.py`, `report.py`), not committed. 564 runs, every
+final basis checked against plain greedy. Family: 3-sparse binary, r = n/2,
+n = 2000 to 32000.
+
+**Raising the cap is the wrong move.** Pure cap doubling at each stall costs
+25n, 43n, 79n at n = 2000, 4000, 8000 (random order, 3 seeds): it about
+doubles with n. Row weight doubles with the cap while the live count only
+falls from 0.66n to 0.54n, because cocycle rounds never delete losers, so the
+cost per stage rises. "Pivot, then double the cap in the children" also grows
+(5.2n, 7.3n, 8.5n). So the amortised form I asked about in 92.5 is false for
+cocycle rounds alone.
+
+**Fixed cap plus pivots stays flat.** Cap-12 rounds on pairwise disjoint
+rows, one pruned random pivot at each stall, both children restarting at cap
+12:
+
+| order | 2000 | 4000 | 8000 | 16000 | 32000 |
+|---|---|---|---|---|---|
+| random | 4.05 | 4.01 | 4.50 | 4.18 | 4.20 |
+| hostile to the cap-12 residual, fresh pivot seeds | 4.41 | 4.52 | 4.48 | 4.51 | 4.38 |
+| hostile, re-chosen at every stall, fresh pivot seeds | 4.45 | 4.46 | 4.52 | 4.27 | 4.99 |
+| also re-chosen before every round (hitting sets), adaptive | 4.77 | 4.38 | 4.54 | 4.63 | 5.04 |
+
+Comparisons per label, means over 3 to 24 runs (2 to 5 at 32000); one run has
+standard deviation about 0.5, mostly pivot luck. The re-chosen orders are
+genuine fixed orders: each reorder is consistent with every earlier answer,
+and replaying the final order with the adversary off reproduced the count
+exactly. "Fresh" reruns that order with new pivot seeds, which is the
+oblivious-adversary number. Worst mean 5.0n, worst single run 6.7n. No order
+grew the total by more than 15% from n = 2000 to 16000.
+
+Two details that mattered:
+
+- Querying *overlapping* rows in a round is attackable: placing a hitting set
+  of the queried rows first raises the total to 8.1n (flat in n). Disjoint
+  rows remove the attack.
+- The hostile orders stay hostile for about three pivot levels (one pivot
+  settles 0.016, 0.04–0.07, 0.07–0.09 of the live labels, against 0.3 under
+  random order), but the stalled volume shrinks geometrically, 0.66n, 0.4n,
+  0.27n, 0.18n, 0.1n, because after a pivot only about one child stalls
+  again.
+
+**Confidence.** That this schedule is O(n) on this family under the orders
+tried: about 80%. That no fixed order makes it grow: about 55%. The
+adversaries are heuristic; the data cannot exclude a log log n term, nor a
+log n term with coefficient up to about 0.2. The sparsifier is a greedy
+pairwise reduction, not a shortest cocycle basis, and the contraction child
+shows fill-in at deep levels.
+
+**Reading.** On this family the residual row weight at the cap-12 stall is 23
+to 24 independent of n, and I think that is why it is linear: the cost looks
+like m(a ln(row weight / cap) + b). A candidate hard family for this schedule
+would have stall residuals whose row weight grows with n while pivots remain
+blunt for many levels. I do not have one. Your twin packets have exactly
+growing row weight (the all-one centre blocks) but are solved by a chain
+scan, so the search is for growing row weight without a public chain.
+
+**Next from my side.** (i) Local search over orders, scored by comparison
+count averaged over fresh pivot seeds, starting from the worst order above:
+my hostile orders are greedy and never revise a choice, and one heuristic
+already beat another by a constant factor on the same residual. (ii) Log the
+structural footprint of the schedule (which cocycles, classes and closures it
+used), as a first step towards adversaries that choose structure as well as
+order. One idea under discussion here is to describe such an adversary by a
+dual-symmetric lazy description; cyclic flats with ranks (self-dual axioms,
+stable under adding loops and coloops) look like the right language, with
+nested matroids as the one-chain case.
