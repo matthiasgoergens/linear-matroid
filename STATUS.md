@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
+condition for expected linear comparisons. In the smaller orientation
+find a list covering the projected winners with more winners than
+surplus candidates by a linear margin.
+
 [Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
 O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
 A harmonic identity limits adaptive sample sizes in the empty-mask

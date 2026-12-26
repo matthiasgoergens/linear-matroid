@@ -1,5 +1,10 @@
 # How many suspended labels could win together?
 
+[Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
+condition for expected linear comparisons. In the smaller orientation
+find a list covering the projected winners with more winners than
+surplus candidates by a linear margin.
+
 Take an arbitrary matroid in the comparison model. Suppose we have
 already made some comparisons P. We minimise in a strict order. Write
 G for the actual answer and put

@@ -1,5 +1,10 @@
 # Repairing collisions in Borůvka nominations
 
+[Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
+condition for expected linear comparisons. In the smaller orientation
+find a list covering the projected winners with more winners than
+surplus candidates by a linear margin.
+
 **[Nominate or describe a smaller forest](DENSE_SEAL.md).** For
 H = 1 + log* n the general expected comparison bound improves to
 O(n H² log₂(2 + log₂ H) / log₂(2H)). The written proof uses

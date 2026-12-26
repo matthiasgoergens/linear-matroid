@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
+condition for expected linear comparisons. In the smaller orientation
+find a list covering the projected winners with more winners than
+surplus candidates by a linear margin.
+
 [Sharing a cover across a tree](SWITCH_COVER.md) charges repeated
 violations once per constant-sign run. A single ordinary cover
 suffices for an arbitrary sequence of feasible unordered swaps

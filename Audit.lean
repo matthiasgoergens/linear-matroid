@@ -2553,3 +2553,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RadiusSchedule.necessary
 #print axioms LinearMatroid.SamplePotential.drift
 #print axioms LinearMatroid.SamplePotential.split
+#print axioms LinearMatroid.MajorityCore.reduce
+#print axioms LinearMatroid.MajorityCore.possible
+#print axioms LinearMatroid.MajorityCore.gain
+#print axioms LinearMatroid.MajorityCore.sparse
+#print axioms LinearMatroid.MajorityCore.balance
