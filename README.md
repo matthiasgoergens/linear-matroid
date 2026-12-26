@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reserve one vertex of each path](TIMED_PATHS.md) respects the
+individual scan windows and gives independent representatives.
+The resulting rank bound ignores conflicts between strong components.
+A binary example rules out full disjointness within the windows.
+
 [Credit the other side of a Hall obstruction](SCAN_CREDIT.md)
 gives the minimum extra rank for a fixed scan. Six exceptions can
 force linear rank in the earlier blocker lists while the revised

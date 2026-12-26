@@ -547,3 +547,4 @@ import LinearMatroid.DotWindow
 import LinearMatroid.DotReach
 import LinearMatroid.ConflictScan
 import LinearMatroid.ScanCredit
+import LinearMatroid.TimedPaths

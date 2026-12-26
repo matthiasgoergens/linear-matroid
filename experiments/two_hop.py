@@ -5,6 +5,7 @@ from dot_window import bill
 from dot_reach import check
 from conflict_scan import verify
 from scan_credit import credit
+from timed_paths import reserve
 
 
 def greedy(universe, pos, initial, r):
@@ -90,6 +91,7 @@ def trial(rng, d):
     for S in (Y, {y for y in Y if y % 2}, {y for y in Y if y % 3}):
         verify(X, Y, I, J, row, col, p, q, r, greedy, S)
         credit(X, Y, I, J, row, col, p, q, r, greedy, S)
+        reserve(X, Y, I, J, row, col, p, q, r, greedy, S)
 
     contacts = {(y,x) for y in Y for x in X if hy[x] & J and any(y in hy[i] for i in I)}
     assert added <= contacts

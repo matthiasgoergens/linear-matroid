@@ -1,5 +1,10 @@
 # Credit the other side of a Hall obstruction
 
+[Reserve one vertex of each path](TIMED_PATHS.md) respects the
+individual scan windows and gives independent representatives.
+The resulting rank bound ignores conflicts between strong components.
+A binary example rules out full disjointness within the windows.
+
 Can the [shared blockers](CONFLICT_SCAN.md) always be paid for with
 O(k) rank after k exceptions? **No.** Six exceptions in a binary
 matroid can require arbitrarily large rank even for the unique

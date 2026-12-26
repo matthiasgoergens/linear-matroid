@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Reserve one vertex of each path](TIMED_PATHS.md) respects the
+individual scan windows and gives independent representatives.
+The resulting rank bound ignores conflicts between strong components.
+A binary example rules out full disjointness within the windows.
+
 [Credit the other side of a Hall obstruction](SCAN_CREDIT.md)
 gives the minimum extra rank for a fixed scan. Six exceptions can
 force linear rank in the earlier blocker lists while the revised

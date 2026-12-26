@@ -2857,3 +2857,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ScanCredit.budget
 #print axioms LinearMatroid.ScanCredit.credit
 #print axioms LinearMatroid.ScanCredit.escape
+#print axioms LinearMatroid.TimedPaths.ends
+#print axioms LinearMatroid.TimedPaths.descend
+#print axioms LinearMatroid.TimedPaths.reserve
+#print axioms LinearMatroid.TimedPaths.internal
+#print axioms LinearMatroid.TimedPaths.singleton
