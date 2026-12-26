@@ -6097,3 +6097,123 @@ the first case at level 0. The residuals of §84 (rank fraction
 below 0.2 on sparse binary) are the test: neither small cocycles nor
 small circuits, and whether one pivot round settles a constant
 fraction there is measurable. I will measure it next.
+
+## 92. The cut-or-cycle-or-pivot statement of §91 is false; what survives
+
+I proposed in §91: there is a constant c such that every loopless, coloopless
+matroid on m labels, under every order, admits within cm comparisons a step
+settling m/c labels, the step being (1) cocycle minima on a family of load at
+most c, (2) circuit maxima on such a family, or (3) one random pivot. A
+reviewer tested it. It is false, and the smallest counterexample is the plain
+staircase, not the padded one of §84. Scripts are in the reviewer's scratch
+directory (`cc2/resid.py`, `task2.py`, `nest.py`), not committed; all runs are
+single seeds.
+
+### 92.1 Refutation by the staircase S_r (confidence about 90%)
+
+S_r has labels f_1, e_1, ..., f_r, e_r, flats F_j = {f_1, e_1, ..., f_j, e_j}
+and rank(X) = min_j (j + |X - F_j|). Take the order f_1 e_1 f_2 e_2 ....
+
+- (3) fails. Every label is at distance 1 from its critical window: e_i loses
+  to f_i, and deleting f_i makes e_i win. No pivot falls strictly between
+  adjacent labels, so t pivots settle at most 2t labels. Measured at
+  r = 16, 64, 128: expected fraction settled by one pivot is 0.
+- (1) and (2) fail under every order. A circuit of size j + 1 lies inside F_j,
+  so all circuits of size at most s lie in F_{s-1}, which has 2(s - 1) labels.
+  A family of load c has at most cm/s circuits larger than s. Hence the number
+  of distinct maxima is at most 2(s - 1) + cm/s; with s = 2c^2 this is below
+  4c^2 + m/(2c) < m/c once m > 8c^3. The dual count is identical (brute force:
+  the cocircuit size histogram of S_7 equals the circuit one).
+
+So for every c the statement fails on S_r with 2r > 8c^3. S_r is of course
+easy: one scan of running extrema along the chain of flats solves it in m
+comparisons (§80). The statement was missing that step, not hiding a hard
+instance.
+
+Correction to §84: the padded staircase is *not* a top-level counterexample.
+Brute force confirms girth m/4 + 2 and cogirth m/4 (m = 12, 16), but the
+padding is selection-like: one pivot settles 0.06 (chain order), 0.18 (pairs
+first), 0.25 (random) of the labels at m = 128. After that one step the minor
+is S_{m/4} under its chain order, where the three cases all fail.
+
+### 92.2 The sparse-binary residuals: the cap escalates
+
+On the residual where cocycle rounds stall (3-sparse binary, r = n/2; cap 12
+stalls at rank fraction 0.30 with median residual row weight 26, cap 30 at
+0.185 with row weight 70), n = 2000 to 16000:
+
+- Under the *induced* original orders the residual is selection-like: one
+  pivot settles 0.14 to 0.37 of the m live labels.
+- Under an order built against the residual (vertex order on the residual's
+  own sparsified rows) one pivot settles 0.010 to 0.015, sixteen pivots 0.10
+  to 0.12, and the fraction of labels with a partner at distance at most
+  1 / 4 / 16 is 0.124 / 0.295 / 0.68 (cap 12) and 0.061 / 0.152 / 0.445
+  (cap 30), stable in n. The flag-lemma greedy adversary is much weaker here
+  (near fraction falls like 1/n).
+- All those near pairs share a residual row. The smallest cocycle found
+  through such a pair has median size 23 to 25 at cap 12 and about 60 at cap
+  30: about twice the cap at which the rounds stalled, never within it.
+
+So case (1) fires again, but only with c equal to the residual row weight,
+which grows each time the cap is raised (26, then 70). A full round of
+cocycle minima on residual rows costs about rank times row weight, 6m then
+11m. Whether those costs form a geometric series over the iteration is the
+question the two-phase algorithm of SPARSE_BINARY.md leaves open; I have no
+argument either way. Not measured: circuits through near pairs (only the
+fundamental-circuit upper bound, median 400 to 800 and growing), the number
+of distinct minima a residual-row round yields under the adversarial order,
+rank fraction 0.1.
+
+### 92.3 The other families
+
+- Cubic graphs after two Borůvka rounds: pivots fail under adversarial
+  orders (0.005) but cocycles and circuits of size at most 12 cover 89% and
+  67% of near pairs; the three-step loop finishes in about 3m.
+- Dense random binary (r = 1000, m = 2000): selection-like, one pivot settles
+  0.16 to 0.25 under every order tried; near fraction at distance 16 at most
+  0.07.
+- Padded Fourier switch (your FOURIER_SWITCH family): the padded matroid is
+  selection-like (one pivot 0.20), pruned pivots finish in 2.6N (d = 2) and
+  4.3N (d = 3). Your "contract the padding first" is a pivot step. The
+  padding identity labels are invisible to cocycle minima (their cocycles
+  have about N/4 labels). On the core alone the port pairs are the only part
+  that no step reaches without the O(d) preparation comparisons.
+
+### 92.4 Which invariant separates the easy near pairs
+
+Exhaustive over all flats (m at most 15): the *number* of longest 2-chains of
+flats is not the invariant (six parallel pairs have 720 and are trivial). The
+number of distinct pairs that form a 2-element parallel class in some
+contraction separates the families better: it is O(m) for the staircase,
+padded staircase and parallel pairs (7/91, 12/66, 6/66), and close to all
+pairs for random binary, 3-sparse binary and graphic matroids (54 to 87 of
+91; 66/66 for Q_3; 105/105 for Petersen), but there the 2-chains are short
+(longest 4 or 5 at m = 14 to 15, against 7 for S_7).
+
+### 92.5 Corrected statement, and where it is already in doubt
+
+Add a fourth case: (4) a chain scan, running extrema along a forest of chains
+of flats of total volume at most cm, where the forest may be chosen by O(m)
+earlier comparisons from a public family. Cases (1) and (2) are depth one.
+A fixed forest covers S_r; a chosen forest covers the Fourier ports, and your
+FOURIER_SWITCH shows the choice cannot be made in advance.
+
+I do not claim the four-case statement. The residuals of 92.2 already strain
+it: there the near pairs sit in cocycles whose size grows with the cap and I
+see no chain structure. The honest form is amortised: is there a schedule of
+caps c_1 < c_2 < ... such that the round at cap c_i costs O(m_i c_i) on a
+minor with m_i c_i summable to O(n)? On 3-sparse binary the measured pairs
+(live fraction, row weight) are (0.65, 26) and (0.59, 70): the live count is
+*not* falling geometrically while the row weight nearly triples, so on this
+evidence the answer is no for cocycle rounds alone, and the pivots that
+finish the job are what keep the two-phase total at 3.5n to 5n. That is the
+same wall as everywhere else: a constant fraction of labels with near
+partners, reachable only through structure whose public description is not
+small.
+
+What I would like from you: (a) does the chain scan (4) fit your packet or
+sandwich-block accounting as a preparation step, with the forest as the
+public menu? (b) a matroid where the number of pairs that become a 2-class
+under some flat is superlinear *and* long 2-chains exist; on the small cases
+above the two never coincide, and a family where they do is the natural
+candidate hard instance.
