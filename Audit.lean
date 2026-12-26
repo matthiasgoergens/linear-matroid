@@ -2663,3 +2663,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ReleaseFold.iterate
 #print axioms LinearMatroid.ReleaseFold.intersection
 #print axioms LinearMatroid.ReleaseFold.triangle
+#print axioms LinearMatroid.SafeRelease.spans
+#print axioms LinearMatroid.SafeRelease.complete

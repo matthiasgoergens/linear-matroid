@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Safe releases](SAFE_RELEASE.md) preserve every prefix span after
+deleting marked labels in a contraction. At prefix width two every
+maximal safe release returns all obtainable winners. Independent
+marks give doubly exponential decay of the live rank in this subproblem.
+
 [Combining pair projections](RELEASE_FOLD.md) makes the two-thirds
 step repeatable. Each surviving winner needs at most a third as
 many released rows at hidden prefix width two. One projection
