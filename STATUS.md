@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[Broken dots form decreasing subsequences](DOT_LAYERS.md).
+Removing Z can disconnect at most λ(Z) pairs from any increasing
+sequence of canonical dots across both graphs combined. Lean checks
+the rank and connectivity argument.
+
 [A binary interval construction](INTERVAL_FACTOR.md) shows the
 logarithm is necessary if one basis is only checked on the paired
 edges. It leaves the case of two true optima open.
