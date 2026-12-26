@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One matching inside two exchange partitions](DOT_CELLS.md) works
+for **every matroid**. Each disagreement pair is connected by reversed
+exchanges at both bases. The paths can differ. Lean proves this from
+the rank axioms.
+
 [Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
 expected **linear comparisons** for sparse transversal presentations,
 sparse directed linkage networks and [sparse unions of bounded-size

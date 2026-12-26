@@ -1,5 +1,10 @@
 # Pairing the differences between two optimum bases
 
+[One matching inside two exchange partitions](DOT_CELLS.md) works
+for **every matroid**. Each disagreement pair is connected by reversed
+exchanges at both bases. The paths can differ. Lean proves this from
+the rank axioms.
+
 **Update.** [A Hall argument](EXCHANGE_PACKING.md#a-feasible-inversion-matching)
 gives a different matching with exchange feasibility at the first basis.
 

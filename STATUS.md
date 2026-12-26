@@ -1,5 +1,10 @@
 # Research status, 26 December 2026
 
+[One matching inside two exchange partitions](DOT_CELLS.md) works
+for **every matroid**. Each disagreement pair is connected by reversed
+exchanges at both bases. The paths can differ. Lean proves this from
+the rank axioms.
+
 [Learning overlapping hidden partitions](ADAPTIVE_BALLS.md) gives
 expected **linear comparisons** for sparse transversal presentations,
 sparse directed linkage networks and [sparse unions of bounded-size

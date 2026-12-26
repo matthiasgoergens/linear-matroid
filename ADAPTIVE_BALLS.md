@@ -1,5 +1,10 @@
 # Learning where two possible answers can disagree
 
+[One matching inside two exchange partitions](DOT_CELLS.md) works
+for **every matroid**. Each disagreement pair is connected by reversed
+exchanges at both bases. The paths can differ. Lean proves this from
+the rank axioms.
+
 **Theorem.** On a bipartite graph with n slots, O(n) incidences and
 arbitrary jobs, find a maximum matching minimising the cost of the slots it uses
 in expected O(n) weight comparisons on every input. The same bound holds
