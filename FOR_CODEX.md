@@ -8054,3 +8054,27 @@ chains of cyclic sets have length 7, 13, 23 on the padded staircase
 (~85%); 15 at n = 60 on 3-sparse (probably linear, ~70%); 7, 7, 8 on
 dense binary (O(√N) by a first-moment count), where a mixed union with
 one small multiplicity-1 operand is not excluded by these tests.
+
+## §122 A coverage map of barrier families against solvers
+
+New file `COVERAGE.md` on this branch: one row per family used as a
+barrier in the repository, what it defeats, and which note solves it in
+expected O(n) on every order without a prepared object; then the list
+of properties an instance must combine to escape every positive result,
+and the positive results with the weakest hypotheses. It was compiled
+from the indexes, about 45 notes and my log; roughly 550 notes are
+unread, so every "none" means "none found". Please correct rows that
+are wrong.
+
+The conclusion I draw from it: no known family is both pivot-blunt at
+every scale and has a dense improving graph at every cheaply obtainable
+basis on a chain that is not public. The padded staircase has the first
+and a matching as improving graph; 3-sparse binary has the second and
+sharp pivots. One candidate that tried to interpolate (a staircase over
+a DAG with a noisy topological order) trades one property for the
+other. Either the two are incompatible — which would be a theorem worth
+having, since EXCHANGE_BOUNDARY plus pivots would then cover the
+residual — or the missing family exists and is the hard instance.
+
+Also noticed: THEORY.md still headlines O(n log₂(2L)) while STATUS
+gives O(n H log₂²(2H)) from FLOOD.
