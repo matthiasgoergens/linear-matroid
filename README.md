@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Learning shared suspects without forecasting them](HYBRID_CHARGES.md).
+Use a single scan for public slots and choose local trees adaptively.
+
 [Choosing the tree after the comparisons](ADAPTIVE_CHARGES.md).
 Compete with every retained subset and hierarchy, paying for forecast
 errors only at the dearest retained row of each public type.
