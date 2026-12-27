@@ -180,3 +180,5 @@ complementing the [descent arithmetic](LinearMatroid/StarDeletion.lean).
 The probabilistic algorithm and matroid application remain written proofs.
 Run `python3 -B check_sparse_deletion.py` for exact small graph checks of
 feasibility and the weighted search inequality with column degree two.
+
+See [the reference neighbourhood obstruction](REFERENCE_BALL.md) for a limit on the attainable margin.

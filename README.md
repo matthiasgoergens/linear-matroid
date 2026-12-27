@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A neighbourhood of poor references](REFERENCE_BALL.md) can hide an
+arbitrary matroid. Moving a sublinear distance cannot give a linear
+majority margin with a sparse remaining exchange graph.
+
 [Two trees encode sparse binary matrices](TREE_EMBEDDING.md). With
 arbitrary orders the tree problem is equivalent to charging linear
 comparisons for a single XOR circuit of unrestricted depth.
