@@ -293,3 +293,22 @@ the number of mutual pairs (about n/6 to n/7 in every order found),
 and at 512 labels the search with this budget hardly moves. Nothing
 here grows with n. Iterated nomination finishes on every order found
 (passes 4 to 14). No obstruction.
+
+**Follow-up to section 7: several nomination rounds per call.** With
+`ROUNDS=k` the script repeats the nomination k times per call,
+re-basing on the surviving basis labels, before recursing. This
+removes most of the residual but not the growth. Work per label
+(Reed–Muller hyperplane tree; random binary tightened):
+
+| rounds, p | n = 128 | 512 | 2048 |
+|---|---|---|---|
+| 4, p = 0.9 | 9.9; 10.2 | 16.3; 24.8 | 40.3; — |
+| 4, p = 0.75 | 5.9; 7.0 | 10.9; 15.5 | 27.0; — |
+| unlimited, p = 0.75 | 5.9; 6.7 | 8.5; 11.4 | — |
+| unlimited, p = 0.5 | 4.1; 5.6 | 7.5; 10.9 | — |
+| unlimited, p = 0 (no sample) | 2.9; 4.2 | 6.4; 9.3 | — |
+
+With unlimited rounds this is the iterated nomination of SHORT_GAPS
+§5.2, and seeding its basis with a sample optimum only adds the cost
+of the sample: the growth with n is the same and the constant is
+larger. Still negative.

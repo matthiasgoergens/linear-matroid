@@ -25,6 +25,7 @@ import random
 import sys
 
 sys.setrecursionlimit(100000)
+ROUNDS = int(__import__("os").environ.get("ROUNDS", "1"))
 
 
 class Ech:
@@ -113,22 +114,41 @@ def solve(vecs, rank, p, rng, stats, depth=0, truth=None):
     else:
         f = set()
     dead = in_sample - f  # losers of a restriction are losers
-    ech = Ech()
-    basis = []
-    for e in f:
-        idx = ech.insert(vecs[e])
-        assert idx is not None
-        basis.append(e)
+    first = [e for e in elems if e in f]
     rest = [e for e in elems if e not in in_sample]
     rng.shuffle(rest)
+    cur = {e: vecs[e] for e in first + rest}
+    pref = first + rest
+    all_winners = set()
+    for _ in range(ROUNDS):
+        winners, losers, basis, outside = nominate(cur, rank, pref, stats)
+        if truth is not None:
+            assert winners <= truth and not (losers & truth) and not (dead & truth)
+        all_winners |= winners
+        keep = [e for e in basis + outside if e not in winners and e not in losers]
+        cur = project({e: cur[e] for e in keep}, [cur[w] for w in winners])
+        cur = {e: v for e, v in cur.items() if v}
+        pref = [e for e in keep if e in cur]  # surviving basis labels first
+        if not winners and not losers:
+            break
+    if depth == 0:
+        stats.top_resid = len(cur) / n
+    return all_winners | solve(cur, rank, p, rng, stats, depth + 1)
+
+
+def nominate(vecs, rank, pref, stats):
+    """One pass on the basis built greedily along `pref`: the lightest label of
+    every fundamental cocircuit wins, the heaviest of every circuit loses."""
+    ech = Ech()
+    basis = []
     outside = []
-    for e in rest:
+    for e in pref:
         if ech.insert(vecs[e]) is not None:
             basis.append(e)
         else:
             outside.append(e)
     stats.work += len(basis) + len(outside)
-    cut_min = list(basis)  # lightest label of each fundamental cocircuit
+    cut_min = list(basis)
     losers = set()
     for y in outside:
         _, combo = ech.reduce(vecs[y])
@@ -143,13 +163,7 @@ def solve(vecs, rank, p, rng, stats, depth=0, truth=None):
         losers.add(top)
     winners = set(cut_min)
     assert not (winners & losers)
-    if truth is not None:
-        assert winners <= truth and not (losers & truth) and not (dead & truth)
-    remaining = [e for e in basis + outside if e not in winners and e not in losers]
-    if depth == 0:
-        stats.top_resid = len(remaining) / n
-    sub = project({e: vecs[e] for e in remaining}, [vecs[w] for w in winners])
-    return winners | solve(sub, rank, p, rng, stats, depth + 1)
+    return winners, losers, basis, outside
 
 
 # ---------------------------------------------------------------- families
