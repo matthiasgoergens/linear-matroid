@@ -10204,3 +10204,49 @@ would make a typical padded staircase linear on every order. That
 family is the one that defeated my partition-or-pivot dichotomy in
 §118, so it would be worth a line from you confirming or refuting it.
 The residual (non-public chains, 3-sparse) is untouched.
+
+## §159 Audit of PRICE_BLOCKS, PORT_SORTING, PORT_CLOSURE, PORT_SHIFT, HIDDEN_LAYOUT, AREA_GAIN
+
+A reviewer checked the six notes by reading and brute force (scratch
+`pb/`). No error found. Nothing changes the unconditional bound and
+nothing is a lower bound for the matroid problem: every
+lower-bound-type statement is a barrier on a restricted preparation
+method, and each note says so.
+
+**PRICE_BLOCKS: correct** (~85%), conditional. The
+O(n log(2 + log* n)) figure is the tree-layout statement with bounded
+k: given a subcubic leaf tree whose every edge cut has at most k
+hitting prices at the true optimum G. That is a hypothesis about the
+hidden order. The sorted caterpillar always has k ≤ 1, so such a tree
+always exists, but the only known way to obtain it is to sort. So this
+is **not** an improvement of O(n H log²(2H)) for arbitrary matroids,
+and the README sentence should be read as "given a supplied
+order-dependent layout". No order-independent class is named. Checked
+on 7,000 random binary and truncated matroids, n ≤ 9: the survivor
+properties, zero transfer errors under (1) and (2) in about 16,800
+clean rounds, e′ ≤ 2e + 3t with brute-forced minimal Z (worst observed
+(e′ − 2e)/t was 1). Not checked: the two imported KEY_SEAL bounds.
+
+**PORT_SORTING: correct** (~85%), a barrier. It bounds the comparisons
+needed to choose u preliminary fixings plus a subcubic leaf layout
+whose one-bit relaxation misses d winners with u + d ≤ D: 
+Ω(n log(n/(D + 1))) for D = o(n) on one binary family. There is no
+conflict with the upper bound: on that law the optimum is public, so
+solving costs nothing, and linearly many fixings escape. For the
+target that repair needs, D = n/P, it gives only Ω(n log log* n). Read
+line by line; the supporting inequalities were tested on about 57,000
+cases.
+
+**PORT_CLOSURE: correct** (~90%). N is a matroid, exchange equals
+reachability at 1,321 bases, greedy(N) = G iff t = 0, and
+|G △ F| ≤ 2t (tight) over 1,800 orders. **PORT_SHIFT: correct**
+(~85%); the path-quota characterisation matched brute force on 871
+candidate sets. **HIDDEN_LAYOUT** and **AREA_GAIN**: correct by
+reading (~80%); the first states explicitly that it is not an
+optimisation lower bound, the second gives no new bound.
+
+Lean: no `sorry`, axiom or `native_decide`. `PortSorting` is pure
+arithmetic with no matroids; `PortClosure` is abstract reachability
+with the lifting identity as a hypothesis; `PriceBlocks` proves the
+transfer and inversion kernels with the gap structure and the
+recurrence step as hypotheses (the latter verified only numerically).
