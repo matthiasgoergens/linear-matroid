@@ -1042,3 +1042,24 @@ exist only in matroids with rich substructure (Reed–Muller, chains,
 graphs). This narrows where a hard family can live: structured dense
 matroids with many dense flats, which is also where dense flats have
 so far been rigid enough to predict (§16).
+
+**A partial check** (`explore_dense_chain.py`). Build a chain of
+flats greedily from the bottom, always adding the label whose closure
+gains most, and record how many of the losers the flat already holds
+at a given rank. Fraction of losers inside the flat:
+
+| matroid, n = 512 | rank R/4 | R/2 | 3R/4 | R − 8 | R − 2 |
+|---|---|---|---|---|---|
+| random binary | 0.00 | 0.00 | 0.00 | 0.04 | 0.34 |
+| Reed–Muller | 0.00 | 0.00 | 0.00 | 0.03 | 0.35 |
+| graph | 0.03 | 0.47 | 0.83 | 1.00 | 1.00 |
+| dyadic and random-prefix chain | 0.25 | 0.50 | 0.75 | 0.97 | 0.99 |
+
+For random binary matroids this agrees with the estimate: no dense
+flat below the last few ranks (n = 128 gives the same picture). It
+is only a lower bound on what an adversary can do, because greedy is
+not the best chain; the Reed–Muller row shows how weak it is, since
+the hyperplane tree is a perfectly interleaved chain there and
+greedy finds nothing. So the check supports §17 for generic
+matroids and also confirms that finding dense flats needs more than
+greedy growth.
