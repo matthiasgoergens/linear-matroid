@@ -763,3 +763,4 @@ import LinearMatroid.ProxyDistance
 import LinearMatroid.VirtualRange
 import LinearMatroid.VirtualSorting
 import LinearMatroid.SharedBoundary
+import LinearMatroid.CutDecoding

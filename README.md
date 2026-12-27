@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Predicting cut bits](CUT_DECODING.md) bounds the gain of every
+independent batch by twice the mean count range of a random union
+of colour classes of the possible-exchange graph.
+
 [Sharing the boundary](SHARED_BOUNDARY.md) forces Ω(N log N)
 comparisons on N labels for a single bit about conditional regional
 answers, even when ordinary optimisation takes linear comparisons.

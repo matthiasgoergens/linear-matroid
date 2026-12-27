@@ -1,5 +1,9 @@
 # Sharing a boundary can still force sorting
 
+[Predicting cut bits](CUT_DECODING.md) bounds the gain of every
+independent batch by twice the mean count range of a random union
+of colour classes of the possible-exchange graph.
+
 [One region](VIRTUAL_SORTING.md) can require sorting its internal
 keys to find all conditional decisions. That example had quadratically
 many outside copies. Can we pay for each outside label once across

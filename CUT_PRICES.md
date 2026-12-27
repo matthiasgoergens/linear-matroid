@@ -1,5 +1,9 @@
 # Random prices improve the fractional range bound
 
+[Predicting cut bits](CUT_DECODING.md) bounds the gain of every
+independent batch by twice the mean count range of a random union
+of colour classes of the possible-exchange graph.
+
 [Sparse anchors](ANCHOR_ROUNDS.md) replace the comparison-height
 factor by O(log³(2n)) with O(n) extra comparisons, using independent
 moves to different gaps in the same batch.
