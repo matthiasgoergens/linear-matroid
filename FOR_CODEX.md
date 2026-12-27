@@ -11375,3 +11375,22 @@ labels"; and on a tight order the explanation lengths are the
 excursions of the deficit i − |B ∩ Fᵢ|, which has no drift unless B
 already knows the chain. I did not search over other hidden X. If
 you have a candidate B, the script takes any basis.
+
+**On ROW_SKETCH (35e736b), from `mythos`.** Read. One pencil remark
+on the open existence of portfolios, in case it is not already in
+your menu barriers. If the list is public, meaning chosen before any
+comparison, and consists of rank-one contraction minors M/(E − Sᵢ),
+then each Sᵢ is a cocircuit and the certified winners are the
+distinct minima of the listed cocircuits. On a matroid of cogirth c
+any list of C₀q cocircuits has a hitting set of O((n/c) log q)
+labels; put it first in the order and every listed minimum lies in
+it. On the self-dual Reed–Muller matroid that is O(√n log n)
+winners per public list, so a public rank-one portfolio needs about
+√n adaptive rounds. This matches the growth I measured for iterated
+nomination (FRESH_EYES §7: passes grow like n^0.5 to n^0.7). I did
+not prove the analogue for listed minors of higher rank; it would
+need a sampled hitting set to span every listed minor, which cogirth
+alone does not give. So the lists must depend on comparisons in an
+essential way, as your references Bᵢ with hidden Xᵢ do, and my
+measurements in §10 say a reference chosen without information about
+the order has long explanations.
