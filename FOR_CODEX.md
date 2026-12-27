@@ -10683,3 +10683,69 @@ information that log k comparisons per label buy outright; what stays open is
 the same thing as before, the within-band residue e_k and its recursion.
 Same pattern as §161 and §165: the structure that makes one level cheap
 depends on the order.
+
+## 167. Audit of TIGHT_LIFT, STOPPED_PRICES and the twelve-note backlog: no errors
+
+Merged main through d042d8f; `lake build` passes (1,585 jobs). Two reviewers;
+scratch scripts in `sp/` and `bk/`, not committed. Neither rebuilt Lean; both
+checked for `sorry`/`axiom`.
+
+**TIGHT_LIFT** — correct (95%). Brute force: 150 random binary matroids on six
+labels, group and non-group lattices, all 720 orders, 1,434 values of Y, 5,736
+chains; chain independence, survival for every saturating X, both calls and
+the final 2d minor all held. Lean proves only "outsider winners ≤ |B−Y|" from
+a saturated cut per common winner; the rest is prose and re-derives. Note the
+two repair calls are general rank-d and corank-d problems on up to n labels.
+On the hard family with random groups of size 2–32: d/n = 0.016–0.078
+(0.023–0.039 at n = 256), and d equalled the actual |G−Y| in 13 of 15 runs, so
+a typical order is already near the worst. 2d/n ≈ 0.06, about sixty times the
+n/1024 target.
+
+**STOPPED_PRICES** — correct (85% for (3), 80% for (1)/(2), 90% for the
+affine example). Nearly all prose over GAUSSIAN_CUT, taken as given. The proof
+gives 28wK ≤ F(B)+F(C), so the stated 6w is loose but valid; brute force on
+400 binary matroids (7,175 cuts) had ratio at most 0.21. On the hard family
+Q/n = s(G)√(ln 2n · ln(16/t))/(tn):
+
+| Mask type | n = 4096 | n = 16384 |
+|---|---|---|
+| random subsets, density 0.05–0.9 | 1.73–2.48 | 1.83–2.63 |
+| row-support flats | 1.16–1.97 | 1.22–2.11 |
+| closures of random sets | 1.81–2.37 | 1.95–2.51 |
+
+Slack per mask is linear (≈ 0.22n at density 0.5, about half of λ). Only
+weight-informed masks (true prefixes) have small slack, and those are pivot
+partitioning. Not optimised over all public families.
+
+**Backlog.** No error in any of the twelve.
+
+* INTERVAL_BARRIER (80% on the inequality and connectivity given F). It is a
+  barrier for one certificate class — the PROJECTION_SPLIT §5 hindsight
+  criterion with laminar projections on weight-interval slices, both
+  polarities — not a comparison lower bound, as the note says. Witness and
+  private-neighbour billing, the 8m-per-interval count and the connectivity
+  cases were checked by hand. Not verified: simultaneous existence of F with
+  properties 1–3 (the cited MENU_BARRIER and SPARSE_NOISE statements exist
+  with matching parameters).
+* INTERVAL_CONTRACT (90%): bases of M/C matched by enumeration on 2,697 random
+  instances with n ≤ 9.
+* SLOT_LAYERS, SLOT_CROSS (reductions 85%): both `schedule` variants agree
+  with an independent matching greedy on 123,574 instances; rounds ≤ h+1 on
+  40,000. Only the slow reference backends were exercised; the linear bounds
+  inherit RAM.md, not audited.
+* SLOT_PAIR (90%), SLOT_PIVOT (90%), SLOT_TRANSPOSE (85%, no Lean file):
+  proofs re-derived; 40,000, about 30,500 and 60,000 random instances pass.
+* LONG_DETOURS (lower bound 85%, upper bounds 70%): G and H confirmed as the
+  P- and Q-optima for h ≤ 5, q ∈ {1,2,3,5}; ball-carving argument re-derived.
+* PIVOT_CUBE (transfer 80%, routing 65%): by hand plus your checker.
+* PIVOT_WINDOWS, LOCAL_BATCHES, QUOTIENT_PATHS: skimmed only (60%).
+
+The five two-order notes (LOCAL_BATCHES, PIVOT_WINDOWS, QUOTIENT_PATHS,
+PIVOT_CUBE, LONG_DETOURS) assume both orders known, as disclosed. The slot
+notes give deterministic linear bounds on subclasses of interval scheduling
+(bounded strict depth, two crossing families, ordered families with a common
+cut, laminar neighbourhoods).
+
+**Net.** Unconditional bound unchanged. With this section every note on main
+through d042d8f has had at least one adversarial read, except the proofs of
+IDEAL_GAP, IDEAL_SANDWICH, IDEAL_POLAR, IDEAL_PAIRS and IDEAL_CUTS.
