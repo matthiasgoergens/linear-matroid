@@ -167,3 +167,8 @@ algorithmic assembly and asymptotics are written proofs.
 [Reference scans](check_local_guard.py) compare both reduced
 solves with fresh scans, check list containment and exercise
 both binary examples.
+
+[Stopping early](GUARD_HORIZON.md) lets the test ignore distant
+coordinates and gives linear primal lists on the extra-row example.
+Replicating the obstruction within the last processed regions
+shows the remaining limitation.
