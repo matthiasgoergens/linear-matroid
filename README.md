@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A fresh half of the survivors](FILTER_RESIDUAL.md) is almost a
+basis when sampling stalls. A certificate algorithm just on balanced
+instances with small random rank deficit would lower the paid threshold
+below 3/4.
+
 [Extra contraction rank](SHIELD_MARGIN.md) measures exactly the
 majority margin for series pairs and the longest known chain for
 graphic pair requests.

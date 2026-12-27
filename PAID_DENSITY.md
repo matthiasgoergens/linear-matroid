@@ -1,5 +1,10 @@
 # Charging exact calls inside a partial prediction
 
+[A fresh half of the survivors](FILTER_RESIDUAL.md) is almost a
+basis when sampling stalls. A certificate algorithm just on balanced
+instances with small random rank deficit would lower the paid threshold
+below 3/4.
+
 [Correlated filters](FILTER_COUPLING.md) separate the paid sample
 from the rank analysis by coupling a different extension to each
 label. Sampling pairs together gives a linear net gain on a family

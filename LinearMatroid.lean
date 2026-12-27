@@ -688,3 +688,4 @@ import LinearMatroid.SpanDelay
 import LinearMatroid.SeriesShield
 import LinearMatroid.ShieldMargin
 import LinearMatroid.ShieldChain
+import LinearMatroid.FilterResidual
