@@ -676,3 +676,4 @@ import LinearMatroid.GapSweep
 import LinearMatroid.CappedBatch
 import LinearMatroid.CapBarrier
 import LinearMatroid.CapReplay
+import LinearMatroid.LocalCoreBill

@@ -1,5 +1,9 @@
 # Pay for winners across a cut
 
+[Local core accounting](LOCAL_CORE_BILL.md) reduces the cubed double
+logarithm in the uneven bound to b(x) L(x), where b is the double
+logarithm and L is the general optimisation rate at size x.
+
 [Release ranges](RELEASE_RANGE.md) identify the load with the
 range of winner counts over all releases and give a bound using
 only the distribution of loads along a single layout.

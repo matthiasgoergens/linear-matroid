@@ -1,5 +1,9 @@
 # How much can a prefix count move under arbitrary releases?
 
+[Local core accounting](LOCAL_CORE_BILL.md) reduces the cubed double
+logarithm in the uneven bound to b(x) L(x), where b is the double
+logarithm and L is the general optimisation rate at size x.
+
 [Release area](RELEASE_AREA.md) compares separate gap maxima with
 the largest total deficit attained by any single release.
 

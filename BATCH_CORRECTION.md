@@ -1,5 +1,9 @@
 # Correct many predicted bases on the same keys
 
+[Local core accounting](LOCAL_CORE_BILL.md) reduces the cubed double
+logarithm in the uneven bound to b(x) L(x), where b is the double
+logarithm and L is the general optimisation rate at size x.
+
 [Capped correction](CAPPED_BATCH.md) recovers just the predictions
 within their individual budgets and flags every overflow.
 

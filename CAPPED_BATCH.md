@@ -1,5 +1,9 @@
 # Recover only the predictions that are close enough
 
+[Uneven caps](LOCAL_CORE_BILL.md#caps-and-certified-mistakes) give a second
+bound using the smaller of the actual error and the cap plus one
+in each request, including overflow witnesses.
+
 [A one-batch obstruction](CAP_BARRIER.md) limits what a decoder
 can learn from these reports alone, even on binary inputs.
 
