@@ -1,5 +1,8 @@
 # Compare whole price forecasts instead of individual quotas
 
+[Unordered prices](UNORDERED_PRICES.md) remove the cost of ordering
+hidden cutoffs and allow arbitrary overlapping sets.
+
 The [quota forecast](QUOTA_FORECAST.md) pays for the worst sampling
 error at every change of tight row. We can reduce the factor h to
 **√h**, including for crossing quotas on arbitrary matroids. The

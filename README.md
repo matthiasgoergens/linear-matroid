@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Unordered prices](UNORDERED_PRICES.md) remove the cost of ordering
+hidden cutoffs and allow arbitrary overlapping sets.
+
 [Comparing price regions](PRICE_REGIONS.md) reduces the dependence on
 the number of quota runs from linear to square root.
 
