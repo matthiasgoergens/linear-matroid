@@ -143,3 +143,8 @@ and the coin identity. [Small scans](check_anchor_filter.py) check
 pilot contractions, restoration, the weighted identity and the
 binary example. The complexity and asymptotic construction are
 written proofs.
+
+[Retaining local competitors](LOCAL_GUARD.md) gives a pointwise
+smaller family of reports at the same comparison rate. It removes
+the primal obstruction here, though one extra distant row can
+defeat the locality test.
