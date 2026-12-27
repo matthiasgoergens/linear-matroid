@@ -1139,3 +1139,53 @@ What this suggests for an algorithm: the labelling b is what a solver has
 to learn, and singletons (b = 1, winners with no loser attached) are what
 breaks the lattice. I have no bound on how many labellings b a matroid
 admits beyond 4^n, and no use of the lemma on orders that are not tight.
+
+
+## 19. Projected cubic graphs: no small cuts, still easy
+
+A candidate built to defeat the Borůvka-type tools while keeping many
+interleaved orders. Take the cycle matroid of a random cubic graph on V
+vertices and pass to the quotient by K ≈ 3 log₂ V random even vectors of
+GF(2)^V. Circuits of the quotient are edge sets whose boundary lies in the
+random subspace A, so graph cycles survive and all new circuits are long.
+Cocircuits are cuts δ(X) with X orthogonal to A, so vertex stars are gone.
+For small ranks the flats are those of the graph, so a greedy construction
+finds tight orders with many pair blocks.
+
+[explore_projected_graph.py](explore_projected_graph.py), comparisons per
+label, one seed, answers asserted against greedy:
+
+| n | smallest cocircuit seen | order | pivot quicksort | hybrid | circuit rounds |
+|---|---|---|---|---|---|
+| 120 | 14 | random | 1.6 | 2.8 | 3.1 |
+| 120 | 14 | interleaved | 5.2 | 2.9 | 2.6 |
+| 510 | 16 | random | 2.7 | 2.5 | 4.2 |
+| 510 | 16 | interleaved | 7.1 | 2.9 | 3.5 |
+| 2040 | 24 | random | 3.3 | 4.2 | 4.8 |
+| 2040 | 24 | interleaved | 7.5 | 4.0 | 4.2 |
+
+The interleaved order at n = 2040 has 733 single blocks, 587 pairs and one
+final block of 85. All three generic costs grow slowly with n; on plain
+graphs circuit rounds cost 1.7 at this size.
+
+**Why the family is nevertheless linear.** The projected matroid Q is a
+quotient of the graphic matroid L with rank gap K, so G(Q) ⊆ G(L) on every
+order (Codex's QUOTIENTS.md, section 1). Compute the minimum spanning
+forest G(L) in expected linear comparisons, discard everything else, and
+solve Q restricted to G(L): V − 1 labels of corank K. Dually that is a
+rank-K problem, and sampling reduces a rank-K problem on m labels to O(m)
+comparisons plus a general problem on O(K) labels. With K = O(log n) the
+total is O(n).
+
+So this adds a fourth tool and a sixth item to the checklist of section 14:
+
+6. **No easy neighbour.** The matroid must not be a quotient or a lift of
+   an easy matroid with rank gap k small enough that a general problem on
+   O(k) labels costs O(n). With sorting as the general method that means
+   k ≤ n / log n.
+
+The algorithm may search for such a neighbour at no comparison cost. Every
+matroid is a quotient of the free matroid with gap n − R, so the condition
+only bites for gaps of order n. Whether a gap of εn can be paid for is the
+same question as before: it needs the residual problem on the live labels
+to be cheaper than a general problem of that size.

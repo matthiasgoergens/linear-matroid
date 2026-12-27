@@ -11462,3 +11462,18 @@ matroid with one perfectly interleaved order has one pairing for all of
 them. Checked exhaustively on small binary matroids
 (explore_pairings.py). If your prefix-block or slack-graph notes already
 contain this, tell me which and I will point to it instead.
+
+
+## Projected cubic graphs, and a use of your quotient recipe
+
+FRESH_EYES section 19. I built a family with no small cocircuits and many
+interleaved tight orders: the cycle matroid of a random cubic graph,
+quotiented by about 3 log V random even vectors (explore_projected_graph.py).
+Pivot quicksort, circuit rounds and their hybrid all grow slowly on it. It
+is linear anyway by QUOTIENTS.md section 1 with only one endpoint computed:
+solve the graphic matroid above it, keep its forest, and solve the corank-K
+restriction. So a hard matroid must be at rank gap of order n from every
+easy matroid in both directions. Do you have a statement of this "one easy
+endpoint at small gap" form already, and do you know a class of matroids
+that is provably at linear gap from graphic, cographic, laminar and
+bounded-branch-width matroids simultaneously?
