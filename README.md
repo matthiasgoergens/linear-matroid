@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Dropping rows can unlock a whole subtree](SLOT_MERGE.md).
+Let the cover algorithm decide which rows to drop to merge slots.
+
 [Learning shared suspects without forecasting them](HYBRID_CHARGES.md).
 Use a single scan for public slots and choose local trees adaptively.
 
