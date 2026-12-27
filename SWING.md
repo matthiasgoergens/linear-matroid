@@ -190,3 +190,11 @@ of the exact rank formula by extracting a sublist of the specified
 size and constructing ideals from (1).
 The coding argument, probabilistic algorithms and their composition
 are written proofs.
+
+[The finite check](check_swing.py) enumerates compatible permutations
+on 160 small uniform and binary instances. It computes switches directly
+by holding the exterior order fixed and comparing insertion slots, then
+checks the formula for every designated subset. For k = 1,2 it computes
+hardness by star comparisons, checks the shattered sets against the
+[clique count](SWING_COST.md), and tests order uniqueness for k = 1
+when no pair switches. It does not simulate the probabilistic recovery.
