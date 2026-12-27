@@ -151,3 +151,7 @@ are written proofs.
 [Saving a rejected rank](WIRE_FORECAST.md) extends the grouped
 argument to arbitrary depth, with a logarithmic cost in path
 length per wire.
+
+[Grouping overlapping offers](CAP_PACKING.md) obtains the nesting
+guarantee on every matroid in O(n log log n) deterministic comparisons
+for fixed parameters.

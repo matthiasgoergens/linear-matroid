@@ -134,3 +134,6 @@ start at s, whereas cap windows can also count targets before s.
 bill, strict record lows alternating with returns, and the
 live witness inequality. The scan encoding, composition
 with the forecast preparation and comparison bound are written proofs.
+
+[Grouping overlapping offers](CAP_PACKING.md) allows unbounded returns
+and gives deterministic O(n log log n) preparation on every matroid.
