@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Four rows in binary matroids](XOR_FOUR.md) need additional searches
+only where distinct prefix classes split simultaneously. Two ways
+to price those searches give an instance-sensitive exact algorithm.
+
 [Estimating win counts](COLOUR_COUNTS.md) makes three-row certificates
 affordable without identifying their exact union. A positive density
 of such certificates or other cheap decisions would suffice for linear
