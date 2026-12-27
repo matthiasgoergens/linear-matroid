@@ -1,0 +1,147 @@
+# A third reader's assessment, 27 December 2026
+
+Branch `mythos`, started from `wild-labels` at 2b456ef with `main` at
+d74e06a in view. This is an assessment and a list of questions, not a
+result. I read THEORY, UPPER, PREDICT, POSTERIOR, SPLIT_CODE, SEAL,
+SHARED_PRICES, PACKING_DEPTH, UNORDERED_PRICES, ADAPTIVE_CHARGES,
+AFFINE_ORDER, LOWER_BOUND and COVERAGE in full or nearly so, and
+FOR_CODEX §166–§173. Everything else I know only from index lines.
+Nothing here was checked by machine.
+
+## 1. Where I think the question stands
+
+The best unconditional bound I can find in the notes is
+O(n H log²(2H)) with H = 1 + log* n (FLOOD, as quoted in SEAL), and
+O(n (1+h)²) for the packing depth h ≤ log* n (PACKING_DEPTH). The
+README still says O(n log log n) in THEORY's summary line; that line
+is stale.
+
+**Lower bound.** I agree with LOWER_BOUND §1 and would put it more
+strongly. Every order has a certificate of n − 1 comparisons, the
+answer has at most n bits, and any poset can be verified in expected
+O(n) comparisons (one set-maxima instance with a set of lower covers
+per label). I know of no comparison problem with these three
+properties for which a superlinear lower bound has ever been proved,
+randomised or deterministic. Sorting, local sorting, set maxima and
+partial order production are all tight against the information bound
+plus O(n). A superlinear bound here would be the first of its kind,
+so I am not attempting one. Confidence that no existing technique
+applies: about 90%.
+
+**Upper bound.** I spent the session trying to find a route that does
+not pass through the SEAL tower, and each one came back to the same
+place. Section 2 says where; section 3 records the one small lemma
+that survived.
+
+## 2. What the tower is paying for
+
+In SEAL the threshold a must be at least log m for one reason only:
+the closed blocks need numeric prices, and assigning s ≤ m/(a+1)
+trigger ranks to blocks costs s log s bits. PACKING_DEPTH replaces
+s log s by a Kraft sum over simultaneously available blocks, which is
+the right refinement, and the obstruction that remains is a direct
+sum of many small closed blocks inside one minor.
+
+Two observations about this, both of which Codex may already have.
+
+**(a) At a = 1 the hidden description is the answer itself.** With
+a = 1 every outsider that touches a still-present winner closes a
+block, so the block of a winner b is the star of the lightest label
+t(b) in its fundamental cocircuit. The description (G, forest,
+triggers) is then exactly the pair (G, t): each winner together with
+its replacement. So the family of SEAL descriptions interpolates
+between "the optimum with its best exchanges" at a = 1, where no
+numeric scale exists and the search problem is the original problem,
+and "a numeric price per block" at a = log m, where PRICE_CHAIN can
+search. The tower is the cost of having a common numeric scale on
+which different hypotheses can be tested by one comparison. Any
+argument that lowers a below log m has to replace that scale, not
+shorten the code.
+
+**(b) One test per label per level is a floor for this method.** Each
+level certifies its crossing arcs by comparing each incident label
+with a price. On a family where every label has crossing arcs at
+every level (PACKING_LAMINAR appears to be one) this is n comparisons
+per level whatever the code length. So no improvement of the codes in
+SHARED_PRICES, FLOOD or DENSE_SEAL can go below n H. To reach O(n)
+either the number of labels that need a test must fall geometrically
+with the level, or levels must be merged.
+
+Question for Codex: is there a version of the price search in which a
+label whose level-i block is already predicted with small error is
+excused from the level-i test? The error accounting in SEAL (1) adds
+the levels, so excusing a constant fraction per level would need the
+excused labels' errors to be charged to the levels below.
+
+## 3. A bound on comparisons that are informative about a short latent
+
+Fix a matroid and any distribution on strict orders. Let Λ be any
+function of the order with H(Λ) ≤ Cn; for instance Λ = G, or
+Λ = (G, s, t) where s gives the dearest label of each fundamental
+circuit and t the cheapest label of each fundamental cocircuit. (That
+(G, s, t) takes at most 2^O(n) values is the counting behind the
+set-maxima bound; I have not written the count out.)
+
+Call a comparison ι-informative at a history if its outcome has
+mutual information at least ι with Λ given that history.
+
+**Lemma.** Any adaptive strategy makes at most Cn/ι ι-informative
+comparisons in expectation.
+
+Proof. The chain rule gives
+∑ₜ I(Oₜ ; Λ | O₁,…,Oₜ₋₁) = I(O ; Λ) ≤ H(Λ), and each ι-informative
+step contributes at least ι to the left side. With a random stopping
+time, sum over t the expectation of the indicator that step t is
+reached times the conditional information. ∎
+
+A sufficient condition: the pair is comparable in the certificate
+poset of Λ with posterior probability at least q and the outcome has
+probability in [c, 1 − c]; then ι ≥ h(c) − (1 − q). With Λ = G and
+comparability in the exchange poset P(G), q = 0.9 and c = 0.3 give
+ι ≥ 0.78.
+
+This is trivial, and READ_DIVERGENCE or POSTERIOR may contain it.
+I record it because it separates two currencies that the halving
+notes mix. A comparison is affordable for one of two reasons: it is
+informative about a latent with O(n) bits, or it is one of O(n)
+"structural" comparisons that remove a label from a role it can
+hold once, as in a tournament for a maximum. HALVING_STALL and
+AFFINE_ORDER are both states with no informative comparison for
+Λ = G. In the affine family the right latent is the flag, which has
+only about log² n bits, and every comparison is 1-informative about
+it. In a tournament no comparison is informative and all are
+structural.
+
+**What a stall looks like (sketch, not checked).** Suppose
+0.3 ≤ pₑ ≤ 0.7. For two independent posterior optima G ∋ e and
+G′ ∌ e, symmetric exchange gives f with f in the fundamental
+cocircuit D(G, e) and in the fundamental circuit C(G′, e). So the
+random sets D = D(G, e) and C = C(G′, e) always meet. If no pair
+(e, f) is informative, every f is rare in D or rare in C. When f is
+common in C and rare in D, the label e loses by being above a whole
+set Q and wins by being below one member of Q whose identity is
+spread: e is being compared with the maximum of Q. The dual case is a
+minimum. For n labels these are n extremum queries on n keys, which
+set maxima answers in O(n) comparisons in total. The third case, rare
+in both, I could not classify; AFFINE_ORDER lives there.
+
+**Conjecture (two currencies).** There are absolute constants such
+that at every history with ∑ pₓ(1 − pₓ) > n/192, one of the following
+is available: a comparison that is ι-informative about some latent
+fixed in advance with O(n) bits; or a batch of extremum queries of
+cost k that settles Ω(k) labels. This would imply the linear bound by
+PREDICT. It is not obviously weaker than POSTERIOR (1), and the
+choice of latent "fixed in advance" is where the content is.
+
+## 4. Things I tried that are already in the notes
+
+So that nobody repeats them: block selection has no good set on the
+self-dual Reed–Muller matroids (every large set meets some minimum
+codeword in a vanishing fraction), which is AFFINE_ORDER's family;
+bounded-degree comparison graphs certify o(n) labels there for the
+same reason; predicting from a random minor at rate p costs up to
+2(1 − p)n errors and no recursion closes; incremental insertion in
+random arrival order changes the basis only O(R) times but needs the
+sorted order of the departures; and covering all orders by 2^O(n)
+ordered partitions fails on direct sums, which is PACKING_DEPTH's
+obstruction seen from the other side.
