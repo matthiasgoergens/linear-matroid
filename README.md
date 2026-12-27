@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Comparing price regions](PRICE_REGIONS.md) reduces the dependence on
+the number of quota runs from linear to square root.
+
 [A shared quota forecast](QUOTA_FORECAST.md) needs one comparison per
 contraction after sampling and allows crossing constraints.
 

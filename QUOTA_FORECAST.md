@@ -1,5 +1,8 @@
 # One comparison per query after sorting a shared sample
 
+[Comparing price regions](PRICE_REGIONS.md) reduces the dependence on
+the number of quota runs from linear to square root.
+
 The [uniform contraction forecast](CONTRACTION_COST.md) extends to
 crossing quotas. The sample need not tell us which labels will win.
 It only has to suggest a short sequence of nearly tight constraints.
