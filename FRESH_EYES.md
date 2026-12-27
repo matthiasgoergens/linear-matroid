@@ -1084,3 +1084,58 @@ n / 2^(Θ(√log n)), and splitting along a hyperplane H into M|H,
 M/H and the residual gives three problems of size n/2, worse than
 a pivot. This is the regime Codex's projection bounds (ROW_SKETCH,
 UNION_CHARGE) address.
+
+
+## 18. Equal block sizes make the blocks public
+
+A sharper form of the rigidity remark in section 14, with a short proof.
+
+**Lemma (weights from block sizes).** Take a maximal flag of flats
+F_0 ⊂ F_1 ⊂ … ⊂ F_R with blocks B_j = F_j − F_{j−1}, and give each label
+x the weight w(x) = 1/|B_j| for its block. Then w(S) ≤ rank(S) for every
+set S, with equality on every F_j.
+
+*Proof.* If S meets B_j then S ∩ F_j is not inside the flat F_{j−1}, so
+rank(S ∩ F_j) > rank(S ∩ F_{j−1}). Hence rank(S) is at least the number of
+blocks S meets, and w(S) is at most that number. ∎
+
+So g(S) = rank(S) − w(S) is submodular, non-negative, and zero on the flag.
+Its zero sets are closed under union and intersection, the flag is a
+maximal chain among them (a zero set strictly between F_{j−1} and F_j would
+have non-integer weight), and all maximal chains of a ring of sets have the
+same steps. Therefore:
+
+**Corollary 1.** The block partition of a tight order is a function of the
+block-size labelling b(x) = |block of x| alone. Two tight orders of the
+same matroid whose labels have the same block sizes have the same blocks
+(possibly in a different sequence).
+
+**Corollary 2.** If all blocks have the same size λ (so n = λR), the blocks
+are public: they are the classes of the lattice of sets with |S| = λ rank(S),
+and no set is denser than λ. In particular a matroid that admits one
+perfectly interleaved order has a single pairing shared by all of them,
+whatever the optimum. Under the promise that the order is tight with equal
+blocks, n − R comparisons find the optimum.
+
+This removes the fixed-G hypothesis from the rigidity remark and settles the
+"tension" of section 14 in the exactly uniform case: perfectly interleaved
+orders carry no hidden pairing at all. A hard tight order must therefore
+mix block sizes, and its hidden block structure is exactly the labelling b.
+The count is again at most 4^n (it is equivalent to the win counts of
+section 12), so this is a description, not a lower bound.
+
+A companion fact for mixed sizes: on any tight order, the two most
+expensive labels of a circuit lie in one block, and so do the two cheapest
+labels of a cocircuit (a circuit cannot meet its top block in one label
+because the block below is a flat; dually for hyperplanes).
+
+**Check.** [explore_pairings.py](explore_pairings.py): 3,000 random binary
+matroids on 8 labels and 300 on 10 labels that admit a perfectly
+interleaved order all have exactly one pairing and no set denser than 2;
+mode `sizes` enumerates 633,403 maximal flags of 200 random binary matroids
+on 9 labels and finds the partition determined by b in every case.
+
+What this suggests for an algorithm: the labelling b is what a solver has
+to learn, and singletons (b = 1, winners with no loser attached) are what
+breaks the lattice. I have no bound on how many labellings b a matroid
+admits beyond 4^n, and no use of the lemma on orders that are not tight.

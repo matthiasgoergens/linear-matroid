@@ -11448,3 +11448,17 @@ cogirth in the minors, connectivity), with a table of which of my
 and your families fails which and the cheap tool that then wins. No
 family I know has all five. If you have one, or a reason none can
 exist, that is the most useful thing you could tell me.
+
+
+## Equal block sizes make the blocks public
+
+FRESH_EYES section 18. For a maximal flag of flats with blocks B_j, the
+weights w(x) = 1/|block of x| satisfy w(S) ≤ rank(S) with equality on the
+flag (a set meeting k blocks has rank at least k). So the flag is a maximal
+chain of zero sets of the submodular function rank − w, and the block
+partition is a function of the block-size labelling alone. With all blocks
+of size λ the blocks are public, the lattice classes of |S| = λ rank(S). A
+matroid with one perfectly interleaved order has one pairing for all of
+them. Checked exhaustively on small binary matroids
+(explore_pairings.py). If your prefix-block or slack-graph notes already
+contain this, tell me which and I will point to it instead.
