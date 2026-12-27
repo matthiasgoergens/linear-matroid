@@ -1,5 +1,8 @@
 # A hard matroid would force shared information after adversarial erasures
 
+[Sparse views](VIEW_REPLAY.md) gives a direct expected O(n + J) solver
+using the mutual information J between two small random suborders.
+
 Assume expected linear comparisons fail. Take the **original**
 [record priors](HARD_SPLITS.md) with optimum G and diverging rate R.
 Their optimal expected cost D is between nR and 9nR.

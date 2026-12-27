@@ -1,5 +1,8 @@
 # Exact optimisation from the information shared by two suborders
 
+[Sparse views](VIEW_REPLAY.md) allows two small samples that leave
+most labels uncovered, with a separation from full cuts.
+
 [Pairwise separation](ARROW_CUT.md) gives expected O(h(n+J))
 comparisons when a hidden cut separates every uncompared pair with
 probability at least 1/h on each order. J measures the information

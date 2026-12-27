@@ -658,3 +658,4 @@ import LinearMatroid.CubeDecode
 import LinearMatroid.BlindReplay
 import LinearMatroid.CoarseReplay
 import LinearMatroid.RobustReplay
+import LinearMatroid.ViewReplay
