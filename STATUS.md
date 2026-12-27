@@ -1,5 +1,10 @@
 # Research status, 28 December 2026
 
+[Deterministic multiselection](PREFIX_MENU.md) turns short prefix
+lists into exact smaller problems. With 2^d options per cut the
+worst comparison rate is within constant factors of 1 + the
+general rate on at most d labels.
+
 [Separate prefix codes](SLICE_MASKS.md) constrain hypothetical hard
 priors. Even the worst local prefix in each block of an approximate
 split must have sublinear total expected description length.

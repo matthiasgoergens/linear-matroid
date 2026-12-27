@@ -1,5 +1,10 @@
 # Independent tests inside an approximate split
 
+[Deterministic multiselection](PREFIX_MENU.md) turns short prefix
+lists into exact smaller problems. With 2^d options per cut the
+worst comparison rate is within constant factors of 1 + the
+general rate on at most d labels.
+
 Suppose arbitrary matroids do **not** admit expected linear comparison
 optimisation. Take the record priors of [hard splits](HARD_SPLITS.md),
 with n labels, strict order and minimum basis G. After O(n) expected
@@ -80,6 +85,7 @@ conclusion of hard splits. This proves (2).
   bound in N, paying at most E|G △ Y| extra. In particular (2)
   controls the sum of entropies of all its traces on the slices,
   even if all come from the same draw.
+
 ## Compare two hidden sequences with one charge for changed winners
 
 Suppose the blocks are ordered slices as above. Let P_i be the

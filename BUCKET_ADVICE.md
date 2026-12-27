@@ -1,5 +1,10 @@
 # Learning ordered buckets from unreliable advice
 
+[Deterministic multiselection](PREFIX_MENU.md) turns short prefix
+lists into exact smaller problems. With 2^d options per cut the
+worst comparison rate is within constant factors of 1 + the
+general rate on at most d labels.
+
 **Update.** [Hidden subsequences](HIDDEN_CHAIN.md) allow advice to
 order just the winners, or just the errors of a reference prediction.
 
