@@ -1173,16 +1173,18 @@ quotient of the graphic matroid L with rank gap K, so G(Q) ⊆ G(L) on every
 order (Codex's QUOTIENTS.md, section 1). Compute the minimum spanning
 forest G(L) in expected linear comparisons, discard everything else, and
 solve Q restricted to G(L): V − 1 labels of corank K. Dually that is a
-rank-K problem, and sampling reduces a rank-K problem on m labels to O(m)
-comparisons plus a general problem on O(K) labels. With K = O(log n) the
-total is O(n).
+rank-K problem. One sampling step settles it: sort a sample of m / log m
+labels (O(m) comparisons), filter the rest against the sample's basis by
+set maxima (expected O(m)), and sort the survivors, of which there are
+K log m in expectation. With K = O(log n) the total is O(n).
 
 So this adds a fourth tool and a sixth item to the checklist of section 14:
 
 6. **No easy neighbour.** The matroid must not be a quotient or a lift of
-   an easy matroid with rank gap k small enough that a general problem on
-   O(k) labels costs O(n). With sorting as the general method that means
-   k ≤ n / log n.
+   an easy matroid with small rank gap k. The one-step argument above
+   with sorting needs k ≤ n / log² n; a better general method raises the
+   threshold accordingly. (An earlier version of this item said n / log n,
+   which the argument given does not support.)
 
 The algorithm may search for such a neighbour at no comparison cost. Every
 matroid is a quotient of the free matroid with gap n − R, so the condition
