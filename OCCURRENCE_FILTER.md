@@ -1,5 +1,9 @@
 # Filter individual occurrences in an arbitrary matroid
 
+[Unsorted packet thresholds](PACKET_THRESHOLD.md) test all extreme
+rules against a sparse sample in expected linear comparisons and
+give nearby pointers under inverse logarithmic switch decay.
+
 [Releasing a small core](CORE_REPAIR.md) improves repeated-key
 count repair to O(n + k H log₂²(2H) (1 + log₂ b)) expected
 comparisons, where k is the total absolute count error,

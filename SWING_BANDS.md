@@ -1,5 +1,9 @@
 # Count the expensive insertions as a subsequence
 
+[Unsorted packet thresholds](PACKET_THRESHOLD.md) test all extreme
+rules against a sparse sample in expected linear comparisons and
+give nearby pointers under inverse logarithmic switch decay.
+
 Let P be any comparison transcript on an n-label matroid, n ≥ 1,
 and fix a strict true order extending P. Structural search is free.
 Write σ(W) for the maximum size of a [simultaneous switch](SWING.md)
