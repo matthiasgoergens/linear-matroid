@@ -1,5 +1,9 @@
 # Find a contraction whose possible winners have a majority
 
+[Extra contraction rank](SHIELD_MARGIN.md) measures exactly the
+majority margin for series pairs and the longest known chain for
+graphic pair requests.
+
 [Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
 comparisons for fixed accuracy. A reference basis whose improving
 exchanges have maximum matching size bounded away from full rank

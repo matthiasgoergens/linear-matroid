@@ -686,3 +686,4 @@ import LinearMatroid.LocalGuard
 import LinearMatroid.RowDelay
 import LinearMatroid.SpanDelay
 import LinearMatroid.SeriesShield
+import LinearMatroid.ShieldMargin

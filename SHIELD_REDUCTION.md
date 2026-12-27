@@ -1,5 +1,9 @@
 # Finding the cheapest common contraction can encode optimisation
 
+[Extra contraction rank](SHIELD_MARGIN.md) measures exactly the
+majority margin for series pairs and the longest known chain for
+graphic pair requests.
+
 Use the [common contraction problem](SPAN_DELAY.md) with C empty.
 We know a partial order P on unmarked U and marked X. Compare **only
 unmarked keys**. At the resulting transcript Q we want a set W with

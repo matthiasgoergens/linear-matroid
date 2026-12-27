@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Extra contraction rank](SHIELD_MARGIN.md) measures exactly the
+majority margin for series pairs and the longest known chain for
+graphic pair requests.
+
 [Adaptive contraction](ADAPTIVE_SHIELD.md) closes the common price gap
 with O(u log(2+h)) comparisons on the u unmarked keys for at most h
 marked wins. [Series pairs](SHIELD_REDUCTION.md) encode arbitrary basis
