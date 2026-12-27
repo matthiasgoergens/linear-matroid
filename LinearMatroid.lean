@@ -740,3 +740,4 @@ import LinearMatroid.BucketRetention
 import LinearMatroid.ThinnedSquare
 import LinearMatroid.SharedPadding
 import LinearMatroid.PilotSquare
+import LinearMatroid.FeedbackSquare

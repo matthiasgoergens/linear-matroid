@@ -1,5 +1,8 @@
 # Predict on one minor to choose another
 
+[Reusing the early coins](FEEDBACK_SQUARE.md) raises the threshold to
+157/1000 with a distributional sampling rule.
+
 A fresh predictor with at most **313n/2000** expected wrong membership
 bits on every order suffices for exact expected linear comparison
 optimisation on arbitrary matroids. This improves [thinned
