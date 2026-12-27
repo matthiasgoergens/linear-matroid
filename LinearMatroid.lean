@@ -709,3 +709,4 @@ import LinearMatroid.ForestLists
 import LinearMatroid.ForestRadius
 import LinearMatroid.PriorityRadius
 import LinearMatroid.Expiry
+import LinearMatroid.ChainTiers

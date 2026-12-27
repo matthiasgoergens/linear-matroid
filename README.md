@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sorted lists](CHAIN_TIERS.md) reduce the exact comparison rate from
+log* n times logarithmic factors to the same function of the number
+of lists. Even a hidden correct cover costs its description just once.
+
 [Closing at a deadline](EXPIRY.md) gives a deterministic linear-comparison
 split into ordinary minors sharing a slot per block, with at most εn
 prediction errors for fixed ε. It uses the hidden exchange graph.
