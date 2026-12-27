@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Only later centres can force a payment](SLIDING_SWEEP.md).
+Nested rank squares let us ignore some cheaper exchange partners
+without losing distinctness of the remaining charges.
+
 [Spending the singleton savings only once](SHARED_SWEEP.md).
 A common modified order allows overlapping groups of predictions
 to share one error allowance under a stronger partner test.

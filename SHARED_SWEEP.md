@@ -1,5 +1,8 @@
 # Spending the singleton savings only once
 
+The [sliding sweep](SLIDING_SWEEP.md) weakens the test below by
+using different nested ideals for different centres.
+
 Suppose we have 100 groups of rows, one per suspect. Every row in a
 group has that sole hit. We would like to keep 1,000 more rows whose
 suspects come from the same pool. Their lists might even be identical.

@@ -627,3 +627,4 @@ import LinearMatroid.MarkedWitness
 import LinearMatroid.SelfWitness
 import LinearMatroid.TwoSuspects
 import LinearMatroid.StarSweep
+import LinearMatroid.SlidingSweep
