@@ -36,6 +36,10 @@ a path joining b to x in the graph induced by
 The endpoints can occur on either shore. No weight bound in the
 opposite direction is required.
 
+[Keeping both cutoffs](WINDOW_GRAPH.md) simultaneously has a sharp
+worst-case cost of ½ n log₂ n edges up to lower-order terms, even
+for binary matroids. The algorithm here uses one cutoff at a time.
+
 Here is the proof. Use the [intermediate witness](PARALLEL_SCORES.md#the-test)
 S between the prefixes of b and x, so b and x are parallel nonloops
 after contracting S. Contract just B ∩ S first, and keep all remaining
