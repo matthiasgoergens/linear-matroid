@@ -104,4 +104,34 @@ theorem count (es : List Expert) (a : Rat) (t : Tree)
     (show 0 ≤ (es.length : Rat)+a by grind)
   grind
 
+section
+variable {ι : Type} [DecidableEq ι]
+
+/-- The history determines the next pooled stream. Work on the
+subsequence after skipping implied tests and unpredicted positions. -/
+def toggles (next : List Bool → ι) (p : List Bool) (state : ι → Bool) :
+    List Bool → List Bool
+  | [] => []
+  | b::bs =>
+    let i := next p
+    (state i != b) :: toggles next (b::p) (fun j => if j = i then b else state j) bs
+
+def decode (next : List Bool → ι) (p : List Bool) (state : ι → Bool) :
+    List Bool → List Bool
+  | [] => []
+  | m::ms =>
+    let i := next p
+    let b := state i != m
+    b :: decode next (b::p) (fun j => if j = i then b else state j) ms
+
+theorem recover (next : List Bool → ι) (p : List Bool) (state : ι → Bool)
+    (bs : List Bool) : decode next p state (toggles next p state bs) = bs := by
+  induction bs generalizing p state with
+  | nil => rfl
+  | cons b bs ih =>
+    have eq : (state (next p) != (state (next p) != b)) = b := by
+      cases state (next p) <;> cases b <;> rfl
+    simp only [toggles, decode, eq, ih]
+
+end
 end LinearMatroid.FractionalReplay
