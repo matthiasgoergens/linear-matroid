@@ -2,10 +2,10 @@
 
 Fix a comparison transcript P on n labels of an arbitrary matroid.
 Minimise in a strict order extending P. All structural work is free.
-Let H = 1 + log* n, L = ceil(H log₂²(2H)), D = L ceil(log₂(2L)).
+Let H = 1 + log* n, L = ceil(H log₂²(2H)).
 
 **Unsorted sample theorem.** Sample the labels independently with
-probability p = 1/d, for an integer d ≥ D⁸. In expected O(n)
+probability p = 1/d, for an integer d ≥ L. In expected O(n)
 comparisons, for **every** outsider x decide exactly whether some
 [extreme rule](SWING_INSERT.md#two-tests-against-a-sorted-list)
 naming x using only sampled partners succeeds. On success give the
@@ -22,16 +22,15 @@ within a true interval of at most t ground labels. For all but
 members of G in expectation, we either settle membership or give at
 most two anchors, one within t positions of the label in the actual
 order. Here σ is the [maximum simultaneous switch](SWING.md) inside W
-in the original instance. For sampled members we can just point to
-themselves. We do not know which pointer is close. Every reported
+in the original instance. The pn term counts sampled members as exceptions.
+We do not know which pointer is close. Every reported
 pointer has its direction certified.
 
 In particular with G the whole input and Σ σ(W) ≤ A n/log₂ t,
-take d ≥ max(D⁸, 6/ε) and log₂ t ≥ 2Ad/ε. Then at most εn labels
+take d ≥ max(L, 6/ε) and log₂ t ≥ 2Ad/ε. Then at most εn labels
 in expectation lack the guarantee. For fixed A and ε we may take
-t = 2^O(D⁸), rounding to suitable dyadic sizes. If t exceeds n use
-one block and the trivial distance bound for every existing pointer,
-or just sort for the finitely many small sizes. This reaches the
+t = 2^O(L), rounding to suitable dyadic sizes. If t exceeds n,
+sort directly for the finitely many small sizes. This reaches the
 inverse logarithm for **localisation**. The [exact sorted-chain
 reduction](SWING_BANDS.md) has a stronger hypothesis and a stronger
 conclusion. Turning these unsorted pointers into cheap exact solves
@@ -44,12 +43,18 @@ Give key y one occurrence of each element of ↓y, with y last.
 Occurrences of the same ground element are parallel copies.
 For the sample S find the optimal occurrence basis F on sampled
 keys alone. A greedy scan of any prefix of complete sampled packets
-spans their entire union. The rank is at most n, regardless of how
-many copies we made. By the [rank solver](KEY_SEAL.md#3-replace-volume-by-rank),
-equation (4) with s = D and the final constant R, this costs
-O(D⁸ |S| + n/D) expected comparisons. Its expectation is O(n).
-For large d one could also use the [joint forest](JOINT_FOREST.md)
-or sort.
+spans their entire union. To keep the comparison cost linear, discard
+all copies of each
+ground label except the one in its cheapest sampled packet, using a
+single [set minima batch](THEORY.md#verification-and-sampling).
+Discarded copies are always skipped and no complete prefix loses
+span. There are now at most n occurrences. Split each packet into
+consecutive groups of at most L, retaining the public order for ties.
+There are at most |S| + n/L groups. Use the [bounded multiplicity
+solver](BLOCK_PILOT.md#4-exact-solution-with-polynomially-many-copies-in-h)
+with ambient size 2n. Its expected cost conditional on the sample
+is O(L |S| + n), linear in expectation. For filtering, keep the
+original packet tags on F and use the **full** packet of each outsider.
 
 Insert just the packet of outsider x. Its last occurrence loses iff
 
@@ -133,8 +138,10 @@ for each. It gives the exact bits by the same monotonicity argument.
 With u = m + number of overflow rows the conditional cost is
 O(u log₂(2+K/u)). Joint concavity and E u ≤ 2n/d give expected
 O((n/d) log₂(2+d²)) comparisons. This proves the theorem, including
-the bound on missing identities after both orientations. Increasing
-b by a polynomial in d reduces that last allowance accordingly.
+the bound on missing identities after both orientations. One may even
+take b = 2^d d² instead. The list bill becomes O((n/d)(d+log₂(2d)))
+and the expected identity exceptions over both orientations drop
+to at most 2n/(d 2^d).
 
 ## Why at least one pointer is close
 
@@ -155,3 +162,10 @@ monotonicity of the bit, preservation across a zero jump, existence
 of a threshold, the one-comparison test and the overflow count.
 The random sampling, comparison bounds, application to downsets and
 proximity theorem are mathematical proofs.
+
+
+[Finite checks](check_packet_threshold.py) enumerate all legal orders
+to derive the thresholds independently on 40 binary instances and
+their reversed duals. They try all samples, four caps, and every
+equal-value fallback subset on overflow. They simulate the jump and
+basis answers directly, without testing the complexity of those solvers.
