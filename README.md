@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Adaptive contraction](ADAPTIVE_SHIELD.md) closes the common price gap
+with O(u log(2+h)) comparisons on the u unmarked keys for at most h
+marked wins. [Series pairs](SHIELD_REDUCTION.md) encode arbitrary basis
+optimisation in this task even when all unmarked labels always win.
+
 [How much can a prefix count move?](RELEASE_RANGE.md)
 Two releases attain the entire range. A hierarchy with widely spaced
 levels gives linear expected comparisons under any fixed power tail

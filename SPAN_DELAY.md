@@ -1,5 +1,10 @@
 # How much rank does it cost to suppress external winners?
 
+[Adaptive contraction](ADAPTIVE_SHIELD.md) closes the common price gap
+with O(u log(2+h)) comparisons on the u unmarked keys for at most h
+marked wins. [Series pairs](SHIELD_REDUCTION.md) encode arbitrary basis
+optimisation in this task even when all unmarked labels always win.
+
 [Row delay](ROW_DELAY.md) can use arbitrary temporary contractions.
 They can be dependent, can come from outside the block, and can
 change completely at every checkpoint. The price is **added rank**.
