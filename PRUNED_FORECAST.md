@@ -126,10 +126,10 @@ coarsen the depth information, charging their deficits at each
 extra level. The same proof works with a known padded shape, using
 a deterministic step on unary paths. For example round depths up
 to the next multiple of b given the original binary tree, costing
-at most (b−1)n extra deficit. Whether one can remove the depth
-information **and** avoid repeated deficit charges remains open.
-Even (1) without its depth term would still need a structural
-argument producing affordable trees with useful leaves.
+at most (b−1)n extra deficit. [Alternating end peels](ALTERNATING_PEEL.md)
+show that removing the depth term from (1) is impossible in general,
+even for finding any consecutive clone-pure blocks on a connected
+laminar matroid with a fixed optimum.
 
 ## Checks
 
