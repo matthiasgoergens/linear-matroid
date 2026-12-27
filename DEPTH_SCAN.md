@@ -1,5 +1,8 @@
 # All prefix bases at bounded layout deficit
 
+[Covering losers](LOSER_COVER.md) finds a suitable layout without
+weights when nearly every label belongs to a reciprocal pair.
+
 [Reordering before the scan](GAP_MERGE.md) gives linear comparisons
 for final optimisation even with n^(1−ε) exceptions to a fixed bound.
 

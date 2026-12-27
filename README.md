@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Covering losers](LOSER_COVER.md) gives exact expected linear
+comparisons when all but a bounded number of labels belong to
+reciprocal pairs. The algorithm need not know those pairs.
+
 [Reciprocal prices](RECIPROCAL_PRICES.md) group losers using two
 multiplicity vectors. Cheap prices on a hidden constant fraction
 suffice for exact optimisation if the condition persists on minors.

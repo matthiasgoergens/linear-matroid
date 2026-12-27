@@ -1,5 +1,8 @@
 # One price per reciprocal pair
 
+[Covering losers](LOSER_COVER.md) handles the opposite extreme
+where nearly every label belongs to a reciprocal pair.
+
 [Reciprocal width](RECIPROCAL_WIDTH.md) showed that every exchange
 interval contains a reciprocal interval. To use this for **hidden**
 prices we need to know which interval to use, without sending the
