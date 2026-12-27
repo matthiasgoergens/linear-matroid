@@ -255,3 +255,8 @@ The copies could also be discarded directly on this example.
 [Graph checks](check_delay_star.py) inspect both projections over
 every release and anchor of a one-cell summand and sampled releases
 and anchors of nine-cell summands.
+
+[Arbitrary temporary contractions](SPAN_DELAY.md) replace delayed
+rows by a rank cost, allow new choices at each checkpoint, and
+give a strict improvement of the support graph test on a fixed
+projection.
