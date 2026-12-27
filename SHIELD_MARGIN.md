@@ -1,5 +1,8 @@
 # What does extra contraction rank buy?
 
+[Sparse pair requests](REQUEST_SLACK.md) give matching comparison
+bounds at every slack, including the transition to zero queries.
+
 The [series pairs and graphic requests](SHIELD_REDUCTION.md) give two
 different answers. All comparisons below are on unmarked keys. As in
 [adaptive shielding](ADAPTIVE_SHIELD.md), one contraction must suppress
