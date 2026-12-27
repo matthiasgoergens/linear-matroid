@@ -1,5 +1,14 @@
 # Pay for missed winners with disjoint possible exchanges
 
+[One matching covers every mistaken label](EXCHANGE_SATURATION.md)
+using reversed possible exchanges. Two maxima per outsider bound the
+mistakes on a specified subset of the predicted basis.
+
+[Three chains](EXCHANGE_GRID.md) show why common winners matter.
+With d missed winners only about 2√d disjoint possible exchanges
+may join the two sets of disagreements. This is sharp for the
+three-chain construction.
+
 A comparison transcript P leaves a [graph](SWAP_COMPONENTS.md) of
 possible exchanges. We can leave some of these comparisons unresolved
 and bound the resulting error. This works for **every matroid**.

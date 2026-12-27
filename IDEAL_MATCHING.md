@@ -1,5 +1,10 @@
 # A perfect pairing that avoids known comparisons
 
+[Three chains](EXCHANGE_GRID.md) show why common winners matter.
+With d missed winners only about 2√d disjoint possible exchanges
+may join the two sets of disagreements. This is sharp for the
+three-chain construction.
+
 Take a partial order P of known comparisons, cheaper first. Its ideals
 are the sets that could be prefixes. Write B,C for greedy answers on
 two extensions of P, and D = B △ C. Define

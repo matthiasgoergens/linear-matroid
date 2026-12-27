@@ -646,3 +646,9 @@ import LinearMatroid.StoppedPrices
 import LinearMatroid.UniversalPairs
 import LinearMatroid.IdealMatching
 import LinearMatroid.ExchangeCover
+import LinearMatroid.ExchangeGrid
+import LinearMatroid.ExchangeSaturation
+import LinearMatroid.WitnessCut
+import LinearMatroid.WitnessWindow
+import LinearMatroid.MarkedWitness
+import LinearMatroid.SelfWitness

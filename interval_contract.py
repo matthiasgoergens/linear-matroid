@@ -75,3 +75,56 @@ def contract(n, jobs, slots):
                 assert index[left] < index[stop+1]
                 result.append((index[left], index[stop+1]-1))
     return kept, result
+
+
+def contract_common_end(n, jobs, slots):
+    """Linear work if every window meeting slots contains their maximum.
+
+    Return None when the hypothesis fails. Windows have inclusive ends.
+    """
+    from slot_cross import assign
+
+    removed = [False]*n
+    last = -1
+    for i in slots:
+        removed[i] = True
+        last = max(last, i)
+    kept, index = [], [0]
+    for i in range(n):
+        if not removed[i]:
+            kept.append(i)
+        index.append(len(kept))
+    starts = [[] for _ in range(n)]
+    result = []
+    for l, r in jobs:
+        if index[r+1]-index[l] == r+1-l:
+            result.append((index[l], index[r+1]-1))
+        elif r < last:
+            return None
+        else:
+            starts[l].append(r)
+
+    # Record future extraction numbers, determined without the priorities.
+    ends = [[] for _ in range(n)]
+    first, extract = [], []
+    free = 0
+    for l in reversed(range(n)):
+        free += removed[l]
+        for r in starts[l]:
+            ends[r].append(len(first))
+            first.append(len(extract))
+            if free:
+                free -= 1
+            else:
+                extract.append(l)
+
+    # Allocate the first unused extraction after each insertion, in
+    # descending deadline order. Dummy tail slots absorb unextracted keys.
+    m = len(first)
+    order = [j for bucket in reversed(ends) for j in bucket]
+    times = assign(m, [(a, m) for a in first], order, [True]*m)
+    for r, bucket in enumerate(ends):
+        for j in bucket:
+            if times[j] < len(extract):
+                result.append((index[extract[times[j]]], index[r+1]-1))
+    return kept, result

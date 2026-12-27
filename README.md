@@ -5,6 +5,31 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One outsider cannot be the sole suspect twice](SELF_WITNESS.md).
+Two minimum searches identify whole groups with at most one mistake.
+A directed cycle is necessary for the general matching to fail.
+
+[Keeping the witnesses together](MARKED_WITNESS.md) uses a shared
+random sample and short lists. The first witness must be compatible
+with the second, and each outsider pays at most once.
+
+[Restricting the rank square](WITNESS_WINDOW.md) shrinks both
+witness lists at the same comparison cost. One late column can
+separate a zero score guarantee from a linear one.
+
+[Choosing which predictions to keep](WITNESS_CUT.md) combines two
+witness tests with a bipartite cover. On a binary family the joint
+bound saves a linear number of rows where either test alone saves none.
+
+[One matching covers every mistaken label](EXCHANGE_SATURATION.md)
+using reversed possible exchanges. Two maxima per outsider bound the
+mistakes on a specified subset of the predicted basis.
+
+[Three chains](EXCHANGE_GRID.md) show why common winners matter.
+With d missed winners only about 2√d disjoint possible exchanges
+may join the two sets of disagreements. This is sharp for the
+three-chain construction.
+
 [Disjoint possible exchanges](EXCHANGE_COVER.md) pay for each missed
 winner. This lets a rank-slack prediction leave some pairs unresolved,
 even when those pairs form a dense graph.
