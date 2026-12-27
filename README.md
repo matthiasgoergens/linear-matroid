@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Estimating win counts](COLOUR_COUNTS.md) makes three-row certificates
+affordable without identifying their exact union. A positive density
+of such certificates or other cheap decisions would suffice for linear
+expected comparisons.
+
 [Arrival scores](ARRIVAL_SCORES.md) give exact splits from a spanning
 forest of any reference basis. One marked label suffices to encode
 general optimisation if the least safe scores are required.

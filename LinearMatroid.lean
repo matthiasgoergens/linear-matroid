@@ -732,3 +732,4 @@ import LinearMatroid.TargetGame
 import LinearMatroid.ProjectionHoles
 import LinearMatroid.TripleTable
 import LinearMatroid.LightQuery
+import LinearMatroid.ColourCounts
