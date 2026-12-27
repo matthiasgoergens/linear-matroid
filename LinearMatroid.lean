@@ -721,3 +721,4 @@ import LinearMatroid.TrimPacket
 import LinearMatroid.LayerDemand
 import LinearMatroid.EssentialIdeals
 import LinearMatroid.SummandDistance
+import LinearMatroid.ParallelSplit
