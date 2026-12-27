@@ -1,5 +1,8 @@
 # The depth term is necessary for ordered partitions
 
+[Allowing deletions](ERASED_PEEL.md) still costs sorting on a new
+family unless nearly a quarter of the labels can be dropped.
+
 We cannot delete the depth term from [pruned forecasts](PRUNED_FORECAST.md).
 Even on a connected laminar matroid there are inputs with all of the
 following properties at once.
