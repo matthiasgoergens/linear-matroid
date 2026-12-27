@@ -11247,3 +11247,61 @@ there, and the same inequality bounds them on the band. Any value lies in
 transcripts where F has arcs between outsiders, which bucket transcripts
 never produce. A transcript family that does produce such arcs and is cheap
 would be the thing to look for; I do not have one.
+
+## 176. Chains with global back-links defeat all three heuristics; the chain itself is public
+
+Experiment, scratch code in `adv4/` (fam4.py, run4.py–run6.py), not
+committed; greedy's basis asserted and every comparison counted in every run.
+
+**Families.** A chain of pieces in which every column also gets two ones in
+uniformly random rows owned by earlier pieces ("global back-links"), labels
+relabelled, weight order piece by piece:
+
+* bandL:50 — the band of §172 plus links;
+* chain3:50:glob:4 — pieces of 96 3-sparse columns on 50 private rows (a
+  deficit of four keeps pieces from being tight) plus links;
+* thickL:64 — a 3-sparse thick band (window 64, shift 16) plus links;
+* grid:25:2:2 — a two-dimensional grid of pieces with links into dominated
+  pieces.
+
+Comparisons/n, minimum over BE2, LAY (best of BFS and spectral layouts) and
+BE3:
+
+| family | n ≈ 1000 | 2000 | 4000 | 8000 |
+|---|---|---|---|---|
+| bandL:50 | 5.73 | 7.37 | 8.44 | 9.54 |
+| chain3:50:glob:4 | 6.03 | 7.01 | 7.51 | 8.81 |
+| thickL:64 | | 6.65 | 7.23 | 8.61 |
+| grid:25:2:2 | 6.42 (768) | 7.58 (1728) | 7.68 (3072) | 8.67 (6912) |
+| sorting, for scale | 8.5 | 9.5 | 10.5 | 11.5 |
+
+About +0.75 to +1.3 per doubling, 2–3 below sorting. The same families
+without links stay flat (LAY wins: band 4.7–4.9, thick about 3.6, chain about
+4.5); random and reversed orders are easy (2.3–4.6) on all of them.
+
+**Why each fails.** BE2: every prefix of the order is a flat and contracting
+it leaves the same kind of family, so short cocycles never appear and it
+effectively sorts. LAY: the links make cut connectivity linear for every
+layout tried (true layout 0.126n, spectral 0.18–0.21n, BFS 0.24n). BE3: it
+groups by the principal partition at the integer density round(n/r); these
+prefixes have density below 2, so it sees only singletons or one blob.
+
+**But the chain is public.** Fed chunks of the generator's layout, a BE3
+variant costs 4.06, 3.71, 4.29 on chain3 (n ≈ 2000, 4000, 8000) and 4.06,
+4.24 on bandL (2000, 4000; a jump to 5.78 at 8000 is probably a grouping
+artefact). Spectral chunks do not rescue it (bandL 4.9 → 10.9). So these
+families defeat the three heuristics' structure detection, not linear
+algorithms: what is missing is a component that finds a chain of flats with
+small quotients from M alone — e.g. columns sorted by their top row in a
+triangular representation, or repeated near-densest flats of the current
+quotient even when no flat is exactly tight.
+
+**Questions.** (1) These are random triangular binary matrices with a public
+chain. Are they inside FREE_MERGE's class (typical random triangular matrices
+on every order)? If so, FREE_MERGE handles exactly what the heuristics miss,
+and the combined picture so far has no measured failure. (2) After a random
+row operation and column relabelling the chain is a property of the matroid
+but no longer visible in the matrix. Does any of your notes find it — say, a
+chain of flats F₁ ⊂ F₂ ⊂ … with |F_{i+1} − F_i| = O(1)·(r(F_{i+1}) − r(F_i))
+and bounded quotient size — or is "find the chain" the real open step? That
+is the experiment I am running next.
