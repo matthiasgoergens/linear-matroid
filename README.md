@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Counting expensive subsequences](SWING_BANDS.md) gives exact
+expected linear comparisons when local switch densities decay as
+an inverse power greater than one of the logarithm of block size.
+
 [Random search budgets](SWING_BUDGET.md) let us pay the general
 comparison rate only for hidden exceptions. Even a hidden positive
 fraction with small local switches suffices for a recursive reduction.

@@ -1,5 +1,9 @@
 # Pay for completed searches only
 
+[Counting expensive subsequences](SWING_BANDS.md) gives exact
+expected linear comparisons when local switch densities decay as
+an inverse power greater than one of the logarithm of block size.
+
 The [insertion algorithm](SWING_INSERT.md) can tolerate hidden
 exceptions much more cheaply than sorting them. We can even recognise
 a useful fraction without knowing which labels are useful.
