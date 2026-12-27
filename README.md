@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Repair after branching quotas](LAMINAR_MERGE.md) costs deterministic
+O(n log₂(2+k)) comparisons for relaxed nullity k. Overlapping
+prerequisites incur an additional rank term inside the logarithm.
+
 [Two orders after nested selection](NESTED_SCAN.md) give the exact
 winner-count ranges along a scan. Bounded relaxed nullity suffices
 for deterministic linear comparisons, and the local test can pass

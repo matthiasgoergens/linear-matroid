@@ -119,6 +119,7 @@ import LinearMatroid.WitnessRuns
 import LinearMatroid.TransversalNomination
 import LinearMatroid.ReleaseOverlap
 import LinearMatroid.LaminarScreen
+import LinearMatroid.LaminarMerge
 import LinearMatroid.CyclicSplit
 import LinearMatroid.SplitCharge
 import LinearMatroid.AnchorChain
