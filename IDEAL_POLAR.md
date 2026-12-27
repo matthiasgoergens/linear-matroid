@@ -1,5 +1,9 @@
 # How much do two possible prefixes tell us?
 
+[Switching an antichain](SWING.md) gives linear-cost prediction at
+bounded defect with a linear transcript, without a layout. Defect
+one admits exact expected linear comparisons on any transcript.
+
 [Pricing comparisons by area](AREA_GAIN.md) gives the precise posterior
 objective when only the sum over prefixes matters.
 

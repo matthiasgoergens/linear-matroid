@@ -600,3 +600,4 @@ import LinearMatroid.PortClosure
 import LinearMatroid.PortSorting
 import LinearMatroid.PortFit
 import LinearMatroid.IdealLift
+import LinearMatroid.Swing
