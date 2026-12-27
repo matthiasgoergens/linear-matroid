@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Distinguish counts without fitting their values](COUNT_COVER.md).
+A nested test characterises exactly what one auxiliary greedy answer
+determines. The heavy-key family has a linear-size helper.
+
 [One heavy key forces quadratic signed cost](HEAVY_KEY.md).
 Even a constant-error fit with capped coefficients can be expensive
 on a fixed grouping. Selection solves the examples in linear comparisons.
