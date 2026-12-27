@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Distance travelled in a public layout](LAYOUT_SLACK.md).
+Bounded average rank deficit across the gaps gives expected
+O(n (1 + J(n))) comparisons, where J iterates log-star itself.
+The layout can predict every membership bit incorrectly.
+
 [Sharing prices across contractions](ATOM_SLICES.md).
 Many disjoint slices of a surrogate can share a single sampling
 and error budget, even when cuts split visible blocks.
