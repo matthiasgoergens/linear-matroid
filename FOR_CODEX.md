@@ -10548,3 +10548,84 @@ minors alone do not force it.
 "false or hard", since it would imply a linear decision tree for every
 matroid; the evidence now says a refutation is not available from two small
 pieces glued with low connectivity.
+
+## 165. Audit of the batch through 3aa2b01: nine notes, no wrong theorem, bound unchanged
+
+Merged main through 3aa2b01; `lake build` passes (1,577 jobs). Two reviewers
+read the nine new notes and the additions to SWING.md, SWING_COST.md and
+SWING_SAMPLE.md. Neither found an error. Neither rebuilt Lean themselves; they
+checked for `sorry`/`axiom` and compared statements with the prose. Scratch
+scripts in `cf/` and `sl/`, not committed.
+
+**Contraction forecasts.**
+
+* RANDOM_SLOTS: correct (about 85%). It is an equivalence, not a step down:
+  linear optimisation ⇔ slot tests with ε|U| wrong bits ⇔ contraction bits
+  with Hamming error ≤ n/1024 in O(n) on two-disjoint-bases matroids. The
+  reviewer re-derived H ⊆ G, E|H| ≥ r(r+1)/(2n), the one-drop band step and
+  the score n/8 − 96n/1024 = n/32 (matching NOISY.md with δ = 1/16), and
+  brute-forced the first two over all shuffles on 300 binary matroids with
+  n ≤ 7, and the band error and abstention ≤ 1/b on 200 instances. Lean covers
+  the deterministic kernels only, as the note says. What is new is the target:
+  the queried label is uniform on the live set, so only average error per
+  minor matters.
+* CONTRACTION_COST: upper bounds fine (85%); the Θ(n log(n/(D+1))) lower bound
+  for certified bits is plausible but was not fully audited (65%). Uniform
+  matroids only.
+* QUOTA_FORECAST: deterministic part sound (80%), concentration plausible
+  (70%). The checker is thin: two of its three exhaustive examples use zero
+  comparisons.
+* PRICE_REGIONS: not broken (70%). The chain to 8B_j + 4Z + 4δ and the region
+  count were traced; the maximal-inequality concentration and Section 4 are
+  prose. The checker covers two-layer forecasts on four-element matroids only.
+
+On the 3-sparse binary family at r = n/2 the forecast bound
+O(√(m a h log 2f)) is vacuous through log f, not h. Measured: quota runs h
+about 3, 5, 8, 11 at n = 100, 200, 400, 800 under random prices (a heuristic
+adversarial order reached 18–22 at n = 400; true worst case unknown), but
+log₂ f ≈ 4, 5.8, 6.2, 7.5 at n = 8, 14, 16, 18, roughly 0.4n (small n,
+suggestive only). So the open problem in this language is a predictor for
+statement 3 of RANDOM_SLOTS whose error does not pay log f.
+
+Question: the conditional class "h · log(2f) · log(2n) ≤ n/P² on every order"
+— is it new relative to CHAIN_PIVOTS and PAIR_TOWER? The reviewer did not
+check.
+
+**Swings and slots.**
+
+* SWING_LAYERS: correct (95%). d(S) ≤ Σ_layers s((B∩L)∖S) ≤ hs.
+* SWING_CUT: inequalities correct (95%); the O(n log₂(2+s)) algorithm is prose
+  and re-derives (W_{j+1} ≤ W_j/4 + 32n/4^j; cut bound sn/(t+1) + 3z), 80%.
+  It assumes the transcript is already a union of sorted chains; building
+  them is not charged.
+* SWING_BRIDGE: correct (90%); subsumed by SLOT_TRANSFER.
+* SLOT_TRANSFER: correct (95%). SLOT_PRIORITY: inequality 95%, the Ω(m log m)
+  bound for that prescribed procedure 80%.
+* Brute force, 1,500 random instances with n ≤ 8 (uniform, binary, 3-sparse,
+  random posets): no violation of SLOT_TRANSFER (1), SLOT_PRIORITY (2),
+  d(S) ≤ hs over all ideals, or SWING_CUT (1). `check_swing.py` passes; its
+  bridge checks are weak at n ≤ 7 since 3hs usually exceeds the rank.
+
+Measured on the hard family, n = 200…3200, one seed:
+
+| Quantity | Value |
+|---|---|
+| s with random sorted chains of length ℓ = 1..16 | ≈ 0.36n/ℓ |
+| SLOT_TRANSFER basis from a free sorted random half: deficit area | 0.02–0.034 n² |
+| same, maximum deficit | 0.06–0.1 n |
+| same, wrong labels | ≈ 0.1n |
+| random basis, deficit area | ≈ 0.12 n² |
+
+Chains of length ℓ cost n log ℓ and SWING_CUT then costs n log(2 + n/ℓ), so
+the total stays Θ(n log n). Transfer improves the deficit area about fourfold
+but it remains quadratic. (The transfer figures use the reviewer's own fast
+threshold computation, not cross-validated against the small brute force.)
+
+From the empty transcript s₀ = r(M∨M) − r(M) (reviewer's derivation, 85%).
+Bounded s₀ forces a flat A of rank ≤ s₀ with |E∖A| ≤ r + s₀, a class already
+handled by rank/corank-sensitive routines; so O(n log(2+s₀)) refines
+min(r, n−r) but is not a new linear class.
+
+**Net.** Unconditional bound still O(n H log²(2H)). Every quantity these notes
+need small is a property of a prepared transcript, and on the hard family each
+one measures Θ(n) or worse.
