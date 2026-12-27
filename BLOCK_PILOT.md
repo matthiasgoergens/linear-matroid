@@ -1,5 +1,9 @@
 # Keep local competition together while sampling shared constraints
 
+[Sampling demand on hidden lists](LAYER_DEMAND.md) allows asymmetric
+eligibility among winners inside tight layers. It applies to
+overlapping quota sets even when the lists are unknown.
+
 [Sampling hidden terms](ATOM_PILOT.md) lets different constraints
 balance at a common hidden coordinate, giving a charge based on
 the sum of squared contributions there.

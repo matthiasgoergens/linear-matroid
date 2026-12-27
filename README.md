@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sampling demand on hidden lists](LAYER_DEMAND.md) allows asymmetric
+eligibility among winners inside tight layers. It applies to
+overlapping quota sets even when the lists are unknown.
+
 [Trimming sampled packets](TRIM_PACKET.md) removes the block size
 bound when few comparisons are known within each hidden block.
 The false predictions are charged to a single contraction per side.

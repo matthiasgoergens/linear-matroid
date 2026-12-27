@@ -1,5 +1,9 @@
 # One cutoff per set, without paying for their order
 
+[Sampling demand on hidden lists](LAYER_DEMAND.md) allows asymmetric
+eligibility among winners inside tight layers. It applies to
+overlapping quota sets even when the lists are unknown.
+
 [Making groups interchangeable](GROUP_PRICES.md) has an exact error
 formula and costs at most two wrong bits per hidden price exception.
 
