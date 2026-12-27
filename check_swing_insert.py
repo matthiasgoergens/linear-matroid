@@ -54,8 +54,30 @@ def check(columns, edges):
             if first[t][x] or last[t][x]:
                 rules[x].append(t)
 
+    # Enumerate orders on each support, allowing a last arrival only
+    # when no rule on the prefix names it. Compute sigma separately.
+    sigma = [0] * len(members)
+    for v, xs in enumerate(members):
+        if not xs:
+            continue
+        if not any(first[v][x] or last[v][x] for x in xs):
+            sigma[v] = len(xs)
+        else:
+            sigma[v] = max(sigma[v ^ (1 << x)] for x in xs)
+        valid = 0
+        for order in permutations(xs):
+            prefix = 0
+            for x in order:
+                prefix |= 1 << x
+                if any(not t & ~prefix for t in rules[x]):
+                    break
+            else:
+                valid += 1
+        assert valid <= sigma[v]**len(xs)
+
     table = {}
     costs = {}
+    far = 0
     for v, xs in enumerate(members):
         mass = 0
         for x in xs:
@@ -78,6 +100,14 @@ def check(columns, edges):
                 f = min(abs(p-i) for i in fingers)
                 assert f <= d
                 c = costs[a, x] = f.bit_length()
+                # A far arrival cannot be named using earlier anchors
+                # in any true interval of length at most 2**k.
+                k = 1
+                while k < c:
+                    far += 1
+                    assert all(members[t][-1]-members[t][0]+1 > 2**k
+                               for t in active)
+                    k *= 2
                 # Exhaust the capped random radius law. Test endpoints
                 # using only comparisons between x and actual anchors.
                 cap = n.bit_length()
@@ -92,10 +122,10 @@ def check(columns, edges):
                                     (hi == len(anchors) or x < anchors[hi]))
                         success = any(inside(i) for i in fingers)
                         assert success == (c <= k)
-                        mass = survival if k == cap else survival/(price+k+1)
+                        probability = survival if k == cap else survival/(price+k+1)
                         if success:
-                            admitted += mass
-                        survival -= mass
+                            admitted += probability
+                        survival -= probability
                     assert admitted*c == (1-admitted)*price
             else:
                 assert decision == (optimum >> x & 1)
@@ -135,6 +165,11 @@ def check(columns, edges):
         assert win | greedy(members[a], win) == optimum
         moment += 2**score
     assert moment <= factorial(n)*(10*s)**n
+
+    @lru_cache(None)
+    def potential(a, todo):
+        return sum(max(0, len(t)-B) for t in gaps(a, todo))
+
     @lru_cache(None)
     def explore(a, todo, win, omitted):
         # Reach every state of the budgeted variant. A positive score
@@ -154,27 +189,33 @@ def check(columns, edges):
             rest = todo ^ bit
             decision, _ = table[a, x]
             if decision is None:
+                group = next(t for t in gaps(a, todo) if x in t)
+                drop = B if len(group) >= 4*B and x in group[B:-B] else 0
+                assert potential(a | bit, rest) + drop <= potential(a, todo)
                 paths += explore(a | bit, rest, win, omitted)
                 if costs[a, x]:
+                    assert potential(a, rest) <= potential(a, todo)
                     paths += explore(a, rest, win, omitted | bit)
             else:
                 paths += explore(a, rest, win | (bit if decision else 0), omitted)
         return paths
 
-    return factorial(n), central, explore(0, full, 0, 0)
+    return factorial(n), central, far, explore(0, full, 0, 0)
 
 
 if __name__ == '__main__':
     rng = Random(20261228)
-    total = drops = paths = 0
+    total = drops = paths = bands = 0
     for n in range(4, 8):
         for density in (0, .15, .4):
             edges = [(a, b) for b in range(n) for a in range(b)
                      if rng.random() < density]
-            count, hits, branches = check([rng.randrange(1, 16) for _ in range(n)], edges)
+            count, hits, far, branches = check([rng.randrange(1, 16) for _ in range(n)], edges)
             total += count
+            bands += far
             drops += hits
             paths += branches
-    assert drops and paths > total
+    assert bands and drops and paths > total
+    print(bands, "far arrival states checked")
     print(paths, 'budgeted arrival and admission paths checked')
     print(total, 'arrival orders checked,', drops, 'central splits')
