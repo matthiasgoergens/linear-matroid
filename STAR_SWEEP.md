@@ -39,8 +39,8 @@ no increase to the singleton error allowance. Empty sets are fine.
 One can choose the best disjoint family by uncharged computation.
 All three rounds together use expected O(n) weight comparisons.
 This is a local gain. It gives no constant fraction guarantee for
-arbitrary inputs. In particular overlapping centres may try to
-spend the same saving.
+arbitrary inputs. Overlapping centres may try to spend the same saving. The
+[shared sweep](SHARED_SWEEP.md) handles them under a stronger test.
 
 ## Why sweep the true order?
 
@@ -90,5 +90,4 @@ Both are impossible. This completes the induction.
 
 [Lean](LinearMatroid/StarSweep.lean) proves the fresh-hit theorem
 as `TwoSuspects.starSweep`. The comparison algorithm is a written
-corollary. Removing the ordering assumptions or treating several
-overlapping centres remains open here.
+corollary. Removing the ordering assumptions remains open here.

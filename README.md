@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Spending the singleton savings only once](SHARED_SWEEP.md).
+A common modified order allows overlapping groups of predictions
+to share one error allowance under a stronger partner test.
+
 [A further error needs a fresh suspect](STAR_SWEEP.md).
 A cutoff argument handles arbitrarily many singleton errors under
 an ordering condition. Three batched searches suffice for the public test.
