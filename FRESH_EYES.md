@@ -877,3 +877,58 @@ extensions, such that a label has many possible partners across the
 family and finding the true one is what costs. I do not have one;
 the grid has one pair, and local variations of it have partners
 that can all be tried.
+
+## 15. Rounds of short circuits priced by set maxima
+
+An accounting point I had wrong in §7 and in item 4 of §14: finding
+the heaviest label of each of n circuits costs O(n) expected
+comparisons by randomised set maxima *whatever the circuit sizes*.
+So a Borůvka-like round does not need short circuits or bounded
+overlap for its cost; it needs the extremes to be many distinct
+labels. `explore_circuit_rounds.py` takes for every remaining label
+the shortest circuit and cocircuit through it among the fundamental
+ones of 8 random bases, deletes every circuit maximum, contracts
+every cocircuit minimum, and charges each round its number of
+remaining labels. Charge per label, with the pivot quicksort of §14
+for comparison (one seed each):
+
+| family | circuit rounds, n = 128 | 512 | pivots, n = 128 | 512 |
+|---|---|---|---|---|
+| dyadic chain | 1.3 | 1.6 | 6.3 | 8.9 |
+| random-prefix chain | 1.4 | 2.0 | 5.9 | 8.3 |
+| graph, tightened | 1.3 | 1.5 | 2.7 | 3.5 |
+| weight 3 band 32, tightened | 1.9 | 2.1 | 3.3 | 3.0 |
+| weight 3, tightened | 2.2 | 4.4 | 4.4 | 3.7 |
+| RM, hyperplane tree | 2.5 | 6.8 | 5.3 | 8.5 |
+| random binary, tightened | 3.8 | 13.0 | 4.7 | 3.1 |
+| random binary, random order | 4.3 | 13.6 | 5.1 | 4.2 |
+| RM, random order | 3.0 | 12.6 | 3.0 | 2.6 |
+
+The two tools are complementary. Circuit rounds are nearly flat on
+the interleaved families with local structure, where pivots pay a
+logarithm, and they grow fast on dense matroids with random orders,
+where pivots are flat. The Reed–Muller hyperplane tree grows under
+both. The charge assumes set maxima at one comparison per label;
+the true constant is larger, and the shortest-circuit search is a
+heuristic over 8 bases, so absolute values mean little.
+
+**Hybrid** (`HYBRID=1 explore_cell_peel.py`). In each cell first run
+one circuit round; if it settles a quarter of the cell, repeat,
+otherwise split by a pivot. Total charge per label:
+
+| family | n = 128 | 512 |
+|---|---|---|
+| random binary, random order | 3.9 | 4.2 |
+| random binary, tightened | 2.9 | 2.8 |
+| weight 3, tightened | 2.1 | 3.0 |
+| weight 3 band 32, tightened | 1.7 | 2.3 |
+| graph, tightened | 1.3 | 1.5 |
+| RM, random order | 2.8 | 3.8 |
+| RM, hyperplane tree | 3.2 | 5.2 |
+| dyadic chain | 1.3 | 1.6 |
+| random-prefix chain | 1.4 | 2.2 |
+
+Every family is at or below the better of the two tools, and the
+only clear growth left is the Reed–Muller hyperplane tree, which is
+dense and interleaved and, by §11, easy for a search over its 2^(3n)
+orders. Two sizes and one seed; the 2048 column is pending.

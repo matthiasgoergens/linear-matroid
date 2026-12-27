@@ -15,6 +15,7 @@ import sys
 from explore_sample_basis import families, greedy
 
 sys.setrecursionlimit(100000)
+HYBRID = __import__("os").environ.get("HYBRID", "") == "1"
 
 
 class Rref:
@@ -81,6 +82,25 @@ def solve(vecs, rank, rng, stats, winners):
             break
     if not vecs:
         return
+    if HYBRID and len(vecs) >= 8:
+        # one round of short circuits and cocircuits, charged one comparison
+        # per label (set maxima); keep going while it settles a quarter
+        from explore_circuit_rounds import round_sets
+        from explore_sample_basis import project
+        stats["circuit"] += len(vecs)
+        circs, cocircs = round_sets(vecs, rng)
+        lose = {max(c, key=rank.get) for c in circs.values()}
+        win = {min(d, key=rank.get) for d in cocircs.values()}
+        winners |= win
+        rest = {e: v for e, v in vecs.items() if e not in lose and e not in win}
+        if win:
+            rest = project(rest, [vecs[e] for e in win])
+        if 4 * (len(lose) + len(win)) >= len(vecs):
+            solve(rest, rank, rng, stats, winners)
+            return
+        vecs = {e: v for e, v in rest.items() if v}
+        if not vecs:
+            return
     items = list(vecs)
     p = rng.choice(items)
     stats["pivot"] += len(items) - 1
@@ -121,15 +141,15 @@ def main():
         for name, vecs, order in fams:
             rank = {e: i for i, e in enumerate(order)}
             rng = random.Random(9)
-            stats = {"pivot": 0, "parallel": 0}
+            stats = {"pivot": 0, "parallel": 0, "circuit": 0}
             winners = set()
             shuffled = list(vecs.items())
             rng.shuffle(shuffled)
             solve(dict(shuffled), rank, rng, stats, winners)
             assert winners == set(greedy(vecs, rank)), name
-            print("  %-44s pivot %.2f  parallel %.2f  total %.2f per label"
-                  % (name, stats["pivot"] / n, stats["parallel"] / n,
-                     (stats["pivot"] + stats["parallel"]) / n), flush=True)
+            print("  %-44s pivot %.2f  parallel %.2f  circuit %.2f  total %.2f per label"
+                  % (name, stats["pivot"] / n, stats["parallel"] / n, stats["circuit"] / n,
+                     sum(stats.values()) / n), flush=True)
 
 
 if __name__ == "__main__":
