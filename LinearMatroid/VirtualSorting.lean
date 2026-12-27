@@ -107,13 +107,14 @@ private theorem between {p q : IDs} {i : Nat} (c : Code)
     · have hr := h u v (hp.trans hq.symm)
       simpa [Comparison.run,←hr,hp] using il e
 
-private theorem bound {p q : IDs} {c : Code} (ok : Correct k c)
-    (hp : p.Perm (List.range k)) (same : path k p c = path k q c)
-    (x : Nat) (hx : x < k) : q.idxOf x ≤ p.idxOf x := by
+/-- If x occurs later in q, moving its adjacent target just before x
+preserves every comparison shared by p and q. -/
+theorem shared {p q : IDs} (hp : p.Perm (List.range k))
+    (x : Nat) (hx : x < k) (bad : p.idxOf x < q.idxOf x) :
+    ∀ u v, cmp k p none u v = cmp k q none u v →
+      cmp k p none u v = cmp k p (some (p.idxOf x)) u v := by
   have nd := hp.nodup_iff.mpr List.nodup_range
   have xm := hp.symm.subset (List.mem_range.mpr hx)
-  have hi := List.idxOf_lt_length_of_mem xm
-  rw [hp.length_eq,List.length_range] at hi
   let i := p.idxOf x
   have unique (u : Nat) (hu : u < k) (e : p.idxOf u = i) : u = x := by
     have m := hp.symm.subset (List.mem_range.mpr hu)
@@ -121,28 +122,32 @@ private theorem bound {p q : IDs} {c : Code} (ok : Correct k c)
     unfold i at e
     simp only [e] at a
     exact a.symm.trans (List.getElem_idxOf (List.idxOf_lt_length_of_mem xm))
+  intro u v eq
+  have h := Bool.eq_iff_iff.mp eq
+  apply Bool.eq_iff_iff.mpr
+  simp only [cmp,decide_eq_true_eq,price,Option.some.injEq,reduceCtorEq,ite_false] at h ⊢
+  by_cases a : u < k <;> by_cases b : v < k <;> simp only [a,b,ite_true,ite_false] at h ⊢
+  · by_cases e : p.idxOf u = i
+    · rw [unique u a e] at h ⊢
+      split <;> omega
+    split <;> omega
+  · by_cases e : p.idxOf v = i
+    · rw [unique v b e] at h ⊢
+      split <;> omega
+    split <;> omega
+  · split <;> split <;> omega
+
+private theorem bound {p q : IDs} {c : Code} (ok : Correct k c)
+    (hp : p.Perm (List.range k)) (same : path k p c = path k q c)
+    (x : Nat) (hx : x < k) : q.idxOf x ≤ p.idxOf x := by
+  have xm := hp.symm.subset (List.mem_range.mpr hx)
+  have hi := List.idxOf_lt_length_of_mem xm
+  rw [hp.length_eq,List.length_range] at hi
   apply Nat.le_of_not_gt
   intro bad
-  have keep : ∀ u v, cmp k p none u v = cmp k q none u v →
-      cmp k p none u v = cmp k p (some i) u v := by
-    intro u v eq
-    have h := Bool.eq_iff_iff.mp eq
-    apply Bool.eq_iff_iff.mpr
-    simp only [cmp,decide_eq_true_eq,price,Option.some.injEq,reduceCtorEq,ite_false] at h ⊢
-    by_cases a : u < k <;> by_cases b : v < k <;> simp only [a,b,ite_true,ite_false] at h ⊢
-    · by_cases e : p.idxOf u = i
-      · rw [unique u a e] at h ⊢
-        unfold i
-        split <;> omega
-      split <;> omega
-    · by_cases e : p.idxOf v = i
-      · rw [unique v b e] at h ⊢
-        unfold i
-        split <;> omega
-      split <;> omega
-    · split <;> split <;> omega
+  have keep := shared hp (q := q) x hx bad
   have w := (ok p hp).1
-  rw [between c keep same,(ok p hp).2 i hi] at w
+  rw [between c keep same,(ok p hp).2 _ hi] at w
   contradiction
 
 theorem lower {c : Code} (ok : Correct k c) : fact k ≤ 2 ^ depth c := by

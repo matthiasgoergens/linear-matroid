@@ -1,5 +1,9 @@
 # A sharp range obstruction for conditional membership
 
+[Sharing the boundary](SHARED_BOUNDARY.md) forces Ω(N log N)
+comparisons on N labels for a single bit about conditional regional
+answers, even when ordinary optimisation takes linear comparisons.
+
 Computing [conditional decisions](VIRTUAL_RANGE.md) exactly can cost
 **Ω(m log₂ R)** comparisons inside a region of size m with winner-count
 range R ≥ 2. This matches the range term of [adaptive

@@ -46,7 +46,7 @@ theorem distinguish {k b : Nat} {xs ys : Rows} {out : Report}
   · rw [List.getElem?_eq_none (by rw [vx.1]; omega),
         List.getElem?_eq_none (by rw [vy.1]; omega)]
 
-private theorem inputs (k b : Nat) :
+theorem inputs (k b : Nat) :
     ∃ ts : List Rows, ts.Nodup ∧ ts.length = (fact k)^b ∧ ∀ t ∈ ts, Valid k b t := by
   induction b with
   | zero => exact ⟨[[]],by simp,by simp,by simp [Valid]⟩

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sharing the boundary](SHARED_BOUNDARY.md) forces Ω(N log N)
+comparisons on N labels for a single bit about conditional regional
+answers, even when ordinary optimisation takes linear comparisons.
+
 [A sharp range obstruction](VIRTUAL_SORTING.md) forces Ω(m log R)
 comparisons for even one conditional bit in a region of m labels
 with winner-count range R. The full instance has Θ(mR) labels.

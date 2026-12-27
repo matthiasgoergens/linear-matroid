@@ -1,5 +1,9 @@
 # Exact conditional decisions with a large boundary
 
+[Sharing the boundary](SHARED_BOUNDARY.md) forces Ω(N log N)
+comparisons on N labels for a single bit about conditional regional
+answers, even when ordinary optimisation takes linear comparisons.
+
 [A sharp range obstruction](VIRTUAL_SORTING.md) forces Ω(m log R)
 comparisons for even one conditional bit in a region of m labels
 with winner-count range R. The full instance has Θ(mR) labels.
