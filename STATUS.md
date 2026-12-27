@@ -1,5 +1,9 @@
 # Research status, 28 December 2026
 
+[Separate prefix codes](SLICE_MASKS.md) constrain hypothetical hard
+priors. Even the worst local prefix in each block of an approximate
+split must have sublinear total expected description length.
+
 [Overlapping local bounds](PATCH_COVER.md) give exact optimisation
 with a fractional cover at each rate. In a fundamental graph layout
 each vertex pays the general solver rate at its neighbourhood span.
