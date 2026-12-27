@@ -838,3 +838,42 @@ rule needs every candidate basis, so this is no algorithm; it says
 that counting candidates is one rule that handles a low-entropy
 interleaved family without being told the family, which pivots and
 local reductions cannot do.
+
+**The checklist is missing an item, and a rigidity fact.**
+
+*Rigidity.* Call a tight order perfectly interleaved if every block
+is one winner followed by one loser. Then every win count is 1, and
+by §12 the win counts determine the pairing. So for a fixed optimum
+G **all perfectly interleaved tight orders have the same pairing**
+of losers to winners; they differ only in the order of the blocks,
+that is, they are the linear extensions of one poset P_G on G
+(f(y) above the rest of the fundamental circuit of y). The same
+holds for any prescribed block sizes.
+
+*A family with all five properties that is easy.* Index G by a
+k × k grid and let the loser y_{a,b} have fundamental circuit
+g_{a,b}, g_{a−1,b}, g_{a,b−1}, together with g_{a−2^j,b} and
+g_{a,b−2^j} for all j to make the circuits multi-scale. Every
+filling of the grid in increasing order along rows and columns, with
+y_{a,b} placed right after g_{a,b}, is a perfectly interleaved tight
+order. There are as many as standard Young tableaux of a square,
+about 2^((R/2) log₂ R), the matroid is connected and balanced, and
+the fundamental circuits have total size Θ(R log R). So items 1 to 5
+hold as I wrote them. But the optimum is the same public basis for
+every order in the family, and verifying a guessed basis is set
+maxima, O(n) expected comparisons. Swapping the roles of g and y
+inside blocks hides the optimum but not the blocks, and then R
+comparisons inside the public pairs find it.
+
+*Item 0.* So the list needs, before everything else: **the pair
+(optimum, pairing) must be unpredictable**: exponentially many
+values, and no prediction computable from the matroid and O(n)
+comparisons within n/96 of the optimum (the PREDICT threshold). By
+§12 there are at most 4^n such pairs. The entropy of item 1 is then
+entropy of the order given the pair, which the algorithm does not
+need and must be unable to skip. In these terms a hard family is a
+large set of pairs (G, f), each with a poset P_G of many linear
+extensions, such that a label has many possible partners across the
+family and finding the true one is what costs. I do not have one;
+the grid has one pair, and local variations of it have partners
+that can all be tried.
