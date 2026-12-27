@@ -8,6 +8,9 @@ This is a research record, not a claim to have settled the literature.
 [One worst order](TIGHT_LIFT.md) measures the exact worst error after
 grouping and splits repair into two disjoint low-rank calls and a final minor.
 
+[Stopped mask prices](STOPPED_PRICES.md) give a sharp square-root
+logarithmic cost per unit of average slack at constant pair separation.
+
 [Making groups interchangeable](GROUP_PRICES.md) has an exact error
 formula and costs at most two wrong bits per hidden price exception.
 
