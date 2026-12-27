@@ -1,5 +1,9 @@
 # Refine both ends of an exchange with one shared forest
 
+[Closing at a deadline](EXPIRY.md) gives a deterministic linear-comparison
+split into ordinary minors sharing a slot per block, with at most εn
+prediction errors for fixed ε. It uses the hidden exchange graph.
+
 [Hindsight priorities](PRIORITY_RADIUS.md) also give shrinkage for any
 measure chosen after the comparisons, at the same cost.
 

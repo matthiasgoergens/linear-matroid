@@ -1,5 +1,9 @@
 # Separating all disjoint brackets at once
 
+[Closing at a deadline](EXPIRY.md) gives a deterministic linear-comparison
+split into ordinary minors sharing a slot per block, with at most εn
+prediction errors for fixed ε. It uses the hidden exchange graph.
+
 The [radius construction](BRACKET_RADIUS.md) separates any family
 of disjoint terminal bands. Can we choose one deletion set that
 separates **every pair** of labels with disjoint original brackets?
