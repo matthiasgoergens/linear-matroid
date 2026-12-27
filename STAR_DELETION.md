@@ -1,5 +1,9 @@
 # Leave two improving exchanges per outsider
 
+[Choosing a reference basis](CAPACITY_MENU.md) from exp(O(n/log n))
+candidates costs expected linear comparisons. We pay for each outsider
+with more than two improving exchanges at the best basis, plus εn.
+
 [Deletion to a sparse graph class](SPARSE_DELETION.md) gives
 a+b+√(ab)+εn expected deletions when a rows and b columns suffice.
 It allows different components to use different solvers.

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Choosing a reference basis](CAPACITY_MENU.md) from exp(O(n/log n))
+candidates costs expected linear comparisons. We pay for each outsider
+with more than two improving exchanges at the best basis, plus εn.
+
 [Deletion to a sparse graph class](SPARSE_DELETION.md) gives
 a+b+√(ab)+εn expected deletions when a rows and b columns suffice.
 It allows different components to use different solvers.

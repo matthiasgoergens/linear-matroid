@@ -1,5 +1,9 @@
 # Testing a menu when the useful rows are hidden
 
+[Choosing a reference basis](CAPACITY_MENU.md) from exp(O(n/log n))
+candidates costs expected linear comparisons. We pay for each outsider
+with more than two improving exchanges at the best basis, plus εn.
+
 On a matroid partitioned into two bases, can we find a useful
 reference basis without having to name it outright? The earlier
 [blocker menu](BLOCKER_MENU.md) test allowed exponentially many
