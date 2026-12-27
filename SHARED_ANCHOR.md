@@ -190,3 +190,7 @@ Thus the open step in this reduction is finding **covering lists
 on releases**, even allowing the larger per-label budget in small
 recursive calls. The theorem also needs a hierarchy with the stated
 range decay. We do not have such hierarchies for arbitrary orders.
+
+[One batched filter](ANCHOR_FILTER.md) gives a list algorithm with
+a sensitivity-dependent comparison bound. Thinning the projected
+challengers can cause excessive reports even at zero original range.
