@@ -1,5 +1,8 @@
 # How much can the neighbours predict about a cut?
 
+[A prefix rank test](FRONT_CUT.md) strengthens this approach by
+restricting the predictor to one simultaneous set of competitors.
+
 A [shared boundary](SHARED_BOUNDARY.md) can make it expensive to
 compute all regional answers in their separate hypothetical orders.
 Instead, use **one legal completion per cut** to bound the change in

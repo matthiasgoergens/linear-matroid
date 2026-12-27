@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A prefix rank test](FRONT_CUT.md) only needs cut bits on competitors
+available together. It gives a linear programme for bounding independent
+batch gains and a four-chain example separating the tests.
+
 [Predicting cut bits](CUT_DECODING.md) bounds the gain of every
 independent batch by twice the mean count range of a random union
 of colour classes of the possible-exchange graph.
