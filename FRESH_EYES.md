@@ -650,3 +650,30 @@ non-terminal states is 0.61 on 5 labels and 0.71 on 6 (U(2,6));
 D(P)/Φ*(P) is at most 0.44 and 0.61. So on these sizes the
 remaining cost never exceeds the potential. The ratio rose from 5
 to 6 labels, and two sizes say nothing about a limit.
+
+**Φ\* also fails step by step (argued, not computed).** Take the
+set-maxima matroid of a projective plane of order q: the points X as
+a basis and one label y_ℓ per line with circuit ℓ ∪ {y_ℓ}, so
+n ≈ 2q² and lines have q + 1 points. Let P be the "broom": one label
+below everything, one above everything, and nothing else compared.
+No undetermined label is minimal or maximal, so the end terms are
+spent. A candidate basis forces a relation between two points only
+when one of them is the replaced maximum of their common line, which
+is a fraction about 1/(2q) of the candidates; the same holds for a
+point against a line label. No circuit has fewer than three maximal
+labels, so nothing is settled. Hence every comparison lowers Φ\* by
+O(1/q) on one of its outcomes. The broom is 2n comparisons from the
+empty state and a sensible algorithm never goes there, so this
+refutes the statement "every state has a good comparison", not
+greedy from the empty state.
+
+What the example shows is the usual difficulty in another guise.
+In the broom no label is a useful pivot. After a knockout tournament
+the champions of subtrees of about q labels are useful pivots, and
+comparing two of them is balanced. Building pivots costs comparisons
+whose payoff comes later, so a correct potential must credit partial
+sorting up to a cap per label, and then pay again at the next finer
+scale inside each cell. That is the recursion whose depth SEAL
+brings down to log* n. The potential gives a clean way to state the
+problem and to test small cases; it has not given a way round the
+tower.
