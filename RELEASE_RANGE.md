@@ -1,5 +1,8 @@
 # How much can a prefix count move under arbitrary releases?
 
+[Release area](RELEASE_AREA.md) compares separate gap maxima with
+the largest total deficit attained by any single release.
+
 The distance in [seam repair](SEAM_REPAIR.md) need not survive even
 the first random minor. We give an exact replacement statistic and
 a sufficient condition for linear comparisons using its distribution.
