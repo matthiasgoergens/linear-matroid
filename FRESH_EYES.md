@@ -312,3 +312,35 @@ With unlimited rounds this is the iterated nomination of SHORT_GAPS
 §5.2, and seeding its basis with a sample optimum only adds the cost
 of the sample: the growth with n is the same and the constant is
 larger. Still negative.
+
+## 9. Literature check (27 December 2026)
+
+Three web searches for a published answer in this model. None found.
+
+* Zadeh, "Lowerbound for Minimum Spanning Tree", arXiv 2611.40522
+  (30 November 2026, revised 9 December). Same model as here but
+  deterministic: topology known, unlimited free computation, only
+  weight comparisons counted. Read by a subagent: abstract and
+  sections 1 to 2 verbatim, the rest only as an extracted summary.
+  Verbatim: some 5-regular graphs of large girth need more than
+  1.641m comparisons, by counting leaves over hierarchies of balanced
+  cuts; an upper bound for all graphs built on the Khanna–Putterman–
+  Song certificate; and from the abstract, "some rationally
+  representable matroid on m elements requires more than 1.99m weight
+  comparisons". Unverified summary: the matroid bound is
+  2m − 2 − 4 log₂(m+1) by a counting argument, and the paper says
+  that extending its upper bound to general matroids "would require a
+  further argument". No superlinear bound and no general upper bound
+  is claimed.
+* Set maxima: the deterministic complexity for general set systems is
+  still reported open, with no lower bound beyond linear (Banerjee
+  and Richards, arXiv 1811.02676, revised 2021). Consistent with
+  LOWER_BOUND §2.
+* Karger, "Random sampling and greedy sparsification for matroid
+  optimization problems", Math. Programming 1998: reduces finding to
+  verifying by sampling. This is the recursion that is critical in
+  the balanced case (section 7).
+
+So the published state agrees with the repository: linear lower
+bounds with improving constants, nothing superlinear, and no linear
+upper bound beyond graphic and cographic matroids.
