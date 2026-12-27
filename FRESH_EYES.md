@@ -999,3 +999,21 @@ robust versions of all three tools, including what to do when a
 prediction is only partly right. I cannot state the theorem
 precisely, let alone prove it; finding a dense flat through given
 labels is itself a search I only know how to do by exhaustion.
+
+**The tree argument, run** (`explore_tree_guess.py`). The prediction
+was exactly the true order at every size tried, and its cost levels
+off:
+
+| n | 128 | 512 | 2048 | 8192 | 32768 |
+|---|---|---|---|---|---|
+| comparisons per label, prediction | 18.7 | 28.8 | 35.1 | 36.0 | 33.9 |
+| with the n − 1 checking comparisons | 19.7 | 29.8 | 36.1 | 37.0 | 34.9 |
+
+The constant is large because samples of 4d + 8 points are wasteful
+at small nodes and nodes of at most 16 points are simply sorted; I
+did not tune it. So the hyperplane-tree family, on which the hybrid
+of §15 goes 3.2, 5.2, 8.5 and pure circuit rounds reach 25 per label
+at n = 2048, is linear by an explicit method, as the count in §11
+said it must be. Confidence in that statement is now high. The
+method is specific to this family: it uses the affine geometry of
+the points, not the matroid.
