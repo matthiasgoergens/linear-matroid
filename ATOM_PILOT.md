@@ -1,5 +1,8 @@
 # Sample the constraints too
 
+[Slicing the presentation](ATOM_SLICES.md) extends this comparison
+bound to all minors and charges disjoint slices together.
+
 [Exchange witnesses](ATOM_BARRIER.md) rule out the small-W criterion
 for exact whole-rank presentations on random binary matroids. Allowing
 a small aggregate error changes the answer on those instances.

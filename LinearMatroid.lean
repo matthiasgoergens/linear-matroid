@@ -653,3 +653,4 @@ import LinearMatroid.SlopeGap
 import LinearMatroid.AtomPilot
 import LinearMatroid.AtomBarrier
 import LinearMatroid.AtomWindows
+import LinearMatroid.AtomSlices
