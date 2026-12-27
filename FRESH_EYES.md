@@ -1189,3 +1189,30 @@ matroid is a quotient of the free matroid with gap n − R, so the condition
 only bites for gaps of order n. Whether a gap of εn can be paid for is the
 same question as before: it needs the residual problem on the live labels
 to be cheaper than a general problem of that size.
+
+
+**Random interleaved orders of the standard families.**
+[explore_random_tight.py](explore_random_tight.py) draws two tight orders
+per matroid with the same greedy sampler and compares their block-size
+labellings b (the hidden data by section 18). At n = 512, one matroid per
+family:
+
+| matroid | single / pair / larger blocks | b differs between draws | pivot quicksort | circuit rounds |
+|---|---|---|---|---|
+| random binary | 239 / 13 / 4 (largest 141) | 0.74 | 4.7, 2.3 | 13.5 |
+| weight 3 | 220 / 30 / 5 (largest 136) | 0.76 | 3.3, 3.1 | 4.0 |
+| weight 3, band 32 | 96 / 144 / 16 | 0.63 | 6.9, 5.9 | 2.1 |
+| graph | 55 / 172 / 25 | 0.41 | 6.5, 5.8 | 1.4 |
+| Reed–Muller | 234 / 18 / 4 (largest 148) | 0.69 | 3.2, 3.2 | 12.4 |
+| dyadic chain | 0 / 256 / 0 | 0.00 | 9.5, 9.3 | 1.9 |
+| random-prefix chain | 0 / 256 / 0 | 0.00 | 9.3, 8.7 | 2.0 |
+
+Three groups, none hard. Dense matroids admit almost no pairs under this
+sampler, so their tight orders are a long free prefix and one large block,
+which pivots handle. Chains always give the same public pairing, as
+Corollary 2 of section 18 predicts. Sparse matroids give many pairs and an
+unpredictable b, but there circuit rounds are cheap. The projected graphs
+above are the only family so far with many pairs, unpredictable b and
+slowly growing round costs together, and they fall to the quotient tool.
+The sampler is greedy, so "dense matroids admit almost no pairs" is a
+statement about this sampler, not a proof.
