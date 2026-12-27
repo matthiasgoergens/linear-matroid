@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Restricting the rank square](WITNESS_WINDOW.md) shrinks both
+witness lists at the same comparison cost. One late column can
+separate a zero score guarantee from a linear one.
+
 [Choosing which predictions to keep](WITNESS_CUT.md) combines two
 witness tests with a bipartite cover. On a binary family the joint
 bound saves a linear number of rows where either test alone saves none.

@@ -1,5 +1,9 @@
 # Choosing which predictions to keep
 
+[Restricting the rank square](WITNESS_WINDOW.md) shrinks both
+witness lists at the same comparison cost. One late column can
+separate a zero score guarantee from a linear one.
+
 Guess a basis H by extending the comparisons P made so far to a total
 order p and running greedy. Let q be the true cheap-first order, G its
 basis, Y the outsiders, r = |H| and n = r + |Y|. We want a large subset

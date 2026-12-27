@@ -56,7 +56,7 @@ theorem rows (xs : List α) (L R : Mask α) :
     by_cases c : L x <;> by_cases d : R x <;>
       simp [count,keep,c,d] at * <;> omega
 
-private theorem injectCount (E : α → α → Prop) (S T : Mask α)
+theorem injectCount (E : α → α → Prop) (S T : Mask α)
     (xs ys : List α) (nd : xs.Nodup)
     (existsY : ∀ x, S x → ∃ y, E x y)
     (inj : ∀ x z y, E x y → E z y → x = z)
