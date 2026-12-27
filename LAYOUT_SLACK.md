@@ -1,5 +1,8 @@
 # How far does the optimum travel in a public order?
 
+[Random grid merges](GAP_MERGE.md) allow unbounded peaks on a
+sparse set of gaps and give a way to choose cuts within windows.
+
 [Recursive simulation](DEPTH_SCAN.md) gives linear expected
 comparisons for every fixed maximum deficit, also reporting every
 prefix basis.

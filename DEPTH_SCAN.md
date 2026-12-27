@@ -1,5 +1,8 @@
 # All prefix bases at bounded layout deficit
 
+[Reordering before the scan](GAP_MERGE.md) gives linear comparisons
+for final optimisation even with n^(1−ε) exceptions to a fixed bound.
+
 Fix any matroid, any public layout and any strict price order (public
 tie breaks). Write Aᵢ for the first i labels and G for the minimum
 basis. Define

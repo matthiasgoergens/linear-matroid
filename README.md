@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Merging through a few bad gaps](GAP_MERGE.md).
+Linear expected comparisons if at most n^(1−ε) layout gaps exceed
+a fixed deficit, with no bound on the peak. With linear area the
+exception allowance improves to n/(1+log* n)^ε.
+
 [All prefix bases at bounded deficit](DEPTH_SCAN.md).
 Every fixed maximum layout deficit gives linear expected comparisons.
 The same simulator handles adaptive maximum queries whose replies
