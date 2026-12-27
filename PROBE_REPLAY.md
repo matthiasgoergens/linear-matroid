@@ -1,5 +1,8 @@
 # A small random suborder must predict a long adaptive transcript
 
+[Fractional replay](FRACTIONAL_REPLAY.md) gives a deterministic
+per-input simulation bound for many rounds on one fixed chain.
+
 [Blind replay](BLIND_REPLAY.md) removes the basis from the decoder on
 a near-record sequence, even for a vanishing sample fraction.
 
