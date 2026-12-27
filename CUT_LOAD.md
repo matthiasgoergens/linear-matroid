@@ -1,5 +1,9 @@
 # Pay for winners across a cut
 
+[Release ranges](RELEASE_RANGE.md) identify the load with the
+range of winner counts over all releases and give a bound using
+only the distribution of loads along a single layout.
+
 [Load variation](LOAD_VARIATION.md) identifies the exact connectivity
 path measured by this statistic. [The pivot obstruction](PIVOT_LOAD.md)
 survives even polynomially many global quantile cuts.

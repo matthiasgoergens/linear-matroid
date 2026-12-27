@@ -1,5 +1,8 @@
 # Finding the fewest low-depth pieces and paying for what crosses them
 
+[Release ranges](RELEASE_RANGE.md) show why distance can grow
+quadratically on a random minor and give a robust alternative.
+
 For a layout of an arbitrary matroid, let dᵢ be the deficit of the
 first i labels, their rank minus their number of winners in the true
 minimum basis G. Put F = Σ dᵢ. Break price ties by label.

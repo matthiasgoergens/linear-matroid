@@ -670,3 +670,4 @@ import LinearMatroid.RetireCut
 import LinearMatroid.DepthScan
 import LinearMatroid.GapMerge
 import LinearMatroid.SeamRepair
+import LinearMatroid.ReleaseRange

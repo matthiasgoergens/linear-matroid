@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[How much can a prefix count move?](RELEASE_RANGE.md)
+Two releases attain the entire range. A hierarchy with widely spaced
+levels gives linear expected comparisons under any fixed power tail
+on these ranges, with no need to learn them first.
+
 [Fewest low-depth pieces](SEAM_REPAIR.md).
 Find the minimum number t of cuts in expected linear comparisons
 at fixed depth. Residual area R bounds missed winners by √(t R),
