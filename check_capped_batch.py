@@ -19,12 +19,15 @@ def capped(keys, requests, price, rng):
     for answer, (rank, frozen, live, B, cap) in zip(child, requests):
         G = scan(rank, frozen, sorted(live, key=price))
         assert len(G) == len(B)
-        if answer is None:
+        if isinstance(answer, tuple):
             assert len(G-B) > cap  # Audit only, no query needed here.
-            out.append(None)
+            out.append(answer)
         else:
             assert len(answer-B) <= len(G-B)
-            out.append(G if len(G-B) <= cap else None)
+            if len(G-B) <= cap:
+                out.append(G)
+            else:
+                out.append((frozenset(sorted(B-G)[:cap+1]), frozenset(sorted(G-B)[:cap+1])))
     return out
 
 
@@ -35,12 +38,20 @@ def check(layout, B, rank, order, rng):
     price = order.index
     requests = []
     for A in prefix:
-        cap = 1
-        while rng.randrange(8) == 0:
+        cap = rng.randrange(2)
+        while cap and rng.randrange(8) == 0:
             cap *= 2
         requests.append((rank, B-A, E-(A ^ B), B & A, cap))
     got = capped(E, requests, price, rng)
-    known = {i: (prefix[i]-B) | G for i, G in enumerate(got) if G is not None}
+    known = {i: (prefix[i]-B) | G for i, G in enumerate(got) if not isinstance(G, tuple)}
+    for result, (_, frozen, live, rows, cap) in zip(got, requests):
+        if isinstance(result, tuple):
+            U, W = result
+            winners = scan(rank, frozen | (rows-U), sorted(live-(rows-U), key=price))
+            losers = rows - scan(rank, frozen, sorted(rows | W, key=price))
+            truth = scan(rank, frozen, sorted(live, key=price))
+            assert len(winners) == len(losers) == cap+1
+            assert winners <= truth-rows and losers <= rows-truth
     assert 0 in known and n in known
     for l, r in zip(known, list(known)[1:]):
         assert known[l] <= known[r] and len(known[r]-known[l]) == r-l

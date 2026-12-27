@@ -65,6 +65,36 @@ bound expected work at this level by
 Sum over j. The bound concerns comparison cost only, including when
 the requests use different matroids or opposite roles for a key.
 
+## Overflow certifies actual mistakes in both directions
+
+At the same asymptotic cost, for **every** overflow return t+1
+members of the true optimum outside its reference B and t+1 members
+of B outside the true optimum. These are identities, even if the
+request missed almost every winner. Run the following at the top,
+after propagating witnesses instead of bare overflow flags.
+
+At the level where the overflow was first found by an exact solve,
+keep any t+1 losing rows U and any t+1 winning outsiders W.
+The problem there is a single release of the original reference.
+The identities themselves may be wrong in the original problem.
+
+* Contract B − U and optimise on everything remaining. Relative
+  to the release, the additional contractions preserve the losses
+  in U, then restoring all outsiders preserves those losses too.
+  Thus all t+1 free winners are outsiders. Releasing the contracted
+  rows preserves those winners by predecessor inclusion.
+* Restrict to B ∪ W and optimise. Relative to the release, deleting
+  other outsiders preserves the wins in W, then releasing all
+  contracted rows preserves those wins too. Hence exactly t+1
+  rows lose. They still lose after restoring all outsiders.
+
+These [two completions](PROFILE_BUDGET.md) have rank and corank
+respectively t+1, so two [batch bases](BATCH_BASES.md) calls suffice
+within the same Q budget. The returned lists need not form a legal
+simultaneous exchange. Different requests for the same matroid may
+certify the same labels repeatedly. Controlling that overlap would
+matter for a linear comparison algorithm.
+
 ## A sufficient condition for arbitrary matroids
 
 For one matroid supply any menu of blocks U with caps t_U and
