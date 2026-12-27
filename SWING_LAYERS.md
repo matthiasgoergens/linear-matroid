@@ -107,3 +107,69 @@ itself takes one comparison per pair.
 telescopes it for arbitrary tight layers and local switch budgets.
 The active refinements, examples and invocation of prefix repair are
 written proofs.
+
+## An equivalent test using two candidate answers
+
+Call B compatible when it is greedy on some extension. Write Q(B)
+for P closed together with the exchange arcs at B as above. Its linear
+extensions are exactly the orders giving B. Necessity follows by
+exchanging one pair. For sufficiency, each outsider's fundamental
+circuit has its other labels earlier, and each basis label is independent
+of earlier basis labels. So greedy produces B.
+
+**Equivalence.** T is switchable exactly when there exist compatible
+bases B and G such that
+
+* T is contained in B minus G, and
+* T is an antichain in both Q(B) and Q(G).
+
+The two closures are taken **separately**. The union of their arcs
+may have cycles. In particular this computes the maximum switch size
+by maximising an ordinary graph independence number on disagreements.
+
+In one direction take the early and late placements of T. Permuting
+the block arbitrarily preserves each answer since the block wins in
+full or loses in full, and every later rank test sees the same prefix
+set. Thus neither closure orders a pair of T. Conversely any order
+of an antichain extends to an order of the poset. For each x in T
+put it last among T in Q(B) and first in Q(G). It wins in the former
+order and loses in the latter. These are precisely the
+[extremal witnesses](SWING.md#prefix-shattering-forces-a-simultaneous-switch)
+giving a simultaneous switch, even though we started with possibly
+different exterior orders.
+
+## Price order of the mistakes
+
+Fix a public compatible B and let G be the hidden greedy answer.
+Write D = B minus G. For every antichain U of Q(B) inside D,
+the order Q(G) restricted to U has width at most s by the equivalence.
+Knowing G would therefore let us specify the true order on U with
+at most |U| ceil(log₂(max(1,s))) bits. At every step choose one of
+at most s minimal elements. For G minus B use the same argument
+exchanging B and G.
+
+For example suppose, after e omissions, Q(B) restricted to the mistakes
+has height at most h. Send G and the omissions as masks. Divide the
+remaining mistakes by sign and their longest chain length in Q(B)
+restricted to the remainder. Send the list of group names in true
+order and the minimal-element choices within each group. For fixed
+h,s this is an O(n)-bit menu of lists. Use [hidden chain recovery](HIDDEN_CHAIN.md)
+on the menu. Force the reference decisions outside the recovered
+chain and scan the chain. This yields expected Hamming error at most
+2(e+εn) for any fixed ε > 0 with expected linear comparisons.
+The predictor does not know G or the omissions. The two sign classes
+can also use separate height bounds and omission budgets.
+
+This last test concerns actual mistakes. In contrast the exact
+active-layer bound above charges even exchangeable insiders that
+ultimately stay in the basis. A failure of the height test after e
+omissions forces more than e/(h+1) vertex-disjoint chains of length
+h+1 on the mistakes, by taking any maximal packing and deleting its
+vertices. Disjointness here concerns the mistake vertices only.
+The paths in the original graph witnessing comparability may overlap.
+
+[Finite checks](check_swing.py) enumerate all compatible reference
+bases and all ideals on the small fixtures. They check the active-layer
+inequality, the membership and cardinality of each failed set and
+the two-closure characterisation for every subset. The two-closure and
+coding arguments are written proofs.

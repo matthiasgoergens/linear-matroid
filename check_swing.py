@@ -55,6 +55,56 @@ def check(n, pred, rank):
         assert max(best[t] for t in subsets(v)) == max(
             t.bit_count() for t in subsets(v) if t in switches)
 
+    # Every compatible reference basis, every possible price prefix.
+    closures = {}
+    for basis in {won for _, _, won in orders}:
+        q = pred.copy()
+        arcs = {}
+        for y in members[full ^ basis]:
+            arcs[y] = sum(x for x in members[basis]
+                          if rank[(basis ^ x) | y] == rank[full])
+            q[y] |= arcs[y]
+        for x in labels:
+            for y in labels:
+                if q[y] & x:
+                    q[y] |= q[x]
+        closures[basis] = q
+        for prefix in ideals:
+            active = 0
+            for y in members[prefix & ~basis]:
+                active |= arcs[y] & ~prefix
+            deficit = rank[prefix] - (basis & prefix).bit_count()
+            height = failed = consumed = 0
+            while consumed != full:
+                ready = sum(x for x in members[full ^ consumed]
+                            if not (q[x] & ~consumed))
+                assert ready
+                layer = ready & ~active
+                if not layer:
+                    height += 1
+                    layer = ready
+                t = layer & basis & ~prefix
+                context = consumed | prefix
+                lost = 0
+                for x in members[t]:
+                    if rank[context | x] == rank[context]:
+                        lost |= x
+                    context |= x
+                assert lost in switches and not (lost & ~active)
+                assert lost.bit_count() == (rank[consumed | t] + rank[consumed | prefix]
+                                            - rank[consumed] - rank[context])
+                failed += lost.bit_count()
+                consumed |= layer
+            assert failed == deficit <= height * max(best)
+
+    common = set()
+    for basis, q in closures.items():
+        for optimum, r in closures.items():
+            for t in subsets(basis & ~optimum):
+                if all((q[x] | r[x]) & t == 0 for x in members[t]):
+                    common.add(t)
+    assert common == switches
+
     for k in (1, 2):
         # Use only star comparisons, making the hard family potentially larger.
         stars = {x: [sum(c) for c in combinations(members[full ^ x], k)] for x in labels}
