@@ -10448,3 +10448,48 @@ So SWING weakens the target from a certificate (s = 0) to bounded
 simultaneous switches off n/32 labels, but every natural linear
 preparation tried leaves τ_k growing linearly on the hard order. Not
 measured: W(H) of SWING_COST.
+
+## §163 The relaxation step of Conjecture W: a partial bound, a reduction, and three dead routes
+
+A second attempt at D(M) ≤ D(M′) for M′ the relaxation of a
+circuit-hyperplane X of M (§156) did not prove it. Write-up and lab
+scripts: scratch `rx/proof.md`. The lab covers every
+circuit-hyperplane of every matroid with n = 5, 6 (44 pairs) over all
+posets; nothing was run at n = 7. Notation: Y = E − X, x* = max X,
+y* = min Y, V_M(σ) the value of the game from state σ.
+
+Correction to §156: w ↦ w″ is not a bijection; its image is the
+non-initial orders.
+
+Proved (high confidence, each lab-tested without failure):
+
+- x* is never in the M-optimum and y* always is; M∖x = M′∖x for
+  x ∈ X and M/y = M′/y for y ∈ Y, so M-opt(w) = (M′∖x*)-opt.
+- World lemma: moving x* up and/or y* down by any amount, to a
+  non-initial order v, gives M′-opt(v) = M-opt(w).
+- Deletion lemma: if the state has a unique maximal element x of X
+  then V_M(σ) ≤ V_{M′∖x}(σ∖x), and dually (an equality in all 3.7
+  million such lab states; only ≤ is proved).
+- **Bound:** D(M) ≤ r − 1 + max_x D(M′∖x), hence
+  D(M) ≤ D(M′) + min(r, n − r) − 2. This gives rank 2 and corank 2
+  without the formula; in general it loses r − 2.
+- Reduction: if V_M(σ + x<y) ≤ max(V′(σ + x<y), V′(σ + y<x)) for
+  every state without a critical relation, the theorem follows. The
+  hypothesis held in 8.9 million lab cases and is not proved.
+
+**Conjecture J** (lab only): computing the M-optimum and the
+M′-optimum together costs exactly D(M′). Equivalently M′ has an
+optimal tree all of whose X-leaves have a single maximal element of X
+and a single minimal element of Y. J implies the relaxation step, it
+is a statement about M′ alone, and it holds at the root for all 44
+pairs. State-wise it is false.
+
+Refuted, each true for n ≤ 5 and false at n = 6 (instances in the
+write-up): the slack potential V_M ≤ V′ + max(0, p + q − 2 − u); the
+spine-game potential; "some optimal M′-query is non-critical when
+p + q ≥ 3" (490 of 304,214 states); state-wise J (240 of 403,666);
+"M is one cheaper once max X and min Y are known" (505 states).
+
+The remaining open special cases are the cleanest ones: M′ uniform
+(selection of the r smallest against the same with one forbidden
+r-set) and |X| = 3.
