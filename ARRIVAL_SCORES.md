@@ -1,5 +1,9 @@
 # Tight cuts from a spanning forest built before we know the basis
 
+[Projected arrivals](PROJECTED_ARRIVAL.md) decide individual labels
+using the smaller component across several references and both
+orientations, with a comparison bound that adapts to earlier decisions.
+
 Pick **any** reference basis B of a matroid M. Give every label x
 a public integer mark c(x). We minimise in a hidden strict order,
 breaking ties by label. Only weight comparisons are charged.
