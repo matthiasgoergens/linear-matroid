@@ -1,5 +1,9 @@
 # One comparison per outsider transfers every prefix bound
 
+[Choosing the priorities](SLOT_PRIORITY.md) lets us charge only errors
+active at each prefix. Reproducing fixed-priority tests on unsorted
+anchors can require Ω(n log n) comparisons even with constant error.
+
 Let C be a sorted subset of the n labels of an arbitrary matroid.
 Write U for the other labels. A slot t is the gap after exactly t
 labels of C, including the end gaps. We minimise in strict order.
