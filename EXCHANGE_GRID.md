@@ -1,5 +1,9 @@
 # Why a missed winner may need a partner that still wins
 
+[One matching covers every mistaken label](EXCHANGE_SATURATION.md)
+using reversed possible exchanges. Two maxima per outsider bound the
+mistakes on a specified subset of the predicted basis.
+
 [Exchange cover](EXCHANGE_COVER.md) matches every missed winner to
 a distinct predicted winner by a possible exchange. Can we require
 each partner to be a **wrong** prediction as well?

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One matching covers every mistaken label](EXCHANGE_SATURATION.md)
+using reversed possible exchanges. Two maxima per outsider bound the
+mistakes on a specified subset of the predicted basis.
+
 [Three chains](EXCHANGE_GRID.md) show why common winners matter.
 With d missed winners only about 2√d disjoint possible exchanges
 may join the two sets of disagreements. This is sharp for the
