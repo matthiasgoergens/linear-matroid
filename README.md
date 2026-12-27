@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Noisy binary matrices](MINOR_RECTANGLE.md) admit a selection and repair
+bound on every minor. Large minors can still require the whole original
+sparse description, even after allowing arbitrary auxiliary coordinates.
+
 [A neighbourhood of poor references](REFERENCE_BALL.md) can hide an
 arbitrary matroid. Moving a sublinear distance cannot give a linear
 majority margin with a sparse remaining exchange graph.

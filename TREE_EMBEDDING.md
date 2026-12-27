@@ -139,3 +139,5 @@ reductions are written proofs. Run `python3 -B check_tree_embedding.py`
 for all 689 binary matrices with each dimension from zero through three,
 384,839 greedy scans and 100 further seeded rectangular cases. This
 checks the direct submatrix route through T.
+
+[Large minors can retain the whole description](MINOR_RECTANGLE.md), even on inputs where selection and repair suffice.

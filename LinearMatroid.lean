@@ -704,3 +704,4 @@ import LinearMatroid.CapacityMenu
 import LinearMatroid.ThirdClock
 import LinearMatroid.TreeEmbedding
 import LinearMatroid.ReferenceBall
+import LinearMatroid.MinorRectangle
