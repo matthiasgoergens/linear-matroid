@@ -730,3 +730,4 @@ import LinearMatroid.ArrivalDecision
 import LinearMatroid.TargetPivot
 import LinearMatroid.TargetGame
 import LinearMatroid.ProjectionHoles
+import LinearMatroid.TripleTable

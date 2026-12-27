@@ -1,5 +1,8 @@
 # Even the union can force sorting
 
+[Three-row tables](TRIPLE_TABLE.md) give an instance-sensitive bound
+using the splits where three-row witnesses can add new winners.
+
 [Four released rows](PROJECTION_HOLES.md) suffice to encode arbitrary
 pair thresholds, even on two bases with an easy ordinary optimum.
 

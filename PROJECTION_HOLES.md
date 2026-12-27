@@ -1,5 +1,8 @@
 # Four released rows can test arbitrary graphs
 
+[Three-row tables](TRIPLE_TABLE.md) give an instance-sensitive bound
+using the splits where three-row witnesses can add new winners.
+
 The [two-row union](TABLE_ROUTE.md) takes expected linear comparisons.
 Here is a benchmark for going further.
 
