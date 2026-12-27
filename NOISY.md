@@ -1,5 +1,8 @@
 # Noisy partial answers suffice
 
+[The exact row mistake test](ROW_DEFECT.md) allows arbitrary sets
+in place of cocircuits when few minima can be wrong together.
+
 [Shared padding](SHARED_PADDING.md) transfers prediction accuracy with
 arbitrarily small loss even when almost every half is a basis.
 

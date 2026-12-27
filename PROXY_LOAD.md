@@ -1,5 +1,9 @@
 # Change the matroid before counting the exchanges
 
+[Simultaneous row mistakes](ROW_DEFECT.md) dispense with N entirely.
+The same rows can cost two errors as minima and a linear number
+as a binary proxy basis.
+
 The dense exchanges in [hidden shifts](SHIFT_LOAD.md) go away if
 we change the matroid a little. How much change can we afford?
 Measure it in **greedy winners lost**, in just one direction.

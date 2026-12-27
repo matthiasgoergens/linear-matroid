@@ -747,3 +747,4 @@ import LinearMatroid.RouteLoad
 import LinearMatroid.LocalLoad
 import LinearMatroid.ShiftLoad
 import LinearMatroid.ProxyLoad
+import LinearMatroid.RowDefect
