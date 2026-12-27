@@ -1,5 +1,7 @@
 # Nearly minimum covers without learning the offending pairs
 
+[Submodular costs](SUBMODULAR_PIVOT.md) allow rank charges and jointly optimised public choices with additive error.
+
 A public graph proposes comparisons of n labels. Its hidden graph H
 consists of the wrong proposals, with a public tie break. Only label
 comparisons cost anything. Let τ be the minimum fractional cover cost

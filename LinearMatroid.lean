@@ -638,3 +638,4 @@ import LinearMatroid.LocalAnchor
 import LinearMatroid.SharedPilot
 import LinearMatroid.DeletionSpan
 import LinearMatroid.ContextHeight
+import LinearMatroid.SubmodularPivot
