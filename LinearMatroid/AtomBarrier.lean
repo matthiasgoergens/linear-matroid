@@ -15,6 +15,9 @@ structure Block (α β : Type) where
   bits : List β
   u : β → Int
   nonneg : ∀ j, 0 ≤ u j
+  cost : Mask α → Mask β → Int
+  costPos : ∀ X z, 0 ≤ cost X z
+  costSub : ∀ X z t, cost X (meet z t) + cost X (SplitWidth.join z t) ≤ cost X z + cost X t
   slack : Mask α → Mask β → Int
   zero : ∀ z, slack empty z = price u bits z
   pos : ∀ X z, 0 ≤ slack X z
@@ -58,17 +61,38 @@ theorem charged (u : β → Int) (pos : ∀ j, 0 ≤ u j) (bits : List β)
 
 structure Witness (b : Block α β) (x : α) (unit : Int) (z : Mask β) : Prop where
   tight : b.slack (single x) z = 0
-  mass : price b.u b.bits z = unit
-  enough : ∀ t, b.slack (single x) t = 0 → unit ≤ price b.u b.bits t
+  free : b.cost (single x) z = 0
+  pay : ∀ t, b.slack (single x) t = b.cost (single x) t - unit + price b.u b.bits t
 
 variable {b : Block α β} {x : α} {unit : Int} {z t : Mask β} {j : β}
 
+/-- The rest of the objective is unchanged by removing the isolated
+winner. Both sets have the same rank and the circuit optimum is attained. -/
+theorem fromCircuit (rest rank : Int)
+    (opt : b.cost (single x) z + rest = rank)
+    (deleted : rank ≤ rest)
+    (tight : b.slack (single x) z = 0)
+    (pay : ∀ t, b.slack (single x) t = b.cost (single x) t - unit + price b.u b.bits t) :
+    Witness b x unit z := by
+  have := b.costPos (single x) z
+  exact ⟨tight, by omega, pay⟩
+
+theorem mass (a : Witness b x unit z) : price b.u b.bits z = unit := by
+  have := a.tight
+  have := a.pay z
+  have := a.free
+  omega
+
 theorem sameSupport (a : Witness b x unit z) (c : Witness b x unit t)
     (mem : j ∈ b.bits) (pos : 0 < b.u j) (yes : z j) : t j := by
-  have h := meetZero b a.tight c.tight
-  rw [show meet (single x) (single x) = single x by funext i; simp [meet]] at h
-  have := a.enough _ h
-  have := a.mass
+  have := b.costSub (single x) z t
+  have := b.costPos (single x) (SplitWidth.join z t)
+  have := a.free
+  have := c.free
+  have := a.tight
+  have := a.pay z
+  have := a.pay (meet z t)
+  have := b.pos (single x) (meet z t)
   apply Classical.byContradiction
   intro no
   have := charged b.u b.nonneg b.bits
