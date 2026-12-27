@@ -1063,3 +1063,24 @@ the hyperplane tree is a perfectly interleaved chain there and
 greedy finds nothing. So the check supports §17 for generic
 matroids and also confirms that finding dense flats needs more than
 greedy growth.
+
+**Item 4 once more: local subproblems count as Borůvka.** Losers of
+a restriction M|S are losers of M, and winners of a contraction M/S
+are winners of M. So a public family of subsets S_i of total size
+O(n) whose restrictions together have Ω(n − R) losers settles a
+constant fraction at the cost of solving the M|S_i, which is linear
+by induction when the S_i are small. Vertex stars of a graph are the
+case of rank-one contractions. A Tanner-type matroid (labels are
+the edges of a d-regular graph, each vertex imposing a local code of
+rate 3/4 on its d edges, so R = n/2) has cocircuits of size about d,
+which looks like large cogirth when d grows, but each vertex's local
+matroid on its d edges certifies d/4 winners, n/4 in total, at cost
+2n plus the local solves. So "no local structure" in item 4 has to
+mean: no bounded-overlap family of small sets whose restrictions or
+contractions carry a constant fraction of the losers or winners. In
+RM((m−1)/2, m) the smallest sets with a constant fraction of losers
+are affine subspaces of codimension about √m, of size
+n / 2^(Θ(√log n)), and splitting along a hyperplane H into M|H,
+M/H and the residual gives three problems of size n/2, worse than
+a pivot. This is the regime Codex's projection bounds (ROW_SKETCH,
+UNION_CHARGE) address.
