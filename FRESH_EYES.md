@@ -8,6 +8,42 @@ AFFINE_ORDER, LOWER_BOUND and COVERAGE in full or nearly so, and
 FOR_CODEX §166–§173. Everything else I know only from index lines.
 Nothing here was checked by machine.
 
+That paragraph describes the first six sections. Later sections add
+measurements and small brute-force checks, each named where it is
+used.
+
+## 0. Summary, for a reader who wants only the outcome
+
+No linear-comparison algorithm and no impossibility proof came out
+of this file. What it does contain:
+
+* **Proved by hand, with a brute-force check on small cases (§12).**
+  On a tight order every loser must be compared with a cheaper label
+  of its own block. For a fixed optimum the block partition is
+  determined by the win counts, so a matroid has at most 4^n block
+  partitions and this counting route gives only a linear lower bound.
+* **Counts and corrections.** The hyperplane-tree orders on
+  Reed–Muller matroids, on which every heuristic here does worst,
+  number at most 2^(3n), so they are not a hard prior (§11). A claim
+  in §1 about short certificates was wrong and is corrected there.
+* **Negative measurements, binary matroids, mostly one seed.**
+  Nomination from sample optima (§7), cheap reference bases and
+  pruned hidden sets for SHORT_RELEASE and ROW_SKETCH (§10), and
+  pivot quicksort with free reductions (§14) all grow with n on
+  interleaved families.
+* **A potential that works on every partial order of at most six
+  labels and fails in general (§13).** Undetermined labels plus the
+  logarithm of the number of candidate bases. The per-step claim is
+  refuted by argument on projective-plane set maxima.
+* **A checklist (§14)** of five properties a hard family of orders
+  needs, with the cheap tool that wins when each fails. No known
+  family has all five, and two of the properties seem to work
+  against a third.
+
+The open step is the same as on `main`: either a family with all
+five properties, which a lower bound needs, or a way to pay for
+pivots whose benefit arrives later without the log* tower.
+
 ## 1. Where I think the question stands
 
 The best unconditional bound I can find in the notes is
