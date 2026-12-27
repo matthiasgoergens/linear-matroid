@@ -1,5 +1,8 @@
 # Refine both ends of an exchange with one shared forest
 
+[Hindsight priorities](PRIORITY_RADIUS.md) also give shrinkage for any
+measure chosen after the comparisons, at the same cost.
+
 Start with a certified sorted chain and n other labels. Each has a
 public interval of possible slots among the chain, numbered by the
 count of cheaper chain labels. Use strict priorities. Fix a public

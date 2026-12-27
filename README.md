@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Weighting ranks in hindsight](PRIORITY_RADIUS.md) forces bracket
+shrinkage even counting just the endpoints of a matching selected
+after the comparisons. The exceptional set can depend on the matching.
+
 [Refining both endpoints](FOREST_RADIUS.md) puts a common slot in
 every radius-r ball of a public graph in O(n r log₂(2r(1+log* n)))
 comparisons at fixed accuracy, with geometric growth along walks.
