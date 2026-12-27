@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Making groups interchangeable](GROUP_PRICES.md) has an exact error
+formula and costs at most two wrong bits per hidden price exception.
+
 [Unordered prices](UNORDERED_PRICES.md) remove the cost of ordering
 hidden cutoffs and allow arbitrary overlapping sets.
 

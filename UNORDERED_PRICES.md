@@ -1,5 +1,8 @@
 # One cutoff per set, without paying for their order
 
+[Making groups interchangeable](GROUP_PRICES.md) has an exact error
+formula and costs at most two wrong bits per hidden price exception.
+
 Suppose a public family of f sets can explain why the greedy basis
 rejected certain labels. We need only an explanation on the actual
 input, and it can use **overlapping** sets in an unknown order.
