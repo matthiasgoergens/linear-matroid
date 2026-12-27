@@ -726,3 +726,4 @@ import LinearMatroid.ParallelScores
 import LinearMatroid.ArrivalScores
 import LinearMatroid.ExchangeWindow
 import LinearMatroid.WindowGraph
+import LinearMatroid.ArrivalDecision
