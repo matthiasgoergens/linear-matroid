@@ -667,3 +667,4 @@ import LinearMatroid.BracketRadius
 import LinearMatroid.InterleavedCuts
 import LinearMatroid.LayoutSlack
 import LinearMatroid.RetireCut
+import LinearMatroid.DepthScan

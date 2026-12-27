@@ -1,5 +1,9 @@
 # How far does the optimum travel in a public order?
 
+[Recursive simulation](DEPTH_SCAN.md) gives linear expected
+comparisons for every fixed maximum deficit, also reporting every
+prefix basis.
+
 [Retiring old winners](RETIRE_CUT.md) removes the iterated log-star
 factor when every gap has deficit at most one, and recovers all
 prefix answers in the same bound.

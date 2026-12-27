@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[All prefix bases at bounded deficit](DEPTH_SCAN.md).
+Every fixed maximum layout deficit gives linear expected comparisons.
+The same simulator handles adaptive maximum queries whose replies
+draw arcs of bounded overlap.
+
 [One outstanding loss per gap](RETIRE_CUT.md).
 Recognise layouts with maximum deficit one and compute every prefix
 basis on them in expected linear comparisons, with one final audit.

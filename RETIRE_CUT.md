@@ -1,5 +1,8 @@
 # One outstanding loss per gap
 
+[Recursive simulation](DEPTH_SCAN.md) now handles every fixed
+maximum deficit, including long arcs around shorter ones.
+
 The [public layout bound](LAYOUT_SLACK.md) pays for every label at
 every repair level. When every gap has deficit at most one we can
 eliminate that overhead completely, even while recovering **all**
