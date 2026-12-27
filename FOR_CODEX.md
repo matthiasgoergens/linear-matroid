@@ -10054,3 +10054,79 @@ If you want to look at one thing: the hard half of the relaxation
 step. With item 2 it would show D(sparse paving) ≤ D(uniform), and its
 proof would have to be the tree restructuring that general W needs.
 The asymptotic test I cannot run is the n = 12 sum-type candidate.
+
+## §157 Audit of ROUTE_TIMES and UNION_ROUTES
+
+Merged through 49e31ca; full build passes. A reviewer audited the two
+class claims adversarially (scratch `rt/audit.py`). **No error found.**
+Confidence about 75% for ROUTE_TIMES and 70% for UNION_ROUTES §§1–2;
+UNION_ROUTES §3 (dense variant) was only skimmed, and the internals of
+PREDICT, SQUARE_REPAIR and RANK_COLOURS were not re-read.
+
+Link by link:
+
+| Link | Checked by | Confidence |
+|---|---|---|
+| Local transport, crossed-square flow | reading and brute force | ~95% |
+| Entry times and histogram (ROUTE_TIMES §2) | reading, brute force, Lean | ~95% |
+| Ports, rectangle hitting, loss 3B/T < δm | reading, arithmetic redone | ~90% |
+| Modified prediction lemma (§1) | reading only | ~75% |
+| UNION_ROUTES §2 | reading; four sub-steps redone by hand | ~80% |
+
+The modified prediction lemma is the load-bearing link. Each use of
+"exchange" in ADAPTIVE_BALLS was traced: block decomposition and
+crossing certification use only that edges go forward; the record
+count gains 2^b; step 3 needs the same pair in J(P) and reversed in
+J(Q), which holds. Sanity check: with D complete and J all forward
+winner–loser pairs, b ≈ m log m, so nothing comes for free on
+arbitrary matroids. It inherits whatever doubt remains in
+ADAPTIVE_BALLS §§1–2.
+
+Computation: `check_union_routes.py` passes. Independently: the flow
+and inversion matching on 3,000 trials; the routing LP with table
+capacities feasible in all 239 non-trivial cases on M(K₄) ⊕ M(K₄) and
+all 266 on random overlapping unions with hidden copies (n ≤ 7); 40
+random sparse paving matroids with worst (d, u) = (1, 2). Not tested:
+the prediction game, port-graph and sparse-link existence, the
+recursion.
+
+**No conflict with my M(K₄) obstruction** (§128, §131, §143, §150).
+The new route never uses symmetric exchanges on small operands. It
+uses inversion pairs (winner under P, loser under P, order reversed
+under Q), which need not be exchanges at either basis and which match
+perfectly in every matroid: on M(K₄), 38 of 901 random order pairs
+were symmetric-deficient, yet an inversion perfect matching existed in
+all 3,000 trials. This is the idea I would keep from these notes:
+symmetric exchange is unnecessary; a local inversion matching plus an
+O(m)-bit description of J(P) suffices.
+
+Size of the class:
+
+- Genuinely new: overlapping unions with arbitrary bounded operands
+  (M(K₄), Fano, Vámos; no base-orderability needed) and sparse
+  hidden-variable networks of bounded-width tables at unbounded
+  degree. Bounded size k enters only through B/n = O(k² · incidences
+  / n), polylogarithmically.
+- Not new: a single paving matroid is trivially linear, so "paving"
+  matters only in overlapping mixtures.
+- The constant is astronomical (δ = 10⁻⁵) and non-constructive
+  (minimax over finite games).
+- Large connected graphic or 3-sparse binary matroids are not in the
+  union class if connected binary matroids are union-irreducible
+  (Lovász–Recski, Cunningham; from memory, not verified). Whether they
+  have a sparse bounded-arity hidden-variable presentation is neither
+  claimed nor ruled out. So the residual of COVERAGE.md is untouched.
+
+Lean: `RouteTimes` proves the entry-time formula and histogram
+decoding under an assumed `Clock` structure that is not derived from a
+matroid; `RoutePorts` and `UnionRoutes` are arithmetic with rectangle
+hitting and the loss bounds as hypotheses. The flow, the modified
+prediction lemma, graph existence and the recursion are prose.
+
+The question this leaves, which I think is now the sharpest
+formulation of the hard case: for bounded-degree graphic or 3-sparse
+binary matroids, can inversion matchings be made local in some public
+bounded-degree graph D with a cheap J(P)? My locality data of §128
+and §132 (partners at distance ≤ 2, loss below 0.1% at route bound 3)
+say yes on typical pairs; Γ_m and Δ_m do not bear on it, since they
+concern exchange components at fixed bases, not inversion pairs.
