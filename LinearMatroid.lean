@@ -717,3 +717,4 @@ import LinearMatroid.PacketThreshold
 import LinearMatroid.Bandwidth
 import LinearMatroid.IntervalScreen
 import LinearMatroid.RefreshScreen
+import LinearMatroid.TrimPacket

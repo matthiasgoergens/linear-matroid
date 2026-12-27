@@ -1,0 +1,137 @@
+# Move a packet earlier by paying for its last few labels
+
+The [two-pointer method](REFRESH_SCREEN.md) needs the hidden blocks
+to occupy short intervals in the true order. Here they can be
+arbitrarily long. We count only the comparisons **inside** a block
+in the transitive closure P of the transcript. Long paths through
+other labels count too.
+
+Use strict cheap-first priorities. Set H = 1 + log* n,
+L = ceil(H log₂²(2H)). Fix integers 1 ≤ b ≤ d ≤ n. In any hidden
+partition into consecutive blocks W, let V_W consist of the labels
+with at most b weak predecessors and at most b weak successors
+**inside W** in P. Count the label itself both times. Put
+
+    z = n − Σ |V_W|,       s = Σ σ(V_W),
+
+where [simultaneous switches](SWING.md) are tested on the full
+original instance. The algorithm needs only b and d. In fact the
+sets W can be disjoint with overlapping spans if we count neighbours
+in their full true spans and include unassigned labels in z.
+
+**Prediction theorem.** In O(n + nL/d) expected additional weight
+comparisons, predict the minimum basis with expected Hamming error
+
+    ≤ z + d s + (2b+1)n/d.                                   (1)
+
+These are membership bits, with no requirement that the mask be
+independent. All unweighted work is free. The prediction works with
+any number of hidden blocks and no bounds on comparisons across them.
+
+For example, let B = ceil(L log₂(2L)). With bounded b, z = O(n/B)
+and s = O(n/B²), **exact optimisation costs expected O(n)**
+on this single transcript. Use d = B and [repair](REPAIR_FRONTIER.md),
+sorting for the finitely many small sizes with B > n. No hypothesis
+is made on any minor. More generally for s = O(n/L) and bounded b,
+z = O(n/√L), use d near √L and [sample potential](SAMPLE_POTENTIAL.md)
+for exact O(n √L log₂(2L)). Both examples allow arbitrarily large
+blocks. The first also applies for growing b with d near bB and
+s = O(n/(bB²)) when bB ≤ n.
+
+## The prediction
+
+Sample S at rate 1/d independently. For y in S take its packet
+of weak predecessors ↓y in P. Put the last b labels of **each**
+packet in a common reserve R, or the whole packet if shorter.
+An item used by many packets is paid for once. Key each packet
+by the true maximum of ↓y minus R. Ignore empty remainders.
+Different packets can now have the same key.
+
+For an unsampled x predict a loss if x is spanned by
+
+    Aₓ = R ∪ Dₓ ∪ ⋃ {↓y : y ∈ S, ↓y minus R strictly before x},
+
+where Dₓ contains the strict P-predecessors. Run a second copy on
+the reversed dual with the same sample and its own reserve to
+predict wins. Make either choice on conflict and an arbitrary
+choice on silence or sampled labels.
+
+**Every false loss spends one unit of reserve rank.** All of Aₓ
+lies in R plus the true cheaper prefix. Hence a flagged label loses
+when R is contracted first, counting reserve labels themselves as
+skipped. Every free winner in this scan also wins originally by
+diminishing returns. The difference in counts is exactly rank(R).
+Thus even if all tests use all of R, the total number of false
+losses is at most rank(R) ≤ b|S|. The dual pays another b|S|.
+
+**Why local rules suffice.** For x in V_W outside the sample, take
+a last rule naming x with partners in S ∩ V_W. By
+[redirection](PACKET_THRESHOLD.md#pack-a-downset-under-a-single-key)
+x is spanned by Dₓ plus the partners' packets, even for an impossible
+premise. For each partner y, all members of ↓y at or after x lie
+inside the span of W and number at most b. All went into R.
+Thus Aₓ includes every required packet. We flag x even if the
+premise itself was false. First rules work in the reversed dual.
+
+Call a label uncovered if no rule in either direction names it
+using other sampled partners in V_W. This ignores its own sample
+coin. The uncovered sampled labels in V_W are switchable by the
+[extreme rule lemma](SWING_INSERT.md#two-tests-against-a-sorted-list).
+So the expected total number uncovered in these sets is at most
+ds. Every remaining unsampled mistake charges a false flag. Adding
+z and the expected sample size proves (1).
+
+## Implementing the tests without ordering the sample
+
+Use [unordered batched selection](BATCH_SELECTION.md) for the last
+b members of each sampled packet. The total requested size has
+expectation at most bn/d ≤ n. Thus the cost is expected linear by
+concavity. Find all remaining packet maxima in one set maxima batch.
+
+Contract R and group the remaining packets by their new keys,
+taking unions on ties. Use the [sampled packet solve](PACKET_THRESHOLD.md#pack-a-downset-under-a-single-key)
+to obtain a basis tagged by these new keys. Repeated occurrences
+of a ground label need only its cheapest key, obtainable by one
+set minima batch. There are at most n remaining occurrences.
+Splitting large groups into chunks of L gives cost O(n + L|S|)
+in conditional expectation. The solver works for arbitrary packets.
+
+For each unsampled x insert a test packet ↓x with x last, immediately
+**before** any group keyed by x. Its last bit is zero exactly on
+the loss test, by prefix spanning. This includes loops after
+contraction. Use the [truncated jump and overflow algorithm](PACKET_THRESHOLD.md#truncate-and-handle-the-few-overflows-together)
+with cap d². Delete groups with key greater than **or equal to** x
+when computing the insertion bit. Equality needs no comparison.
+
+Why does the overflow bound still apply? The new packets depend
+on the coins and a direct own-coin identity for them would be
+unjustified. Instead let U be the union of the original ↓y for
+sampled y cheaper than x, and T the reserve plus all packets at
+new keys strictly cheaper than x. Then U ⊆ T since moving to
+the maximum of a subset can only advance a packet. Thus the gain
+
+    r(T ∪ ↓x) − r(T) ≤ r(U ∪ ↓x) − r(U)
+
+bounds the jump budget from above by an **original** packet gain.
+That original gain ignores x's coin. Its sum on sampled labels
+telescopes to at most n. The expected sum on outsiders is therefore
+at most (d−1)n, just as in the original analysis. This gives expected
+linear cost for all insertion bits and completes the proof.
+
+## Scope and checks
+
+With no comparisons and a single balanced uniform matroid, a set
+of half the ground can switch. Splitting into smaller consecutive
+blocks does not help since every subset of that size can switch.
+So (1) alone gives no general sublinear error guarantee. The useful
+tradeoff is between suppressing switches and avoiding too many
+within-block predecessors and successors.
+
+[TrimPacket.lean](LinearMatroid/TrimPacket.lean) proves the global
+false-loss charge and the rule implication from packet availability.
+The preparation, sampling, and comparison analysis are written proofs.
+[Finite checks](check_trim_packet.py) exercise both orientations and
+all samples on small binary instances. They compare the jump scan
+against direct rank tests, including reserve contraction and tied
+packet maxima, and check the rank charge and gain domination. They
+do not measure comparison cost.

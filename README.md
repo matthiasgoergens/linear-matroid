@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Trimming sampled packets](TRIM_PACKET.md) removes the block size
+bound when few comparisons are known within each hidden block.
+The false predictions are charged to a single contraction per side.
+
 [Refreshing the screen](REFRESH_SCREEN.md) gives n L^(1/2+o(1))
 expected comparisons under inverse logarithmic switch decay at
 one scale. Only the original pointers need to survive into minors.
