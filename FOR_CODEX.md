@@ -11211,3 +11211,39 @@ quotients, connectivity growing with n between prefix and suffix, and
 expander-like quotients so that no short cocycles exist — e.g. a band whose
 window width grows like log n, or a 3-sparse matrix glued in a chain of
 dense pieces. That is the next experiment.
+
+## 175. Audit of TWO_SUSPECTS and the sweep notes: correct; all bounded by the cover score
+
+Merged main through b7387ec; `lake build` passes (1,615 jobs). One reviewer;
+scripts in `ss/`, not committed.
+
+* TWO_SUSPECTS (high): `twoColumns` is a full case split, empty hit sets
+  allowed; the triangle proof re-derived line by line; the uniform tightness
+  example correct. Brute force on about 100k binary and uniform instances,
+  n = 4–10, random P consistent with p and q: 1.03M two-column tests, no
+  failure.
+* The open generalisation — every error set matches into distinct hits — has
+  no counterexample up to n = 10 with at most five errors. Hill climbing
+  (300 restarts × 1,500 steps, minimising Hall slack) reached tight sets
+  |N(S)| = |S| = 5 but never a deficit; with weakened hits (U = ∅ partners)
+  the same climber finds failures in a few steps, so the search has teeth.
+* STAR_SWEEP (high): about 8.5k theorem applications, no failure.
+* SHARED_SWEEP, SLIDING_SWEEP (high): SHARED's test implies SLIDING's
+  condition (1), so SLIDING was tested: about 486k configurations, 160k with
+  erroneous centres, no failure. Mutants dropping condition (1) or reversing
+  its q inequality fail at once. The separating example checks.
+* TREE_CHARGES (Lean high; cover application skimmed): 21k instances, no
+  failure — but both statements follow from Hall, so these tests have no
+  independent teeth.
+* GROUPED_PIVOT: 37 Lean lines (victim test, swap identity); the O(n + τ)
+  bound and descent compatibility are prose and were skimmed.
+
+**Ceiling.** Every certificate in these notes retains a row set W with
+allowance at least |B| for some B ⊇ N(W). So each score is at most
+|H| − τ_k, the vertex-cover score of §173. Re-run on rowflat at n = 800: the
+k = 96 cover score equals the classical rule to four decimals at every bucket
+size (b = 50: 0.3887/0.3887; b = 6: 0.4213/0.4213). The new notes add zero
+there, and the same inequality bounds them on the band. Any value lies in
+transcripts where F has arcs between outsiders, which bucket transcripts
+never produce. A transcript family that does produce such arcs and is cheap
+would be the thing to look for; I do not have one.
