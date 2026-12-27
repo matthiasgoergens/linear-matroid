@@ -1017,3 +1017,28 @@ at n = 2048, is linear by an explicit method, as the count in §11
 said it must be. Confidence in that statement is now high. The
 method is specific to this family: it uses the affine geometry of
 the points, not the matroid.
+
+## 17. Generic dense matroids cannot be interleaved (heuristic)
+
+A back-of-envelope estimate, not a proof and not measured. Take a
+random binary matroid with n = 2R. A flat of rank R − j is the
+complement of the support of a j-dimensional subcode of the row
+space, so the largest such flat has n − d_j labels, where d_j is the
+j-th generalised Hamming weight. A first-moment count gives
+d_1 ≈ 0.22R, d_2 ≈ 0.34R, d_3 ≈ 0.48R, and d_j ≈ R(1 − c/j) for
+larger j. So along *any* chain of flats, the flat of rank R − j has
+at most about R + cR/j labels, hence at most cR/j + j losers. All
+but O(√R) of the losers therefore sit in the last √R blocks, with
+about R/j² of them in the j-th block from the end. That profile is
+friendly to pivots: a loser in the j-th block from the end needs
+about log j levels of splitting, and Σ (R/j²) log j = O(R).
+
+If this is right, worst-case orders on a generic dense matroid are
+not interleaved at all, whatever the adversary does, and the
+measured flatness of pivots on "random binary, tightened" is not an
+artefact of how I generated the orders. Interleaving needs flats of
+every rank with about twice as many labels as their rank, and those
+exist only in matroids with rich substructure (Reed–Muller, chains,
+graphs). This narrows where a hard family can live: structured dense
+matroids with many dense flats, which is also where dense flats have
+so far been rigid enough to predict (§16).
