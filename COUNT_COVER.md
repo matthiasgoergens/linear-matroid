@@ -129,6 +129,29 @@ independent of path as well. This defines the required g. Its first
 increments are at most 5^b l_x. In a cube, any nonzero terms involve
 x, so the construction can indeed be separated by graph component.
 
+### Why the chain lower bounds need not add up to the optimum
+
+On four keys a,b,c,d sum four ordinary ranks. Use rank one on each
+of cd, bd and abd, and uniform rank two on acd, with loops outside
+the indicated sets. This has a ten-copy presentation. The longest
+drop paths for a,b,c,d have lengths 2,2,2,3 respectively. The first
+three are bounded by their singleton values and the last by its
+three other keys. Witness paths add bdc, ad, da, and bca respectively.
+
+Every exact helper actually needs ten copies. Write A(S),D(S) for
+its a and d increments. The target requires strict drops giving
+
+    A(∅) > A(b),    A(bd) ≥ 1,
+    D(∅) > D(a) > D(ab),    D(b) > D(bc) ≥ 1.
+
+The positive lower bounds come from a further drop when inserting
+c and a respectively. The common square over b forces
+
+    A(b) − A(bd) = D(b) − D(ab).
+
+Consequently A(∅)+D(∅) ≥ 6, one more than their summed path bounds.
+The other two keys still require two copies each.
+
 ## Escaping the heavy-key example
 
 Let h be **any** ordinary rank on m leaves. The target on leaves
@@ -175,7 +198,10 @@ be large on a sum of pair ranks where all the relevant comparisons
 can instead be asked directly.
 
 [Lean](LinearMatroid/CountCover.lean) proves the intersection argument
-and the intervening-key identity for a slide. The construction of
-orders, integer programme, cube argument and cost bounds are written
-proofs. The [test](check_count_cover.py) compares both maxima on
+and the intervening-key identity for a slide. [Double integration](LinearMatroid/IntegrateDrops.lean)
+constructs the integer submodular function from a symmetric cube table
+and proves that it has the prescribed drops. Its fields ignore
+already inserted keys and ignore x in the table for x. The construction
+of orders, integer programme, determinant estimate and cost bounds
+are written proofs. The [test](check_count_cover.py) compares both maxima on
 small instances by enumerating all compatible orders.
