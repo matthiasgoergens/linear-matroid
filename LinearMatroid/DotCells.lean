@@ -232,10 +232,10 @@ private theorem splitRank (S : Supports M p) (U V A : Mask α)
 
 /-- A rank drop over any mask respecting the support cut forces
 the two labels onto the same side. -/
-theorem parallelCell (S : Supports M p) (c A : Mask α) {x y : α}
+theorem supportedCell (S : Supports M p) (c A : Mask α) {x y : α}
     (side : ∀ z, A z ∨ z = y → ∀ b, S.s z b → A b ∨ (c b ↔ c z))
-    (wx : win M p x) (ax : M.r A < M.r (add x A))
-    (no : ¬M.r (add y A) < M.r (add x (add y A))) (cx : c x) : c y := by
+    (sx : (win M p x ∧ c x) ∨ (∀ b, S.s x b → A b ∨ c b)) (ax : M.r A < M.r (add x A))
+    (no : ¬M.r (add y A) < M.r (add x (add y A))) : c y := by
   apply Classical.byContradiction
   intro cy
   let U : Mask α := fun b => win M p b ∧ (A b ∨ c b)
@@ -257,14 +257,22 @@ theorem parallelCell (S : Supports M p) (c A : Mask α) {x y : α}
       exact fun b hb => ⟨S.ins z b hb,(side z (.inl hz) b hb).imp_right fun h => h.mpr cz⟩
     exact Or.inr (vr z (.inl hz) cz)
   have cut := splitRank xs full S U V A uv (by simp only [U,V]; grind) split
-  have ux : Sub (add x A) (join A U) := by
-    intro b hb
-    rcases hb with rfl|h
-    · exact Or.inr ⟨wx,Or.inr cx⟩
-    exact Or.inl h
-  have drop := dr M xs full ux V
-  have big := mono M xs full (A := win M p) (B := join (join A U) V) (by
-    rw [← uv]; intro b h; exact h.imp_left Or.inr)
+  have ux : M.r (add x U) ≤ M.r U := by
+    rcases sx with h|sx
+    · have u : U x := ⟨h.1,Or.inr h.2⟩
+      rw [show add x U = U by funext i; unfold add; grind]
+      exact Nat.le_refl _
+    apply Nat.le_of_not_gt
+    intro inc
+    exact Nat.not_lt_of_ge (S.span x) (Rank.smaller
+      (fun b h => ⟨S.ins x b h,sx b h⟩) inc)
+  have xu := M.diminish x U (join A U) (fun _ => Or.inr)
+  have uax := mono M xs full (A := add x A) (B := add x (join A U))
+    (fun _ h => h.imp_right Or.inl)
+  have drop := dr M xs full (show Sub (add x A) (add x (join A U)) from
+    fun _ h => h.imp_right Or.inl) V
+  have big := mono M xs full (A := win M p) (B := join (add x (join A U)) V) (by
+    rw [← uv]; intro b h; exact h.imp_left (fun g => Or.inr (Or.inr g)))
   have inc : M.r (join A V) < M.r (add x (join A V)) := by
     rw [show join (add x A) V = add x (join A V) by funext b; simp [add,join,or_assoc]] at drop
     omega
@@ -274,6 +282,12 @@ theorem parallelCell (S : Supports M p) (c A : Mask α) {x y : α}
     (fun _ h => h.imp_right Or.inr)
   apply no
   exact Rank.smaller (B := add y (join A V)) (fun _ h => h.imp_right Or.inl) (by omega)
+
+theorem parallelCell (S : Supports M p) (c A : Mask α) {x y : α}
+    (side : ∀ z, A z ∨ z = y → ∀ b, S.s z b → A b ∨ (c b ↔ c z))
+    (wx : win M p x) (ax : M.r A < M.r (add x A))
+    (no : ¬M.r (add y A) < M.r (add x (add y A))) (cx : c x) : c y :=
+  supportedCell xs full S c A side (.inl ⟨wx,cx⟩) ax no
 
 theorem dotCell (S : Supports M p) (c : Mask α) (hc : Respects S q c)
     {x y : α} (d : dot M p q x y) (cx : c x) : c y := by
