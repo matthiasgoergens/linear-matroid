@@ -1,6 +1,10 @@
 """Explanation lengths of SHORT_RELEASE.md for cheap choices of the basis B.
 
     nice uv run --no-project python explore_short_explanations.py [n ...]
+    nice uv run --no-project python explore_short_explanations.py hidden [n ...]
+
+The second form uses the hidden set X = B ∩ G (contract the basis labels
+that lose) instead of X = B.
 
 SHORT_RELEASE.md (main, 71b8a7d) proves the linear bound from this
 hypothesis: a basis B, found in O(q) comparisons, and a hidden X inside B of
@@ -123,5 +127,49 @@ def main():
                 sys.stdout.flush()
 
 
+
+
+# ------------------------------------------------------------------ hidden X
+def hidden_winners(vecs, order, basis):
+    """The hidden set X = B ∩ G: contract the basis labels that lose."""
+    from explore_sample_basis import project
+    rank = {e: i for i, e in enumerate(order)}
+    truth = greedy(vecs, rank)
+    x = [b for b in basis if b in truth]
+    xs = set(x)
+    drop = [b for b in basis if b not in xs]
+    dropped = set(drop)
+    keep = [e for e in order if e not in dropped]
+    sub = project({e: vecs[e] for e in keep}, [vecs[c] for c in drop])
+    return sub, keep, x
+
+
+def main_hidden():
+    sizes = [int(a) for a in sys.argv[2:]] or [128]
+    only = __import__("os").environ.get("FAMILY", "")
+    for n in sizes:
+        print("n = %d, hidden X = B ∩ G" % n)
+        for name, vecs, order in families(n, random.Random(1000 + n)):
+            if only not in name:
+                continue
+            print("  %s" % name)
+            rng = random.Random(5)
+            q = len(greedy(vecs, {e: i for i, e in enumerate(order)}))
+            for tag, basis in bases(vecs, order, rng):
+                sub, keep, x = hidden_winners(vecs, order, sorted(basis))
+                res = explanation_lengths(sub, keep, x)
+                w = len(res)
+                assert w == len(x)
+                hist = [sum(1 for d, _ in res if d == k) / w for k in (1, 2, 3, 4, 5)]
+                print("    %-32s |X|/q %.2f   d=1 %.2f  2 %.2f  3 %.2f  4 %.2f  5+ %.2f"
+                      "   mean d between %.2f and %.2f"
+                      % (tag, w / q, hist[0], hist[1], hist[2], hist[3], hist[4],
+                         sum(d for d, _ in res) / w, sum(u for _, u in res) / w))
+                sys.stdout.flush()
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "hidden":
+        main_hidden()
+    else:
+        main()

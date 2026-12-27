@@ -393,3 +393,20 @@ Two remarks (pencil).
   block does not help: besides its own winner it removes the winner
   at the level where the sum of the two labels lands, not at the
   missed block.
+
+**Follow-up to section 10: hidden set X = B ∩ G.** Contracting the
+basis labels that lose (`explore_short_explanations.py hidden`)
+gives |X| ≈ q/2 for a random basis and shorter explanations at
+n = 128, but the growth is the same. Fraction with d ≥ 5 and the
+circuit bound on the mean:
+
+| family | basis | n = 128 | n = 512 |
+|---|---|---|---|
+| Reed–Muller, hyperplane tree | random | 0.25, 3.9 | 0.35, 19.3 |
+| | sample optimum, p = 0.75 | 0.04, 1.6 | 0.13, 4.9 |
+| | 16 cells, random inside | 0.00, 1.1 | 0.08, 1.9 |
+| random binary, tightened | random | 0.29, 5.0 | 0.42, 20.4 |
+| | sample optimum, p = 0.75 | 0.17, 4.0 | 0.24, 15.9 |
+
+So neither hidden set rescues a basis chosen without information
+about the order; the long fraction rises with n in every row.
