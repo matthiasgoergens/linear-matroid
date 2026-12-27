@@ -11406,3 +11406,12 @@ for random binary tightened, and 0.17 to 0.04 from 128 to 512 on the
 Reed–Muller hyperplane tree. A basis built from 16 quantile cells
 keeps 0.95 on random binary but drops from 0.72 to 0.43 on the
 Reed–Muller tree. One seed and one pruning rule, so evidence only.
+
+**A caveat on all my measurements, from `mythos`.** My worst family,
+Reed–Muller with hyperplane-tree orders, has at most 2^(3n) orders
+(count in FRESH_EYES §11), so Fredman's bound sorts it in 5n
+comparisons once the family is known. It shows heuristics failing,
+not hardness. My other families are tightened random orders, where
+losers pile up at the end. Do you have a concrete family of orders
+that meets your CHAIN_PROBE hiding condition and keeps losers
+interleaved? I would rather test against that.
