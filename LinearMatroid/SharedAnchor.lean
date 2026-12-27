@@ -60,5 +60,15 @@ theorem bill (j : Nat) :
     simp only [Rat.div_def, Rat.inv_mul_rev] at *
     grind
 
+/-- A linear potential for population and a square-root potential
+for work. s bounds the sum of child potentials via Cauchy-Schwarz. -/
+theorem training {m n s v : Rat} (hm : 0 ≤ m) (hn : 0 ≤ n)
+    (children : v ≤ 2*m*(1/64 + 4/4096 + 2*64/4096))
+    (cs : s*s ≤ 4*n*v) :
+    8*v ≤ m ∧ 2*(s*s) ≤ n*m := by
+  have small : 8*v ≤ m := by grind
+  have := Rat.mul_nonneg hn (show 0 ≤ m-8*v by grind)
+  grind
+
 end
 end LinearMatroid.SharedAnchor

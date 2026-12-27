@@ -129,3 +129,64 @@ The matroid reduction and reconstruction are written proofs.
 [Enumeration](check_shared_anchor.py) checks arbitrary old sets,
 all fresh samples at p=1/4 and both directions on small binary
 and Vámos examples, including persistence from singleton children.
+
+## Removing the training oracle
+
+In fact only a **list procedure** is needed. Here is a precise
+sufficient condition. Keep the original hierarchy and reference
+throughout. For any release on m > 0 remaining labels, intersect
+the blocks with those labels. Start at the first level t with
+
+    4^t ≥ n/m,
+
+taking the root if necessary. Use levels t+j with independent rates
+δ/2^j, for δ = 1/4096. Suppose that given the two exact training
+answers a procedure returns covering lists with expected comparison
+cost **plus** expected total length O(√(nm)), uniformly over these
+releases. The expectation includes the marks for this call. Then
+the original optimum costs expected O(n) comparisons. The procedure
+may use the unweighted original instance. It must work without
+being given the answers of larger calls.
+
+Indeed the original absolute ranges still bound the projected
+ranges. Every subrelease is an original release with the other
+labels fixed to their reference bits, contributing a constant on
+each cut. Thus E uⱼ ≤ 2 C m / (δ 2^j), also valid if t was capped
+at the root since that cut has range zero. The blocks now have
+size at most 16^(t+j). Repeating the reconstruction with rate
+O((1+t+j)²) costs O(m(1+t)²) beyond list lengths. This is
+O(√(nm)) because (1+log x)² = O(√x) for x ≥ 1.
+
+For training in one polarity let R be the released rows in S,
+so E |R| ≤ 2δm. Independently retain each challenger with
+probability q = 1/64. Recursively solve the release of R and
+these sampled challengers. Filter all challengers against this
+answer, retaining those not spanned by strictly cheaper winners.
+The [shared filter](GROUP_REPORT.md#a-linear-filter-for-many-matroids)
+takes expected O(m) comparisons here. Conditional on R the expected
+retained count is at most |R|/q. Each challenger's eligibility
+ignores its own coin, and eligible heads are sampled winners.
+Every full training winner among challengers survives. Recursively
+solve on R and the retained challengers, keeping **all** R even
+if some are known to lose. Both calls are original releases.
+For dual training use the same rule and implement recursive dual
+calls by complementing answers to original primal releases.
+
+Across the four children of sizes mᵢ the expected sum is at most
+
+    2m (q + 4δ + 2δ/q) < m/8.
+
+Here we have even allowed m challengers in each direction.
+By Cauchy–Schwarz and Jensen the expected sum of √(nmᵢ) is at
+most √(nm/2). Empty calls cost nothing. For a formal termination
+argument, imagine drawing the recursion tree using the true
+sample answers. Expected nonempty population at depth d is at
+most m/8^d, so this tree is finite almost surely. Executing it
+bottom up in dependency order returns exactly those answers.
+Fresh randomness at each child justifies conditioning on its input.
+Summing the geometric comparison bills proves the assertion.
+
+Thus the open step in this reduction is finding **covering lists
+on releases**, even allowing the larger per-label budget in small
+recursive calls. The theorem also needs a hierarchy with the stated
+range decay. We do not have such hierarchies for arbitrary orders.
