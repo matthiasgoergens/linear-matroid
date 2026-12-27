@@ -956,3 +956,46 @@ alternations between winners and losers along its 128 labels, far
 from interleaved. One matroid, one size, single-label moves: weak
 evidence, and it says nothing about growth with n, which is where
 the hyperplane tree is bad.
+
+## 16. The third tool, made concrete on the two families that defeat the hybrid
+
+Both families on which the hybrid of §15 grows are solved in O(n)
+comparisons by predicting the *whole order* from dense flats and
+then checking the prediction with n − 1 comparisons of neighbours.
+Neither argument is implemented; confidence is high for the chain
+and medium for the tree (the sampling step is argued, not run).
+
+*Why checking is cheap.* If a predicted order g_1, (losers of block
+1), g_2, … is tight along a chain of flats, then comparing each block
+minimum with the next and each loser with its block minimum certifies
+everything: a loser is above g_i, which is above the rest of its
+circuit, and a winner is below everything outside the previous flat.
+That is n − 1 comparisons for all levels at once, where a pivot pays
+n per level.
+
+*Chains.* Start from the empty flat and repeatedly add the label
+whose closure gains most. On the dyadic and random-prefix chains
+this recovers the canonical chain of flats (g_1 and y_1 are parallel,
+then g_2 closes y_2, and so on) without any comparison.
+
+*Hyperplane tree on RM(r, m).* The first half of the order is the
+point set of a hyperplane. Sort a random sample of about 4m labels;
+its cheapest quarter lies in that hyperplane with high probability
+and spans it affinely, so the hyperplane is known after
+O(m log m) comparisons. Recurse inside it and inside its complement.
+A node with s points costs O(log² s) and there are n/s of them, so
+the total is O(n), and the result is a predicted order to check.
+
+*What is common.* In both cases a dense flat that is a prefix of the
+order is determined by very few labels plus free computation. The
+tool is: sort a small sample, compute the dense flats that its
+cheapest labels generate, predict that they are prefixes, recurse,
+and check once at the end. It fails where dense flats are abundant
+and unconstrained (Kruskal orders of a grid), which is where circuit
+rounds work, and where there are no dense prefix flats at all
+(random orders), which is where pivots work. A proof of linearity
+along these lines would need this trichotomy as a theorem with
+robust versions of all three tools, including what to do when a
+prediction is only partly right. I cannot state the theorem
+precisely, let alone prove it; finding a dense flat through given
+labels is itself a search I only know how to do by exhaustion.
