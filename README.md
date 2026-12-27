@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random contractions](RANDOM_SLOTS.md) reduce the general question to
+predicting one bit per label with a small constant error rate.
+
 [One test per outsider](SLOT_TRANSFER.md) transfers local prefix
 bounds across a sorted subset, allowing several long chains and
 arbitrary cross comparisons.

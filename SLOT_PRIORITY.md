@@ -101,3 +101,6 @@ cheap to use and accurate enough for optimisation.
 used for (2), the error charge for a flipped unqueried bit and the
 factorial ratio estimate. The distributional lower bound, transcript
 encoding and random priority analysis are written proofs.
+
+[Random priorities](RANDOM_SLOTS.md) give an equivalent formulation of
+the general problem via noisy predictions just before contractions.
