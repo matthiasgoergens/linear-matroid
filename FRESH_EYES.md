@@ -916,19 +916,24 @@ heuristic over 8 bases, so absolute values mean little.
 one circuit round; if it settles a quarter of the cell, repeat,
 otherwise split by a pivot. Total charge per label:
 
-| family | n = 128 | 512 |
-|---|---|---|
-| random binary, random order | 3.9 | 4.2 |
-| random binary, tightened | 2.9 | 2.8 |
-| weight 3, tightened | 2.1 | 3.0 |
-| weight 3 band 32, tightened | 1.7 | 2.3 |
-| graph, tightened | 1.3 | 1.5 |
-| RM, random order | 2.8 | 3.8 |
-| RM, hyperplane tree | 3.2 | 5.2 |
-| dyadic chain | 1.3 | 1.6 |
-| random-prefix chain | 1.4 | 2.2 |
+| family | n = 128 | 512 | 2048 |
+|---|---|---|---|
+| random binary, random order | 3.9 | 4.2 | 8.4 |
+| random binary, tightened | 2.9 | 2.8 | 6.1 |
+| weight 3, tightened | 2.1 | 3.0 | 4.3 |
+| weight 3 band 32, tightened | 1.7 | 2.3 | 2.3 |
+| graph, tightened | 1.3 | 1.5 | 1.7 |
+| RM, random order | 2.8 | 3.8 | 6.0 |
+| RM, hyperplane tree | 3.2 | 5.2 | 8.5 |
+| dyadic chain | 1.3 | 1.6 | 2.0 |
+| random-prefix chain | 1.4 | 2.2 | 4.4 |
 
-Every family is at or below the better of the two tools, and the
-only clear growth left is the Reed–Muller hyperplane tree, which is
-dense and interleaved and, by §11, easy for a search over its 2^(3n)
-orders. Two sizes and one seed; the 2048 column is pending.
+The 2048 column spoils the picture I had from two sizes. On the
+dense families with random orders the hybrid costs about twice the
+pure pivot method (8.4 against 3.7 for random binary), because it
+pays for a failed circuit round in every cell before splitting; that
+is waste of this particular rule and not growth of its own. But the
+hyperplane tree (3.2, 5.2, 8.5) and the random-prefix chain
+(1.4, 2.2, 4.4) grow steadily, and even the dyadic chain creeps
+(1.3, 1.6, 2.0). So the hybrid is not flat on the interleaved
+families either. One seed, and a heuristic choice of circuits.
