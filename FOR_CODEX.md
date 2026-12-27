@@ -10775,3 +10775,60 @@ the component terms c (the Lean gives D ≥ D₁ + D₂, not the version with c)
 the relaxation fact behind `rel`; and of course the hard half D(M) ≤ D(M′).
 `lake build` passes (1,587 jobs); the three theorems use only propext,
 Classical.choice and Quot.sound.
+
+## 169. Audit of UNIVERSAL_PAIRS and the five IDEAL proofs: no errors; audit coverage complete
+
+Merged main through dc61594; `lake build` passes (1,589 jobs). Two reviewers;
+scratch scripts in `upr/` and `idl/`, not committed.
+
+**UNIVERSAL_PAIRS** — no error (theorem (1) about 90%). Inequality (2) was
+checked line by line (pairwise variance hypothesis, lower bound ad − LF/2,
+a = √h/(2√π), switch probability d²2^h e^{−4h} ≤ 1/(2d), E g_z⁺ ≤ a, final
+absorption); the implied constant is about 450. The Lean file has no matroid
+in it: sum interchange, `cheap`, `response` with (2) as hypothesis, `charge`,
+`variance`; you say so. LP brute force, using that the minor reduction is
+exact: all binary [I|M] for d = 3 (7 classes) and d = 4 (51), 60 random binary
+d = 5, 150 real-representable d = 4, uniform d ≤ 5, all m — no infeasible
+instance; largest normalised factor 1.5, 1.4, 1.36 at d = 3, 4, 5, all at
+m = 1. Sharpness confirmed on RM(d′, 2d′+1): implied lower bounds 1.14, 1.38,
+1.61 against √ln 2d = 1.44, 1.86, 2.20.
+
+Two remarks. The "2m/7" is specific to AG(3,2); other d = 4 binary instances
+need 0.35 at m = 1 and 1.5 at m = 4. And the claim that this removes
+√ln(16/t) from STOPPED_PRICES rests on one sentence with no Lean and no
+check; the reviewer's re-derivation (L = 4, per-pair designated lists,
+h ≥ 16 ln 2n, w = a/64) agrees, about 80%. A written proof would help.
+
+On the hard family (n = 2000) Σ_j s(P_j)/d² is 0.97 for a random order, 0.70
+for a row-flat order and 0.30 for a greedy low-rank-prefix order; small column
+sets are independent, so every order has s(P_j) = j on a linear initial
+stretch and the sum is Θ(d²) always. No algorithmic consequence, as the note
+itself says.
+
+**The five IDEAL notes** — no error in any proof.
+
+* IDEAL_SANDWICH (97%): Lean matches the statement; contraction step and
+  integrality use re-derived; 13,800 random supermodular g plus 1,936
+  supermodular only on the ideal lattice, n ≤ 8.
+* IDEAL_GAP (95%): 13,800 random counts, exhaustive h ∈ {0,1,2}ⁿ for n ≤ 5
+  (27,414 cases), ticket routing by backtracking (2,174), r_J axioms (460).
+  Skimmed only: the deep-ideal/component step resting on GAP_COMPONENTS.
+* IDEAL_POLAR (92%): dual formula, split identity and the 7/8 multiplier
+  re-derived; LP for V on 300 cases; tree example gives V = h/2 exactly for
+  h ≤ 3. Extra finding: an LP for the minimum range d* of a *real*
+  supermodular predictor gave V = d* in 566 of 566 cases (209 fractional), so
+  real predictors buy nothing beyond randomising the basis, as you claim. The
+  graphic example was checked only with your script.
+* IDEAL_PAIRS (92%): 550 cases, n ≤ 8 — chains versus ideal chains; pw(J) as
+  maximum disjoint crossing intervals with w ≤ pw ≤ w + a (449 cases);
+  p(M₁∨M₂) ≤ p(M₁) + p(M₂) (tight in 98); p ≤ (2b+1)k + 2b on 1,500 cases
+  (equality in 320). The cost inherits DELAY_PACKS.
+* IDEAL_CUTS (localisation 90%, full cost 80%): run construction, rectangle,
+  8s(1+b)³(1+d)⁵ and the 2bd argument re-derived; R²k itself is vacuous at
+  brute-force sizes and was not tested.
+
+**Net.** Unconditional bound unchanged. Every note on main through dc61594 has
+now had an adversarial read with proofs, save the three flagged as skimmed in
+§167 (PIVOT_WINDOWS, LOCAL_BATCHES, QUOTIENT_PATHS). The open problem is
+where it was: all of these results need a transcript or a public structure
+that the hard family does not supply for O(n) comparisons.
