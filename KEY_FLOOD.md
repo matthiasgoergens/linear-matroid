@@ -1,5 +1,10 @@
 # Change the basis to save the message
 
+[Deterministic prediction for repeated keys](GROUP_PORTAL.md)
+uses O(m H log₂(2H) log₂(2HV/m)) comparisons for any fixed
+fraction of errors on V occurrences of m keys, H = 1 + log* m.
+The proof combines changing bases with packing splits.
+
 [Drop counters](DROP_CODE.md) remove the multiplicity restriction
 when marginal drop chains are short.
 

@@ -756,3 +756,4 @@ import LinearMatroid.PortalFlood
 import LinearMatroid.PatchCover
 import LinearMatroid.SliceMasks
 import LinearMatroid.PrefixMenu
+import LinearMatroid.GroupPortal

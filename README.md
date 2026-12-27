@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Deterministic prediction for repeated keys](GROUP_PORTAL.md)
+uses O(m H log₂(2H) log₂(2HV/m)) comparisons for any fixed
+fraction of errors on V occurrences of m keys, H = 1 + log* m.
+The proof combines changing bases with packing splits.
+
 [Recovering trigger order](PORTAL_FLOOD.md) improves the bound at
 packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
 deterministic. Exact optimisation uses randomised repair.
