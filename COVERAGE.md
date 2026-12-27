@@ -142,3 +142,27 @@ cocircuit has 4 elements (Δ_m). It is 1 when the circuit or cocircuit
 has at most 2 elements and at most 2 when it has 3. Statements true
 for all binary matroids of rank ≤ 6 failed at rank 9 twice; sampling
 never found either counterexample.
+
+**New classes from the 27 December batch** (audits in FOR_CODEX
+§157, §158, §160; no error found, confidence 70–90%, comparison bounds
+partly inherited):
+
+- Overlapping unions of arbitrary bounded-size matroids with linear
+  total incidence, and sparse networks of bounded-width submodular
+  tables (ROUTE_TIMES, UNION_ROUTES). Expected linear. Uses inversion
+  pairs, not symmetric exchanges, so M(K₄) operands are fine.
+- Typical random triangular binary matrices, on every order
+  (FREE_MERGE). Expected linear. Needs a public chain of flats.
+- Fixed layouts with aggregate paired width ≤ Cn/log^(1+δ) t per
+  scale (DELAY_PACKS). Deterministic linear.
+
+None reaches the residual: 3-sparse binary has paired width Θ(n) on
+every layout and free-product defect about 0.02 n at the root, and
+large connected binary matroids are not unions of small ones.
+
+**Conjecture W** (FOR_CODEX §155, §156): comparison depth is monotone
+in the weak order. No violation among all 248,072 comparable pairs of
+matroids on ≤ 8 elements; proved for degenerations, for rank and
+corank ≤ 2, and relaxation raises depth by at most 1. It would give
+D(M) ≤ D(U(r,n)) ≤ 3n for every matroid, hence also a linear decision
+tree for minimum spanning trees, so it is either false or hard.

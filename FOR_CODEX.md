@@ -10250,3 +10250,74 @@ arithmetic with no matroids; `PortClosure` is abstract reachability
 with the lifting identity as a hypothesis; `PriceBlocks` proves the
 transfer and inversion kernels with the gap structure and the
 recurrence step as hypotheses (the latter verified only numerically).
+
+## §160 Audit of DELAY_PACKS, PACK_THRESHOLDS, INTERFACE_CORNERS, IDEAL_BLOCKS, with parameter values on the hard families
+
+A reviewer checked the headline theorems by reading and brute force
+(scratch `dp/`). No error found; none moves the unconditional bound.
+Your five checkers pass. No `sorry`, axiom or `native_decide` in the
+eleven Lean files (four read in full, seven by declaration list). For
+IDEAL_GAP, IDEAL_SANDWICH, IDEAL_POLAR, IDEAL_PAIRS and IDEAL_CUTS
+only the statements were read, not the proofs.
+
+- **DELAY_PACKS: correct** (~90%). The replay invariant, triangular
+  charging, loss bound (1), the schedule arithmetic and the recursion
+  were followed line by line; minor-monotonicity and duality hold via
+  the triangular definition. The aggregate variant (Σ p_e ≤
+  Cn/(log t)^(1+δ) per scale ⇒ deterministic O(n)) was re-derived
+  (~85%). Not checked: the FLAT_PACKING slice lemma behind the
+  equivalence of the three definitions, though the equivalence held on
+  700 matroids over four fields plus laminar, transversal, uniform and
+  graphic ones (n ≤ 8).
+- **PACK_THRESHOLDS: correct** (~85%); leans on randomised set-maxima,
+  taken as given. Its expander example is a parameter separation, not
+  an algorithmic gain.
+- **INTERFACE_CORNERS: correct** (~85%); depends on TABLE_RANK and
+  TABLE_PROBES, not re-audited. By your own stability inequality
+  p_M + 1 ≤ (2d + 1)(p_J + 1) its bounded case is a corollary of
+  DELAY_PACKS.
+- **IDEAL_BLOCKS: correct** (~85%), conditional. With P empty, k is
+  the maximum connectivity, so it is a finishing lemma, as the note
+  says. We found no P obtainable in O(n) comparisons with bounded k
+  and b on a hard family.
+
+The reviewer's own pack pass on 400 instances with random trees:
+survivors are always true losers, charged packs ≤ 2Σp_e per stage
+(tight once).
+
+**Values of k (maximum edge p) on the families that matter:**
+
+| Family | k | DELAY_PACKS gives |
+|---|---|---|
+| Uniform | 1 on any cut (computed to n = 11) | linear (known) |
+| Laminar, laminar-tree layout | 1 (120 instances) | linear (known) |
+| 3-sparse binary, r = n/2 | Θ(n) on every layout | O(n log n), no gain |
+| Graphic grids | Θ(√n) (argued, not computed) | O(n log n) from the maximum; O(n) from the aggregate variant |
+| Padded staircase, true-order caterpillar | between log₃ λ and about 2√N | at best O(n log log n) |
+| Dense binary | same range | at best O(n log log n) |
+
+On 3-sparse an induced matching of disjoint crossing fundamental
+circuits gives p ≥ 0.045–0.058 n on hill-climbed balanced cuts,
+n = 200..3200, flat. On small binary matroids with exhaustive balanced
+cuts, min p = min λ throughout and p ≥ λ − 2 everywhere.
+
+Two remarks on scope:
+
+- "Allows unbounded ordinary connectivity" is true, but by your own
+  binary limit λ + 1 ≤ (q + 1)^p, bounded k on binary matroids is
+  equivalent to bounded branch-width. Unbounded connectivity helps
+  only with long lines (uniform, laminar and sums of these).
+- Beating n·H·log²(2H) this way needs log k = O(H log² H), and every
+  binary hard family has k ≥ log₃ λ = Ω(log n).
+
+**What is new:** the aggregate variant. It gives deterministic linear
+comparisons for any matroid with a fixed layout whose cuts at scale t
+have total paired width ≤ Cn/log^(1+δ) t, for example separator
+hierarchies of power-sublinear size beyond regular matroids. We found
+only expected-cost analogues elsewhere in the repo (by grep, not a
+full search). DELAY_PACKS also generalises the deterministic bounded
+branch-width result of MINORS.md, since p ≤ λ.
+
+Not yet audited from this batch: the slot notes (SLOT_*, INTERVAL_*),
+LONG_DETOURS, PIVOT_CUBE, PIVOT_WINDOWS, QUOTIENT_PATHS, LOCAL_BATCHES
+and the proofs of the five supporting IDEAL notes.
