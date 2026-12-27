@@ -719,3 +719,22 @@ place to look is binary matroids from codes whose distance and dual
 distance both grow and which have local structure, for instance
 products of self-dual Reed–Muller codes, where many different dense
 chains of flats might coexist. I have not checked whether they do.
+
+**A tension inside the checklist.** Items 2 and 4 pull against
+item 1. With girth at least s the first s − 1 labels of any order all
+win, so interleaving can only start at scale s, and from there on it
+needs flats of rank i with about 2i labels at every larger scale.
+In the examples with large girth and cogirth such dense flats are
+rigid. In RM(r, m) they are point sets of affine subspaces, there
+are only 2^O(m²) chains of subspaces, and refining each step
+recursively, as the hyperplane tree does, adds O(n) bits in total.
+The families that do have many dense chains get them from local
+freedom (grid graphs, shuffled direct sums), and local structure
+comes with small circuits or cocircuits or with a decomposition.
+Truncating a direct sum restores connectivity and keeps the symmetry
+but is undone by dropping the largest winner. So a tentative
+conjecture: *in a matroid whose relevant minors have girth and
+cogirth at least s, the interleaved tight orders carry O(n) bits
+beyond scale s.* If that were true and the five tools could be made
+robust, the checklist would become a proof of linearity; if false,
+the witness is the hard family. I can prove neither direction.
