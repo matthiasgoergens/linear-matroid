@@ -695,3 +695,4 @@ import LinearMatroid.AlternatingPeel
 import LinearMatroid.ErasedPeel
 import LinearMatroid.GroupVictims
 import LinearMatroid.PairTransport
+import LinearMatroid.FourPartners

@@ -1,5 +1,10 @@
 # How far can the survivor set move when we change the sample?
 
+[Four exchange partners](FOUR_PARTNERS.md). When two price orders
+have stable random-half filters with small rank deficit, their
+disagreements admit four nearly complete inversion matchings with
+no edge reuse.
+
 [Group insertions](GROUP_VICTIMS.md) show that repeated samples of
 one design must have nearly fixed membership rules if the paid
 filter stalls. Here is a sharp bound across designs. One solved
