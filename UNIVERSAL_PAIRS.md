@@ -1,5 +1,9 @@
 # Pair almost two entire bases before seeing prices
 
+[Perfect pairings after comparisons](IDEAL_MATCHING.md) avoid all known
+comparisons over real or complex representations if either shore may
+supply both ends. A related prediction bound holds for all matroids.
+
 Let B and C be bases of any matroid. Put X = B − C, Y = C − B,
 d = |X| = |Y| > 0. For a set A define
 

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Perfect pairings after comparisons](IDEAL_MATCHING.md) avoid all known
+comparisons over real or complex representations if either shore may
+supply both ends. A related prediction bound holds for all matroids.
+
 [One distribution on pairs](UNIVERSAL_PAIRS.md) matches, for example, 99% of two
 disjoint bases while charging every rank slack O(√log n). It also removes
 the inverse-separation logarithm from the fractional prediction bound.

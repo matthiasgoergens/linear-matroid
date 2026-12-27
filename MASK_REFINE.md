@@ -1,5 +1,9 @@
 # Random priorities and a constant bound over the reals
 
+[Perfect pairings after comparisons](IDEAL_MATCHING.md) avoid all known
+comparisons over real or complex representations if either shore may
+supply both ends. A related prediction bound holds for all matroids.
+
 **Update.** [Zeros-first refinement](ZERO_FIRST.md) proves the additive
 bound and K ≤ 2s for every matroid. It orders equal-count signatures
 with zeros first, reversing the previous bit convention.
