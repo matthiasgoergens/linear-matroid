@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One outstanding loss per gap](RETIRE_CUT.md).
+Recognise layouts with maximum deficit one and compute every prefix
+basis on them in expected linear comparisons, with one final audit.
+
 [Distance travelled in a public layout](LAYOUT_SLACK.md).
 Bounded average rank deficit across the gaps gives expected
 O(n (1 + J(n))) comparisons, where J iterates log-star itself.

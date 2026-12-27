@@ -666,3 +666,4 @@ import LinearMatroid.CapPacking
 import LinearMatroid.BracketRadius
 import LinearMatroid.InterleavedCuts
 import LinearMatroid.LayoutSlack
+import LinearMatroid.RetireCut

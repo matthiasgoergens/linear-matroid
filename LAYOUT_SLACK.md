@@ -1,5 +1,9 @@
 # How far does the optimum travel in a public order?
 
+[Retiring old winners](RETIRE_CUT.md) removes the iterated log-star
+factor when every gap has deficit at most one, and recovers all
+prefix answers in the same bound.
+
 Take any layout of the labels of a matroid. It need not resemble
 their price order. Write Aᵢ for its first i labels, G for the true
 minimum basis (break ties publicly), and put
