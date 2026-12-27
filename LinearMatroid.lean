@@ -748,3 +748,4 @@ import LinearMatroid.LocalLoad
 import LinearMatroid.ShiftLoad
 import LinearMatroid.ProxyLoad
 import LinearMatroid.RowDefect
+import LinearMatroid.OrderedRowDefect

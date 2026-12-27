@@ -1,5 +1,8 @@
 # When can several row minima be wrong together?
 
+[Charging mistakes to cheaper blockers](BLOCKER_HALL.md) weakens
+the suspension test and gives an exact matching interpretation.
+
 Take any matroid M and any family of subsets called rows. Nominate
 the cheapest label of every nonempty row. Count distinct nominees
 outside the minimum basis. **Their worst possible number has an
@@ -47,8 +50,9 @@ result at the initial U is a full linear extension.
 for empty P. `extract` converts the actual mistake count into a chain.
 `realise` constructs a duplicate-free ordering of the full complement
 of any reserved U from a chain. It may produce additional mistakes.
-The version with precedence constraints and applications below are
-written arguments.
+[OrderedRowDefect.lean](LinearMatroid/OrderedRowDefect.lean)
+proves both directions with precedence constraints, also allowing
+a specified mark per row. The applications below are written proofs.
 
 ## What suspensions cost
 
