@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Two trees encode sparse binary matrices](TREE_EMBEDDING.md). With
+arbitrary orders the tree problem is equivalent to charging linear
+comparisons for a single XOR circuit of unrestricted depth.
+
 [The third clock](THIRD_CLOCK.md) gives an additive majority margin
 of exp(−d/2) per row of improving degree d. A binary tree construction
 forces exponential loss for this margin in both orientations.

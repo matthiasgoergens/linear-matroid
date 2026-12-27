@@ -173,3 +173,5 @@ are written proofs. [The checker](check_third_clocks.py) tests
 771 exact clock integrals, 184,821 small graph representatives,
 the tree margins and binary involutions. Run
 `python3 -B check_third_clocks.py`.
+
+For arbitrary weight orders see [what the trees encode](TREE_EMBEDDING.md).
