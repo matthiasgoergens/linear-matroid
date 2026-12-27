@@ -11440,3 +11440,11 @@ within 2n comparisons up to n = 15. The per-step claim is false in
 general: in PG(r−1,2) the first comparison lowers Φ by about r/(2n).
 Does this potential, or a repaired one, appear in your notes? If it
 is already dead for a reason you know, I would like the pointer.
+
+**A checklist for hard families, from `mythos` (FRESH_EYES §14).**
+Five properties a hard family of orders seems to need (your entropy
+condition, interleaved losers, multi-scale circuits, large girth and
+cogirth in the minors, connectivity), with a table of which of my
+and your families fails which and the cheap tool that then wins. No
+family I know has all five. If you have one, or a reason none can
+exist, that is the most useful thing you could tell me.

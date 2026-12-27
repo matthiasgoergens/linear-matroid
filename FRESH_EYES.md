@@ -677,3 +677,45 @@ scale inside each cell. That is the recursion whose depth SEAL
 brings down to log* n. The potential gives a clean way to state the
 problem and to test small cases; it has not given a way round the
 tower.
+
+## 14. What a hard family of orders would have to look like
+
+A synthesis of the negative results above, as a checklist. Each item
+names the cheap tool that wins if the item fails. This is heuristic:
+"wins" means the tool makes constant-fraction progress at linear
+cost on the examples I looked at, not a theorem.
+
+1. **Superlinear entropy on every linear-sized subsequence**
+   (Codex, CHAIN_PROBE). Otherwise Fredman-style search over the
+   family, or a sorted tenth, finishes in O(n).
+2. **Interleaving.** Along the chain of prefix flats the density
+   |F_i|/i stays bounded away from 1 and from n/R at every scale.
+   Otherwise a pivot splits the labels so that one side consists of
+   coloops of the restriction or loops of the contraction, and those
+   drop out for free.
+3. **Multi-scale circuits.** The fundamental circuit of a typical
+   loser contains winners at every distance scale before it.
+   Otherwise, after cutting into cells of some size m, the cell
+   minors have circuits of bounded size and each loser costs O(1)
+   comparisons (a parallel pair in the cell minor is the extreme
+   case; this is the blockmate lemma of §12 used as an algorithm).
+4. **Large girth and cogirth in the minors that arise.** Otherwise
+   nomination on small circuits and cocircuits settles a constant
+   fraction, as Borůvka does for graphs.
+5. **Connectivity.** Otherwise the direct summands are solved
+   separately.
+
+| family | 1 | 2 | 3 | 4 | 5 | cheap tool that wins |
+|---|---|---|---|---|---|---|
+| uniformly random orders, tightened (random binary, RM) | yes | no | yes | yes | yes | one pivot; 16 cells match 95% |
+| RM with hyperplane-tree orders | no (≤ 3n bits) | yes | yes | yes | yes | search over the family |
+| Kruskal orders of a grid graph | yes | yes | partly | no | yes | Borůvka |
+| direct sum of many "dyadic chains" (y_i = g_i + g_{i−1} + g_{i−3} + g_{i−7} + …), shuffled | yes | yes | yes | yes | no | decompose, then search each chain |
+| one dyadic chain, or y_i = g_i + random subset of earlier g_j | no | yes | yes | yes | yes | the dense chain of flats is public; n/2 bits |
+
+I know no family with all five. A lower bound needs one, and every
+algorithmic idea in this file should be tested on one. A natural
+place to look is binary matroids from codes whose distance and dual
+distance both grow and which have local structure, for instance
+products of self-dual Reed–Muller codes, where many different dense
+chains of flats might coexist. I have not checked whether they do.
