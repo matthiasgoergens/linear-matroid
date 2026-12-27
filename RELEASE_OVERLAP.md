@@ -1,5 +1,9 @@
 # Two independent releases test for a productive batch
 
+[Sampling whole blocks](BLOCK_SPONSOR.md) certifies membership for
+every later block release containing the sample. Fair coins leave
+at most four times the mean cut cost in expected unresolved labels.
+
 [Missed rows](RELEASE_CUBE.md) obey an exact change-of-rate identity and compete with all hidden contractions.
 
 **[Two extra releases](PAIR_ENERGY.md).** After one exact random

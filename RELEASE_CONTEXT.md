@@ -1,5 +1,9 @@
 # One cut predicts every release
 
+[Sampling whole blocks](BLOCK_SPONSOR.md) certifies membership for
+every later block release containing the sample. Fair coins leave
+at most four times the mean cut cost in expected unresolved labels.
+
 Fix the strict weight order, a reference basis B of a matroid M, and a
 partition of the labels into blocks. Write X for the other labels.
 Releasing S means contracting B − S and deleting X − S. Write G_M(S)

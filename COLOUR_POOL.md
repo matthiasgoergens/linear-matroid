@@ -1,5 +1,9 @@
 # One shortlist per block for adaptive local releases
 
+[Sampling whole blocks](BLOCK_SPONSOR.md) certifies membership for
+every later block release containing the sample. Fair coins leave
+at most four times the mean cut cost in expected unresolved labels.
+
 Partition an arbitrary matroid with basis B into q nonempty blocks.
 Call B the rows, and the other labels challengers. Prices have a
 single strict order. For a block U consider **all** these questions.
