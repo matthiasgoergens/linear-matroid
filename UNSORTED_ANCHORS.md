@@ -1,5 +1,8 @@
 # Give each element the weight of its latest sampled predecessor
 
+[True-input windows](TRUE_WINDOW.md) replace the worst batch guarantee
+by a radius around the actual answer, using kth latest predecessors.
+
 **Update.** [Changing the reference basis](KEY_FLOOD.md) improves
 the sufficient batch-gain target to O(n/(H log₂²(2H))) in expectation,
 where H = 1 + log* n.

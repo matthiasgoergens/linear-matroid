@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[True-input windows](TRUE_WINDOW.md) weaken the sufficient preparation
+target to a constant error fraction on the actual order. Many
+incomparable predecessors can protect a single exchange.
+
 [Marked frontiers](FRONT_EXACT.md) compute the exact worst independent
 batch gain by a longest path, with a factor-four alternative that
 stores only the prefix set.

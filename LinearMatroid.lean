@@ -766,3 +766,4 @@ import LinearMatroid.SharedBoundary
 import LinearMatroid.CutDecoding
 import LinearMatroid.FrontCut
 import LinearMatroid.FrontExact
+import LinearMatroid.TrueWindow
