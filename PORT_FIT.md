@@ -1,5 +1,8 @@
 # How closely can a path relaxation follow a reference basis?
 
+[Arbitrary transcripts and auxiliary matroids](IDEAL_LIFT.md) admit
+the same minimax formula when the relaxation can be chosen freely.
+
 Fix **any** basis B of a matroid M and an ordered partition into price
 buckets. All orders inside a bucket are allowed. We minimise and use
 strict priorities. A possible prefix consists of some complete buckets

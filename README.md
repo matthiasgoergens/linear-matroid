@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Arbitrary comparison transcripts](IDEAL_LIFT.md) admit an exact
+minimax fit to any auxiliary matroid with just two extra selections.
+
 [Fitting a path to a basis](PORT_FIT.md) gives an exact minimax formula
 for any matroid and ordered buckets. With the optimum supplied the
 layout lower bound is tight for every error scale in the worst case.

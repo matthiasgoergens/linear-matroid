@@ -599,3 +599,4 @@ import LinearMatroid.SlotPivot
 import LinearMatroid.PortClosure
 import LinearMatroid.PortSorting
 import LinearMatroid.PortFit
+import LinearMatroid.IdealLift
