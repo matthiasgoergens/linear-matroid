@@ -1,5 +1,10 @@
 # The possible partners of a label form a connected graph
 
+[Sorting a separator](SWAP_SHORE.md) splits the possible-exchange
+graph without comparing across the cut. Summable separator costs
+give deterministic linear comparisons. Hitting every triple that
+can change an exchange partner leaves a matching.
+
 Fix a matroid, a comparison transcript P and a label x. Let G be the
 [possible-exchange graph](SWAP_COMPONENTS.md). Its neighbours of x
 are the possible partners of x. Break weight ties consistently.

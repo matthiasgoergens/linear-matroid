@@ -1,5 +1,10 @@
 # Which pairs can still change the optimum?
 
+[Sorting a separator](SWAP_SHORE.md) splits the possible-exchange
+graph without comparing across the cut. Summable separator costs
+give deterministic linear comparisons. Hitting every triple that
+can change an exchange partner leaves a matching.
+
 [Queries between two bases](GAP_QUERIES.md) characterise fixed
 comparisons for an intermediate set and reduce both endpoints to
 disjoint problems whose ranks sum to the gap.

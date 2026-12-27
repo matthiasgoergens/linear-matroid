@@ -757,3 +757,4 @@ import LinearMatroid.PatchCover
 import LinearMatroid.SliceMasks
 import LinearMatroid.PrefixMenu
 import LinearMatroid.GroupPortal
+import LinearMatroid.SwapShore

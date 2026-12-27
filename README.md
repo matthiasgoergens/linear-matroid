@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sorting a separator](SWAP_SHORE.md) splits the possible-exchange
+graph without comparing across the cut. Summable separator costs
+give deterministic linear comparisons. Hitting every triple that
+can change an exchange partner leaves a matching.
+
 [Deterministic prediction for repeated keys](GROUP_PORTAL.md)
 uses O(m H log₂(2H) log₂(2HV/m)) comparisons for any fixed
 fraction of errors on V occurrences of m keys, H = 1 + log* m.

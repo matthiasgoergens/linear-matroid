@@ -24,13 +24,18 @@ theorem plus {A : Mask α} (i : ideal p A) (a : avail p A y) :
 theorem more {A : Mask α} (a : avail p A x) (ne : x ≠ y) :
     avail p (add y A) x := ⟨fun h => h.elim ne a.1,fun t u => .inr (a.2 t u)⟩
 
-/-- Two steps can change the colour of the first drop only if all
-three edges occur. -/
-theorem triangle (h : linked M p x B) {A : Mask α} (i : ideal p A)
-    (a : avail p A x) (b : avail p A y) (c : avail p A z)
-    (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z)
-    (w : wins M x A) (l : ¬wins M x (add y (add z A)))
-    (same : wins M x (add y A) ↔ wins M x (add z A)) : B y ↔ B z := by
+/-- A single ideal witnessing a possible change of the dropping partner. -/
+def turn (M : Rank α) (p : α → α → Prop) (x y z : α) :=
+  ∃ A, ideal p A ∧ avail p A x ∧ avail p A y ∧ avail p A z ∧
+    x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ wins M x A ∧ ¬wins M x (add y (add z A)) ∧
+    (wins M x (add y A) ↔ wins M x (add z A))
+
+def localLink (M : Rank α) (p : α → α → Prop) (x : α) (B : Mask α) :=
+  ∀ y z, turn M p x y z → (B y ↔ B z)
+
+theorem edges (t : turn M p x y z) :
+    edge M p x y ∧ edge M p x z ∧ edge M p y z := by
+  obtain ⟨A,i,a,b,c,xy,xz,yz,w,l,same⟩ := t
   have comm : add z (add y A) = add y (add z A) := by funext t; simp [add,or_left_comm]
   have l' : ¬wins M x (add z (add y A)) := by rw [comm]; exact l
   have a₁ := M.diminish y A (add z A) (fun _ u => .inr u)
@@ -43,18 +48,30 @@ theorem triangle (h : linked M p x B) {A : Mask α} (i : ideal p A)
   have f := M.step x (add z A)
   have g := M.step x (add y (add z A))
   by_cases t : wins M x (add y A)
-  · refine h y z (dropEdge (plus i c) (more a xz) (more b yz) xy (same.mp t) l)
-      (dropEdge (plus i b) (more a xy) (more c yz.symm) xz t l')
-      ⟨yz,add x A,plus i a,more b xy.symm,more c xz.symm,?_⟩
+  · refine ⟨(dropEdge (plus i c) (more a xz) (more b yz) xy (same.mp t) l),
+      (dropEdge (plus i b) (more a xy) (more c yz.symm) xz t l'),
+      ⟨yz,add x A,plus i a,more b xy.symm,more c xz.symm,?_⟩⟩
     rw [eq z,eq y,eq y]
     have := same.mp t
     unfold wins at *
     omega
-  · refine h y z (dropEdge i a b xy w t) (dropEdge i a c xz w (mt same.mpr t))
-      ⟨yz,A,i,b,c,?_⟩
+  · refine ⟨(dropEdge i a b xy w t), (dropEdge i a c xz w (mt same.mpr t)),
+      ⟨yz,A,i,b,c,?_⟩⟩
     have := mt same.mpr t
     unfold wins at *
     omega
+
+theorem weaken (h : linked M p x B) : localLink M p x B :=
+  fun u v t => h u v (edges t).1 (edges t).2.1 (edges t).2.2
+
+/-- Two steps can change the colour of the first drop only if all
+three edges occur. -/
+theorem triangle (h : linked M p x B) {A : Mask α} (i : ideal p A)
+    (a : avail p A x) (b : avail p A y) (c : avail p A z)
+    (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z)
+    (w : wins M x A) (l : ¬wins M x (add y (add z A)))
+    (same : wins M x (add y A) ↔ wins M x (add z A)) : B y ↔ B z := by
+  exact weaken h y z ⟨A,i,a,b,c,xy,xz,yz,w,l,same⟩
 
 /-- Colour of the first step at which x loses, peeling a fixed
 reverse linear extension. Used only on prefixes where x loses. -/
@@ -62,7 +79,7 @@ def colour (p : α → α → Prop) (M : Rank α) (x : α) (B : Mask α) : List 
   | [], _ => False
   | y::ys, A => if A y ∧ ¬ p y x then (if wins M x (erase A y) then B y else colour p M x B ys (erase A y)) else colour p M x B ys A
 
-theorem last (tr : ∀ a b c, p a b → p b c → p a c) (h : linked M p x B) (irr : ∀ v, ¬p v v)
+theorem last (tr : ∀ a b c, p a b → p b c → p a c) (h : localLink M p x B) (irr : ∀ v, ¬p v v)
     (xs : List α) (o : order p xs) (A : Mask α) (i : ideal p A)
     (a : avail p A x) (b : avail p A y) (xy : x ≠ y)
     (ins : ∀ t, A t → ¬p t x → t ∈ xs) (m : y ∈ xs) (l : ¬wins M x (add y A)) :
@@ -95,7 +112,7 @@ theorem last (tr : ∀ a b c, p a b → p b c → p a c) (h : linked M p x B) (i
       have dz : avail p D z :=
         ⟨fun v => v.2 rfl,fun t u => ⟨i t z u zA.1,fun e => irr z (e ▸ u)⟩⟩
       have back : add z D = A := by funext v; unfold D add erase; grind
-      have tri := triangle h di dx dy dz xy xz yz
+      have tri := fun w l same => h y z ⟨D,di,dx,dy,dz,xy,xz,yz,w,l,same⟩
       rw [back] at tri
       have u : wins M x A → wins M x D := Rank.smaller (fun _ v => v.1)
       have v : wins M x (add y D) → wins M x D := Rank.smaller (fun _ v => Or.inr v)
@@ -110,7 +127,7 @@ theorem last (tr : ∀ a b c, p a b → p b c → p a c) (h : linked M p x B) (i
       rw [colour,colour,ite_eq_right na,ite_eq_right zA]
       exact ih tail A i a b s my l
 
-variable (tr : ∀ a b c, p a b → p b c → p a c) (h : linked M p x B)
+variable (tr : ∀ a b c, p a b → p b c → p a c) (h : localLink M p x B)
     (irr : ∀ v, ¬p v v) (xs : List α) (o : order p xs) (full : ∀ t, t ∈ xs)
 include tr h irr o full
 
@@ -163,15 +180,20 @@ theorem witness (e : edge M p x y) :
   · intro t v
     exact ⟨fun e => ax.1 (e ▸ v),fun xt => ax.1 (ai x t xt v)⟩
 
-theorem connected (ey : edge M p x y) (ez : edge M p x z) : B y ↔ B z :=
+theorem localConnected (ey : edge M p x y) (ez : edge M p x z) : B y ↔ B z :=
   (witness tr h irr xs o full ey).symm.trans (witness tr h irr xs o full ez)
+
+omit h tr irr o full in
+theorem connected (trans : ∀ a b c, p a b → p b c → p a c) (links : linked M p x B)
+    (ir : ∀ v, ¬p v v) (ys : List α) (ord : order p ys) (all : ∀ t, t ∈ ys) (ey : edge M p x y) (ez : edge M p x z) :
+    B y ↔ B z := localConnected trans (weaken links) ir ys ord all ey ez
 
 omit h in
 theorem matching (none : ∀ u v, edge M p x u → edge M p x v → ¬edge M p u v)
     (ey : edge M p x y) (ez : edge M p x z) : y = z := by
   have sep : linked M p x (fun t => y = t) :=
     fun u v a b c => (none u v a b c).elim
-  exact (connected tr sep irr xs o full ey ez).mp rfl
+  exact (localConnected tr (weaken sep) irr xs o full ey ez).mp rfl
 
 end
 end LinearMatroid.SwapLink
