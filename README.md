@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Delaying local solves](RANGE_BILL.md) charges the general comparison
+rate at each merge to the winner-count range lost there. This gives
+an expected bound for laminar repair sensitive to local problem sizes.
+
 [Repair after branching quotas](LAMINAR_MERGE.md) costs deterministic
 O(n log₂(2+k)) comparisons for relaxed nullity k. Overlapping
 prerequisites incur an additional rank term inside the logarithm.
