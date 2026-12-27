@@ -1,5 +1,10 @@
 # Nearly minimum covers without learning the offending pairs
 
+[Leave two improving exchanges per outsider](STAR_DELETION.md).
+A linear-comparison search finds a reduction to two spanning forests
+with expected deletion cost at most 3a+b+εn when removing a rows
+and b outsiders would suffice.
+
 [Submodular costs](SUBMODULAR_PIVOT.md) allow rank charges and jointly optimised public choices with additive error.
 
 A public graph proposes comparisons of n labels. Its hidden graph H

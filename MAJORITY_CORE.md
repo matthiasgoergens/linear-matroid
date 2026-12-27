@@ -1,5 +1,10 @@
 # Find a contraction whose possible winners have a majority
 
+[Leave two improving exchanges per outsider](STAR_DELETION.md).
+A linear-comparison search finds a reduction to two spanning forests
+with expected deletion cost at most 3a+b+εn when removing a rows
+and b outsiders would suffice.
+
 [Extra contraction rank](SHIELD_MARGIN.md) measures exactly the
 majority margin for series pairs and the longest known chain for
 graphic pair requests.

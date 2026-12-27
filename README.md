@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Leave two improving exchanges per outsider](STAR_DELETION.md).
+A linear-comparison search finds a reduction to two spanning forests
+with expected deletion cost at most 3a+b+εn when removing a rows
+and b outsiders would suffice.
+
 [Testing a survivor proposal](SAMPLED_PARTNERS.md) uses a constant
 number of unweighted sample bases. One list of masks works for all
 proposed sets and orders with small empirical errors.
