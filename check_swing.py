@@ -2,6 +2,7 @@
 from collections import defaultdict
 from itertools import combinations, permutations
 from random import Random
+from check_swing_geometry import check_geometry
 
 
 def subsets(mask):
@@ -129,6 +130,7 @@ def check(n, pred, rank):
             assert len(family) <= len(shattered) <= sum(clique[t] for t in subsets(u))
             if k == 1 and max(best) <= 1:
                 assert len(family) == u.bit_count() + 1
+    check_geometry(pred, rank, members, ideals, orders, switches)
     return len(orders)
 
 

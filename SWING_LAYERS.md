@@ -1,5 +1,8 @@
 # Charging prefix deficits to simultaneous switches
 
+[One tall chain](SWING_BRIDGE.md) permits arbitrary cross comparisons
+when the other labels have bounded height.
+
 [Long sorted chains](SWING_CUT.md) of arbitrary lengths and number
 admit exact expected linear comparisons at bounded switch size,
 including a version with exceptional comparisons.

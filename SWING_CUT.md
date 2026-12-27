@@ -1,5 +1,8 @@
 # Long sorted chains and small simultaneous switches
 
+[One tall chain](SWING_BRIDGE.md) permits arbitrary cross comparisons
+when the other labels have bounded height.
+
 Suppose the known weight order P is a disjoint union of sorted chains.
 There can be arbitrarily many chains of arbitrary lengths. Let s be the
 largest [simultaneous switch](SWING.md). Then an exact minimum basis
@@ -129,7 +132,7 @@ charge from these exceptions is at most a constant times
     Σ_j 4^j z_j (log₂(2+sw)+j).
 
 This follows by propagating each extra size term through the
-geometrically decreasing recurrence. Thus even a width-one decomposition
+geometrically decreasing recurrence. Thus a width-one decomposition
 need not survive at every accuracy if the remaining exceptional
 population is small enough.
 

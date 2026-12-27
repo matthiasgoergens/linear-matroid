@@ -605,3 +605,4 @@ import LinearMatroid.SwingDefect
 import LinearMatroid.SwingSample
 import LinearMatroid.SwingLayers
 import LinearMatroid.SwingCut
+import LinearMatroid.SwingBridge
