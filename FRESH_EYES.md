@@ -765,3 +765,22 @@ until the cells are small. The banded family turns upward once n is
 much larger than its band. All three growing families fail item 1,
 so they are easy for a search over the family; what the table shows
 is that pivots and local reductions alone do not see that.
+
+**Correction to item 4.** "Large girth and cogirth" is not the right
+condition. A graph of degree s and girth s has both, and Borůvka
+still works on it at linear cost, because its vertex stars are
+cocircuits in which every label lies exactly twice: total size 2n,
+however large s is. What blocks Borůvka is the absence of any family
+of cocircuits of total size O(n) whose minima are Ω(R) distinct
+labels, and dually for circuits and losers. With cogirth s that
+needs total size Ω(Rs), so it is blocked only when the rank is
+balanced, R = Θ(n); the high-degree graph escapes by having
+R = 2n/s. Item 4 should read: *balanced rank, and no linear-sized
+family of circuits or cocircuits with linearly many distinct
+extremes, in the minors that arise.* Gluing balanced gadgets of
+large girth and cogirth along a sparse graph by 2-sums gives local
+freedom and keeps both large, but a 2-sum decomposes for the
+optimisation as well (the basepoint stands for one bottleneck label
+of the other side, found by two solves of that side), so it is no
+harder than its gadgets. A hard family would need the same local
+freedom with gluing of growing connectivity.
