@@ -689,3 +689,4 @@ import LinearMatroid.SeriesShield
 import LinearMatroid.ShieldMargin
 import LinearMatroid.ShieldChain
 import LinearMatroid.FilterResidual
+import LinearMatroid.ReverseForecast

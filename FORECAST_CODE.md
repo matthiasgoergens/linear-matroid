@@ -1,5 +1,10 @@
 # Paying for every rank forecast with one sort
 
+[Forecasting whole bucket addresses](REVERSE_FORECAST.md) removes
+the logarithmic penalty on each interval's random-half deficit.
+A backwards count gives a deterministic sorting bound and an
+expected comparison bound for stopping at unordered buckets.
+
 The [pivot algorithm](PREFIX_FORECAST.md) paid linear overhead at
 each level even when its predictions were excellent. We can remove
 that repetition. Under its hereditary power bound this improves
