@@ -140,3 +140,36 @@ threshold is tightened. For distance use consecutive positions in
 the induced order on U after interpreting the order tests in the full
 instance, or count intervening anchors directly by monotonicity. The
 sampling and time bounds are written proofs.
+
+[The finite check](check_swing_sample.py) assigns arbitrary rules to
+tuples and enumerates every sample and retained subsample for each
+fixture. It checks the seed bound, discrepancy inequality, threshold
+locality, capped gap counts and the full-sample expectation.
+
+## Without a uniform switch bound
+
+Keep the rules on nonswitchable tuples only. In any true interval I
+write w(I) for the largest subset of I all of whose (k+1)-tuples
+are switchable, allowing sets of size at most k. With the full sample
+the additional expected cost is at most a constant times
+
+    n + Σ_{dyadic t ≤ n} Σ_{blocks I of length t} w(I),
+
+including the short last block. Indeed the same coin flip now leaves
+at most w(I) uncovered anchors in I. The algorithm is unchanged and
+does not know any of the blocks. For example w(I) ≤ C |I|^α with
+α < 1 gives linear expected cost. This version needs the bound only on
+the actual order and charges neither for describing it nor for learning
+the interval boundaries.
+
+There is also a density version of the adaptive result. Suppose that
+in the partition into true blocks of some sufficiently large constant
+size b the sum of w(I) is at most ηn. In the seed proof, for |D| > m,
+the expected omissions are at most |D|w(I)/(m+1). Thus the additive
+loss apart from discrepancy is at most bηn/(m+1). One can sharpen the
+discrepancy estimate by counting at most (eb/m)^m seeds for m ≤ b,
+using the binomial expansion at m/b. For any desired ε choose m/b
+a sufficiently small positive constant to make the expected total
+discrepancy at most εn, then η sufficiently small to make the
+omissions at most εn. This requires control at only **one scale**.
+The hypothesis is on the true blocks before drawing the sample.
