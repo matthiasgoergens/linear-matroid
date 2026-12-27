@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Compress repeated keys using signed ranks](SIGNED_SKETCH.md).
+A fractional fit of greedy counts can pay for a small recursive
+solver. A dual test asks for correlation with one ordinary matroid.
+
 [Pay less when projections keep choosing the same winners](UNION_CHARGE.md).
 With total rank at most n, a sublinear union lets us recover the
 whole table with linear overhead and sublinear recursive input.
