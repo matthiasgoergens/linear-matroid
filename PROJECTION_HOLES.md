@@ -1,5 +1,8 @@
 # Four released rows can test arbitrary graphs
 
+[Leaving out the largest child](LIGHT_QUERIES.md) charges only pairs
+across smaller children and gives a logarithmic bound for large tables.
+
 [Three-row tables](TRIPLE_TABLE.md) give an instance-sensitive bound
 using the splits where three-row witnesses can add new winners.
 

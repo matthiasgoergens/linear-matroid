@@ -731,3 +731,4 @@ import LinearMatroid.TargetPivot
 import LinearMatroid.TargetGame
 import LinearMatroid.ProjectionHoles
 import LinearMatroid.TripleTable
+import LinearMatroid.LightQuery

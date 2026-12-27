@@ -1,5 +1,8 @@
 # Three released rows via two kinds of table search
 
+[Leaving out the largest child](LIGHT_QUERIES.md) charges only pairs
+across smaller children and gives a logarithmic bound for large tables.
+
 Fix any basis B, outside set T and strict cheap-first order on T.
 Write F(J) for greedy on T after contracting B − J. We want the
 union U₃ over |J| ≤ 3. Here is an instance-sensitive algorithm for
