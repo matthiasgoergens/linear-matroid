@@ -647,3 +647,4 @@ import LinearMatroid.SignedSketch
 import LinearMatroid.HeavyKey
 import LinearMatroid.CountCover
 import LinearMatroid.IntegrateDrops
+import LinearMatroid.DropCode

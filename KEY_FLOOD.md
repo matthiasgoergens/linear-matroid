@@ -1,5 +1,8 @@
 # Change the basis to save the message
 
+[Drop counters](DROP_CODE.md) remove the multiplicity restriction
+when marginal drop chains are short.
+
 [Sampling whole blocks](BLOCK_PILOT.md) permits private competition
 and an arbitrary shared submodular cost. It gives linear comparisons
 with bounded blocks and O(n/(H³ log₂⁸(2H))) shared bits, H = 1 + log* n.

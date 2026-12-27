@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Count the drops, forget the prices](DROP_CODE.md).
+A joint greedy answer needs one bounded counter per key outside
+a known chain. Prediction can tolerate arbitrarily many copies
+when the number of marginal drops stays small.
+
 [Distinguish counts without fitting their values](COUNT_COVER.md).
 A nested test characterises exactly what one auxiliary greedy answer
 determines. The heavy-key family has a linear-size helper.
