@@ -31,17 +31,25 @@ condition is open. In a uniform matroid of rank q ≥ 3 every reference
 basis gives just the first three labels, so the second option matters.
 Ordinary selection handles that example.
 
-**A jump from two to three.** Take q coordinate rows and another
-basis of q vectors. The two cheapest labels are outsiders whose
-restrictions to every pair of coordinates are independent (use the
-all-ones vector and the vector of distinct positive indices). Complete
-them to the other basis with q−2 coordinate copies. Put the original
-coordinates next in weight order, then the copies. Every pair release
-elects exactly the two cheap outsiders. Every triple adds its cheapest
-coordinate, since the other two coordinates already see independent
-restrictions. Thus |U₂| = 2 but |U₃| = q. This illustrates the gain
-for a fixed reference basis. This particular instance is also easy
-by other means.
+**A jump from two to three, in both directions.** Represent two
+bases by [I | A] over the rationals, q ≥ 5. The first two columns
+of symmetric A are the all-ones vector and (1,2,…,q). The trailing
+(q−2)-square block is tI. Choose a nonzero integer t making A
+invertible. The leading coefficient of its determinant in degree
+q−2 is the leading two-by-two determinant, which is one.
+Put every A label before every I label. Within A use increasing
+index and within I decreasing index. Take I as the reference.
+
+Every pair release elects exactly the first two A labels, since
+the restrictions of those columns to every pair are independent.
+On any triple of trailing coordinates the next winner is the
+A column of smallest index in the triple. Its restriction is a
+nonzero coordinate vector and the other two rows still see two
+independent columns. Thus |U₂| = 2 but |U₃| ≥ q−2. In the reversed
+dual with complementary reference, the matrix after swapping halves
+is [I | −Aᵀ]. Negating the outsider columns and using symmetry
+gives exactly the same example. This separates witness sizes for
+these references, without claiming hardness for other strategies.
 
 ## Why colours help
 
