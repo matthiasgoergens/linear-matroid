@@ -59,6 +59,30 @@ parallel pairs with consecutive pairs ordered but the two members
 incomparable, s = 1 while one independent batch can gain one winner
 per pair. These examples compare parameters, not problem difficulty.
 
+## An exact rank formula
+
+For any designated V, the largest switchable subset of V has size
+
+    max   r(I) + r(J) − r(I ∩ J) − r(I ∪ J)
+    over ideals I,J with I minus J an antichain contained in V.
+
+Only one side of the difference has to be an antichain. The other
+side may even lie entirely outside V. One direction follows from (1)
+with I = A ∪ T and J = C.
+
+Conversely, put T = I minus J. Run greedy twice on T in the same
+order, starting once over I ∩ J and once over J. By diminishing
+returns every second-scan winner also won the first scan. Keep just
+the first-scan winners lost on the second scan, calling this set W.
+Telescoping ranks gives exactly the displayed defect for |W|.
+
+Now W is independent over I ∩ J, since we can omit all other labels
+of T in the first scan. In the second scan put all of T minus W
+first. The members of W still lose by diminishing returns. Every
+predecessor of W is in I ∩ J by the ideal and antichain conditions.
+And J together with T minus W contains no successor of W. Thus the
+two scans give (1) for W.
+
 ## Prefix shattering forces a simultaneous switch
 
 A label is **hard on an order** if no set of at most k additional true
@@ -161,5 +185,8 @@ exactly. This argument needs no bound on the original transcript size.
 
 [Lean](LinearMatroid/Swing.lean) proves that the extremal comparison
 witnesses force the antichain, the two contexts and the rank equalities.
+[SwingDefect](LinearMatroid/SwingDefect.lean) proves both directions
+of the exact rank formula by extracting a sublist of the specified
+size and constructing ideals from (1).
 The coding argument, probabilistic algorithms and their composition
 are written proofs.
