@@ -191,3 +191,45 @@ Question: is there an order and a matroid on which the tracked
 record has Ω(n / log H) unresolved rows on each of Ω(H) levels while
 its top-level forecast is perfect? If not, the proof of that is the
 missing lemma for O(n H).
+
+## 6. After reading FLOOD and CHAIN_PROBE: the floor is n H log H, not n H
+
+Section 2(b) and FOR_CODEX §177(a) guessed that the price methods
+could at best reach n·H. Having now read the row search, I think the
+natural floor of the scheme is higher, and that SHARED_PRICES with
+D = O(1) already sits on it. Pencil only.
+
+A row search with b probes per label leaves the tracked record
+unresolved on a 2^(−Θ(b)) fraction of rows at no net cost: in the
+account of section 5 a call with r unresolved rows out of m has net
+reward b r − 2r log₂(em/2r), which is negative exactly when
+r < (e/2) m 2^(−b/2), whatever code is used for the corrections. So
+each level can leak a fraction ε = 2^(−Θ(b)) of its labels as misses,
+the misses of (1) in SEAL add over levels, and with all n labels
+present on each of H levels the cheapest way to keep Σ εᵢ below a
+constant costs
+
+    Σᵢ n log₂(1/εᵢ) ≥ n H log₂ H        (equal εᵢ, by convexity).
+
+So within "additive misses, every label probed on every level" the
+bound n H log₂ H is forced, and three things could go below it:
+
+1. misses that do not add: a label unresolved at level i is
+   harmless unless something further happens below it;
+2. labels that leave the recursion early, so that the levels are not
+   all of size n;
+3. repairing the leak of each level before descending. The cover Z
+   of the chosen candidate is public and small, and all crossing
+   arcs incident to Z can be tested directly by one set-maxima
+   instance in O(m) expected comparisons. This certifies or refutes
+   the *chosen* candidate's doubtful arcs, but the bound on |Z|
+   comes from the hidden plan, whose doubtful arcs are different and
+   stay untested, so I could not turn it into a smaller miss bound.
+   Applying PREDICT repair at every level instead multiplies the
+   cost by a constant per level, which is worse.
+
+Item 3 is the one I would look at: is there a selection rule under
+which testing the public cover of the current best candidate either
+finishes the split exactly or removes a constant fraction of the
+record mass? If so the per-level leak disappears and b can be a
+constant, giving O(n H).

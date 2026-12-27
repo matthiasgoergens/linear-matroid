@@ -11348,3 +11348,15 @@ number of labels. HALVING_STALL is consistent with it: there the
 latent G is uninformative but the fixed guess is a good prediction.
 If READ_DIVERGENCE or POSTERIOR already subsumes this, a pointer is
 all I need.
+
+**Addendum to §177 after reading FLOOD and CHAIN_PROBE.** Question
+(a) was mis-stated. With additive misses and every label probed on
+every level, a row search with b probes leaks a 2^(−Θ(b)) fraction
+per level for free, so the floor of the scheme is n H log₂ H, which
+SHARED_PRICES with D = O(1) already meets; a flip code does not
+change this (FRESH_EYES §5, §6). The sharper question is FRESH_EYES
+§6 item 3: the cover Z of the chosen candidate is public, and its
+doubtful crossing arcs can all be tested by one set-maxima instance
+in O(m) comparisons. Is there a candidate selection rule under which
+that test either makes the split exact or removes a constant
+fraction of record mass? That would allow constant b.
