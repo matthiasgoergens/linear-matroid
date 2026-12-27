@@ -194,3 +194,64 @@ algorithm and complexity proof are written arguments. The
 queries in both directions, with independent delay times, on
 binary and Vámos instances. It enumerates the relevant active
 edges directly in place of the comparison-efficient cover solver.
+
+## The replicated binary obstruction passes this test
+
+Consider the [nearby-row example](GUARD_HORIZON.md#moving-the-row-closer)
+with g direct summands of size Θ(s), s = 16^h₀ where h₀ is
+the top-level horizon. Padding loops do nothing. The following
+argument holds for **every reference release and every anchor**.
+The matching test uses the singleton exclusions above.
+
+In a summand, recall the rows bᵢ,rᵢ,d, the challengers
+zᵢ = bᵢ + rᵢ + d, and copies x with support consisting of b rows.
+The price groups in order are z,b,x,r,d. Every x loses whenever
+offered in a reference release. Its b rows are forced or cheaper.
+
+Lift either training answer to a primal basis, undoing the initial
+reference release by putting back its forced rows. For primal training
+adjoin D before lifting. For dual training first adjoin the remaining
+dual rows, then complement on the release. In either case the result
+is a reference-release optimum with the appropriate forced labels,
+so it contains no x. Each projected exchange in the two algorithms
+is an exchange at its own lifted basis, with directions reversed
+in the dual. This follows by putting the fixed elements back in
+both bases of the exchange.
+
+* In the primal projection all remaining x are excluded. In the
+  dual singleton query releasing the row x, it wins because the
+  corresponding primal release rejects x. If already in the dual
+  training answer it is certified directly.
+* In the dual projection an x can only be a row. Releasing just
+  that row against all challengers still takes x, as just seen.
+  Hence it has no improving exchange.
+
+There is a common constant bound on the size of a crossing cover
+for **any** basis omitting x within a summand. Project away d.
+At least two basis columns from each triple are needed to span
+its two private coordinates. The remaining one place takes d or
+finishes exactly one triple. Cover d and that exceptional triple
+if present. All other triples supply two basis columns. Their
+third column is spanned by those two and the cover, since the
+exceptional triple itself spans d. Fundamental supports are unique
+in a basis. Thus every exchange between different triples touches
+the cover. The two lifted bases may have different covers.
+
+From original level one onwards triples are intact. Therefore at
+most 4g edges in a matching per direction can earn more than a
+constant price, and the total matching price in both directions is
+
+    O(m + min(m,g) log₂(2+h₀) L(2+h₀)).
+
+To check the recursive budget put x = n/m ≥ 1. We have
+(1+t)² = O((1+log₂ x)²) = O(x^(1/4)) and g = O(n/s).
+Use min(m,g) ≤ m^(3/4) g^(1/4) and
+log₂(2+h₀) L(2+h₀) = O(s^(1/4)). This gives
+O(√(nm)) after multiplication by (1+t)², as required.
+Hence the new algorithm takes expected linear comparisons on
+this family. The point is to separate the two algorithmic tests.
+The copies could also be discarded directly on this example.
+
+[Graph checks](check_delay_star.py) inspect both projections over
+every release and anchor of a one-cell summand and sampled releases
+and anchors of nine-cell summands.
