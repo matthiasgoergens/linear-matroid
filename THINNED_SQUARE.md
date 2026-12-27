@@ -1,5 +1,8 @@
 # Keep the surprises and thin the rest
 
+[A pilot sample](PILOT_SQUARE.md) raises the sufficient threshold to
+313/2000 by using the predictor again inside the repair.
+
 **Theorem.** On every strict weight order of every matroid, suppose
 expected O(n) comparisons suffice to predict an arbitrary subset B with
 

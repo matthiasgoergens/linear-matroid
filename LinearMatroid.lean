@@ -739,3 +739,4 @@ import LinearMatroid.ThinRestriction
 import LinearMatroid.BucketRetention
 import LinearMatroid.ThinnedSquare
 import LinearMatroid.SharedPadding
+import LinearMatroid.PilotSquare
