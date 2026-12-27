@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Refreshing the screen](REFRESH_SCREEN.md) gives n L^(1/2+o(1))
+expected comparisons under inverse logarithmic switch decay at
+one scale. Only the original pointers need to survive into minors.
+
 [Screening intervals](INTERVAL_SCREEN.md) handles hidden wide brackets
 and gives o(n L) expected comparisons when normalised switch counts
 vanish at the single scale 2^L, with L the general comparison factor.

@@ -1,5 +1,9 @@
 # Recover a narrow graph despite hidden exceptions
 
+[Refreshing the screen](REFRESH_SCREEN.md) gives n L^(1/2+o(1))
+expected comparisons under inverse logarithmic switch decay at
+one scale. Only the original pointers need to survive into minors.
+
 Suppose we have unsorted brackets around the weights. A few brackets
 can be arbitrarily wide. How can we prevent those few labels from
 linking distant parts of the order? Build a **supergraph** before
