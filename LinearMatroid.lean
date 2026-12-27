@@ -743,3 +743,4 @@ import LinearMatroid.PilotSquare
 import LinearMatroid.FeedbackSquare
 import LinearMatroid.CodedWire
 import LinearMatroid.ReplacementOrder
+import LinearMatroid.RouteLoad

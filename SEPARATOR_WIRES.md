@@ -1,5 +1,9 @@
 # Long paths in a planar network cost a linear number of bits
 
+[Loads on hidden rectangles](ROUTE_LOAD.md) give an obstruction to
+hardness counting every possible route at once, even in nonplanar
+networks. This uses a separate price experiment.
+
 Consider a directed planar network on N vertices with hidden integer
 prices nondecreasing along arcs. The graph and its orientation are
 public. A request gives a target t and a public list of offers (s,z)

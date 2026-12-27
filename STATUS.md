@@ -1,5 +1,11 @@
 # Research status, 28 December 2026
 
+[Loads on hidden rectangles](ROUTE_LOAD.md) show that any hard
+sequence must permit sparse selections with arbitrarily large fixed
+degree at almost every label, yet arbitrarily small logarithmic load
+at each internal node of a hidden network. Failure gives an exact
+linear-comparison criterion via nominations.
+
 [Arrival scores](ARRIVAL_SCORES.md) give exact splits from a spanning
 forest of any reference basis. One marked label suffices to encode
 general optimisation if the least safe scores are required.
