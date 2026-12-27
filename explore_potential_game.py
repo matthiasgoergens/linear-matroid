@@ -5,7 +5,7 @@ from exact_small import rank_table_binary, rank_table_uniform
 import os
 STAR = os.environ.get("PHI", "") == "star"  # also count undetermined labels that are minimal or maximal in P
 
-def game(name, n, rk, rng, random_prefix=0):
+def game(name, n, rk, rng, random_prefix=0, truth=None):
     full = (1 << n) - 1
     R = rk[full]
     bases = [s for s in range(1 << n) if bin(s).count("1") == R and rk[s] == R]
@@ -60,10 +60,11 @@ def game(name, n, rk, rng, random_prefix=0):
                 for Q in (add(P, a, b), add(P, b, a)):
                     uq, cq = phi(Q, cands)
                     outs.append((p0 - uq - math.log2(len(cq)), Q, uq, cq))
+                real = outs[0] if truth is None or truth[a] < truth[b] else outs[1]
                 outs.sort(key=lambda t: t[0])
-                if best is None or outs[0][0] > best[0]: best = outs[0]
-        worst = min(worst, best[0])
-        _, P, u, cands = best
+                if best is None or outs[0][0] > best[0][0]: best = (outs[0], real)
+        worst = min(worst, best[0][0])
+        _, P, u, cands = best[0] if truth is None else best[1]
         steps += 1
     print("%-26s n=%2d bases %5d  prefix %2d  game length %3d (%.2f n)  worst drop %.3f"
           % (name, n, len(bases), random_prefix, steps, steps / n, worst), flush=True)
@@ -84,6 +85,24 @@ if __name__ == "__main__":
         mats = [("Fano set-maxima matroid", rank_table_binary(vecs))]
     if n == 15:
         mats = [("PG(3,2), rank 4", rank_table_binary(list(range(1, 16))))]
+    if os.environ.get("TRUTH"):
+        # greedy on the potential against a fixed tight order instead of an adversary
+        half = n // 2
+        for label, dense in (("dyadic chain, true tight order", False),
+                             ("random-prefix chain, true tight order", True)):
+            vecs, pos = [0] * n, [0] * n
+            for i in range(half):
+                y = 1 << i
+                if dense:
+                    y |= rng.getrandbits(i) if i else 0
+                else:
+                    j = 1
+                    while i - (1 << j) + 1 >= 0:
+                        y |= 1 << (i - (1 << j) + 1); j += 1
+                vecs[i], vecs[half + i] = 1 << i, y
+                pos[i], pos[half + i] = 2 * i, 2 * i + 1
+            game(label, n, rank_table_binary(vecs), rng, 0, pos)
+        mats = []
     for name, rk in mats:
         for prefix in (0,):
             game(name, n, rk, rng, prefix)

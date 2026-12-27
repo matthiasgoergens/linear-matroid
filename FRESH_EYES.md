@@ -784,3 +784,20 @@ optimisation as well (the basepoint stands for one bottleneck label
 of the other side, found by two solves of that side), so it is no
 harder than its gadgets. A hard family would need the same local
 freedom with gluing of growing connectivity.
+
+**The candidate potential does see the chain families.** Greedy on
+Φ\* of §13 against the true canonical tight order
+(`TRUTH=1 PHI=star explore_potential_game.py`), comparisons per label:
+
+| family | n = 8 | 10 | 12 | 14 |
+|---|---|---|---|---|
+| dyadic chain | 0.88 | 1.10 | 1.08 | 1.14 |
+| random-prefix chain | 0.88 | 0.70 | 1.17 | 0.86 |
+
+That is close to the minimum n − 1 for a connected matroid and shows
+no growth, where pivot quicksort with reductions already pays 6 per
+label at n = 128 and grows. The sizes are tiny and the greedy
+rule needs every candidate basis, so this is no algorithm; it says
+that counting candidates is one rule that handles a low-entropy
+interleaved family without being told the family, which pivots and
+local reductions cannot do.
