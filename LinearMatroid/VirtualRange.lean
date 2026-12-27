@@ -96,6 +96,24 @@ theorem endpoints (M : Rank α) (A : Anchors P p H)
   · exact (Nat.lt_asymm lt (g (rev w) (reverseAgree h) x a y
       ((backwards w y x).mpr c))).elim
 
+/-- A local chain of inclusive downsets fixes the proxy order in
+advance, even when the actual maxima of distinct sets coincide. -/
+theorem publicChain (A : Anchors P p H) (t : Order α) {x y : α}
+    (before : t.pos x < t.pos y)
+    (nested : ∀ z, ¬H z → z = x ∨ P z x → z = y ∨ P z y) :
+    (virtual A t).pos x < (virtual A t).pos y := by
+  have le : A.a x ≤ A.a y := by
+    rcases A.attained x with e|⟨z,h,d,e⟩
+    · omega
+    rw [e]
+    exact A.upper y z h (nested z h d)
+  rcases Nat.eq_or_lt_of_le le with eq|lt
+  · change code A t x < code A t y
+    unfold code
+    rw [eq]
+    exact Nat.add_lt_add_left before _
+  exact block A t lt
+
 open SwapComponents
 
 /-- Only the exterior neighbours of the requested core need a virtual

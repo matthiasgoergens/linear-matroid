@@ -41,6 +41,16 @@ instead of m log₂(2+w) and a deterministic F. A chain of sets gives
 one list by appending successive differences. A partition into w
 chains therefore suffices, but allowing unions can do much better.
 
+**Local nesting suffices in expectation.** If each D(C) separately
+has nested A sets and nested B sets, the bound is
+
+    O(m + Σ_C a F(2a)).
+
+This allows arbitrarily many different lists and unbounded component
+sizes. In particular bounded components give expected linear cost
+even when the lists for different components have unrelated orders.
+The key is to compress the chain **before** requesting any maxima.
+
 ## Two simultaneous extremes
 
 In the early order put each exterior s immediately after the last
@@ -111,12 +121,37 @@ tree in O(m log₂(2+w)) comparisons. Every desired maximum is now
 the last of its contributing prefix records in this merged order.
 The reverse scan uses minima. This proves (1).
 
-We can also pay locally. For example, if the sets on D(C) are
-nested separately for each C, request all distinct nonempty sets
-across components at once. If there are k requests the cost is
-O(m log₂(2+k/m)) expected. Inclusion already orders their answers
-within each C, and identities detect ties. No merging across C is
-needed. Take the better bound separately for each direction.
+## Local nesting without learning all the anchors
+
+For the early scan choose the public tie break on exterior labels
+by increasing cardinality of A(s), breaking remaining ties by a
+fixed linear extension. This respects exterior precedence since
+A sets grow along it. Equivalently use a full topological order
+by size of the inclusive U downset, then by the fixed extension.
+
+Within D(C) nesting implies that this public order is already the
+virtual chain. A smaller set cannot have a later maximum. Equal
+maxima, even of strictly nested sets, use exactly the public order.
+No comparison between distinct components' anchors is necessary.
+
+We can now perform steps 1–3 for **every** C with zero comparisons.
+For each surviving chain label request the maximum of its A set
+unless empty. In total there are at most Σ_C a = m requests.
+One batch of set maxima suffices in expected O(m) comparisons,
+after which step 4 works unchanged. Reverse for B, using its own
+tie break. This proves the local bound. Either direction can be
+used alone or combined with the list method in the other direction.
+
+For instance give each of m singleton components its own permutation
+of the other m−1 U labels. In a direct sum of rank-one groups put
+one U label in each group and one exterior competitor there for
+every prefix of its permutation. Require exactly that prefix as
+its U predecessors. Each competitor can exchange with its group's
+U label immediately after its required prefix. There can be
+quadratically many distinct sets (take cyclic lists starting just
+after the group's label). The proof requests at most m maxima in
+a scan. This particular example also simplifies directly since the
+competitor with the empty prefix can always go first.
 
 ## A test case and the remaining problem
 
@@ -145,7 +180,8 @@ preparation. With no comparisons on a connected matroid G is a
 clique, and singleton regions leave every bit open.
 
 [Lean](LinearMatroid/VirtualRange.lean) proves the simultaneous
-endpoints for the proxy orders and the reduction to an ordinary
+endpoints for the proxy orders, the public chain comparison under
+inclusion, and the reduction to an ordinary
 matroid confined to C and its boundary. Anchor existence is in
 [VirtualSplit](LinearMatroid/VirtualSplit.lean). The comparison
 accounting and the recursive criterion above are written arguments.
