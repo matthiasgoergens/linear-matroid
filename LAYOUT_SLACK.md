@@ -1,5 +1,10 @@
 # How far does the optimum travel in a public order?
 
+[Dyadic rectangle completion](TILE_PIVOT.md) gives linear expected
+comparisons for representable matroids when one prescribed release
+per level has linear area. The final optimum alone need not control
+those releases.
+
 [Random grid merges](GAP_MERGE.md) allow unbounded peaks on a
 sparse set of gaps and give a way to choose cuts within windows.
 

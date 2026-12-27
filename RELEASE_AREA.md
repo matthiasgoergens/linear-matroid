@@ -1,5 +1,10 @@
 # Can one release witness all the bad gaps?
 
+[Dyadic rectangle completion](TILE_PIVOT.md) gives linear expected
+comparisons for representable matroids when one prescribed release
+per level has linear area. The final optimum alone need not control
+those releases.
+
 [Colour pooling](COLOUR_POOL.md) bounds the distinct external winners
 for q consecutive blocks by O(√(qD)) and constructs reusable local
 shortlists with a logarithmic number of fixed release requests.

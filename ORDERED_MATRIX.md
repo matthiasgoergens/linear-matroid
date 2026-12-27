@@ -1,5 +1,10 @@
 # The part of a representation that matters in one order
 
+[Dyadic rectangle completion](TILE_PIVOT.md) gives linear expected
+comparisons for representable matroids when one prescribed release
+per level has linear area. The final optimum alone need not control
+those releases.
+
 [Hidden quotients](HIDDEN_FRAME.md) give expected linear comparisons
 when the specified entries agree with an unknown bounded-rank matrix
 plus an unknown matrix with at most two nonzeros per column.

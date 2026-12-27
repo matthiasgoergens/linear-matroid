@@ -1,5 +1,10 @@
 # Research status, 27 December 2026
 
+[Dyadic rectangle completion](TILE_PIVOT.md) gives linear expected
+comparisons for representable matroids when one prescribed release
+per level has linear area. The final optimum alone need not control
+those releases.
+
 [Unions with large, overlapping operands](UNION_ROUTES.md) admit
 expected linear comparisons for arbitrary mixtures of paving, dual
 paving and bounded-size matroids with linear total incidence. The
