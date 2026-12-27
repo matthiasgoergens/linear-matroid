@@ -41,73 +41,100 @@ theorem covers (ok : ∀ T, Ext p (earlier (mix a b T))) (S : Mask α)
     exact Nat.lt_trans r h
   · contradiction
 
+theorem slots (xs : List α) (full : ∀ z, z ∈ xs) (start : Ext p (earlier a)) :
+    ∃ t k : α → Nat, earlier t = earlier a ∧ (∀ x, k x ≤ t x) ∧
+      (∀ S, Ext p (earlier (mix t k S))) ∧
+      ∀ S x, ¬S x → ∀ z, earlier (mix t k S) z x ↔ offer p (before a x) S x z := by
+  let n := (xs.map a).sum + 1
+  have lim (x : α) : a x < n := by
+    have aux (l : List α) (m : x ∈ l) : a x ≤ (l.map a).sum := by
+      induction l with
+      | nil => simp at m
+      | cons y l ih =>
+        simp only [List.map_cons,List.sum_cons]
+        rcases List.mem_cons.mp m with rfl|h
+        · omega
+        · have := ih h; omega
+    exact Nat.lt_succ_of_le (aux xs (full x))
+  let r := fun x => 2*a x+1
+  let g := fun x => BatchDistance.push p (fun _ => 0) (fun y => r y+1) x xs
+  let key := fun (i : Nat) x => i*n + a x
+  have cmp (i j : Nat) (x y : α) :
+      key i x < key j y ↔ i < j ∨ (i = j ∧ a x < a y) := by
+    have l : i < j → key i x < key j y := fun h => BatchDistance.lex h (lim x)
+    have h : j < i → key j y < key i x := fun h => BatchDistance.lex h (lim y)
+    by_cases e : i = j
+    · subst j; simp [key]
+    omega
+  have info := fun x => BatchDistance.spec p (fun _ => 0) (fun y => r y+1) x xs
+  have old : ∀ x y, p x y → a x < a y := fun _ _ h => start.keep h
+  have low (x) : g x < r x := by
+    rcases (info x).2.2 with e|⟨y,h,e⟩
+    · change g x = 0 at e
+      unfold r; omega
+    change g x = r y+1 at e
+    have := old y x h
+    unfold r at *; omega
+  let t := fun x => key (r x) x
+  let k := fun x => key (g x) x
+  have dec (x) : k x ≤ t x := Nat.le_of_lt ((cmp _ _ x x).mpr (.inl (low x)))
+  refine ⟨t,k,?_,dec,?_,?_⟩
+  · funext x y; apply propext
+    change key (r x) x < key (r y) y ↔ a x < a y
+    rw [cmp]; unfold r; omega
+  · intro S
+    let f := fun x => if S x then g x else r x
+    have eq (x) : mix t k S x = key (f x) x := by unfold mix f; split <;> rfl
+    refine ⟨⟨fun _ => Nat.lt_irrefl _,fun h l => Nat.lt_trans h l⟩,?_,?_⟩
+    · intro x y ne
+      have v : a x < a y ∨ a y < a x := start.tot x y ne
+      unfold earlier
+      rw [eq,eq,cmp,cmp]; omega
+    · intro x y h
+      have m : r x+1 ≤ g y := (info y).2.1 x (full x) h
+      have := low x
+      have := low y
+      unfold earlier
+      rw [eq,eq,cmp]
+      left; unfold f; split <;> split <;> omega
+  intro S x nx z
+  unfold earlier mix
+  rw [ite_eq_right nx]
+  by_cases h : a z < a x
+  · have l : t z < t x := (cmp _ _ z x).mpr (.inl (by unfold r; omega))
+    have := dec z
+    exact iff_of_true (by split <;> omega) (.inl h)
+  have tie : ¬t z < t x := by unfold t; rw [cmp]; unfold r; omega
+  constructor
+  · intro l
+    split at l
+    · rename_i sz
+      have ne : z ≠ x := by rintro rfl; contradiction
+      have u := (cmp _ _ z x).mp l
+      refine .inr ⟨ne,⟨h,?_⟩,sz⟩
+      intro y yz
+      have m : r y+1 ≤ g z := (info z).2.1 y (full y) yz
+      unfold before; unfold r at *; omega
+    contradiction
+  rintro (l|⟨_,v,s⟩)
+  · exact (h l).elim
+  rw [ite_eq_left s]
+  apply (cmp _ _ z x).mpr
+  left
+  rcases (info z).2.2 with e|⟨y,j,e⟩
+  · change g z = 0 at e
+    unfold r; omega
+  have m : a y < a x := v.2 y j
+  change g z = r y+1 at e
+  unfold r at *; omega
+
 /-- Move S immediately after the last old prerequisite, retaining the
 old order outside S. The tie order is the old linear extension. -/
 theorem advance (xs : List α) (full : ∀ x, x ∈ xs)
     (start : Ext p (earlier a)) (S : Mask α) :
     ∃ u, Ext p u ∧ ∀ x, ¬S x → ∀ z, u z x ↔ offer p (before a x) S x z := by
-  let t := fun x => 2 * a x + 1
-  let k := fun y => BatchDistance.push p (fun _ => 0) (fun x => t x + 1) y xs
-  let f := mix t k S
-  have info := fun y => BatchDistance.spec p (fun _ => 0) (fun x => t x + 1) y xs
-  have old : ∀ x y, p x y → a x < a y := fun _ _ h => start.keep h
-  have le (x) : k x ≤ t x := by
-    rcases (info x).2.2 with h|⟨y,r,h⟩
-    · exact Nat.le_trans (Nat.le_of_eq h) (Nat.zero_le _)
-    · have := old y x r
-      change k x = t y + 1 at h
-      unfold t at *
-      omega
-  have up (x) : f x ≤ t x := by unfold f mix; split; exact le x; exact Nat.le_refl _
-  let u := fun x y => f x < f y ∨ (f x = f y ∧ a x < a y)
-  refine ⟨u,⟨⟨?_,?_⟩,?_,?_⟩,?_⟩
-  · intro x; unfold u; omega
-  · intro x y z; unfold u; omega
-  · intro x y ne
-    have h : a x < a y ∨ a y < a x := start.tot x y ne
-    unfold u; omega
-  · intro x y r
-    left
-    apply Nat.lt_of_le_of_lt (up x)
-    unfold f mix
-    split
-    · exact (info y).2.1 x (full x) r
-    have := old x y r
-    unfold t; omega
-  intro x n z
-  have fx : f x = t x := ite_eq_right n
-  unfold u
-  rw [fx]
-  constructor
-  · intro h
-    by_cases e : a z < a x
-    · exact .inl e
-    have l : f z < t x := h.resolve_right (fun r => e r.2)
-    have sz : S z := by
-      apply Classical.byContradiction; intro s
-      rw [show f z = t z from ite_eq_right s] at l
-      unfold t at l; omega
-    rw [show f z = k z from ite_eq_left sz] at l
-    refine .inr ⟨fun eq => ?_,⟨e,?_⟩,sz⟩
-    · subst z; contradiction
-    intro y r
-    have hy : t y + 1 ≤ k z := (info z).2.1 y (full y) r
-    unfold before t at *
-    omega
-  · rintro (h|⟨_,av,sz⟩)
-    · left
-      apply Nat.lt_of_le_of_lt (up z)
-      unfold before at h
-      unfold t; omega
-    left
-    rw [show f z = k z from ite_eq_left sz]
-    rcases (info z).2.2 with h|⟨y,r,h⟩
-    · change k z = 0 at h
-      unfold t; omega
-    · have lt : a y < a x := av.2 y r
-      change k z = t y + 1 at h
-      unfold t at *
-      omega
+  obtain ⟨t,k,_,_,ok,view⟩ := slots xs full start
+  exact ⟨_,ok S,view S⟩
 
 def leak (M : Rank α) (p : Rel α) (a : α → Nat) (S : Mask α) :=
   fun x => ¬S x ∧ flag M p a S x

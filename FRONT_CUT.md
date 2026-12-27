@@ -1,5 +1,8 @@
 # A rank test at the current prefix
 
+[Marked frontiers](FRONT_EXACT.md) turn the same test into an exact
+characterisation and a dynamic programme.
+
 How many new winners can appear if we advance many labels independently?
 [Cut decoding](CUT_DECODING.md) tests how well *any* monotone rule
 can predict one cut bit given all its possible exchange neighbours.
