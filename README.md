@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Two orders after nested selection](NESTED_SCAN.md) give the exact
+winner-count ranges along a scan. Bounded relaxed nullity suffices
+for deterministic linear comparisons, and the local test can pass
+even with linearly many wrong labels.
+
 [Selection on uniform slices](UNIFORM_FLAGS.md) allows hidden
 blocks of arbitrary rank. An unweighted search chooses the public
 blocks, which may differ from the hidden ones.
