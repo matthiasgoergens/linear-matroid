@@ -100,6 +100,29 @@ def solve(edges, marks, rng):
     return [next(h) if t else pivot if g else next(l) for g, t in zip(ge, gt)]
 
 
+def verify(edges, marks, proposed):
+    # Scan by proposed value. The dictionary stores minimum swept weight
+    # and maximum mark per component. None of the proposals is trusted.
+    rep = {v: v for v in marks}
+    best = marks.copy()
+    low = dict.fromkeys(marks, float("inf"))
+    for k in sorted(set(proposed)):
+        batch = [(rep[x], rep[y], w) for (x, y, w), s in zip(edges, proposed) if s == k]
+        active = {v for x, y, w in batch for v in (x, y)}
+        if any(best[v] > k for v in active):
+            return False
+        if any(min(low[x], low[y]) <= w for x, y, w in batch):
+            return False
+        if not all(classify(batch, {v: best[v] for v in active}, k)):
+            return False
+        for x, y, w in batch:
+            a, b = rep[x], rep[y]
+            best[a] = max(best[a], best[b])
+            low[a] = min(w, low[a], low[b])
+            rep = {v: a if z == b else z for v, z in rep.items()}
+    return True
+
+
 def forests():
     rng = Random(71017)
     for _ in range(1500):
@@ -109,6 +132,14 @@ def forests():
                  if rng.random() < .95]
         expected = [max(marks[x] for x in component(edges, a, w)) for a, _, w in edges]
         assert solve(edges, marks, rng) == expected
+        assert verify(edges, marks, expected)
+        if expected:
+            wrong = expected.copy()
+            i = rng.randrange(len(wrong))
+            wrong[i] = (wrong[i] + rng.randrange(1, 10)) % 10
+            assert not verify(edges, marks, wrong)
+            guess = [rng.randrange(10) for _ in expected]
+            assert verify(edges, marks, guess) == (guess == expected)
     print('1500 tied forest sweeps passed')
 
 

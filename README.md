@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Arrival scores](ARRIVAL_SCORES.md) give exact splits from a spanning
+forest of any reference basis. One marked label suffices to encode
+general optimisation if the least safe scores are required.
+
 [Local scores](PARALLEL_SCORES.md) give many simultaneous tight cuts.
 A parallel-pair inequality suffices and a matching charges mistakes
 once across all score levels.

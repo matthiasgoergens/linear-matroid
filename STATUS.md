@@ -1,5 +1,9 @@
 # Research status, 28 December 2026
 
+[Arrival scores](ARRIVAL_SCORES.md) give exact splits from a spanning
+forest of any reference basis. One marked label suffices to encode
+general optimisation if the least safe scores are required.
+
 [Local scores](PARALLEL_SCORES.md) give many simultaneous tight cuts.
 A parallel-pair inequality suffices and a matching charges mistakes
 once across all score levels.
