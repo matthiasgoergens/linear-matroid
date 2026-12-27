@@ -1,5 +1,9 @@
 # Pay for winners across a cut
 
+[Colour pooling](COLOUR_POOL.md) bounds the distinct external winners
+for q consecutive blocks by O(√(qD)) and constructs reusable local
+shortlists with a logarithmic number of fixed release requests.
+
 [Local core accounting](LOCAL_CORE_BILL.md) reduces the cubed double
 logarithm in the uneven bound to b(x) L(x), where b is the double
 logarithm and L is the general optimisation rate at size x.

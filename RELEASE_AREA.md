@@ -1,5 +1,9 @@
 # Can one release witness all the bad gaps?
 
+[Colour pooling](COLOUR_POOL.md) bounds the distinct external winners
+for q consecutive blocks by O(√(qD)) and constructs reusable local
+shortlists with a logarithmic number of fixed release requests.
+
 [Gap sweep](GAP_SWEEP.md) recovers all the extremal answers in
 expected O(n log₂(2 + W/n)) comparisons.
 
