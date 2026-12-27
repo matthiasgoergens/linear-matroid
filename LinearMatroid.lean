@@ -651,3 +651,4 @@ import LinearMatroid.DropCode
 import LinearMatroid.TwoDrops
 import LinearMatroid.SlopeGap
 import LinearMatroid.AtomPilot
+import LinearMatroid.AtomBarrier

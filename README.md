@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[When exact hidden prices are expensive](ATOM_BARRIER.md).
+Exchange witnesses force disjoint contributions on random binary
+matroids, simultaneously over all bases and small-block partitions.
+One uniform surrogate escapes the obstruction.
+
 [Sample the constraints too](ATOM_PILOT.md).
 For capacitated paths, charge the square root of vertex throughput.
 The same proof handles distinct matroid constraints on shared resources.

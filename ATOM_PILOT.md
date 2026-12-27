@@ -1,5 +1,9 @@
 # Sample the constraints too
 
+[Exchange witnesses](ATOM_BARRIER.md) rule out the small-W criterion
+for exact whole-rank presentations on random binary matroids. Allowing
+a small aggregate error changes the answer on those instances.
+
 In [capacity scaling](SCALED_PILOT.md) a vertex sending one unit
 along each of d arcs could cost d in prediction error. Toss a coin
 for each unit of capacity, independently of the labels. A surplus
