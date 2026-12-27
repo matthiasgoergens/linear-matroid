@@ -2,7 +2,9 @@
 
 [Local costs](SWING_COST.md) allow the ambiguous groups to depend on
 the true order. A bound on a positive fraction suffices for the general
-conjecture.
+conjecture. For one-comparison certificates the
+[local bound is exact](SWING_COST.md#exact-local-bound-for-one-comparison-certificates)
+on a single instance and adapts to the actual order.
 
 Let P be the transitive closure of m price comparisons on an arbitrary
 n-label matroid. We minimise with strict keys. Call an antichain T

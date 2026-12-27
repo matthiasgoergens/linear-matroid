@@ -127,3 +127,54 @@ This example separates preparation criteria.
 These are written deductions from the switch lemma and earlier
 algorithms. The coding and partial prediction arguments are not
 formalised in Lean.
+
+## Exact local bound for one-comparison certificates
+
+For k = 1 there is an **exact** algorithm for a single transcript P.
+No sparsity or minor hypothesis is needed. Write H for the list of
+one-comparison-hard labels in their true order and h for its length.
+For any subsequence L of H put e = h − |L|. The expected additional
+comparison count on this particular input is
+
+    O(n + min over L of [ W(L) + e log₂(1+h) ]).
+
+In particular W(H) = O(n) suffices. The concatenated chains above
+therefore admit exact linear comparisons by this route. The algorithm
+does not need W(H), the minimising subsequence, or an error budget.
+
+First use [the single-comparison filter](REDIRECT.md) to learn the
+support of H and every membership outside it, for expected O(n)
+comparisons. For each possible order on this support keeping its
+members hard relative to the **initial** P, assign the following
+code. Choose a cheapest L, breaking ties publicly. Encode L as above.
+Insert each missing label in public label order by sending its slot
+in the growing list using ceil(log₂(1+h)) bits. The support already
+determines which labels are missing once L is decoded. Thus this is
+a prefix code, and its length on the true H is at most
+
+    n + W(L) + e ceil(log₂(1+h))
+
+for the best choice with the rounded coefficient. The only information
+used to build the codebook is P, the matroid and the known support.
+
+For clarity, here is how to sort from such a code using comparisons.
+Assign each order mass two to the negative of its code length. Total
+mass is at most one. Insert labels in public order. At each step
+condition the masses on all previous insertions, and form the resulting
+distribution on slots. There is an ordered binary search tree reaching
+a slot of positive probability p in at most ceil(log₂(1/p)) + 1 tests.
+Indeed lay out consecutive half-open intervals of the given probabilities
+in slot order. In each interval choose the dyadic cell containing its
+midpoint at the stated depth. The cell fits since its length is at most
+half the interval length. The trie of these disjoint cells, suppressing
+unary nodes, branches only at cuts between slots. Each cut requires
+one comparison to a previously inserted label. Impossible slots can
+be ignored. Conditional probabilities multiply to the normalised mass
+of the actual order, so all depths sum to at most its code length
+plus 2h. Finally fix the known membership bits and scan H.
+
+The same proof can use the number of actual possible first halves at
+each node in place of c(U). It also works with any prefix code on
+the feasible orders of the known support. The essential extra fact
+here is that one-comparison hardness can be identified cheaply.
+We lack that step for larger k.
