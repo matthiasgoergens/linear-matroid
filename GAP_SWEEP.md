@@ -1,5 +1,8 @@
 # All cross-only solves for the price of sorting by average displacement
 
+[Sparse interpolation](SPARSE_HISTORY.md) improves the charge to a
+sum of individual logarithms and also handles ordinary histories.
+
 Fix **any** basis B and **any** layout of n ≥ 1 labels. Call members
 of B rows and the other labels outsiders. Prices have one unknown
 strict order. At gap i let Aᵢ be the first i labels. Contract rows

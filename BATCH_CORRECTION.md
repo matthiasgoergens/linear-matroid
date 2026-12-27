@@ -1,5 +1,8 @@
 # Correct many predicted bases on the same keys
 
+[Capped correction](CAPPED_BATCH.md) recovers just the predictions
+within their individual budgets and flags every overflow.
+
 [Joint repair](JOINT_REPAIR.md) charges the linear term once across
 all rows, plus a double times a triple logarithm per erroneous bit.
 

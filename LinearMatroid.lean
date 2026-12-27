@@ -673,3 +673,4 @@ import LinearMatroid.SeamRepair
 import LinearMatroid.ReleaseRange
 import LinearMatroid.ReleaseArea
 import LinearMatroid.GapSweep
+import LinearMatroid.CappedBatch
