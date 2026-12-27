@@ -1,5 +1,9 @@
 # When short proofs fail, the remaining order can be cheap to describe
 
+[Layered prefix repair](SWING_LAYERS.md) gives an exact linear
+comparison bound on a single transcript of bounded height and
+bounded simultaneous switches.
+
 [Random anchors](SWING_SAMPLE.md) handle one outsider per retained
 anchor up to arbitrarily small additive error, even after adaptive
 deletions from the sample.

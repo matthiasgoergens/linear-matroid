@@ -603,3 +603,4 @@ import LinearMatroid.IdealLift
 import LinearMatroid.Swing
 import LinearMatroid.SwingDefect
 import LinearMatroid.SwingSample
+import LinearMatroid.SwingLayers

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Layered prefix repair](SWING_LAYERS.md) gives an exact linear
+comparison bound on a single transcript of bounded height and
+bounded simultaneous switches.
+
 [Local costs of simultaneous switches](SWING_COST.md) need only be
 small on a positive fraction, with no global width assumption.
 
