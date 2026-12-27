@@ -1,5 +1,8 @@
 # Choosing the groups can take a linear number of comparisons
 
+[A direct prediction](PROXY_LOAD.md#fixed-pairs-on-hidden-shifts)
+gets at most tm+2 false positives by comparing fixed pairs.
+
 The [local load test](LOCAL_LOAD.md) can use exponentially many hidden
 descriptions of prices, but its groups must be public. Can we choose
 them by inspecting the unweighted matroid? **No, even for connected,

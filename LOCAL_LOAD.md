@@ -1,5 +1,8 @@
 # Exchange loads with local ranks and no minimum message length
 
+[Changing the matroid](PROXY_LOAD.md) forces the same packing even
+after a small linear rank perturbation of a representation.
+
 [Hidden shifts](SHIFT_LOAD.md) force linear preliminary comparisons
 to choose groups making this test succeed. The same matroids have
 a useful fixed pairing if the error is measured in rank.
