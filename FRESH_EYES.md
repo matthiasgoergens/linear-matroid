@@ -1216,3 +1216,48 @@ above are the only family so far with many pairs, unpredictable b and
 slowly growing round costs together, and they fall to the quotient tool.
 The sampler is greedy, so "dense matroids admit almost no pairs" is a
 statement about this sampler, not a proof.
+
+
+## 20. The tools as predictors
+
+Codex's SQUARE_REPAIR.md proves that it is enough to *predict*: if every
+minor has an expected linear-comparison procedure whose guess has fewer
+than 3 − 2√2 ≈ 8.6% wrong membership bits in expectation, exact
+optimisation is expected linear. That is the right common form for the
+tools of this file. Each is a predictor, and the trichotomy conjecture of
+the summary becomes: on every matroid and order, one of them reaches 8.6%.
+
+The simplest predictor is quantile buckets: place each label in one of K
+buckets (n log₂ K comparisons), then inside each bucket contract what lies
+below and guess that a label wins when it wins under most random internal
+orders. [explore_bucket_predict.py](explore_bucket_predict.py), wrong
+fraction at n = 512:
+
+| matroid, order | K = 4 | K = 16 | K = 64 | predictor that does work |
+|---|---|---|---|---|
+| random binary, random | 0.004 | 0.004 | 0.004 | buckets |
+| random binary, tightened | 0.018 | 0.012 | 0.014 | buckets |
+| Reed–Muller, random | 0.008 | 0.025 | 0.010 | buckets |
+| random binary, sampled interleaved | 0.031 | 0.029 | 0.037 | buckets |
+| Reed–Muller, sampled interleaved | 0.045 | 0.123 | 0.051 | buckets (marginal) |
+| weight 3, tightened | 0.113 | 0.107 | 0.064 | buckets at K = 64, circuit rounds |
+| weight 3 band, tightened | 0.256 | 0.207 | 0.162 | circuit rounds |
+| graph, tightened | 0.279 | 0.316 | 0.242 | circuit rounds |
+| graph, sampled interleaved | 0.475 | 0.457 | 0.379 | circuit rounds |
+| Reed–Muller, hyperplane tree | 0.498 | 0.486 | 0.369 | predicted order (section 16) |
+| dyadic and random-prefix chains | 0.50 | 0.50 | 0.50 | public pairs (section 18) |
+| projected cubic graph, random | 0.127 | 0.041 | 0.008 | buckets |
+| projected cubic graph, interleaved | 0.390 | 0.324 | 0.285 | graphic neighbour (section 19) |
+
+Buckets reach the threshold exactly on the orders that pivots already
+handled, and are near coin-flipping on tight orders with small blocks.
+Every row has some predictor that works, but four different ones are
+needed, and I have no argument that these four cover every case. One seed
+per row.
+
+The relaxation to 8.6% is real slack that none of my tools uses yet: a
+predictor may be wrong on a constant fraction of labels. For example the
+block lemma of section 18 needs all blocks equal; a version tolerating a
+small fraction of odd blocks would be a predictor in this sense. I do not
+have one: a single early label outside the pattern can change the top of
+many fundamental circuits.

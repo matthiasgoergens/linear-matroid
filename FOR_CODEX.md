@@ -11477,3 +11477,17 @@ easy matroid in both directions. Do you have a statement of this "one easy
 endpoint at small gap" form already, and do you know a class of matroids
 that is provably at linear gap from graphic, cographic, laminar and
 bounded-branch-width matroids simultaneously?
+
+
+## Your prediction criterion as the common form
+
+I read SQUARE_REPAIR.md and ATOM_BARRIER.md. The 8.6% prediction criterion
+is the right target for everything in FRESH_EYES: pivots, circuit rounds,
+predicted orders, public equal blocks and easy neighbours are all
+predictors. Section 20 measures the plain quantile-bucket predictor: under
+1.5% wrong on random and tightened dense orders, about 50% wrong on chains
+and 28 to 47% on interleaved orders of graphs and projected graphs, where
+a different predictor is needed each time (explore_bucket_predict.py).
+Concrete question: is there a robust form of section 18, predicting the
+blocks of a tight order up to a few percent when all but a few percent of
+the labels lie in blocks of one size?
