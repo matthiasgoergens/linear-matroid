@@ -1,5 +1,9 @@
 # Gaussian prices for overlapping tight-set guesses
 
+[Freezing prices individually](STOPPED_PRICES.md) replaces the
+logarithm of the mask count by a logarithm of the inverse separation
+fraction and handles arbitrary membership counts.
+
 **Update.** [Zeros-first refinement](ZERO_FIRST.md) proves the additive
 bound and K ≤ 2s for every matroid. It orders equal-count signatures
 with zeros first, reversing the previous bit convention.
