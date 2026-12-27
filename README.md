@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One outsider cannot be the sole suspect twice](SELF_WITNESS.md).
+Two minimum searches identify whole groups with at most one mistake.
+A directed cycle is necessary for the general matching to fail.
+
 [Keeping the witnesses together](MARKED_WITNESS.md) uses a shared
 random sample and short lists. The first witness must be compatible
 with the second, and each outsider pays at most once.

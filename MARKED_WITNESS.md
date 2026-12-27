@@ -1,5 +1,9 @@
 # Keeping the two witnesses together
 
+[One outsider cannot be the sole suspect twice](SELF_WITNESS.md).
+Two minimum searches identify whole groups with at most one mistake.
+A directed cycle is necessary for the general matching to fail.
+
 The [window test](WITNESS_WINDOW.md) supplies a pair (x,z) at an
 outsider y. Projecting onto two lists can combine unrelated pairs.
 Here we keep the relation itself, still in expected linear comparisons.

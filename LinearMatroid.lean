@@ -624,3 +624,4 @@ import LinearMatroid.ExchangeSaturation
 import LinearMatroid.WitnessCut
 import LinearMatroid.WitnessWindow
 import LinearMatroid.MarkedWitness
+import LinearMatroid.SelfWitness
