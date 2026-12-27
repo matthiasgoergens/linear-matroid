@@ -1,5 +1,9 @@
 # When almost everyone has a reciprocal partner
 
+[Hidden group sizes](FLAG_LOADS.md) replace a single density with
+one number per rank. Bounded deviations from decreasing group
+sizes suffice for exact expected linear comparisons.
+
 Suppose the actual optimum has h [reciprocal pairs](RECIPROCAL_PRICES.md)
 on n labels. **If n−2h is bounded, exact optimisation takes expected
 linear comparisons.** We need neither the optimum nor the pairs.

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Hidden group sizes](FLAG_LOADS.md) replace a single density with
+one number per rank. Bounded deviations from decreasing group
+sizes suffice for exact expected linear comparisons.
+
 [Covering losers](LOSER_COVER.md) gives exact expected linear
 comparisons when all but a bounded number of labels belong to
 reciprocal pairs. The algorithm need not know those pairs.
