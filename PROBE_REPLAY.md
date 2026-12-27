@@ -1,5 +1,8 @@
 # A small random suborder must predict a long adaptive transcript
 
+[Blind replay](BLIND_REPLAY.md) removes the basis from the decoder on
+a near-record sequence, even for a vanishing sample fraction.
+
 Suppose expected linear comparisons fail for arbitrary matroids.
 Take the [record priors](HARD_SPLITS.md), writing Π for the strict
 order on n labels and G for the minimum basis. All entropies below
