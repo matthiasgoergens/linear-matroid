@@ -112,3 +112,7 @@ rule and does not exclude linear optimisation on the family.
 [Small reference scans](check_local_guard.py) check regional carry,
 list containment and the distant-row example as well as the global
 variant. The proof here applies the local rank lemmas in each region.
+
+[Delaying rows](ROW_DELAY.md) avoids the need to protect competitors
+when their problematic exchanges admit a cheap cover. One delayed
+row costs at most one internal certificate at a checkpoint.

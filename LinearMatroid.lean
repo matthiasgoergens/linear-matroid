@@ -683,3 +683,4 @@ import LinearMatroid.BlockSponsor
 import LinearMatroid.SharedAnchor
 import LinearMatroid.AnchorFilter
 import LinearMatroid.LocalGuard
+import LinearMatroid.RowDelay
