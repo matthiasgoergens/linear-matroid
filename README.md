@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A tree of charges for arbitrary suspect lists](TREE_CHARGES.md).
+Different row scans share one allowance per eligible subtree.
+[Grouped pivot descent](GROUPED_PIVOT.md) handles all the copies
+in expected linear comparisons, even with quadratically many slots.
+
 [Only later centres can force a payment](SLIDING_SWEEP.md).
 Nested rank squares let us ignore some cheaper exchange partners
 without losing distinctness of the remaining charges.

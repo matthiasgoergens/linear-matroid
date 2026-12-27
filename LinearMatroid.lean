@@ -628,3 +628,5 @@ import LinearMatroid.SelfWitness
 import LinearMatroid.TwoSuspects
 import LinearMatroid.StarSweep
 import LinearMatroid.SlidingSweep
+import LinearMatroid.TreeCharges
+import LinearMatroid.GroupedPivot
