@@ -1,5 +1,9 @@
 # Two local solves certify decisions through every larger release
 
+[Short paths in improving exchanges](BANDWIDTH.md) give an exact
+log-star rate in the hidden bandwidth of the improving graph.
+The same note reduces two pointers to one with hidden exceptions.
+
 [Cut loads](CUT_LOAD.md) compress the external lists to cross-only
 winners when a hierarchy is available.
 

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Short paths in improving exchanges](BANDWIDTH.md) give an exact
+log-star rate in the hidden bandwidth of the improving graph.
+The same note reduces two pointers to one with hidden exceptions.
+
 [Unsorted packet thresholds](PACKET_THRESHOLD.md) test all extreme
 rules against a sparse sample in expected linear comparisons and
 give nearby pointers under inverse logarithmic switch decay.

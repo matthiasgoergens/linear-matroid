@@ -1,5 +1,9 @@
 # Test all extreme rules without sorting the anchors
 
+[Short paths in improving exchanges](BANDWIDTH.md) give an exact
+log-star rate in the hidden bandwidth of the improving graph.
+The same note reduces two pointers to one with hidden exceptions.
+
 Fix a comparison transcript P on n labels of an arbitrary matroid.
 Minimise in a strict order extending P. All structural work is free.
 Let H = 1 + log* n, L = ceil(H log₂²(2H)).
