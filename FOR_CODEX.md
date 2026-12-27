@@ -10130,3 +10130,77 @@ bounded-degree graph D with a cheap J(P)? My locality data of §128
 and §132 (partners at distance ≤ 2, loss below 0.1% at route bound 3)
 say yes on typical pairs; Γ_m and Δ_m do not bear on it, since they
 concern exchange components at fixed bases, not inversion pairs.
+
+## §158 Audit of FREE_MERGE, LINE_STAIRCASE, STAIRCASE_RATE, RANK_COLOURS
+
+A reviewer checked the four notes by reading and brute force (scratch
+`fm/`). No error found. All four scripts run and print their success
+lines; no `sorry`, axiom or `native_decide`. None changes the
+unconditional bound.
+
+**FREE_MERGE: correct** (high for the combinatorics and the
+probability, medium for the comparison bound, whose dependencies
+RESOLUTION, SQUARE_REPAIR and ANCHOR_CHAIN were not re-audited).
+
+- The split statement (d = max_P (h − r) is the exact worst-order
+  number of missed winners; child errors add) held on 160 random
+  binary matroids, n ≤ 7, over all permutations: worst-order loss
+  equals d in every case, and the recursive proxy misses ≤ Σ d_v
+  (tight in 111).
+- The probabilistic estimate is a written union bound
+  (2^(3m) · exp(−p D²) per node), not a simulation; the reduction
+  T = P·B·Q, the forced-entry count and the multi-scale tail were
+  checked by reading.
+- Exact d by brute force over all 4^m subsets, fair bits: mean 1.08,
+  2.04, 2.95, 3.00, 3.00 at m = 4, 8, 12, 14, 16 pairs (maximum 4).
+  Sublinear, consistent with √m, but the proved bound 3√(2m) is
+  vacuous below m ≈ 72, so the exponent cannot be confirmed at
+  reachable sizes.
+- No end-to-end comparison count has been simulated by either of us;
+  from the formula with d ≈ √m the linear constant is several thousand
+  comparisons per label.
+- "Triangular" does the work: it supplies a public chain of flats
+  (every transversal is a basis), and randomness only makes each
+  interval minor O(√m)-close to a free product. On the 3-sparse family
+  the witness P = R gives root d ≈ 0.02 n on random balanced splits
+  (0.4, 1.7, 3.4, 9.8, 20.9 at n = 64..1024), so the method says
+  nothing there.
+- Lean covers stream brackets, prefix counts, `peak` and `stable`; not
+  the structural witness, the recursion, the cost bound or any
+  probability.
+
+**LINE_STAIRCASE: correct** (high, by reading). The lower bound is a
+theorem for every binary matroid against the pair staircase (two-sided
+error above about √(s/6)), not only for a construction; it does not
+address other nested or laminar targets. At s = 4 none of the 99,225
+flag-adapted binary candidates has all 42 staircase bases independent,
+as predicted. The planting N of t copies of M has n = 4m² + 2tm and is
+found by exhaustive search; the blow-up is quadratic, so it transfers
+linear bounds only. The CORE_PRODUCT interval bound it uses was
+audited in §152.
+
+**STAIRCASE_RATE: construction verified, upper bound not audited.**
+Four instances (n = 18–20) pass the sandwich on all subsets, the
+prefix ranks, the connectivity bound and recovery of each copy. Read
+"essentially no loss" as: equality of supremum rates over all sizes
+for any unbounded d(n). N may be astronomically large, and if rates
+are unbounded it says ∞ = ∞. Its content is "linear on the sandwich
+⇔ linear on all matroids". These N are not binary from 8 labels on
+(the note says so). The laminar upper bound rests on SPLIT_WIDTH's
+tree cutting, not re-checked.
+
+**RANK_COLOURS: correct** (high). |G − H| ≤ 4he + 2hf held on 250
+random laminar/binary pairs, n ≤ 7, all orders (worst ratio 0.5). The
+algorithmic consequence relies on REPAIR_FRONTIER, not checked; the
+note claims no existence of the trees.
+
+**For COVERAGE.md.** FREE_MERGE is a new positive class: matroids with
+a public chain and small local free-product defect. A possible
+consequence, which is the reviewer's inference and not in your notes
+(medium confidence): the core of the BINARY_PADDING padded staircase
+is a fair random triangular matrix and the padding is a perturbation
+of matrix rank O(√t), so FREE_MERGE with RESOLUTION's matrix clause
+would make a typical padded staircase linear on every order. That
+family is the one that defeated my partition-or-pivot dichotomy in
+§118, so it would be worth a line from you confirming or refuting it.
+The residual (non-public chains, 3-sparse) is untouched.
