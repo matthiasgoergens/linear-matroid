@@ -942,3 +942,17 @@ hyperplane tree (3.2, 5.2, 8.5) and the random-prefix chain
 (1.4, 2.2, 4.4) grow steadily, and even the dyadic chain creeps
 (1.3, 1.6, 2.0). So the hybrid is not flat on the interleaved
 families either. One seed, and a heuristic choice of circuits.
+
+**A search for orders that defeat the hybrid** (`explore_hard_orders.py`).
+Hill-climb over orders of RM(3, 7), n = 128, moving one label at a
+time and keeping the move if the hybrid's charge per label, averaged
+over three fixed algorithm seeds, does not fall. From a
+hyperplane-tree order at 2.58 it reached 3.21 after 1,600 moves and
+then stalled; on five fresh algorithm seeds the final order costs
+2.93, so part of the gain was fitted to the seeds. A uniformly random
+order costs 3.12 on the same three seeds. So the search found
+nothing worse than a random order. The final order has 26
+alternations between winners and losers along its 128 labels, far
+from interleaved. One matroid, one size, single-label moves: weak
+evidence, and it says nothing about growth with n, which is where
+the hyperplane tree is bad.
