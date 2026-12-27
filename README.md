@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One worst order](TIGHT_LIFT.md) measures the exact worst error after
+grouping and splits repair into two disjoint low-rank calls and a final minor.
+
 [Making groups interchangeable](GROUP_PRICES.md) has an exact error
 formula and costs at most two wrong bits per hidden price exception.
 
