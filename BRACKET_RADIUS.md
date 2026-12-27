@@ -196,3 +196,5 @@ forecast and matroid algorithms remains a written proof.
 [Separating all disjoint pairs](INTERLEAVED_CUTS.md) gives an interval
 dynamic program for finding a common slot per block and a Ramsey
 obstruction to deriving a cheap universal separator from radius alone.
+
+[One shared forest](FOREST_RADIUS.md) improves the worst-case radius bound and forces geometric shrinkage.

@@ -215,3 +215,5 @@ and algorithmic composition are written proofs. Run
 cases through three vertices per side. It uses half-size caps to
 exercise recursion at small sizes and checks every acyclic realisation
 of each local degree vector.
+
+[Refining both endpoints](FOREST_RADIUS.md) uses one hierarchy across many rounds on a fixed chain.

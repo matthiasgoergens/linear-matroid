@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Refining both endpoints](FOREST_RADIUS.md) puts a common slot in
+every radius-r ball of a public graph in O(n r log₂(2r(1+log* n)))
+comparisons at fixed accuracy, with geometric growth along walks.
+
 [One forest for truthful lists](FOREST_LISTS.md) gives a sharp menu
 bound for exchange matchings and deterministic preparation in
 O(n log₂(2+log* n)) comparisons for fixed accuracy. Outside a small
