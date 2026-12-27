@@ -1,5 +1,8 @@
 # Searching for short certificates is a hypergraph problem
 
+[Four released rows](PROJECTION_HOLES.md) suffice to encode arbitrary
+pair thresholds, even on two bases with an easy ordinary optimum.
+
 The [single-comparison filter](REDIRECT.md) uses set minima and maxima.
 What if we allow k comparisons in a certificate, for fixed k ≥ 2?
 

@@ -1,5 +1,8 @@
 # A linear comparison algorithm for all splitting columns
 
+[Four released rows](PROJECTION_HOLES.md) suffice to encode arbitrary
+pair thresholds, even on two bases with an easy ordinary optimum.
+
 **[Two extra releases](PAIR_ENERGY.md).** After one exact random
 projection the pair solver covers all three-row witnesses touching
 the sample. A second-moment overlap criterion for arbitrary matroids

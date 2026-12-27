@@ -1,5 +1,8 @@
 # Even the union can force sorting
 
+[Four released rows](PROJECTION_HOLES.md) suffice to encode arbitrary
+pair thresholds, even on two bases with an easy ordinary optimum.
+
 [Batch repair](BATCH_REPAIR.md) uses the union U of greedy answers on
 T after contracting B − J, for all J ⊆ B of size at most t. The
 [graphic table example](PROJECTION_WIDTH.md) shows that asking which
