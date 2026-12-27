@@ -1,5 +1,9 @@
 # What fraction of the masks separate each pair?
 
+[One distribution on pairs](UNIVERSAL_PAIRS.md) matches, for example, 99% of two
+disjoint bases while charging every rank slack O(√log n). It also removes
+the inverse-separation logarithm from the fractional prediction bound.
+
 Take k subsets Aᵢ of an n-label matroid M. They are guesses that
 the true minimum basis G fills those sets to rank. Let
 

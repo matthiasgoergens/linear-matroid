@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One distribution on pairs](UNIVERSAL_PAIRS.md) matches, for example, 99% of two
+disjoint bases while charging every rank slack O(√log n). It also removes
+the inverse-separation logarithm from the fractional prediction bound.
+
 [One worst order](TIGHT_LIFT.md) measures the exact worst error after
 grouping and splits repair into two disjoint low-rank calls and a final minor.
 
