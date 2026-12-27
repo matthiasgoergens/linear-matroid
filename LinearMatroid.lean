@@ -685,3 +685,4 @@ import LinearMatroid.AnchorFilter
 import LinearMatroid.LocalGuard
 import LinearMatroid.RowDelay
 import LinearMatroid.SpanDelay
+import LinearMatroid.SeriesShield
