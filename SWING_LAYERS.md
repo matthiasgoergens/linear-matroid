@@ -1,5 +1,9 @@
 # Charging prefix deficits to simultaneous switches
 
+[Long sorted chains](SWING_CUT.md) of arbitrary lengths and number
+admit exact expected linear comparisons at bounded switch size,
+including a version with exceptional comparisons.
+
 Let P be the partial order of known weight comparisons on a matroid
 with n labels. Its height h counts labels on a longest chain. Write s
 for the largest [switchable antichain](SWING.md). Then **one prepared
