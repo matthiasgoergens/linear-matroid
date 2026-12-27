@@ -1,5 +1,8 @@
 # Certifying extra losers with correlated samples
 
+[Transport between designs](PAIR_TRANSPORT.md) quantifies how much
+the rule can move and gives certificates common to all completions.
+
 One paid sample solve can be reused to test **every group insertion**
 in a family. The payoff is controlled by how much winning *conditional
 on being sampled* varies with the sample, even for an exact number of
