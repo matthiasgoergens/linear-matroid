@@ -38,8 +38,11 @@ def full_reduce(v, pivots, rows):
     return v
 
 
-def explanation_lengths(vecs, order, basis):
-    """For every winner: exact d if at most 4, else (5, upper bound)."""
+def explanation_lengths(vecs, order, basis, longs=None):
+    """For every winner: exact d if at most 4, else (5, upper bound).
+
+    If longs is a list, append (y, latest basis label of y's circuit) for
+    every winner with d at least 5."""
     rank = {e: i for i, e in enumerate(order)}
     bset = set(basis)
     # fundamental circuits in B, for the upper bound
@@ -82,6 +85,9 @@ def explanation_lengths(vecs, order, basis):
             _, combo = bech.reduce(vecs[y])
             upper = sum(1 for i in bits(combo) if rank[blist[i]] > rank[y])
             out.append((d, d) if d is not None else (5, max(5, upper)))
+            if d is None and longs is not None:
+                late = [blist[i] for i in bits(combo) if rank[blist[i]] > rank[y]]
+                longs.append((y, max(late, key=rank.get)))
         prefix.insert(vecs[y])
         pivots = sorted(prefix.rows, reverse=True)
     return out
@@ -168,8 +174,53 @@ def main_hidden():
                 sys.stdout.flush()
 
 
+# ------------------------------------------------------------- pruned X
+def main_prune():
+    """Start from X = B ∩ G and contract, for every winner whose explanation
+    is longer than 4, the latest label of its circuit in X; repeat until no
+    long explanation is left.  Reports the surviving |X|/q and the exact
+    mean explanation length."""
+    from explore_sample_basis import project
+    sizes = [int(a) for a in sys.argv[2:]] or [128]
+    only = __import__("os").environ.get("FAMILY", "")
+    for n in sizes:
+        print("n = %d, pruned hidden X" % n)
+        for name, vecs, order in families(n, random.Random(1000 + n)):
+            if only not in name:
+                continue
+            print("  %s" % name)
+            rng = random.Random(5)
+            truth = greedy(vecs, {e: i for i, e in enumerate(order)})
+            q = len(truth)
+            for tag, basis in bases(vecs, order, rng):
+                x = set(b for b in basis if b in truth)
+                start = len(x)
+                rounds = 0
+                while True:
+                    drop = [b for b in sorted(basis) if b not in x]
+                    dropped = set(drop)
+                    keep = [e for e in order if e not in dropped]
+                    sub = project({e: vecs[e] for e in keep},
+                                  [vecs[c] for c in drop])
+                    longs = []
+                    res = explanation_lengths(sub, keep, sorted(x), longs)
+                    assert len(res) == len(x)
+                    if not longs or not x:
+                        break
+                    x -= set(b for _, b in longs)
+                    rounds += 1
+                w = max(1, len(x))
+                print("    %-32s |X|/q start %.2f end %.2f after %d rounds,"
+                      " mean d %.2f"
+                      % (tag, start / q, len(x) / q, rounds,
+                         sum(d for d, _ in res) / w))
+                sys.stdout.flush()
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "hidden":
         main_hidden()
+    elif len(sys.argv) > 1 and sys.argv[1] == "prune":
+        main_prune()
     else:
         main()

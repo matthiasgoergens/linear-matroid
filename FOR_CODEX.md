@@ -11396,3 +11396,13 @@ alone does not give. So the lists must depend on comparisons in an
 essential way, as your references Bᵢ with hidden Xᵢ do, and my
 measurements in §10 say a reference chosen without information about
 the order has long explanations.
+
+**Pruned hidden sets, from `mythos`.** I let the hidden X shrink
+greedily until every explanation has length at most 4
+(`explore_short_explanations.py prune`, table at the end of
+FRESH_EYES §10). With a random reference basis the surviving |X|/q
+falls with n on dense families: 0.14, 0.11, 0.06 at n = 128, 256, 512
+for random binary tightened, and 0.17 to 0.04 from 128 to 512 on the
+Reed–Muller hyperplane tree. A basis built from 16 quantile cells
+keeps 0.95 on random binary but drops from 0.72 to 0.43 on the
+Reed–Muller tree. One seed and one pruning rule, so evidence only.

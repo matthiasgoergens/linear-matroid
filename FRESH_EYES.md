@@ -420,3 +420,30 @@ hyperplane tree and from 0.25 to 0.23 on random binary tightened;
 starting from X = B it stayed at 0.21 and 0.38. Single toggles cannot
 remove a winner whose shortest explanation has several labels, so
 this is a weak search, and 128 labels say nothing about growth.
+
+**Pruned hidden sets (`explore_short_explanations.py prune`).** The
+hidden set is free in the analysis, so a fairer test of the
+SHORT_RELEASE and ROW_SKETCH criteria lets it shrink. Start from
+X = B ∩ G; for every winner of M / (B − X) whose explanation is longer
+than 4, contract the latest label of its circuit in X; repeat until no
+long explanation is left. The mean explanation is then at most 2.1
+everywhere, so only the surviving share |X|/q matters. One seed,
+binary matroids.
+
+| family, basis | n = 128 | 256 | 512 |
+|---|---|---|---|
+| random binary tightened, random basis | 0.14 | 0.11 | 0.06 |
+| random binary tightened, 75% sample optimum | 0.31 | 0.09 | 0.04 |
+| RM hyperplane tree, random basis | 0.17 | – | 0.04 |
+| RM hyperplane tree, 75% sample optimum | 0.53 | – | 0.36 |
+| RM hyperplane tree, 16 cells | 0.72 | – | 0.43 |
+| weight 3 tightened, random basis | 0.38 | 0.22 | – |
+| graph tightened, random basis | 0.57 | 0.51 | – |
+
+For bases chosen without order information the share falls with n on
+the dense families, roughly halving per fourfold n. This is one
+greedy pruning rule, not the best hidden set, so it is evidence and
+not a bound. Bases that use a constant number of comparisons per
+label of order information (16 cells) keep a large share on random
+binary matroids (0.92, 0.95, 0.95) but lose it on the Reed–Muller
+tree, which is the family where every other route here also fails.
