@@ -1,5 +1,8 @@
 # Even set extrema need adaptive rounds to expose short proofs
 
+[Decoding the splits](CUBE_DECODE.md) gives matching linear-budget round
+bounds on these hard distributions, even with adversarial moves.
+
 [A final hidden split](ATOM_WINDOWS.md) also limits what can be
 learned with free access to all comparisons touching a sample.
 

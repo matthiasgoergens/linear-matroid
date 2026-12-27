@@ -654,3 +654,4 @@ import LinearMatroid.AtomPilot
 import LinearMatroid.AtomBarrier
 import LinearMatroid.AtomWindows
 import LinearMatroid.AtomSlices
+import LinearMatroid.CubeDecode
