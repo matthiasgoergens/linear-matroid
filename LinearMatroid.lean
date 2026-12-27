@@ -663,3 +663,4 @@ import LinearMatroid.ThinView
 import LinearMatroid.ProxyGaps
 import LinearMatroid.CapReturns
 import LinearMatroid.CapPacking
+import LinearMatroid.BracketRadius

@@ -153,3 +153,7 @@ cover, injective charging and balanced tree cut lists. The descending
 prediction uses [RecordCaps.scan](LinearMatroid/RecordCaps.lean).
 The tape length, example and algorithmic composition
 are written arguments.
+
+[Refining both endpoints](BRACKET_RADIUS.md) gives a public graph
+whose radius-r balls share an original slot, with cost depending on
+local interval sizes.
