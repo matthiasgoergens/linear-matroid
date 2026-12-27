@@ -1,5 +1,8 @@
 # Why a useful batch can need log log n comparisons
 
+[Parallel recovery](AFFINE_ROUNDS.md) takes Θ(m² + m 2^(m/r))
+comparisons in r rounds, with an exact one-round cost of m(n−1).
+
 [Approximate recovery](AFFINE_ROWS.md) also requires Ω(m²) bits
 for any fixed advantage over guessing. Even choosing a useful
 family of nomination rows can cost this much.
