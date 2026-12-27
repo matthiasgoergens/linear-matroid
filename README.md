@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Disjoint routes](SPLIT_ROUTES.md) locate the missing winners in a
+known network. A matching prediction costs at most the sum of local
+rank deficiencies in missed winners.
+
 [Four rows in binary matroids](XOR_FOUR.md) need additional searches
 only where distinct prefix classes split simultaneously. Two ways
 to price those searches give an instance-sensitive exact algorithm.

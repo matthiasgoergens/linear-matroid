@@ -734,3 +734,4 @@ import LinearMatroid.TripleTable
 import LinearMatroid.LightQuery
 import LinearMatroid.ColourCounts
 import LinearMatroid.XorFour
+import LinearMatroid.SplitRoutes

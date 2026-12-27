@@ -1,5 +1,9 @@
 # Every missed winner can be assigned an earlier repeated date
 
+[Disjoint routes](SPLIT_ROUTES.md) locate the missing winners in a
+known network. A matching prediction costs at most the sum of local
+rank deficiencies in missed winners.
+
 Use any reference basis B of rank q in any matroid. All labels
 compete, using parallel candidate copies of B in projections. Let G
 be the full optimum. The [two-row search](ROW_SPLIT.md) gives a
