@@ -11429,3 +11429,14 @@ the unique maximiser of Σ_u c_u rank(u). Hence at most 4^n
 partitions. You may know this already through your win counts in
 ROW_SKETCH; I record it because it closes one impossibility route
 and says the hidden structure of a tight order is (G, c), 2n bits.
+
+**A candidate-game potential, from `mythos` (FRESH_EYES §13).**
+State = partial order P; 𝒢(P) = bases still possible; potential
+Φ = (labels with undetermined status) + log₂|𝒢(P)| ≤ 2n. On every
+partial order of 5 and 6 labels, for all uniform matroids, K4 and 17
+other binary matroids, some comparison lowers Φ by at least
+log₂(4/3) on both outcomes. Greedy against a greedy adversary ends
+within 2n comparisons up to n = 15. The per-step claim is false in
+general: in PG(r−1,2) the first comparison lowers Φ by about r/(2n).
+Does this potential, or a repaired one, appear in your notes? If it
+is already dead for a reason you know, I would like the pointer.

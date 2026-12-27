@@ -572,3 +572,59 @@ I tried to build such a matroid by hand for two levels and did not
 find one: once the first-level pairs are parallel, the larger label
 of each pair is deleted and the second-level pairing of the larger
 labels no longer matters.
+
+## 13. A potential for the candidate game, tested on small cases
+
+The orders with optimum G are the linear extensions of the bipartite
+poset Q_G (each label outside G above its fundamental circuit), so a
+state of the algorithm is a partial order P with a set 𝒢(P) of bases
+still possible, and the run ends when one is left. Pure halving on
+|𝒢| fails: on a single circuit there are n candidates and each
+comparison removes one. But there each comparison settles a label.
+So try
+
+    Φ(P) = (number of labels whose status is undetermined) + log₂ |𝒢(P)| ≤ 2n.
+
+If every state had a comparison lowering Φ by a constant δ whichever
+way it comes out, greedy on Φ would be a deterministic algorithm with
+2n/δ comparisons.
+
+**Measured** (`explore_potential.py`, `explore_potential_game.py`,
+`exact_small.py`).
+
+* Exhaustive over every partial order on 5 labels (4,231 states) and
+  6 labels (130,023 states), for all uniform matroids, K4, six Fano
+  points, a 6-circuit and 14 random binary matroids: every
+  non-terminal state has a comparison with guaranteed drop at least
+  log₂(4/3) = 0.415. The worst state is the empty one.
+* Greedy against an adversary that always takes the smaller drop
+  (not an optimal adversary), from the empty state:
+
+  | matroid | n | comparisons | smallest drop met |
+  |---|---|---|---|
+  | U(4,8), U(5,10), U(6,12) | 8, 10, 12 | 1.62n, 1.80n, 2.00n | 0.47, 0.42, 0.41 |
+  | extended Hamming [8,4] | 8 | 1.25n | 0.35 |
+  | random binary, three each | 10, 12 | 0.8n to 1.2n | 0.35 to 1.6 |
+  | 7 Fano points + 7 line labels | 14 | 1.43n | 0.29 |
+  | PG(3,2), rank 4 | 15 | 1.47n | 0.21 |
+
+**The per-step claim is false in general.** In a matroid with a
+2-transitive automorphism group the first comparison removes a
+fraction E|C|/(2n) of the candidates, where C is a fundamental
+circuit of a random basis, and settles nothing. In the projective
+geometry of rank r that is about r/(2n), which tends to zero; the
+PG(3,2) row shows the start of the decay. The game is still short
+there, so what fails is the step-by-step accounting, not obviously
+the bound. A repaired potential needs a term that pays for the
+bulk of labels that are almost surely losers (counting minimal and
+maximal labels of P does it for the first tournament but can grow
+again when a label is settled).
+
+**Why I do not trust this route to be easy.** A per-step lemma for
+any such potential gives a deterministic linear bound, and a tight
+order over a known basis contains set maxima, whose deterministic
+complexity has been open since Graham, Yao and Yao. A randomised
+version, with expected drop, would be enough for the goal and does
+not hit that wall. I have not found the right potential or a proof.
+Small cases cannot show asymptotic behaviour; the table is a reason
+to look, not evidence of linearity.
