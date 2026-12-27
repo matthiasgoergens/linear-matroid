@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Recovering trigger order](PORTAL_FLOOD.md) improves the bound at
+packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
+deterministic. Exact optimisation uses randomised repair.
+
 [Contracting a prediction after deleting exceptions](THIN_RESTRICTION.md)
 preserves every rejection. Across rank fractions from 1/4 to 1/2,
 a fixed gain over random overlap with this certificate would suffice

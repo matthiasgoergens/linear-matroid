@@ -1,5 +1,9 @@
 # Paying for the order by the size of each closed block
 
+[Recovering trigger order](PORTAL_FLOOD.md) improves the bound at
+packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
+deterministic. Exact optimisation uses randomised repair.
+
 **Theorem.** The expected number of comparisons for exact optimisation
 on any n-element matroid is
 

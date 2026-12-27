@@ -1,5 +1,9 @@
 # Reuse the transcript to recover the hidden blocks
 
+[Recovering trigger order](PORTAL_FLOOD.md) improves the bound at
+packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
+deterministic. Exact optimisation uses randomised repair.
+
 [Stopping early](ROUTE_TOLL.md) gives n · 2^O(√log₂(2H)) expected
 comparisons for sparse matching and linkage networks, H = 1 + log* n.
 This permits exponential growth and unbounded degrees.

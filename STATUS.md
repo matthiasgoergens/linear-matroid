@@ -1,5 +1,12 @@
 # Research status, 28 December 2026
 
+[Recovering trigger order](PORTAL_FLOOD.md) improves the bound at
+packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
+deterministic. Exact optimisation uses randomised repair.
+
+[Fractional replay](FRACTIONAL_REPLAY.md) simulates adaptive anchor
+queries by predicting half the information on each transcript.
+
 [Choosing groups for local prices](SHIFT_LOAD.md) can require
 linear preliminary comparisons on connected simple cosimple binary
 matroids with two disjoint bases. Fixed pairs nevertheless give
