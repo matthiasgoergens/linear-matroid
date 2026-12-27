@@ -143,3 +143,9 @@ of greedy losers, survival after release, the conditional coin table,
 the rank arithmetic, the round bound and its finite telescoping and
 margin. The construction of the dual filters, probability conditioning,
 recursion and auxiliary application are written proofs.
+
+Lean also checks the auxiliary potential drift and strict error margin.
+[The reference check](check_thinned_square.py) enumerates 48,357
+weighted outcomes across uniform, loop/parallel and Vámos examples,
+including dependent predictions. It checks every fixing and the exact
+directional expectations by rank scans, without measuring comparisons.

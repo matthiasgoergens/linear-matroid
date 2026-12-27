@@ -76,5 +76,24 @@ theorem telescope {n k a b q w : Nat} (trace : Chain n k a b q w) :
 theorem margin (n k pay gap : Nat) (err : 32*k + gap ≤ 5*n)
     (volume : 9*pay ≤ 4*n + 32*k) : 9*pay + gap ≤ 9*n := by omega
 
+/-- Auxiliary problem drift, multiplied by five. w,h,e are scaled
+expected rank, corank and errors. -/
+theorem auxiliary (d r w h e : Nat)
+    (score : 5*r + 5*d*h + 32*d*e ≤ 5*d*w)
+    (bound : h ≤ r) (errors : e ≤ r) :
+    155*r + (2048*d+160)*e + 5*h + 320*d*h ≤ 320*d*w := by
+  rw [Nat.add_mul]
+  simp only [Nat.mul_assoc] at *
+  omega
+
+/-- With K expected misses, at least 96n units of slack remain in
+the membership inequality scaled by the error coefficient. -/
+theorem auxiliaryMargin (d n K : Nat)
+    (budget : (2048*d+160)*K ≤ (5+160*d)*n) :
+    32*((2048*d+160)*(2*K)) + 96*n ≤ 5*((2048*d+160)*n) := by
+  rw [Nat.mul_left_comm (2048*d+160) 2 K]
+  simp only [Nat.add_mul,Nat.mul_assoc] at *
+  omega
+
 end
 end LinearMatroid.ThinnedSquare
