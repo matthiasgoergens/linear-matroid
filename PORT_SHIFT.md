@@ -1,5 +1,8 @@
 # Matching the layout lower bound for actual membership error
 
+[An arbitrary reference basis](PORT_FIT.md) gives a general construction
+matching the layout bound when the optimum is supplied.
+
 The [binary sorting obstruction](PORT_SORTING.md) costs
 Ω(n log₂(n/(D+1))) comparisons to prepare a one-bit tree relaxation
 missing at most D winners, for D = o(n). Here is a matching upper bound
