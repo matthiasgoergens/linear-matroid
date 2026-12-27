@@ -1,5 +1,9 @@
 # Comparing only the unmarked keys
 
+[A sharp range obstruction](VIRTUAL_SORTING.md) forces Ω(m log R)
+comparisons for even one conditional bit in a region of m labels
+with winner-count range R. The full instance has Θ(mR) labels.
+
 Start with a partial order P and any matroid (contract the prescribed
 C first). Write U for the u unmarked labels and X for the marks.
 Let h be the maximum number of marked greedy winners over extensions

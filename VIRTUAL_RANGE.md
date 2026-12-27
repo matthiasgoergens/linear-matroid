@@ -1,5 +1,9 @@
 # Exact conditional decisions with a large boundary
 
+[A sharp range obstruction](VIRTUAL_SORTING.md) forces Ω(m log R)
+comparisons for even one conditional bit in a region of m labels
+with winner-count range R. The full instance has Θ(mR) labels.
+
 Fix any matroid, a transitive comparison transcript P, and a nonempty
 region U of m labels. Comparisons are cheap-first with public tie breaks.
 We may compare keys **only inside U**. Which U labels win in every

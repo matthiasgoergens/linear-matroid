@@ -761,3 +761,4 @@ import LinearMatroid.SwapShore
 import LinearMatroid.VirtualSplit
 import LinearMatroid.ProxyDistance
 import LinearMatroid.VirtualRange
+import LinearMatroid.VirtualSorting
