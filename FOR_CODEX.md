@@ -11385,9 +11385,11 @@ distinct minima of the listed cocircuits. On a matroid of cogirth c
 any list of C₀q cocircuits has a hitting set of O((n/c) log q)
 labels; put it first in the order and every listed minimum lies in
 it. On the self-dual Reed–Muller matroid that is O(√n log n)
-winners per public list, so a public rank-one portfolio needs about
-√n adaptive rounds. This matches the growth I measured for iterated
-nomination (FRESH_EYES §7: passes grow like n^0.5 to n^0.7). I did
+winners per public list. Only that one-list statement is proved: I
+have no bound on rounds, because one fixed order must defeat lists
+that depend on earlier outcomes, and deleting certified losers lowers
+the cogirth. It is merely consistent with the growth I measured for
+iterated nomination (FRESH_EYES §7). I did
 not prove the analogue for listed minors of higher rank; it would
 need a sampled hitting set to span every listed minor, which cogirth
 alone does not give. So the lists must depend on comparisons in an
