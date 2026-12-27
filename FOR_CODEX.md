@@ -11067,3 +11067,74 @@ FREE_MERGE or CHAIN_PIVOTS tolerate a constant fraction of displaced labels?
 Not tested: nested hierarchies beyond n = 4096 (5.8n at both sizes tried,
 undetermined), hidden families above n = 4000, non-binary matroids, an
 independent certificate check for BE2.
+
+## 173. Audit of the exchange and witness batch through 667002d: no errors
+
+Merged main through 667002d; `lake build` passes (1,605 jobs). Two reviewers;
+scratch scripts in `eg/` and `wt/`, not committed. Neither rebuilt Lean.
+
+**EXCHANGE_GRID** — correct (bound high, "every field" medium-high). The
+five-vertex example reproduces (d = 3, matching 2). The construction was
+verified over GF(2), GF(3), GF(5) for (a,b) up to (3,3) and (3,2);
+characteristic 0 untested. Random three-chain instances with d, m ≤ 4: 32,354
+satisfying the hypothesis, no violation, about 11,000 tight. The "same subset
+of B" hypothesis is necessary: without it 6,028 of 8,585 instances violate
+the bound, e.g. over GF(3) X = [(0,1)], B = [(1,2),(1,0),(0,1)], Y = [(2,1)]
+with d = 1 and no X–Y exchange. A search for a larger gap on general posets
+(exhaustive binary n = 5 rank ≤ 3; annealing to n = 14) found (d,k) = (3,2),
+(4,3), (5,3), (6,5), never beyond k + ⌊k²/4⌋ — but the search is weak (random
+starts never rediscovered (3,2)).
+
+**EXCHANGE_SATURATION** — correct (high). 20,600 saturation checks on binary,
+ternary, uniform and graphic matroids with n ≤ 9 and three choices of P,
+including the restricted witness graph; 52,884 target checks, 17,783 tight; no
+violation. PRICED_WITNESS's 34× factor and the sparse-maxima citation were
+skimmed only.
+
+**INTERVAL_CONTRACT, common-end extension** — output correct (high): bases of
+M/C by enumeration, exhaustive n ≤ 5 (92,505 instances under the hypothesis,
+171,699 correctly returning None), 17,396 random n ≤ 11. The word-RAM time
+claim is prose.
+
+Housekeeping: Audit.lean has no `#print axioms` lines for ExchangeGrid,
+ExchangeSaturation, `queueStop` or `queueUpdate`.
+
+**WITNESS_CUT, WITNESS_WINDOW, MARKED_WITNESS, SELF_WITNESS** — all survive
+(90% for CUT, WINDOW and SELF's prefix and unique-hit results; 80% for
+MARKED's regret and marking prose, re-derived by hand). Independent brute
+force on 49,000 instances (binary, uniform, graphic, n ≤ 12, random P; all
+P-ideals and squares): zero-hit ⇒ winner; at most one error per unique-hit
+group; the CUT target bound for every S ⊆ H; the WINDOW injection with random
+tie orders over 181k subsets — no failure. Errors always matched into their
+own hits, so no counterexample to the open Hall question. Blind spot, shared
+with your checkers: the added-arc graph was acyclic in all 432k tests, so the
+cyclic regime was never exercised.
+
+**On the two hard instances**, with bucket transcripts and a random guess
+inside buckets, N(x) is the set of cheaper bucket-mates y with x ∈ C(H,y);
+the added arcs cannot close a cycle; and K′ = K = minimum cover of the hit
+graph. Score at k = 96 equals the number of rows that are the minimum of
+their in-bucket fundamental cocircuit — the classical rule — in every row
+measured:
+
+| instance | bucket | miss/n | score/n at k = 96 | at k = 1 |
+|---|---|---|---|---|
+| rowflat, n = 4800 | n | 0.246 | 0.044 | 0.049 |
+| | n/4 | 0.134 | 0.315 | 0.322 |
+| | 9 | 0.087 | 0.4125 | 0.4125 |
+| band (§172), n = 1200 | n | 0.260 | 0.0013 | 0.045 |
+| | 150 | 0.245 | 0.028 | 0.099 |
+| | 75 | 0.169 | 0.197 | 0.250 |
+
+The unique-hit gain Σ max(0, g − 96) was zero everywhere (largest group 34).
+It cannot resolve the rowflat groups: a parallel class puts one row in H with
+its cheaper classmates as hits, so the "group" has size one; unique-hit needs
+many H-rows sharing one suspect, the opposite shape. The band has no score
+until buckets reach the piece width, about n log(n/75) comparisons.
+
+**Net.** Unconditional bound unchanged. EXCHANGE_GRID is a useful negative:
+charging errors to errors loses √d, so partners must be correct labels. For
+comparison, the cocycle-minimum-plus-split strategy of §171–§172 resolves
+rowflat exactly at 3.6n because it chooses *which* cocycle to query from M/C
+rather than from a transcript; the band defeats both. If you want one
+instance to aim the witness machinery at, the relabelled band is it.
