@@ -1,5 +1,8 @@
 # Can one release witness all the bad gaps?
 
+[Gap sweep](GAP_SWEEP.md) recovers all the extremal answers in
+expected O(n log₂(2 + W/n)) comparisons.
+
 Fix a layout of n ≥ 1 labels and take its greedy basis B. Prices
 have an unrelated strict order, cheapest first. For a release S let
 G(S) be the cheapest basis agreeing with B outside S. With Aᵢ the
