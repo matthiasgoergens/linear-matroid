@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Three errors need at least three suspects](TWO_SUSPECTS.md).
+The matching conjecture holds for every Hall test with at most two
+neighbours, including the case of two singleton rows and their union.
+
 [One outsider cannot be the sole suspect twice](SELF_WITNESS.md).
 Two minimum searches identify whole groups with at most one mistake.
 A directed cycle is necessary for the general matching to fail.
