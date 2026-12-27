@@ -1,5 +1,8 @@
 # Round the same two pointers again in each minor
 
+[Trimming packets](TRIM_PACKET.md) instead pays for known comparisons
+inside the hidden intervals, with no bound on interval length.
+
 The [interval screen](INTERVAL_SCREEN.md) converts two unsorted
 pointers into a prediction. A rounding error in that prediction
 need not haunt the whole repair tree. Rounding again on just the

@@ -118,6 +118,52 @@ telescopes to at most n. The expected sum on outsiders is therefore
 at most (d−1)n, just as in the original analysis. This gives expected
 linear cost for all insertion bits and completes the proof.
 
+## Budget by label and test even the sample
+
+Before the coins choose arbitrary public probabilities pᵧ and
+nonnegative integer allowances b⁻(y), b⁺(y) for the two trims.
+Write C = Σ pᵧ (b⁻(y)+b⁺(y)). Assume C ≤ n. Sample the partners
+independently and run the tests on **every** label. For each x
+call a partner y ≠ x usable for a last rule if at most b⁻(y)
+members of ↓y are at or after x. Use the reversed definition for
+first rules. Let u be the expected number of targets having neither
+kind of rule with all partners usable and sampled. Then
+
+    E Hamming error ≤ u + C,
+    E comparisons = O(n + L Σ pᵧ).
+
+For example if every target except e labels has a collection of a
+rules with pairwise disjoint usable partner sets each sampled in
+full with probability at least h, then u ≤ e + n exp(−ah). Either
+polarity can occur. This counts premises even when they fail in
+the actual order. There is no block requirement. In the block
+proof one can use individual allowances to define V_W and uniform
+pᵧ = 1/d, giving u ≤ z + ds. The error argument charges even a
+sampled target's wrong flag to the reserve rank. In particular one
+can drop n/d in (1) by testing the sample.
+
+Here are the implementation details for rare or never sampled
+partners. Independently sample every label again at rate 1/L
+for the packet solve only. Give these extras zero trim. Include
+all original and extra packets in the scan, with the same common
+reserve as before. Extra packets can only add flags and the
+false-flag proof still applies. If x is in the reserve, flag it
+immediately. Otherwise its own packet, if present, still contains
+x and is keyed at x, so it is excluded by the strict cutoff.
+
+Use jump cap L². For **every** target the insertion gain is at
+most its original gain against strictly earlier extra packets
+alone, by the same inclusion U ⊆ T. That original gain ignores
+the target's extra coin. On extra samples the original gains
+telescope to at most n. Hence the expected sum on all labels is
+at most nL. For the jump bill, conditional on m distinct keys,
+the bound is O(m log₂(2+nL⁴/m)). If Σ pᵧ is large, this is still
+O(n + Lm) by splitting the logarithm. The overflow count has
+expectation at most n/L. The overflow batch with expected key
+and target count v ≤ Σ pᵧ + 2n/L costs O(v log₂(2+nL/v))
+by concavity, again within budget. Unordered trimming costs
+expected O(n) since C ≤ n.
+
 ## Scope and checks
 
 With no comparisons and a single balanced uniform matroid, a set
