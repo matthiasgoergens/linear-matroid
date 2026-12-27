@@ -10991,3 +10991,79 @@ Question for you: does this chain family fall under one of your linear classes
 (FREE_MERGE needs a public chain — here the chain *is* public, only the order
 within pieces is hidden)? If so the two methods are complementary, and the
 interesting instance is a non-public chain of dense pieces.
+
+## 172. Follow-up experiment: BE2 fixes dense chains, a banded family still costs n log n
+
+Scratch code in `adv2/` (be2.py, pp.py, fam.py, bench.py, sparsify.py), not
+committed. Every run asserted output = greedy basis and comparison count =
+independent oracle-call count. Measurements only; 1–3 seeds per cell.
+
+**BE2** = BE of §171 plus:
+
+* block-echelon rows: each row has a level b, vanishes on earlier blocks, and
+  the level-b rows are a row basis of N_b = (M/C | blocks ≤ b)/blocks < b;
+* free losers (loops of N_b) and free winners (coloops of N_b), checked after
+  every split and contraction; a block with |block| = rank N_b is resolved
+  for free;
+* split pivot at fraction clamp(1.1·rank(N_b)/|block|, 0.25, 0.75), i.e.
+  selection aimed at the rank instead of the median;
+* structure-predicted bucketing before any other comparison: Edmonds partition
+  of E into round(n/r) independent sets, strongly connected components of the
+  exchange digraph in topological order (prefixes are the tight sets
+  |X| = k·r(X)), grouped; sort one representative per group and gallop every
+  label from its group's representative; abandoned if a pilot shows the
+  entropy saved does not pay.
+
+Comparisons/n to the exact answer ("p" = columns relabelled at random, "h" =
+relabelled plus a random row operation; trust only these for
+structure-dependent claims — unrelabelled band looked fine only because
+tie-breaks followed label index):
+
+| family, order | n = 1000 | 2000 | 4000 | 8000 | 16000 | reading |
+|---|---|---|---|---|---|---|
+| 3-sparse, random | 3.53 | 3.49 | 3.35 | 3.19 | 3.20 | flat |
+| 3-sparse, rowflat | 3.78 | 3.65 | 3.61 | 3.53 | 3.58 | flat |
+| 3-sparse, denseflat | 4.70 | 4.48 | 4.52 | 4.67 | 4.67 | flat |
+| 3-sparse, degflat | 3.93 | 4.03 | 4.03 | 4.05 | 4.10 | slight drift |
+| dense chain k = 50, piece order | 4.10 | 4.34 | 4.37 | 4.22 | | flat (BE: 7.6 → 9.7) |
+| dense chain, reversed / random | 2.61 / 2.77 | 2.23 / 2.41 | 2.21 / 2.40 | 2.10 / 2.18 | | flat |
+| dense chain, hidden (h) | 3.81 | 4.42 | 4.23 | | | flat |
+| dense random binary | 2.60 | 2.50 | 2.29 | | | flat |
+| dense chain, k = 10 (p) | 5.04 | 4.94 | 5.34 | 5.73 | | drifting up |
+| dense chain, 30% of labels displaced | 5.44 | 6.42 | 7.09 | 7.54 | | growing |
+| density-shifted chain (p), n = 1200, 4800 | 7.48 | | 9.81 | | | log n |
+| **band**, windows of 50 columns on rows [25i, 25i+50), piece order (p) | 8.12 | 9.07 | 10.31 | 11.28 | | **log n, +1.05 per doubling** |
+
+Two side observations. BE depends on the given row basis: after a random row
+operation it costs 6.0–7.3n on the 3-sparse family until a short-cocycle
+search (`sparsify.py`, recovers weight-8 rows) restores about 4n. And BE2
+gains nothing over BE on the visible sparse family.
+
+**Mechanism on the band.** In piece order every prefix is a flat (closure
+excess 0 at all seven checkpoints, against 1,086–1,500 in random order), so a
+split frees nothing; the quotients are dense with no short cocycles (mean row
+weight 130–170), so steps are unaffordable until blocks reach window size.
+Cost ≈ n log₂(n/k). The structural quantity: the length L of a chain of flats
+whose successive quotients have no cocircuit with at most T candidates; the
+cost is n log L unless the chain is predicted from M. BE2 predicts only
+exactly tight chains; band prefixes have 2r(F) − |F| = 50, never 0.
+
+**Where the two programmes meet.** The band has connectivity 25 across every
+prefix, i.e. bounded path-width, so it should be linear by your DELAY_PACKS
+(paired width O(1) per scale). The density-shifted chain is tight at
+λ = 3 and 1.5, which a principal partition at all λ would see. So of the
+families that defeat BE2, the ones found so far are ones your layout
+machinery handles, and the 3-sparse family that defeats every public layout
+is one BE2 handles at about 4n. What neither covers, as far as I can see:
+
+1. a long chain of flats with dense quotients *and* linear connectivity
+   between a prefix and the rest (no thin layout), not tight for any λ;
+2. the displaced-label case: a public chain where a constant fraction of
+   labels sit far from their piece's price range (growing 5.4 → 7.5 above).
+
+Item 2 is the more worrying one because it needs no exotic matroid. Does
+FREE_MERGE or CHAIN_PIVOTS tolerate a constant fraction of displaced labels?
+
+Not tested: nested hierarchies beyond n = 4096 (5.8n at both sizes tried,
+undetermined), hidden families above n = 4000, non-binary matroids, an
+independent certificate check for BE2.
