@@ -1,5 +1,9 @@
 # Research status, 28 December 2026
 
+[Guess a comparison and split](PARALLEL_SPLIT.md) gives two ordinary
+minors even when the guess is wrong. A local parallel-pair test
+characterises all auxiliary matroids giving such splits.
+
 [Direct-sum minor stability](SUMMAND_DISTANCE.md) shows that rank
 error of range d costs at most 2d whole summands, sharply.
 [Essential ideals](ESSENTIAL_IDEALS.md) give the largest set of
