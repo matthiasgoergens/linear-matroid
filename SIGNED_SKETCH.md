@@ -1,5 +1,9 @@
 # Compress a repeated-key problem using signed ranks
 
+[One heavy key](HEAVY_KEY.md) forces quadratic capped cost for some
+fixed groupings, even at constant error. It also gives explicit signs
+against the uncapped correlation test below.
+
 [Sampling rows](ROW_SKETCH.md) used a sum of ordinary matroid ranks.
 Here we allow arbitrary rational coefficients of **either sign**, a
 public modular offset and a fitting error. We only fit the orders

@@ -644,3 +644,4 @@ import LinearMatroid.ShortRelease
 import LinearMatroid.RowSketch
 import LinearMatroid.UnionCharge
 import LinearMatroid.SignedSketch
+import LinearMatroid.HeavyKey

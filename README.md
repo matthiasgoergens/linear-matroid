@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One heavy key forces quadratic signed cost](HEAVY_KEY.md).
+Even a constant-error fit with capped coefficients can be expensive
+on a fixed grouping. Selection solves the examples in linear comparisons.
+
 [Compress repeated keys using signed ranks](SIGNED_SKETCH.md).
 A fractional fit of greedy counts can pay for a small recursive
 solver. A dual test asks for correlation with one ordinary matroid.
