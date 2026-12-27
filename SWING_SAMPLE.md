@@ -1,5 +1,8 @@
 # How much of a sorted sample can we afford to lose?
 
+**Update.** [Random insertion](SWING_INSERT.md) avoids losing anchors
+by deciding whether to keep a label before inserting it.
+
 Take a fixed comparison transcript P and a strict input order extending
 it. Suppose [simultaneous switches](SWING.md) have size at most k, with
 k ≥ 1. On any subset U of n labels flip independent fair coins to

@@ -1,5 +1,9 @@
 # When short proofs fail, the remaining order can be cheap to describe
 
+**Update.** [Random insertion](SWING_INSERT.md) gives exact expected
+linear comparisons for every bounded switch size on one transcript.
+The older prediction and special cases below give alternative methods.
+
 [One test per outsider](SLOT_TRANSFER.md) transfers local prefix
 bounds across a sorted subset, allowing several long chains and
 arbitrary cross comparisons.

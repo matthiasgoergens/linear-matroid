@@ -710,3 +710,4 @@ import LinearMatroid.ForestRadius
 import LinearMatroid.PriorityRadius
 import LinearMatroid.Expiry
 import LinearMatroid.ChainTiers
+import LinearMatroid.SwingInsert

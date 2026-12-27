@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Insert only on failure](SWING_INSERT.md) gives exact expected linear
+additional comparisons on any transcript with bounded simultaneous
+switches. More generally the log-star rate can use the switch size.
+
 [Sorted lists](CHAIN_TIERS.md) reduce the exact comparison rate from
 log* n times logarithmic factors to the same function of the number
 of lists. Even a hidden correct cover costs its description just once.
