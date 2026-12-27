@@ -170,6 +170,19 @@ This concerns simultaneous per-key bounds. A single bound on the
 sum of errors on each order can be weaker, since different orders
 can realise the worst errors at different keys.
 
+### Aggregate error escapes the obstruction
+
+One copy per key actually gives total error at most N/2 here.
+Solve uniform rank N on the 2N keys. Predict full mass on those
+N winners and zero elsewhere. The predicted total lies between
+mN and (m+1)N, within N/2 of capacity. Both vectors fill an initial
+segment in key order with at most one fractional key (partly filled
+in integer copies), so the absolute difference of their totals
+equals their entire ℓ₁ distance. For m ≥ 256 this meets both the
+n/16 helper and n/1024 error budgets. Symmetric-copy repair permits
+the wrong predicted total. This led us to look for other ways
+errors can cancel, including [sampling constraints](ATOM_PILOT.md).
+
 ## A fixed first round cannot ensure a small helper either
 
 For any fixed linear comparison budget on the 2N keys, there is

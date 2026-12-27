@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sample the constraints too](ATOM_PILOT.md).
+For capacitated paths, charge the square root of vertex throughput.
+The same proof handles distinct matroid constraints on shared resources.
+
 [Two drops can still need almost every copy](SLOPE_GAP.md).
 Weighted selection separates short codes from small auxiliary
 matroids. [Aligned transfers](TWO_DROPS.md) suffice for two copies.

@@ -1,5 +1,9 @@
 # Learn on a smaller network and test against the original weights
 
+[Sampling capacity units](ATOM_PILOT.md) replaces the sum of
+square roots of arc loads by the sum of square roots of vertex
+throughputs on finite arcs.
+
 [Scaling matroid unions](UNION_PILOT.md) gives expected O(n + P r/√d)
 comparisons for the union of d copies of **any** matroid, with union
 rank r, H = 1 + log* n and P = O(H log₂³(2H)). The bound also handles

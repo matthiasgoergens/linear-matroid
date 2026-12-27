@@ -1,5 +1,9 @@
 # Keep local competition together while sampling shared constraints
 
+[Sampling hidden terms](ATOM_PILOT.md) lets different constraints
+balance at a common hidden coordinate, giving a charge based on
+the sum of squared contributions there.
+
 [Scaling matroid unions](UNION_PILOT.md) gives expected O(n + P r/√d)
 comparisons for the union of d copies of **any** matroid, with union
 rank r, H = 1 + log* n and P = O(H log₂³(2H)). The bound also handles
