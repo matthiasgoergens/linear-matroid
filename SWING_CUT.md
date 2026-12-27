@@ -1,5 +1,9 @@
 # Long sorted chains and small simultaneous switches
 
+[One test per outsider](SLOT_TRANSFER.md) transfers local prefix
+bounds across a sorted subset, allowing several long chains and
+arbitrary cross comparisons.
+
 [One tall chain](SWING_BRIDGE.md) permits arbitrary cross comparisons
 when the other labels have bounded height.
 

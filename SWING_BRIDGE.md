@@ -1,5 +1,9 @@
 # One tall chain with arbitrary cross comparisons
 
+[One test per outsider](SLOT_TRANSFER.md) transfers local prefix
+bounds across a sorted subset, allowing several long chains and
+arbitrary cross comparisons.
+
 Let P be the known price order. Suppose deleting one known chain C
 leaves height h in the induced order, retaining **all** comparisons
 between remaining labels. With maximum simultaneous switch size s

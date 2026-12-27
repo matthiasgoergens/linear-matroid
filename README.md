@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One test per outsider](SLOT_TRANSFER.md) transfers local prefix
+bounds across a sorted subset, allowing several long chains and
+arbitrary cross comparisons.
+
 [Long sorted chains](SWING_CUT.md) of arbitrary lengths and number
 admit exact expected linear comparisons at bounded switch size,
 including a version with exceptional comparisons.

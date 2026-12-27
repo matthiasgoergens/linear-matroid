@@ -3,6 +3,7 @@ from collections import defaultdict
 from itertools import combinations, permutations
 from random import Random
 from check_swing_geometry import check_geometry
+from check_slot_transfer import check_slots
 
 
 def subsets(mask):
@@ -131,12 +132,12 @@ def check(n, pred, rank):
             if k == 1 and max(best) <= 1:
                 assert len(family) == u.bit_count() + 1
     check_geometry(pred, rank, members, ideals, orders, switches)
-    return len(orders)
+    return len(orders), check_slots(pred, rank, members, orders, switches)
 
 
 def main():
     rng = Random(7631)
-    cases = total = 0
+    cases = total = slots = 0
     for n in range(3, 8):
         for i in range(32):
             pred = {}
@@ -155,9 +156,11 @@ def main():
                     if x & u:
                         span |= {s ^ v for s in span}
                 rank.append(len(span).bit_length()-1 if i % 2 else min(u.bit_count(), n//2))
-            total += check(n, pred, rank)
+            num, tests = check(n, pred, rank)
+            total += num
+            slots += tests
             cases += 1
-    print(f'{cases} instances, {total} compatible orders checked')
+    print(f'{cases} instances, {total} compatible orders, {slots} sorted subset cases checked')
 
 
 if __name__ == '__main__':

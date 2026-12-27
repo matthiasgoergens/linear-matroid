@@ -1,5 +1,9 @@
 # When short proofs fail, the remaining order can be cheap to describe
 
+[One test per outsider](SLOT_TRANSFER.md) transfers local prefix
+bounds across a sorted subset, allowing several long chains and
+arbitrary cross comparisons.
+
 [Long sorted chains](SWING_CUT.md) of arbitrary lengths and number
 admit exact expected linear comparisons at bounded switch size,
 including a version with exceptional comparisons.
