@@ -760,3 +760,4 @@ import LinearMatroid.GroupPortal
 import LinearMatroid.SwapShore
 import LinearMatroid.VirtualSplit
 import LinearMatroid.ProxyDistance
+import LinearMatroid.VirtualRange

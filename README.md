@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Conditional decisions](VIRTUAL_RANGE.md) use two virtual scans to
+certify membership inside a region. Nested boundary constraints and
+bounded internal components give deterministic linear comparisons
+in the region size alone.
+
 [Pretending the separator is sorted](VIRTUAL_SPLIT.md) gives
 ordinary smaller problems with no new comparisons. Each discarded
 label or hidden order exception costs at most one missed winner.
