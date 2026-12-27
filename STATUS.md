@@ -1,5 +1,11 @@
 # Research status, 28 December 2026
 
+[Local loads](LOCAL_LOAD.md) allow prices relative to overlapping
+public groups and remove the minimum code length. A deterministic
+ticket argument replaces minimax and rounding. [Scrambled
+blocks](SCRAMBLED_LOAD.md) separate global from local ranks on a
+connected truncation of a partition matroid.
+
 [Loads on hidden rectangles](ROUTE_LOAD.md) show that any hard
 sequence must permit sparse selections with arbitrarily large fixed
 degree at almost every label, yet arbitrarily small logarithmic load

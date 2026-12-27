@@ -1,5 +1,10 @@
 # A hard exchange graph must spread its edges across cheap rectangles
 
+[Local ranks and unequal costs](LOCAL_LOAD.md) remove the log n
+minimum length in section 5, allow total Kraft mass O(n), and replace
+the rounding proof by deterministic single-ticket insertions and
+deletions.
+
 Fix an integer d ≥ 1 and constants η > 0 and 0 < δ < 1. On the
 [record priors](DECISION_PRICE.md), if expected linear comparisons
 fail, the following must hold with probability tending to one.
