@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One sample gives every extension of a cover](ROW_ANCHOR.md).
+Two comparison spans let us optimise over every superset of a sample,
+even with quadratically many fragmented slots.
+
 [Dropping rows can unlock a whole subtree](SLOT_MERGE.md).
 Let the cover algorithm decide which rows to drop to merge slots.
 

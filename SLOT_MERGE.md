@@ -1,5 +1,8 @@
 # Dropping rows can unlock a whole subtree
 
+[Anchoring a sample](ROW_ANCHOR.md) replaces the pre-merge slot
+count with a penalty on discarded rows.
+
 Take a binary tree on the m predicted winners H in the
 [tree of charges](TREE_CHARGES.md). The tree and eligibility are
 public. Any tree can be refined to binary, preserving its old nodes.

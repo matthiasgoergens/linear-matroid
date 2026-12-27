@@ -633,3 +633,4 @@ import LinearMatroid.GroupedPivot
 import LinearMatroid.AdaptiveCharges
 import LinearMatroid.HybridCharges
 import LinearMatroid.SlotMerge
+import LinearMatroid.RowAnchor
