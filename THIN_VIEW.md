@@ -149,3 +149,7 @@ tests on the samples.
 bounds and the transcript inequality over rational scalars. The
 divergence argument and composition with the sparse-view solver
 remain written proofs.
+
+[Substitute orders](PROXY_GAPS.md) need only respect disjoint gap
+intervals. They handle lists where every sufficiently large true
+suborder discloses the entire input.
