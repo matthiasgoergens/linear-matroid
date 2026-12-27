@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Deletion to a sparse graph class](SPARSE_DELETION.md) gives
+a+b+√(ab)+εn expected deletions when a rows and b columns suffice.
+It allows different components to use different solvers.
+
 [Leave two improving exchanges per outsider](STAR_DELETION.md).
 A linear-comparison search finds a reduction to two spanning forests
 with expected deletion cost at most 3a+b+εn when removing a rows

@@ -1,5 +1,9 @@
 # Leave two improving exchanges per outsider
 
+[Deletion to a sparse graph class](SPARSE_DELETION.md) gives
+a+b+√(ab)+εn expected deletions when a rows and b columns suffice.
+It allows different components to use different solvers.
+
 A [cover of improving exchanges](PIVOT_DESCENT.md) removes every
 improving edge. We can leave enough edges for a perfect matching
 and still make progress. The reason is that a matroid problem in
