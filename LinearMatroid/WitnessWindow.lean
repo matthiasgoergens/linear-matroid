@@ -30,7 +30,8 @@ theorem localise {M : Rank α} {q : Order α} {P F : α → α → Prop}
       (∀ x, S x → ExchangeSaturation.extra M p q x → ∃ y, D x y) ∧
       (∀ x z y, D x y → D z y → x = z) ∧
       ∀ x y, D x y → S x ∧ ExchangeSaturation.extra M p q x ∧ ¬win M p y ∧ q.pos y < q.pos x ∧
-        ∃ z, S z ∧ F z y ∧ q.pos x ≤ q.pos z ∧ window M P F b x y z := by
+        ∃ z, S z ∧ F z y ∧ q.pos x ≤ q.pos z ∧ window M P F b x y z ∧
+          (∀ v, S v → F v y → q.pos v ≤ q.pos z) := by
   let key := fun i => s i * m + (b (a i)).pos i
   have before (i j : α) (lt : s i < s j) : key i < key j := by
     have := Nat.mul_le_mul_right m lt
@@ -91,8 +92,8 @@ theorem localise {M : Rank α} {q : Order α} {P F : α → α → Prop}
   have := h.hi x sx
   have pos : 0 < s y := by omega
   obtain ⟨sz,rel,eq⟩ := h.attain y pos
-  refine ⟨sx,ex,fun w => no ((he y).mpr w),rev,a y,sz,?_,by omega,?_,
-    meet t q (t.pos y) (q.pos x),?_,⟨?_,?_⟩,⟨?_,?_⟩,?_,?_⟩
+  refine ⟨sx,ex,fun w => no ((he y).mpr w),rev,a y,sz,?_,by omega,⟨?_,
+    meet t q (t.pos y) (q.pos x),?_,⟨?_,?_⟩,⟨?_,?_⟩,?_,?_⟩,?_⟩
   · exact rel.resolve_left (by intro e; rw [e] at eq; omega)
   · intro e; subst x; omega
   · exact fun i j e u => ⟨Nat.lt_trans (tr i j e) u.1,Nat.lt_trans (hq i j e) u.2⟩
@@ -118,7 +119,10 @@ theorem localise {M : Rank α} {q : Order α} {P F : α → α → Prop}
   · obtain ⟨_,_,u,v⟩ := d
     unfold raises at *
     omega
-
+  · intro v sv f
+    have := h.hi v sv
+    have := h.mono v y f
+    omega
 
 /-- A cover may use any public overestimate of the two projections. -/
 theorem certificate {M : Rank α} {q : Order α} {P F : α → α → Prop}
@@ -144,7 +148,7 @@ theorem certificate {M : Rank α} {q : Order α} {P F : α → α → Prop}
     refine injectCount T _ _ xs ys nd (fun x t => e x ⟨t.2.1,t.1⟩ t.2) i ?_
     intro x y t
     obtain ⟨⟨w,l⟩,_,no,v,z,⟨w',l'⟩,f,le,win'⟩ := g _ _ t
-    obtain ⟨a',b'⟩ := proj _ _ _ w no w' f win'
+    obtain ⟨a',b'⟩ := proj _ _ _ w no w' f win'.1
     exact ⟨outs _ no,blocked c ⟨⟨x,l,a',v⟩,⟨z,l',b',Nat.lt_of_lt_of_le v le⟩⟩⟩
   rw [rebate ys C D c.bridge,Nat.mul_add]
   have := Nat.mul_le_mul_left k u

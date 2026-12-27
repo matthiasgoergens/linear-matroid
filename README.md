@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Keeping the witnesses together](MARKED_WITNESS.md) uses a shared
+random sample and short lists. The first witness must be compatible
+with the second, and each outsider pays at most once.
+
 [Restricting the rank square](WITNESS_WINDOW.md) shrinks both
 witness lists at the same comparison cost. One late column can
 separate a zero score guarantee from a linear one.

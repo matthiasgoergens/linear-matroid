@@ -1,5 +1,9 @@
 # Which columns can a witness use?
 
+[Keeping the witnesses together](MARKED_WITNESS.md) uses a shared
+random sample and short lists. The first witness must be compatible
+with the second, and each outsider pays at most once.
+
 The [two-list algorithm](WITNESS_CUT.md) uses two witnesses x,z for
 each charged outsider y. The second witness limits which rank squares
 can justify the first. This gives smaller public lists at the same

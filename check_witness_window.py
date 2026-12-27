@@ -57,6 +57,7 @@ def check(v, q, pred, rng):
                 x = min(todo)
                 return any((x, y) in edges and match(todo-{x}, free-{y}) for y in free)
             assert match(S-G, Y)
+    return H, G, Y, F, triples
 
 
 def family(a):
