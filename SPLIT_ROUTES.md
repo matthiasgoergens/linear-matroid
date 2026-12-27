@@ -1,5 +1,9 @@
 # Routing the missing winners, and predicting with a matching
 
+[Exact worst-case error](SLOT_PACKING.md) for fundamental slots
+is the sum of local deficiencies. An explicit order attains every
+term simultaneously.
+
 [Repeated dates](SPLIT_DEFICIT.md) give the right number of places
 for the missing winners. We can also locate the places. There is a
 known acyclic network in which **every independent set after contracting
