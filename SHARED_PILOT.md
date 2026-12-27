@@ -1,5 +1,8 @@
 # Pay for a common set of demands once
 
+[Deletion spans](DELETION_SPAN.md) handle many pilots exactly when
+their conditional closures have small joint height on each block.
+
 [Local samples](LOCAL_ANCHOR.md) let each block omit a few expensive
 rows. They still ask that the retained part of each block be cheap
 in isolation. Here a single pilot can pay the common cost of all

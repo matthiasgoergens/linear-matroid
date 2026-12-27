@@ -1,5 +1,8 @@
 # Choosing a different sample in every block
 
+[Deletion spans](DELETION_SPAN.md) protect all near-complete pieces
+in a single call with a linear factor in the omission allowance.
+
 [A shared pilot](SHARED_PILOT.md) lets local pieces pass the cap
 test after conditioning on a common set with unknown omissions.
 
