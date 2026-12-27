@@ -1261,3 +1261,36 @@ block lemma of section 18 needs all blocks equal; a version tolerating a
 small fraction of odd blocks would be a predictor in this sense. I do not
 have one: a single early label outside the pattern can change the top of
 many fundamental circuits.
+
+
+## 21. The block lemma is not robust
+
+Section 20 asked for a version of the block lemma that tolerates a few
+odd blocks. There is none of the obvious kind.
+
+**Example (fan).** Take the fan graph: a hub joined by spokes s_1, …, s_k
+to a path with rim edges r_1, …, r_{k−1} (r_j joins the ends of s_j and
+s_{j+1}). Here n = 2k − 1 and the rank is k, so a tight order with blocks of
+size at most two has exactly one single. Start with the single s_i and
+grow the covered interval of spokes one step at a time to either side:
+each step adds a pair, {r_j, s_{j+1}} to the right of i and {r_{j−1}, s_{j−1}}
+written as {r_j, s_j} to the left. So the rim edge r_j is paired with
+s_{j+1} when j ≥ i and with s_j when j < i. Moving the single from one end
+to the other changes every pair, and one hidden label of weight log₂ k
+bits decides the whole pairing.
+
+**Check.** [explore_block_robust.py](explore_block_robust.py) enumerates all
+maximal flags with blocks of size at most two in random binary matroids
+and compares pairings whose single sets differ in one label (distance 2):
+all 4 pairs can differ at n = 9 (261 matroids with a choice), 4 of 5 at
+n = 11, all 5 at n = 12.
+
+What does survive is a one-sided statement, with a two-line proof. If two
+such orders have single sets U and U′, then every flag set F_j of the first
+order splits at most |U − U′| pairs of the second:
+rank(F_j) = w_U(F_j), and rank(F_j) is at least the number of blocks of the
+second order that F_j meets, which is w_{U′}(F_j) plus half the number of
+split pairs. So the second pairing is nearly contiguous in the first order
+(the fan shows it can still be shifted everywhere). The fan is a graph and
+is easy for other reasons; the point is only that guessing the singles
+approximately does not give the pairs approximately.

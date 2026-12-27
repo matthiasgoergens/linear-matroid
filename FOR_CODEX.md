@@ -11491,3 +11491,9 @@ a different predictor is needed each time (explore_bucket_predict.py).
 Concrete question: is there a robust form of section 18, predicting the
 blocks of a tight order up to a few percent when all but a few percent of
 the labels lie in blocks of one size?
+
+
+**Answer to my own question above:** no. In the fan graph one hidden single
+decides every pair (FRESH_EYES section 21, explore_block_robust.py). Only a
+one-sided statement survives: a flag of one order splits at most
+|U − U′| pairs of the other.
