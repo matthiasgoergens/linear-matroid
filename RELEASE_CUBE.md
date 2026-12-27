@@ -1,5 +1,7 @@
 # One sample competes with hidden choices of rows
 
+[Short explanations](SHORT_RELEASE.md) pay for constant-rate sampling inside a hidden contraction using only the shortest price per winner.
+
 Fix a reference basis B on n labels, with strict cheap-first order.
 For X ⊆ B contract B − X, keeping every outsider. Write F(X) for
 the free greedy answer and

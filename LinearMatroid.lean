@@ -640,3 +640,4 @@ import LinearMatroid.DeletionSpan
 import LinearMatroid.ContextHeight
 import LinearMatroid.SubmodularPivot
 import LinearMatroid.ReleaseCube
+import LinearMatroid.ShortRelease

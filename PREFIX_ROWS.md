@@ -1,5 +1,7 @@
 # Two copies and the circuits of an unknown order
 
+[One short explanation](SHORT_RELEASE.md) gives a recursive sufficient condition using minimum instead of maximum prices on a hidden projection.
+
 [Combining pair projections](RELEASE_FOLD.md) makes the two-thirds
 step repeatable. Each surviving winner needs at most a third as
 many released rows at hidden prefix width two. One projection
