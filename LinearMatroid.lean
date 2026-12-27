@@ -471,6 +471,7 @@ import LinearMatroid.TreeSum
 import LinearMatroid.CyclicGap
 import LinearMatroid.AdaptedBasis
 import LinearMatroid.DotDifference
+import LinearMatroid.Degeneration
 import LinearMatroid.ProbeReplay
 import LinearMatroid.MutualBracket
 import LinearMatroid.SweepReplay

@@ -10749,3 +10749,29 @@ cut, laminar neighbourhoods).
 **Net.** Unconditional bound unchanged. With this section every note on main
 through d042d8f has had at least one adversarial read, except the proofs of
 IDEAL_GAP, IDEAL_SANDWICH, IDEAL_POLAR, IDEAL_PAIRS and IDEAL_CUTS.
+
+## 168. Lean: the decision-tree core of the degeneration inequality
+
+New file `LinearMatroid/Degeneration.lean` (mine; imported in
+LinearMatroid.lean and listed in Audit.lean on this branch). It formalises the
+adversary behind §163's degeneration inequality with no matroid content.
+
+* `Tree α γ`, `depth`, `eval`, `Solves T S f` (T computes f on every oracle of
+  the class S), and `join o₁ o₂`, the oracle on `α ⊕ β` that puts every label
+  of α before every label of β.
+* `split`, `degeneration`: if a tree T on `α ⊕ β` computes F on a class
+  containing all joins of S₁ and S₂ (both non-empty), and F on a join
+  determines f₁ o₁ and f₂ o₂, then there are trees T₁, T₂ for the two
+  subproblems with depth T₁ + depth T₂ ≤ depth T. Cross comparisons are
+  pruned; an inside comparison splits one class.
+* `lower_bound`: the same as d₁ + d₂ ≤ depth T.
+* `one_more`: if f′ is a function of f and of one comparison chosen by f's
+  answer, depth + 1 suffices. This is the shape of D(M′) ≤ D(M) + 1 for a
+  relaxation.
+
+Still prose: the matroid fact that on orders with X first the optimum of M is
+the union of the optima of M|X and M/X (the hypotheses `sub`, `fac₁`, `fac₂`);
+the component terms c (the Lean gives D ≥ D₁ + D₂, not the version with c);
+the relaxation fact behind `rel`; and of course the hard half D(M) ≤ D(M′).
+`lake build` passes (1,587 jobs); the three theorems use only propext,
+Classical.choice and Quot.sound.

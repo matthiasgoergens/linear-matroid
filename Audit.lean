@@ -2439,6 +2439,9 @@ open LinearMatroid
 #print axioms LinearMatroid.DotDifference.defectTwo
 #print axioms LinearMatroid.DotDifference.classifyGap
 #print axioms LinearMatroid.DotDifference.dotsDiffer
+#print axioms LinearMatroid.Degeneration.split
+#print axioms LinearMatroid.Degeneration.lower_bound
+#print axioms LinearMatroid.Degeneration.one_more
 #print axioms LinearMatroid.ProbeReplay.firstSafe
 #print axioms LinearMatroid.ProbeReplay.transpose
 #print axioms LinearMatroid.ProbeReplay.budget
