@@ -1,5 +1,9 @@
 # A prediction that can be contracted after deleting its exceptions
 
+[Optimal retention](BUCKET_RETENTION.md) has a closed formula for
+ordered buckets. General comparison transcripts can guarantee 99%
+correctness while failing to identify even one retainable label.
+
 Let M have rank r on n labels, with a hidden strict cheap-first order.
 Choose a predicted set Y and name a subset I of it. Write X = E − Y.
 We require just this:
