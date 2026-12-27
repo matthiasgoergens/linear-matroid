@@ -233,3 +233,38 @@ which testing the public cover of the current best candidate either
 finishes the split exactly or removes a constant fraction of the
 record mass? If so the per-level leak disappears and b can be a
 constant, giving O(n H).
+
+## 7. Measured: the optimum of a random sample is not an adapted basis
+
+SHORT_GAPS statement A asks for a basis adapted to a linear number of
+levels of the hidden chain, found in O(n) comparisons. A candidate
+not tried there: sample the labels at rate p, solve the restriction
+recursively, extend its optimum to a basis, nominate once on that
+basis, and recurse on what is left. The recursion is linear only if
+p plus the residual fraction stays below 1. `explore_sample_basis.py`
+measures this on binary matroids, every certification checked against
+greedy, one seed.
+
+Residual fraction of the top call, and total nomination work over the
+whole recursion divided by n:
+
+| family | n | p = 0 (random basis) | p = 0.75 | p = 0.9 |
+|---|---|---|---|---|
+| Reed–Muller, hyperplane tree | 128 | 0.88, 3.5 | 0.39, 13.4 | 0.05, 27.5 |
+| | 512 | 0.97, 9.3 | 0.38, 28.6 | 0.08, 78.1 |
+| | 2048 | — | — | 0.24, 227.3 |
+| random binary, tightened | 128 | 0.93, 5.5 | 0.52, 18.0 | — |
+| | 512 | 0.97, 13.5 | 0.61, 52.6 | 0.45, 137.5 |
+| weight 3, tightened | 512 | 0.83, 6.5 | 0.41, 23.4 | 0.33, 66.0 |
+| weight 2 (graphic), tightened | 512 | 0.55, 2.1 | 0.19, 6.5 | 0.09, 15.4 |
+
+Reading. **Negative.** On the Reed–Muller family p + residual is
+below 1 at p = 0.9 for n = 128 and 512 (0.95, 0.98) but not at
+n = 2048 (1.14), and the work per label roughly triples each time n
+quadruples at every rate, the same growth as nomination on a random
+basis and with a larger constant. On dense random matroids the
+residual is close to the Karger bound rank/(pn) and nothing more is
+gained. So the sample optimum is adapted to many levels only while
+the sample misses few blocks; the deficit it accumulates is repaired
+too slowly, as a random walk without drift would be. The missing
+idea in statement A is still missing.
