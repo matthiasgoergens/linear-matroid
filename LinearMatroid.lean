@@ -723,3 +723,4 @@ import LinearMatroid.EssentialIdeals
 import LinearMatroid.SummandDistance
 import LinearMatroid.ParallelSplit
 import LinearMatroid.ParallelScores
+import LinearMatroid.ArrivalScores
