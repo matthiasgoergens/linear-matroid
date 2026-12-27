@@ -1,5 +1,8 @@
 # Choosing a different sample in every block
 
+[A shared pilot](SHARED_PILOT.md) lets local pieces pass the cap
+test after conditioning on a common set with unknown omissions.
+
 The [single sample](ROW_ANCHOR.md) can be forced to pay for the
 same expensive demand in every colour. A remedy is to let different
 parts of the answer avoid different colours. We can do this in just

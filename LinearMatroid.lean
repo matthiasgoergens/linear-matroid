@@ -635,3 +635,4 @@ import LinearMatroid.HybridCharges
 import LinearMatroid.SlotMerge
 import LinearMatroid.RowAnchor
 import LinearMatroid.LocalAnchor
+import LinearMatroid.SharedPilot

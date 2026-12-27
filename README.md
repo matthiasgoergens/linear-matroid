@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Pay for a common set of demands once](SHARED_PILOT.md).
+A short list of approximate pilots tolerates unknown omissions while
+keeping local costs small across every block.
+
 [Choosing a different sample in every block](LOCAL_ANCHOR.md).
 Batch overlapping blocks and colours in two spans, then optimise
 globally over unions of affordable pieces.
