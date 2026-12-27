@@ -93,6 +93,24 @@ suffice to construct f cheaply with the correct answer and small
 list charge on every input. Taking f equal to ordinary rank alone
 forces singleton lists by (1) on singletons, so this is open.
 
+## Why a globally exact presentation can be too restrictive
+
+Suppose the unit constraints of f give exactly the independent
+sets of M. Every circuit C forces f(C) = |C|−1. Indeed the
+dependent set C must violate some inequality on A. If C ∩ A
+were proper, that intersection would be independent and hence
+satisfy the same inequality. So C ⊆ A, and monotonicity gives
+the upper bound. Deleting one member of C gives the lower bound.
+
+Consequently a label belonging to a circuit of size at most c
+can occur only in positions 1 through c−1 of a list, even after
+contracting earlier layers, since its marginal is at most f({x}).
+If every label belongs to a triangle and the rank is linear, this
+method's list charge is large for **every** globally exact f.
+For instance take disjoint triangles. That problem is itself easy.
+The obstruction is to this certificate, and suggests using f that
+only needs to agree on the given transcript or the actual order.
+
 ## Why sampling works
 
 Use q copies per sampled label with public internal tie order. On

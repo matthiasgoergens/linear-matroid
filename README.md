@@ -10,7 +10,8 @@ eligibility among winners inside tight layers. It applies to
 overlapping quota sets even when the lists are unknown.
 
 [Trimming sampled packets](TRIM_PACKET.md) removes the block size
-bound when few comparisons are known within each hidden block.
+bound when predecessor and successor sets within hidden blocks
+have small primal and dual ranks respectively.
 The false predictions are charged to a single contraction per side.
 
 [Refreshing the screen](REFRESH_SCREEN.md) gives n L^(1/2+o(1))

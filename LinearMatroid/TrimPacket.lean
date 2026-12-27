@@ -1,4 +1,4 @@
-import LinearMatroid.LocalOrder
+import LinearMatroid.HiddenHierarchy
 
 /-! A packet can be advanced past its removed labels by contracting
 them once. The false-loss charge is global, even for overlapping packets. -/
@@ -54,6 +54,29 @@ theorem covered (M : Rank α) (x : α) (D R S : Mask α) (packet : α → Mask �
   rcases hz with a | ⟨y,hy,hz⟩
   · exact known z a
   · exact contains y hy (ready y hy) z hz
+
+open Freeze
+
+/-- A representative can replace a packet even with an arbitrary
+background. Thus one replacement preserves all subsequent span tests. -/
+theorem replaceBasis (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (B P A : Mask α) (sub : Sub B P) (eq : M.r B = M.r P) :
+    M.r (join B A) = M.r (join P A) := by
+  have := dr M xs full sub A
+  have := HiddenHierarchy.mono M xs full (show Sub (join B A) (join P A)
+    from fun x h => Or.imp (sub x) id h)
+  omega
+
+/-- Late representatives independent over an earlier core K fit
+in the rank allowance for the late part of the packet over K. -/
+theorem lateRank (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (K B P : Mask α) (b : Nat) (sub : Sub B P)
+    (indep : M.r K + sizeOfMask B xs = M.r (join K B))
+    (budget : M.r (join K P) ≤ M.r K + b) :
+    sizeOfMask B xs ≤ b := by
+  have := HiddenHierarchy.mono M xs full (show Sub (join K B) (join K P)
+    from fun x h => Or.imp id (sub x) h)
+  omega
 
 end
 end LinearMatroid.TrimPacket

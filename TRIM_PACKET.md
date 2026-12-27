@@ -164,6 +164,49 @@ and target count v ≤ Σ pᵧ + 2n/L costs O(v log₂(2+nL/v))
 by concavity, again within budget. Unordered trimming costs
 expected O(n) since C ≤ n.
 
+## Trim only a basis
+
+**Strengthening.** In the definition of V_W replace the weak
+predecessor count by the rank of those predecessors, and the weak
+successor count by their rank in the dual. All the bounds above
+still hold. In the more general usable-partner test one may likewise
+charge the rank of the late part of ↓y or the dual rank of the
+early part of ↑y. These are bounds for analysis. The algorithm
+needs neither the blocks nor a rank oracle on unknown price prefixes.
+
+For each y choose any basis Jᵧ of ↓y by free unweighted computation.
+Trim the last b members of Jᵧ, including fewer if necessary. Put
+their union in R. Use Jᵧ minus R in place of ↓y minus R for the key
+and packet. Continue to use the full Dₓ for the target test.
+For any late suffix of ↓y of rank at most b, Jᵧ contains at most
+b members there by independence. Thus the remaining representatives
+are all earlier than x on the promised partners. Their union with
+R spans the full packets needed by the rule.
+
+This works simultaneously on every union of packets with every
+background because replacing one set by a basis preserves rank
+after adjoining an arbitrary set. In particular, in the overflow
+proof U need only lie in the closure of T. The gain inequality
+follows by adjoining U to T before using diminishing returns.
+The false-loss proof uses only actual representatives, so every
+tested element outside R and Dₓ is strictly cheaper. For the
+extra sample used in the variable-budget version one may keep
+the full untrimmed packets as before.
+
+**Conditional ranks.** Fix any public core Kᵧ ⊆ ↓y and choose Jᵧ
+by extending a basis of Kᵧ. If Kᵧ is entirely earlier than x,
+the number of representatives in the late suffix A is at most
+
+    rank(Kᵧ ∪ A) − rank(Kᵧ).
+
+They are independent over the core. One basis can respect every
+core in a public nested family by successive extension. In particular
+take any linear extension of P and use its prefixes inside ↓y.
+The analysis may choose a different eligible core for every target.
+For instance a large independent late set can cost zero if each
+member has a parallel mate in the earlier core. The reversed dual
+gives the same choice for first rules.
+
 ## Scope and checks
 
 With no comparisons and a single balanced uniform matroid, a set
@@ -174,10 +217,12 @@ tradeoff is between suppressing switches and avoiding too many
 within-block predecessors and successors.
 
 [TrimPacket.lean](LinearMatroid/TrimPacket.lean) proves the global
-false-loss charge and the rule implication from packet availability.
+false-loss charge, the rule implication from packet availability,
+replacement under arbitrary backgrounds and the conditional rank bound.
 The preparation, sampling, and comparison analysis are written proofs.
 [Finite checks](check_trim_packet.py) exercise both orientations and
 all samples on small binary instances. They compare the jump scan
 against direct rank tests, including reserve contraction and tied
-packet maxima, and check the rank charge and gain domination. They
+packet maxima, and check the rank charge and gain domination. Both raw and basis
+packets are tested on all targets, including sampled ones. They
 do not measure comparison cost.
