@@ -447,3 +447,13 @@ not a bound. Bases that use a constant number of comparisons per
 label of order information (16 cells) keep a large share on random
 binary matroids (0.92, 0.95, 0.95) but lose it on the Reed–Muller
 tree, which is the family where every other route here also fails.
+
+Robustness of the pruning result: contracting the earliest or the
+middle label of the circuit instead of the latest (`PRUNE=earliest`,
+`PRUNE=middle`), and a second seed for the bases (`SEED=11`; the
+matroid and order are unchanged), give the same picture. Random
+basis on random binary tightened: 0.25, 0.12, 0.05 (earliest) and
+0.16, 0.09, 0.04 (middle, second seed) at n = 128, 256, 512. Random
+basis on the Reed–Muller tree, second seed: 0.14 to 0.04; 16 cells
+there: 0.73 to 0.42. All three rules are greedy and single-pass in
+kind, so a cleverer hidden set is not excluded.

@@ -87,7 +87,11 @@ def explanation_lengths(vecs, order, basis, longs=None):
             out.append((d, d) if d is not None else (5, max(5, upper)))
             if d is None and longs is not None:
                 late = [blist[i] for i in bits(combo) if rank[blist[i]] > rank[y]]
-                longs.append((y, max(late, key=rank.get)))
+                rule = __import__("os").environ.get("PRUNE", "latest")
+                pick = {"latest": max(late, key=rank.get),
+                        "earliest": min(late, key=rank.get),
+                        "middle": sorted(late, key=rank.get)[len(late) // 2]}[rule]
+                longs.append((y, pick))
         prefix.insert(vecs[y])
         pivots = sorted(prefix.rows, reverse=True)
     return out
@@ -189,7 +193,7 @@ def main_prune():
             if only not in name:
                 continue
             print("  %s" % name)
-            rng = random.Random(5)
+            rng = random.Random(int(__import__("os").environ.get("SEED", "5")))
             truth = greedy(vecs, {e: i for i, e in enumerate(order)})
             q = len(truth)
             for tag, basis in bases(vecs, order, rng):
