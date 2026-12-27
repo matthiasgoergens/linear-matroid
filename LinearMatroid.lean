@@ -719,3 +719,4 @@ import LinearMatroid.IntervalScreen
 import LinearMatroid.RefreshScreen
 import LinearMatroid.TrimPacket
 import LinearMatroid.LayerDemand
+import LinearMatroid.EssentialIdeals
