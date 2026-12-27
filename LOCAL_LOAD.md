@@ -1,5 +1,9 @@
 # Exchange loads with local ranks and no minimum message length
 
+[Hidden shifts](SHIFT_LOAD.md) force linear preliminary comparisons
+to choose groups making this test succeed. The same matroids have
+a useful fixed pairing if the error is measured in rank.
+
 A price in a group of m labels can cost log m bits even when the
 group's position in the full order would cost log n. We can exploit
 many such savings simultaneously. There is also a simpler proof of

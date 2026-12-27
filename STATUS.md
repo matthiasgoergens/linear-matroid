@@ -1,5 +1,10 @@
 # Research status, 28 December 2026
 
+[Choosing groups for local prices](SHIFT_LOAD.md) can require
+linear preliminary comparisons on connected simple cosimple binary
+matroids with two disjoint bases. Fixed pairs nevertheless give
+a rank approximation leading to linear comparisons on all orders.
+
 [Local loads](LOCAL_LOAD.md) allow prices relative to overlapping
 public groups and remove the minimum code length. A deterministic
 ticket argument replaces minimax and rounding. [Scrambled

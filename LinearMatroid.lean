@@ -745,3 +745,4 @@ import LinearMatroid.CodedWire
 import LinearMatroid.ReplacementOrder
 import LinearMatroid.RouteLoad
 import LinearMatroid.LocalLoad
+import LinearMatroid.ShiftLoad
