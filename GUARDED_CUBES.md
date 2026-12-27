@@ -1,5 +1,8 @@
 # Even set extrema need adaptive rounds to expose short proofs
 
+[A final hidden split](ATOM_WINDOWS.md) also limits what can be
+learned with free access to all comparisons touching a sample.
+
 **Update.** [Unordered selections](SELECTION_BARRIER.md) obey the
 same round lower bounds when charged by total requested quota.
 

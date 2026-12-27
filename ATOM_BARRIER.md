@@ -1,5 +1,8 @@
 # Exact hidden prices can cost linear mass even when selection is enough
 
+[Disjoint windows](ATOM_WINDOWS.md) extend the obstruction to
+approximate representations when preparation has bounded rounds.
+
 The [constraint sampler](ATOM_PILOT.md) needs a small quantity W
 for a linear bound. Can a clever representation always obtain it?
 **No, if the representation must give the actual rank on all sets.**
