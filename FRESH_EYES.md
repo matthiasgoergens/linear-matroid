@@ -904,11 +904,16 @@ for comparison (one seed each):
 | random binary, random order | 4.3 | 13.6 | 5.1 | 4.2 |
 | RM, random order | 3.0 | 12.6 | 3.0 | 2.6 |
 
-The two tools are complementary. Circuit rounds are nearly flat on
-the interleaved families with local structure, where pivots pay a
+The two tools are complementary. Circuit rounds are cheap on the
+interleaved families with local structure, where pivots pay a
 logarithm, and they grow fast on dense matroids with random orders,
 where pivots are flat. The Reed–Muller hyperplane tree grows under
-both. The charge assumes set maxima at one comparison per label;
+both. At n = 2048 circuit rounds alone cost 2.1 (dyadic chain),
+5.0 (random-prefix chain), 1.7 (graph), 2.4 (banded), 9.5
+(weight 3), 25.5 (hyperplane tree) and about 47 on the three dense
+random-order families. So "nearly flat" holds for the graph, the
+banded family and the dyadic chain only; the random-prefix chain
+goes 1.4, 2.0, 5.0. The charge assumes set maxima at one comparison per label;
 the true constant is larger, and the shortest-circuit search is a
 heuristic over 8 bases, so absolute values mean little.
 
