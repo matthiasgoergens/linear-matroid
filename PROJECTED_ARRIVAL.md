@@ -1,5 +1,8 @@
 # Decide labels from the smaller of several arrival components
 
+[Target pivots](TARGET_PIVOTS.md) use a different reference per label
+and charge the rank of a two-sided component at its own cutoff.
+
 Choose a constant number of reference bases, possibly in different
 orientations. For a primal reference use minimum weights. For a dual
 reference reverse the order and complement its membership decisions.

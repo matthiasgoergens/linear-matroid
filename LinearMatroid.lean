@@ -728,3 +728,4 @@ import LinearMatroid.ExchangeWindow
 import LinearMatroid.WindowGraph
 import LinearMatroid.ArrivalDecision
 import LinearMatroid.TargetPivot
+import LinearMatroid.TargetGame
