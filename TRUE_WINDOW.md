@@ -1,5 +1,8 @@
 # Only the actual input needs a small radius
 
+[Hidden predecessor sets](PACKET_MENU.md) allow proposals with mistakes
+and many possible choices of witnesses per row.
+
 [Marked frontiers](FRONT_EXACT.md) measure the worst independent
 batch over **all** compatible orders. For the [unsorted anchor
 predictor](UNSORTED_ANCHORS.md) we can drop that worst case.

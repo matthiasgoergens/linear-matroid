@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Hidden predecessor sets](PACKET_MENU.md) permit noisy unions of
+packets. Repeated latest exchange partners give a concrete sufficient
+condition even when the partner lies outside the local block.
+
 [True-input windows](TRUE_WINDOW.md) weaken the sufficient preparation
 target to a constant error fraction on the actual order. Many
 incomparable predecessors can protect a single exchange.
