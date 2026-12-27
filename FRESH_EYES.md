@@ -738,3 +738,30 @@ cogirth at least s, the interleaved tight orders carry O(n) bits
 beyond scale s.* If that were true and the five tools could be made
 robust, the checklist would become a proof of linearity; if false,
 the witness is the hard family. I can prove neither direction.
+
+**Measured support for items 2 and 3** (`explore_cell_peel.py`).
+Pivot quicksort with free reductions: drop loops, take coloops, keep
+the cheapest label of each parallel class, otherwise split by a
+random pivot and recurse on restriction and contraction. Sound on
+every input; answers asserted against greedy. Comparisons per label,
+one seed:
+
+| family | n = 128 | 512 | 2048 |
+|---|---|---|---|
+| random binary, random order | 5.1 | 4.2 | 3.7 |
+| random binary, tightened | 4.7 | 3.1 | 3.1 |
+| RM, random order | 3.0 | 2.6 | 1.8 |
+| graph, tightened | 2.7 | 3.5 | 4.0 |
+| weight 3 band 32, tightened | 3.3 | 3.0 | 6.5 |
+| RM, hyperplane tree | 5.3 | 8.5 | 9.6 |
+| dyadic chain, canonical tight order | 6.3 | 8.9 | 12.3 |
+| random-prefix chain, canonical tight order | 5.9 | 8.3 | 10.5 |
+
+The families without interleaving stay flat or fall. The three
+interleaved ones grow by roughly three comparisons per fourfold n,
+that is logarithmically, and parallel pairs account for only about
+0.3 per label on them: the cell minors do not expose the blockmates
+until the cells are small. The banded family turns upward once n is
+much larger than its band. All three growing families fail item 1,
+so they are easy for a search over the family; what the table shows
+is that pivots and local reductions alone do not see that.
