@@ -768,3 +768,4 @@ import LinearMatroid.FrontCut
 import LinearMatroid.FrontExact
 import LinearMatroid.TrueWindow
 import LinearMatroid.PacketMenu
+import LinearMatroid.ReciprocalPrices
