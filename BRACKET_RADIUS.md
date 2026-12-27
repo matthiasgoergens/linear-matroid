@@ -192,3 +192,7 @@ list bound, the failed inclusion implication and propagation along
 walks. [Cap packing](LinearMatroid/CapPacking.lean) supplies the
 disjoint windows and distinct charges. The composition with the
 forecast and matroid algorithms remains a written proof.
+
+[Separating all disjoint pairs](INTERLEAVED_CUTS.md) gives an interval
+dynamic program for finding a common slot per block and a Ramsey
+obstruction to deriving a cheap universal separator from radius alone.
