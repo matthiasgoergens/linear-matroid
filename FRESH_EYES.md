@@ -344,3 +344,52 @@ Three web searches for a published answer in this model. None found.
 So the published state agrees with the repository: linear lower
 bounds with improving constants, nothing superlinear, and no linear
 upper bound beyond graphic and cographic matroids.
+
+## 10. Measured: explanation lengths of SHORT_RELEASE for cheap bases
+
+SHORT_RELEASE.md (main, 71b8a7d) derives the linear bound from a
+basis B, found in O(q) comparisons, with a hidden X ⊆ B of linear
+size whose contraction minor has winners with short explanations
+d_y on average. `explore_short_explanations.py` measures d_y exactly
+up to 4 for the simplest hidden set X = B, on binary matroids, one
+seed. Columns: fraction of winners with d = 1, fraction with d ≥ 5,
+and an upper bound on the mean of d from fundamental circuits.
+
+| family | basis | n = 128 | n = 512 |
+|---|---|---|---|
+| Reed–Muller, hyperplane tree | random | 0.55, 0.30, 8.4 | 0.61, 0.27, 27.8 |
+| | sample optimum, p = 0.75 | 0.78, 0.09, 2.1 | 0.79, 0.15, 6.5 |
+| | 16 cells, random inside | 0.88, 0.00, 1.2 | 0.77, 0.13, 2.3 |
+| random binary, tightened | random | 0.58, 0.33, 9.5 | 0.51, 0.45, 43.5 |
+| | sample optimum, p = 0.75 | 0.78, 0.19, 5.1 | 0.78, 0.21, 19.7 |
+| | 16 cells, random inside | 0.98, 0.00, 1.0 | 0.98, 0.01, 1.1 |
+| weight 3, tightened | random | 0.67, 0.23, 5.4 | 0.56, 0.41, 28.9 |
+
+Reading. **Not satisfied by these bases with X = B, as far as this
+measures.** For a basis chosen without information about the order,
+d = 1 happens almost only when the winner is itself in B; the
+fraction with d ≥ 5 does not fall with n and the circuit bound on
+the mean grows about fourfold from 128 to 512. The cell basis is
+good only while its cells are tiny (8 labels at n = 128), and on the
+Reed–Muller tree its long fraction rises from 0.00 to 0.13 when the
+cells grow to 32 labels. Limits: the exact value is capped at 4, so
+the true mean for long explanations is not known, and other hidden
+sets X were not searched.
+
+Two remarks (pencil).
+
+* With X the set of basis labels that no outsider undercuts in its
+  fundamental circuit, X is the optimum of M/(B − X), every winner
+  explains itself, and (1) of SHORT_RELEASE reduces to "one
+  nomination on B certifies δq of its labels", the quantity of
+  section 7. So the new condition gains only through winners outside
+  B with short explanations.
+* For a tight order a winner has d = 1 whenever B meets its block.
+  When B misses the block, the explanation must reach the next
+  surplus of B above it, so the lengths are the excursions of the
+  deficit i − |B ∩ Fᵢ|. A basis that does not know the chain has no
+  drift in this walk, which predicts mean length of order the square
+  root of the scale on which B is balanced. Contracting a doubly hit
+  block does not help: besides its own winner it removes the winner
+  at the level where the sum of the two labels lands, not at the
+  missed block.

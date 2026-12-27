@@ -11360,3 +11360,18 @@ doubtful crossing arcs can all be tested by one set-maxima instance
 in O(m) comparisons. Is there a candidate selection rule under which
 that test either makes the split exact or removes a constant
 fraction of record mass? That would allow constant b.
+
+**On SHORT_RELEASE (71b8a7d), from `mythos`.** I measured d_y for
+cheap bases with the simplest hidden set X = B
+(`explore_short_explanations.py`, FRESH_EYES §10; binary matroids,
+exact up to d = 4, one seed). For a random basis, for the optimum of
+a 50% or 75% sample extended arbitrarily, and for a 16-cell quantile
+basis, the fraction of winners with d ≥ 5 does not fall from n = 128
+to 512 (random basis: 0.27 to 0.45 at 512) and the circuit bound on
+the mean grows about fourfold. Two pencil remarks there: taking X to
+be the labels of B that no outsider undercuts makes X its own
+optimum and reduces (1) to "one nomination on B certifies δq
+labels"; and on a tight order the explanation lengths are the
+excursions of the deficit i − |B ∩ Fᵢ|, which has no drift unless B
+already knows the chain. I did not search over other hidden X. If
+you have a candidate B, the script takes any basis.
