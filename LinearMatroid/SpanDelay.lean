@@ -183,5 +183,56 @@ theorem fromOrder (M : Rank α) (W X : Mask α) (A : α → Mask α) (xs : List 
   rw [ite_eq_left (And.intro hx win)] at this
   contradiction
 
+/-- Earlier unmarked labels need only be in the flat of the known
+predecessors. This is the condition obtained by sorting nested flats. -/
+theorem flatOptimum (M : Rank α) (C X : Mask α) (A : α → Mask α) (xs : List α)
+    (full : ∀ x, x ∈ xs) (order : valid A X xs)
+    (early : ∀ x t, (∃ s, xs = s ++ x::t) → X x → ∀ y ∈ t, ¬ X y →
+      M.r (add y (Freeze.join C (A x))) ≤ M.r (Freeze.join C (A x))) :
+    ∃ W, Sub C W ∧ shields M W X A ∧ M.r W = M.r C + hits M C X xs ∧
+      (∀ V, Sub C V → shields M V X A → M.r W ≤ M.r V) ∧
+      (∀ ys, (∀ x, x ∈ ys) → valid A X ys → hits M C X ys ≤ hits M C X xs) := by
+  obtain ⟨W,s,z,c,minimal⟩ := exactPrice M C X xs full
+  let B : α → Mask α := fun x y =>
+    M.r (add y (Freeze.join C (A x))) ≤ M.r (Freeze.join C (A x))
+  have hb := fromOrder M W X B xs full z early
+  have hw : shields M W X A := by
+    intro x hx
+    let U := Freeze.join W (A x)
+    let V := Freeze.join W (B x)
+    have zero : tally (pick M U V) xs = 0 := by
+      suffices ∀ ts, tally (pick M U V) ts = 0 from this xs
+      intro ts
+      induction ts with
+      | nil => rfl
+      | cons y t ih =>
+        have no : ¬ pick M U V y t := by
+          intro p
+          have inc : M.r U < M.r (add y U) := Rank.smaller (fun _ h => .inl h) p.2
+          rcases p.1 with w|b
+          · have eq : add y U = U := by
+              funext a; simp [add,U,Freeze.join]; grind
+            rw [eq] at inc
+            omega
+          · exact Nat.not_lt_of_ge b (Rank.smaller (fun a h => Or.imp_left (s a) h) inc)
+        simp [tally,no,ih]
+    have eq (Y : Mask α) : pool Y V xs = Freeze.join Y V := by
+      funext y; simp [pool,Freeze.join,seen,full]
+    have rank := total M U V xs
+    have mono := total M (add x U) V xs
+    rw [eq,zero] at rank
+    rw [eq, show Freeze.join (add x U) V = add x (Freeze.join U V) by
+      funext y; simp [Freeze.join,add,or_assoc]] at mono
+    apply Nat.le_of_not_gt
+    intro inc
+    apply Nat.not_lt_of_ge (hb x hx)
+    exact Rank.smaller (B := Freeze.join U V) (fun _ h => .inr h)
+      (by change M.r U < M.r (add x U) at inc; omega)
+  refine ⟨W,s,hw,c,fun V v b => minimal V v (noHits M V X A xs b order),?_⟩
+  intro ys fy oy
+  have h := budget M s X ys fy
+  rw [noHits M W X A ys hw oy] at h
+  omega
+
 end
 end LinearMatroid.SpanDelay

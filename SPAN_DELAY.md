@@ -135,7 +135,9 @@ choosing K. It remains open how to ensure this budget in general.
 
 ## Getting a transcript from arbitrary internal supports
 
-The matching theorem also generalises. Before the comparison cover
+The matching theorem also generalises. As in row delay, we may first
+delete certified global losers from Y, since no such label wins
+any release. Keep every reference row. Before the comparison cover
 step, for each omitted candidate y outside U choose any set of
 **internal** labels spanning y together with C. One can also
 use inherited winners known in advance and any unmarked labels
@@ -183,8 +185,9 @@ averaged over random anchors.
 
 [Lean](LinearMatroid/SpanDelay.lean) checks the marked-winner
 rank budget, exact price in a fixed order, sufficiency of a common
-span witness, and its construction from an extension with no extra
-unmarked predecessors. The nested-flat extension, hierarchy and
+span witness, and optimality from an extension with no extra
+unmarked predecessors outside the known flats. The construction
+of the nested-flat extension, hierarchy and
 cost bounds are written proofs. [Small checks](check_span_delay.py)
 compare the minimum with a dynamic program over ideals and check
 the gap on four parallel pairs.
