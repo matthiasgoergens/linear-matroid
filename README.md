@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Pretending the separator is sorted](VIRTUAL_SPLIT.md) gives
+ordinary smaller problems with no new comparisons. Each discarded
+label or hidden order exception costs at most one missed winner.
+
 [Sorting a separator](SWAP_SHORE.md) splits the possible-exchange
 graph without comparing across the cut. Summable separator costs
 give deterministic linear comparisons. Hitting every triple that

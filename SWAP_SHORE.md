@@ -1,5 +1,9 @@
 # Sorting a separator splits the optimisation problem
 
+[Pretending the separator is sorted](VIRTUAL_SPLIT.md) gives
+ordinary smaller problems with no new comparisons. Each discarded
+label or hidden order exception costs at most one missed winner.
+
 Let P be a partial order of known comparisons and G its
 [possible-exchange graph](SWAP_COMPONENTS.md) on a matroid. Use
 strict priorities with public ties. All graph operations, including
@@ -70,6 +74,23 @@ The exponent in this sufficient condition is an accounting result.
 No lower bound on other algorithms is implied. At an empty transcript
 a connected matroid has a complete possible-exchange graph, so the
 interesting application is **after preparation**.
+
+**Qualification on hereditary size bounds.** If the separator size
+itself has a summable relative bound on *all induced subgraphs*, the
+graph already has O(n) edges. In that case querying all edges suffices.
+Indeed group the components off S into two sides each of size at most
+2m/3. Use a component of size at least m/3 on its own if present,
+otherwise accumulate components to m/3. Recurse on each side with
+S added back to **both**. This covers all edges. Child sizes sum
+to m+|S|, with each at most 3m/4. Along every path the product of
+the factors 1+|S|/m is bounded by the exponential of the sum of
+the relative bounds, counting each dyadic scale at most three times.
+Distribute unit mass to children proportionally to their sizes.
+Each leaf then has mass at least its size divided by O(n), proving
+linear total leaf size. Bounded leaves have linear total edge count.
+The distinction matters when using actual comparison costs instead
+of sizes, or requiring separators only in graphs reached after
+learning directions.
 
 ## One split with unequal parts
 

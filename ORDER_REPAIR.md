@@ -1,5 +1,9 @@
 # Using a solver with an unreliable order promise
 
+[Pretending the separator is sorted](VIRTUAL_SPLIT.md) gives
+ordinary smaller problems with no new comparisons. Each discarded
+label or hidden order exception costs at most one missed winner.
+
 [Random greedy covers](PIVOT_COVER.md) remove the transversal solve
 and improve the sufficient expected deletion tolerance to n/48.
 

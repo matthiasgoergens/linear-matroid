@@ -758,3 +758,5 @@ import LinearMatroid.SliceMasks
 import LinearMatroid.PrefixMenu
 import LinearMatroid.GroupPortal
 import LinearMatroid.SwapShore
+import LinearMatroid.VirtualSplit
+import LinearMatroid.ProxyDistance
