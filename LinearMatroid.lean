@@ -621,3 +621,4 @@ import LinearMatroid.IdealMatching
 import LinearMatroid.ExchangeCover
 import LinearMatroid.ExchangeGrid
 import LinearMatroid.ExchangeSaturation
+import LinearMatroid.WitnessCut

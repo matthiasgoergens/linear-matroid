@@ -1,5 +1,9 @@
 # A single matching covers every mistaken label
 
+[Choosing which predictions to keep](WITNESS_CUT.md) combines two
+witness tests with a bipartite cover. On a binary family the joint
+bound saves a linear number of rows where either test alone saves none.
+
 Take a comparison transcript P, a guessed extension p with greedy basis
 H, and the true extension q with greedy basis G. Use cheap-first orders.
 Draw the same hidden bipartite graph D as in [exchange cover](EXCHANGE_COVER.md).

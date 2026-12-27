@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Choosing which predictions to keep](WITNESS_CUT.md) combines two
+witness tests with a bipartite cover. On a binary family the joint
+bound saves a linear number of rows where either test alone saves none.
+
 [One matching covers every mistaken label](EXCHANGE_SATURATION.md)
 using reversed possible exchanges. Two maxima per outsider bound the
 mistakes on a specified subset of the predicted basis.
