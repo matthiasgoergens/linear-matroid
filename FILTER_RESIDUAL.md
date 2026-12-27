@@ -1,5 +1,8 @@
 # A fresh half of the survivors is almost a basis when sampling stalls
 
+[Shared padding](SHARED_PADDING.md) transfers prediction accuracy with
+arbitrarily small loss even when almost every half is a basis.
+
 The [single-insertion bonus](MASK_BOUNDARY.md) has a structural
 consequence for the **remaining** problem. If the bonus and the sample
 rank shortfall are small, the survivors can be turned into two disjoint

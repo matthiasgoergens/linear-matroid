@@ -1,5 +1,8 @@
 # Reduction to two bases with nearly equal prefix ranks
 
+[Shared padding](SHARED_PADDING.md) transfers prediction accuracy with
+arbitrarily small loss even when almost every half is a basis.
+
 [Critical density](CRITICAL_DENSITY.md) gives a uniformly dense
 hard sequence if linear optimisation fails. Even an auxiliary problem
 whose winners almost all lift cannot gain a linear rank excess.

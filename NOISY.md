@@ -1,5 +1,8 @@
 # Noisy partial answers suffice
 
+[Shared padding](SHARED_PADDING.md) transfers prediction accuracy with
+arbitrarily small loss even when almost every half is a basis.
+
 [A rank bound on late rejections](RANK_TAIL.md) makes the paired
 reduction robust. Additive rank error e leaves at most 2h+84e
 undecided labels after six small-error repairs.

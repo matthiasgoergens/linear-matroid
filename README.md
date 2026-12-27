@@ -796,6 +796,11 @@ whenever two independent filters disagree on many labels. At the
 paid endpoint one solved sample predicts every fresh sample with
 sublinear expected error.
 
+[Shared padding](SHARED_PADDING.md) transfers any prediction advantage
+from two bases to arbitrary matroids with arbitrarily small loss, even
+if almost every half is a basis. Together with [thinned repair](THINNED_SQUARE.md),
+a penalty of 64/5 per error suffices for partial guesses.
+
 [Two sampling policies](TILT_PAIR.md) convert any fixed prediction
 advantage on two-base matroids into a quadratic improvement in
 certified progress. Repeated replay preserves bit decisions.

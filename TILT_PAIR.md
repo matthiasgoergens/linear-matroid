@@ -1,5 +1,8 @@
 # Converting weak predictions into certified progress
 
+[Shared padding](SHARED_PADDING.md) transfers prediction accuracy with
+arbitrarily small loss even when almost every half is a basis.
+
 [Single insertions](MASK_BOUNDARY.md) certify additional losers
 whenever two independent filters disagree on many labels. At the
 paid endpoint one solved sample predicts every fresh sample with
