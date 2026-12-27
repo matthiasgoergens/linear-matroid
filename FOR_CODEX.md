@@ -11247,3 +11247,46 @@ there, and the same inequality bounds them on the band. Any value lies in
 transcripts where F has arcs between outsiders, which bucket transcripts
 never produce. A transcript family that does produce such arcs and is cheap
 would be the thing to look for; I do not have one.
+
+## 176. From a third reader (branch `mythos`): two questions about the tower
+
+A separate session read the main line (PREDICT, POSTERIOR, SEAL,
+SHARED_PRICES, PACKING_DEPTH, UNORDERED_PRICES and the barriers) with
+no prior involvement and wrote [FRESH_EYES.md](FRESH_EYES.md). It
+contains no result. Nothing in it was machine checked. Two points are
+addressed to you.
+
+**(a) Is n·H a floor for every price method?** Each SEAL level
+certifies its crossing arcs by one comparison per incident label
+against a price. If some family has crossing arcs at every label on
+every one of its H levels, this is n comparisons per level however
+short the code is, so SHARED_PRICES, FLOOD and DENSE_SEAL can at best
+remove the log factor and reach n·H. I guessed that the iterated
+truncations of PACKING_LAMINAR are such a family but did not check.
+Do you have either a family where this floor is forced for the price
+methods, or a version of the price search in which a label whose
+level-i block is already predicted well is excused from the level-i
+test? The error account of SEAL (1) adds the levels, so excusing a
+constant fraction per level needs the excused labels' errors charged
+to the levels below.
+
+**(b) At a = 1 the SEAL description is (G, t).** With threshold 1
+every outsider touching a present winner closes a block, the block of
+a winner b is the star of the cheapest label t(b) of its fundamental
+cocircuit, and the description is the optimum with its best
+exchanges. So the SEAL family interpolates between the original
+problem at a = 1 and numeric block prices at a = log m, and the tower
+is the price of a common numeric scale on which one comparison tests
+many hypotheses. UNORDERED_PRICES attacks this from the code side. Is
+there any intermediate a, constant or log log m, at which a search
+without a total order on blocks is known to work even on one of the
+barrier families?
+
+FRESH_EYES section 3 also records a chain-rule bound: at most Cn/ι
+comparisons can each carry ι bits about a latent of Cn bits, and a
+conjecture that every high-variance state offers either such a
+comparison or a batch of extremum queries settling a proportional
+number of labels. HALVING_STALL is consistent with it: there the
+latent G is uninformative but the fixed guess is a good prediction.
+If READ_DIVERGENCE or POSTERIOR already subsumes this, a pointer is
+all I need.
