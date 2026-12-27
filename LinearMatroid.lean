@@ -648,3 +648,5 @@ import LinearMatroid.HeavyKey
 import LinearMatroid.CountCover
 import LinearMatroid.IntegrateDrops
 import LinearMatroid.DropCode
+import LinearMatroid.TwoDrops
+import LinearMatroid.SlopeGap

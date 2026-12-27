@@ -1,5 +1,9 @@
 # Distinguish changes of greedy counts without fitting their values
 
+[Two drops](TWO_DROPS.md) suffice for two copies with aligned
+transfers. [Weighted selection](SLOPE_GAP.md) gives an unbounded
+gap without alignment.
+
 An auxiliary optimisation can tell us everything we need about a
 grouped rank even when [signed formulas](SIGNED_SKETCH.md) are
 expensive. We give an exact test, an integer optimisation for the

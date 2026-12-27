@@ -20,10 +20,12 @@ def closed (M : Rank α) (p : α → α → Prop) (B : Mask α) :=
   ∀ x y, edge M p x y → (B x ↔ B y)
 def order (p : α → α → Prop) (xs : List α) :=
   xs.Pairwise (fun x y => ¬ p x y)
-def value (M : Rank α) (B : Mask α) : List α → Mask α → Nat
+def integrate (w : Mask α → α → Nat) : List α → Mask α → Nat
   | [], _ => 0
-  | y::ys, A => value M B ys (erase A y) +
-      if A y then jump M B (erase A y) y else 0
+  | y::ys, A => integrate w ys (erase A y) +
+      if A y then w (erase A y) y else 0
+
+abbrev value (M : Rank α) (B : Mask α) := integrate (jump M B)
 
 variable {M : Rank α} {B : Mask α} {p : α → α → Prop}
 
@@ -51,10 +53,13 @@ theorem peel {S : Mask α} (hi : ideal p S) {y : α}
   unfold ideal erase at *
   grind
 
-theorem increment (hc : closed M p B) (irr : ∀ x, ¬ p x x)
+theorem integrateStep (w : Mask α → α → Nat)
+    (square : ∀ {S}, ideal p S → ∀ {x y}, avail p S x → avail p S y → x ≠ y →
+      w S x + w (add x S) y = w S y + w (add y S) x)
+    (irr : ∀ x, ¬ p x x)
     (xs : List α) (ord : order p xs) (A : Mask α) (hi : ideal p A)
     (inside : ∀ a, A a → a ∈ xs) (x : α) (mem : x ∈ xs) (hx : avail p A x) :
-    value M B xs (add x A) = value M B xs A + jump M B A x := by
+    integrate w xs (add x A) = integrate w xs A + w A x := by
   induction xs generalizing A with
   | nil => simp at mem
   | cons y ys ih =>
@@ -64,7 +69,7 @@ theorem increment (hc : closed M p B) (irr : ∀ x, ¬ p x x)
       have a : erase A x = A := by funext z; unfold erase; unfold avail at hx; grind
       have b : erase (add x A) x = A := by
         funext z; unfold erase add; unfold avail at hx; grind
-      simp [value,a,b,hx.1,show add x A x from Or.inl rfl]
+      simp [integrate,a,b,hx.1,show add x A x from Or.inl rfl]
     have m : x ∈ ys := (List.mem_cons.mp mem).resolve_left he
     have sub : ∀ z, erase A y z → z ∈ ys := by
       intro z h
@@ -74,11 +79,11 @@ theorem increment (hc : closed M p B) (irr : ∀ x, ¬ p x x)
       ⟨fun h => hx.1 h.1, fun z h => ⟨hx.2 z h, fun e => first x m (e ▸ h)⟩⟩
     have eq : erase (add x A) y = add x (erase A y) := by
       funext z; unfold erase add; grind
-    rw [value,value,eq,ih tail _ ip sub m v]
+    rw [integrate,integrate,eq,ih tail _ ip sub m v]
     by_cases yes : A y
     · have vy : avail p (erase A y) y :=
         ⟨fun h => h.2 rfl,fun a h => ⟨hi a y h yes,fun e => irr y (e ▸ h)⟩⟩
-      have t := diamond hc ip v vy he
+      have t := square ip v vy he
       have r : add y (erase A y) = A := by funext z; unfold add erase; grind
       rw [r] at t
       simp only [yes,show add x A y from Or.inr yes,ite_true]
@@ -86,6 +91,12 @@ theorem increment (hc : closed M p B) (irr : ∀ x, ¬ p x x)
     · have r : erase A y = A := by funext z; unfold erase; grind
       have neg : ¬add x A y := by unfold add; grind
       simp [neg,yes,r]
+
+theorem increment (hc : closed M p B) (irr : ∀ x, ¬ p x x)
+    (xs : List α) (ord : order p xs) (A : Mask α) (hi : ideal p A)
+    (inside : ∀ a, A a → a ∈ xs) (x : α) (mem : x ∈ xs) (hx : avail p A x) :
+    value M B xs (add x A) = value M B xs A + jump M B A x :=
+  integrateStep _ (fun {_} hi {_ _} hx hy ne => diamond hc hi hx hy ne) irr xs ord A hi inside x mem hx
 
 def cup (A J : Mask α) : Mask α := fun y => A y ∨ J y
 def cap (A J : Mask α) : Mask α := fun y => A y ∧ J y
@@ -179,7 +190,8 @@ theorem decompose (hc : closed M p B) (irr : ∀ x, ¬ p x x)
     induction ys with
     | nil => rfl
     | cons x ys ih =>
-      rw [value,show erase (fun _ => False) x = (fun _ => False) by
+      unfold value at *
+      rw [integrate,show erase (fun _ => False) x = (fun _ => False) by
           funext z; simp [erase]]
       simp [ih]
   have lip (A J) (a : ideal p A) (j : ideal p J) :
