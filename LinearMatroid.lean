@@ -634,3 +634,4 @@ import LinearMatroid.AdaptiveCharges
 import LinearMatroid.HybridCharges
 import LinearMatroid.SlotMerge
 import LinearMatroid.RowAnchor
+import LinearMatroid.LocalAnchor

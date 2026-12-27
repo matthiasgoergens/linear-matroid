@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Choosing a different sample in every block](LOCAL_ANCHOR.md).
+Batch overlapping blocks and colours in two spans, then optimise
+globally over unions of affordable pieces.
+
 [One sample gives every extension of a cover](ROW_ANCHOR.md).
 Two comparison spans let us optimise over every superset of a sample,
 even with quadratically many fragmented slots.

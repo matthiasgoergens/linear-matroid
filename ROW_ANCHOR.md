@@ -1,5 +1,8 @@
 # One sample gives every extension of a cover
 
+[Local samples](LOCAL_ANCHOR.md) batch all colours in two spans
+and allow different omissions in overlapping blocks.
+
 In [slot merging](SLOT_MERGE.md) a single hole near the bottom of a
 tree can fragment one purchase into a linear number of original slots.
 Here we can have **quadratically many touched slots before merging**.
