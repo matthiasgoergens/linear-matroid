@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Three chains](EXCHANGE_GRID.md) show why common winners matter.
+With d missed winners only about 2√d disjoint possible exchanges
+may join the two sets of disagreements. This is sharp for the
+three-chain construction.
+
 [Disjoint possible exchanges](EXCHANGE_COVER.md) pay for each missed
 winner. This lets a rank-slack prediction leave some pairs unresolved,
 even when those pairs form a dense graph.
