@@ -268,3 +268,28 @@ gained. So the sample optimum is adapted to many levels only while
 the sample misses few blocks; the deficit it accumulates is repaired
 too slowly, as a random walk without drift would be. The missing
 idea in statement A is still missing.
+
+## 8. Measured: a search for orders that defeat the width menu on Reed–Muller
+
+SHORT_GAPS statement C asks whether some order of the self-dual
+Reed–Muller matroid makes the width menu expensive; only random
+hyperplane trees were measured there. `explore_wide_orders.py`
+hill-climbs over all orders (move one label), maximising the hybrid
+menu cost of SHORT_GAPS Proposition 4. One seed.
+
+| n | start | steps | menu bits per label | width | mutual pairs |
+|---|---|---|---|---|---|
+| 32 | hyperplane tree | 3000 | 0.00 → 0.44 | 1 → 5 | 6 |
+| 128 | hyperplane tree | 4000 | 0.16 → 0.44 | 2 → 7 | 20 |
+| 128 | random order | 4000 | 0.00 → 0.42 | 1 → 9 | 4 → 17 |
+| 512 | hyperplane tree | 2500 | 0.27 → 0.32 | 4 → 5 | 70 |
+| 512 | random order | 2500 | 0.00 → 0.03 | 1 → 3 | 4 → 11 |
+
+Reading. **Inconclusive, leaning negative.** At 128 labels the search
+finds orders with width near half the number of mutual pairs, so the
+width 2 to 7 of hyperplane trees is not a property of the matroid.
+But the cost found never exceeds 0.44 bits per label, it is capped by
+the number of mutual pairs (about n/6 to n/7 in every order found),
+and at 512 labels the search with this budget hardly moves. Nothing
+here grows with n. Iterated nomination finishes on every order found
+(passes 4 to 14). No obstruction.
