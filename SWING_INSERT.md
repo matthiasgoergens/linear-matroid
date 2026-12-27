@@ -103,6 +103,46 @@ for Cδ ≥ 1. Summing over masks again bounds the expected sum of log d
 by Oδ(m log(2A)). Thus fixed A,δ give linear comparisons even if the
 global switch size grows. The algorithm needs neither parameter.
 
+### Charge only for labels actually inserted
+
+There is a stronger version. Fix δ > 0 for the analysis. For each
+nonempty mask R define A_R as the least A ≥ 1 satisfying the preceding
+condition on **R in its own true order**, with r = |R| replacing m.
+Allow any value at least one for the empty mask. With S the random
+final set of anchors, the same insertion algorithm costs
+
+    Oδ(m + E[|S| log₂ A_S])
+
+expected comparisons. In particular the local condition need hold
+only on possible final anchor sets. There is no need to guess which
+labels are settled by the tests.
+
+Indeed write F_R for the sum of log₂ d on the restricted permutation
+of R, always inserting. For each fixed R the calculation above gives
+
+    E 2^((δ/2) F_R − r log₂ A_R) ≤ (e Cδ)^r.
+
+The normaliser depends on R and the fixed input, never on the arrival
+order. Sum over masks and apply Jensen to the exponent for the actual
+mask. This proves the claim. For example, O(m/log(2+m)) retained
+anchors suffice regardless of switch sizes, even just in expectation.
+More generally one can minimise the bound on each mask over a split
+into ordinary labels and exceptions. For q exceptions, multiply by
+at most m^(δq/2) for their insertions. At ordinary insertions measure
+d in the full retained prefix. Inside a true t-block of the ordinary
+labels a witness may now span exceptions. To avoid this issue use
+blocks of the **whole mask**, counting switches only among ordinary
+members. Then at every backwards step the ordinary tail bound holds
+unchanged. The mean multiplier, assigning one to exceptions, is at
+most Cδ A r/j at remaining size j. Consequently the bound above
+allows replacing |S| log₂ A_S by the least
+
+    |S| log₂ A + (δ/2) q log₂ max(1,|S|)
+
+over these splits. Choose the split separately for each fixed mask
+before summing. This exemption is an analysis device, with no change
+to the algorithm.
+
 ## Stop the insertion process early
 
 Now h = ceil(log₂(2+s)), T = ceil(m/h) for nonempty U. Stop after J
@@ -186,3 +226,9 @@ the mask sum, geometric series, central split and omission arithmetic.
 lemma and extremal tests. The connection to the random algorithm,
 local criterion, bracket construction and overall theorem above are
 mathematical proofs, not an end-to-end Lean verification.
+
+[Small exhaustive checks](check_swing_insert.py) derive rules by
+enumerating compatible orders, then try all arrival permutations on
+twelve binary instances of sizes four through seven. They check
+decisions, finger distances, score moments, gap potential and the
+final basis of the insertion algorithm. They do not simulate expiry.
