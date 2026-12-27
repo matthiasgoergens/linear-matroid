@@ -1,5 +1,9 @@
 # Research status, 28 December 2026
 
+[Overlapping local bounds](PATCH_COVER.md) give exact optimisation
+with a fractional cover at each rate. In a fundamental graph layout
+each vertex pays the general solver rate at its neighbourhood span.
+
 [Recovering trigger order](PORTAL_FLOOD.md) improves the bound at
 packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
 deterministic. Exact optimisation uses randomised repair.
