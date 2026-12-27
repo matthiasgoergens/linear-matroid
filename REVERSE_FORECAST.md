@@ -204,3 +204,6 @@ The [survivor reduction](FILTER_RESIDUAL.md) controls one level of
 this sum. To obtain a general linear algorithm by compression we
 would need control across levels or a way to stop and exploit the
 pieces where the forecast becomes expensive.
+
+[Pruned forecasts](PRUNED_FORECAST.md) allow different leaves to stop
+at different levels, charging for the depth assignment.
