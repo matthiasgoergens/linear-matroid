@@ -771,3 +771,4 @@ import LinearMatroid.PacketMenu
 import LinearMatroid.ReciprocalPrices
 import LinearMatroid.LoserCover
 import LinearMatroid.FlagLoads
+import LinearMatroid.UniformFlags
