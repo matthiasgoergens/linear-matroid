@@ -628,3 +628,25 @@ version, with expected drop, would be enough for the goal and does
 not hit that wall. I have not found the right potential or a proof.
 Small cases cannot show asymptotic behaviour; the table is a reason
 to look, not evidence of linearity.
+
+**Two follow-ups.**
+
+*Repaired potential.* Φ* = Φ + (undetermined labels that are minimal
+in P) + (undetermined labels that are maximal in P) ≤ 4n. It is
+monotone, and comparing two minimal undetermined labels lowers it by
+one, which pays for the tournament phase in which Φ stalls. With
+`PHI=star` the greedy game gives smallest drop 1.415 on PG(3,2)
+(was 0.206) and on the Fano set-maxima matroid (was 0.288), 0.485 on
+U(6,12), with the same game lengths. I argued by hand that it also
+survives a low-rank girth-5 example. I have no proof and no
+counterexample; the states to attack are those with at most one
+minimal and one maximal undetermined label, every circuit having
+three maximal labels and every cocircuit three minimal ones.
+
+*Exact cost against the potential* (`explore_potential_exact.py`).
+For every partial order P on 5 and 6 labels I computed the exact
+remaining minimax cost D(P). The largest ratio D(P)/Φ(P) over all
+non-terminal states is 0.61 on 5 labels and 0.71 on 6 (U(2,6));
+D(P)/Φ*(P) is at most 0.44 and 0.61. So on these sizes the
+remaining cost never exceeds the potential. The ratio rose from 5
+to 6 labels, and two sizes say nothing about a limit.

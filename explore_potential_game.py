@@ -2,6 +2,9 @@
 import sys, math, random
 from exact_small import rank_table_binary, rank_table_uniform
 
+import os
+STAR = os.environ.get("PHI", "") == "star"  # also count undetermined labels that are minimal or maximal in P
+
 def game(name, n, rk, rng, random_prefix=0):
     full = (1 << n) - 1
     R = rk[full]
@@ -23,7 +26,9 @@ def game(name, n, rk, rng, random_prefix=0):
         und = 0
         for e in range(n):
             lo = below[e]; hi = full & ~above[e] & ~(1 << e)
-            if rk[lo | 1 << e] > rk[lo] and rk[hi | 1 << e] == rk[hi]: und += 1
+            if rk[lo | 1 << e] > rk[lo] and rk[hi | 1 << e] == rk[hi]:
+                und += 1
+                if STAR: und += (below[e] == 0) + (above[e] == 0)
         keep = []
         for G in cands:
             ok = True
