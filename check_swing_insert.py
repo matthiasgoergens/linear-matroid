@@ -2,6 +2,8 @@
 from itertools import permutations
 from random import Random
 from math import factorial
+from functools import lru_cache
+from fractions import Fraction
 
 
 def check(columns, edges):
@@ -53,6 +55,7 @@ def check(columns, edges):
                 rules[x].append(t)
 
     table = {}
+    costs = {}
     for v, xs in enumerate(members):
         mass = 0
         for x in xs:
@@ -72,7 +75,28 @@ def check(columns, edges):
                 p = xs.index(x)
                 fingers = [0, len(anchors)] + [anchors.index(y)+1
                                                for y in (lo, hi) if y in anchors]
-                assert min(abs(p-i) for i in fingers) <= d
+                f = min(abs(p-i) for i in fingers)
+                assert f <= d
+                c = costs[a, x] = f.bit_length()
+                # Exhaust the capped random radius law. Test endpoints
+                # using only comparisons between x and actual anchors.
+                cap = n.bit_length()
+                for price in (1, 3):
+                    survival = Fraction(1)
+                    admitted = Fraction(0)
+                    for k in range(cap+1):
+                        r = 2**k - 1
+                        def inside(i):
+                            lo, hi = max(0, i-r), min(len(anchors), i+r)
+                            return ((lo == 0 or anchors[lo-1] < x) and
+                                    (hi == len(anchors) or x < anchors[hi]))
+                        success = any(inside(i) for i in fingers)
+                        assert success == (c <= k)
+                        mass = survival if k == cap else survival/(price+k+1)
+                        if success:
+                            admitted += mass
+                        survival -= mass
+                    assert admitted*c == (1-admitted)*price
             else:
                 assert decision == (optimum >> x & 1)
             table[a, x] = decision, score
@@ -111,18 +135,46 @@ def check(columns, edges):
         assert win | greedy(members[a], win) == optimum
         moment += 2**score
     assert moment <= factorial(n)*(10*s)**n
-    return factorial(n), central
+    @lru_cache(None)
+    def explore(a, todo, win, omitted):
+        # Reach every state of the budgeted variant. A positive score
+        # makes both admission and omission possible at any finite price.
+        if not todo:
+            early = greedy(members[a], win)
+            late = greedy(members[a], win | omitted)
+            carry = early ^ late
+            assert not late & ~early
+            assert carry.bit_count() <= omitted.bit_count()
+            fixed = win | late
+            assert fixed | greedy(members[carry | omitted], fixed) == optimum
+            return 1
+        paths = 0
+        for x in members[todo]:
+            bit = 1 << x
+            rest = todo ^ bit
+            decision, _ = table[a, x]
+            if decision is None:
+                paths += explore(a | bit, rest, win, omitted)
+                if costs[a, x]:
+                    paths += explore(a, rest, win, omitted | bit)
+            else:
+                paths += explore(a, rest, win | (bit if decision else 0), omitted)
+        return paths
+
+    return factorial(n), central, explore(0, full, 0, 0)
 
 
 if __name__ == '__main__':
     rng = Random(20261228)
-    total = drops = 0
+    total = drops = paths = 0
     for n in range(4, 8):
         for density in (0, .15, .4):
             edges = [(a, b) for b in range(n) for a in range(b)
                      if rng.random() < density]
-            count, hits = check([rng.randrange(1, 16) for _ in range(n)], edges)
+            count, hits, branches = check([rng.randrange(1, 16) for _ in range(n)], edges)
             total += count
             drops += hits
-    assert drops
+            paths += branches
+    assert drops and paths > total
+    print(paths, 'budgeted arrival and admission paths checked')
     print(total, 'arrival orders checked,', drops, 'central splits')
