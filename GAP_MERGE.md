@@ -1,5 +1,8 @@
 # Merging through a few bad gaps
 
+[Adaptive segmentation](SEAM_REPAIR.md) can charge a whole stretch
+of high gaps once, using the minimum number of low-depth pieces.
+
 Use the [public layout](LAYOUT_SLACK.md) of any matroid on n labels.
 The deficit at a gap is the prefix rank minus the number of true
 minimum-basis winners there. Let h count gaps with deficit greater
