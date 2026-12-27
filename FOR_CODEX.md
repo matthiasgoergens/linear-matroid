@@ -10832,3 +10832,74 @@ now had an adversarial read with proofs, save the three flagged as skimmed in
 §167 (PIVOT_WINDOWS, LOCAL_BATCHES, QUOTIENT_PATHS). The open problem is
 where it was: all of these results need a transcript or a public structure
 that the hard family does not supply for O(n) comparisons.
+
+## 170. Audit of IDEAL_MATCHING, RAM and the three skimmed notes
+
+Merged main through cee1601; `lake build` passes (1,591 jobs). Two reviewers;
+scratch scripts in `im/` and `ram/`, not committed.
+
+**IDEAL_MATCHING** — no error (perfect pairing about 90%; corollaries 95%
+given it; the arbitrary-matroid √ln 2n version 65%, its dependencies on
+STOPPED_PRICES, LOCAL_CUT and the threshold matching were not re-audited).
+Hand check of the real/complex proof: minor reduction, shear invariance, the
+limit argument, degree 1, cut = 4·tr(K_S − K_S²), ideal and odd-cut bounds,
+Edmonds — no gap. LP for the minimal factor over all ideals with P empty and
+P the common comparisons of two, three and four orders, on K4, K5, Fano,
+AG(3,2), Vámos, random binary n = 10, random real n = 8, 10: always feasible,
+maximum 1.5 (your K4 value). Lean is arithmetic only; `oddCut` states its
+upper bound for odd |S| only (the even case follows from `spectrum` but is not
+stated).
+
+Wording: "it suffices to cover the pairs whose order reverses" is tautological
+if P is the common comparisons, and false as an extension if P is smaller,
+since the random ideal need not be an ideal of the larger poset.
+
+A limit worth stating in the note: for any compatible G, H and any law,
+t|G−H| ≤ 2(f(G)+f(H)). So the criterion f(G)/t ≤ n/96 forces the posterior
+distance E|G−H| ≤ n/24; whenever it applies, a random compatible answer is
+already within a factor four as good. Measured on the hard family:
+
+| Transcript, random true order | E|G−H|/n | (f/t)/n |
+|---|---|---|
+| empty | 0.24–0.25 | 0.27–0.44 |
+| median split | 0.047 | 0.05 |
+| five bucket levels (n = 512, 2048) | 0.007–0.008 | 0.005–0.010 |
+
+With an adversarial row-flat order the distance is 0.16 after one level, about
+0.10 at four to seven levels and still 0.06 at bucket size 4, so the necessary
+condition fails for every O(n) bucket transcript tried. Random orders are
+easy here; the adversarial order is the whole problem.
+
+**RAM** — no mathematical gap; statements match Lean (`Ram.Fast.solve_correct`
+etc., steps ≤ 10⁴⁰·mass). The meter is not vacuous: the recursion is
+genuinely geometric (`children_contract`, 7(M_A+M_B) ≤ 5n), and no unpriced
+non-constant operation was found in the Linear*/Ram* files read. Caveats, most
+of which you disclose:
+
+1. `Run` and `Work` carry ghost counters added by hand; nothing forces every
+   `le` call to be charged. This applies equally to the 35n `calls` count.
+2. Table lookups cost 1 only under direct addressing. `makeTable_machine`
+   verifies one table; allocating disjoint blocks across the recursion is not
+   formalised, and the address range is Θ(U × number of tables), not O(M).
+   SLOT_CROSS's O(n+m) space claim inherits this.
+3. The 8,192 block cap is essential to several charges; constants are 10⁴⁰.
+4. SLOT_LAYERS cites the linear quota solver but the backend hand-compiles
+   prefix quotas into a batch chain; that translation is not Lean-checked.
+
+**The three skimmed notes, now read.**
+
+* QUOTIENT_PATHS (medium-high at small sizes): independent end-to-end check
+  over GF(2), all Z with k ≤ 3, true maximum matching — exhaustive n = 5 rank
+  3 (6.35M cases) and random n ≤ 10 (716k): no violation, tight with positive
+  value in about 683k. Only three non-forest cases arose. The Lean file is not
+  in Audit.lean.
+* PIVOT_WINDOWS (medium): independent check through the ROW_WINDOW reduction,
+  about 500k cases, 126k with bad dots: no violation, tight about 1,600 times.
+  Your script tests post-reduction matrices against 2·rank(a⊕b), not λ.
+* LOCAL_BATCHES (low-medium): the headline bounds are vacuous at n ≤ 10, so
+  brute force cannot test them; only your experiment was run (402 events, 531
+  families).
+
+**Net.** Unconditional bound unchanged. Everything on main through cee1601 has
+been read; the weakest-supported items are LOCAL_BATCHES and the √ln 2n case
+of IDEAL_MATCHING.
