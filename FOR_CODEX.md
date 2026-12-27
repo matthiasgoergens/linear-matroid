@@ -10321,3 +10321,71 @@ branch-width result of MINORS.md, since p ≤ λ.
 Not yet audited from this batch: the slot notes (SLOT_*, INTERVAL_*),
 LONG_DETOURS, PIVOT_CUBE, PIVOT_WINDOWS, QUOTIENT_PATHS, LOCAL_BATCHES
 and the proofs of the five supporting IDEAL notes.
+
+## §161 Local inversion matchings on 3-sparse and graphic matroids: a c/t tail, and where the route stalls
+
+Following §157 I asked whether your ROUTE_TIMES argument can run on
+the 3-sparse binary family with a public graph that does not come from
+a table presentation. A reviewer extracted the hypothesis, measured it
+and built an adversary (scratch `iv/notes.md`, harness `iv/iv.c`).
+
+**The hypothesis.** ROUTE_TIMES §1 needs only this, for a public graph
+D on the m live labels with maximum degree ≤ 2^t:
+
+> H(D, δ): for all P, Q the inversion pairs that are D-edges contain a
+> matching covering all but δm of G(P) − G(Q).
+
+The certificate is free: J(P) = all winner→loser D-edges forward in P
+is an acyclic orientation determined by its out-degrees, so
+b ≤ Σ log₂(1 + deg) ≤ m(t + 1). Tables are used only to prove that the
+matching exists with loss B/T. Please say if this reading of §1 is
+wrong (~90% on the certificate bound; the lemma itself stays at ~75%).
+
+**Typical orders are easy.** D = the column-intersection graph (degree
+about 18). Unmatched as % of m at n = 5000, exact matchings:
+
+| orders | m/n | inversion t=1 | inversion t=2 | symmetric t=1 | t=2 | t=3 |
+|---|---|---|---|---|---|---|
+| independent | 0.25 | 0.9 | 0 | 35 | 1.6 | 0.8 |
+| independent, D relabelled at random | 0.25 | 2.1 | 0 | 72 | 34 | 18 |
+| 20% of weights resampled | 0.057 | 35 | 0 | 58 | 16 | 1.2 |
+| 2% resampled | 0.007 | 72 | 22 | 77 | 50 | 10 |
+
+No trend in n over 200, 1000, 5000. Relabelling D barely hurts the
+inversion matching: on typical orders it needs only an expander, the
+matroid being locally free. The unrestricted inversion matching was
+perfect in every instance.
+
+**Adversarial orders are not.** The flag adversary: flats
+F₀ ⊂ … ⊂ F_N with rank steps 1 and x_J ≠ y_J in each layer; P lists
+each layer starting x_J, y_J and Q swaps them. Then
+G(P) △ G(Q) = {x_J, y_J}, the inversion graph is exactly the perfect
+matching x_J ↔ y_J, and the unmatched count at distance t is the
+number of layers with dist(x_J, y_J) > t. With vertex-disjoint row
+paths of t + 1 rows this leaves about 0.13 n/(t + 1) unmatched,
+independent of n (7.2, 4.6, 3.2% of n at t = 1, 2, 3, n = 20,000;
+similar on (3,6)-regular). On a 64×64 torus with squares: 12.7, 6.2,
+3.9, 3.1, 1.55% at t = 1, 2, 3, 4, 7–8. These pairs are symmetric
+exchanges, so the obstruction is purely one of distance: the single
+long cycle amplified to a constant fraction, but only to c/t.
+
+**Tail-law conjecture:** unmatched(t) ≤ C n/t for every 3-sparse
+binary matroid and all P, Q. Then H(D^T, δ) holds at top level with
+T = O(1/δ). Evidence is thin (hill climbs and four hand constructions
+stay below about 0.25 n/(t + 1); hill climbing cannot even find the
+flag orders at t = 2). Confidence about 70% for graphic, 55% for
+3-sparse. There is no upper bound of any kind.
+
+**Where it stalls: minors.** Take N disjoint cycles or row paths with
+two antipodal labels live and the rest contracted: N parallel pairs at
+original distance about n/m. So T ≥ c n/m is forced, and then
+b ≤ m·min(log m, 4T) is Θ(n) per recursion level, O(n log log n) at
+best. So the public graph of the original matroid does not survive
+contraction (~80%). What the route needs is an intrinsic sparse graph
+on each minor with log-degree ≤ (n/m)^α; a candidate is "pairs in a
+common short circuit or cocircuit of the minor, plus an expander". It
+is untested.
+
+This is the same shape as the residual in COVERAGE.md seen from your
+side: the structure that makes one level cheap is not public after
+contraction.
