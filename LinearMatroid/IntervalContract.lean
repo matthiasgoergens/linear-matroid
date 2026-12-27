@@ -67,3 +67,27 @@ theorem residual (jobs rank out contracted live : Nat)
     omega
 
 end LinearMatroid.IntervalContract
+
+namespace LinearMatroid.IntervalContract
+
+/-- In the common-end sweep the available capacity is constant on the
+queried suffix. When the queue is full its largest old key (zero for an
+empty queue) determines the first tight endpoint. -/
+theorem queueStop (used : Nat → Nat) (cap r top : Nat)
+    (tight : ∀ u, r ≤ u → (used u = cap ↔ top ≤ u))
+    (valid : ∀ u, r ≤ u → used u ≤ cap) :
+    used (max r top) = cap ∧ ∀ u, r ≤ u → u < max r top → used u < cap := by
+  refine ⟨(tight _ (by omega)).mpr (by omega), ?_⟩
+  intro u ru lt
+  have h := tight u ru
+  have v := valid u ru
+  omega
+
+/-- Inserting r and emitting z changes the queue's prefix counts by
+exactly the first-zero sweep's interval update. -/
+theorem queueUpdate (old new r z u : Nat) (rz : r ≤ z)
+    (balance : new + (if z ≤ u then 1 else 0) = old + (if r ≤ u then 1 else 0)) :
+    new = old + (if r ≤ u ∧ u < z then 1 else 0) := by
+  split <;> split at balance <;> split at balance <;> omega
+
+end LinearMatroid.IntervalContract

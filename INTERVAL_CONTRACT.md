@@ -8,8 +8,8 @@ the set of occupied slots of any complete assignment.
 Given any set C of slots, construct interval jobs for M/C on the
 remaining slots. The following sweep takes O(n log(n+1)) total time,
 O(n) space and **zero price comparisons**. In particular C need not
-be independent. A linear time implementation of the sweep remains
-open here.
+be independent. The [common endpoint case](#linear-total-work-when-affected-jobs-share-the-last-contracted-slot)
+takes linear work. The unrestricted case remains open here.
 
 ### Example
 
@@ -88,6 +88,60 @@ as S proves feasibility, hence no output disappears in compression.
 The inclusion-minimal S on the original side are exactly bases of
 M/C, since r_{M/C}(S) = r_M(C ∪ S) − r_M(C). On the output side
 they are exactly the occupied sets of full assignments.
+
+## Linear total work when affected jobs share the last contracted slot
+
+Assume C is nonempty. Every window meeting C must contain max C.
+The windows can cross and nest arbitrarily, and C may have holes.
+Reflection gives the same result for min C. For instance all windows
+can straddle noon while we contract an arbitrary set of morning slots
+including noon. Windows missing C entirely are also allowed.
+
+**Algorithm.** Emit unaffected jobs unchanged before compression.
+Sweep left endpoints downwards. Start with an empty maximum queue of
+capacity zero. At a contracted slot increase capacity by one before
+processing the local jobs. For each affected job [l,r], insert r.
+If this overflows the queue, extract its maximum z and emit [l,z].
+Compress all output windows as before.
+
+**Proof.** An unaffected job already has zero slack at its deadline
+since there is no contracted slot in its window. It changes nothing.
+For t at least max C, the slack equals the current queue capacity
+minus the number of queue keys at most t. Initially both are zero.
+A contracted slot increases the capacity. Every affected deadline r
+lies in this suffix. With spare capacity there is no zero from r
+onward, so inserting r implements the full suffix decrement. With
+a full queue the first zero from r is the larger of r and the old
+maximum (use r alone for an empty queue). That is exactly the
+extracted key z. Inserting r and extracting z decrements slack on
+[r,z) and nowhere else, proving the invariant.
+
+**Offline queue.** The extraction times depend only on capacity and
+size. Number them chronologically. For each insertion record the
+number of extractions already performed. Visit insertions by decreasing
+deadline using buckets. Give each the earliest unused extraction after
+its insertion, appending dummy extractions at the end to drain the
+queue. This is correct by induction on decreasing priority with fixed
+tie breaks. All earlier eligible extractions have gone to larger keys,
+and at the first free one the key is available and beats every
+remaining competitor. Discard the dummy answers.
+
+[contract_common_end](interval_contract.py) uses one slot per insertion
+including the dummy tail. It calls [assign](slot_cross.py) with a
+common exclusive right endpoint so it processes the supplied order.
+Successor with deletion takes linear total work. Keep bitmaps of
+Θ(log n) bits with a first-set-bit lookup table of size O(√n).
+An empty block joins the run pointing to its next nonempty block or
+sentinel. Maintain explicit run owners, rewriting the smaller side
+on each union. Each of O(n/log n) blocks changes owner O(log n)
+times. All other operations take constant time on a word RAM.
+Overall this uses O(n) work and space and zero price comparisons.
+
+[Lean](LinearMatroid/IntervalContract.lean) checks the local full-queue
+stopping and prefix-count identities. The offline assignment and
+running time are paper arguments. The checker also compares output
+multisets with the general sweep on 1,000 larger random instances
+satisfying the hypothesis.
 
 ## What still costs time
 
