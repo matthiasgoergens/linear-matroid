@@ -5,6 +5,27 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A tree of charges for arbitrary suspect lists](TREE_CHARGES.md).
+Different row scans share one allowance per eligible subtree.
+[Grouped pivot descent](GROUPED_PIVOT.md) handles all the copies
+in expected linear comparisons, even with quadratically many slots.
+
+[Only later centres can force a payment](SLIDING_SWEEP.md).
+Nested rank squares let us ignore some cheaper exchange partners
+without losing distinctness of the remaining charges.
+
+[Spending the singleton savings only once](SHARED_SWEEP.md).
+A common modified order allows overlapping groups of predictions
+to share one error allowance under a stronger partner test.
+
+[A further error needs a fresh suspect](STAR_SWEEP.md).
+A cutoff argument handles arbitrarily many singleton errors under
+an ordering condition. Three batched searches suffice for the public test.
+
+[Three errors need at least three suspects](TWO_SUSPECTS.md).
+The matching conjecture holds for every Hall test with at most two
+neighbours, including the case of two singleton rows and their union.
+
 [One outsider cannot be the sole suspect twice](SELF_WITNESS.md).
 Two minimum searches identify whole groups with at most one mistake.
 A directed cycle is necessary for the general matching to fail.

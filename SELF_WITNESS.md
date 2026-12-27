@@ -1,5 +1,9 @@
 # One outsider cannot be the sole suspect twice
 
+[Three errors need at least three suspects](TWO_SUSPECTS.md).
+The matching conjecture holds for every Hall test with at most two
+neighbours, including the case of two singleton rows and their union.
+
 Suppose a thousand predicted winners each have the same single
 suspicious outsider. **At most one of those predictions is wrong.**
 Here suspicion requires a possible exchange and a precedence forced
