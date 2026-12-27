@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Choosing the tree after the comparisons](ADAPTIVE_CHARGES.md).
+Compete with every retained subset and hierarchy, paying for forecast
+errors only at the dearest retained row of each public type.
+
 [A tree of charges for arbitrary suspect lists](TREE_CHARGES.md).
 Different row scans share one allowance per eligible subtree.
 [Grouped pivot descent](GROUPED_PIVOT.md) handles all the copies

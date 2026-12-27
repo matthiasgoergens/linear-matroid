@@ -630,3 +630,4 @@ import LinearMatroid.StarSweep
 import LinearMatroid.SlidingSweep
 import LinearMatroid.TreeCharges
 import LinearMatroid.GroupedPivot
+import LinearMatroid.AdaptiveCharges

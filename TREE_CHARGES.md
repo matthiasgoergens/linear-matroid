@@ -1,5 +1,8 @@
 # A tree of charges for arbitrary suspect lists
 
+[Adaptive trees](ADAPTIVE_CHARGES.md) allow both the retained rows
+and their hierarchy to depend on the order, with a forecast penalty.
+
 Suppose many rows have ten common suspects and each department
 adds two more of its own. We'd like to pay ten once, plus two per
 department. Paying twelve per department would count the same ten
