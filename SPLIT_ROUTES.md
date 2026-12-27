@@ -1,5 +1,10 @@
 # Routing the missing winners, and predicting with a matching
 
+[Contracting a prediction after deleting exceptions](THIN_RESTRICTION.md)
+preserves every rejection. Across rank fractions from 1/4 to 1/2,
+a fixed gain over random overlap with this certificate would suffice
+for linear comparisons.
+
 [Exact worst-case error](SLOT_PACKING.md) for fundamental slots
 is the sum of local deficiencies. An explicit order attains every
 term simultaneously.

@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Contracting a prediction after deleting exceptions](THIN_RESTRICTION.md)
+preserves every rejection. Across rank fractions from 1/4 to 1/2,
+a fixed gain over random overlap with this certificate would suffice
+for linear comparisons.
+
 [Disjoint routes](SPLIT_ROUTES.md) locate the missing winners in a
 known network. A matching prediction costs at most the sum of local
 rank deficiencies in missed winners.

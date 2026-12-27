@@ -735,3 +735,4 @@ import LinearMatroid.LightQuery
 import LinearMatroid.ColourCounts
 import LinearMatroid.XorFour
 import LinearMatroid.SplitRoutes
+import LinearMatroid.ThinRestriction

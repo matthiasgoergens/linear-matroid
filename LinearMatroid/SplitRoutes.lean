@@ -148,7 +148,7 @@ theorem coneWin [DecidableEq α] (M : Rank α) (Z A : Mask α) (x : α) (l t : L
 with all certified pivots of the restricted instance. -/
 theorem error (M : Rank α) (A Y I : Mask α) (l : List α)
     (outsiders : ∀ x, ¬Y x → A x) (inside : Sub I Y)
-    (good : ∀ x t, I x → takeItem M A x t)
+    (good : ∀ x t, (∃ pre, l = pre ++ x :: t) → I x → takeItem M A x t)
     (cap : Nat) (bound : M.r (seen A l) ≤ cap) :
     tally (fun x t => ¬Y x ∧ takeItem M allItems x t) l + sizeOfMask I l ≤ cap := by
   apply Nat.le_trans _ bound
@@ -157,7 +157,8 @@ theorem error (M : Rank α) (A Y I : Mask α) (l : List α)
   induction l with
   | nil => simp [sizeOfMask,tally]
   | cons x t ih =>
-    have a := good x t
+    have ih := ih (fun y u ⟨p,e⟩ => good y u ⟨x::p,by simp [e]⟩)
+    have a := good x t ⟨[],rfl⟩
     have b := inside x
     have c : ¬Y x → takeItem M allItems x t → takeItem M A x t :=
       fun no => restrict_take (fun _ _ => trivial) (outsiders x no)
