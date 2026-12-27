@@ -1,5 +1,9 @@
 # Pairing the differences between two optimum bases
 
+[Disjoint possible exchanges](EXCHANGE_COVER.md) pay for each missed
+winner. This lets a rank-slack prediction leave some pairs unresolved,
+even when those pairs form a dense graph.
+
 [One matching inside two exchange partitions](DOT_CELLS.md) works
 for **every matroid**. Each disagreement pair is connected by reversed
 exchanges at both bases. The paths can differ. Lean proves this from

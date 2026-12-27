@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Disjoint possible exchanges](EXCHANGE_COVER.md) pay for each missed
+winner. This lets a rank-slack prediction leave some pairs unresolved,
+even when those pairs form a dense graph.
+
 [Perfect pairings after comparisons](IDEAL_MATCHING.md) avoid all known
 comparisons over real or complex representations if either shore may
 supply both ends. A related prediction bound holds for all matroids.
