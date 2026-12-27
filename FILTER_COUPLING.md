@@ -1,5 +1,9 @@
 # One paid sample, a different extension for each label
 
+[Group insertions](GROUP_VICTIMS.md) turn variation into extra
+certificates for stratified samples and overlapping random groups.
+They also improve the independent single-label bound.
+
 [A symmetric rank table on pairs](PAIR_KERNEL.md) lets two selections
 settle three quarters of the labels. The remaining quarter can carry
 an arbitrary balanced matroid. Even on ordinary lifted pairs, choosing

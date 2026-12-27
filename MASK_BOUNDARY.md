@@ -1,5 +1,9 @@
 # When two samples disagree, certify more labels
 
+[Group insertions](GROUP_VICTIMS.md) turn variation into extra
+certificates for stratified samples and overlapping random groups.
+They also improve the independent single-label bound.
+
 [A fresh half of the survivors](FILTER_RESIDUAL.md) is almost a
 basis when sampling stalls. A certificate algorithm just on balanced
 instances with small random rank deficit would lower the paid threshold
