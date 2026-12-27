@@ -1,5 +1,8 @@
 # Recover only the predictions that are close enough
 
+[A one-batch obstruction](CAP_BARRIER.md) limits what a decoder
+can learn from these reports alone, even on binary inputs.
+
 Give any finite list of matroids on subsets of n common keys, with
 one unknown strict price order. Give each request a reference basis
 and a nonnegative integer cap tᵢ. Let kᵢ be its actual number of

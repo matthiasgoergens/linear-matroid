@@ -674,3 +674,4 @@ import LinearMatroid.ReleaseRange
 import LinearMatroid.ReleaseArea
 import LinearMatroid.GapSweep
 import LinearMatroid.CappedBatch
+import LinearMatroid.CapBarrier
