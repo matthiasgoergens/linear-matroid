@@ -1,5 +1,8 @@
 # One batch of capped matroid answers can miss the decisive pairs
 
+[Sampled certificates](CAP_REPLAY.md) also face a superlinear
+budget obstruction, even revealing the local overflow answer.
+
 Consider an algorithm that prepares arbitrary auxiliary matroids
 on subsets of the same n keys, each with a reference basis B and
 cap t ≥ 0. A request returns its optimum G if |G − B| ≤ t and
