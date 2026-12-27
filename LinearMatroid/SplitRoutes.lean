@@ -166,3 +166,43 @@ theorem error (M : Rank α) (A Y I : Mask α) (l : List α)
 
 end
 end LinearMatroid.SplitRoutes
+
+namespace LinearMatroid.SplitRoutes
+open PairTower
+variable {α : Type}
+
+/-- Adding a list gains at least as much over a smaller mask. -/
+theorem listMarginal (M : Rank α) (A B : Mask α) (sub : Sub A B) (l : List α) :
+    M.r (put B l) + M.r A ≤ M.r (put A l) + M.r B := by
+  have nested (s : List α) : Sub (put A s) (put B s) := by
+    induction s with
+    | nil => exact sub
+    | cons x t ih => exact fun y e => Or.imp id (ih y) e
+  induction l with
+  | nil => simp [put,Nat.add_comm]
+  | cons x t ih =>
+    have := M.diminish x _ _ (nested t)
+    rw [put,put]
+    omega
+
+/-- In a topological block the later basis rows L gain their full
+length even over the span of all coordinates through that block.
+Consequently the predicted columns have exactly their diagonal gain. -/
+theorem diagonalGain (M : Rank α) (P X C : Mask α) (L : List α)
+    (earlier : Sub P C) (supported : Sub X C)
+    (basis : M.r (put C L) = M.r C + L.length) :
+    M.r X + M.r (put P L) = M.r P + M.r (put X L) := by
+  have bound (A : Mask α) (s : List α) : M.r (put A s) ≤ M.r A + s.length := by
+    induction s with
+    | nil => simp [put]
+    | cons x t ih =>
+      have := M.step x (put A t)
+      rw [put,List.length_cons]
+      omega
+  have := listMarginal M P C earlier L
+  have := listMarginal M X C supported L
+  have := bound P L
+  have := bound X L
+  omega
+
+end LinearMatroid.SplitRoutes

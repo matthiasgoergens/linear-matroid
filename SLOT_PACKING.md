@@ -86,5 +86,7 @@ shows why replacing the sum by a single global rank loss fails.
 
 [Regression](check_split_routes.py) checks the construction on 6,208
 matchings in 640 small binary presentations, with exhaustive order
-comparisons on 128 presentations. The exactness and packing arguments
-are written proofs.
+comparisons on 128 presentations. [Lean](LinearMatroid/SplitRoutes.lean)
+checks the local gain identity in `diagonalGain`, taking C to be the
+closure of P ∪ D and X to be P ∪ Y_D. The ordering and packing
+arguments are written proofs.
