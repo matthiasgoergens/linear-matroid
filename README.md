@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A further error needs a fresh suspect](STAR_SWEEP.md).
+A cutoff argument handles arbitrarily many singleton errors under
+an ordering condition. Three batched searches suffice for the public test.
+
 [Three errors need at least three suspects](TWO_SUSPECTS.md).
 The matching conjecture holds for every Hall test with at most two
 neighbours, including the case of two singleton rows and their union.
