@@ -410,3 +410,13 @@ circuit bound on the mean:
 
 So neither hidden set rescues a basis chosen without information
 about the order; the long fraction rises with n in every row.
+
+**Robustness check for section 10.** A local search over hidden sets
+X inside a fixed random basis (toggle one label, reward winners with
+d ≤ 4, penalise longer ones threefold, 400 steps, n = 128, scratch
+script not kept) did not remove the long explanations: starting from
+X = B ∩ G the long share went from 0.21 to 0.15 on the Reed–Muller
+hyperplane tree and from 0.25 to 0.23 on random binary tightened;
+starting from X = B it stayed at 0.21 and 0.38. Single toggles cannot
+remove a winner whose shortest explanation has several labels, so
+this is a weak search, and 128 labels say nothing about growth.
