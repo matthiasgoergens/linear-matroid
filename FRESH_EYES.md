@@ -145,3 +145,42 @@ random arrival order changes the basis only O(R) times but needs the
 sorted order of the departures; and covering all orders by 2^O(n)
 ordered partitions fails on direct sums, which is PACKING_DEPTH's
 obstruction seen from the other side.
+
+## 5. The log H in SHARED_PRICES is not a coding artefact
+
+An attempt to reach O(n H), written down because it fails for a
+reason that a better code cannot repair. Pencil only.
+
+SHARED_PRICES §3 pays for descent by flipping each child bit with
+probability 2^(−c). Unchanged labels cost O(2^(−c) V) with V = O(nH),
+which forces c ≈ log₂ H and then b ≥ 4c. The obvious repair is to
+replace independent flips by a code for the flip set of each call:
+k flips among m labels cost about k log₂(em/k) bits, and nothing
+when k = 0 up to a per-call header of O(log m) bits, which sums to
+a small multiple of n above the cutoff.
+
+This does not help. Per call k ≤ 2(r + t) for the call's unresolved
+rows r and exceptions t. Ignoring t, by concavity
+
+    Σ_calls 2r log₂(em/2r) ≤ 2R log₂(eV/2R),
+
+with equality when every call at every level has the same fraction
+of unresolved rows. The account then reads
+
+    bR ≤ (1 + D) n + 2R log₂(eV/2R),
+
+which for R = ρn gives ρ (b − 2 log₂(eH/2ρ)) ≤ 1 + D. This bounds ρ
+only when b exceeds 2 log₂ H. So the logarithm is the entropy of
+*which level* each of a linear number of errors sits on, and it is
+present for any code. To remove it one needs a reason why a record
+cannot be slightly wrong independently at each of H levels: either
+unresolved rows at different levels of the same record must be
+charged to each other, or the final miss count must be bounded by
+something smaller than the sum R over levels. The bound "final
+missed winners ≤ R + T" adds the levels, and I do not know whether
+the sum can be attained.
+
+Question: is there an order and a matroid on which the tracked
+record has Ω(n / log H) unresolved rows on each of Ω(H) levels while
+its top-level forecast is perfect? If not, the proof of that is the
+missing lemma for O(n H).
