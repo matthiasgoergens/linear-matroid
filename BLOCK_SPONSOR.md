@@ -142,3 +142,7 @@ The [test](check_block_sponsor.py) enumerates all samples and all
 later releases on small binary and Vámos inputs, checks the
 directional certificates even for partial blocks, and checks (1)
 with exact integer weights for p = 1/4.
+
+[A shared anchor](SHARED_ANCHOR.md) lets one pair of training answers
+serve every level of a hierarchy. This gives a reduction to short
+external lists, with a counterexample to one way of finding them.
