@@ -1,5 +1,9 @@
 # Charge a mistaken nominee to a cheaper competitor
 
+[Affine orders](AFFINE_ROWS.md) require Ω(log² n) bits even to
+choose useful rows on a promise where that many comparisons
+recover the whole optimum.
+
 The [row test](ROW_DEFECT.md) asks for a small absolute number of
 mistakes in every restriction. We can let that number grow with
 the suspension set, and test everything in the **original matroid**.

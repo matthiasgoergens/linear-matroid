@@ -1,5 +1,9 @@
 # Why a useful batch can need log log n comparisons
 
+[Approximate recovery](AFFINE_ROWS.md) also requires Ω(m²) bits
+for any fixed advantage over guessing. Even choosing a useful
+family of nomination rows can cost this much.
+
 **Update.** [Unreliable bucket advice](BUCKET_ADVICE.md) also handles
 orders close to the affine family with explicit omissions.
 
