@@ -147,3 +147,7 @@ encoder against a decoder that sees only offers and bits.
 [Record caps](RECORD_CAPS.md) bypass the per-wire charge using
 earlier reports on the same source's neighbours. The new cost
 depends on local triangular patterns.
+
+[Planar networks](SEPARATOR_WIRES.md) remove the path-length charge
+for arbitrary planar direction networks via shortcuts and a different
+wire order on each path. The variable-length ledger is checked in Lean.
