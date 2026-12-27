@@ -549,3 +549,10 @@ pin down, the basis and the win counts, is at most 2n bits. This is
 a sharper form of the cone remark in §1 and it agrees with
 ROW_SKETCH's use of win counts. It does not say how to find those
 2n bits in O(n) comparisons.
+
+Check: `check_block_partitions.py` enumerates every tight order of
+40 random binary matroids on 6 to 8 labels (84,100 tight orders) and
+asserts both the sliding step of the lemma and that the basis with
+its win counts determines the block partition. No failure. The
+partitions are in fact far fewer than the (basis, counts) pairs on
+these small cases.
