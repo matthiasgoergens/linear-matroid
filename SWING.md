@@ -1,5 +1,9 @@
 # When short proofs fail, the remaining order can be cheap to describe
 
+[Local costs](SWING_COST.md) allow the ambiguous groups to depend on
+the true order. A bound on a positive fraction suffices for the general
+conjecture.
+
 Let P be the transitive closure of m price comparisons on an arbitrary
 n-label matroid. We minimise with strict keys. Call an antichain T
 **switchable** if, with the other labels in one fixed compatible order,

@@ -5,6 +5,9 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Local costs of simultaneous switches](SWING_COST.md) need only be
+small on a positive fraction, with no global width assumption.
+
 [Moving an antichain between two slots](SWING.md) gives a sufficient
 condition for linear comparisons. The order of all labels without
 short proofs has a linear description when few can switch together.
