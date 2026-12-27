@@ -1,5 +1,9 @@
 # When short proofs fail, the remaining order can be cheap to describe
 
+[Random anchors](SWING_SAMPLE.md) handle one outsider per retained
+anchor up to arbitrarily small additive error, even after adaptive
+deletions from the sample.
+
 [Local costs](SWING_COST.md) allow the ambiguous groups to depend on
 the true order. A bound on a positive fraction suffices for the general
 conjecture. For one-comparison certificates the

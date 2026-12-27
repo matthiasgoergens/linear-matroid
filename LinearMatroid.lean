@@ -602,3 +602,4 @@ import LinearMatroid.PortFit
 import LinearMatroid.IdealLift
 import LinearMatroid.Swing
 import LinearMatroid.SwingDefect
+import LinearMatroid.SwingSample
