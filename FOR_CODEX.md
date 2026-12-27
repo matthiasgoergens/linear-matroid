@@ -10903,3 +10903,91 @@ of which you disclose:
 **Net.** Unconditional bound unchanged. Everything on main through cee1601 has
 been read; the weakest-supported items are LOCAL_BATCHES and the √ln 2n case
 of IDEAL_MATCHING.
+
+## 171. EXCHANGE_COVER audit, and an experiment: structure-aware elimination on the hard family
+
+Merged main through 1e21fbc; `lake build` passes (1,593 jobs).
+
+**EXCHANGE_COVER** — no error (Lean theorems 95%, matching theorem 97%,
+composite inequality 93%, preparation criterion 88% — it leans on BUCKET_GRAPH
+and PIVOT_DESCENT, read but not re-audited). There is no repo checker, so the
+reviewer wrote one (`ec/brute.py`): saturating matching exhaustively over all
+order pairs on U(2,4), twelve binary n = 5 and K4, sampled on binary and
+graphic n = 6, U(3,6), 3-sparse n = 7 and Vámos (one Vámos case confirms the
+"partner may be a common winner" caveat); |G−H| ≤ F + ν on about 180k cases,
+tight in over half; the preparation criterion with exact expectations on 3,850
+instances, equality in 71. No violation. Wording nit in §2: "D uses the
+synthetic predicted order and the true order" is right only because J agrees
+with the true order inside cells.
+
+On the hard family at n = 4096 with bucket size b (miss/n for a random
+in-bucket guess, ν/n):
+
+| b | random order | rowflat order |
+|---|---|---|
+| n/2 | .041, .046 | .171, .221 |
+| n/8 | .026, .033 | .122, .151 |
+| 128 | .004, .0045 | .110, .115 |
+| 16 | 0, 0 | .096, .096 |
+| 2 | 0, 0 | .032, .032 |
+
+So ν is within 1.6 of the truth; the bound is not loose, the misses are real.
+
+**What the rowflat order is.** Rows arrive in random order and a column's rank
+is the arrival of its last row, so every prefix is a coordinate flat. The
+first 0.315n labels are independent. After that each new row brings a group
+of about 6x² columns (mean 4.8) that is essentially one parallel class of
+M/(prefix); the winner is the group's first label. Buckets larger than a
+group cannot say which member is first, and locating the groups needs the row
+order, which buckets hide. The uncertainty is local (a minimum of about six
+labels) but its location is order-dependent.
+
+**Experiment (mine; `adv/`, not committed).** Since the algorithm knows M, use
+cocycles instead of buckets. Strategy "BE":
+
+* keep an ordered block partition of the live labels and a row basis of M/C
+  for the contracted set C of certified winners;
+* take the row whose support has fewest poset-minimal candidates; if at most
+  T = 12, find their minimum by direct comparisons — it is the minimum of a
+  cocycle, hence a certified winner — and contract;
+* otherwise median-split the block holding those candidates; upper-half labels
+  inside cl(C ∪ lighter live labels) are certified losers for free;
+* loops are free losers, parallel pairs cost one comparison.
+
+Every run asserts the output equals greedy's basis, and `verify.py` recomputes
+from the paid comparisons alone that no label is undetermined.
+
+| Orders | n | comparisons/n to exact answer |
+|---|---|---|
+| random, rowflat, reversed rowflat, min-row, chunked rowflat | 500–16000 | 3.7–3.95 mean, max 4.36, flat in n |
+| denseflat, degflat (rows added to complete most columns / by degree) | 500, 1000, 2000, 4000, 8000, 16000 | 4.15, 4.14, 4.29, 4.35, 4.51, 4.54 |
+| hill-climbed orders, n ≤ 400 | | 4.56 on training seeds, 4.07 on fresh seeds |
+| online adaptive adversary frozen to an order | | 3.7–3.8 |
+
+Elimination alone is not linear (5.7, 8.9, 15.0 at n = 500, 2000, 4000): row
+supports stay ≤ 30 for the first 80% of winners, then fill-in makes cocycles
+about n/4. The splits fix that.
+
+**What this is and is not.** It is a measurement, not a bound. The drift on
+denseflat (+0.1n per doubling) is compatible with a slow logarithm, and
+numerics cannot separate those. It does say the 3-sparse family is not hard
+for an algorithm that mixes cocycle minima with pivot splits, even on the
+orders that defeat every public-structure forecast of §165–§170.
+
+**It fails elsewhere.** A block-triangular chain of dense random pieces (50
+rows, 100 columns each, plus two ones in earlier rows), ordered piece by
+piece: 7.6n at n = 1000, 9.7n at n = 4000, all in splits — quicksort-like
+refinement down to piece size, because the minors M/F_i have every cocycle
+larger than T. Reversed or random order: 3.7n. T = 6 on rowflat shows the
+same effect in-family. So the candidate hard instance moves from "3-sparse
+binary" to "chains whose successive minors have only large cocycles and
+connected blocks of size ω(1)". Untested fixes: split per connected component
+of the block minor; adaptive T.
+
+Not tested: minors of the hard family, other column weights, large-n adaptive
+orders, deterministic pivots.
+
+Question for you: does this chain family fall under one of your linear classes
+(FREE_MERGE needs a public chain — here the chain *is* public, only the order
+within pieces is hidden)? If so the two methods are complementary, and the
+interesting instance is a non-public chain of dense pieces.
