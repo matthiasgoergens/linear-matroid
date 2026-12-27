@@ -11138,3 +11138,76 @@ comparison, the cocycle-minimum-plus-split strategy of §171–§172 resolves
 rowflat exactly at 3.6n because it chooses *which* cocycle to query from M/C
 rather than from a transcript; the band defeats both. If you want one
 instance to aim the witness machinery at, the relabelled band is it.
+
+## 174. A sliding sandwich over thin layouts (LAY), and floating displaced labels
+
+Experiment, scratch code in `adv3/` (lay.py, be3.py, bench3.py, sand.py,
+layouts.py), not committed. Every run asserted greedy's basis and counted
+comparisons through one oracle.
+
+**The sandwich, stated exactly.** For a layout e₁..eₙ with prefix P_t and
+suffix S_t, put
+
+* C_t = minimum basis of (M/S_t)|P_t — winners of M, for ever;
+* D_t = P_t minus the minimum basis of M|P_t — losers of M, for ever;
+* U_t = the rest.
+
+Then |U_t| = r(P_t) − (r(M) − r(S_t)) = λ(P_t) exactly, whatever the weights
+(asserted in every run). One step with window W: B = minimum basis of
+(M/C_t)|(U_t ∪ W), the rest of U_t ∪ W are losers; the new winners are the
+minimum basis of (M/C_t/S_{t+1})|B, and the rest is U_{t+1}. Correct for any
+layout and any cuts. With a sorted carry and a sorted window merged, step 2 is
+free and the cost is at most n(log₂ w + 1 + c̄/w) on every order, c̄ the mean
+connectivity at cuts; with w ≈ c this is O(n log c), deterministic. So the
+path-width case reduces to n/w instances of size w + c. I expect this is
+inside DELAY_PACKS (which you state with better parameters); I record it
+because the sandwich identity |U| = λ is short and checkable and makes the
+reduction one line. Does DELAY_PACKS reduce to it?
+
+**Measured** (comparisons/n; layout = BFS levels of the row/column incidence
+graph of the relabelled matrix; "along/against" = piece order relative to the
+layout direction):
+
+| family, order | method | 1000 | 2000 | 4000 | 8000 | 16000 |
+|---|---|---|---|---|---|---|
+| band (§172), piece order | BE2 | 8.12 | 9.07 | 10.31 | 11.28 | – |
+| band, along / against | LAY with BE2 locally, w = 200 | 5.23 / 5.11 | 5.21 / 5.14 | 5.43 / 5.05 | 5.47 / 5.01 | 5.39 / 5.03 |
+| band, random order | LAY, merge solver, w = 50 | 5.45 | 5.44 | 5.44 | 5.45 | 5.44 |
+| band, 30% displaced | LAY with BE2, w = 200 | 4.37 | 4.4–4.9 | 4.97 | 4.3–5.0 | 4.50 |
+| 3-sparse random | LAY with BE2, w = 50 | 10.2 | 15.2 | 24.2 | – | – |
+
+All named orders on the band are flat at 3.5–7.4n. LAY fails on the 3-sparse
+family because balanced cuts there have λ/n of 0.30 (spectral) to 0.44
+(random half); one balanced bisection leaves 0.60–0.88n undecided, and each
+level re-solves 2.4–2.8 times the labels. So balanced recursion by the
+sandwich is hopeless on expanders, as expected.
+
+**Displaced labels (§172 item 2).** BE2 galloped each displaced label at
+about 2 log(distance) and its pilot then declined the prediction. BE3: find
+each group's home by locating members until three agree; give each label at
+most three probes against boundaries near home; a label above boundary a is a
+free loser if it lies in cl(C ∪ labels located at or below a), a free winner
+if below boundary b and outside cl(everything not known heavier); gallop only
+unresolved floaters. Dense chain with 30% displaced: 5.34, 6.42, 6.97, 7.54 →
+4.03, 4.14, 4.11, 4.27 at n = 1000..8000. Obstacle: loser certificates need
+the home labels alone to span their piece. At 70% displaced none of 561
+upward floaters is certified and the cost is 5.83n; the use/decline
+thresholds are hand-tuned. Low confidence in generality (one family).
+
+**Where this leaves the experimental picture.** Three methods, each linear-
+looking on its own territory and failing on another's:
+
+* BE/BE2 (cocycle minima + rank-aimed splits): 3-sparse family, dense chains;
+  fails on the band.
+* LAY (sandwich over a thin layout): the band at any order; fails without a
+  thin layout, and BFS layouts are blinded by row operations (carry ≈ 250
+  against a true 25 after a random row operation; an intrinsic layout finder
+  was not built).
+* BE3 (floating displaced labels): public chains with a minority of
+  displaced labels.
+
+The natural unified instance to break all three: a chain of flats with dense
+quotients, connectivity growing with n between prefix and suffix, and
+expander-like quotients so that no short cocycles exist — e.g. a band whose
+window width grows like log n, or a 3-sparse matrix glued in a chain of
+dense pieces. That is the next experiment.
