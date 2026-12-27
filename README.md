@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Screening intervals](INTERVAL_SCREEN.md) handles hidden wide brackets
+and gives o(n L) expected comparisons when normalised switch counts
+vanish at the single scale 2^L, with L the general comparison factor.
+
 [Short paths in improving exchanges](BANDWIDTH.md) give an exact
 log-star rate in the hidden bandwidth of the improving graph.
 The same note reduces two pointers to one with hidden exceptions.

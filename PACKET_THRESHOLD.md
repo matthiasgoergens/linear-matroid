@@ -1,5 +1,9 @@
 # Test all extreme rules without sorting the anchors
 
+[Screening intervals](INTERVAL_SCREEN.md) handles hidden wide brackets
+and gives o(n L) expected comparisons when normalised switch counts
+vanish at the single scale 2^L, with L the general comparison factor.
+
 [Short paths in improving exchanges](BANDWIDTH.md) give an exact
 log-star rate in the hidden bandwidth of the improving graph.
 The same note reduces two pointers to one with hidden exceptions.
@@ -37,8 +41,8 @@ t = 2^O(L), rounding to suitable dyadic sizes. If t exceeds n,
 sort directly for the finitely many small sizes. This reaches the
 inverse logarithm for **localisation**. The [exact sorted-chain
 reduction](SWING_BANDS.md) has a stronger hypothesis and a stronger
-conclusion. Turning these unsorted pointers into cheap exact solves
-remains open.
+conclusion. The [interval screen](INTERVAL_SCREEN.md) gives a faster exact
+solve at this decay rate. A linear bound here remains open.
 
 ## Pack a downset under a single key
 

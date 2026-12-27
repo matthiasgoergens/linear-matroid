@@ -1,5 +1,9 @@
 # Recover short paths instead of listing improving exchanges
 
+[Screening intervals](INTERVAL_SCREEN.md) handles hidden wide brackets
+and gives o(n L) expected comparisons when normalised switch counts
+vanish at the single scale 2^L, with L the general comparison factor.
+
 Fix a reference basis B of an n-label matroid with strict priorities.
 Join b in B to x outside B when B−b+x is a basis and x is cheaper.
 Let t ≥ 1 bound the **bandwidth** of this improving graph, the maximum
