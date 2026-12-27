@@ -1,5 +1,9 @@
 # Local costs for the order of difficult labels
 
+[Random search budgets](SWING_BUDGET.md) let us pay the general
+comparison rate only for hidden exceptions. Even a hidden positive
+fraction with small local switches suffices for a recursive reduction.
+
 In [the simultaneous switch test](SWING.md) we used a global bound on
 how many labels can change at once. We can drop that bound and measure
 the cost on a **hidden list in its actual order**. Moreover for the

@@ -1,5 +1,9 @@
 # Insert only when the two tests fail
 
+[Random search budgets](SWING_BUDGET.md) let us pay the general
+comparison rate only for hidden exceptions. Even a hidden positive
+fraction with small local switches suffices for a recursive reduction.
+
 **Theorem.** Fix any matroid, any strict comparison transcript P and
 any input extending it. Let s be the largest [simultaneous switch](SWING.md)
 in P, rounded up to at least one. With H(s) = 1 + log* s and

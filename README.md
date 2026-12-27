@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random search budgets](SWING_BUDGET.md) let us pay the general
+comparison rate only for hidden exceptions. Even a hidden positive
+fraction with small local switches suffices for a recursive reduction.
+
 [Insert only on failure](SWING_INSERT.md) gives exact expected linear
 additional comparisons on any transcript with bounded simultaneous
 switches. More generally the log-star rate can use the switch size.
