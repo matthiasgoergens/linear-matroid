@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Prepaying a few demands to merge pilot choices](CONTEXT_HEIGHT.md).
+Bound the cost by overlap along a single path, with an exact limit
+for independent binary choices.
+
 [One report survives every allowed deletion](DELETION_SPAN.md).
 Two spans serve many pilots with separate exceptions. A random
 restriction in the proof bounds the cost of protecting all choices.

@@ -1,5 +1,8 @@
 # One report survives every allowed deletion
 
+[Prepaying demands](CONTEXT_HEIGHT.md) can reduce the joint height
+at a single additive charge across all the blocks.
+
 We can protect a comparison span against deleting any d groups,
 even with overlapping groups. This gives a two-call algorithm for
 **many pilots with separate exceptions**. In the second call the
