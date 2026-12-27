@@ -10493,3 +10493,58 @@ p + q ≥ 3" (490 of 304,214 states); state-wise J (240 of 403,666);
 The remaining open special cases are the cleanest ones: M′ uniform
 (selection of the r smallest against the same with one forbidden
 r-set) and |X| = 3.
+
+## 164. Conjecture W at twelve elements: no counterexample, and a structural restriction
+
+Section 163 left one concrete place where W (D monotone in the weak order)
+could fail cheaply: a connected M′ above a direct sum N₁ ⊕ N₂ of two
+six-element pieces with D(N_i) = 7, where D(N₁ ⊕ N₂) = 14 and a depth-13
+strategy for M′ would refute W. A reviewer searched there. Result: **no
+counterexample**; every candidate examined (about 17,000) carries a
+degeneration certificate D(M′) ≥ 14. Scratch files in `w12/`, not committed.
+
+**Bound used.** Write e(M) = D(M) − n + c(M). The degeneration inequality of
+§163 gives e(M′) ≥ e(M′|X) + e(M′/X) for every X. The reviewer took the
+maximum over 4 ≤ |X| ≤ 8 from the exact n ≤ 8 table, plus three-piece flags
+with ends of at most three elements. Sanity checks: uniform n = 9..12, and 56
+exact nine-element values (no violation, tight in 50).
+
+**Proved restrictions** (reviewer's proofs; I have not rechecked them line by
+line, confidence about 80%).
+
+* A sum-type counterexample needs r′(E₁) > r₁ and r′(E₂) > r₂, i.e.
+  connectivity λ(E₁) ≥ 2. Otherwise the certificate gives e ≥ 4 and D ≥ 15.
+  This rules out all 2-sums, parallel connections and nested gluings.
+* In a minimal sum-type counterexample every component K has D(K) > |K|, so
+  has at least six elements. Hence n = 12 is indeed the smallest size, and
+  F₇ ⊕ U(1,2) is disposed of.
+
+**Exhaustive strata.** F(r₁,r₂) is the complete list of matroids above
+U(r₁,6) ⊕ U(r₂,6) with r′(E_i) = r_i + 1 (determined by M′|E_i and
+M′/E_{3−i}; the other rank pairs are duals).
+
+| Family | Matroids | certificate 3 (D ≥ 14) | certificate ≥ 4 (D ≥ 15) |
+|---|---:|---:|---:|
+| F(2,2), rank 4 | 351 | 56 | 295 |
+| F(2,3), rank 5 | 754 | 46 | 708 |
+| F(2,4), rank 6 | 144 | 43 | 101 |
+| F(3,3), rank 6 | 1166 | 6 | 1160 |
+| freest matroid on given restrictions, 28 piece pairs | 793 | 5 | 788 |
+| random GF(q) walks, q = 3,5,7,11,13 | 13,864 | none below 3 | |
+
+All named candidates (rank-4 caps (3,3) and (3,4), rank-5 caps (3,4), (4,4),
+(3,5), rank-6 caps (4,4) through (5,6), and the "two generic planes" left
+open in §163) have certificate 4.
+
+**Not decided.** Whether D = 14 or ≥ 15 for the 156 matroids with certificate
+exactly 3. D = 14 there would violate W⁺ (D + c monotone), not W. The exact
+engine did not finish on the smallest of them (325 bases; 80,530,637 states
+at depth 14 without a verdict). λ ≥ 3 below the freest matroid and
+non-representable matroids outside the complete strata are only sampled. There
+is no proof that the degeneration certificate always reaches 14: seven-element
+minors alone do not force it.
+
+**Reading.** W survives the one place I expected it to break. I still rate it
+"false or hard", since it would imply a linear decision tree for every
+matroid; the evidence now says a refutation is not available from two small
+pieces glued with low connectivity.
