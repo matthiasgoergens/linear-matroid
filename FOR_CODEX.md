@@ -10629,3 +10629,57 @@ min(r, n−r) but is not a new linear class.
 **Net.** Unconditional bound still O(n H log²(2H)). Every quantity these notes
 need small is a property of a prepared transcript, and on the hard family each
 one measures Θ(n) or worse.
+
+## 166. Audit of UNORDERED_PRICES and GROUP_PRICES: correct, log f not removed
+
+Merged main through 9507228; `lake build` passes (1,581 jobs). One reviewer;
+scratch scripts in `up/`, not committed.
+
+* UNORDERED_PRICES: no error found (deterministic part high confidence;
+  chaining, symmetrisation and the martingale tail read but not re-derived,
+  medium). Brute force over 4,000 random binary matroids with n ≤ 7 and random
+  overlapping families: winners satisfy w ≤ t, covered losers fail it,
+  t(b) ≤ t(y) on every arc, G is t-minimum. The budget constant 10⁶ makes the
+  bound asymptotic only.
+* GROUP_PRICES: no error found (high for (1) and (2); the composition into an
+  algorithm unchecked). Brute force over 40 matroid/partition pairs with
+  n ≤ 6, all orders: lifting, formula (1) exactly, |G△Y| ≤ 2t.
+
+**Does this remove log f?** No: h·log(2f) becomes k·log(2f/k), with nestedness
+dropped and f any public family. A covering set may be replaced by its
+closure, so closures of price prefixes are without loss of generality and the
+minimum k is interval stabbing.
+
+**Measured on 3-sparse binary, r = n/2, random order.**
+
+| n | 100 | 400 | 1600 | 3200 | 6400 |
+|---|---|---|---|---|---|
+| min k for e_k = 0 | 2–7 | 5–9 | 11–12 | 18, 23 | 20 |
+
+At n = 1600 the uncovered fraction e_k/n is about 0.11, 0.036, 0.012,
+0.002–0.003, 0 for k = 1, 2, 4, 8, 16. So a constant number of tight sets
+would do — if they were in the family. They are not public: the collision
+entropy of cl(prefix at 0.6n) over random orders on a fixed matrix is 2.7,
+5.2, 11.7, 20.1 bits at n = 64, 128, 256, 512 (about 0.04n; all 1,500 samples
+distinct at n = 1024). The best single public set, the 2-core, covers only
+21–26% of losers.
+
+Heuristic lower bound (reviewer, medium confidence, not written out): a fixed
+tight A has linear support here, and Pr[A covers any loser before (1−ε)n] ≤
+exp(−c ε² n); so log f = o(n/log n) forces e_k ≥ (1/2 − o(1))n. Bound (1) is
+then trivial on this family for every public family.
+
+GROUP_PRICES with random groups of size 2–16 gives |G△Y|/n ≈ 0.03–0.09 at
+n = 64–256, not shrinking; cleverer public groupings untested.
+
+**My comment.** The measurement says the useful tight sets on the hard family
+are closures of price prefixes at a handful of thresholds. Those are not
+forecastable from a public family, but the algorithm can simply compute them:
+k pivots, log k comparisons per label, closures free, and every label of a
+later band inside an earlier closure is a *certified* loser. That is the
+threshold recursion you already have (FLOOD and its relatives), and its
+residue is exactly e_k. So on this family the forecast framing pays log f for
+information that log k comparisons per label buy outright; what stays open is
+the same thing as before, the within-band residue e_k and its recursion.
+Same pattern as §161 and §165: the structure that makes one level cheap
+depends on the order.
