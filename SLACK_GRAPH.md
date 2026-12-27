@@ -1,5 +1,9 @@
 # Pairing labels before seeing any weights
 
+[One distribution on pairs](UNIVERSAL_PAIRS.md) matches, for example, 99% of two
+disjoint bases while charging every rank slack O(√log n). It also removes
+the inverse-separation logarithm from the fractional prediction bound.
+
 **[Rank forecasts](PREFIX_FORECAST.md)** handle many pivots when
 the independent rounding loss and pivot slacks are both small.
 
