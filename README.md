@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Arbitrarily many partners](MANY_PARTNERS.md). Contraction lets us
+match almost all disagreements between stable filters even after
+deleting any linear number of edges. No rank deficit assumption is needed.
+
 [Four exchange partners](FOUR_PARTNERS.md). When two price orders
 have stable random-half filters with small rank deficit, their
 disagreements admit four nearly complete inversion matchings with

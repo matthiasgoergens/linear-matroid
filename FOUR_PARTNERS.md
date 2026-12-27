@@ -1,5 +1,9 @@
 # Four exchange partners for disagreements between stable filters
 
+[Arbitrarily many partners](MANY_PARTNERS.md). Contraction lets us
+match almost all disagreements between stable filters even after
+deleting any linear number of edges. No rank deficit assumption is needed.
+
 Suppose two price orders on the same matroid each have a good rule
 for predicting the greedy basis of a random half. How different can
 the rules be? The differences must pair up by inversions, and there
