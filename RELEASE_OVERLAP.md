@@ -1,5 +1,7 @@
 # Two independent releases test for a productive batch
 
+[Missed rows](RELEASE_CUBE.md) obey an exact change-of-rate identity and compete with all hidden contractions.
+
 **[Two extra releases](PAIR_ENERGY.md).** After one exact random
 projection the pair solver covers all three-row witnesses touching
 the sample. A second-moment overlap criterion for arbitrary matroids

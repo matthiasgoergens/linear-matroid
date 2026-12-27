@@ -1,5 +1,7 @@
 # Choose one cover with a submodular cost
 
+[Hidden contractions](RELEASE_CUBE.md) compete with the rank after dropping arbitrary rows, at a growing multiplier.
+
 Instead of learning how much every [pilot choice](CONTEXT_HEIGHT.md)
 would cost, let the public optimisation choose **one** combination.
 For example we can pay for the rank of the union of the demanded
