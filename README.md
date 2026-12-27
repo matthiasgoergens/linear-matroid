@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Direct-sum minor stability](SUMMAND_DISTANCE.md) shows that rank
+error of range d costs at most 2d whole summands, sharply.
+[Essential ideals](ESSENTIAL_IDEALS.md) give the largest set of
+quota implications preserving all possible greedy answers.
+
 [Sampling demand on hidden lists](LAYER_DEMAND.md) allows asymmetric
 eligibility among winners inside tight layers. It applies to
 overlapping quota sets even when the lists are unknown.

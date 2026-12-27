@@ -1,4 +1,9 @@
-# Research status, 27 December 2026
+# Research status, 28 December 2026
+
+[Direct-sum minor stability](SUMMAND_DISTANCE.md) shows that rank
+error of range d costs at most 2d whole summands, sharply.
+[Essential ideals](ESSENTIAL_IDEALS.md) give the largest set of
+quota implications preserving all possible greedy answers.
 
 [Dyadic rectangle completion](TILE_PIVOT.md) gives linear expected
 comparisons for representable matroids when one prescribed release
