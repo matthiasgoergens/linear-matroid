@@ -142,6 +142,34 @@ reservoir has deficient budgets gives the same contradiction using
 b ≥ m+1. Thus only O_m(1) keys can be deficient, proving even
 n − O_m(1) cost. All constants can grow extremely fast with m.
 
+## Even approximate helpers can need nearly all copies
+
+Suppose counts are predicted from the helper with fixed per-key
+absolute error allowances e_x, valid on every order. With total
+allowance E < mN/4, the helper cost is at least
+
+    n − 2E − O_m(1).
+
+Indeed call a key of mass w protected when 2e_x < w. In the proof
+choose reservoirs of protected keys only. At the two diagonally
+shifted contexts the true marginal changes by w. If the helper
+marginal were constant, sliding would give two orders with identical
+helper vector requiring predictions more than 2e_x apart. This
+is the only strict-drop test needed in the grid proof.
+
+There is one qualification to the reservoir argument. We need
+many protected keys of **both** types. For E < mN/4, fewer than
+N/2 keys are unprotected, so taking the budget cutoff C=4(2m+1)
+leaves at least N/4 bounded protected keys per type. Thus only
+O_m(1) protected keys can be deficient. The unprotected keys have
+total mass at most 2E, giving the bound. We assert it only in
+this small-error regime. In particular E=n/1024 cannot buy a
+helper of size n/16 on this family without preparation.
+
+This concerns simultaneous per-key bounds. A single bound on the
+sum of errors on each order can be weaker, since different orders
+can realise the worst errors at different keys.
+
 ## A fixed first round cannot ensure a small helper either
 
 For any fixed linear comparison budget on the 2N keys, there is
