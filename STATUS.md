@@ -1,5 +1,9 @@
 # Research status, 28 December 2026
 
+[Local scores](PARALLEL_SCORES.md) give many simultaneous tight cuts.
+A parallel-pair inequality suffices and a matching charges mistakes
+once across all score levels.
+
 [Guess a comparison and split](PARALLEL_SPLIT.md) gives two ordinary
 minors even when the guess is wrong. A local parallel-pair test
 characterises all auxiliary matroids giving such splits.

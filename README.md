@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Local scores](PARALLEL_SCORES.md) give many simultaneous tight cuts.
+A parallel-pair inequality suffices and a matching charges mistakes
+once across all score levels.
+
 [Guess a comparison and split](PARALLEL_SPLIT.md) gives two ordinary
 minors even when the guess is wrong. A local parallel-pair test
 characterises all auxiliary matroids giving such splits.
