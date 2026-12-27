@@ -737,3 +737,4 @@ import LinearMatroid.XorFour
 import LinearMatroid.SplitRoutes
 import LinearMatroid.ThinRestriction
 import LinearMatroid.BucketRetention
+import LinearMatroid.ThinnedSquare

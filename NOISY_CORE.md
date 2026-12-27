@@ -1,5 +1,8 @@
 # A majority can afford mistakes
 
+[Thinned repair](THINNED_SQUARE.md#noisy-auxiliary-matroids) reduces
+the sufficient error penalty from 12 to 32/5.
+
 [Joint seeds](JOINT_SEEDS.md) give an exact test for the worst
 disagreement of two greedy answers after any comparison transcript.
 Lean verifies the hitting set and parallel closure characterisations.

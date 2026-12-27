@@ -1,5 +1,8 @@
 # Repairing a prediction with one shared random minor
 
+[Thinning the sample](THINNED_SQUARE.md) raises the fresh prediction
+threshold to 5/32 of all membership bits.
+
 [Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
 O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
 A harmonic identity limits adaptive sample sizes in the empty-mask
