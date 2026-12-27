@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One forest for truthful lists](FOREST_LISTS.md) gives a sharp menu
+bound for exchange matchings and deterministic preparation in
+O(n log₂(2+log* n)) comparisons for fixed accuracy. Outside a small
+exceptional set, every unresolved exchange has strictly nested brackets.
+
 [Noisy binary matrices](MINOR_RECTANGLE.md) admit a selection and repair
 bound on every minor. Large minors can still require the whole original
 sparse description, even after allowing arbitrary auxiliary coordinates.

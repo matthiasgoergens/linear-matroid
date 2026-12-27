@@ -176,3 +176,7 @@ Ferrers lists on branching trees.
 both linear description length and linear volume for arbitrary
 matchings, even if the encoder may use any true directions. It
 leaves the posterior-qualified version open.
+
+[One forest for truthful lists](FOREST_LISTS.md) gives the matching
+worst-case menu bound at linear volume and reduces the deterministic
+nesting cost to O(n log₂(2+log* n)) at fixed accuracy.

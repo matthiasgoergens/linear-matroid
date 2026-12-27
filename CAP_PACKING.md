@@ -157,3 +157,7 @@ are written arguments.
 [Refining both endpoints](BRACKET_RADIUS.md) gives a public graph
 whose radius-r balls share an original slot, with cost depending on
 local interval sizes.
+
+[One forest for truthful lists](FOREST_LISTS.md) gives the matching
+worst-case menu bound at linear volume and reduces the deterministic
+nesting cost to O(n log₂(2+log* n)) at fixed accuracy.
