@@ -197,3 +197,6 @@ preload. Only the 2q² preload rejections remain, compared with
 [Fans and staircases](HALF_GRAPH.md) characterise paths that
 really do lack forward shortcuts. Applying that characterisation
 directly to the tree above would require an additional argument.
+
+[Returns after cap decreases](CAP_RETURNS.md) skip arbitrarily long
+runs of record lows and force alternating returns to the original offer.

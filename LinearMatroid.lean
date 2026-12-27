@@ -661,3 +661,4 @@ import LinearMatroid.RobustReplay
 import LinearMatroid.ViewReplay
 import LinearMatroid.ThinView
 import LinearMatroid.ProxyGaps
+import LinearMatroid.CapReturns
