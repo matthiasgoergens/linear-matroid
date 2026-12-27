@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Selection on uniform slices](UNIFORM_FLAGS.md) allows hidden
+blocks of arbitrary rank. An unweighted search chooses the public
+blocks, which may differ from the hidden ones.
+
 [Hidden group sizes](FLAG_LOADS.md) replace a single density with
 one number per rank. Bounded deviations from decreasing group
 sizes suffice for exact expected linear comparisons.

@@ -1,5 +1,9 @@
 # A public scan from the sizes of hidden groups
 
+[Selection on uniform slices](UNIFORM_FLAGS.md) allows hidden
+blocks of arbitrary rank. An unweighted search chooses the public
+blocks, which may differ from the hidden ones.
+
 The [single-density test](LOSER_COVER.md) can fail when different
 parts of the matroid have different densities. Here is a replacement
 using **one number per rank**. The parts can interact. Remove loops
