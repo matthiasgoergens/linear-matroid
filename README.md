@@ -5,6 +5,29 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Comparing price regions](PRICE_REGIONS.md) reduces the dependence on
+the number of quota runs from linear to square root.
+
+[A shared quota forecast](QUOTA_FORECAST.md) needs one comparison per
+contraction after sampling and allows crossing constraints.
+
+[Random contractions](RANDOM_SLOTS.md) reduce the general question to
+predicting one bit per label with a small constant error rate.
+[Identifying uncertain bits](CONTRACTION_COST.md) can cost a logarithmic
+factor even on a uniform matroid.
+
+[One test per outsider](SLOT_TRANSFER.md) transfers local prefix
+bounds across a sorted subset, allowing several long chains and
+arbitrary cross comparisons.
+
+[Long sorted chains](SWING_CUT.md) of arbitrary lengths and number
+admit exact expected linear comparisons at bounded switch size,
+including a version with exceptional comparisons.
+
+[Layered prefix repair](SWING_LAYERS.md) gives an exact linear
+comparison bound on a single transcript of bounded height and
+bounded simultaneous switches.
+
 [Local costs of simultaneous switches](SWING_COST.md) need only be
 small on a positive fraction, with no global width assumption.
 

@@ -2,6 +2,8 @@
 from collections import defaultdict
 from itertools import combinations, permutations
 from random import Random
+from check_swing_geometry import check_geometry
+from check_slot_transfer import check_slots
 
 
 def subsets(mask):
@@ -55,6 +57,56 @@ def check(n, pred, rank):
         assert max(best[t] for t in subsets(v)) == max(
             t.bit_count() for t in subsets(v) if t in switches)
 
+    # Every compatible reference basis, every possible price prefix.
+    closures = {}
+    for basis in {won for _, _, won in orders}:
+        q = pred.copy()
+        arcs = {}
+        for y in members[full ^ basis]:
+            arcs[y] = sum(x for x in members[basis]
+                          if rank[(basis ^ x) | y] == rank[full])
+            q[y] |= arcs[y]
+        for x in labels:
+            for y in labels:
+                if q[y] & x:
+                    q[y] |= q[x]
+        closures[basis] = q
+        for prefix in ideals:
+            active = 0
+            for y in members[prefix & ~basis]:
+                active |= arcs[y] & ~prefix
+            deficit = rank[prefix] - (basis & prefix).bit_count()
+            height = failed = consumed = 0
+            while consumed != full:
+                ready = sum(x for x in members[full ^ consumed]
+                            if not (q[x] & ~consumed))
+                assert ready
+                layer = ready & ~active
+                if not layer:
+                    height += 1
+                    layer = ready
+                t = layer & basis & ~prefix
+                context = consumed | prefix
+                lost = 0
+                for x in members[t]:
+                    if rank[context | x] == rank[context]:
+                        lost |= x
+                    context |= x
+                assert lost in switches and not (lost & ~active)
+                assert lost.bit_count() == (rank[consumed | t] + rank[consumed | prefix]
+                                            - rank[consumed] - rank[context])
+                failed += lost.bit_count()
+                consumed |= layer
+            assert failed == deficit <= height * max(best)
+
+    common = set()
+    for basis, q in closures.items():
+        for optimum, r in closures.items():
+            for t in subsets(basis & ~optimum):
+                if all((q[x] | r[x]) & t == 0 for x in members[t]):
+                    common.add(t)
+    assert common == switches
+
     for k in (1, 2):
         # Use only star comparisons, making the hard family potentially larger.
         stars = {x: [sum(c) for c in combinations(members[full ^ x], k)] for x in labels}
@@ -79,12 +131,13 @@ def check(n, pred, rank):
             assert len(family) <= len(shattered) <= sum(clique[t] for t in subsets(u))
             if k == 1 and max(best) <= 1:
                 assert len(family) == u.bit_count() + 1
-    return len(orders)
+    check_geometry(pred, rank, members, ideals, orders, switches)
+    return len(orders), check_slots(pred, rank, members, orders, switches)
 
 
 def main():
     rng = Random(7631)
-    cases = total = 0
+    cases = total = slots = 0
     for n in range(3, 8):
         for i in range(32):
             pred = {}
@@ -103,9 +156,11 @@ def main():
                     if x & u:
                         span |= {s ^ v for s in span}
                 rank.append(len(span).bit_length()-1 if i % 2 else min(u.bit_count(), n//2))
-            total += check(n, pred, rank)
+            num, tests = check(n, pred, rank)
+            total += num
+            slots += tests
             cases += 1
-    print(f'{cases} instances, {total} compatible orders checked')
+    print(f'{cases} instances, {total} compatible orders, {slots} sorted subset cases checked')
 
 
 if __name__ == '__main__':

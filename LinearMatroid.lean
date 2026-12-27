@@ -629,3 +629,12 @@ import LinearMatroid.IdealLift
 import LinearMatroid.Swing
 import LinearMatroid.SwingDefect
 import LinearMatroid.SwingSample
+import LinearMatroid.SwingLayers
+import LinearMatroid.SwingCut
+import LinearMatroid.SwingBridge
+import LinearMatroid.SlotTransfer
+import LinearMatroid.SlotPriority
+import LinearMatroid.RandomSlots
+import LinearMatroid.ContractionCost
+import LinearMatroid.QuotaForecast
+import LinearMatroid.PriceRegions
