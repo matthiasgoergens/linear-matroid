@@ -1,5 +1,8 @@
 # Replaying adaptive probes without knowing the answer
 
+[Coarse replay](COARSE_REPLAY.md) also removes the need to see the full
+sample order. Unordered batches with moving errors suffice.
+
 [Probe replay](PROBE_REPLAY.md) needed the optimum G to translate
 each target into a proxy in a random sample. On a slightly different
 hard sequence we can **remove G from the decoder**. There is also

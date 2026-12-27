@@ -656,3 +656,4 @@ import LinearMatroid.AtomWindows
 import LinearMatroid.AtomSlices
 import LinearMatroid.CubeDecode
 import LinearMatroid.BlindReplay
+import LinearMatroid.CoarseReplay
