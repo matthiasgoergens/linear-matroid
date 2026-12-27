@@ -1,5 +1,9 @@
 # Choosing a reference basis while allowing two improvements per outsider
 
+[The third clock](THIRD_CLOCK.md) gives an additive majority margin
+of exp(−d/2) per row of improving degree d. A binary tree construction
+forces exponential loss for this margin in both orientations.
+
 A list may contain a useful basis even when **every** listed basis
 misses every winner on some large part of the input. Here we can
 select a basis and produce a reduction to two spanning forests.

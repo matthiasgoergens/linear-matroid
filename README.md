@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[The third clock](THIRD_CLOCK.md) gives an additive majority margin
+of exp(−d/2) per row of improving degree d. A binary tree construction
+forces exponential loss for this margin in both orientations.
+
 [Choosing a reference basis](CAPACITY_MENU.md) from exp(O(n/log n))
 candidates costs expected linear comparisons. We pay for each outsider
 with more than two improving exchanges at the best basis, plus εn.

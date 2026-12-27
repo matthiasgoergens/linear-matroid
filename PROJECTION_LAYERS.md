@@ -1,5 +1,9 @@
 # Even a linear number of released rows can be too few
 
+[The third clock](THIRD_CLOCK.md) gives an additive majority margin
+of exp(−d/2) per row of improving degree d. A binary tree construction
+forces exponential loss for this margin in both orientations.
+
 Fix a reference basis. Suspend any set H of outsiders. Release up
 to t rows by contracting all the other basis elements, and find
 the cheapest basis on the released rows and unsuspended outsiders.
