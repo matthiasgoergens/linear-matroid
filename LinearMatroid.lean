@@ -741,3 +741,4 @@ import LinearMatroid.ThinnedSquare
 import LinearMatroid.SharedPadding
 import LinearMatroid.PilotSquare
 import LinearMatroid.FeedbackSquare
+import LinearMatroid.CodedWire
