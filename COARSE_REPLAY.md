@@ -1,5 +1,8 @@
 # Replay from unordered batches, even with moving errors
 
+[Robust replay](ROBUST_REPLAY.md) allows adversarial erasures and
+exponential excess at the scale of the record comparison rate.
+
 The random sample in [blind replay](BLIND_REPLAY.md) can forget a
 superlinear number of bits of ordering information. Even a soft heap
 with unordered reports gives enough information, at a suitable error
