@@ -1,5 +1,9 @@
 # Stable filters withstand deletion of any linear number of pairs
 
+[Testing a survivor proposal](SAMPLED_PARTNERS.md) uses a constant
+number of unweighted sample bases. One list of masks works for all
+proposed sets and orders with small empirical errors.
+
 [Four partners](FOUR_PARTNERS.md) uses a graph inequality that is
 sharp on small stars. Matroid contraction gets past that barrier.
 We can pack **any fixed number** of nearly perfect matchings if the

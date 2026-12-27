@@ -23,17 +23,17 @@ theorem outside (M : Rank α) (D T : Mask α) (x : α) (t : List α)
 /-- C contains sampled labels outside the rectangle. D additionally
 contains the mistaken P winners in B and mistaken Q winners in A.
 The support of each surviving y is its fundamental support at P. -/
-theorem needed (M : Rank α) (A B C D T : Mask α)
-    (bt : Sub B T) (cd : Sub C D) (part : ∀ x, T x → ¬ D x → A x ∨ B x)
+theorem projected (M : Rank α) (A B C D T : Mask α)
+    (bt : Sub B T) (cd : Sub C D)
     (x : α) (t : List α)
-    (noA : A x → takeItem M T x t → D x)
+    (keep : takeItem M T x t → ¬ D x → B x)
     (support : Mask α) (ins : Sub support T)
     (loc : ∀ u, support u → ¬ D u → A u)
     (span : B x → ¬ D x → M.r (add x support) ≤ M.r support)
     (h : pick M D T x t) :
     pick M C B x t ∧ ∃ u, support u ∧ A u ∧ ¬ D u ∧ u ∉ t := by
   obtain ⟨out,win⟩ := outside M D T x t h
-  have b := (part x h.1 out).resolve_left (fun a => out (noA a win))
+  have b := keep win out
   constructor
   · refine ⟨b,Rank.smaller ?_ h.2⟩
     intro u hu
@@ -48,6 +48,18 @@ theorem needed (M : Rank α) (A B C D T : Mask α)
     by_cases d : D u
     · exact Or.inl d
     exact Or.inr ⟨Classical.byContradiction (fun n => no ⟨u,hu,loc u hu d,d,n⟩),ins u hu⟩
+
+theorem needed (M : Rank α) (A B C D T : Mask α)
+    (bt : Sub B T) (cd : Sub C D) (part : ∀ x, T x → ¬ D x → A x ∨ B x)
+    (x : α) (t : List α)
+    (noA : A x → takeItem M T x t → D x)
+    (support : Mask α) (ins : Sub support T)
+    (loc : ∀ u, support u → ¬ D u → A u)
+    (span : B x → ¬ D x → M.r (add x support) ≤ M.r support)
+    (h : pick M D T x t) :
+    pick M C B x t ∧ ∃ u, support u ∧ A u ∧ ¬ D u ∧ u ∉ t := by
+  apply projected M A B C D T bt cd x t _ support ins loc span h
+  exact fun win out => (part x win.1 out).resolve_left (fun a => out (noA a win))
 
 /-- At most one previously selected witness is lost per extra
 contraction, even though we also introduce the sampled A labels. -/

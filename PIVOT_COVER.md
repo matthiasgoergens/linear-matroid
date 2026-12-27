@@ -1,5 +1,10 @@
 # A linear comparison algorithm for covering improving exchanges
 
+[Flip the covered bits](SAMPLED_PARTNERS.md#turn-the-cover-into-a-prediction)
+to predict an optimum from a reference basis with at most one
+error per covered vertex. A sampled extension predicts stable
+survivor sets even with sparse exceptions.
+
 [Nearly minimum covers](PIVOT_DESCENT.md) cost expected linear
 comparisons for fixed accuracy. A reference basis whose improving
 exchanges have maximum matching size bounded away from full rank

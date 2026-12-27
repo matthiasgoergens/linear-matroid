@@ -697,3 +697,4 @@ import LinearMatroid.GroupVictims
 import LinearMatroid.PairTransport
 import LinearMatroid.FourPartners
 import LinearMatroid.ManyPartners
+import LinearMatroid.SampledPartners
