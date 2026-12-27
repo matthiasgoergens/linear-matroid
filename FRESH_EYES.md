@@ -556,3 +556,19 @@ asserts both the sliding step of the lemma and that the basis with
 its win counts determines the block partition. No failure. The
 partitions are in fact far fewer than the (basis, counts) pairs on
 these small cases.
+
+**Relation to MATCHING_ADVICE.md.** Codex's packet construction
+gives a menu of at most 2^n perfect matchings whose directions cost
+Ω(n log* n) to predict when the matching is named only after the
+comparisons. The count above says a single matroid's menu of block
+partitions is also exponential and no larger, so counting cannot
+separate the two. What does separate them, for a fixed basis G, is
+the form of the pointer: the partner of a loser is the largest label
+of a known set, and all those maxima cost O(n) expected comparisons
+by randomised set maxima. So a matroid that embeds the packet
+obstruction cannot do it over one basis; the basis itself would have
+to change with the pointer bits at every level of the packet tree.
+I tried to build such a matroid by hand for two levels and did not
+find one: once the first-level pairs are parallel, the larger label
+of each pair is deleted and the second-level pairing of the larger
+labels no longer matters.
