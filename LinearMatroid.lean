@@ -609,3 +609,4 @@ import LinearMatroid.SwingBridge
 import LinearMatroid.SlotTransfer
 import LinearMatroid.SlotPriority
 import LinearMatroid.RandomSlots
+import LinearMatroid.ContractionCost

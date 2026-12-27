@@ -7,6 +7,8 @@ This is a research record, not a claim to have settled the literature.
 
 [Random contractions](RANDOM_SLOTS.md) reduce the general question to
 predicting one bit per label with a small constant error rate.
+[Identifying uncertain bits](CONTRACTION_COST.md) can cost a logarithmic
+factor even on a uniform matroid.
 
 [One test per outsider](SLOT_TRANSFER.md) transfers local prefix
 bounds across a sorted subset, allowing several long chains and

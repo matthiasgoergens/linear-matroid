@@ -1,5 +1,8 @@
 # One question just before each contraction
 
+[The price of abstention](CONTRACTION_COST.md) separates unmarked
+errors from certified answers even on uniform matroids.
+
 Fix the matroid and its strict price order. Shuffle the labels uniformly,
 independently of prices. Just before contracting x, ask
 
