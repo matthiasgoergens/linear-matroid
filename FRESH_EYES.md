@@ -789,14 +789,15 @@ freedom with gluing of growing connectivity.
 Φ\* of §13 against the true canonical tight order
 (`TRUTH=1 PHI=star explore_potential_game.py`), comparisons per label:
 
-| family | n = 8 | 10 | 12 | 14 |
-|---|---|---|---|---|
-| dyadic chain | 0.88 | 1.10 | 1.08 | 1.14 |
-| random-prefix chain | 0.88 | 0.70 | 1.17 | 0.86 |
+| family | n = 8 | 10 | 12 | 14 | 16 |
+|---|---|---|---|---|---|
+| dyadic chain | 0.88 | 1.10 | 1.08 | 1.14 | 1.25 |
+| random-prefix chain | 0.88 | 0.70 | 1.17 | 0.86 | 1.31 |
 
-That is close to the minimum n − 1 for a connected matroid and shows
-no growth, where pivot quicksort with reductions already pays 6 per
-label at n = 128 and grows. The sizes are tiny and the greedy
+That is close to the minimum n − 1 for a connected matroid, where
+pivot quicksort with reductions already pays 6 per label at n = 128
+and grows. The values creep upward (the n = 16 column is the
+largest in both rows), so I cannot say whether they level off. The sizes are tiny and the greedy
 rule needs every candidate basis, so this is no algorithm; it says
 that counting candidates is one rule that handles a low-entropy
 interleaved family without being told the family, which pivots and
