@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Reciprocal prices](RECIPROCAL_PRICES.md) group losers using two
+multiplicity vectors. Cheap prices on a hidden constant fraction
+suffice for exact optimisation if the condition persists on minors.
+
 [Hidden predecessor sets](PACKET_MENU.md) permit noisy unions of
 packets. Repeated latest exchange partners give a concrete sufficient
 condition even when the partner lies outside the local block.

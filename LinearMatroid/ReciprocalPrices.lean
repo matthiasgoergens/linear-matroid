@@ -94,4 +94,13 @@ theorem precedence (v : Valid E a b f g) (bound : ∀ y, b y < k)
     | succ k => exact (ne (by rw [walk, eq, fixed, stable fixed])).elim
   exact Nat.lt_of_lt_of_le (v.latest _ _ e eq) u
 
+/-- Each selected loser gained by a completion has a distinct charge
+to an omitted winner or an exceptional endpoint. Amortise the two
+budgets against the actual number of labels deleted. -/
+theorem peelBudget (n removed omitted exceptional gained child : Nat)
+    (size : removed ≤ n) (h₁ : 200 * omitted ≤ removed)
+    (h₂ : 200 * exceptional ≤ removed) (matching : gained ≤ omitted + exceptional)
+    (ih : 100 * child ≤ n - removed) :
+    100 * (child + gained) ≤ n := by omega
+
 end LinearMatroid.ReciprocalPrices
