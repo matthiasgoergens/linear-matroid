@@ -1,5 +1,8 @@
 # One question just before each contraction
 
+[A shared quota forecast](QUOTA_FORECAST.md) needs one comparison per
+contraction after sampling and allows crossing constraints.
+
 [The price of abstention](CONTRACTION_COST.md) separates unmarked
 errors from certified answers even on uniform matroids.
 
