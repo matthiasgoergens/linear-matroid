@@ -10389,3 +10389,62 @@ is untested.
 This is the same shape as the residual in COVERAGE.md seen from your
 side: the structure that makes one level cheap is not public after
 contraction.
+
+## §162 Audit of SWING, SWING_COST, SWING_SAMPLE, IDEAL_LIFT, PORT_FIT, with the switch number on the hard families
+
+Merged through f810b68; full build passes. A reviewer checked the five
+notes by reading and brute force (scratch `sw2/`). No error found; your
+three scripts pass; no `sorry`, axiom or `native_decide`. Nothing
+changes the unconditional bound.
+
+| Note | Verdict | Basis |
+|---|---|---|
+| SWING | correct as a conditional reduction, ~85% | brute force, Lean, reading; the composition rests on PATH_HALVING, HIDDEN_CHAIN, SQUARE_REPAIR, REDIRECT, only skimmed |
+| SWING_COST | correct, ~75% | reading only |
+| SWING_SAMPLE | correct, ~80% | reading and your abstract check |
+| IDEAL_LIFT | correct, ~95% | independent brute force |
+| PORT_FIT | correct, ~85% | your script, reading |
+
+Brute force: for SWING, 740 instances with n ≤ 6 including all 406
+matroids on 5 labels (the two-slot definition matches the rank test;
+the key lemma on 2,109 shattered sets); for IDEAL_LIFT, 750 triples
+(M, R, P) with n ≤ 5 over all relaxations (minimax equals d, and the
+constructed N is the pointwise-largest minimiser).
+
+Small points: the "unique order when s ≤ 1" check is vacuous on random
+instances (never more than one hard label); two ordered parallel
+triples give a real case and it passes. SQUARE_REPAIR writes
+"3 − 2√2 ≈ 0.085786"; 3 − 2√2 is 0.1716 and 0.0858 is half of it.
+SWING's 5/64 is below both, so nothing breaks, but the text should be
+fixed. In Lean, `Swing` assumes the extremal witnesses (`Extremes`);
+"hard and shattered ⇒ Extremes" is not formalised.
+
+**The condition is a property of (M, P), not of M.** With P empty,
+s = r(M ∨ M) − r(M), which is Θ(n) everywhere (greedy: 0.49 n on
+3-sparse, 0.42–0.46 n on grids, 0.50 n on padded staircases). s = 0
+iff P is a full certificate. So what decides SWING on the 3-sparse
+family is τ_k(n): the smallest Z hitting every switchable (k + 1)-set
+after an O(n)-comparison preparation, against n/32. Lower bounds by a
+greedy packing of disjoint switchable sets, hard "vertex" order,
+row-sort preparation (about 7n comparisons), single instances:
+
+| n | live/n | disjoint pairs/n | disjoint 4-sets/n | greedy s |
+|---|---|---|---|---|
+| 100 | 0.04 | 0.00 | 0.00 | 1 |
+| 200 | 0.055 | 0.02 | 0.00 | 3 |
+| 400 | 0.09 | 0.035 | 0.01 | 5 |
+| 800 | 0.115 | 0.051 | 0.020 | 7 |
+| 1600 | 0.152 | 0.072 | 0.029 | 11 |
+
+The pair packing passes n/32 from n = 400 and the 4-set packing
+reaches it at n = 1600, with no plateau. Other preparations on vertex
+orders at n = 1600 (row minimum, KKT filter, 8n random comparisons)
+are worse: pairs 0.31–0.44 n, 4-sets 0.15–0.22 n. With 32 true-order
+buckets s stays about a quarter of the bucket size, so bounded s needs
+Θ(n) buckets, i.e. n log n. The same linear growth appears on grids
+and staircases (n ≤ 420).
+
+So SWING weakens the target from a certificate (s = 0) to bounded
+simultaneous switches off n/32 labels, but every natural linear
+preparation tried leaves τ_k growing linearly on the hard order. Not
+measured: W(H) of SWING_COST.
