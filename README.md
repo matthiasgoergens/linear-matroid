@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Pay less when projections keep choosing the same winners](UNION_CHARGE.md).
+With total rank at most n, a sublinear union lets us recover the
+whole table with linear overhead and sublinear recursive input.
+
 [Pay for overlapping projections by total rank](ROW_SKETCH.md).
 Sample whole matroids to forecast counts and repair on symmetric copies.
 This lets many references share the cost of finding certified winners.
