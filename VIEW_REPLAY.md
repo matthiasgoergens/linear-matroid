@@ -1,5 +1,8 @@
 # Optimisation from the shared information of sparse samples
 
+[One hidden sample](THIN_VIEW.md) replaces mutual information between
+samples by a contraction bound and handles dependent streams.
+
 [Robust replay](ROBUST_REPLAY.md) was a necessary condition on
 hypothetical hard priors. Here is a direct algorithm for **any prior
 and any matroid**. We can leave most labels out of all samples at once.

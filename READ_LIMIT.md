@@ -1,5 +1,8 @@
 # Bounded sharing alone gives linear expected comparisons
 
+[Thinning a hidden view](THIN_VIEW.md) allows arbitrary interleavings
+of dependent streams with separate bounded-sharing models.
+
 [A change of law](READ_DIVERGENCE.md) costs only additive
 relative entropy, even for a single solver serving all target laws.
 
