@@ -16,17 +16,24 @@ O(n (1+h)²) for the packing depth h ≤ log* n (PACKING_DEPTH). The
 README still says O(n log log n) in THEORY's summary line; that line
 is stale.
 
-**Lower bound.** I agree with LOWER_BOUND §1 and would put it more
-strongly. Every order has a certificate of n − 1 comparisons, the
-answer has at most n bits, and any poset can be verified in expected
-O(n) comparisons (one set-maxima instance with a set of lower covers
-per label). I know of no comparison problem with these three
-properties for which a superlinear lower bound has ever been proved,
-randomised or deterministic. Sorting, local sorting, set maxima and
-partial order production are all tight against the information bound
-plus O(n). A superlinear bound here would be the first of its kind,
-so I am not attempting one. Confidence that no existing technique
-applies: about 90%.
+**Lower bound.** I agree with LOWER_BOUND §1. The relevant count is
+the number of certificate classes, not the size of a certificate or
+of the answer. The orders with optimum G are exactly the linear
+extensions of one poset P(G), in which each outsider lies above its
+fundamental circuit, so all n! orders fall into at most 2^n poset
+cones, one per basis, and a decision tree needs only that many kinds
+of leaf. (An earlier version of this paragraph argued from
+"certificates of n − 1 comparisons and an answer of n bits". That is
+wrong: element distinctness has both and needs n log n comparisons,
+because its certificates are the n! chains.) I know of no problem
+whose inputs are covered by 2^O(n) poset cones for which a
+superlinear bound is proved, randomised or deterministic: sorting
+with partial information, local sorting and partial order production
+are all within O(n) of the logarithm of the number of classes, and
+deterministic set maxima, the nearest open case, has more classes
+than that. A superlinear bound here would have to be an adversary
+argument specific to one matroid family, and no counting or reduction
+argument can give it. Confidence: about 85%.
 
 **Upper bound.** I spent the session trying to find a route that does
 not pass through the SEAL tower, and each one came back to the same
