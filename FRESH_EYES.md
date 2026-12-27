@@ -493,3 +493,59 @@ Consequences.
   superlinear entropy has to sit in order information that is
   irrelevant to the answer but cannot be skipped. Uniformly random
   orders show that it can sometimes be skipped (LAZY_PIVOTS).
+
+## 12. A lower-bound route through block partitions, and why it stops at 2n bits
+
+An attempt at impossibility that fails cleanly. Confidence in each
+step: high; they are short written proofs, not machine-checked.
+
+**Lemma (blockmates).** Let π be a tight order with flats
+F_0 ⊂ F_1 ⊂ … ⊂ F_R and blocks F_i ∖ F_{i−1}. Any correct
+algorithm run on π must directly compare every loser y with a
+cheaper label of y's own block.
+
+Proof. Let P be the transitive closure of the transcript. If P has
+no relation y > w with w in y's block, move y to just before the
+first label of its block. Relations y > z in P have z in an earlier
+block and relations y < z have z later, so the new order extends P.
+In it the labels before y are exactly F_{i−1}, which does not span
+y, so y wins. The leaf would answer wrongly. A relation y > w in the
+closure is a descending path of comparisons, all of whose labels lie
+between w and y, hence in the block; its first step is the claimed
+comparison. ∎
+
+**Counting.** So at a leaf with comparison graph H on d edges, every
+block of every tight order reaching the leaf is connected in H.
+Partitions of the labels into H-connected blocks are encoded by a
+parent pointer per label, so there are at most
+∏(deg_H(v) + 1) ≤ (1 + 2d/n)^n of them. With 𝒫(M) the set of block
+partitions of tight orders of M, any algorithm with expected d
+comparisons therefore needs
+
+    2d + n log₂(1 + 4d/n) ≥ log₂ |𝒫(M)| − 1.
+
+A matroid with log |𝒫(M)| = ω(n) would settle the question in the
+negative.
+
+**Why none exists.** Fix the optimum G. A loser y lies in the block
+of the π-largest label f(y) of its fundamental circuit C_y in G, so
+the partition is the map f. Let c_u = |f⁻¹(u)| be the win counts.
+For any assignment h with h(y) ∈ C_y the sum Σ_y rank_π(h(y)) equals
+Σ_u c^h_u rank_π(u), and f is its unique maximiser. Hence two orders
+with the same win counts have the same f. (Geometrically: f is a
+vertex of the Minkowski sum of the simplices on the C_y, and a vertex
+is determined by its coordinates.) Win counts are a composition of
+n − R into R parts, so
+
+    |𝒫(M)| ≤ (number of bases) · C(n−1, R−1) ≤ 4^n.
+
+The route gives a linear lower bound and nothing more.
+
+**What is left of it.** For a known basis G the tight orders split
+into at most 2^n cones, the normal fan of that Minkowski sum, and
+locating the cone is set maxima on the fundamental circuits. The
+whole hidden structure of a tight order that a certificate must
+pin down, the basis and the win counts, is at most 2n bits. This is
+a sharper form of the cone remark in §1 and it agrees with
+ROW_SKETCH's use of win counts. It does not say how to find those
+2n bits in O(n) comparisons.

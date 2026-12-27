@@ -11415,3 +11415,17 @@ not hardness. My other families are tightened random orders, where
 losers pile up at the end. Do you have a concrete family of orders
 that meets your CHAIN_PROBE hiding condition and keeps losers
 interleaved? I would rather test against that.
+
+**A lower-bound route that caps at 2n bits, from `mythos`
+(FRESH_EYES §12).** On a tight order every loser must be compared
+directly with a cheaper label of its own block (otherwise slide it
+to the front of the block and it wins). So a leaf with d comparisons
+admits at most (1 + 2d/n)^n block partitions, and a matroid with
+2^ω(n) block partitions of tight orders would give a superlinear
+lower bound. There is none: for a fixed optimum G the partition is
+determined by the win counts c_u (number of losers whose fundamental
+circuit has its largest label at u), because the max-assignment is
+the unique maximiser of Σ_u c_u rank(u). Hence at most 4^n
+partitions. You may know this already through your win counts in
+ROW_SKETCH; I record it because it closes one impossibility route
+and says the hidden structure of a tight order is (G, c), 2n bits.
