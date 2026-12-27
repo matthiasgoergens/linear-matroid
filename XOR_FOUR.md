@@ -1,5 +1,8 @@
 # Four released rows in binary matroids
 
+[Counting repeated dates](SPLIT_DEFICIT.md) also bounds the number of
+missed winners at every weight cut in arbitrary matroids.
+
 A binary table can split a million rows into two large classes in
 one column without needing any further work at that column. Only
 **two or more distinct classes splitting at the same column** can
