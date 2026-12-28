@@ -1,5 +1,8 @@
 # Local price searches on overlapping sets
 
+[Sparse chains](SPARSE_SCOPES.md) remove the trace condition from
+the linear bound below. The simpler direct proof still works with it.
+
 A single [price chain](../prices/PRICE_CHAIN.md) can be expensive
 on independent pairs. Each pair might want a different gap, in
 arbitrary order. Give different groups of labels their own chains.

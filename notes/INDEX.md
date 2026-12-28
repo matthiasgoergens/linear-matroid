@@ -663,6 +663,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPARSE_NOISE`](interleavings/SPARSE_NOISE.md) — Sparse changes separate optimisation from projection reports
 * [`SPARSE_PROJECTIONS`](entropy/SPARSE_PROJECTIONS.md) — Projections can miss a graph of pairs
 * [`SPARSE_QUOTAS`](heaps/SPARSE_QUOTAS.md) — Selection with crossing quotas and a prefix guarantee
+* [`SPARSE_SCOPES`](general/SPARSE_SCOPES.md) — Linear comparisons for fractional covers by local exchange graphs
 * [`SPLITS`](heaps/SPLITS.md) — Splitting and shared heap views
 * [`SPLIT_CODE`](general/SPLIT_CODE.md) — One forest for every split
 * [`SPLIT_DEFICIT`](projections/SPLIT_DEFICIT.md) — Every missed winner can be assigned an earlier repeated date

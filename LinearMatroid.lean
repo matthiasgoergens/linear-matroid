@@ -824,3 +824,4 @@ import LinearMatroid.PackedFuture
 import LinearMatroid.DiscountTrees
 import LinearMatroid.HiddenCuts
 import LinearMatroid.ScopePrices
+import LinearMatroid.SparseScopes

@@ -1,5 +1,8 @@
 # Pay for rival discovery again on a smaller set of priorities
 
+[Sparse price chains](../general/SPARSE_SCOPES.md) supply the repeated-key
+tester for fractional covers by bounded induced matching graphs.
+
 [Choosing rivals after sampling](../trees/TREE_REPLAY.md) gives a constant
 number of adaptive tester runs for certain random tree distributions.
 The matching can change with the sample. The general case remains open.

@@ -3288,3 +3288,11 @@ open LinearMatroid
 #print axioms LinearMatroid.ScopePrices.union
 #print axioms LinearMatroid.ScopePrices.subFirst
 #print axioms LinearMatroid.ScopePrices.rectangle
+#print axioms LinearMatroid.SparseScopes.triangular
+#print axioms LinearMatroid.SparseScopes.unique
+#print axioms LinearMatroid.SparseScopes.firstSlot
+#print axioms LinearMatroid.SparseScopes.boundary
+#print axioms LinearMatroid.SparseScopes.gap
+#print axioms LinearMatroid.SparseScopes.links
+#print axioms LinearMatroid.SparseScopes.route
+#print axioms LinearMatroid.SparseScopes.batch
