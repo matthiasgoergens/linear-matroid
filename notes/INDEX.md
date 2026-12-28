@@ -311,6 +311,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`INTERFACE_CORNERS`](structure/INTERFACE_CORNERS.md) — Certifying winners using a nearby matroid's exchange graph
 * [`INTERLEAVE`](exchanges/INTERLEAVE.md) — Inserting matched labels into the scan
 * [`INTERLEAVED_CUTS`](prices/INTERLEAVED_CUTS.md) — Separating all disjoint brackets at once
+* [`INTERLEAVED_GAME`](general/INTERLEAVED_GAME.md) — Free reports midway through a comparison search
 * [`INTERLEAVED_PACKETS`](packets/INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
 * [`INTERVAL_BARRIER`](interleavings/INTERVAL_BARRIER.md) — Exact interval projections can lose to one fallible prediction
 * [`INTERVAL_CLIENT`](prices/INTERVAL_CLIENT.md) — Revisiting a threshold costs no new setup

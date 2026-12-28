@@ -3643,3 +3643,4 @@ open LinearMatroid
 #print axioms LinearMatroid.ProbeTickets.forecast_loss
 #print axioms LinearMatroid.ProbeTickets.hint_budget
 #print axioms LinearMatroid.RectangleSpan.height
+#print axioms LinearMatroid.ProbeTickets.Interleaved.interleaved

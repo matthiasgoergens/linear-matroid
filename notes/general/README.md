@@ -13,6 +13,7 @@
 * [`FUTURE_TREES`](FUTURE_TREES.md) — Pay for hidden splits by counting public continuations
 * [`HIDDEN_CUTS`](HIDDEN_CUTS.md) — Test all binary cuts to find a hidden partition
 * [`HIDDEN_SCOPES`](HIDDEN_SCOPES.md) — Only the disagreements need a simple exchange graph
+* [`INTERLEAVED_GAME`](INTERLEAVED_GAME.md) — Free reports midway through a comparison search
 * [`KEY_FLOOD`](KEY_FLOOD.md) — Change the basis to save the message
 * [`KEY_SEAL`](KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate
 * [`LATE_FLOOD`](LATE_FLOOD.md) — When an early failure needs later answers

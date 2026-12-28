@@ -196,3 +196,5 @@ A supply of different answers alone gives no way of locating the
 comparisons on which they differ. This reduction changes the pairs
 one needs to handle and the information available before searching.
 It gives no improved general asymptotic bound yet.
+
+[Interleaving](INTERLEAVED_GAME.md) allows reports between ordinary queries and gives simultaneous guarantees for all surviving pairs under pointwise batch cost bounds.
