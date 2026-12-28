@@ -106,3 +106,35 @@ theorem invariant (graph : α → α → Prop) (E : List (α × α))
   split at h <;> split at h <;> grind
 
 end LinearMatroid.LoadReplay
+
+namespace LinearMatroid.LoadReplay
+variable {α : Type}
+
+/-- Re-pairing for a walk that ignores all blocks before i. Extend
+the seen set by that prefix before applying the global invariant. -/
+theorem invariantRemaining (graph : α → α → Prop) (E : List (α × α))
+    (ok : ∀ e ∈ E, graph e.1 e.2)
+    (date : α → Nat) (i : Nat)
+    (forward : ∀ a b, graph a b → date a ≤ date b)
+    (internal : ∀ e ∈ E, date e.1 = date e.2)
+    (seen : α → Prop)
+    (back : ∀ a b, graph a b → i ≤ date a → seen b → seen a)
+    (forth : ∀ e ∈ E, seen e.1 → seen e.2)
+    (x y : α) (poss : Flood.possible E graph x y)
+    (live : i ≤ date x) (sx : seen x) : seen y := by
+  have same := Flood.unionSafe E graph date forward internal x y poss
+  have ext := invariant graph E ok (fun a => date a < i ∨ seen a)
+    (by
+      intro a b edge h
+      have := forward a b edge
+      by_cases ha : date a < i
+      · exact Or.inl ha
+      exact Or.inr (back a b edge (by omega) (h.resolve_left (by omega))))
+    (by
+      intro e he h
+      have := internal e he
+      exact h.imp (by omega) (forth e he))
+    x y poss (Or.inr sx)
+  exact ext.resolve_left (by omega)
+
+end LinearMatroid.LoadReplay

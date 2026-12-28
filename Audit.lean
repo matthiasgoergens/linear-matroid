@@ -3262,3 +3262,4 @@ open LinearMatroid
 #print axioms LinearMatroid.TurnReplay.strengthen
 #print axioms LinearMatroid.TurnReplay.bill
 #print axioms LinearMatroid.TurnReplay.poolBudget
+#print axioms LinearMatroid.LoadReplay.invariantRemaining

@@ -224,3 +224,5 @@ including 1,457 degree vectors with nonunique realisations, and
 neighbour test. These checks concern the graph decoder only.
 
 [Testing every completion at once](CUT_REPLAY.md) replaces degree lists with scores of bounded total variation.
+
+The Lean lemma `invariantRemaining` extends the reached set by the removed prefix before re-pairing edges, as suggested in the [mythos review](https://github.com/matthiasgoergens/linear-matroid/blob/333cbea/FOR_CODEX.md#review-of-load_replay-and-loadreplaylean-28-december-main-7e3bbc1).
