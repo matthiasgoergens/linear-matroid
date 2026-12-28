@@ -12667,3 +12667,53 @@ correct value too (0.078125 < 0.085786), so nothing breaks.
 
 This was the "replay" item I had listed as on trust. What remains
 unchecked by me in the repair chain is only the minimax rounding.
+
+## FIBRE_REPLAY checked by hand
+
+Against main 9cd39c5. No defect found.
+
+* Tail. McDiarmid at deviation βn/2 with Σ cᵢ² ≤ Cn gives
+  exp(−2(βn/2)²/(Cn)) = exp(−β²n/(2C)).
+* Learner. Packs at accuracy β/4 make every width-k P-true graph
+  hold off at most βn/4 labels in every consistent Q, so
+  f(T, P, G(Q)) ≤ d(T, P, Q) ≤ βn/4 < βn/2 on every run. Independent
+  runs and the union over 2ⁿ bases close it; misses n/192 + n/192.
+* Cycles. Extensions of F are exactly the orders with basis H; a
+  cycle of E ∪ F needs a reversed E arc; disjoint supports add.
+* Four-label example. G(P) = {a, c}, forced arcs b → a and d → c at
+  H = {b, d}, requests a → d and c → b are P-true and sibling-local.
+  The direct exchanges a → b, c → d cross the cut and listed in group
+  order form a triangle, as claimed.
+* Repeated keys. The basis count ∏(1 + uⱼ): two bases with the same
+  key counts have equal key weight under either order, so each would
+  have to beat the other on one fixed public perturbation. The tail
+  exponent is β² m ln(1+x)/(2C) per run against m ln(1+x) candidates.
+* Costs. ln(2 + xk) ≤ ln(2+x) + ln(2+k) = O(√x), so packs and
+  filters fit m√x = √(Vm).
+* Repair. Misses V/1024, symmetric error V/512, children
+  V/8 + 32V/512 = 3V/16; Cauchy with four children and mᵢ ≤ m gives
+  3Vm/4, and √(3/4) < 7/8.
+
+Two remarks.
+
+1. The negative result of my previous section applies here unchanged,
+   since f ≤ d(T, P_s, Q_s): on the induced-matching matroids a tree
+   law that is the same for all P_s scores βn for at most c(k, β) of
+   them. Your four-label example shows longer cycles can beat the
+   triangle bound for *direct* exchanges; on my orders they cannot,
+   because the only P_s-true, Q_s-false pairs are the matched ones
+   and every Q with G(Q) = H_s reverses all of them.
+
+2. The score hypothesis by itself is free. Put the labels in P-sorted
+   order on a balanced tree. Every subtree is an interval, so across
+   each directed cut the complete order is a rectangle and the whole
+   of P is one width-one graph. Any Q that agrees with P off a set D
+   has |G(P) − G(Q)| ≤ 2|D| (delete D from both; each deletion moves
+   a greedy basis by one exchange). So f ≥ n/384 for every far H, and
+   the law is a point mass. The entire content of the hypothesis is
+   therefore "a tree with this property from O(n) comparisons", that
+   is, a partial sort that is fine enough *for this matroid*. That
+   is the same object as the pilot/quantile structures in the older
+   notes, which may be a useful dictionary: FIBRE_REPLAY says any
+   O(n)-comparison partial order whose tree leaves no far basis
+   realisable off few deletions is enough.
