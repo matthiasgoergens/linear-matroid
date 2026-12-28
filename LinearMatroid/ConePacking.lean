@@ -1,4 +1,4 @@
-import Std
+import LinearMatroid.FractionalClaims
 
 /-! Packing in the original order controls piercing in the enriched order. -/
 namespace LinearMatroid.ConePacking
@@ -106,4 +106,85 @@ theorem pierce (R P : V → V → Prop) (h : V → Nat) (q : V → V)
       have b : h z ≤ h w := (List.mem_cons.mp m).elim (fun t => by simp [t]) (le w)
       exact ⟨z,.head _,hit z (.head _) w m b y u v⟩
 
+end LinearMatroid.ConePacking
+
+namespace LinearMatroid.ConePacking
+open Classical ChainClaims
+noncomputable section
+variable {V : Type}
+
+/-- In a replicated family with bounded outgoing mass, some row
+also has incoming mass at most that bound. -/
+private theorem light (s : List V) (D : V → V → Prop) (k : Nat)
+    (ne : s ≠ []) (cap : ∀ a ∈ s, count s (D a) ≤ k) :
+    ∃ a ∈ s, count s (fun b => D b a) ≤ k := by
+  apply Classical.byContradiction
+  intro fail
+  have aux (l : List V) (sub : l ⊆ s) :
+      (l.map fun a => count s (D a)).sum + l.length ≤
+      (l.map fun a => count s (fun b => D b a)).sum := by
+    induction l with
+    | nil => simp
+    | cons a l ih =>
+      have m := sub (.head _)
+      have := ih (fun b h => sub (.tail _ h))
+      have := cap a m
+      have : ¬ count s (fun b => D b a) ≤ k := fun e => fail ⟨a,m,e⟩
+      simp only [List.map_cons,List.sum_cons,List.length_cons]
+      omega
+  have e := aux s (fun _ h => h)
+  rw [FractionalClaims.transpose s s D] at e
+  have : 0 < s.length := List.length_pos_iff.mpr ne
+  omega
+
+/-- Integer copies of a fractional packing. D a b means that a's
+representatives hit b. Every original intersection is charged to at
+least one direction. -/
+theorem unionPacking (s : List V) (D I : V → V → Prop) (k : Nat)
+    (self : ∀ a ∈ s, I a a)
+    (direct : ∀ a ∈ s, ∀ b ∈ s, I a b → D a b ∨ D b a)
+    (cap : ∀ a ∈ s, count s (D a) ≤ k) :
+    ∃ t : List V, t ⊆ s ∧ t.Pairwise (fun a b => ¬I a b) ∧
+      s.length ≤ 2*k*t.length := by
+  suffices ∀ n, s.length = n →
+      ∃ t : List V, t ⊆ s ∧ t.Pairwise (fun a b => ¬I a b) ∧
+        s.length ≤ 2*k*t.length from this _ rfl
+  intro n
+  induction n using Nat.strongRecOn generalizing s with
+  | ind n ih =>
+    intro eq
+    by_cases em : s = []
+    · exact ⟨[],by simp [em]⟩
+    obtain ⟨a,m,low⟩ := light s D k em cap
+    let rem := s.filter fun b => decide (¬ I a b)
+    have sub : rem ⊆ s := fun b u => (List.mem_filter.mp u).1
+    have split (l : List V) :
+        (l.filter fun b => decide (¬I a b)).length + count l (I a) = l.length := by
+      induction l with
+      | nil => simp [count]
+      | cons b l h =>
+        unfold count at *
+        by_cases e : I a b <;> simp [e] at * <;> omega
+    have mass : rem.length + count s (I a) = s.length := split s
+    have pos : 0 < count s (I a) := List.length_pos_iff.mpr
+      (fun h => by
+        have r : a ∈ s.filter (fun b => decide (I a b)) := List.mem_filter.mpr ⟨m,decide_eq_true (self a m)⟩
+        rw [h] at r; contradiction)
+    have small := Nat.le_trans (mono s (p := I a) (q := fun b => D a b ∨ D b a)
+      (direct a m)) (join s (D a) (fun b => D b a))
+    have pay := cap a m
+    have rest (b : V) (u : b ∈ rem) : count rem (D b) ≤ k := by
+      apply Nat.le_trans _ (cap b (sub u))
+      unfold count rem
+      exact (List.Sublist.filter _ List.filter_sublist).length_le
+    obtain ⟨t,r,d,c⟩ := ih rem.length (by omega) rem (fun b u => self b (sub u))
+      (fun b u z v => direct b (sub u) z (sub v)) rest rfl
+    refine ⟨a::t,?_,List.pairwise_cons.mpr ⟨?_,d⟩,?_⟩
+    · intro b u
+      exact (List.mem_cons.mp u).elim (fun e => e.symm ▸ m) (fun v => sub (r v))
+    · exact fun b u => of_decide_eq_true (List.mem_filter.mp (r u)).2
+    rw [List.length_cons,Nat.mul_succ]
+    omega
+
+end
 end LinearMatroid.ConePacking

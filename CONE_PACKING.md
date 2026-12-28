@@ -158,8 +158,13 @@ show why this step needs work.
 
 [Lean](LinearMatroid/ConePacking.lean) proves the representative
 lemma given the image and comparability conditions, and constructs
-the disjoint packing with its cover from a sorted row list. The cost,
-union argument and applications are written proofs. The
+the disjoint packing with its cover from a sorted row list.
+It also proves the weighted neighbourhood argument in integer form
+as `unionPacking`. Clear denominators, replicate rows by their integer
+weights and use k equal to d times the common denominator. Rational
+weights suffice since the finite packing LP has rational data.
+The preparation cost, LP duality step and applications are written
+proofs. The
 [random test](check_cone_packing.py) runs the path preparation on
 simulated ranks, checks candidate comparability and coverage using
 the learned order and allows arbitrary Y. It also tests extra B

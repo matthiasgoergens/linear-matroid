@@ -3057,3 +3057,4 @@ open LinearMatroid
 #print axioms LinearMatroid.OneBitRank.principalTest
 #print axioms LinearMatroid.ConePacking.nominee
 #print axioms LinearMatroid.ConePacking.pierce
+#print axioms LinearMatroid.ConePacking.unionPacking
