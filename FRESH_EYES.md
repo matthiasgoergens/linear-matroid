@@ -1341,3 +1341,19 @@ noise. Predictions with half the bits wrong (cheapest rank-many labels on
 the chains) are included and behave as the formulas say. I have not
 checked the recursion over many rounds, the padding construction of
 SHARED_PADDING.md, or the Lean files.
+
+
+**The padding construction.** [check_padding_independent.py](check_padding_independent.py)
+builds the free product of SHARED_PADDING.md from its rank rule for a
+random binary M and checks the stated properties on four instances
+(n, t) = (5, 2), (4, 3), (7, 1), (2, 6), with 3,000 samples per property:
+the rank function passes sampled submodularity and unit-increase tests;
+greedy in the stated order returns C, the optimum of M and the complement
+of that optimum in each dual copy; every prefix has 0 ≤ 2r(P) − |P| ≤ 5n
+(largest seen 21 of 25, 16 of 20, 30 of 35, 9 of 10); the connectivity
+bound min(4n, |X|, N − |X|) holds on about 9,000 sampled cuts per
+instance and is attained; the dual rank equals the rank of the mirrored
+set; every sampled half meeting the counting condition is a basis, and
+uniform random halves are bases in 3000, 2998, 3000 and 2899 of 3000
+draws. Nothing failed. Connectivity and the axioms are sampled, not
+exhausted, and the transfer of prediction rates is not tested.

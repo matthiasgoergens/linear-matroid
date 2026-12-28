@@ -11519,3 +11519,9 @@ mistakes, z ≤ h, and the three expectation formulas hold on 21 cases at
 n = 64 (600 rounds each), including dependent predictions and predictions
 with half the bits wrong. Not checked: multi-round recursion, the padding
 construction, Lean.
+
+
+**Padding construction checked too.** check_padding_independent.py builds
+the free product from your rank rule and confirms greedy answer, prefix
+excess, connectivity (sampled, bound attained), self-duality under the
+mirror map and the basis counting condition on four small instances.
