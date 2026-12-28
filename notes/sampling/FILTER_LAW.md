@@ -1,5 +1,8 @@
 # Karger filtering has an exact order-independent distribution
 
+[Mixed sampling](MIXED_FIBRES.md) replaces the Boolean interval below
+by independent sets of a bipartite graph.
+
 [Adaptive sample reports](FILTER_PADDING.md) can still hide an entire
 arbitrary minor even when every small augmentation is returned.
 

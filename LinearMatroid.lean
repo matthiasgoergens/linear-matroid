@@ -861,3 +861,4 @@ import LinearMatroid.LiveCycles
 import LinearMatroid.DefectRoutes
 import LinearMatroid.JointTilt
 import LinearMatroid.SignedSquare
+import LinearMatroid.SampleFibre

@@ -2,6 +2,7 @@
 from itertools import product
 from math import prod
 from check_batch_repair import scan, vamos
+from check_mixed_fibres import graph
 
 
 def check(rank, order, rows):
@@ -33,6 +34,7 @@ def check(rank, order, rows):
         return keep(lambda y: rank((rows-a) | y), order, outside, f)
 
     bias_x = bias_b = paid = live = errors = initial = 0
+    graphs = {}
     for coins in product(range(3), repeat=len(order)):
         mass = prod((6, 2, 1)[c] for c in coins)
         sample = {x for x,c in zip(order, coins) if c}
@@ -44,6 +46,19 @@ def check(rank, order, rows):
         v, y = row_filter(s,t,f), out_filter(s,f)
         g = solve(rows, tt, (rows-v) | w, v | (tt-w))
         j = solve(ss, outside, set(), y | (ss-u))
+        # Reuse the first answer on the thinned sample and filter there.
+        ff = f & (ss | tt)
+        assert ff == solve(ss, tt, set(), ss | tt)
+        vv, yy = row_filter(ss, tt, ff), out_filter(ss, ff)
+        assert vv <= v and yy <= y
+        assert g == solve(rows, tt, (rows-vv) | w, vv | (tt-w))
+        assert j == solve(ss, outside, set(), yy | (ss-u))
+        a = frozenset((rows-s) | f)
+        if a not in graphs:
+            graphs[a] = graph(rank, order, a)
+        adj = graphs[a]
+        lost = {i for i in adj if adj[i] & sample and not adj[i] & (ss | tt)}
+        assert lost == (v | y) - (vv | yy)
         b, x = row_filter(ss,outside,j), out_filter(rows,g)
         wrong = (rows-g) | (j & outside)
         rest = (b | x)-wrong

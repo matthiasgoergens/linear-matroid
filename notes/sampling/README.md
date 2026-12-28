@@ -17,6 +17,7 @@
 * [`MASK_BOUNDARY`](MASK_BOUNDARY.md) — When two samples disagree, certify more labels
 * [`MASK_REPLAY`](MASK_REPLAY.md) — Moving comparisons before a random restriction
 * [`MEDIAN_REPAIR`](MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats
+* [`MIXED_FIBRES`](MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?
 * [`NOISY_CORE`](NOISY_CORE.md) — A majority can afford mistakes
 * [`PAIR_KERNEL`](PAIR_KERNEL.md) — A symmetric rank table with an arbitrary residual matroid
 * [`PAIR_TRANSPORT`](PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?

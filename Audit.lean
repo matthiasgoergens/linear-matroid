@@ -3461,3 +3461,4 @@ open LinearMatroid
 #print axioms LinearMatroid.SignedSquare.trade
 #print axioms LinearMatroid.SignedSquare.mix
 #print axioms LinearMatroid.SignedSquare.margin
+#print axioms LinearMatroid.SampleFibre.fibre

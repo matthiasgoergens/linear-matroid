@@ -1,5 +1,8 @@
 # Keep the surprises and thin the rest
 
+[Filtering after thinning](../sampling/MIXED_FIBRES.md#filter-after-thinning)
+saves additional labels without changing either completed side answer.
+
 [A pilot sample](PILOT_SQUARE.md) raises the sufficient threshold to
 313/2000 by using the predictor again inside the repair.
 

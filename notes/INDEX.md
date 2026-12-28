@@ -382,6 +382,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MENU_FILTER`](prediction/MENU_FILTER.md) — Read a menu of bases through its first disagreements
 * [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
 * [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
+* [`MIXED_FIBRES`](sampling/MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?
 * [`MIXED_PEEL`](boundaries/MIXED_PEEL.md) — Choosing the cheaper certificate separately for every label
 * [`MIXED_TABLE`](projections/MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`MIXED_TESTS`](exchanges/MIXED_TESTS.md) — Change the common basis before testing
