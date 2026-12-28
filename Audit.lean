@@ -3538,3 +3538,9 @@ open LinearMatroid
 #print axioms LinearMatroid.CriticalCopies.monotone
 #print axioms LinearMatroid.CriticalCopies.shortage
 #print axioms LinearMatroid.CriticalCopies.tight
+#print axioms LinearMatroid.NomineeLayers.nominee
+#print axioms LinearMatroid.NomineeLayers.forced
+#print axioms LinearMatroid.NomineeLayers.exterior
+#print axioms LinearMatroid.NomineeLayers.tight
+#print axioms LinearMatroid.NomineeLayers.decode
+#print axioms LinearMatroid.NomineeLayers.spanCut

@@ -21,6 +21,7 @@
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`NOMINEE_GAPS`](NOMINEE_GAPS.md) — How much order is left between sampled winners?
+* [`NOMINEE_LAYERS`](NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
 * [`PAIR_ENERGY`](PAIR_ENERGY.md) — How much can two extra releases reveal?
 * [`PAIR_PROJECTION`](PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
 * [`PARALLEL_TREE`](PARALLEL_TREE.md) — A graphic model from an unordered basis

@@ -1,5 +1,9 @@
 # Eliminate hidden pairs by reserving half of each label
 
+[Distinct replacement nominees](NOMINEE_LAYERS.md) remove the
+adjacency assumption for exact batches and allow repeated elimination
+without growing the number of copies.
+
 The [hidden switches](../adaptive-tests/SHIFT_PAIRS.md) suggest a
 question. Suppose we know **which labels** are in adjacent pairs
 whose swaps change the optimum. Do we need the pairing to solve

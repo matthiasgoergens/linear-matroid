@@ -412,6 +412,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`NOISY_PROBES`](prediction/NOISY_PROBES.md) — Can a comparison recognise an exchange?
 * [`NOMINATION`](certificates/NOMINATION.md) — Repairing collisions in Borůvka nominations
 * [`NOMINEE_GAPS`](projections/NOMINEE_GAPS.md) — How much order is left between sampled winners?
+* [`NOMINEE_LAYERS`](projections/NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
 * [`OCCURRENCE_FILTER`](batches/OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
 * [`ONE_BIT_RANK`](boundaries/ONE_BIT_RANK.md) — How much helper rank does one bit cost?
 * [`ONE_CAP`](structure/ONE_CAP.md) — One extra quota can encode every matroid
