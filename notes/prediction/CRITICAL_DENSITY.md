@@ -1,5 +1,8 @@
 # A critical rank fraction for partial prediction
 
+[Improving paths](../rivals/IMPROVING_PATHS.md) force long increasing
+paths through changing reference bases on every critical sequence.
+
 [Replaying experiments](../sampling/MASK_REPLAY.md) removes the restriction on
 seeing the sample. At the sampling endpoint it yields fixed two-base
 instances resisting every linear-cost membership predictor with

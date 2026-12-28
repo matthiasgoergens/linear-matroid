@@ -3338,3 +3338,9 @@ open LinearMatroid
 #print axioms LinearMatroid.BasisPrice.lip
 #print axioms LinearMatroid.BasisPrice.envelope
 #print axioms LinearMatroid.BasisPrice.charge
+#print axioms LinearMatroid.ImprovingPaths.remaining
+#print axioms LinearMatroid.ImprovingPaths.classify
+#print axioms LinearMatroid.ImprovingPaths.lift
+#print axioms LinearMatroid.ImprovingPaths.margin
+#print axioms LinearMatroid.ImprovingPaths.combine
+#print axioms LinearMatroid.ImprovingPaths.path

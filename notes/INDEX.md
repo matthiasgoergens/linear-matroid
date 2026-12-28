@@ -278,6 +278,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`IDEAL_POLAR`](ideals/IDEAL_POLAR.md) — How much do two possible prefixes tell us?
 * [`IDEAL_SANDWICH`](ideals/IDEAL_SANDWICH.md) — Signed rank predictions on possible prefixes
 * [`IMPROVING_CUTS`](exchanges/IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
+* [`IMPROVING_PATHS`](rivals/IMPROVING_PATHS.md) — How many increasing paths do improving exchanges need?
 * [`INDUCED_GRAPH`](boundaries/INDUCED_GRAPH.md) — Any graph can occur among a specified set of possible exchange partners
 * [`INTERFACE_CORNERS`](structure/INTERFACE_CORNERS.md) — Certifying winners using a nearby matroid's exchange graph
 * [`INTERLEAVE`](exchanges/INTERLEAVE.md) — Inserting matched labels into the scan
