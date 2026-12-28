@@ -3505,3 +3505,6 @@ open LinearMatroid
 #print axioms LinearMatroid.OutsideAnswer.sameBit
 #print axioms LinearMatroid.OutsideAnswer.product
 #print axioms LinearMatroid.OutsideAnswer.shortlist
+#print axioms LinearMatroid.CrossTests.kill
+#print axioms LinearMatroid.CrossTests.transpose
+#print axioms LinearMatroid.CrossTests.elimination
