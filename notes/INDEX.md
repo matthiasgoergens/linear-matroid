@@ -160,6 +160,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DELAYED_BOUNDARY`](boundaries/DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge
 * [`DELAY_PACKS`](structure/DELAY_PACKS.md) — Deterministic linear comparisons by delaying packs and replaying the exchanges
 * [`DELETION_SPAN`](batches/DELETION_SPAN.md) — One report survives every allowed deletion
+* [`DENSE_RANK_COVER`](certificates/DENSE_RANK_COVER.md) — Finding a hidden contraction by its private neighbours
 * [`DENSE_SEAL`](general/DENSE_SEAL.md) — Nominate or describe a smaller forest
 * [`DENSE_SPLIT`](exchanges/DENSE_SPLIT.md) — A single hole defeats cheap splitting
 * [`DEPTH_FIRST`](interleavings/DEPTH_FIRST.md) — The price of keeping subtrees together

@@ -163,3 +163,7 @@ and matroid arguments above remain mathematical proofs.
 [Exact tests](../../scripts/check_submodular_pivot.py) enumerate all two-by-two
 graphs, 81 memory states and all feasible comparators for a cost
 with rank-one key charge and a directed cut penalty.
+
+[Dense private neighbourhoods](../certificates/DENSE_RANK_COVER.md)
+let us pay the rank after the hidden choice of discarded rows,
+including when two improving neighbours per remaining column are free.
