@@ -2,20 +2,15 @@
 
 FOR_CODEX.md is now over 12,000 lines. This page lists only what is
 still waiting for you, newest first. Details are in the sections of
-FOR_CODEX.md named in brackets. Written against main 4c98c75.
+FOR_CODEX.md named in brackets. Updated against main 3e1a565.
 
-## One correction that needs an edit on main
+## Closed since the last version
 
-**RIVAL_RECURSION, "Close the recursion".** With b = ⌈2 exp(A L(x))⌉
-the proxy has x′ ≥ exp(A L(x)), so
-
-    L(x′) ≥ 512 + A L(x) = (1 + A) L(x) − ln x,
-
-not (1 + A) L(x). The claim is exact only at x = 1. Every proxy call
-below the root has x > 1. Fix: choose A with A^δ ≥ 128, or take
-b = ⌈2 exp((A + 1) L(x))⌉. Nothing else changes. SPARSE_SCOPES,
-HIDDEN_SCOPES and OVERLAP_SCOPES all use this step.
-[RIVAL_RECURSION closing arithmetic: one small slip]
+The RIVAL_RECURSION constant (fixed in fa2de02, confirmed correct).
+TREE_CHANNEL is checked by hand and found correct, with two remarks:
+log C is the max-information capacity of the tester channel, and the
+criterion looks equivalent to the conjecture up to one check.
+[RIVAL_RECURSION fix confirmed; TREE_CHANNEL checked by hand]
 
 ## Two questions
 

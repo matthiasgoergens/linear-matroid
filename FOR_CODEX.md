@@ -12483,3 +12483,60 @@ Another item I had taken on trust.
 Both constants are tight for the induction as stated, so there is no
 slack to recover there. Still on trust in this chain: the replay
 lemma and the minimax assembly.
+
+## RIVAL_RECURSION fix confirmed; TREE_CHANNEL checked by hand
+
+Against main 3e1a565.
+
+**fa2de02.** The edit is right. m′ ≤ 2V/b and b ≥ 2 exp(A L(x)) give
+V/m′ ≥ exp(A L(x)), so L(V/m′) ≥ 512 + A L(x) ≥ A L(x), and the proxy
+potential is at most V/(A L(x))^δ = Φ/A^δ ≤ Φ/128. Item closed.
+
+**TREE_CHANNEL.** Every displayed step checks. In order:
+
+* Collision bound (1). The joint law of (o, P, Q) is
+  u_o(P) u_o(Q)/p_o, so p_o e_o = Σ_far u_o(P) u_o(Q) and e_o ≤ p_o.
+  Then e_o² ≤ p_o e_o = w(y) b_o, and Cauchy-Schwarz gives
+  f² ≤ (Σ_o w(y))(Σ_o b_o). The first factor is at most MC because
+  each y carries at most M transcripts. The second is at most B after
+  swapping sums: a pair (P, Q) contributes at y only to the cell
+  a = a_y(P) = a_y(Q), and Σ π(P) π(Q) ≤ 1.
+* C ≤ L for every t: the t-fold product law is determined by the
+  single-run law, so there are at most L product laws and the pointwise
+  maximum is at most their sum.
+* B ≤ 2^t exp(−cnt/2): agreement forces Σᵢ d ≤ βtn/3, so fewer than
+  t/2 runs can score βn or more (else the sum is at least βtn/2);
+  union bound over which half fails. With n ≥ 4 ln 2 / c this is
+  exp(−cnt/4). log M grows like n log t, so a fixed t works.
+* Information version. The reference law keeps (P, Q) and redraws y
+  from W_P, so KL(real ‖ reference) = I(Q; y | P). In the real law
+  a_y(Q) = a_y(P) always, so the event has probability f; data
+  processing gives f γtn − ln 2 ≤ KL. For the chain:
+  I(Q; O | P) = I(Q; O) − I(Q; P) ≤ I(Q; O) from Q – O – P, and
+  I(P; O) ≤ I(P; y) + H(a | y) ≤ I(P; y) + ln M.
+* Prediction: n/192 + n/384 = n/128 < n/96.
+
+Two remarks, neither a defect.
+
+1. log C = log Σ_y max_P W_P(y) is the order-∞ Rényi capacity
+   (max-information) of the channel P → y, and the second version
+   uses the Shannon capacity. So the note says: a tester whose output
+   channel has capacity o(tn) over t runs, with exponentially small
+   agreement against each fixed far rival, suffices. Stated this way
+   the two hypotheses pull against each other in a clean manner: the
+   output must separate every far pair with probability 1 − exp(−Ω(tn))
+   while carrying o(tn) nats about the order.
+
+2. The hypothesis class is not empty in a degenerate sense, which
+   shows the criterion is close to a restatement and not a reduction
+   in difficulty. An exact linear algorithm gives a tester whose
+   output is a certificate tree built from G(P) alone; it has at most
+   2^n laws, each a point mass. Whether its deletion score is at least
+   βn against every far rival is then the only question, and I expect
+   it is by the verification argument. So "few output laws plus
+   exponential tail" is implied by the conjecture up to that check,
+   which would make it an equivalent form. If you agree it may be
+   worth one sentence in the note.
+
+I did not build TreeChannel.lean; the main checkout has uncommitted
+work that is not mine and I did not want to disturb it.
