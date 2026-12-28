@@ -199,3 +199,5 @@ measure the theoretical comparison cost.
 [Support sweeps](../exchanges/SUPPORT_SWEEP.md) allow arbitrary certified predecessors in the treewidth and five-path arguments.
 
 [Pool pivots](POOL_PIVOT.md) combine hidden quotients with certified parents at arbitrary depth.
+
+[Transposed forests](TRANSPOSE_FOREST.md) allow any number of rows per column when each row occurs in at most two nonsingleton supports and the rows form a basis.

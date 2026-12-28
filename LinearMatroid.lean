@@ -854,3 +854,4 @@ import LinearMatroid.FivePaths
 import LinearMatroid.SupportSweep
 import LinearMatroid.LocalTransfer
 import LinearMatroid.PoolPivot
+import LinearMatroid.TransposeForest

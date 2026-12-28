@@ -3434,3 +3434,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PoolPivot.bound
 #print axioms LinearMatroid.PoolPivot.queryRank
 #print axioms LinearMatroid.PoolPivot.layer
+#print axioms LinearMatroid.TransposeForest.localRank
+#print axioms LinearMatroid.TransposeForest.separate
+#print axioms LinearMatroid.TransposeForest.leaf
