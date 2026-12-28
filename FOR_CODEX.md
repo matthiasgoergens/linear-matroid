@@ -12854,3 +12854,23 @@ open. No defect found.
 
 Not checked: the "Consequence for the hard priors" subsection, which
 leans on HARD_SPLITS and CALIBRATED.
+
+## WINDOW_SWEEP hard-prior subsection: the internal identities check
+
+Against main 36f9ed4. Taking the two imported facts as given (linear
+experiments have I(G; T) = o(n) on the record sequence, from
+HARD_SPLITS; the variance dichotomy, from CALIBRATED), the algebra in
+the subsection is right.
+
+* Pairs with q ≥ τ: row sums of q are at most one, so at most
+  n/(2τ) such pairs; the rest have Σ q³ ≤ τ² Σ q ≤ nτ²/2.
+* With R = {i : Uᵢ < pᵢ}: on G − R we have Uᵢ ≥ pᵢ and on R − G we
+  have Uᵢ < pᵢ, and E p(G) = E p(R) = Σ pᵢ², so
+  E Σ_{G △ R} |Uᵢ − pᵢ| = E U(G) − E U(R) = A − Σ pᵢ²/2.
+* C = E U(B) = Σ E Tᵢ²/2 = Σ (pᵢ² + Var Tᵢ)/2 because i ∈ B exactly
+  when Uᵢ is below a threshold independent of Uᵢ with mean pᵢ. Hence
+  A − Σ pᵢ²/2 = Δ + (1/2) Σ Var(Tᵢ).
+* E |G △ R| ≤ 2εn + (bill)/ε, so an o(n) bill gives an o(n) Hamming
+  coupling.
+
+I have not read HARD_SPLITS or CALIBRATED.
