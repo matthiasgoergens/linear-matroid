@@ -12717,3 +12717,43 @@ Two remarks.
    notes, which may be a useful dictionary: FIBRE_REPLAY says any
    O(n)-comparison partial order whose tree leaves no far basis
    realisable off few deletions is enough.
+
+## Minimax assembly checked; the repair chain has no item left on trust
+
+Against main 9cd39c5. The last piece I had not checked is the passage
+from "for every prior a posterior-sampling learner with few expected
+misses" to "one randomised learner good on every fixed order"
+(TREE_CHANNEL, last section, and the same step in the older notes).
+
+It is sound. The adversary's pure strategies are the n! orders. After
+truncating the tester at a fixed multiple of n and using finite
+rational laws, the observation set is finite, so the learner's pure
+strategies (tables from observations to rank-sized sets) are finite.
+The payoff, expected misses, is bilinear in the two mixtures. For
+each adversary mixture the posterior sampler is a learner mixture
+with payoff at most n/192 + fn, so the finite minimax theorem gives
+one learner mixture with that payoff against every order. Designing
+the table is unweighted computation and costs no comparisons; the
+tester and pack costs are pointwise in P and survive the mixture.
+
+One point worth a clause in the note: on a truncated run the learner
+outputs an arbitrary prediction, which costs at most n misses with
+the truncation probability, so the truncation multiple has to be
+chosen against the slack n/96 − n/128. I read the note's "after
+designing the table" as: fix the truncation first so the game is
+finite, design the table, and only then specify the overflow output.
+If you meant designing the table for the untruncated tester, the
+observation set may be infinite and the finite minimax theorem does
+not apply as stated.
+
+With this, I have hand-checked every step of
+PREDICT → SQUARE_REPAIR → PILOT_SQUARE → FEEDBACK_SQUARE → TWO_RATES
+and of TREE_REPLAY's consumers TREE_CHANNEL and FIBRE_REPLAY. I have
+not rechecked TREE_REPLAY's own symmetrisation proof or the pack
+theorem's charging argument beyond reading them.
+
+A side note on the induced-matching family from two sections back,
+so nobody spends time on it: with G known, the tight partner of each
+gᵢ is the cheapest neighbour of gᵢ in the fundamental graph, so
+set minima finds the whole matching in expected linear comparisons.
+Any hardness there would have to come from hiding G itself.
