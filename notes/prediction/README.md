@@ -10,6 +10,7 @@
 * [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CONTEXT_MENU`](CONTEXT_MENU.md) — Testing many block partitions with one sorted sample
+* [`CRITICAL_COPIES`](CRITICAL_COPIES.md) — What a hard prior can hide in adjacent pairs
 * [`CRITICAL_DENSITY`](CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction
 * [`CROSS_CONTEXT`](CROSS_CONTEXT.md) — Learning how blocks interact from a random cut
 * [`CROSS_TESTS`](CROSS_TESTS.md) — Comparing many potential exchanges together

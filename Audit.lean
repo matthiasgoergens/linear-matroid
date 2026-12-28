@@ -3531,3 +3531,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketRows.span
 #print axioms LinearMatroid.PacketJoint.bound
 #print axioms LinearMatroid.PacketEscape.charge
+#print axioms LinearMatroid.CriticalCopies.layers
+#print axioms LinearMatroid.CriticalCopies.liftScore
+#print axioms LinearMatroid.CriticalCopies.exterior
+#print axioms LinearMatroid.CriticalCopies.reserve
+#print axioms LinearMatroid.CriticalCopies.monotone
+#print axioms LinearMatroid.CriticalCopies.shortage
+#print axioms LinearMatroid.CriticalCopies.tight
