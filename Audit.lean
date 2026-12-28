@@ -3450,3 +3450,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DefectRoutes.removeOne
 #print axioms LinearMatroid.DefectRoutes.retain
 #print axioms LinearMatroid.DefectRoutes.interval
+#print axioms LinearMatroid.JointTilt.lowBudget
+#print axioms LinearMatroid.JointTilt.removal
+#print axioms LinearMatroid.JointTilt.surplus
+#print axioms LinearMatroid.JointTilt.recurse
