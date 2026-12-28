@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ACTIVE_SCALE`](ACTIVE_SCALE.md) — Only the unmarked vertices set the sampling scale
 * [`AFFINE_ROWS`](AFFINE_ROWS.md) — How much information does choosing the rows require?
 * [`BLOCKER_HALL`](BLOCKER_HALL.md) — Charge a mistaken nominee to a cheaper competitor
 * [`BLOCKER_MENU`](BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong

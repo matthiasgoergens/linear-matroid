@@ -4,6 +4,7 @@
 
 Search for a filename from an earlier revision or a source comment.
 
+* [`ACTIVE_SCALE`](certificates/ACTIVE_SCALE.md) — Only the unmarked vertices set the sampling scale
 * [`ACTIVE_SPAN`](batches/ACTIVE_SPAN.md) — A basis of all true comparisons
 * [`ADAPTIVE_BALLS`](adaptive-tests/ADAPTIVE_BALLS.md) — Learning where two possible answers can disagree
 * [`ADAPTIVE_CHARGES`](batches/ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons

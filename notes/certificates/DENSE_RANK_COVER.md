@@ -181,3 +181,7 @@ seeded binary and Vámos inputs. All 4,280 applicable contractions
 passed, including 3,403 with dependent surviving rows and 825 in
 which projecting decreased the rank of the marked columns. The
 checker supplies the marks and compares against unrestricted greedy.
+
+[Sampling at the active scale](ACTIVE_SCALE.md) replaces the
+proposal degree by the unknown improving degree of unmarked labels
+and permits peeling an arbitrary bounded-degeneracy fringe first.
