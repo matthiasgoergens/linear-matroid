@@ -397,6 +397,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MEDIAN_REPAIR`](sampling/MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats
 * [`MELD`](heaps/MELD.md) — Dual melds, Higgs lifts and the limits of truncation
 * [`MELD_SYNC`](heaps/MELD_SYNC.md) — Online Sync Heap with destructive meld
+* [`MENU_BARRIER`](cuts/MENU_BARRIER.md) — Why a menu prepared by global pivots can be expensive
 * [`MENU_BARRIER`](lower-bounds/MENU_BARRIER.md) — How much information must choose the projections?
 * [`MENU_FILTER`](prediction/MENU_FILTER.md) — Read a menu of bases through its first disagreements
 * [`MENU_SCREEN`](cuts/MENU_SCREEN.md) — Finding a cheap hierarchy among many unrelated blocks

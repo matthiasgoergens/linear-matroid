@@ -902,3 +902,4 @@ import LinearMatroid.InterleavedGame
 import LinearMatroid.CappedPivot
 import LinearMatroid.FlexibleBlock
 import LinearMatroid.MenuScreen
+import LinearMatroid.MenuBarrier

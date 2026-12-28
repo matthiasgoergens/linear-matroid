@@ -178,3 +178,6 @@ Pr[z ≤ t] ≤ 2^(−h) for k ≥ M(h+t). The calculations use separate
 insider and outsider masks, which have exactly the per-request law
 of one common sample. Joint batch complexity, selection and the
 asymptotic bounds are written arguments.
+
+[The pivot barrier](MENU_BARRIER.md) shows why even a menu of varying
+references prepared with global quantiles need not have a cheap tree.
