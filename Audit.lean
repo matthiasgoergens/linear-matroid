@@ -3588,3 +3588,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ProbePacking.rejected
 #print axioms LinearMatroid.ProbePacking.decode
 #print axioms LinearMatroid.ProbePacking.survives
+#print axioms LinearMatroid.FractionalProbes.splitSlot
+#print axioms LinearMatroid.FractionalProbes.countHits
+#print axioms LinearMatroid.FractionalProbes.dual
+#print axioms LinearMatroid.FractionalProbes.joint
+#print axioms LinearMatroid.FractionalProbes.width

@@ -1,5 +1,8 @@
 # A sorted sample forces disagreements outside it
 
+[Fractional probes](FRACTIONAL_PROBES.md) allow ordinary exchange
+errors of order n/log(2n) without expanding the list.
+
 [Moving centres](MOVING_MENU.md) permit candidate corrections during
 the comparison process, with a budget on improving paths.
 

@@ -1,5 +1,8 @@
 # Let candidates correct themselves during the comparisons
 
+[Fractional probes](FRACTIONAL_PROBES.md) remove the path hypothesis
+and retain every centre within the ordinary error radius.
+
 [Fixed probe batches](PROBE_PACKING.md) charge actual errors for two
 candidates. The bound weakens for small samples.
 
@@ -39,7 +42,7 @@ Such menus prepared on every input would suffice for
 Ordinary expansion to all bases within d costs an extra term of order
 d log(en/d) in the logarithmic list size. Here we avoid this term
 under a stronger hypothesis on the *directions* of possible corrections.
-The unrestricted radius question remains open.
+The fractional method linked above settles the unrestricted radius question.
 
 ## Choose the sample before seeing the order
 

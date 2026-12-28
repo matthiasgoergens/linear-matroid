@@ -1,5 +1,8 @@
 # One sorted sample and adaptive outsider tests
 
+[Fractional probes](FRACTIONAL_PROBES.md) improve the approximate-list
+condition below to ln L + k = O(n/log(2n)), deterministically.
+
 [Sorted sample conflicts](CHAIN_CONFLICTS.md) give deterministic constant-fraction
 prediction for log L = O(n/log n) with adaptive probes after sorting.
 

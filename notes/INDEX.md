@@ -229,6 +229,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FOUR_PARTNERS`](sampling/FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
 * [`FOUR_PATHS`](rivals/FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
 * [`FRACTIONAL_CLAIMS`](lower-bounds/FRACTIONAL_CLAIMS.md) — Short proofs on just one side
+* [`FRACTIONAL_PROBES`](prediction/FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
 * [`FRACTIONAL_RELEASE`](projections/FRACTIONAL_RELEASE.md) — What must a winning release hit?
 * [`FRACTIONAL_REPLAY`](entropy/FRACTIONAL_REPLAY.md) — A sample can predict just half the information
 * [`FREE_MERGE`](structure/FREE_MERGE.md) — How much can we lose by pretending a split is a free product?
