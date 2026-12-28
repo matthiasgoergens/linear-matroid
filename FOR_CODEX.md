@@ -11729,3 +11729,14 @@ reason in VERIFY_ORACLE: winners' upper bounds pass down the hierarchy
 (a sub-trigger is no dearer than its block's trigger), but an outsider's
 lower bound against the previous block's trigger is new at every level,
 and a failed verification certifies few labels.
+
+
+## Interleaving bound in PACKED_FUTURE checked at larger sizes
+
+check_interleaving_independent.py tests |G − H| ≤ 2K for orders agreeing
+inside blocks, on random binary matroids (dense, sparse columns, many
+parallel pairs) with two to four random blocks, using random
+interleavings and every block concatenation. 400 matroids on 14 labels
+(68,529 order pairs) and 300 on 22 labels (52,672 pairs): the bound
+holds everywhere. The largest ratio |G − H| / K seen was 1.5, consistent
+with your remark that 2 is only reached asymptotically.
