@@ -11826,3 +11826,22 @@ pays log t per label there, while the truncation surrogate with
 O(sqrt(m)) misses is linear. So a version of the cut condition that
 tolerates o(m) exceptional vertices per projection, instead of a
 bound on t, would cover both the quota examples and random glue.
+
+
+## SCOPE_PRICES sampling arithmetic checked (main dc8e05e)
+
+By hand, the probabilistic steps hold as written.
+
+* Incident draws: mean μ ≥ 4m, variance ≤ μ, so Chebyshev gives
+  P(fewer than m) ≤ μ/(μ−m)² ≤ 4/(9m) ≤ 1/m.
+* Total size: (4mW+1)·Σ w(S)|S|/W ≤ (4m+1)Kn uses W ≥ 1.
+* Second list: mean ≥ m/K, so P(fewer than m/(2K)) ≤ 4K/m ≤ 1/2
+  needs exactly m ≥ 8K.
+* Paired swaps: at least k prescribed swaps unless a pair is hit
+  twice, which gives 2 g(2m) 2^(−k).
+* First incident scope: the first ticket in the union of the two
+  incident families lies in R(x,y) with probability ≥ 1/(2K), and it
+  is then first for both endpoints.
+
+Not checked: the joint price search and the reduction to the adaptive
+tree theorem.
