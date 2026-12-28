@@ -786,3 +786,4 @@ import LinearMatroid.CellGate
 import LinearMatroid.MarkLevels
 import LinearMatroid.HiddenPeel
 import LinearMatroid.CommonErasure
+import LinearMatroid.TraceErasure

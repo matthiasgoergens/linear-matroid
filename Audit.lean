@@ -3090,3 +3090,8 @@ open LinearMatroid
 #print axioms LinearMatroid.CommonErasure.potential
 #print axioms LinearMatroid.CommonErasure.gain
 #print axioms LinearMatroid.CommonErasure.bounds
+#print axioms LinearMatroid.TraceErasure.promote
+#print axioms LinearMatroid.TraceErasure.activate
+#print axioms LinearMatroid.TraceErasure.hitCost
+#print axioms LinearMatroid.TraceErasure.residual
+#print axioms LinearMatroid.TraceErasure.transversal

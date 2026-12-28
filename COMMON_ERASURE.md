@@ -1,5 +1,9 @@
 # A hidden deletion shared by many short proofs
 
+[Charging failed tests](TRACE_ERASURE.md) allows adaptive rows
+under a hidden common deletion and measures overlap on the visits
+actually made.
+
 [Hidden peeling](HIDDEN_PEEL.md) gives each target a bounded number
 of private exceptions. Here **one unknown set of exceptions may be
 linear in size**. It may consist entirely of winners. We need a

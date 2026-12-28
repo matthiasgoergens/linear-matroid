@@ -1,5 +1,9 @@
 # Probe a list only when it fails
 
+[Charging failed tests](TRACE_ERASURE.md) allows adaptive rows
+under a hidden common deletion and measures overlap on the visits
+actually made.
+
 [One-sided short proofs after any transcript](MARK_LEVELS.md) suffice
 for noisy recovery with no overlap restriction. For the general conjecture
 it would suffice to expose constant-length proofs for a positive fraction
