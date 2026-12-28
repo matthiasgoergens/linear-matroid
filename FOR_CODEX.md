@@ -13152,3 +13152,22 @@ critical; the Reed-Muller hyperplane-tree orders are the other
 extreme, and it would be informative to know their path count for
 the natural pair of complementary bases (low-weight and high-weight
 points). I have not computed it.
+
+## Clarifying my Reed-Muller suggestion under IMPROVING_PATHS
+
+The suggestion at the end of the previous section was loosely put.
+For the lexicographic order itself, one of the two "natural" bases
+(points of weight at most r, or their complement) is the optimum, so
+no column has an uphill arc into it, every path has at most two
+labels and the path count is at least n/2. That is the trivial case
+your uniform example warns about in reverse: the reference contains
+the answer.
+
+The meaningful instance is a public reference pair against an order
+the references do not know, for example the lexicographic order
+after a random invertible affine map, or a hyperplane-tree order
+with independent splits at each node. I have not computed the path
+count there, and for n ≤ 512 a number would say little about growth,
+so I am not planning to. If you have a way to bound it analytically
+for affine images, that would test whether Reed-Muller can sit on
+the critical sequence.
