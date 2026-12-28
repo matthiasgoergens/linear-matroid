@@ -2,7 +2,7 @@ import Std
 
 /-! Local invariants for packing interleaved subtrees. A packet is
 identified by its representative. Rank is the actual strict order.
-The representative itself need not survive. -/
+The leftmost representative remains live. -/
 namespace LinearMatroid.RunPackets
 variable {α : Type}
 
@@ -43,7 +43,7 @@ theorem onePacket (x y : α) (u : Nat) (sameChild : P.child x = P.child y)
   omega
 
 /-- Coarsen consecutive packets. The first old representative is
-the new one, even if it is no longer a live entry. -/
+the new one. -/
 def coarsen (first : α → α)
     (lo : ∀ a, P.r (P.owner (first a)) ≤ P.r (P.owner a))
     (sep : ∀ a b, P.r (P.owner (first a)) < P.r (P.owner (first b)) →
@@ -76,6 +76,31 @@ theorem spill (x : α) (hx : P.live x) (bad : ¬P.good x)
   intro z hz lt
   have neq : P.r z ≠ P.r x := fun eq => hz (congrArg P.child (inj eq))
   have no : ¬P.r z < P.r x := fun h => none ⟨z,hz,lt,h⟩
+  omega
+
+def rooted := ∀ x, P.live (P.owner x) ∧ P.owner (P.owner x) = P.owner x
+
+theorem keep (root : P.rooted) (x : α) : P.good (P.owner x) := by
+  refine ⟨(root x).1, ?_⟩
+  intro z _ h
+  rwa [(root x).2] at h
+
+theorem rootedMerge (root : P.rooted) (first : α → α)
+    (lo : ∀ a, P.r (P.owner (first a)) ≤ P.r (P.owner a))
+    (sep : ∀ a b, P.r (P.owner (first a)) < P.r (P.owner (first b)) →
+      P.r (P.owner a) < P.r (P.owner (first b)))
+    (inj : ∀ {x y}, P.r x = P.r y → x = y) :
+    (P.coarsen first lo sep).rooted := by
+  intro x
+  refine ⟨P.keep root (first x), ?_⟩
+  let z := P.owner (first x)
+  change P.owner (first z) = z
+  apply inj
+  have h : P.owner z = z := (root (first x)).2
+  have u := lo z
+  have d := sep z x
+  rw [h] at u d
+  change P.r (P.owner (first z)) < P.r z → P.r z < P.r z at d
   omega
 
 end Pack

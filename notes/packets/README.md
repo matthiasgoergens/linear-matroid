@@ -16,6 +16,7 @@
 * [`PACKET_SPLICE`](PACKET_SPLICE.md) — Witnessing several packet errors in the same order
 * [`PACKET_THRESHOLD`](PACKET_THRESHOLD.md) — Test all extreme rules without sorting the anchors
 * [`PACKET_TREE`](PACKET_TREE.md) — A limit of arbitrary hidden hierarchies
+* [`RUN_PACKETS`](RUN_PACKETS.md) — Linear comparisons when siblings can interleave
 * [`SHUFFLE_COUNTS`](SHUFFLE_COUNTS.md) — Optimise across arbitrary sibling shuffles without learning them
 * [`SIGNATURE_PACKETS`](SIGNATURE_PACKETS.md) — Many rank functions in nearly linear comparisons
 * [`TRIM_PACKET`](TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels

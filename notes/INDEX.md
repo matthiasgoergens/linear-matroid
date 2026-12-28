@@ -624,6 +624,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ROW_STARS`](projections/ROW_STARS.md) — Sampling one endpoint of a two-row witness
 * [`ROW_WINDOW`](exchanges/ROW_WINDOW.md) — Testing entire rows in disjoint windows
 * [`RUN_ADVICE`](boundaries/RUN_ADVICE.md) — Learning just enough order to break up large exchanges
+* [`RUN_PACKETS`](packets/RUN_PACKETS.md) — Linear comparisons when siblings can interleave
 * [`RUN_REPAIR`](repair/RUN_REPAIR.md) — Changing the relaxation during median repair
 * [`SAFE_RELEASE`](projections/SAFE_RELEASE.md) — Deleting labels without changing the remaining prefix spans
 * [`SAMPLED_PARTNERS`](sampling/SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases

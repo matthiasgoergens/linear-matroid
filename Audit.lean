@@ -3515,3 +3515,5 @@ open LinearMatroid
 #print axioms LinearMatroid.RunPackets.Pack.ordered
 #print axioms LinearMatroid.RunPackets.Pack.spill
 #print axioms LinearMatroid.RunPackets.total
+#print axioms LinearMatroid.RunPackets.Pack.keep
+#print axioms LinearMatroid.RunPackets.Pack.rootedMerge
