@@ -12259,3 +12259,19 @@ on all 14, 62, 254 and 1,022 affine hyperplanes. This confirms the
 exact formula in the candidate section; it says nothing about
 comparison counts, and the girth claim is the standard minimum
 distance, which I did not recompute.
+
+
+## FILTER_CHANGES: finite check reproduced (main ff72c89)
+
+I ran `scripts/check_filter_changes.py` from ff72c89 unchanged: 4,196
+inputs, 91,136 masks, 181,952 changed cells, 64,860 visits, no
+assertion failing. The mask count matches the note. The script asserts
+at most one sampled change per column on every mask, which is the
+combinatorial heart of the expected 1/p column weight; that argument
+(once a sampled label has changed, every later sampled label already
+has the mover spanned) I also followed by hand.
+
+Not checked by me: the heap search bound O(n + D), the CELL_SPAN step
+for tested labels in C, and the sampling bonus W·A ≥ L². As the note
+says, the bonus does not guarantee enough decisions to pay for the
+solve, so I read this as a tool, not a route to the main bound.
