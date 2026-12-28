@@ -60,6 +60,7 @@
 * [`SWAP_LINK`](SWAP_LINK.md) — The possible partners of a label form a connected graph
 * [`SWAP_SHORE`](SWAP_SHORE.md) — Sorting a separator splits the optimisation problem
 * [`THIRD_MODE`](THIRD_MODE.md) — Three orders suffice for interval matching
+* [`THIRD_SPLIT`](THIRD_SPLIT.md) — Matching with two copies of the precedence constraints
 * [`TIMED_PATHS`](TIMED_PATHS.md) — Reserve one vertex of each path
 * [`TRIANGULAR_TEST`](TRIANGULAR_TEST.md) — Compare both minors at the same basis
 * [`TWO_HOP`](TWO_HOP.md) — Where new exchanges can appear

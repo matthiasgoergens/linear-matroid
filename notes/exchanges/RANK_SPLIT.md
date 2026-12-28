@@ -1,5 +1,9 @@
 # Splitting a strong component at a rank cost
 
+[Two copies of the precedence constraints](THIRD_SPLIT.md) give
+loss at most floor(9k/2) under interval separation and allow
+separate placements in the leaves of a rank split.
+
 [Matching outside a smaller problem](EXTERIOR.md) bounds the
 remaining disagreement by placing matched labels on either side
 of a scan. It removes the dense attachments at zero rank cost.

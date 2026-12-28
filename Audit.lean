@@ -3741,3 +3741,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ThirdMode.tickets
 #print axioms LinearMatroid.ThirdMode.total
 #print axioms LinearMatroid.ThirdMode.deficiency
+#print axioms LinearMatroid.ThirdMode.leaf
+#print axioms LinearMatroid.ThirdMode.tree
+#print axioms LinearMatroid.ThirdMode.omitted

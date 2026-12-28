@@ -1,5 +1,9 @@
 # Three orders suffice for interval matching
 
+[Two copies of the precedence constraints](THIRD_SPLIT.md) give
+loss at most floor(9k/2) under interval separation and allow
+separate placements in the leaves of a rank split.
+
 [Switching rows](HYBRID_CELLS.md) lost a factor depending on how many
 rows meet each column. A third choice per row removes that factor.
 The extra order is designed for a Hall obstruction and can be different

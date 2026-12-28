@@ -242,5 +242,26 @@ theorem deficiency (bs : List β) (xs : List α) (row : α → β)
   have := Nat.le_of_mul_le_mul_left c (Nat.pow_pos (by decide : 0 < 3))
   omega
 
+/-- At a rank-split leaf a,b bound the two directional errors.
+Apply the score inequality in both orientations to the same rectangle. -/
+theorem leaf (x y a b targets : Nat)
+    (first : x+y+targets ≤ 3*y+6*a+2*b)
+    (second : x+y+targets ≤ 3*x+6*b+2*a) :
+    2*targets ≤ x+y+8*(a+b) := by omega
+
+/-- Summed leaf bounds and the rank-split telescoping inequality. -/
+theorem tree (d k price defect matched : Nat)
+    (split : defect ≤ k+2*price)
+    (leaves : 2*d ≤ k+2*matched+8*defect) :
+    d ≤ matched + (9*k)/2 + 8*price := by omega
+
+/-- Instead of integrating the extra missing native labels one can
+omit them from the ticket list outright. -/
+theorem omitted (x y a b targets omittedCount keptTargets : Nat)
+    (small : omittedCount ≤ b) (size : omittedCount ≤ x+y)
+    (kept : targets ≤ keptTargets + omittedCount)
+    (count : x+y-omittedCount + keptTargets ≤ 3*(y+2*a)) :
+    x+y+targets ≤ 3*y+6*a+2*b := by omega
+
 end
 end LinearMatroid.ThirdMode
