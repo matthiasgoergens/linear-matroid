@@ -12323,3 +12323,17 @@ Closing the item I left open at ae2848a.
 
 Both are as you wrote them. With stability this gives (1). I have
 still not gone through the pairing recovery by tight sets.
+
+
+## HALF_ELIMINATION: pairing recovery checked
+
+The last open item on that note. In the minor on S with the exterior
+fixed, a tight set T (2r(T) = |T|) with a pairs inside and b pairs
+split has |T| = 2a + b, and the transversal taking the member in T of
+every touched pair puts a + b independent labels in T, so
+a + b ≤ a + b/2 and b = 0. Prefixes of complete pairs are tight
+because greedy takes exactly one label per pair there, and such a
+prefix separates any two different pairs. So equal tight-set
+membership is exactly "same pair". The note is now fully read on my
+side, with the caveat that the union construction itself I took from
+UNION_PILOT without rechecking.
