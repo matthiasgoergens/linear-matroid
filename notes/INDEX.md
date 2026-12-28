@@ -670,6 +670,8 @@ Search for a filename from an earlier revision or a source comment.
 * [`SLOT_PRIORITY`](ideals/SLOT_PRIORITY.md) — What if we skip sorting the anchors?
 * [`SLOT_TRANSFER`](ideals/SLOT_TRANSFER.md) — One comparison per outsider transfers every prefix bound
 * [`SLOT_TRANSPOSE`](heaps/SLOT_TRANSPOSE.md) — When eligible jobs form a laminar family
+* [`SMOOTH_COLOURS`](projections/SMOOTH_COLOURS.md) — All fixed-size releases for arbitrarily small recursive volume
+* [`SMOOTH_RELEASE`](projections/SMOOTH_RELEASE.md) — A small training set and exact singleton predictions
 * [`SOFT_TWO`](heaps/SOFT_TWO.md) — One-ended soft heaps for a shy double-ended meldable heap
 * [`SPAN_BARRIER`](lower-bounds/SPAN_BARRIER.md) — How much rank must a single comparison span have?
 * [`SPAN_BATCH`](batches/SPAN_BATCH.md) — Spanning the heavier neighbours at logarithmic cost

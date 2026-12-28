@@ -847,3 +847,4 @@ import LinearMatroid.NomineeGaps
 import LinearMatroid.UnorderedAnchors
 import LinearMatroid.AnchorBridge
 import LinearMatroid.ColourTower
+import LinearMatroid.SmoothRelease

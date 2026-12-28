@@ -1,5 +1,7 @@
 # Faster progress for every fixed release size
 
+[Randomising the starting density](SMOOTH_COLOURS.md) now gives arbitrarily small recursive volume for every fixed witness size.
+
 We can bypass the [four-set probes](ANCHOR_BRIDGE.md). Ask about
 every pair of **colours** simultaneously, using the same weight
 labels throughout. If an earlier sample already found many winners,

@@ -13,8 +13,10 @@ This is a research record, not a claim to have settled the literature.
 * [Counting future splits](notes/general/FUTURE_TREES.md) gives exact optimisation in expected
   O(n H log₂(2H)) comparisons on every matroid, H = 1 + log* n.
   [Prediction and repair](notes/repair/PREDICT.md) explains how a sufficiently good guess would imply linear comparisons.
-* [Short witnesses](notes/projections/COLOUR_TOWER.md) give expected O(n √H log₂(2H))
-  comparisons when four-row releases cover a fixed fraction on each remaining minor.
+* [Short witnesses](notes/projections/SMOOTH_COLOURS.md) give expected O(n log₂(2H))
+  comparisons when releases of any fixed size cover a fixed fraction on each
+  remaining minor. A universal coverage guarantee on two-base inputs would
+  imply linear comparisons by a separate recursive argument.
 * [The exact sampling law](notes/sampling/FILTER_LAW.md) counts Karger rejections by sample rank and size.
   [Two-outsider tests](notes/projections/CLASS_VARIATION.md) handle hidden layouts with one independent crossing.
 

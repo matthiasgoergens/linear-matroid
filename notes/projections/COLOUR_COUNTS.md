@@ -1,5 +1,7 @@
 # Pay for three-row certificates by estimating win counts
 
+[Randomising the starting density](SMOOTH_COLOURS.md) now gives arbitrarily small recursive volume for every fixed witness size.
+
 [Overlapping groups](GROUP_COLOURS.md) cover four-row witnesses containing any suggested pair, and give a second-moment bound for winners with many alternative pairs.
 
 Fix any basis B of rank q on n labels, with a strict cheap-first order.

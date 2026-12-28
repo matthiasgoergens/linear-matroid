@@ -3386,3 +3386,11 @@ open LinearMatroid
 #print axioms LinearMatroid.ColourTower.intersect
 #print axioms LinearMatroid.ColourTower.scale
 #print axioms LinearMatroid.ColourTower.price
+#print axioms LinearMatroid.SmoothRelease.split
+#print axioms LinearMatroid.SmoothRelease.oneGrid
+#print axioms LinearMatroid.SmoothRelease.gap
+#print axioms LinearMatroid.SmoothRelease.guard
+#print axioms LinearMatroid.SmoothRelease.oneColour
+#print axioms LinearMatroid.SmoothRelease.bill
+#print axioms LinearMatroid.SmoothRelease.smallPool
+#print axioms LinearMatroid.SmoothRelease.coverage
