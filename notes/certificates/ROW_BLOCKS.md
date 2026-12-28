@@ -167,3 +167,5 @@ kind. The unresolved step is finding enough cheap groups.
 restoration given spanning supports, local tests and the rank count,
 plus the child-size and exception arithmetic. The probabilistic,
 encoding and asymptotic arguments here are written proofs.
+
+[Paying for individual paths](../prices/PATH_TOLL.md) applies this test to interval components and permits early stops on expensive paths.

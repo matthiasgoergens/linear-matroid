@@ -420,6 +420,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PARTNER_PAIRS`](rivals/PARTNER_PAIRS.md) — When synthetic partners predict the real answer
 * [`PATCH_COVER`](cuts/PATCH_COVER.md) — Exact optimisation from overlapping local rank bounds
 * [`PATH_HALVING`](lower-bounds/PATH_HALVING.md) — Short certificates after any linear comparison transcript
+* [`PATH_TOLL`](prices/PATH_TOLL.md) — Which labels can afford their own path through interval minors?
 * [`PATH_WITNESS`](projections/PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
 * [`PILOT_ORDERS`](entropy/PILOT_ORDERS.md) — Only the order seen by the pilots matters
 * [`PILOT_SQUARE`](repair/PILOT_SQUARE.md) — Predict on one minor to choose another

@@ -3217,3 +3217,7 @@ open LinearMatroid
 #print axioms LinearMatroid.RowBlocks.recover
 #print axioms LinearMatroid.RowBlocks.progress
 #print axioms LinearMatroid.RowBlocks.score
+#print axioms LinearMatroid.PathToll.preserve
+#print axioms LinearMatroid.PathToll.bound
+#print axioms LinearMatroid.PathToll.keeps
+#print axioms LinearMatroid.PathToll.reserve
