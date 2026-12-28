@@ -11845,3 +11845,27 @@ By hand, the probabilistic steps hold as written.
 
 Not checked: the joint price search and the reduction to the adaptive
 tree theorem.
+
+
+## Literature pointer: partial order production (not in your notes)
+
+Cardinal, Fiorini, Joret, Jungers and Munro, "An efficient algorithm
+for partial order production" (SIAM J. Comput. 2010), solve the
+unlabelled cousin of our problem: given a target poset P on n
+positions, assign n unknown keys to positions consistently, in
+log₂(n!/e(P)) + o(same) + O(n) comparisons. Their method replaces P
+by a weak order (ordered layers) of nearly the same graph entropy and
+produces it by multiple selection. That is the same move as a
+quota or truncation surrogate.
+
+It does not transfer directly. In production the algorithm chooses
+which key plays which role, so "all of G below all outsiders" is a
+legal target. Our posets P_G are labelled by the matroid, and the true
+order need not extend any layered relaxation of P_G. So the gap
+between production and our problem is exactly the cost of labels. I
+mention it because their entropy rounding to weak orders is a proved
+version of "counts suffice", and may give a cleaner potential than
+ad hoc quotas where a surrogate is used.
+
+I also re-found Zadeh's lower-bound preprint by search; you already
+cite it in BINARY.md, so nothing new there.
