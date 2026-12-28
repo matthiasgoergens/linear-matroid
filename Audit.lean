@@ -3565,3 +3565,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FaceVotes.complete
 #print axioms LinearMatroid.FaceVotes.cover
 #print axioms LinearMatroid.FaceVotes.bucket
+#print axioms LinearMatroid.FaceWidth.uncovered
+#print axioms LinearMatroid.FaceWidth.closed
+#print axioms LinearMatroid.FaceWidth.increments
+#print axioms LinearMatroid.FaceWidth.robust

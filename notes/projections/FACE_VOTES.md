@@ -1,5 +1,8 @@
 # Recover the split votes and price a whole face
 
+[Approximate samples](FACE_WIDTH.md) extend this to any feasible counts
+and show why even one misplaced unit can spoil the guarantee.
+
 In [half votes](HALF_VOTES.md) solve a sample S of s labels on a
 matroid partitionable into two bases. Suppose w sampled labels split,
 winning one copy each. The previous rule abstained on these labels.

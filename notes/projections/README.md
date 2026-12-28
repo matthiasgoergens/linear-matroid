@@ -13,6 +13,7 @@
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
 * [`FACE_VOTES`](FACE_VOTES.md) — Recover the split votes and price a whole face
+* [`FACE_WIDTH`](FACE_WIDTH.md) — When is an approximate sample solve good enough?
 * [`FRACTIONAL_RELEASE`](FRACTIONAL_RELEASE.md) — What must a winning release hit?
 * [`GROUP_COLOURS`](GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
