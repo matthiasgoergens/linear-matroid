@@ -12455,3 +12455,31 @@ which shrink the span, so D′ⱼ can only increase. Rows are dual.
 
 Still on trust: the replay lemma, the variance induction and the
 minimax assembly.
+
+
+## PILOT_SQUARE / FEEDBACK_SQUARE: the variance induction checked
+
+Another item I had taken on trust.
+
+* **Induction at rate p.** Split on the first bit with slice means
+  a (bit absent) and b (bit present), δ = a − b, w(a) = a(1 − a).
+  On the absent slice H is the remaining count plus the indicator
+  that the two slices differ, whose mean is at least |δ|. Jensen for
+  the norm of (sqrt of remaining count, indicator) and the induction
+  hypothesis give mean square root ≥ sqrt(c² w(a)² + δ²). This is
+  ≥ c(w(a) + pδ²) exactly when c² p (2w(a) + pδ²) ≤ 1.
+  Averaging the slices then reproduces
+  c[(1 − p)w(a) + p w(b) + p(1 − p)δ²] = c·Var f.
+* **p = 1/3, c² = 5:** the condition is 30w + 5δ² ≤ 9, with equality
+  at (a, b) = (3/5, 0) and (2/5, 1).
+* **p = 1/9, c² = 17:** the condition is 306w + 17δ² ≤ 81, with
+  equality at a = 153/289, b = 0.
+* Cauchy-Schwarz with Σ Pr[H > 0] ≤ 9s and Σ E H ≤ 2d gives
+  5v² ≤ 18sd and 17v² ≤ 18sd, and 60·sqrt(18/5) ≈ 113.8 ≤
+  2·sqrt(750·5) ≈ 122.5 gives 60v ≤ 750s + 5d.
+* PILOT mixture 200, 75, 72: the d-coefficient is 12 and
+  144v ≤ 1800s + 12d, leaving 225n/16 − 72u.
+
+Both constants are tight for the induction as stated, so there is no
+slack to recover there. Still on trust in this chain: the replay
+lemma and the minimax assembly.
