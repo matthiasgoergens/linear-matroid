@@ -186,3 +186,5 @@ constructs them from predecessors and compares every suffix rank
 and the answer with greedy on binary and Vámos examples. The
 prototype scans paths directly, so it does not realise the shared
 comparison cost of the theoretical forest subroutine.
+
+[Block elimination](SUPPORT_ELIMINATION.md) allows alternating the two forest solvers with certified boundary supports.

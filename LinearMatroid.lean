@@ -855,3 +855,4 @@ import LinearMatroid.SupportSweep
 import LinearMatroid.LocalTransfer
 import LinearMatroid.PoolPivot
 import LinearMatroid.TransposeForest
+import LinearMatroid.SupportElimination

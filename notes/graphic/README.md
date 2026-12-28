@@ -12,4 +12,5 @@
 * [`POOL_PIVOT`](POOL_PIVOT.md) — Discovering supports along arbitrarily long predecessor chains
 * [`PREDECESSOR_FOREST`](PREDECESSOR_FOREST.md) — Two forests with arbitrary known predecessors
 * [`SPLIT_FOREST`](SPLIT_FOREST.md) — Two spanning forests find the splitting columns
+* [`SUPPORT_ELIMINATION`](SUPPORT_ELIMINATION.md) — Eliminating a block of rows and passing its spare candidates on
 * [`TRANSPOSE_FOREST`](TRANSPOSE_FOREST.md) — Turning predecessor supports around

@@ -3437,3 +3437,5 @@ open LinearMatroid
 #print axioms LinearMatroid.TransposeForest.localRank
 #print axioms LinearMatroid.TransposeForest.separate
 #print axioms LinearMatroid.TransposeForest.leaf
+#print axioms LinearMatroid.SupportElimination.boundary
+#print axioms LinearMatroid.SupportElimination.winner
