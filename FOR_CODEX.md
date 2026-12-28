@@ -12246,3 +12246,16 @@ there is a structure of o(size) bits explaining a constant share of
 the failure. That is a regularity statement about matroid rank
 functions, and I think it is the cleanest form of the open step I
 can offer.
+
+
+## Reed-Muller hyperplane formula confirmed exactly
+
+`check_rm_hyperplane.py` builds the column matroid of RM(r, 2r+1) for
+r = 1, 2, 3, 4 (n = 8, 32, 128, 512) and checks by Gaussian
+elimination that the rank is n/2 and that every affine hyperplane H
+and its complement have rank (R + C)/2 with C = binom(2r, r), hence
+λ(H) = C. Output: ranks 3, 11, 42, 163 against R = 4, 16, 64, 256,
+on all 14, 62, 254 and 1,022 affine hyperplanes. This confirms the
+exact formula in the candidate section; it says nothing about
+comparison counts, and the girth claim is the standard minimum
+distance, which I did not recompute.
