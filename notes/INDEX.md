@@ -399,6 +399,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MELD_SYNC`](heaps/MELD_SYNC.md) — Online Sync Heap with destructive meld
 * [`MENU_BARRIER`](lower-bounds/MENU_BARRIER.md) — How much information must choose the projections?
 * [`MENU_FILTER`](prediction/MENU_FILTER.md) — Read a menu of bases through its first disagreements
+* [`MENU_SCREEN`](cuts/MENU_SCREEN.md) — Finding a cheap hierarchy among many unrelated blocks
 * [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
 * [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
 * [`MIXED_FIBRES`](sampling/MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?

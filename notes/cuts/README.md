@@ -17,6 +17,7 @@
 * [`MASK_PRICES`](MASK_PRICES.md) — Random mask prices bound how many cells can disagree
 * [`MASK_REFINE`](MASK_REFINE.md) — Random priorities and a constant bound over the reals
 * [`MASK_TRANSPORT`](MASK_TRANSPORT.md) — Pairing basis disagreements by the cost of separating them
+* [`MENU_SCREEN`](MENU_SCREEN.md) — Finding a cheap hierarchy among many unrelated blocks
 * [`PACKING_DEPTH`](PACKING_DEPTH.md) — Paying for the order by the size of each closed block
 * [`PACKING_LAMINAR`](PACKING_LAMINAR.md) — A tree of quotas can have arbitrarily deep packings
 * [`PAIR_OVERLAP`](PAIR_OVERLAP.md) — Large overlap can coexist with perfectly balanced uncertainty

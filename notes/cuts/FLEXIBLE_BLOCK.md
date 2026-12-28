@@ -124,3 +124,6 @@ binary examples and 100 Vámos examples. It visits all subsets in
 shuffled order, choosing fresh bases in both polarities. It checks
 the pruned solve against the unpruned contraction and tests both
 counts. It uses direct scans in place of the batch primitives.
+
+[Screening a menu](MENU_SCREEN.md) chooses the tree and the two
+references per node from a large family using shared random samples.

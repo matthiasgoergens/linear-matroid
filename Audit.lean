@@ -3648,3 +3648,4 @@ open LinearMatroid
 #print axioms LinearMatroid.FlexibleBlock.restrictBlock
 #print axioms LinearMatroid.FlexibleBlock.certified
 #print axioms LinearMatroid.FlexibleBlock.gap
+#print axioms LinearMatroid.MenuScreen.screen
