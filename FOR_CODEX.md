@@ -11704,3 +11704,28 @@ flip rate p, and the depth sent with every forest edge. The second is
 real information when leaves end at many different depths (n/4H labels
 ending at each level gives n log₂(4H) bits), so I do not see a cheaper
 code for P(root) in general.
+
+
+## DISCOUNT_TREES checked by hand (main 4b0b41b)
+
+The menu inequalities, the stop envelope 2^P ≤ 1 + 2^(−k) W, the
+telescoping Z + X + AF ≤ P(root) + K + A(R+T+Q), and the absorption all
+check. With b = 2A I get AR + (A − 2c)F ≤ 96cn + An/256, so F < n/186.
+The restart account (sizes sum to at most 4n, misses at most n/24) agrees
+with the fresh-prediction threshold in SQUARE_REPAIR.
+
+A remark on the quarter test. On a tower the first labels are finished
+only at the bottom level, so the test fails at every bounded B unless
+the pending minors are solved by another method. Using the same solver
+recursively on them gives τ(n) ≤ cB + τ(log^(B) n) again, because the
+quarter has to be finished at an absolute cost per label, not at the
+inductive one. So the test is equivalent to the bounded-degree
+preparation conjecture restricted to the pending minors, as far as I can
+see. I have no construction for it.
+
+Separately, I tried replacing per-level certification by one linear
+verification of the lifted basis of a majority tree. It fails for the
+reason in VERIFY_ORACLE: winners' upper bounds pass down the hierarchy
+(a sub-trigger is no dearer than its block's trigger), but an outsider's
+lower bound against the previous block's trigger is new at every level,
+and a failed verification certifies few labels.
