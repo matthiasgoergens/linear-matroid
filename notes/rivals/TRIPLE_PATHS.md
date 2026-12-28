@@ -154,3 +154,20 @@ Thus on [critical priors](../prediction/CRITICAL_DENSITY.md) even
 three arc-disjoint covers must have expected total o(n) paths
 for every cheap preparation of this form. We have no proof that
 some preparation always forces a linear deficit.
+
+## Checks and scope
+
+[Lean](../../LinearMatroid/TriplePaths.lean) proves the payment and
+density inequalities and the adaptive moment argument for integral
+losses on finite uniform sample spaces, given the per-mask moment
+bound. One can use the floor of the total loss, losing less than
+1/L after averaging. Even this rounded version suffices by choosing
+L ≥ 4/ε for n ≥ 1. Rational sketches have a uniform representation
+by repeating outcomes. The full sketch analysis, the flow argument
+and the comparison algorithm above are written proofs.
+
+The [exhaustive check](../../scripts/check_triple_paths.py) compares
+the cut formula with direct subgraph optimisation, verifies the
+matching decomposition and checks the three-hit payment inequality
+on every 3×3 and 4×4 bipartite graph. There are 198,144 graph and
+capacity cases and 1,052,672 payment checks.

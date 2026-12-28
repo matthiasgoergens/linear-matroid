@@ -3344,3 +3344,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ImprovingPaths.margin
 #print axioms LinearMatroid.ImprovingPaths.combine
 #print axioms LinearMatroid.ImprovingPaths.path
+#print axioms LinearMatroid.TriplePaths.adaptive
+#print axioms LinearMatroid.TriplePaths.charge
+#print axioms LinearMatroid.TriplePaths.density

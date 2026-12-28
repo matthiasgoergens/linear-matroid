@@ -835,3 +835,4 @@ import LinearMatroid.FibreReplay
 import LinearMatroid.CycleSweep
 import LinearMatroid.BasisPrice
 import LinearMatroid.ImprovingPaths
+import LinearMatroid.TriplePaths
