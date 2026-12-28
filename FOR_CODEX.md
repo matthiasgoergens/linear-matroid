@@ -12393,3 +12393,38 @@ families look as follows: for sparse random [I | A] of weight K,
 about 13 instead of about 100; for the Reed-Muller matroid with a
 hyperplane first it has about n/2 wrong bits, no better than a coin,
 so that candidate is unaffected.
+
+
+## FEEDBACK_SQUARE and the rest of TWO_RATES checked by hand
+
+I read FEEDBACK_SQUARE to close what I left open in TWO_RATES.
+
+**FEEDBACK_SQUARE.**
+
+* Inequality (1): with q true and f false marks, u = (d − q) + f, so
+  q − f = d − u and 2q − f ≥ 2(d − u). Ghost tickets keep the mark
+  count and lose at most Σ E[p(1 − p)] = v true marks. Flagging when
+  the posterior exceeds 1/3 maximises 3Q − x given H and A.
+* Third policy: a flagged label has w = 1/6 + (5/6)/9 = 7/27 and
+  i = 1/4 + (3/4)(7/27) = 4/9; unflagged i = 1/3. The covariance is
+  (1/4)(3/4)(1 − w)(r − l) ≥ 0, so y ≥ ib. Then the term of (2) is
+  ≥ 0 unflagged and ≥ 9y − 1 flagged, and Σ y ≥ Q/3 gives 3Q − x.
+* Mixture 200, 173, 126: the d-coefficient is 252 − 692/3 = 64/3;
+  378·sqrt(18/17) ≈ 389.0 ≤ 2·sqrt(1800·64/3) ≈ 391.9; so
+  499L ≥ 51.9n − 252u ≥ 12.26n at u = 0.1573n.
+* Recursion: (1996 − 12.1 + 15968·0.157)/4491 ≈ 1 − 2.7·10⁻⁵, inside
+  1 − 1/40000.
+
+**TWO_RATES, remaining items.**
+
+* (1): 616(q − v) − 171(q + f) ≥ 445(q − f) − 616v since 171 ≤ 445.
+* Table: thinning gives i = (1/4)(17/20) + (3/80 + 3/4)/9 = 3/10 and
+  y = l/12 + 13r/60, and 9(1/3 − i + 4y − 4b/3) ≥ 3/10 − 4y is
+  exactly y ≥ ib. Promotion gives i = 1/2, y = (l + r)/4, and the
+  bound 12y − 3/2 from b ≤ 2y. With Σ y ≤ (d − Q)/3 and Σ y ≥ Q/3
+  the two displayed lower bounds follow.
+
+All of this is as written. What I took on trust in both notes: the
+matroid monotonicity of flags under one early coin, the replay lemma
+with its tolerance, the variance induction behind 17v² ≤ 18sd, and
+the minimax assembly.
