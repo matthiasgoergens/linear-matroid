@@ -3578,3 +3578,5 @@ open LinearMatroid
 #print axioms LinearMatroid.HalfRelease.thinning
 #print axioms LinearMatroid.HalfRelease.layers
 #print axioms LinearMatroid.HalfRelease.budget
+#print axioms LinearMatroid.ReleaseMenu.losses
+#print axioms LinearMatroid.ReleaseMenu.triangle

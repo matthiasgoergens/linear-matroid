@@ -1,5 +1,8 @@
 # Predict from the excess movement of two bases
 
+[A shared pilot](RELEASE_MENU.md) selects from exponentially many
+starting pairs without paying separately for their sample solves.
+
 Choose **any two bases** B and C of an arbitrary matroid. They may
 overlap or even coincide. Where they agree we have a guess. Where
 they disagree we have no preference. Write b = |B △ C|.

@@ -40,6 +40,20 @@ def check(n, bits, bases, stats):
         layer = [Counter() for _ in range(n+1)] + [Counter(), Counter()]
         for s, c in enumerate(opt):
             stats['samples'] += 1
+            # Test both one-sided release inequalities on every larger mask.
+            up = [max(opt[s | i][j]-v, 0) for j, (v, i) in enumerate(zip(c, bits))]
+            down = [max(v-opt[s | i][j], 0) for j, (v, i) in enumerate(zip(c, bits))]
+            t = s
+            while True:
+                later = opt[t]
+                assert sum(max(later[j]-c[j], 0) for j in range(n) if s >> j & 1) <= sum(
+                    down[j] for j in range(n) if t >> j & 1)
+                assert sum(max(c[j]-later[j], 0) for j in range(n) if s >> j & 1) <= sum(
+                    up[j] for j in range(n) if t >> j & 1)
+                stats['nested'] += 1
+                if t == e:
+                    break
+                t = (t+1) | s
             h = sum(i for i in bits if opt[s | i] != c)
             neutral = e ^ (s | h)
             edges = [(i, j) for i, j in arcs[c] if i & neutral and j & neutral]

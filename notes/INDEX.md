@@ -598,6 +598,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RELEASE_CUBE`](projections/RELEASE_CUBE.md) — One sample competes with hidden choices of rows
 * [`RELEASE_FOLD`](projections/RELEASE_FOLD.md) — Repeating a union of small projections
 * [`RELEASE_GAP`](rivals/RELEASE_GAP.md) — Splitting before or after a random minor
+* [`RELEASE_MENU`](projections/RELEASE_MENU.md) — Test exponentially many starting pairs with one pilot
 * [`RELEASE_OVERLAP`](projections/RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
 * [`RELEASE_RANGE`](layouts/RELEASE_RANGE.md) — How much can a prefix count move under arbitrary releases?
 * [`RELEASE_TAIL`](prediction/RELEASE_TAIL.md) — How likely is a random contraction to miss a set of winners?

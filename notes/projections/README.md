@@ -39,6 +39,7 @@
 * [`PROJECTION_WIDTH`](PROJECTION_WIDTH.md) — When can we afford all projections?
 * [`RELEASE_CUBE`](RELEASE_CUBE.md) — One sample competes with hidden choices of rows
 * [`RELEASE_FOLD`](RELEASE_FOLD.md) — Repeating a union of small projections
+* [`RELEASE_MENU`](RELEASE_MENU.md) — Test exponentially many starting pairs with one pilot
 * [`RELEASE_OVERLAP`](RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
 * [`RELEASE_WITNESS`](RELEASE_WITNESS.md) — How many winners need a large row release?
 * [`RESERVATION_PATHS`](RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
