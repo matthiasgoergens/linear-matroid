@@ -430,6 +430,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKET_FLIP`](packets/PACKET_FLIP.md) — One flipped coin witnesses a packet error
 * [`PACKET_FREEZE`](packets/PACKET_FREEZE.md) — Set aside the inversions
 * [`PACKET_GREEDY`](packets/PACKET_GREEDY.md) — Greedy without sorting shuffled packets
+* [`PACKET_LOCAL`](packets/PACKET_LOCAL.md) — One true basis and a changing witness for every promotion
 * [`PACKET_MENU`](packets/PACKET_MENU.md) — Sampling hidden predecessor sets with mistakes
 * [`PACKET_RATE`](packets/PACKET_RATE.md) — Repeated keys priced by rank or by count error
 * [`PACKET_RIVALS`](rivals/PACKET_RIVALS.md) — Discover small competing groups by contracting whole packets
