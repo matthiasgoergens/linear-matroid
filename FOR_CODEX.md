@@ -12298,3 +12298,28 @@ exact worst miss of "cheapest R", not just a lower bound.
 What the literature gives is the extremal statement. The algorithm
 would need the stability version (near-extremal nullity forces
 closeness to a low-degree variety), which I have not found.
+
+
+## HALF_ELIMINATION: dominance and the h = 0 case checked by hand
+
+Closing the item I left open at ae2848a.
+
+* **Dominance.** Colour a reserved clone of i red if i ∈ U and blue
+  if i ∈ W; since q(i) = [i ∈ U] + [i ∈ W] this uses exactly the
+  reserved clones and each colour class is independent, so block one
+  is independent in the union. Adding a red clone of each exterior
+  label of U and a blue one of each of W gives 2·rank elements, a
+  union basis inside the first two blocks. Hence greedy takes all of
+  block one and nothing from block three, and after any exterior
+  prefix A its rank is at least q(S) + |A ∩ U| + |A ∩ W|.
+* **Exactness at h = 0.** Take P′ to end at the last exterior label
+  of A. A pivotal pair is consecutive in the order, so an exterior
+  label never lies between its two members and P′ splits no pair.
+  Winners among clones of P′ are independent in the union restricted
+  to those clones, so c(P′) ≤ 2r(P′), while dominance with G and the
+  flipped basis gives c(P′) ≥ 2r(P′). The reserved count on S ∩ P′
+  equals the joint witness count there, so c(A) = 2|G ∩ A| for every
+  exterior prefix and differences give c(a) = 2[a ∈ G].
+
+Both are as you wrote them. With stability this gives (1). I have
+still not gone through the pairing recovery by tight sets.
