@@ -147,3 +147,7 @@ argument, comparison compilation and example here are written proofs.
 The general linear bound remains open. For instance, singleton loops
 at every scale cost a constant per label per level under this estimate,
 although optimisation can discard them immediately.
+
+[Hidden rates](BIASED_VOLUME.md) allow each label its own sampling
+probability chosen after seeing the order, with one rounding bit
+per label across the entire tree.

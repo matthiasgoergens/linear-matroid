@@ -46,6 +46,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_SPAN`](exchanges/BATCH_SPAN.md) — Pay for a mark or restart there
 * [`BATCH_UPDATES`](batches/BATCH_UPDATES.md) — How a selection changes the possible batches
 * [`BATCH_VARIANCE`](channels/BATCH_VARIANCE.md) — Sum the variance drops across a batch of levels
+* [`BIASED_VOLUME`](pivots/BIASED_VOLUME.md) — One bit per label buys arbitrary hidden sampling rates
 * [`BINARY`](lower-bounds/BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
 * [`BINARY_PACKING`](prices/BINARY_PACKING.md) — Linear comparisons from excluding a fan and a staircase
 * [`BINARY_PADDING`](structure/BINARY_PADDING.md) — Large circuits, large cocircuits and expanding cuts can coexist with many thresholds

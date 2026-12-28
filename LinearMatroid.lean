@@ -807,3 +807,4 @@ import LinearMatroid.ClassVariation
 import LinearMatroid.FilterLaw
 import LinearMatroid.FilterPadding
 import LinearMatroid.VolumeForecast
+import LinearMatroid.BiasedForecast

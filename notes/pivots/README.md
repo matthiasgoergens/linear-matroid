@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`ALTERNATING_PEEL`](ALTERNATING_PEEL.md) — The depth term is necessary for ordered partitions
+* [`BIASED_VOLUME`](BIASED_VOLUME.md) — One bit per label buys arbitrary hidden sampling rates
 * [`BRACKET`](BRACKET.md) — Stopping a sort at unknown, unequal blocks
 * [`CHECKPOINT`](CHECKPOINT.md) — Split unordered components for free, even inside hidden intervals
 * [`ERASED_PEEL`](ERASED_PEEL.md) — Even approximate winner runs can cost sorting

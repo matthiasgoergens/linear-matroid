@@ -3206,3 +3206,6 @@ open LinearMatroid
 #print axioms LinearMatroid.VolumeForecast.volume
 #print axioms LinearMatroid.VolumeForecast.majority
 #print axioms LinearMatroid.VolumeForecast.weighted
+#print axioms LinearMatroid.BiasedForecast.thin
+#print axioms LinearMatroid.BiasedForecast.displacement
+#print axioms LinearMatroid.BiasedForecast.weighted
