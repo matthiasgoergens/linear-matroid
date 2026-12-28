@@ -3401,3 +3401,10 @@ open LinearMatroid
 #print axioms LinearMatroid.ActiveRelease.groupCost
 #print axioms LinearMatroid.ActiveRelease.frontier
 #print axioms LinearMatroid.ActiveRelease.growth
+#print axioms LinearMatroid.FourPaths.swap
+#print axioms LinearMatroid.FourPaths.dec
+#print axioms LinearMatroid.FourPaths.column
+#print axioms LinearMatroid.FourPaths.terminal
+#print axioms LinearMatroid.FourPaths.prune
+#print axioms LinearMatroid.FourPaths.budget
+#print axioms LinearMatroid.FourPaths.eitherSide
