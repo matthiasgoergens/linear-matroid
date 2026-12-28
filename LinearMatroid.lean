@@ -875,3 +875,4 @@ import LinearMatroid.ExchangeScore
 import LinearMatroid.RunPackets
 import LinearMatroid.PacketCrossing
 import LinearMatroid.PacketSlices
+import LinearMatroid.PacketLocal
