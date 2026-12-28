@@ -189,3 +189,5 @@ concerns the traversal of this predictor. It supplies no RAM bound.
 single-path suffix inequality, local rounding potential, summed
 margin and scaled failure arithmetic. LP duality, the matroid
 argument, coding and the algorithmic consequence are written proofs.
+
+[Counting changes of direction](TURN_REPLAY.md) uses the same variation estimate to recover order implications from aggregate basis counts.

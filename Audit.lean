@@ -3255,3 +3255,10 @@ open LinearMatroid
 #print axioms LinearMatroid.CutReplay.roundStep
 #print axioms LinearMatroid.CutReplay.margin
 #print axioms LinearMatroid.CutReplay.obstruction
+#print axioms LinearMatroid.TurnReplay.trans
+#print axioms LinearMatroid.TurnReplay.ordered
+#print axioms LinearMatroid.TurnReplay.recover
+#print axioms LinearMatroid.TurnReplay.tight
+#print axioms LinearMatroid.TurnReplay.strengthen
+#print axioms LinearMatroid.TurnReplay.bill
+#print axioms LinearMatroid.TurnReplay.poolBudget

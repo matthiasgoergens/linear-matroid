@@ -732,6 +732,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TRIM_PACKET`](packets/TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels
 * [`TRIPLE_TABLE`](projections/TRIPLE_TABLE.md) — Three released rows via two kinds of table search
 * [`TRUE_WINDOW`](boundaries/TRUE_WINDOW.md) — Only the actual input needs a small radius
+* [`TURN_REPLAY`](general/TURN_REPLAY.md) — Count changes of direction across many bases
 * [`TWIN_CUTS`](batches/TWIN_CUTS.md) — Small circuits and whole-component pivots can stall together
 * [`TWOPATH`](heaps/TWOPATH.md) — Batching a double-ended meld tree
 * [`TWO_DROPS`](batches/TWO_DROPS.md) — When two drops really do mean two copies

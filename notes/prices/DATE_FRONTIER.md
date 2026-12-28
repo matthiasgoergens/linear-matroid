@@ -171,3 +171,5 @@ by stub matching and exercise small packs on synthetic graphs. They
 use only graph and interval implications, so they test the weaker
 packing variant without the alternative-order condition. They do
 not simulate posterior probabilities or the asymptotic parameters.
+
+[Counting changes of direction](../general/TURN_REPLAY.md) allows a single arm step to follow a directed path through many bases.
