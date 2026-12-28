@@ -881,3 +881,4 @@ import LinearMatroid.PacketJoint
 import LinearMatroid.PacketEscape
 import LinearMatroid.CriticalCopies
 import LinearMatroid.NomineeLayers
+import LinearMatroid.ReservationPaths

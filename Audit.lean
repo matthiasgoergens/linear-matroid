@@ -3544,3 +3544,10 @@ open LinearMatroid
 #print axioms LinearMatroid.NomineeLayers.tight
 #print axioms LinearMatroid.NomineeLayers.decode
 #print axioms LinearMatroid.NomineeLayers.spanCut
+#print axioms LinearMatroid.ReservationPaths.tight
+#print axioms LinearMatroid.ReservationPaths.cut
+#print axioms LinearMatroid.ReservationPaths.projection
+#print axioms LinearMatroid.ReservationPaths.reprice
+#print axioms LinearMatroid.ReservationPaths.release
+#print axioms LinearMatroid.ReservationPaths.budget
+#print axioms LinearMatroid.ReservationPaths.hideCopy

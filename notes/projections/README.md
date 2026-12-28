@@ -37,6 +37,7 @@
 * [`RELEASE_FOLD`](RELEASE_FOLD.md) — Repeating a union of small projections
 * [`RELEASE_OVERLAP`](RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
 * [`RELEASE_WITNESS`](RELEASE_WITNESS.md) — How many winners need a large row release?
+* [`RESERVATION_PATHS`](RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
 * [`ROUND_DEFECT`](ROUND_DEFECT.md) — Losing rank once per nomination round
 * [`ROW_ERASURE`](ROW_ERASURE.md) — Replacing hidden quotients by ordinary row contractions
 * [`ROW_SPLIT`](ROW_SPLIT.md) — What the union of two-row projections computes

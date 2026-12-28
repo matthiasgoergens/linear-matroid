@@ -1,5 +1,9 @@
 # Removing hidden replacement pairs in arbitrary depth
 
+[Repricing hidden labels](RESERVATION_PATHS.md) gives an exact path
+test for a different batch rule allowing shared replacements and
+whole uniform selections.
+
 Suppose we minimise in a known matroid with a strict weight order.
 In the unknown optimal basis let each winner nominate its cheapest
 possible replacement outside the basis. Choose any winners whose
