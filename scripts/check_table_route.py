@@ -52,11 +52,30 @@ if __name__ == '__main__':
 def projections():
     from check_pair_tower import families, E, SUB
     from check_batch_repair import scan
-    from table_route import projected_union
+    from table_route import projected_union, projected_batch
     rng = Random(916)
-    count = 0
+    batch_rng = Random(6603)
+
+    def check_batch(jobs):
+        order = batch_rng.sample(list(E), len(E))
+        least = lambda batch: [min(s, key=order.index) for s in batch]
+        greatest = lambda batch: [max(s, key=order.index) for s in batch]
+        answer = projected_batch(jobs, least, greatest, batch_rng)
+        for (oracle, basis, available), reported in zip(jobs, answer, strict=True):
+            seq = [x for x in order if x in available]
+            assert reported == set().union(*(scan(oracle, basis-set(j), seq)
+                                             for size in (1, 2)
+                                             for j in combinations(basis, size)))
+
+    count = batches = 0
+    jobs = []
     for bases in families():
         rank = {s: max(len(s & b) for b in bases) for s in SUB}.__getitem__
+        jobs.append((rank, batch_rng.choice(bases), batch_rng.choice(SUB)))
+        if len(jobs) == 64:
+            check_batch(jobs)
+            jobs.clear()
+            batches += 1
         for b in bases:
             for candidates in (E-b, E):
                 order = rng.sample(list(candidates), len(candidates))
@@ -69,7 +88,10 @@ def projections():
                 if candidates == E:
                     assert actual <= scan(rank, frozenset(), order)
                 count += 1
-    print('passed', count, 'abstract projection unions')
+    if jobs:
+        check_batch(jobs)
+        batches += 1
+    print('passed', count, 'abstract projection unions and', batches, 'tagged batches')
 
 
 if __name__ == '__main__':

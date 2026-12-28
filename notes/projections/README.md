@@ -9,6 +9,7 @@
 * [`CLASS_SELECTION`](CLASS_SELECTION.md) — Selection after all two-row rejections
 * [`CLASS_VARIATION`](CLASS_VARIATION.md) — Exactly when the two-outsider test misses
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
+* [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
 * [`FRACTIONAL_RELEASE`](FRACTIONAL_RELEASE.md) — What must a winning release hit?
 * [`GROUP_COLOURS`](GROUP_COLOURS.md) — One proposed group and any two more rows
@@ -44,6 +45,7 @@
 * [`TABLE_ROUNDS`](TABLE_ROUNDS.md) — Finding the splitting columns by nominating disagreements
 * [`TABLE_ROUTE`](TABLE_ROUTE.md) — A linear comparison algorithm for all splitting columns
 * [`TABLE_SAMPLE`](TABLE_SAMPLE.md) — Sampling twice to find all splitting columns
+* [`TALL_TABLE`](TALL_TABLE.md) — Many two-row searches on the same weights
 * [`TARGET_PIVOTS`](TARGET_PIVOTS.md) — One private pivot search per target
 * [`TRIPLE_TABLE`](TRIPLE_TABLE.md) — Three released rows via two kinds of table search
 * [`UNION_BARRIER`](UNION_BARRIER.md) — Even the union can force sorting

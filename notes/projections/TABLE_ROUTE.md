@@ -1,5 +1,7 @@
 # A linear comparison algorithm for all splitting columns
 
+[Many tables on shared columns](TALL_TABLE.md) cost O(n log₂(2 + r/n)) expected comparisons for n columns and r rows in total.
+
 [Leaving out the largest child](LIGHT_QUERIES.md) charges only pairs
 across smaller children and gives a logarithmic bound for large tables.
 

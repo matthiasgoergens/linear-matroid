@@ -1,4 +1,4 @@
-"""Linear-comparison splitter algorithm. least/greatest are batch oracles.
+"""Splitter algorithm with shared columns. least/greatest are batch oracles.
 All row IDs and column IDs are integers. Symbols must be hashable.
 The prototype favours literal set construction over RAM efficiency.
 """
@@ -55,10 +55,20 @@ def group(rows, edges, entries, least):
 
 
 def build(rows, ids, columns, least, greatest, rng, divisor=16):
-    """Return (tree edges, batch closest-row function) on nonempty distinct rows."""
-    def diff(x, y, domain):
-        return {c for c in domain if rows[x][c] != rows[y][c]}
+    """Build on r distinct rows and m columns in O(m log(2+r/m)) expected
+    comparisons with shared extrema. Return a tree and a batch nearest search.
+    """
+    if len(ids) > 1 and len(ids) > len(columns):
+        # One tall layer only. Use the original linear builder on a square
+        # sample and share all pair requests across the remaining children.
+        sample = rng.sample(ids, len(columns))
+        tree, search = _build(rows, sample, columns, least, greatest, rng, divisor)
+        return _extend(rows, ids, columns, sample, tree, search, least)
+    return _build(rows, ids, columns, least, greatest, rng, divisor)
 
+
+def _build(rows, ids, columns, least, greatest, rng, divisor):
+    """Original O(rows + columns) builder with recursive column filtering."""
     if len(ids) == 1:
         return [], lambda queries: {x: ids[0] for x in queries}
 
@@ -69,10 +79,10 @@ def build(rows, ids, columns, least, greatest, rng, divisor=16):
         a = unique.setdefault(tuple(rows[x][c] for c in partial), x)
         if a != x:
             duplicates.append((x, a))
-    provisional, _ = build(rows, list(unique.values()), partial, least, greatest, rng, divisor)
+    provisional, _ = _build(rows, list(unique.values()), partial, least, greatest, rng, divisor)
     keep = {c for _, _, c in provisional}
     for a, b in duplicates:
-        keep.update(diff(a, b, columns))
+        keep.update(c for c in columns if rows[a][c] != rows[b][c])
     tests = {}
     for c in set(columns) - keep:
         labels = {d for a, b, d in provisional if rows[a][c] != rows[b][c]}
@@ -82,7 +92,14 @@ def build(rows, ids, columns, least, greatest, rng, divisor=16):
         if c != last:
             keep.add(c)
 
-    tree, search = build(rows, sample, keep, least, greatest, rng, divisor)
+    tree, search = _build(rows, sample, keep, least, greatest, rng, divisor)
+    return _extend(rows, ids, columns, sample, tree, search, least)
+
+
+def _extend(rows, ids, columns, sample, tree, search, least):
+    def diff(x, y, domain):
+        return {c for c in domain if rows[x][c] != rows[y][c]}
+
     rest = set(ids) - set(sample)
     anchors = search(rest)
     dep = dict(zip(rest, least([diff(x, anchors[x], columns) for x in rest]), strict=True))
@@ -153,28 +170,49 @@ def projected_blocks(rank, basis, candidates, blocks, least, greatest, rng):
     Only releases entirely inside one block contribute to its union.
     """
     basis, candidates = frozenset(basis), frozenset(candidates)
-    owner, out = {}, []
-    for k, block in enumerate(blocks):
-        out.append(set())
+    seen, jobs = set(), []
+    for block in blocks:
+        block = list(block)
         for i in block:
-            if i not in basis or i in owner:
+            if i not in basis or i in seen:
                 raise ValueError("blocks must be disjoint subsets of the basis")
-            owner[i] = k
-    r = len(basis)
-    choices = {i: {x for x in candidates if rank((basis-{i}) | {x}) == r}
-               for i in owner}
-    active = [i for i in owner if choices[i]]
+            seen.add(i)
+        jobs.append((rank, basis, candidates, block))
+    return _projected_batch(jobs, least, greatest, rng)
+
+
+def projected_batch(instances, least, greatest, rng):
+    """One projection union per (rank, basis, candidates) on common keys."""
+    jobs = []
+    for rank, basis, candidates in instances:
+        basis = frozenset(basis)
+        jobs.append((rank, basis, frozenset(candidates), basis))
+    return _projected_batch(jobs, least, greatest, rng)
+
+
+def _projected_batch(jobs, least, greatest, rng):
+    out = [set() for _ in jobs]
+    choices = {}
+    columns = set()
+    for k, (rank, basis, candidates, block) in enumerate(jobs):
+        columns.update(candidates)
+        for i in block:
+            choices[k, i] = {x for x in candidates
+                             if rank((basis-{i}) | {x}) == len(basis)}
+    active = [key for key in choices if choices[key]]
     groups = {}
-    for i, w in zip(active, least([choices[i] for i in active]), strict=True):
-        groups.setdefault((owner[i], w), []).append(i)
+    for (k, i), w in zip(active, least([choices[key] for key in active]), strict=True):
+        groups.setdefault((k, w), []).append(i)
     tag = object()
     rows = []
     for (k, w), cell in groups.items():
+        rank, basis, candidates, _ = jobs[k]
         out[k].add(w)
         for i in cell:
-            row = {x: (w, frozenset(j for j in cell if j == i or
-                                     rank((basis-{i, j}) | {w, x}) < r))
-                   for x in candidates}
+            row = {x: (frozenset(j for j in cell if j == i or
+                                 rank((basis-{i, j}) | {w, x}) < len(basis))
+                       if x in candidates else None)
+                   for x in columns}
             row[tag] = (k, w)
             rows.append(row)
     if not rows:
@@ -189,7 +227,7 @@ def projected_blocks(rank, basis, candidates, blocks, least, greatest, rng):
         return [next(top) if s-{tag} else tag for s in batch]
 
     ids = list({tuple(row.values()): i for i, row in enumerate(rows)}.values())
-    edges, _ = build(rows, ids, candidates | {tag}, tagged, high, rng)
+    edges, _ = build(rows, ids, columns | {tag}, tagged, high, rng)
     for a, b, c in edges:
         # The artificial tag is strictly cheapest, so a real splitter
         # connects two rows from the same block with the same nominee.

@@ -1,5 +1,7 @@
 # One price from anywhere in the witness
 
+[Batches of colours](COLOUR_TOWER.md) give a different route to faster progress for every fixed release size.
+
 In the [one-pilot construction](UNORDERED_ANCHORS.md) the analysis
 charges a four-set to its earliest nominee. The algorithm can use
 **any** of its nominees as a price threshold, even the last. This

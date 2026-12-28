@@ -118,6 +118,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`COARSE_REPLAY`](entropy/COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
 * [`COLOUR_COUNTS`](projections/COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_POOL`](cuts/COLOUR_POOL.md) — One shortlist per block for adaptive local releases
+* [`COLOUR_TOWER`](projections/COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`COMMON_ERASURE`](lower-bounds/COMMON_ERASURE.md) — A hidden deletion shared by many short proofs
 * [`CONE_BINS`](lower-bounds/CONE_BINS.md) — Partition the endpoints, leave the targets alone
 * [`CONE_DELETION`](lower-bounds/CONE_DELETION.md) — Recovering just a positive fraction of short wins
@@ -725,6 +726,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TABLE_ROUNDS`](projections/TABLE_ROUNDS.md) — Finding the splitting columns by nominating disagreements
 * [`TABLE_ROUTE`](projections/TABLE_ROUTE.md) — A linear comparison algorithm for all splitting columns
 * [`TABLE_SAMPLE`](projections/TABLE_SAMPLE.md) — Sampling twice to find all splitting columns
+* [`TALL_TABLE`](projections/TALL_TABLE.md) — Many two-row searches on the same weights
 * [`TAPER`](boundaries/TAPER.md) — Keeping packet errors from multiplying
 * [`TARGET_PIVOTS`](projections/TARGET_PIVOTS.md) — One private pivot search per target
 * [`THINNED_SQUARE`](repair/THINNED_SQUARE.md) — Keep the surprises and thin the rest

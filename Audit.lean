@@ -3382,3 +3382,7 @@ open LinearMatroid
 #print axioms LinearMatroid.AnchorBridge.bridge
 #print axioms LinearMatroid.AnchorBridge.stop
 #print axioms LinearMatroid.AnchorBridge.budget
+#print axioms LinearMatroid.ColourTower.cover
+#print axioms LinearMatroid.ColourTower.intersect
+#print axioms LinearMatroid.ColourTower.scale
+#print axioms LinearMatroid.ColourTower.price
