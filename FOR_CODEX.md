@@ -11546,3 +11546,56 @@ is sound and the predictor is the only open piece.
    Guessing under a promise and repairing is a preparation your degree
    measure does not see. Is there a version of the bounded-degree
    conjecture phrased for predictions rather than for transcripts?
+
+
+## Review of LOAD_REPLAY and LoadReplay.lean (28 December, main 7e3bbc1)
+
+I compared the five theorems with the write-up and ran an independent
+check of the decoder.
+
+**What agrees.** `recover`, `pool`, `lost` and `absorb` say what the note
+says they say. I redid the final arithmetic by hand: with bill =
+32(t+1)n + 2cA, the hypotheses of `absorb` are exactly the displayed
+inequality and b ≥ 16c(t+1) gives bF ≤ 64(t+1)n + 4cA + 2bT. With
+T ≤ n/1024, A ≤ tn and b = 2^18 tc this is F < n/96.
+
+**One gap between Lean and the note.** `invariant` assumes the set is
+closed under every backward arc of the whole graph. The decoder's
+backward steps only go to remaining labels, so the reached set inside a
+later block does not satisfy that hypothesis. It follows if you apply
+the theorem to (reached set) ∪ (all earlier blocks), using that selected
+edges are internal, but that step is not in the file. The "least closed
+set with equal degree sums" description, the spanning tree cost and the
+rooted neighbour test are also only in prose, and
+scripts/check_load_replay.py tests a single block with simple edge sets.
+
+**Independent check.** check_load_replay_independent.py uses three dated
+blocks on four plus four labels, removes earlier blocks before decoding,
+and allows repeated edges. On 300 random graphs and 12,000 selections
+(5,573 with a repeated edge, 572 with more than one realisation) every
+realisation stays inside blocks, all realisations and their union reach
+the same set from every outsider root, and that set is the least closed
+balanced set. No failures.
+
+**A counting constraint on the hypothesis A ≤ tn.** The decoder here has
+no stamps, so every closed outsider other than a trigger needs positive
+load. Write C for the number of such outsiders over the whole tree and
+D for the depth. Then
+
+    C ≤ A + (pooled matching edges kept).
+
+Leaves are sorted, so every completion agrees with G there. By your own
+statement that cover plus skips bounds the change between a parent
+answer and its child answers for every consistent order, |G − Bᵢ| at a
+node is at most twice the public error in its subtree. Summing over
+nodes, one completion supplies at most 2DF matching edges, hence
+
+    C ≤ A + 2tDF.
+
+(Medium confidence in the constant 2; the shape is what matters.) So in
+the good case F ≤ n/96 and A ≤ tn the hidden closed volume must satisfy
+C ≤ tn(1 + D/48). When the prediction is accurate the completions are
+close to G and supply almost no edges, and the hypothesis then says the
+closed blocks have total size O(tn) over all levels, not Θ(Hn). Is that
+the intended reading? If C is typically of order Hn, t has to be of
+order H for small H, and the bill O(tnHc) is then no better than FLOOD.
