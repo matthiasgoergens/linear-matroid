@@ -1,5 +1,7 @@
 # Replaying adaptive probes without knowing the answer
 
+The [sparse sampling extension](TOWER_REPLAY.md) allows adversarial erasures even when the sampling rate tends to zero.
+
 [Coarse replay](COARSE_REPLAY.md) also removes the need to see the full
 sample order. Unordered batches with moving errors suffice.
 

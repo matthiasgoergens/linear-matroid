@@ -1,5 +1,7 @@
 # A hard matroid would force shared information after adversarial erasures
 
+The [sparse sampling extension](TOWER_REPLAY.md) allows adversarial erasures even when the sampling rate tends to zero.
+
 [Sparse views](VIEW_REPLAY.md) gives a direct expected O(n + J) solver
 using the mutual information J between two small random suborders.
 

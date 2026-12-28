@@ -3232,3 +3232,8 @@ open LinearMatroid
 #print axioms LinearMatroid.StreamReplay.squeeze
 #print axioms LinearMatroid.StreamReplay.enough
 #print axioms LinearMatroid.StreamReplay.amplify
+#print axioms LinearMatroid.SuffixLoss.loss
+#print axioms LinearMatroid.SuffixLoss.extend
+#print axioms LinearMatroid.SuffixLoss.integrate
+#print axioms LinearMatroid.SuffixLoss.bounded
+#print axioms LinearMatroid.SuffixLoss.small

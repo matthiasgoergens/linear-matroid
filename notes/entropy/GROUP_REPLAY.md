@@ -1,5 +1,7 @@
 # Replay a whole group from its latest sampled member
 
+The [sparse sampling extension](TOWER_REPLAY.md) allows adversarial erasures even when the sampling rate tends to zero.
+
 [Charging individual streams](STREAM_REPLAY.md) permits arbitrary dependence among k streams with uniform internal orders for O(n L(k)) comparisons.
 
 A sample can be very sparse. Write

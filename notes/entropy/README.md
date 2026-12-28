@@ -38,4 +38,5 @@
 * [`SUBORDER_CUT`](SUBORDER_CUT.md) — Exact optimisation from the information shared by two suborders
 * [`SWEEP_REPLAY`](SWEEP_REPLAY.md) — Adaptive monotone probes give sublinear information on hard inputs
 * [`THIN_VIEW`](THIN_VIEW.md) — One hidden sample suffices if it loses information
+* [`TOWER_REPLAY`](TOWER_REPLAY.md) — Sparse samples still agree after adversarial erasure
 * [`VIEW_REPLAY`](VIEW_REPLAY.md) — Optimisation from the shared information of sparse samples

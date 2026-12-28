@@ -712,6 +712,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TILE_PIVOT`](layouts/TILE_PIVOT.md) — Turning local optimum bases into a low-rank representation
 * [`TILT_PAIR`](sampling/TILT_PAIR.md) — Converting weak predictions into certified progress
 * [`TIMED_PATHS`](exchanges/TIMED_PATHS.md) — Reserve one vertex of each path
+* [`TOWER_REPLAY`](entropy/TOWER_REPLAY.md) — Sparse samples still agree after adversarial erasure
 * [`TRACE_ERASURE`](lower-bounds/TRACE_ERASURE.md) — Charge just the failed tests
 * [`TRANSVERSAL_NOMINATION`](certificates/TRANSVERSAL_NOMINATION.md) — Finding many distinct minima behind unknown blockers
 * [`TREE_CHARGES`](batches/TREE_CHARGES.md) — A tree of charges for arbitrary suspect lists
