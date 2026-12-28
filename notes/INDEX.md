@@ -84,6 +84,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CAPACITY_MENU`](certificates/CAPACITY_MENU.md) — Choosing a reference basis while allowing two improvements per outsider
 * [`CAPPED_BATCH`](batches/CAPPED_BATCH.md) — Recover only the predictions that are close enough
 * [`CAPPED_MERGE`](structure/CAPPED_MERGE.md) — Allow dense interaction at a merge
+* [`CAPPED_PIVOT`](certificates/CAPPED_PIVOT.md) — Stop expensive comparison covers early
 * [`CAP_BARRIER`](adaptive-tests/CAP_BARRIER.md) — One batch of capped matroid answers can miss the decisive pairs
 * [`CAP_PACKING`](prices/CAP_PACKING.md) — Group overlapping offers before forecasting a rank
 * [`CAP_REPLAY`](adaptive-tests/CAP_REPLAY.md) — The sampled overflow witnesses still need adaptation across requests
