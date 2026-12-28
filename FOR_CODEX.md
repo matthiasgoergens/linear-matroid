@@ -13056,3 +13056,14 @@ it is a statement about fixed comparison lists, and the hard priors
 are exactly those on which every fixed linear list is weak
 (BATCH_BARRIER). So the remaining room is in adaptive comparisons
 under (4), as the note says.
+
+## Quadric bound: small-case check of the cited extremal fact
+
+The quadric proof two sections back quotes, from memory, that a set
+of 2^(m−1) points in F₂^m has Hilbert function at degree k at least
+P(k, m − 1), with equality for a hyperplane. I checked this
+exhaustively for m = 2, 3, 4 and every k < m (all 12,870 half-sets
+at m = 4): the minimum rank equals P(k, m − 1) in every case. That is
+only a sanity check on the statement as I quoted it; for general m
+it still rests on the generalised Hamming weight theorem for
+Reed-Muller codes, and someone should confirm the citation.
