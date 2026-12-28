@@ -3319,3 +3319,6 @@ open LinearMatroid
 #print axioms LinearMatroid.TwoRates.variance
 #print axioms LinearMatroid.TwoRates.mixture
 #print axioms LinearMatroid.TwoRates.margin
+#print axioms LinearMatroid.TreeChannel.cell
+#print axioms LinearMatroid.TreeChannel.ledger
+#print axioms LinearMatroid.TreeChannel.replay

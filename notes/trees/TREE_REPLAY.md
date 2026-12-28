@@ -1,5 +1,8 @@
 # Choose the competing pairs after seeing the sample
 
+[Counting output laws](TREE_CHANNEL.md) gives a different sufficient
+condition without a common tree for hybrid tapes.
+
 [A random level](../lower-bounds/LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
 to learn an order for fresh tests with hindsight matchings.
 [Count-based optimisation](../packets/SHUFFLE_COUNTS.md) solves every matroid

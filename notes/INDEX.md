@@ -728,6 +728,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TOWER_REPLAY`](entropy/TOWER_REPLAY.md) — Sparse samples still agree after adversarial erasure
 * [`TRACE_ERASURE`](lower-bounds/TRACE_ERASURE.md) — Charge just the failed tests
 * [`TRANSVERSAL_NOMINATION`](certificates/TRANSVERSAL_NOMINATION.md) — Finding many distinct minima behind unknown blockers
+* [`TREE_CHANNEL`](trees/TREE_CHANNEL.md) — Learning from the output law of a tree tester
 * [`TREE_CHARGES`](batches/TREE_CHARGES.md) — A tree of charges for arbitrary suspect lists
 * [`TREE_EMBEDDING`](certificates/TREE_EMBEDDING.md) — What the two trees can encode
 * [`TREE_ESCAPE`](trees/TREE_ESCAPE.md) — How many extra comparisons can fractional blocking need?

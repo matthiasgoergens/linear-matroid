@@ -830,3 +830,4 @@ import LinearMatroid.OverlapScopes
 import LinearMatroid.HalfElimination
 import LinearMatroid.FilterChanges
 import LinearMatroid.TwoRates
+import LinearMatroid.TreeChannel

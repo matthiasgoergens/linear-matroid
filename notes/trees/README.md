@@ -23,6 +23,7 @@
 * [`RESOLUTION`](RESOLUTION.md) — Paying for different parts of a matroid at different resolutions
 * [`SHARED_REPS`](SHARED_REPS.md) — Share representatives across fractional tree covers
 * [`SIMULTANEOUS_PACKS`](SIMULTANEOUS_PACKS.md) — Preparing comparisons before we know which pairs matter
+* [`TREE_CHANNEL`](TREE_CHANNEL.md) — Learning from the output law of a tree tester
 * [`TREE_ESCAPE`](TREE_ESCAPE.md) — How many extra comparisons can fractional blocking need?
 * [`TREE_PACKING`](TREE_PACKING.md) — Hide disagreements from every public tree at once
 * [`TREE_PRICES`](TREE_PRICES.md) — Comparing across overlapping quota trees
