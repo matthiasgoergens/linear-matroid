@@ -3778,3 +3778,9 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchBridge.ratio
 #print axioms LinearMatroid.BatchBridge.telescope
 #print axioms LinearMatroid.BatchBridge.convolution
+#print axioms LinearMatroid.PriceWindow.noGap
+#print axioms LinearMatroid.PriceWindow.gap
+#print axioms LinearMatroid.PriceWindow.telescope
+#print axioms LinearMatroid.PriceWindow.curvature
+#print axioms LinearMatroid.PriceWindow.restore
+#print axioms LinearMatroid.PriceWindow.precision

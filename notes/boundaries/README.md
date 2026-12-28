@@ -28,6 +28,7 @@
 * [`NOISY_PIVOTS`](NOISY_PIVOTS.md) — Chain pivots with hidden exceptions
 * [`ONE_BIT_RANK`](ONE_BIT_RANK.md) — How much helper rank does one bit cost?
 * [`ORDERED_MAXIMA`](ORDERED_MAXIMA.md) — Sorted set maxima with few private witnesses
+* [`PRICE_WINDOW`](PRICE_WINDOW.md) — Correlating prices to keep every switch in the matching
 * [`RANGE_BILL`](RANGE_BILL.md) — Charge a local solve where uncertainty disappears
 * [`RANGE_CUBE`](RANGE_CUBE.md) — Predicting from fractional cuts without forming intersections
 * [`RANGE_UNION`](RANGE_UNION.md) — Crossing cuts can cost a factor of the comparison height

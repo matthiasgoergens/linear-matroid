@@ -1,5 +1,9 @@
 # Why the order of a batch matters for matching
 
+[Correlated prices](PRICE_WINDOW.md) improve the full logarithm to
+log(2+p/k) for p distinct patterns. Independent prices can pay the
+full previous loss even with just two quotas.
+
 Take an independent batch gaining d winners. Turn on just the new
 winners, one switch at a time. Each displaces one old winner. The
 result is a perfect [displacement matching](REPLAY_CUTS.md), and

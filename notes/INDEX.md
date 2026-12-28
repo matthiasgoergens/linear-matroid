@@ -560,6 +560,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICE_ROUTES`](prices/PRICE_ROUTES.md) — Routing exchange pairs through ordered prices
 * [`PRICE_SPAN`](trees/PRICE_SPAN.md) — Charging the enclosing interval can lose a full logarithm
 * [`PRICE_VOLUME`](prices/PRICE_VOLUME.md) — Forecast only the digits still needed for each dual price
+* [`PRICE_WINDOW`](boundaries/PRICE_WINDOW.md) — Correlating prices to keep every switch in the matching
 * [`PRIOR`](structure/PRIOR.md) — Existing Lean work on offline priority queues
 * [`PRIORITY_RADIUS`](prices/PRIORITY_RADIUS.md) — Shrink in a measure chosen after the comparisons
 * [`PROBE_PACKING`](prediction/PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
