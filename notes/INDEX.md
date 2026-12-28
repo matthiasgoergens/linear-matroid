@@ -264,6 +264,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HALF_ELIMINATION`](projections/HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`HALF_GRAPH`](prices/HALF_GRAPH.md) — Two obstructions to short directed exchange paths
 * [`HALF_GROUPS`](entropy/HALF_GROUPS.md) — Independent on half of each group is enough
+* [`HALF_RELEASE`](projections/HALF_RELEASE.md) — Predict from the excess movement of two bases
 * [`HALF_VOTES`](projections/HALF_VOTES.md) — One unit of prediction advantage per released label
 * [`HALVING_STALL`](lower-bounds/HALVING_STALL.md) — A long pause in halving over bases
 * [`HARD_SPLITS`](rivals/HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs

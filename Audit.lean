@@ -3569,3 +3569,12 @@ open LinearMatroid
 #print axioms LinearMatroid.FaceWidth.closed
 #print axioms LinearMatroid.FaceWidth.increments
 #print axioms LinearMatroid.FaceWidth.robust
+#print axioms LinearMatroid.HalfRelease.square
+#print axioms LinearMatroid.HalfRelease.support
+#print axioms LinearMatroid.HalfRelease.matching
+#print axioms LinearMatroid.HalfRelease.chain
+#print axioms LinearMatroid.HalfRelease.excess
+#print axioms LinearMatroid.HalfRelease.balanced
+#print axioms LinearMatroid.HalfRelease.thinning
+#print axioms LinearMatroid.HalfRelease.layers
+#print axioms LinearMatroid.HalfRelease.budget

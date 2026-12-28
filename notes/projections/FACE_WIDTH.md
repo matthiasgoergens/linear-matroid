@@ -1,5 +1,8 @@
 # When is an approximate sample solve good enough?
 
+[Random releases](HALF_RELEASE.md) predict from two arbitrary starting
+bases, paying only for movement above a quadratic baseline.
+
 A single misplaced unit can destroy almost the entire guarantee of
 [face votes](FACE_VOTES.md). There is a different error measure under
 which the loss is at most one prediction error per bad label. It is

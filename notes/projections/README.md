@@ -17,6 +17,7 @@
 * [`FRACTIONAL_RELEASE`](FRACTIONAL_RELEASE.md) — What must a winning release hit?
 * [`GROUP_COLOURS`](GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
+* [`HALF_RELEASE`](HALF_RELEASE.md) — Predict from the excess movement of two bases
 * [`HALF_VOTES`](HALF_VOTES.md) — One unit of prediction advantage per released label
 * [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
 * [`LINK_PEEL`](LINK_PEEL.md) — Finding useful pairs from one cheap set
