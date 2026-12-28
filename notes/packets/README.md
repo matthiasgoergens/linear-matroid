@@ -13,6 +13,7 @@
 * [`PACKET_MENU`](PACKET_MENU.md) — Sampling hidden predecessor sets with mistakes
 * [`PACKET_RATE`](PACKET_RATE.md) — Repeated keys priced by rank or by count error
 * [`PACKET_SHIFT`](PACKET_SHIFT.md) — Advance packets and repair the order
+* [`PACKET_SLICES`](PACKET_SLICES.md) — How many mistakes can one packet really make?
 * [`PACKET_SPAN`](PACKET_SPAN.md) — Charge each hidden packet for its own span
 * [`PACKET_SPLICE`](PACKET_SPLICE.md) — Witnessing several packet errors in the same order
 * [`PACKET_THRESHOLD`](PACKET_THRESHOLD.md) — Test all extreme rules without sorting the anchors

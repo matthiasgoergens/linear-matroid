@@ -434,6 +434,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKET_RATE`](packets/PACKET_RATE.md) — Repeated keys priced by rank or by count error
 * [`PACKET_RIVALS`](rivals/PACKET_RIVALS.md) — Discover small competing groups by contracting whole packets
 * [`PACKET_SHIFT`](packets/PACKET_SHIFT.md) — Advance packets and repair the order
+* [`PACKET_SLICES`](packets/PACKET_SLICES.md) — How many mistakes can one packet really make?
 * [`PACKET_SPAN`](packets/PACKET_SPAN.md) — Charge each hidden packet for its own span
 * [`PACKET_SPLICE`](packets/PACKET_SPLICE.md) — Witnessing several packet errors in the same order
 * [`PACKET_THRESHOLD`](packets/PACKET_THRESHOLD.md) — Test all extreme rules without sorting the anchors
