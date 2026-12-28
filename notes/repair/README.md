@@ -18,3 +18,4 @@
 * [`SCALE_REPAIR`](SCALE_REPAIR.md) — Repair at progressively finer accuracy
 * [`SQUARE_REPAIR`](SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
 * [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest
+* [`TWO_RATES`](TWO_RATES.md) — Thin the predictable labels or promote the surprises

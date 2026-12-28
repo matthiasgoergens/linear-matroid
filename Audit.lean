@@ -3312,3 +3312,10 @@ open LinearMatroid
 #print axioms LinearMatroid.FilterChanges.independent
 #print axioms LinearMatroid.FilterChanges.pivot
 #print axioms LinearMatroid.FilterChanges.expected
+#print axioms LinearMatroid.TwoRates.thin
+#print axioms LinearMatroid.TwoRates.promote
+#print axioms LinearMatroid.TwoRates.policies
+#print axioms LinearMatroid.TwoRates.ghost
+#print axioms LinearMatroid.TwoRates.variance
+#print axioms LinearMatroid.TwoRates.mixture
+#print axioms LinearMatroid.TwoRates.margin

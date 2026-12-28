@@ -750,6 +750,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TWO_HOP`](exchanges/TWO_HOP.md) — Where new exchanges can appear
 * [`TWO_RADII`](channels/TWO_RADII.md) — Two radii for Gaussian prediction
 * [`TWO_RANKS`](boundaries/TWO_RANKS.md) — Combining two rank functions without sorting
+* [`TWO_RATES`](repair/TWO_RATES.md) — Thin the predictable labels or promote the surprises
 * [`TWO_SIDED`](heaps/TWO_SIDED.md) — Linear comparisons for laminar lower and upper quotas
 * [`TWO_SLOTS`](exchanges/TWO_SLOTS.md) — Two positions per label
 * [`TWO_SUSPECTS`](certificates/TWO_SUSPECTS.md) — Three errors need at least three suspects

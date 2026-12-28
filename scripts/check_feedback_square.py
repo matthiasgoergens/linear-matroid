@@ -1,8 +1,8 @@
-"""Enumerate early coins, adaptive promotions and late tickets with integer masses."""
+"""Enumerate early coins, adaptive rate changes and late tickets with integer masses."""
 from check_batch_repair import scan
 
 
-def check(rank, orders, rows):
+def check(rank, orders, rows, policy="original"):
     n = len(orders[0])
     e = frozenset(range(n))
     masks = [frozenset(j for j in e if b >> j & 1) for b in range(1 << n)]
@@ -17,7 +17,8 @@ def check(rank, orders, rows):
     cases = [run(order) for order in orders]
     votes = {a: [sum(8**(n-len(t)) for _,d in cases for t in masks
                     if j in d[a | t]) for j in e] for a in masks}
-    flags = {a: frozenset(j for j in e if 3*votes[a][j] > len(orders)*9**n)
+    num, den = (1, 3) if policy == "original" else (171, 616)
+    flags = {a: frozenset(j for j in e if den*votes[a][j] > num*len(orders)*9**n)
              for a in masks}
     for a in masks:
         for j in e-a:
@@ -32,13 +33,25 @@ def check(rank, orders, rows):
             group = flags[a]
             for t in masks:
                 ref = a | t
-                for add in masks:
-                    if not add <= group-a:
+                thin = policy == "thin"
+                base = 20 if thin else 4 if policy == "promote" else 6
+                eligible = a-group if thin else group-a
+                for change in masks:
+                    if not change <= eligible:
                         continue
-                    s = ref | add
+                    s = (a-change) | t if thin else ref | change
+                    hits = len(group & d[ref])
+                    if thin:
+                        assert len(bits[s]-group) <= len(bits[ref]-group)
+                        score = 9*(n-len(group))-40*(len(d[ref])-hits)
+                        chance = 3**len(change) * 17**len(eligible-change)
+                    else:
+                        assert len(bits[s] & group) >= len(bits[ref] & group)
+                        score = (120*hits-45*len(group) if base == 4 else
+                                 90*hits-30*len(group))
+                        chance = (base-1)**len(eligible-change)
                     mass = (3**(n-len(a)) * 8**(n-len(t)) *
-                            5**len(group-a-add) * 6**(n-len(group-a)))
-                    assert len(bits[s] & group) >= len(bits[ref] & group)
+                            chance * base**(n-len(eligible)))
                     kept = bits[s] | t
                     one, two = rows | kept, outside | kept
                     h = (bits[one] & rows) | (bits[two] & outside)
@@ -47,17 +60,18 @@ def check(rank, orders, rows):
                     p = len(s)+len(d[s])+len(t-bits[s])
                     total += mass
                     saving += mass*(4*n-9*p-4*len(v)+36*len(h))
-                    target += mass*(3*len(group & d[ref])-len(group))
+                    target += mass*score
                     count += 1
-        assert total == (4*9*6)**n and saving >= target
+        assert total == (4*9*base)**n and 30*saving >= target
     return count
 
 
 if __name__ == '__main__':
     orders = [(0,1,2,3), (3,0,2,1), (2,1,0,3)]
-    total = 0
-    for rank in (lambda x: min(2,len(x)), lambda x: len({min(1,i) for i in x if i != 3})):
-        for b in range(16):
-            rows = frozenset(i for i in range(4) if b >> i & 1)
-            total += check(rank, orders, rows)
-    print(total, 'weighted cases passed')
+    for policy in ("original", "thin", "promote"):
+        total = 0
+        for rank in (lambda x: min(2,len(x)), lambda x: len({min(1,i) for i in x if i != 3})):
+            for b in range(16):
+                rows = frozenset(i for i in range(4) if b >> i & 1)
+                total += check(rank, orders, rows, policy)
+        print(policy, total, 'weighted cases passed')

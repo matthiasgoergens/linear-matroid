@@ -1,5 +1,7 @@
 # Reuse the first coins when choosing a sample
 
+[Thinning by the same flags](TWO_RATES.md) raises the sufficient threshold to 0.15728.
+
 **Theorem.** A predictor making at most **0.157 n** expected membership
 errors on each order of each matroid, in expected linear comparisons,
 suffices for exact Las Vegas optimisation in expected linear comparisons.
