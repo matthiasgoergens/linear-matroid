@@ -1,5 +1,7 @@
 # Charge each report to one of many dependent streams
 
+[Hidden tiers](HIDDEN_TIERS.md) handles adversarial moves, erased samples and unknown per-label rates.
+
 Let k lists of labels have individually uniform random orders.
 Correlate their permutations arbitrarily. Interleave the lists
 however you like, even after seeing all their orders. For every

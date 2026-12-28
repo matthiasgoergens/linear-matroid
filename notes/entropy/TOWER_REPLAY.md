@@ -1,5 +1,7 @@
 # Sparse samples still agree after adversarial erasure
 
+[Hidden tiers](HIDDEN_TIERS.md) handles adversarial moves, erased samples and unknown per-label rates.
+
 [Group replay](GROUP_REPLAY.md) allows very sparse samples.
 [Robust replay](ROBUST_REPLAY.md) allows a constant fraction of a
 fixed-density sample to be erased. We can have both, with a single

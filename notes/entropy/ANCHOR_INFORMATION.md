@@ -1,5 +1,7 @@
 # Exact basis selection under hidden mixtures of product laws
 
+[Hidden tiers](HIDDEN_TIERS.md) handles adversarial moves, erased samples and unknown per-label rates.
+
 [Shared random inputs](READ_KEYS.md) replace independence by a
 bounded incidence condition on the random inputs and pair domination.
 

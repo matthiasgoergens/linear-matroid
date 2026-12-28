@@ -3237,3 +3237,11 @@ open LinearMatroid
 #print axioms LinearMatroid.SuffixLoss.integrate
 #print axioms LinearMatroid.SuffixLoss.bounded
 #print axioms LinearMatroid.SuffixLoss.small
+#print axioms LinearMatroid.HiddenTiers.copies
+#print axioms LinearMatroid.HiddenTiers.precision
+#print axioms LinearMatroid.HiddenTiers.shrink
+#print axioms LinearMatroid.HiddenTiers.eligible
+#print axioms LinearMatroid.HiddenTiers.pair
+#print axioms LinearMatroid.HiddenTiers.streams
+#print axioms LinearMatroid.HiddenTiers.stopBudget
+#print axioms LinearMatroid.HiddenTiers.stopped

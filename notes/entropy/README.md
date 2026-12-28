@@ -18,6 +18,7 @@
 * [`GRAPH_ENTROPY`](GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
 * [`GROUP_REPLAY`](GROUP_REPLAY.md) — Replay a whole group from its latest sampled member
 * [`HALF_GROUPS`](HALF_GROUPS.md) — Independent on half of each group is enough
+* [`HIDDEN_TIERS`](HIDDEN_TIERS.md) — Pay the general comparison rate only for hidden difficult labels
 * [`LOCAL_ENTROPY`](LOCAL_ENTROPY.md) — Local order entropy across matroid cuts
 * [`MASKED_TRANSCRIPT`](MASKED_TRANSCRIPT.md) — Recovering an adaptive transcript from hidden projections
 * [`MONOTONE_SLOTS`](MONOTONE_SLOTS.md) — Many copies of one shuffle, in arbitrary monotone layouts

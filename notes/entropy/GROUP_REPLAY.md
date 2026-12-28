@@ -1,5 +1,7 @@
 # Replay a whole group from its latest sampled member
 
+[Hidden tiers](HIDDEN_TIERS.md) handles adversarial moves, erased samples and unknown per-label rates.
+
 The [sparse sampling extension](TOWER_REPLAY.md) allows adversarial erasures even when the sampling rate tends to zero.
 
 [Charging individual streams](STREAM_REPLAY.md) permits arbitrary dependence among k streams with uniform internal orders for O(n L(k)) comparisons.

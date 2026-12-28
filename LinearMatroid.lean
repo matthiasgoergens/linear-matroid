@@ -815,3 +815,4 @@ import LinearMatroid.PathToll
 import LinearMatroid.GroupReplay
 import LinearMatroid.StreamReplay
 import LinearMatroid.SuffixLoss
+import LinearMatroid.HiddenTiers

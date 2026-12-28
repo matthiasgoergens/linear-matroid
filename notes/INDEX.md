@@ -252,6 +252,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HIDDEN_PIVOT`](prediction/HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
 * [`HIDDEN_SAMPLE`](certificates/HIDDEN_SAMPLE.md) — Sampling hidden short explanations
 * [`HIDDEN_TARGETS`](certificates/HIDDEN_TARGETS.md) — Testing a menu when the useful rows are hidden
+* [`HIDDEN_TIERS`](entropy/HIDDEN_TIERS.md) — Pay the general comparison rate only for hidden difficult labels
 * [`HIDDEN_WIRES`](certificates/HIDDEN_WIRES.md) — The algorithm need never see the circuit
 * [`HOLD_BIN`](rivals/HOLD_BIN.md) — Two choices after filtering by span
 * [`HYBRID_CHARGES`](batches/HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
