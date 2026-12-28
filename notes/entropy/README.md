@@ -34,6 +34,7 @@
 * [`ROBUST_REPLAY`](ROBUST_REPLAY.md) — A hard matroid would force shared information after adversarial erasures
 * [`SPARSE_PROJECTIONS`](SPARSE_PROJECTIONS.md) — Projections can miss a graph of pairs
 * [`STAR_ENTROPY`](STAR_ENTROPY.md) — Learning any graph of comparisons in O(n + H)
+* [`STREAM_REPLAY`](STREAM_REPLAY.md) — Charge each report to one of many dependent streams
 * [`SUBORDER_CUT`](SUBORDER_CUT.md) — Exact optimisation from the information shared by two suborders
 * [`SWEEP_REPLAY`](SWEEP_REPLAY.md) — Adaptive monotone probes give sublinear information on hard inputs
 * [`THIN_VIEW`](THIN_VIEW.md) — One hidden sample suffices if it loses information

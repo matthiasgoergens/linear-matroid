@@ -3227,3 +3227,8 @@ open LinearMatroid
 #print axioms LinearMatroid.GroupReplay.rich
 #print axioms LinearMatroid.GroupReplay.one
 #print axioms LinearMatroid.GroupReplay.two
+#print axioms LinearMatroid.StreamReplay.owner
+#print axioms LinearMatroid.StreamReplay.route
+#print axioms LinearMatroid.StreamReplay.squeeze
+#print axioms LinearMatroid.StreamReplay.enough
+#print axioms LinearMatroid.StreamReplay.amplify

@@ -1,5 +1,7 @@
 # One hidden sample suffices if it loses information
 
+[Assigning reports to streams](STREAM_REPLAY.md) gives explicit bounds for growing numbers of streams and sparse hidden projections.
+
 [Group replay](GROUP_REPLAY.md) allows nonuniform sampling and gives an explicit near-log-star dependence on source sharing.
 
 [Sparse views](VIEW_REPLAY.md) uses two suborders with small mutual

@@ -1,5 +1,7 @@
 # Replay a whole group from its latest sampled member
 
+[Charging individual streams](STREAM_REPLAY.md) permits arbitrary dependence among k streams with uniform internal orders for O(n L(k)) comparisons.
+
 A sample can be very sparse. Write
 
     H(d) = 1 + log* d,     L(d) = ceil(H(d) log₂²(2H(d))).

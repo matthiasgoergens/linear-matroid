@@ -1,5 +1,7 @@
 # Paying entropy deficit on a projection
 
+[Stream replay](STREAM_REPLAY.md#a-sparse-projection-chosen-after-seeing-the-order) uses single-label coverage and pays the mean conditional divergence with an absolute constant.
+
 [Sparse projections](SPARSE_PROJECTIONS.md) allow any O(n) missing
 pairs, including the twins at the end of this note.
 

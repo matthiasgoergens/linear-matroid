@@ -672,6 +672,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect
 * [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time
 * [`STOPPED_PRICES`](cuts/STOPPED_PRICES.md) — What fraction of the masks separate each pair?
+* [`STREAM_REPLAY`](entropy/STREAM_REPLAY.md) — Charge each report to one of many dependent streams
 * [`SUBMODULAR_PIVOT`](batches/SUBMODULAR_PIVOT.md) — Choose one cover with a submodular cost
 * [`SUBORDER_CUT`](entropy/SUBORDER_CUT.md) — Exact optimisation from the information shared by two suborders
 * [`SUBSORT`](channels/SUBSORT.md) — Beating sorting for arbitrary matroids

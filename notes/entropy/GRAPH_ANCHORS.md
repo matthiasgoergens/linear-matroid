@@ -1,5 +1,7 @@
 # Overlapping neighbourhoods suffice for exact basis selection
 
+[Charging streams separately](STREAM_REPLAY.md) replaces dependence on maximum degree by a near-log-star dependence on fractional chromatic number.
+
 Let a known undirected graph on the labels have closed neighbourhoods
 N[i] of size at most b. In the reference law require only that
 

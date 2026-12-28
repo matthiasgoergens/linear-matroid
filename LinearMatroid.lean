@@ -813,3 +813,4 @@ import LinearMatroid.PriceVolume
 import LinearMatroid.RowBlocks
 import LinearMatroid.PathToll
 import LinearMatroid.GroupReplay
+import LinearMatroid.StreamReplay
