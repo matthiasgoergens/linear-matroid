@@ -3653,3 +3653,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketPrice.round
 #print axioms LinearMatroid.PacketDefect.trim
 #print axioms LinearMatroid.PacketDefect.select
+#print axioms LinearMatroid.RetiredAnchor.tail
+#print axioms LinearMatroid.RetiredAnchor.average
+#print axioms LinearMatroid.RetiredAnchor.telescoping

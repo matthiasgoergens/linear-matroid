@@ -246,3 +246,6 @@ minimax and composition with matroid solvers are written proofs.
 algorithm on finite priors, checks chain and gap certificates by
 transitive closure, and uses sorting in place of final multiselection.
 It does not implement the minimax compiler.
+
+[Keeping retired anchors](../pivots/RETIRED_ANCHOR.md) handles unequal
+packet sizes and arbitrary local prediction prices on matroids.

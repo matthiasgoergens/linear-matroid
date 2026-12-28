@@ -192,3 +192,7 @@ than linear entropy. Unlike [hard splits](../rivals/HARD_SPLITS.md)
 we do not infer conditional distributional hardness within packets.
 The new requirement is that any short description of where to use
 structurally easier solvers must fail on most of the mass.
+
+[Retired anchors](RETIRED_ANCHOR.md) allow the proposed order to
+have hidden exceptions. For the comparison-plus-error price, each
+exception costs O(λ) even if it crosses many packets.
