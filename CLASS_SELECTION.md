@@ -1,5 +1,9 @@
 # Selection after all two-row rejections
 
+[Variation of simplification nullity](CLASS_VARIATION.md) counts
+exactly the misses of the two-outsider test and gives a linear
+solver when a hidden layout permits one independent crossing.
+
 Let A be any basis of a rank-r matroid M, B its complement, n the
 total size. Fix the weight order inside A. All priorities are strict
 after public tie breaking. For each prefix P of A, including the

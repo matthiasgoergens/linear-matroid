@@ -1,5 +1,9 @@
 # Learning where the groups compete
 
+[Variation of simplification nullity](CLASS_VARIATION.md) counts
+exactly the misses of the two-outsider test and gives a linear
+solver when a hidden layout permits one independent crossing.
+
 Suppose we have chosen groups for separate [set-valued drains](DRAIN_GREEDY.md).
 We can allow every group to have the wrong number of winners, even
 when their errors add up to a linear fraction of the ground set.

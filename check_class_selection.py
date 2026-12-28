@@ -21,6 +21,8 @@ def check(rank, A, order):
     assert not G & lost and len(H-G) == err
     P, Y, expected = set(), set(), set()
     threshold = len(A)
+    defect = 0
+    hidden = set()
     for x in order:
         if any(rank(P | set(t) | {x}) == rank(P | set(t))
                for i in range(3 if x in A else 2) for t in combinations(Y,i)):
@@ -28,6 +30,35 @@ def check(rank, A, order):
         if x not in G and x not in expected:
             threshold = min(threshold, rank(P | Y))
         (P if x in A else Y).add(x)
+        # Simplification of just the currently cheap outsiders.
+        reps = []
+        for y in sorted(Y):
+            if rank(P | {y}) > len(P) and all(
+                    rank(P | {y,z}) == len(P)+2 for z in reps):
+                reps.append(y)
+        new = len(reps) + len(P) - rank(P | Y)
+        assert 0 <= new <= defect + 1
+        if new > defect:
+            hidden.add(x)
+        defect = new
+        if defect:
+            # In every ordering of these outsiders, some pair has
+            # independent projections at the cut before the earlier one.
+            def witness(layout):
+                rows = set(P)
+                for i,y in enumerate(layout):
+                    rows.update(b for b in A if rank((A-{b}) | {y}) == len(A))
+                    frozen = P | (A-rows)
+                    if any(rank(frozen | {y,z}) == len(frozen)+2
+                           for z in layout[i+1:]):
+                        return True
+                return False
+            orders = permutations(reps) if len(reps) <= 5 else [reps, reps[::-1]]
+            assert all(witness(perm) for perm in orders)
+    assert len(hidden.intersection(H)) == err
+    assert defect == 0
+    assert hidden == B.union(A) - G - lost
+    stats['hidden rejections'] += len(hidden)
     assert expected == lost, (order, A, expected, lost)
     assert err <= len(A) - threshold
     stats['cases'] += 1

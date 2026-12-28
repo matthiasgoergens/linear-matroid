@@ -3184,3 +3184,12 @@ open LinearMatroid
 #print axioms LinearMatroid.RivalDrain.covered
 #print axioms LinearMatroid.RivalDrain.extend
 #print axioms LinearMatroid.RivalDrain.depth
+#print axioms LinearMatroid.ClassVariation.lower
+#print axioms LinearMatroid.ClassVariation.outsider
+#print axioms LinearMatroid.ClassVariation.row
+#print axioms LinearMatroid.ClassVariation.perm
+#print axioms LinearMatroid.ClassVariation.pairRank
+#print axioms LinearMatroid.ClassVariation.noPair
+#print axioms LinearMatroid.ClassVariation.trigger
+#print axioms LinearMatroid.ClassVariation.independent
+#print axioms LinearMatroid.ClassVariation.zero
