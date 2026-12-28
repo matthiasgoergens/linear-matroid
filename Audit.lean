@@ -3135,3 +3135,10 @@ open LinearMatroid
 #print axioms LinearMatroid.SharedReps.retention
 #print axioms LinearMatroid.SharedReps.reversedMass
 #print axioms LinearMatroid.SharedReps.matchingMass
+#print axioms LinearMatroid.TreeSlots.routedWidth
+#print axioms LinearMatroid.TreeSlots.minimum
+#print axioms LinearMatroid.TreeSlots.tableCapacity
+#print axioms LinearMatroid.TreeSlots.tableRoute
+#print axioms LinearMatroid.TreeSlots.completion
+#print axioms LinearMatroid.TreeSlots.quarter
+#print axioms LinearMatroid.TreeSlots.scaleUnique

@@ -1,5 +1,9 @@
 # How much paired width remains after comparisons?
 
+[Routing through gap prices](TREE_SLOTS.md) characterises exactly
+which comparisons a tree can cover. Testing its cuts independently
+can lose a logarithmic factor even on a matching.
+
 We can reuse [delayed packs](DELAY_PACKS.md) after learning comparisons.
 There is an exact way to measure its structural parameter with **only
 orders still possible**. This also gives a limitation on preparation

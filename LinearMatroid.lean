@@ -793,3 +793,4 @@ import LinearMatroid.SimultaneousPacks
 import LinearMatroid.Rival
 import LinearMatroid.RivalBlocks
 import LinearMatroid.SharedReps
+import LinearMatroid.TreeSlots

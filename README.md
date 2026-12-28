@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Routing through gap prices](TREE_SLOTS.md) characterises exactly
+which comparisons a tree can cover. Testing its cuts independently
+can lose a logarithmic factor even on a matching.
+
 [Testing disagreements on trees](TREE_PACKING.md) gives a single
 posterior coupling on arbitrary matroids that hides inversions from
 every fixed tree, even with extra true comparisons chosen in hindsight.

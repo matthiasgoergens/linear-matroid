@@ -1,5 +1,9 @@
 # Hide disagreements from every public tree at once
 
+[Routing through gap prices](TREE_SLOTS.md) characterises exactly
+which comparisons a tree can cover. Testing its cuts independently
+can lose a logarithmic factor even on a matching.
+
 [Shared representatives](SHARED_REPS.md) yield a test for **arbitrary**
 matroids, with no assumption about a public family covering all bases.
 The test asks what any proposed hard distribution must look like
