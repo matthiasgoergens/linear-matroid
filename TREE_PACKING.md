@@ -1,5 +1,10 @@
 # Hide disagreements from every public tree at once
 
+[Sampling adaptive trees](ADAPTIVE_TREES.md) lets a tester spend
+comparisons to discover rivals. A predictor uses O(log(2 + log* n))
+tester runs and O(n) further expected comparisons at fixed accuracy
+and width. Finding a universally effective tester remains open.
+
 [Routing through gap prices](TREE_SLOTS.md) characterises exactly
 which comparisons a tree can cover. Testing its cuts independently
 can lose a logarithmic factor even on a matching.

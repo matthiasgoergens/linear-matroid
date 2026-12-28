@@ -8,7 +8,7 @@ from random import Random
 from check_simultaneous_packs import layout
 
 
-def trial(rng, counts, sparse):
+def trial(rng, counts, sparse, empirical=False):
     n = rng.randrange(12, 60)
     labels = range(n)
     trees = []
@@ -29,6 +29,9 @@ def trial(rng, counts, sparse):
         if 0 <= a < n and 0 <= b < n:
             reach[min(a, b)] |= 1 << max(a, b)
 
+    tickets = [i for i, (w, _, _) in enumerate(trees) for _ in range(w)]
+    pool = rng.choices(tickets, k=6) if empirical else []
+    crossed, missed = set(), set()
     reps = [list(labels), list(labels)]
     replay = []
     j = 1
@@ -47,7 +50,15 @@ def trial(rng, counts, sparse):
                 for e in combinations(group, 2):
                     co[e] += w
         for (x, y), mass in co.items():
-            if mass >= 4:
+            seen = mass >= 4
+            if empirical:
+                seen = any(y in blocks.get((i, x), ()) for i in pool[:j])
+                if mass >= 4 and (x, y) not in crossed:
+                    crossed.add((x, y))
+                    if not seen:
+                        missed.add((x, y))
+                        counts['missed'] += 1
+            if seen:
                 compare(reps[0][x], reps[1][y])
                 compare(reps[0][y], reps[1][x])
         for side in range(2):
@@ -60,9 +71,12 @@ def trial(rng, counts, sparse):
             sign = 1-2*side
             absent = n if not side else -1
             new = []
+            if empirical:
+                drawn = rng.choices(tickets, k=2)
             for x in labels:
-                drawn = rng.choices(incident[x], k=3) if incident[x] else []
-                options = {old[z] for i in drawn for z in blocks[i, x] if old[z] in keep}
+                if not empirical:
+                    drawn = rng.choices(incident[x], k=3) if incident[x] else []
+                options = {old[z] for i in drawn for z in blocks.get((i, x), ()) if old[z] in keep}
                 if old[x] in keep:
                     options.add(old[x])
                 for v in options:
@@ -76,13 +90,27 @@ def trial(rng, counts, sparse):
             replay.append((side, old, new, reps[1-side], paths, blocks, keep, cap))
             reps[side] = new
         j += 1
-    for a in reps[0]:
-        for b in reps[1]:
-            compare(a, b)
+    if not empirical:
+        for a in reps[0]:
+            for b in reps[1]:
+                compare(a, b)
     for x in reversed(labels):
         for y in range(x+1, n):
             if reach[x] >> y & 1:
                 reach[x] |= reach[y]
+
+    if empirical:
+        # Deliberately avoid using the true order for tie breaking.
+        pred = [{z for z in labels if reach[z] >> x & 1} for x in labels]
+        key = [max(reps[1][z] for z in pred[x]) for x in labels]
+        remaining = set(labels)
+        topo = {}
+        while remaining:
+            x = rng.choice([x for x in remaining if pred[x] & remaining == {x}])
+            topo[x] = len(topo)
+            remaining.remove(x)
+        proxy = [(key[x], topo[x]) for x in labels]
+        assert all(proxy[z] <= proxy[x] for x in labels for z in pred[x])
 
     # Select independently on each tree, allowing requests other than
     # those that eventually earn full coverage.
@@ -128,6 +156,14 @@ def trial(rng, counts, sparse):
                     counts['corners'] += 1
             live.difference_update(bad)
     for (x, y), total in mass.items():
+        if empirical:
+            if proxy[y] < proxy[x] and (x, y) not in missed:
+                assert total < 4 + deleted[x] + deleted[y]
+                counts['reversed'] += 1
+            if not (reach[x] >> y & 1) and total >= 4 + deleted[x] + deleted[y] and (x, y) not in crossed:
+                assert proxy[x] < proxy[y]
+                counts['proxy_only'] += 1
+            continue
         if not (reach[x] >> y & 1):
             assert total < 4 + deleted[x] + deleted[y]
             counts['mass_checks'] += 1
@@ -143,3 +179,8 @@ if __name__ == '__main__':
     for _ in range(300):
         trial(rng, counts, _ % 2)
     print(dict(counts))
+
+    empirical_counts = Counter()
+    for i in range(300):
+        trial(rng, empirical_counts, i % 2, empirical=True)
+    print(dict(empirical_counts))

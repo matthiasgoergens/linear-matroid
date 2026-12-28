@@ -3142,3 +3142,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TreeSlots.completion
 #print axioms LinearMatroid.TreeSlots.quarter
 #print axioms LinearMatroid.TreeSlots.scaleUnique
+#print axioms LinearMatroid.AdaptiveTrees.bound
+#print axioms LinearMatroid.AdaptiveTrees.monotone
+#print axioms LinearMatroid.AdaptiveTrees.noWitness
+#print axioms LinearMatroid.AdaptiveTrees.score
+#print axioms LinearMatroid.AdaptiveTrees.retention

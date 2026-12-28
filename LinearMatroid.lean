@@ -794,3 +794,4 @@ import LinearMatroid.Rival
 import LinearMatroid.RivalBlocks
 import LinearMatroid.SharedReps
 import LinearMatroid.TreeSlots
+import LinearMatroid.AdaptiveTrees
