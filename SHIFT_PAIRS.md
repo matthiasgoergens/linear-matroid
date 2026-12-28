@@ -1,5 +1,10 @@
 # A quadratic cost for guessing where to compare
 
+[Random pairing versus fixed batches](CLONE_BATCH.md) gives sharp
+one-round prediction bounds for p groups of interchangeable labels.
+Random comparisons cost Θ(n + p²) in the worst case and a fixed
+comparison graph costs Θ(np).
+
 [The last nonlocal rival](RIVAL_BLOCKS.md) gives expected
 O(n log(2 + log* n)) comparisons at bounded fractional tree load
 and width, allowing unboundedly many groups per target.

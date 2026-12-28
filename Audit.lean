@@ -3161,3 +3161,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TreeReplay.transport
 #print axioms LinearMatroid.TreeReplay.triangle
 #print axioms LinearMatroid.TreeReplay.change
+#print axioms LinearMatroid.CloneBatch.anchor
+#print axioms LinearMatroid.CloneBatch.rectangle
+#print axioms LinearMatroid.CloneBatch.hidden
+#print axioms LinearMatroid.CloneBatch.sameLeft
+#print axioms LinearMatroid.CloneBatch.scaled

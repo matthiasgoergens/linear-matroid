@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random pairing versus fixed batches](CLONE_BATCH.md) gives sharp
+one-round prediction bounds for p groups of interchangeable labels.
+Random comparisons cost Θ(n + p²) in the worst case and a fixed
+comparison graph costs Θ(np).
+
 [Choosing rivals after sampling](TREE_REPLAY.md) gives a constant
 number of adaptive tester runs for certain random tree distributions.
 The matching can change with the sample. The general case remains open.

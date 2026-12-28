@@ -1,5 +1,10 @@
 # Advance packets and repair the order
 
+[Random pairing versus fixed batches](CLONE_BATCH.md) gives sharp
+one-round prediction bounds for p groups of interchangeable labels.
+Random comparisons cost Θ(n + p²) in the worst case and a fixed
+comparison graph costs Θ(np).
+
 [Sampling packet anchors](PACKET_ANCHORS.md) removes the colour
 condition for prediction and replaces sorting the proxy keys by
 a submodular count query, also improving the expected exact bound.

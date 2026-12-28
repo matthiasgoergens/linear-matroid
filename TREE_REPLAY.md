@@ -1,5 +1,10 @@
 # Choose the competing pairs after seeing the sample
 
+[Random pairing versus fixed batches](CLONE_BATCH.md) gives sharp
+one-round prediction bounds for p groups of interchangeable labels.
+Random comparisons cost Θ(n + p²) in the worst case and a fixed
+comparison graph costs Θ(np).
+
 Consider a procedure that spends comparisons to suggest where to look
 for competition. It returns a binary tree on some of the labels. We'd
 like to sample it a constant number of times, use [simultaneous
