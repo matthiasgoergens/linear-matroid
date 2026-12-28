@@ -9,6 +9,7 @@
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
 * [`FRACTIONAL_RELEASE`](FRACTIONAL_RELEASE.md) — What must a winning release hit?
+* [`GROUP_COLOURS`](GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors

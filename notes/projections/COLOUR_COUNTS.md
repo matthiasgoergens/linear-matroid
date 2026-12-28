@@ -1,5 +1,7 @@
 # Pay for three-row certificates by estimating win counts
 
+[Overlapping groups](GROUP_COLOURS.md) cover four-row witnesses containing any suggested pair, and give a second-moment bound for winners with many alternative pairs.
+
 Fix any basis B of rank q on n labels, with a strict cheap-first order.
 Write F(T) for the free optimum after contracting B − T, for T ⊆ B.
 It has size |T|. Releasing more rows preserves every free winner.

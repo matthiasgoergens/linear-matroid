@@ -234,6 +234,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GRAPH_ANCHORS`](entropy/GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
 * [`GRAPH_ENTROPY`](entropy/GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
+* [`GROUP_COLOURS`](projections/GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`GROUP_FORECAST`](prices/GROUP_FORECAST.md) — Passing the sibling-order obstruction with chronological reports
 * [`GROUP_LEAKAGE`](rivals/GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
 * [`GROUP_PORTAL`](cuts/GROUP_PORTAL.md) — Deterministic prediction when one key has many copies
