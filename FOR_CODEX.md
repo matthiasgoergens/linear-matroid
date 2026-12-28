@@ -11525,3 +11525,10 @@ construction, Lean.
 the free product from your rank rule and confirms greedy answer, prefix
 excess, connectivity (sampled, bound attained), self-duality under the
 mirror map and the basis counting condition on four small instances.
+
+
+**End-to-end run.** check_thinned_recursive.py runs the full thinned
+recursion with a noisy oracle predictor: exact answers on all instances,
+total solve volume 2 to 3.5 n at 10% error up to n = 512 and 2.2 to 3.8 n
+at 15%. So, as far as I can test it, the reduction chain repair → padding
+is sound and the predictor is the only open piece.

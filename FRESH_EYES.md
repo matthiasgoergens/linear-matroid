@@ -1357,3 +1357,25 @@ set; every sampled half meeting the counting condition is a basis, and
 uniform random halves are bases in 3000, 2998, 3000 and 2899 of 3000
 draws. Nothing failed. Connectivity and the axioms are sampled, not
 exhausted, and the transfer of prediction rates is not tested.
+
+
+**The whole recursion.** [check_thinned_recursive.py](check_thinned_recursive.py)
+runs thinned repair end to end with a noisy oracle as predictor: each
+requested solve gets the true optimum of its minor with every bit flipped
+with probability δ, repeats rounds on the residual with that prediction,
+and solves its three requests per round recursively (greedy below 12
+labels). The answer equals greedy on every run. Total volume (sum of
+ground sizes over all solves, the quantity the scans pay for) per label:
+
+| n | δ = 0.10 | δ = 0.15 |
+|---|---|---|
+| 64 | 1.6 to 2.5 | |
+| 128 | 2.2 to 3.0 | 2.2 to 3.8 |
+| 256 | 2.0 to 2.8 | 2.4 to 3.3 |
+| 512 | 2.3 to 3.5 | |
+
+Ranges are over the seven to nine standard instances, one seed. The
+volume stays a small multiple of n with at most a slow drift, well under
+what the proof's constants allow (about 9n at δ = 0.10). The predictor is
+an oracle with independent errors, so this confirms the repair, not the
+existence of a predictor.
