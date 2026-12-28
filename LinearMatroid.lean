@@ -868,3 +868,4 @@ import LinearMatroid.TicketReplay
 import LinearMatroid.BatchSpill
 import LinearMatroid.BatchWindows
 import LinearMatroid.LocalRecord
+import LinearMatroid.NoisyProbe

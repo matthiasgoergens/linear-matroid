@@ -3498,3 +3498,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalRecord.expansion
 #print axioms LinearMatroid.LocalRecord.separated
 #print axioms LinearMatroid.LocalRecord.marginal
+#print axioms LinearMatroid.NoisyProbe.localSim
+#print axioms LinearMatroid.NoisyProbe.bounded
+#print axioms LinearMatroid.NoisyProbe.unbiased
