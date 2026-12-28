@@ -285,3 +285,7 @@ double counting, the uniform count and bias inequalities, the
 forced-group implication, the union and prefix bounds, and final absorption.
 The adaptive algorithm, matroid reductions and information argument
 are written proofs.
+
+[Bounded rank defect](DENSE_PROBE.md) answers this for requests
+within a fixed additive rank error of uniform on every subset,
+including paving and dual paving matroids.

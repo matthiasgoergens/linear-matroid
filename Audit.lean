@@ -3714,3 +3714,13 @@ open LinearMatroid
 #print axioms LinearMatroid.CocircuitProbe.uniformCounts
 #print axioms LinearMatroid.CocircuitProbe.uniformBias
 #print axioms LinearMatroid.CocircuitProbe.uniformForced
+#print axioms LinearMatroid.DenseProbe.escape
+#print axioms LinearMatroid.DenseProbe.suffix
+#print axioms LinearMatroid.DenseProbe.inside
+#print axioms LinearMatroid.DenseProbe.simultaneous
+#print axioms LinearMatroid.DenseProbe.rectangle
+#print axioms LinearMatroid.DenseProbe.trim
+#print axioms LinearMatroid.DenseProbe.leftover
+#print axioms LinearMatroid.DenseProbe.rankBill
+#print axioms LinearMatroid.DenseProbe.contradictionOfDefect
+#print axioms LinearMatroid.DenseProbe.conditionStep

@@ -918,3 +918,4 @@ import LinearMatroid.PairedProbe
 import LinearMatroid.MovingCut
 import LinearMatroid.BackwardProbe
 import LinearMatroid.CocircuitProbe
+import LinearMatroid.DenseProbe
