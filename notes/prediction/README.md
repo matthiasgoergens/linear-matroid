@@ -7,6 +7,7 @@
 * [`AUXILIARY_PAIRS`](AUXILIARY_PAIRS.md) — How much can auxiliary problems cancel?
 * [`BATCH_SPILL`](BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
 * [`BATCH_WINDOWS`](BATCH_WINDOWS.md) — Which wrong guesses can cancel together?
+* [`BUCKET_PROBES`](BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CONTEXT_MENU`](CONTEXT_MENU.md) — Testing many block partitions with one sorted sample

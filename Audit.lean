@@ -3593,3 +3593,6 @@ open LinearMatroid
 #print axioms LinearMatroid.FractionalProbes.dual
 #print axioms LinearMatroid.FractionalProbes.joint
 #print axioms LinearMatroid.FractionalProbes.width
+#print axioms LinearMatroid.FractionalProbes.dualGap
+#print axioms LinearMatroid.FractionalProbes.bucketGap
+#print axioms LinearMatroid.FractionalProbes.gapOfFewTies

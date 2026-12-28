@@ -77,6 +77,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BRANCH_QUOTA`](heaps/BRANCH_QUOTA.md) — Choosing safe caps on a branching quota tree
 * [`BUCKET_ADVICE`](entropy/BUCKET_ADVICE.md) — Learning ordered buckets from unreliable advice
 * [`BUCKET_GRAPH`](batches/BUCKET_GRAPH.md) — Correcting guessed comparisons using only set extrema
+* [`BUCKET_PROBES`](prediction/BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`BUCKET_RETENTION`](adaptive-tests/BUCKET_RETENTION.md) — How much of a prediction can we contract?
 * [`BUTTERFLY`](adaptive-tests/BUTTERFLY.md) — Exponential comparison graphs are sometimes necessary
 * [`CALIBRATED`](rivals/CALIBRATED.md) — A random reference basis with exactly the right marginals

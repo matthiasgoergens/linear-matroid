@@ -100,7 +100,7 @@ def check_tables(m, low, high, stats):
     stats[m, str(sum(weights))] += 1
 
 
-def check():
+def check(test=check_tables):
     stats = Counter()
     seen = set()
     bits = [1 << i for i in range(6)]
@@ -124,7 +124,7 @@ def check():
                 high = tuple(ranks[s] for s in masks)
                 if (low, high) not in seen:
                     seen.add((low, high))
-                    check_tables(y.bit_count(), low, high, stats)
+                    test(y.bit_count(), low, high, stats)
     print(stats)
 
 

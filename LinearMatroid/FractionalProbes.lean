@@ -57,18 +57,18 @@ theorem countHits {β : Type} (xs : List α) (ss : List β)
 
 /-- The synthetic witnesses are counted against every other scenario
 which moves them in their favourable direction. -/
-theorem dual (xs : List α) (m k : Nat) (L R : List (α → Nat))
+theorem dualGap (xs : List α) (m gap k : Nat) (L R : List (α → Nat))
     (f g : (α → Nat) → Nat) (W H : (α → Nat) → Mask α)
     (cover : ∀ x i, 1 ≤ i → i ≤ m →
       2*k ≤ sizeOfMask (fun s => s x < i) L + sizeOfMask (fun s => i ≤ s x) R)
-    (width : ∀ u, (∀ x, u x ≤ m) → m ≤ sizeOfMask (W u) xs + sizeOfMask (H u) xs)
+    (width : ∀ u, (∀ x, u x ≤ m) → gap ≤ sizeOfMask (W u) xs + sizeOfMask (H u) xs)
     (early : ∀ u x, (∀ y, u y ≤ m) → W u x → u x < m)
     (late : ∀ u x, (∀ y, u y ≤ m) → H u x → 0 < u x)
     (left : ∀ u s, (∀ y, u y ≤ m) →
       sizeOfMask (fun x => W u x ∧ s x ≤ u x) xs ≤ f s)
     (right : ∀ u s, (∀ y, u y ≤ m) →
       sizeOfMask (fun x => H u x ∧ u x ≤ s x) xs ≤ g s) :
-    k*m ≤ (L.map f).sum + (R.map g).sum := by
+    k*gap ≤ (L.map f).sum + (R.map g).sum := by
   have ex (x : α) := splitSlot (fun i => sizeOfMask (fun s => s x < i) L)
     (fun i => sizeOfMask (fun s => i ≤ s x) R) m k (cover x)
   let u := fun x => choose (ex x)
@@ -83,6 +83,20 @@ theorem dual (xs : List α) (m k : Nat) (L R : List (α → Nat))
   have := Nat.mul_le_mul_left k (width u ok)
   rw [Nat.mul_add] at this
   omega
+
+theorem dual (xs : List α) (m k : Nat) (L R : List (α → Nat))
+    (f g : (α → Nat) → Nat) (W H : (α → Nat) → Mask α)
+    (cover : ∀ x i, 1 ≤ i → i ≤ m →
+      2*k ≤ sizeOfMask (fun s => s x < i) L + sizeOfMask (fun s => i ≤ s x) R)
+    (width : ∀ u, (∀ x, u x ≤ m) → m ≤ sizeOfMask (W u) xs + sizeOfMask (H u) xs)
+    (early : ∀ u x, (∀ y, u y ≤ m) → W u x → u x < m)
+    (late : ∀ u x, (∀ y, u y ≤ m) → H u x → 0 < u x)
+    (left : ∀ u s, (∀ y, u y ≤ m) →
+      sizeOfMask (fun x => W u x ∧ s x ≤ u x) xs ≤ f s)
+    (right : ∀ u s, (∀ y, u y ≤ m) →
+      sizeOfMask (fun x => H u x ∧ u x ≤ s x) xs ≤ g s) :
+    k*m ≤ (L.map f).sum + (R.map g).sum := by
+  exact dualGap xs m m k L R f g W H cover width early late left right
 
 end LinearMatroid.FractionalProbes
 
@@ -140,5 +154,54 @@ theorem width (M : Rank α) (Z : Mask α) (P : α → Mask α) (anchors : List �
     unfold sizeOfMask at *
     simp only [tally]
     grind
+
+end LinearMatroid.FractionalProbes
+
+namespace LinearMatroid.FractionalProbes
+open Freeze
+variable {α : Type}
+
+/-- P is the prefix before a bucket, X the bucket outsiders, Y its anchors.
+Z is forced in for the early-anchor scan and absent for the late one. -/
+structure Bucket (α : Type) where
+  P : Mask α
+  X : Mask α
+  Y : Mask α
+
+def gainY (M : Rank α) (P Y : Mask α) := M.r (join P Y) - M.r P
+
+def first (M : Rank α) (Z : Mask α) (b : Bucket α) :=
+  gainY M (join Z b.P) b.Y
+
+def last (M : Rank α) (b : Bucket α) :=
+  gainY M (join b.P b.X) b.Y
+
+def loss (M : Rank α) (Z : Mask α) (b : Bucket α) :=
+  first M Z b - gainY M (join (join Z b.P) b.X) b.Y
+
+theorem bucketGap (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (Z : Mask α) (bs : List (Bucket α)) :
+    (bs.map (first M Z)).sum ≤ (bs.map (last M)).sum + (bs.map (loss M Z)).sum := by
+  induction bs with
+  | nil => simp
+  | cons b bs ih =>
+    have h := dr M xs full (A := join b.P b.X) (B := join (join Z b.P) b.X)
+      (fun _ u => Or.imp Or.inr id u) b.Y
+    simp only [List.map_cons,List.sum_cons]
+    have step : first M Z b ≤ last M b + loss M Z b := by
+      unfold loss last gainY
+      omega
+    omega
+
+theorem gapOfFewTies (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (Z : Mask α) (bs : List (Bucket α)) (f m t : Nat)
+    (count : f + (bs.map (first M Z)).sum = m)
+    (few : f < t → (bs.map (loss M Z)).sum + t ≤ m) :
+    t ≤ f + (bs.map (last M)).sum := by
+  have := bucketGap M xs full Z bs
+  by_cases h : f < t
+  · specialize few h
+    omega
+  · omega
 
 end LinearMatroid.FractionalProbes

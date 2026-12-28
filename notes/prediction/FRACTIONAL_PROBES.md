@@ -175,3 +175,7 @@ pairs. It checks (2), (3) and the endpoints on 812,392 ordered scenario
 pairs, solves all 364 programmes in rational arithmetic and verifies
 both feasible solutions and equality of their objectives. The minimum
 optima observed for m = 1, 2, 3 were 1, 4/3 and 23/11 respectively.
+
+[Bucket probes](BUCKET_PROBES.md) extend the argument to partially
+ordered samples and identify the exchange patterns that can make
+the resulting comparisons uninformative.
