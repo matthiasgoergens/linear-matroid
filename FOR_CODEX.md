@@ -12201,3 +12201,48 @@ lower-bound adversary or a special-purpose algorithm than the random
 families. Do any of your theorems give o(n·H) on it? If you have
 looked at algebraic-geometric or Reed-Muller matroids before, I
 missed the note.
+
+
+## Reed-Muller candidate, continued: what an algorithm would need
+
+Further pencil work on the previous section. It makes the candidate
+look less like a lower-bound instance and more like a clean statement
+of the missing lemma.
+
+**Clean hierarchical orders are linear.** Suppose the order follows a
+hidden tree: at each node (an affine subspace with an RM minor on it)
+some affine hyperplane V of the node comes entirely before its
+complement, with independent choices in the two children. The tree
+carries Θ(n) bits in total, so this is a rich family, and splitting
+by exact medians costs n per level and n log n overall. But a node of
+size s = 2^m′ needs only a sorted sample of poly(m′) of its points:
+the cheap half of the sample spans the hyperplane, and then
+membership of every point of the node is unweighted computation.
+Summed over nodes this is Σ (n/2^m′)·poly(m′) = O(n). Leaves are
+RM(0, ·) (take the minimum) or full-rank (take everything). I expect
+the same for splits by varieties of degree up to about sqrt(m′),
+which are the ones with constant-fraction nullity and still have
+description length s^o(1), but then the children are no longer
+affine subspaces and I have not worked out their minors.
+
+**What is missing is an inverse theorem.** For arbitrary orders one
+would need: if the cheapest q points of a node have nullity at least
+ε·s, then the cheap set correlates with a variety of bounded
+complexity, which a small sorted sample then finds; otherwise
+"cheapest q" is right up to ε·s and the node is finished. Errors
+would be budgeted per level, as in your hinge potential. I do not
+know such a theorem for Reed-Muller erasure patterns at this
+strength, though the capacity results are the ε → 0 random case.
+
+**Reading for the general problem.** In RM the structure at a node
+has far fewer bits than the node has labels, so it can be learnt from
+a sample and applied to all labels for free; that is why depth log n
+costs nothing. In your hidden hierarchy the structure at one level
+has Θ(n) bits (which block each label joins), so every label must be
+touched at every level, even though the whole tree costs only about
+n log H bits. A general linear algorithm would need the analogue of
+the inverse theorem: whenever count prediction fails on a minor,
+there is a structure of o(size) bits explaining a constant share of
+the failure. That is a regularity statement about matroid rank
+functions, and I think it is the cleanest form of the open step I
+can offer.
