@@ -427,6 +427,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKET_ANCHORS`](packets/PACKET_ANCHORS.md) — Predicting packet counts with a single sample
 * [`PACKET_CROSSING`](packets/PACKET_CROSSING.md) — One exchange graph pays for all packet errors
 * [`PACKET_DISAGREEMENT`](packets/PACKET_DISAGREEMENT.md) — Which mistakes can we switch independently?
+* [`PACKET_ESCAPE`](packets/PACKET_ESCAPE.md) — Why a fixed packet hierarchy must sometimes reopen its packets
 * [`PACKET_FLIP`](packets/PACKET_FLIP.md) — One flipped coin witnesses a packet error
 * [`PACKET_FREEZE`](packets/PACKET_FREEZE.md) — Set aside the inversions
 * [`PACKET_GREEDY`](packets/PACKET_GREEDY.md) — Greedy without sorting shuffled packets
