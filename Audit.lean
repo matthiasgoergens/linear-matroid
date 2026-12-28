@@ -3522,3 +3522,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketCrossing.Pass.exterior
 #print axioms LinearMatroid.PacketCrossing.Pass.moved
 #print axioms LinearMatroid.PacketCrossing.Pass.triangle
+#print axioms LinearMatroid.PacketSlices.drop
+#print axioms LinearMatroid.PacketSlices.budget

@@ -874,3 +874,4 @@ import LinearMatroid.CrossTests
 import LinearMatroid.ExchangeScore
 import LinearMatroid.RunPackets
 import LinearMatroid.PacketCrossing
+import LinearMatroid.PacketSlices
