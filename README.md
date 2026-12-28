@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Testing disagreements on trees](TREE_PACKING.md) gives a single
+posterior coupling on arbitrary matroids that hides inversions from
+every fixed tree, even with extra true comparisons chosen in hindsight.
+
 [Shared representatives](SHARED_REPS.md) give exact expected
 O(n log₂(2+kK)) comparisons for fractional exchange-edge covers
 of width k and total weighted tree size Kn. This removes both the

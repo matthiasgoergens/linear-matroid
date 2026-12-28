@@ -1,5 +1,9 @@
 # Share representatives across fractional tree covers
 
+[Testing disagreements on trees](TREE_PACKING.md) gives a single
+posterior coupling on arbitrary matroids that hides inversions from
+every fixed tree, even with extra true comparisons chosen in hindsight.
+
 **Theorem.** The [fractional exchange-edge hypothesis](RIVAL_BLOCKS.md#the-edge-hypothesis)
 suffices for **expected linear comparisons** at constant width and
 load, with no bound on how many trees cooperate on one target.

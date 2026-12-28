@@ -128,6 +128,9 @@ def trial(rng, counts, sparse):
                     counts['corners'] += 1
             live.difference_update(bad)
     for (x, y), total in mass.items():
+        if not (reach[x] >> y & 1):
+            assert total < 4 + deleted[x] + deleted[y]
+            counts['mass_checks'] += 1
         if total >= 8 and deleted[x] < 2 and deleted[y] < 2:
             assert reach[x] >> y & 1
             counts['certified'] += 1

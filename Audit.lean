@@ -3133,3 +3133,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SharedReps.interval
 #print axioms LinearMatroid.SharedReps.thinCharge
 #print axioms LinearMatroid.SharedReps.retention
+#print axioms LinearMatroid.SharedReps.reversedMass
+#print axioms LinearMatroid.SharedReps.matchingMass

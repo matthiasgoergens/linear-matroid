@@ -1,5 +1,9 @@
 # How widely must the disagreements spread?
 
+[Testing disagreements on trees](TREE_PACKING.md) gives a single
+posterior coupling on arbitrary matroids that hides inversions from
+every fixed tree, even with extra true comparisons chosen in hindsight.
+
 [A cube mixture](CUBE_ENTROPY.md) defeats every fixed graph with
 linear orientation entropy even conditional on the answer, while
 adaptive optimisation costs linear comparisons on average.

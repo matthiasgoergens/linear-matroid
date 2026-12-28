@@ -4,6 +4,28 @@ import LinearMatroid.RivalBlocks
 Weights in the accounting lemmas use common integer units. -/
 namespace LinearMatroid.SharedReps
 
+/-- Every still reversed edge has a price even when its total weight
+is arbitrarily large. Each covering tree must already be internal
+or have charged one of its endpoints. -/
+theorem reversedMass {T : Type} (ts : List T) (w together chargedX chargedY : T → Nat)
+    (unit : Nat) (past : 2 * (ts.map together).sum < unit)
+    (h : ∀ t ∈ ts, w t ≤ together t + chargedX t + chargedY t) :
+    2 * (ts.map w).sum < unit + 2 * ((ts.map chargedX).sum + (ts.map chargedY).sum) := by
+  have le : ∀ l : List T, (∀ t ∈ l, t ∈ ts) →
+      (l.map w).sum ≤ (l.map together).sum + (l.map chargedX).sum + (l.map chargedY).sum := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons a l ih =>
+      intro sub
+      have one : w a ≤ together a + chargedX a + chargedY a :=
+        h a (sub a (by simp))
+      specialize ih (fun t ht => sub t (by simp [ht]))
+      simp only [List.map_cons, List.sum_cons]
+      omega
+  specialize le ts (fun _ h => h)
+  omega
+
 /-- Just before the first threshold crossing, some uncharged tree
 still has the two endpoints in separate blocks. -/
 theorem crossing {T : Type} (ts : List T) (w together chargedX chargedY : T → Nat)
@@ -14,20 +36,21 @@ theorem crossing {T : Type} (ts : List T) (w together chargedX chargedY : T → 
     ∃ t ∈ ts, together t + chargedX t + chargedY t < w t := by
   apply Classical.byContradiction
   intro h
-  have le : ∀ l : List T, (∀ t ∈ l, t ∈ ts) →
-      (l.map w).sum ≤ (l.map together).sum + (l.map chargedX).sum + (l.map chargedY).sum := by
-    intro l
-    induction l with
-    | nil => simp
-    | cons a l ih =>
-      intro sub
-      have one : w a ≤ together a + chargedX a + chargedY a :=
-        Nat.le_of_not_gt (fun g => h ⟨a, sub a (by simp), g⟩)
-      specialize ih (fun t ht => sub t (by simp [ht]))
-      simp only [List.map_cons, List.sum_cons]
-      omega
-  specialize le ts (fun _ h => h)
+  have bound := reversedMass ts w together chargedX chargedY unit past
+    (fun t ht => Nat.le_of_not_gt (fun g => h ⟨t, ht, g⟩))
   omega
+
+/-- Entries are (covered mass, combined endpoint charge). -/
+theorem matchingMass (pairs : List (Nat × Nat)) (unit : Nat)
+    (bound : ∀ p ∈ pairs, 2 * p.1 ≤ unit + 2 * p.2) :
+    2 * (pairs.map Prod.fst).sum ≤ pairs.length * unit + 2 * (pairs.map Prod.snd).sum := by
+  induction pairs with
+  | nil => simp
+  | cons p ps ih =>
+    have one := bound p (by simp)
+    specialize ih (fun q h => bound q (by simp [h]))
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
+    omega
 
 /-- At most one draw can strictly beat all the others, even with ties. -/
 theorem loneBest {I : Type} (value : I → Nat) (i j : I)
