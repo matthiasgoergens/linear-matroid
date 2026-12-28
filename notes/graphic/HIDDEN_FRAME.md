@@ -314,3 +314,5 @@ outsiders cheaper than B. Pick s = ⌊r/3⌋ outsiders. Together their
 named rows fit inside r−s rows. The union of these r labels has rank
 r in M but at most r−s in N. Thus d ≥ s for this B, even though
 ordinary selection solves the instance in linear comparisons.
+
+[Hidden sweeps](../exchanges/HIDDEN_SWEEP.md) extend the discovery argument to bounded-width row graphs and pools of earlier columns.

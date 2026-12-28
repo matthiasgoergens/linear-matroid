@@ -17,6 +17,7 @@
 * [`EXCHANGE_PACKING`](EXCHANGE_PACKING.md) — How widely must the disagreements spread?
 * [`EXCHANGE_SATURATION`](EXCHANGE_SATURATION.md) — A single matching covers every mistaken label
 * [`EXTERIOR`](EXTERIOR.md) — Matching outside a smaller problem
+* [`HIDDEN_SWEEP`](HIDDEN_SWEEP.md) — Discovering a tree of supports through a hidden quotient
 * [`IMPROVING_CUTS`](IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
 * [`INTERLEAVE`](INTERLEAVE.md) — Inserting matched labels into the scan
 * [`INTERVAL_FACTOR`](INTERVAL_FACTOR.md) — The interval budget alone really loses a logarithm

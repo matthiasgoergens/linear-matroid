@@ -3425,3 +3425,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SupportSweep.budget
 #print axioms LinearMatroid.SupportSweep.keepBudget
 #print axioms LinearMatroid.SupportSweep.classify
+#print axioms LinearMatroid.LocalTransfer.covered
+#print axioms LinearMatroid.LocalTransfer.interval
+#print axioms LinearMatroid.LocalTransfer.liftTest
+#print axioms LinearMatroid.LocalTransfer.reveal

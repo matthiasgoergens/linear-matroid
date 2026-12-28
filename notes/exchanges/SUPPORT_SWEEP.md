@@ -164,3 +164,5 @@ classification. Its lists store the cheapest end last.
 tree recursion and the subset rank inequality against direct greedy.
 The tree assembly, matching, path reduction and example above are
 mathematical arguments outside Lean.
+
+[Hidden sweeps](HIDDEN_SWEEP.md) discover bounded-width explanations through an unknown quotient, including pools of earlier columns.
