@@ -12365,3 +12365,31 @@ with the fuller argument in SHARED_REPS.
 
 With the arithmetic checked earlier, the only thing I would change in
 RIVAL_RECURSION is the constant in "Close the recursion".
+
+
+## TWO_RATES arithmetic checked (main 4c98c75)
+
+By hand, the numbers in "Mixing and recursion" close.
+
+* 100·L_thin + 18·L_up + 83·9s
+  = 30n − 57x − 400d/3 + (400/3 + 72)Q + 747s
+  = 30n − 400d/3 + (616Q − 171x)/3 + 747s.
+* 616·sqrt(18/17) ≈ 633.9 ≤ 2·sqrt(2241·45) ≈ 635.1, so
+  17v² ≤ 18sd gives 616v ≤ 2241s + 45d.
+* Substituting (1) and that bound, d and s cancel exactly and
+  201L ≥ 30n − 445u/3; at u = 0.15738n this is 6.655n ≥ 6.65n.
+* Recursion: with k ≤ 0.15728n,
+  (201·4 − 6.64 + 201·32·0.15728)/(201·9) = 1808.985/1809, a margin
+  of about 8.5·10⁻⁶ ≥ 1/200000.
+
+I did not check inequality (1), the monotonicity argument for the two
+edit policies, or the table of conditional bounds; those depend on
+FEEDBACK_SQUARE, which I have not read.
+
+A remark on what this buys. In my recent sections I measured
+predictors against n/96. Against 15.7% of wrong bits the two test
+families look as follows: for sparse random [I | A] of weight K,
+"cheapest R" has about 2n/K wrong bits, so it qualifies from K of
+about 13 instead of about 100; for the Reed-Muller matroid with a
+hyperplane first it has about n/2 wrong bits, no better than a coin,
+so that candidate is unaffected.
