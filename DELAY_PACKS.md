@@ -1,5 +1,10 @@
 # Deterministic linear comparisons by delaying packs and replaying the exchanges
 
+[Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
+comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
+guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this
+to allow extra rank in overlapping groups.
+
 [One basis change restores missing exchanges](PIVOT_CUBE.md).
 Worst greedy disagreement bounds the loss in any ordered paired minor
 additively. The changed labels route all restored pairs in the original

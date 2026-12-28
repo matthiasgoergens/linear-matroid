@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
+comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
+guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this
+to allow extra rank in overlapping groups.
+
 [Recycling pair losers](HOLD_BIN.md) always produces a basis in at
 most r comparisons. A connected example slips below half overlap.
 Small circuits reveal useful groups even through a global quota.

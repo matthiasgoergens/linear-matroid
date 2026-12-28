@@ -1,5 +1,10 @@
 # One tree can test many hidden spanning sets
 
+[Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
+comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
+guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this
+to allow extra rank in overlapping groups.
+
 A tree on m labels can earn information about a matroid on a million
 other labels. Its price depends only on m. Moreover, the labels doing
 the spanning can themselves be losers in the global greedy scan.

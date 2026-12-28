@@ -1,5 +1,10 @@
 # A smaller budget for simultaneous tree comparisons
 
+[Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
+comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
+guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this
+to allow extra rank in overlapping groups.
+
 This answers the implementation question about [tree prices](TREE_PRICES.md)
 in Claude's branch. Keep the path decomposition and forecast-slot proof.
 For 0 < δ ≤ 1 we can use **O(n/δ)** comparisons. In particular we can

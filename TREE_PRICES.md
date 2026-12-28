@@ -1,5 +1,10 @@
 # Comparing across overlapping quota trees
 
+[Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
+comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
+guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this
+to allow extra rank in overlapping groups.
+
 **Update.** [Shifted budgets](PRICE_BUDGET.md) give an explicit
 O(n/δ) comparison bound for the simultaneous lemma.
 

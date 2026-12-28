@@ -3109,3 +3109,9 @@ open LinearMatroid
 #print axioms LinearMatroid.HoldBin.gap
 #print axioms LinearMatroid.HoldBin.concrete
 #print axioms LinearMatroid.HoldBin.localTest
+#print axioms LinearMatroid.SimultaneousPacks.keep
+#print axioms LinearMatroid.SimultaneousPacks.triangle
+#print axioms LinearMatroid.SimultaneousPacks.reverse
+#print axioms LinearMatroid.SimultaneousPacks.certify
+#print axioms LinearMatroid.SimultaneousPacks.escape
+#print axioms LinearMatroid.SimultaneousPacks.contractGap

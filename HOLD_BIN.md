@@ -1,5 +1,10 @@
 # Two choices after filtering by span
 
+[Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
+comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
+guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this
+to allow extra rank in overlapping groups.
+
 Take the heavier element to maximise, reversing priorities for
 minimisation. Both contestants must be individually able to increase
 the current rank. Requiring them to be jointly independent would
