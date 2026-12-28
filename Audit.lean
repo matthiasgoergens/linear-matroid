@@ -3221,3 +3221,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PathToll.bound
 #print axioms LinearMatroid.PathToll.keeps
 #print axioms LinearMatroid.PathToll.reserve
+#print axioms LinearMatroid.GroupReplay.proxy
+#print axioms LinearMatroid.GroupReplay.prefixHit
+#print axioms LinearMatroid.GroupReplay.small
+#print axioms LinearMatroid.GroupReplay.rich
+#print axioms LinearMatroid.GroupReplay.one
+#print axioms LinearMatroid.GroupReplay.two

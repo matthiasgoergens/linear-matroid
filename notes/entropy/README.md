@@ -16,6 +16,7 @@
 * [`FRACTIONAL_REPLAY`](FRACTIONAL_REPLAY.md) — A sample can predict just half the information
 * [`GRAPH_ANCHORS`](GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
 * [`GRAPH_ENTROPY`](GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
+* [`GROUP_REPLAY`](GROUP_REPLAY.md) — Replay a whole group from its latest sampled member
 * [`HALF_GROUPS`](HALF_GROUPS.md) — Independent on half of each group is enough
 * [`LOCAL_ENTROPY`](LOCAL_ENTROPY.md) — Local order entropy across matroid cuts
 * [`MASKED_TRANSCRIPT`](MASKED_TRANSCRIPT.md) — Recovering an adaptive transcript from hidden projections

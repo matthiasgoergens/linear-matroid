@@ -1,5 +1,7 @@
 # Optimisation from the shared information of sparse samples
 
+[Replaying whole groups](GROUP_REPLAY.md) gives O(n L(d) + J) for two views with combined coverage at least 3/2, with an absolute constant and L(d) near log* d.
+
 [One hidden sample](THIN_VIEW.md) replaces mutual information between
 samples by a contraction bound and handles dependent streams.
 

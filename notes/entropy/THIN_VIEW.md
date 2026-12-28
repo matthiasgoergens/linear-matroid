@@ -1,5 +1,7 @@
 # One hidden sample suffices if it loses information
 
+[Group replay](GROUP_REPLAY.md) allows nonuniform sampling and gives an explicit near-log-star dependence on source sharing.
+
 [Sparse views](VIEW_REPLAY.md) uses two suborders with small mutual
 information. A single sample gives a different sufficient condition.
 It should often meet a set of possible exchange partners while

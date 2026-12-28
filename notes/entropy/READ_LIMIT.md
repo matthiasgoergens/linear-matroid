@@ -1,5 +1,7 @@
 # Bounded sharing alone gives linear expected comparisons
 
+[Group replay](GROUP_REPLAY.md) bounds the cost by O(n H log²(2H)) for H = 1 + log* k, with an absolute constant.
+
 [Thinning a hidden view](THIN_VIEW.md) allows arbitrary interleavings
 of dependent streams with separate bounded-sharing models.
 

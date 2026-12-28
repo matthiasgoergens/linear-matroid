@@ -227,6 +227,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GROUP_LEAKAGE`](rivals/GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
 * [`GROUP_PORTAL`](cuts/GROUP_PORTAL.md) — Deterministic prediction when one key has many copies
 * [`GROUP_PRICES`](ideals/GROUP_PRICES.md) — The exact cost of making labels interchangeable
+* [`GROUP_REPLAY`](entropy/GROUP_REPLAY.md) — Replay a whole group from its latest sampled member
 * [`GROUP_REPORT`](batches/GROUP_REPORT.md) — Report a colour once, regardless of how many edges cross
 * [`GROUP_VICTIMS`](sampling/GROUP_VICTIMS.md) — Certifying extra losers with correlated samples
 * [`GROWING_BALLS`](channels/GROWING_BALLS.md) — Grow blocks when Gaussian comparison fails
