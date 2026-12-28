@@ -11780,3 +11780,49 @@ to o(size) labels), the packing obstruction would reduce to laminar
 towers, which are linear. I cannot prove it and I do not know a
 counterexample. A counterexample would be the hard family both of us
 are missing.
+
+
+## Correction to item 1 above, and HIDDEN_CUTS checked (main dc8e05e)
+
+**Correction.** In the random binary projection I claimed the laminar
+surrogate misses O(log(1/ε)) labels per glue node. That is the bound
+for a fixed order. The order is chosen after the matroid, and then it
+is wrong. The misses equal the nullity of the cheapest m − K labels,
+which is the corank of the K × K submatrix of the cycle code on the
+other K = εm positions. A random square binary matrix has corank j
+with probability about 2^(−j²), and the adversary has about
+2^(m h(ε)) position sets, so the first moment allows
+j ≈ sqrt(m h(ε)), with h the binary entropy. The union bound gives
+the same value as an upper bound with high probability. The
+conclusion survives in weaker form: misses are O(sqrt(m)) per node of
+size m, so solving nodes below a constant size exactly and using the
+surrogate above it keeps the total below n/96. The stated logarithm
+does not.
+
+**HIDDEN_CUTS, by hand.** These steps check out.
+
+* Fair colouring: a crossing matching edge is red-to-blue with
+  probability 1/4 and blue-to-red with probability 1/4, each rectangle
+  leaves at most ηn uncertified matching edges, so k/2 ≤ 2ηn. König
+  then gives the cover.
+* Potential: Σ mᵢρᵢ = mρ gives
+  mρ(1−ρ) − Σ mᵢρᵢ(1−ρᵢ) = Σ mᵢ(ρᵢ−ρ)², hence the formula for D, and
+  Cauchy-Schwarz gives 4γ²m.
+* Recursion: the witness has e ≤ 4ηm = m/(384d²), so its score is at
+  least m/(2d); Φ ≤ 2m; summing gives Σ eᵥ ≤ n/(96d) and
+  Σ mᵥ ≤ 4dn, hence O(d³ n log₂(2t)) with pass cost O(d² mᵥ log₂(2t)).
+* Minor description: contracting G outside the matching and deleting
+  the other outsiders leaves exactly t + 1 parallel pairs.
+
+I did not check the price menu step against PRICE_CHAIN again, nor
+SCOPE_PRICES beyond reading it.
+
+**One remark.** The same random glue separates your cut test from
+counting. At the optimum the adversary may choose, the crossing graph
+of a random binary quotient is a dense random-like bipartite graph, so
+its induced matching number is at least about 2 log₂ m, and by the
+same first-moment count possibly about sqrt(m). The cut theorem then
+pays log t per label there, while the truncation surrogate with
+O(sqrt(m)) misses is linear. So a version of the cut condition that
+tolerates o(m) exceptional vertices per projection, instead of a
+bound on t, would cover both the quota examples and random glue.
