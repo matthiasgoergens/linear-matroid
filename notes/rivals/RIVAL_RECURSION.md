@@ -178,7 +178,7 @@ runs depending on k.
 
 ## Close the recursion
 
-Choose a fixed integer A with (1+A)^δ ≥ 128. Use
+Choose a fixed integer A with A^δ ≥ 128. Use
 b = ⌈2 exp(A L(x))⌉. If 2b > V sort the m keys directly, since
 ln(2+m) = O_δ(L(x)). Otherwise use the pass above with
 ε = min(β/192,1/2). The tester runs cost O(Φ) in total, since
@@ -195,7 +195,7 @@ tests on the m keys. Sampling is still by occurrence. The three
 repair calls have expected total volume at most 31V/32, each
 inheriting at most m keys.
 
-The proxy has m′ ≤ V/b + 1 ≤ 2V/b keys. Thus L(V/m′) ≥ (1+A)L(x)
+The proxy has m′ ≤ V/b + 1 ≤ 2V/b keys. Thus L(V/m′) ≥ 512 + A L(x)
 and the proxy costs at most Φ/128 in potential. For each nonempty
 repair child with v occurrences and u keys let y = v/u. Then
 
