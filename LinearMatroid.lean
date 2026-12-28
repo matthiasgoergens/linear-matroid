@@ -837,3 +837,4 @@ import LinearMatroid.BasisPrice
 import LinearMatroid.ImprovingPaths
 import LinearMatroid.TriplePaths
 import LinearMatroid.GeometricPaths
+import LinearMatroid.DenseRankCover

@@ -3351,3 +3351,7 @@ open LinearMatroid
 #print axioms LinearMatroid.GeometricPaths.redirect
 #print axioms LinearMatroid.GeometricPaths.discount
 #print axioms LinearMatroid.GeometricPaths.eleven
+#print axioms LinearMatroid.DenseRankCover.trace
+#print axioms LinearMatroid.DenseRankCover.repair
+#print axioms LinearMatroid.DenseRankCover.change
+#print axioms LinearMatroid.DenseRankCover.score

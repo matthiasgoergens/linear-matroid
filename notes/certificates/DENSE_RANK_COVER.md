@@ -166,3 +166,18 @@ of n/ℓ used for sample sizes are still small compared with δn
 once ℓ is large. The exponential tail estimates still hold because
 n/ℓ tends to infinity and dominates the log menu size up to a
 fixed factor. Thus the same tolerance and score guarantee hold.
+
+## Scope of verification
+
+[Lean](../../LinearMatroid/DenseRankCover.lean) checks the private
+witness condition for a missed mark, the source of a false positive,
+feasibility after repair, and the Hamming bound on the rank score
+for every rational density in the stated interval. The probability
+estimates, menu algorithm and their assembly are written proofs.
+
+The [checker](../../scripts/check_dense_rank_cover.py) exercises the
+forest finish on all 16 even example sizes through m = 32 and
+seeded binary and Vámos inputs. All 4,280 applicable contractions
+passed, including 3,403 with dependent surviving rows and 825 in
+which projecting decreased the rank of the marked columns. The
+checker supplies the marks and compares against unrestricted greedy.
