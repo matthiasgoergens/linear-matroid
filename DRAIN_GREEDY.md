@@ -1,5 +1,9 @@
 # Near-sort first, then run matroid greedy
 
+[Learning which groups compete](RIVAL_DRAIN.md) finds an order with
+few disjoint improving exchanges across each boundary when one exists.
+It allows separate unordered drains or exact local solvers.
+
 Fix a strict order and minimise. Separate the information in a global
 drain from the extra information obtained by scheduling heap operations
 around the matroid. All results below use the public reports alone.

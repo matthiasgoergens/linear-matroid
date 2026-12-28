@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Learning which groups compete](RIVAL_DRAIN.md) finds an order with
+few disjoint improving exchanges across each boundary when one exists.
+It allows separate unordered drains or exact local solvers.
+
 [A random level](LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
 to learn an order for fresh tests with hindsight matchings.
 [Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid

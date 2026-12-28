@@ -3179,3 +3179,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ShuffleCounts.median
 #print axioms LinearMatroid.ShuffleCounts.robust
 #print axioms LinearMatroid.ShuffleCounts.compare
+#print axioms LinearMatroid.RivalDrain.peel
+#print axioms LinearMatroid.RivalDrain.halve
+#print axioms LinearMatroid.RivalDrain.covered
+#print axioms LinearMatroid.RivalDrain.extend
+#print axioms LinearMatroid.RivalDrain.depth

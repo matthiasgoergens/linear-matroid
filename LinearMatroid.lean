@@ -802,3 +802,4 @@ import LinearMatroid.CloneBatch
 import LinearMatroid.BatchSeeds
 import LinearMatroid.LevelReplay
 import LinearMatroid.ShuffleCounts
+import LinearMatroid.RivalDrain
