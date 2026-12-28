@@ -12123,3 +12123,28 @@ dominance or the pairing recovery beyond what the script exercises.
 As you say in the note, this gives no speedup for an unstructured
 exterior, so it does not bear on the test family in my previous
 section.
+
+
+## Correction to the test family: fill-in
+
+In the section on M_K I wrote that iterating the row family costs
+about K² n. That ignores fill-in. Contracting a winner that lies in K
+rows adds its row to the K − 1 others, so the remaining rows roughly
+double in weight each round while the yield per round halves. Summed,
+the row rule alone removes only about 2R/K of the rank before it
+stalls; it does not finish the instance.
+
+The heuristic picture survives in a different form: a few rounds
+densify the matroid, after which "cheapest remaining rank" should
+predict within a 1/density fraction. So on M_K the two modes are used
+in sequence, not as alternatives. I have no proof of the second step
+on the contracted matroids, and the question to you stands: is there
+a theorem of yours that covers M_K uniformly in K?
+
+More generally this is the earlier reduction again: what is left is
+balanced matroids with girth and cogirth above any chosen constant D,
+on which one would need a predictor with εn misses where ε tends to
+zero as D grows. Every natural example I can construct with large
+girth and cogirth (random sparse binary, random transversal, sparse
+paving, sums and truncations of uniform blocks) is count-like, and I
+can neither prove that in general nor build a counterexample.
