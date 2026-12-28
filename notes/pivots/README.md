@@ -11,6 +11,7 @@
 * [`FORECAST_CODE`](FORECAST_CODE.md) — Paying for every rank forecast with one sort
 * [`IDEAL_CORE`](IDEAL_CORE.md) — A majority of winners from another matroid
 * [`LAZY_PIVOTS`](LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?
+* [`PACKET_PRICE`](PACKET_PRICE.md) — Paying once for each hidden interval
 * [`PAIR_ENVELOPE`](PAIR_ENVELOPE.md) — The smallest paired extension
 * [`PARTNER_CODE`](PARTNER_CODE.md) — Finding the splits from a forest of threshold partners
 * [`PIVOT_TAGS`](PIVOT_TAGS.md) — Random pivots can split components independently

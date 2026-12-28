@@ -213,3 +213,7 @@ not say that all linear comparison algorithms yield short partitions.
 
 Lean checks the score range, separation and unary arithmetic in
 `Bracket.score`, `Bracket.unique_block` and `Bracket.packet`.
+
+[Paying once per packet](PACKET_PRICE.md) replaces a common pass/fail
+test by arbitrary prices monotone under trimming. It also gives a
+necessary condition on record instances for hidden interval splits.
