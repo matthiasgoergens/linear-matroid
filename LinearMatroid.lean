@@ -800,3 +800,5 @@ import LinearMatroid.PacketRivals
 import LinearMatroid.TreeReplay
 import LinearMatroid.CloneBatch
 import LinearMatroid.BatchSeeds
+import LinearMatroid.LevelReplay
+import LinearMatroid.ShuffleCounts

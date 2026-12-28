@@ -1,5 +1,11 @@
 # A short description of which pairs to compare can arrive too late
 
+[A random level](LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
+to learn an order for fresh tests with hindsight matchings.
+[Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid
+on that hierarchy in expected linear comparisons, even for arbitrary
+sibling permutations.
+
 [Sorted rows](CHAIN_PROBE.md) let us handle exponentially many possible
 lists of comparisons. In a row the target is known, the forecast
 opponent can depend on the record, and the possible opponents are

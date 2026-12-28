@@ -1,5 +1,11 @@
 # Greedy without sorting shuffled packets
 
+[A random level](LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
+to learn an order for fresh tests with hindsight matchings.
+[Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid
+on that hierarchy in expected linear comparisons, even for arbitrary
+sibling permutations.
+
 [One joint forest](JOINT_FOREST.md) gives O(n log log n + h)
 expected comparisons for any batch of unordered bases or submodular
 greedy increments with an h-bit description of the joint answer.

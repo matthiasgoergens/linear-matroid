@@ -1,5 +1,11 @@
 # Repeated keys priced by rank or by count error
 
+[A random level](LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
+to learn an order for fresh tests with hindsight matchings.
+[Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid
+on that hierarchy in expected linear comparisons, even for arbitrary
+sibling permutations.
+
 Let m ≥ 1 distinct keys occur arbitrarily often in a matroid. We want
 the canonical minimum basis, breaking ties within each key by a public
 order. Let H = 1 + log* m. All costs count only comparisons of keys.

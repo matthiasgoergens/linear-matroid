@@ -5,6 +5,12 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A random level](LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
+to learn an order for fresh tests with hindsight matchings.
+[Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid
+on that hierarchy in expected linear comparisons, even for arbitrary
+sibling permutations.
+
 [Sharing a seed across groups](BATCH_SEEDS.md) gives the sharp
 tradeoff Θ(n + p² + np/t) for prediction with p clone groups and
 at most t possible batches. The upper bound extends to hidden

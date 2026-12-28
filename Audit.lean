@@ -3169,3 +3169,13 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchSeeds.tail
 #print axioms LinearMatroid.BatchSeeds.bridge
 #print axioms LinearMatroid.BatchSeeds.budget
+#print axioms LinearMatroid.LevelReplay.widthOne
+#print axioms LinearMatroid.LevelReplay.interval
+#print axioms LinearMatroid.LevelReplay.surviving
+#print axioms LinearMatroid.LevelReplay.decode
+#print axioms LinearMatroid.ShuffleCounts.forecast
+#print axioms LinearMatroid.ShuffleCounts.charge
+#print axioms LinearMatroid.ShuffleCounts.compact
+#print axioms LinearMatroid.ShuffleCounts.median
+#print axioms LinearMatroid.ShuffleCounts.robust
+#print axioms LinearMatroid.ShuffleCounts.compare

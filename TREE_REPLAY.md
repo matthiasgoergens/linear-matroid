@@ -1,5 +1,11 @@
 # Choose the competing pairs after seeing the sample
 
+[A random level](LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
+to learn an order for fresh tests with hindsight matchings.
+[Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid
+on that hierarchy in expected linear comparisons, even for arbitrary
+sibling permutations.
+
 [Random pairing versus fixed batches](CLONE_BATCH.md) gives sharp
 one-round prediction bounds for p groups of interchangeable labels.
 Random comparisons cost Θ(n + p²) in the worst case and a fixed

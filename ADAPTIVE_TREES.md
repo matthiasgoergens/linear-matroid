@@ -1,5 +1,11 @@
 # Learning where to compare from sampled trees
 
+[A random level](LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
+to learn an order for fresh tests with hindsight matchings.
+[Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid
+on that hierarchy in expected linear comparisons, even for arbitrary
+sibling permutations.
+
 [Choosing rivals after sampling](TREE_REPLAY.md) gives a constant
 number of adaptive tester runs for certain random tree distributions.
 The matching can change with the sample. The general case remains open.
