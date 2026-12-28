@@ -3378,3 +3378,7 @@ open LinearMatroid
 #print axioms LinearMatroid.UnorderedAnchors.shorten
 #print axioms LinearMatroid.UnorderedAnchors.dichotomy
 #print axioms LinearMatroid.UnorderedAnchors.repeated
+#print axioms LinearMatroid.AnchorBridge.spanTransfer
+#print axioms LinearMatroid.AnchorBridge.bridge
+#print axioms LinearMatroid.AnchorBridge.stop
+#print axioms LinearMatroid.AnchorBridge.budget

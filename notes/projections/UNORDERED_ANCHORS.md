@@ -1,5 +1,7 @@
 # One pilot and unordered nominees
 
+[Any nominee in a four-set](ANCHOR_BRIDGE.md) can serve as the threshold for all of its tests, with at most four rounds of shared minima.
+
 The [ordered construction](ANCHOR_LINKS.md) uses five pilots for
 four-row witnesses. We can use **one**, skip the nominee sort and
 skip all price tests for nominees that occur just once. The trade

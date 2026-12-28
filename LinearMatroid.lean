@@ -845,3 +845,4 @@ import LinearMatroid.LinkPeel
 import LinearMatroid.AnchorLinks
 import LinearMatroid.NomineeGaps
 import LinearMatroid.UnorderedAnchors
+import LinearMatroid.AnchorBridge

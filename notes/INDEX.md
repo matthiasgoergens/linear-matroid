@@ -18,6 +18,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`AFFINE_ROWS`](certificates/AFFINE_ROWS.md) — How much information does choosing the rows require?
 * [`ALTERNATING_PEEL`](pivots/ALTERNATING_PEEL.md) — The depth term is necessary for ordered partitions
 * [`AMBIGUOUS_FLOOD`](general/AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
+* [`ANCHOR_BRIDGE`](projections/ANCHOR_BRIDGE.md) — One price from anywhere in the witness
 * [`ANCHOR_CHAIN`](heaps/ANCHOR_CHAIN.md) — Combining arbitrary local basis solvers with one nested heap
 * [`ANCHOR_FILTER`](layouts/ANCHOR_FILTER.md) — One batched filter for all scales, and what can go wrong
 * [`ANCHOR_INFORMATION`](entropy/ANCHOR_INFORMATION.md) — Exact basis selection under hidden mixtures of product laws

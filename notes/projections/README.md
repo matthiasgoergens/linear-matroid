@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ANCHOR_BRIDGE`](ANCHOR_BRIDGE.md) — One price from anywhere in the witness
 * [`ANCHOR_LINKS`](ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ARRIVAL_SCORES`](ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
 * [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch

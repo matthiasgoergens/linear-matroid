@@ -66,6 +66,38 @@ def check_anchors(B, order, rank, free, witnesses):
                 assert i in repeated
                 full = (B-j) | set(order[:pos[z[i]]+1])
                 assert rank(full | {i}) > rank(full)
+        # Each J chooses a public nominee, without using the price order.
+        # Shared minima are cached by request, comparisons by label pair.
+        bridge = set()
+        cache = {}
+        directions = {}
+        for t in combinations(sorted(B-r), 4):
+            j = frozenset(t)
+            edges = set(map(frozenset, combinations(j, 2)))
+            if edges & bridge or any(len(j & residual[z[i]]) < 2 for i in j):
+                continue
+            pivot = z[t[-1]]
+            test = (B-j) | {z[a] for a in j}
+            for step in range(4):
+                if any(rank(test | {a}) == rank(test) for a in j):
+                    break
+                outside = frozenset(x for x in c if rank(test | {x}) > rank(test))
+                if outside:
+                    if outside not in cache:
+                        cache[outside] = min(outside, key=pos.get)
+                    w = cache[outside]
+                    if (w, pivot) not in directions:
+                        directions[w, pivot] = pos[w] < pos[pivot]
+                    if directions[w, pivot]:
+                        test = test | {w}
+                        continue
+                bridge.update(edges)
+                i = min(j, key=lambda a: pos[z[a]])
+                full = (B-j) | set(order[:pos[z[i]]+1])
+                assert rank(full | {i}) > rank(full)
+                break
+            else:
+                assert rank(test) == len(B)
         for y, j in witnesses:
             if len(j) == 4 and y not in reports:
                 if not any(y in free(r | (j-{i})) for i in j):
@@ -73,6 +105,7 @@ def check_anchors(B, order, rank, free, witnesses):
                     assert all(pos[z[i]] < pos[y] for i in j)
                     assert all(len(j & residual[z[i]]) >= 2 for i in j)
                     assert any(e <= j for e in cover)
+                    assert any(e <= j for e in bridge)
                     first = min(pos[z[i]] for i in j)
                     assert sum(pos[z[i]] == first for i in j) >= 2
             if len(j) >= 2 and j.isdisjoint(r) and y not in reports:
