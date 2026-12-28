@@ -1,5 +1,9 @@
 # Share comparisons among labels whose membership is still in doubt
 
+[Integer tickets](PREFIX_GAME.md) give an executable Lean compiler,
+an exact game for deterministic depth and an approximation bound
+requiring just one endpoint per exchange.
+
 Suppose each label has its own search procedure. Two searches may
 ask the same question at quite different times. Can we stop them at
 different depths, paying once per distinct comparison, without knowing

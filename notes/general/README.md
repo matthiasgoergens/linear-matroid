@@ -21,6 +21,7 @@
 * [`PACKED_FUTURE`](PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition
 * [`PORTAL_FLOOD`](PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
 * [`POSTERIOR_FLOOD`](POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
+* [`PREFIX_GAME`](PREFIX_GAME.md) — Deterministic comparison depth as a game on pairs of inputs
 * [`SCOPE_PRICES`](SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SEAL`](SEAL.md) — Closing a component when it grows too large
 * [`SPARSE_SCOPES`](SPARSE_SCOPES.md) — Linear comparisons for fractional covers by local exchange graphs

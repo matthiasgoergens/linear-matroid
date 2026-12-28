@@ -515,6 +515,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PREDICTIVE_CUT`](rivals/PREDICTIVE_CUT.md) — Cutting through predictable winner bits
 * [`PREFIX_BLOCKS`](projections/PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis
 * [`PREFIX_FORECAST`](pivots/PREFIX_FORECAST.md) — Predicting positions among many pivots by rank alone
+* [`PREFIX_GAME`](general/PREFIX_GAME.md) — Deterministic comparison depth as a game on pairs of inputs
 * [`PREFIX_MEDIANS`](heaps/PREFIX_MEDIANS.md) — Prefix medians from lazy insertion buffers
 * [`PREFIX_MENU`](pivots/PREFIX_MENU.md) — How far short prefix lists take us
 * [`PREFIX_NET`](lower-bounds/PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
