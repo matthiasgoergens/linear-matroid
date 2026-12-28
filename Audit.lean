@@ -3280,3 +3280,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DiscountTrees.telescope
 #print axioms LinearMatroid.DiscountTrees.accuracy
 #print axioms LinearMatroid.DiscountTrees.restart
+#print axioms LinearMatroid.HiddenCuts.half
+#print axioms LinearMatroid.HiddenCuts.transfer
+#print axioms LinearMatroid.HiddenCuts.charge
+#print axioms LinearMatroid.HiddenCuts.hinge

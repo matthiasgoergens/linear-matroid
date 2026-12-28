@@ -123,6 +123,9 @@ from the frontier proves the stated guarantee.
 
 ## A quarter suffices
 
+[Testing hidden partitions](HIDDEN_CUTS.md) also allows progress
+from dispersion of child rank fractions when no labels retire.
+
 Here is a sufficient condition for linear comparisons. Suppose for
 a uniform constant B, on every input to every required minor we can
 use the pass within Bn active volume and leave **at most 3n/4
