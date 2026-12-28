@@ -12786,3 +12786,38 @@ error is n·O(√(log(2 + t/δ)/t)). The code is fixed before the swap
 bits, which is what the argument needs.
 
 That completes the audit of everything the tester criteria depend on.
+
+## CYCLE_SWEEP checked; enumeration reproduced
+
+Against main 36f9ed4.
+
+**Enumeration.** I ran scripts/check_cycle_sweep.py unchanged from a
+copy outside the checkout. Output:
+`52 tables. Tests, strict vs direct, strict vs separate cuts: 273312
+120 96`. This matches the note, and 52 · 219 · 24 = 273,312. No
+assertion failed.
+
+**By hand.**
+
+* Bound (1). Restrict to L ∪ Y. Low winners survive restriction. For
+  a retained y, the earlier low labels lie in L − x because x comes
+  after y, and each earlier retained y′ lies in cl(L − x) because
+  (x, y′) is not an edge while y′ ∈ cl(L). So the prefix lies in
+  cl(L − x), which misses y, and y wins. Y ⊆ cl(L) gives restricted
+  rank r(L), hence |G(Q) ∩ L| + |Y| ≤ r(L). Only cross edges to
+  *earlier* retained highs matter, as the note's generalisation says.
+* Bound (2). S(H) − S(B) = ∫ (r(L_t) − |H ∩ L_t|) dt since
+  |B ∩ L_t| = r(L_t) and both are bases. Integrating (1) bounds this
+  below by the weight of reversed arcs in one extension Q, and the
+  reversed arcs of an extension are a feedback set for P ∪ arcs.
+* Counterexample to dropping "induced". Order y₂, x₂, y₁, x₁ with
+  x₁ = y₁ = (1,0), x₂ = (0,1), y₂ = (1,1): winners y₂, x₂; r(L) = 2,
+  one low winner, deficit one, two reversed diagonal edges. Correct.
+* Four-label example. a < b, c < d with b < c and d < a is a strict
+  cycle, so every completion takes b or d, cost at least 3 against 2.
+  With uniform costs: Pr[a and c win] = 1/4, each gap has tail
+  (1 − t)², the minimum has tail (1 − t)⁴ and mean 1/5; product 1/20.
+
+Not checked: the section relating W to the window sweep and the two
+displayed information inequalities, which depend on WINDOW_SWEEP's
+coupling argument that I have not read.
