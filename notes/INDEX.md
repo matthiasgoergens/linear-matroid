@@ -9,6 +9,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ACTIVE_SPAN`](batches/ACTIVE_SPAN.md) — A basis of all true comparisons
 * [`ADAPTIVE_BALLS`](adaptive-tests/ADAPTIVE_BALLS.md) — Learning where two possible answers can disagree
 * [`ADAPTIVE_CHARGES`](batches/ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
+* [`ADAPTIVE_CUT`](batches/ADAPTIVE_CUT.md) — A hidden cut through the actual dependencies
 * [`ADAPTIVE_PACKING`](trees/ADAPTIVE_PACKING.md) — Guessing exchange partners after adaptive comparisons
 * [`ADAPTIVE_PRODUCT`](batches/ADAPTIVE_PRODUCT.md) — Adaptive submodular requests on independent nonidentical keys
 * [`ADAPTIVE_SHIELD`](boundaries/ADAPTIVE_SHIELD.md) — Comparing only the unmarked keys

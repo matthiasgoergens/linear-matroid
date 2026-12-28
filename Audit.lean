@@ -3679,3 +3679,7 @@ open LinearMatroid
 #print axioms LinearMatroid.IntervalWitness.witness
 #print axioms LinearMatroid.IntervalWitness.unchanged
 #print axioms LinearMatroid.IntervalWitness.probe
+#print axioms LinearMatroid.AdaptiveCut.stable
+#print axioms LinearMatroid.AdaptiveCut.unresolved
+#print axioms LinearMatroid.AdaptiveCut.pointer
+#print axioms LinearMatroid.AdaptiveCut.budget

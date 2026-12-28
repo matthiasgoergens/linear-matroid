@@ -4,6 +4,7 @@
 
 * [`ACTIVE_SPAN`](ACTIVE_SPAN.md) — A basis of all true comparisons
 * [`ADAPTIVE_CHARGES`](ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
+* [`ADAPTIVE_CUT`](ADAPTIVE_CUT.md) — A hidden cut through the actual dependencies
 * [`ADAPTIVE_PRODUCT`](ADAPTIVE_PRODUCT.md) — Adaptive submodular requests on independent nonidentical keys
 * [`ADAPTIVE_SHUFFLE`](ADAPTIVE_SHUFFLE.md) — A lazy comparison tree for adaptive matroid requests
 * [`BANDWIDTH`](BANDWIDTH.md) — Recover short paths instead of listing improving exchanges

@@ -1,5 +1,7 @@
 # Adaptive submodular requests on independent nonidentical keys
 
+[Hidden cuts](ADAPTIVE_CUT.md) give another proof and extend the bound to dependent keys.
+
 Let n real keys be independent with arbitrary known atomless laws.
 A client makes any finite sequence of submodular greedy requests on
 these keys, choosing each request after seeing the preceding answers.

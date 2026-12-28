@@ -912,3 +912,4 @@ import LinearMatroid.LevelPartition
 import LinearMatroid.PacketContext
 import LinearMatroid.AdaptiveShuffle
 import LinearMatroid.IntervalWitness
+import LinearMatroid.AdaptiveCut

@@ -1,5 +1,7 @@
 # Two keys suffice to witness an unresolved submodular request
 
+[Hidden cuts](ADAPTIVE_CUT.md) use the witness with dynamically changing boundaries.
+
 Consider [adaptive greedy requests](ADAPTIVE_SHUFFLE.md) on the same
 n keys. The client sees only final answers. The solver knows a chain
 of point keys. Each remaining key is in a known open interval between

@@ -1,5 +1,7 @@
 # Separate the arrows, one pair at a time
 
+[Hidden cuts](../batches/ADAPTIVE_CUT.md) only require separation of actual extremal neighbours and allow adaptive requests.
+
 [Two passes](CUT_COVER.md) cover every separated exchange at once.
 The cut may leave an unknown sparse graph of pairs unseparated.
 
