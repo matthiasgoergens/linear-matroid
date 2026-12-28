@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Recursive rival discovery](RIVAL_RECURSION.md) allows fresh
+linear-cost tester runs on ordinary inputs if repeated priorities
+save a logarithmic factor raised to any fixed power greater than one.
+Geometrically shrinking comparison batches suffice for the cost bound.
+
 [Sampling adaptive trees](ADAPTIVE_TREES.md) lets a tester spend
 comparisons to discover rivals. A predictor uses O(log(2 + log* n))
 tester runs and O(n) further expected comparisons at fixed accuracy

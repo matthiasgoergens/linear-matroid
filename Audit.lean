@@ -3147,3 +3147,8 @@ open LinearMatroid
 #print axioms LinearMatroid.AdaptiveTrees.noWitness
 #print axioms LinearMatroid.AdaptiveTrees.score
 #print axioms LinearMatroid.AdaptiveTrees.retention
+#print axioms LinearMatroid.RivalRecursion.separated
+#print axioms LinearMatroid.RivalRecursion.close
+#print axioms LinearMatroid.RivalRecursion.reversed
+#print axioms LinearMatroid.RivalRecursion.child
+#print axioms LinearMatroid.RivalRecursion.contraction

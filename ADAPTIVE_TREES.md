@@ -1,5 +1,10 @@
 # Learning where to compare from sampled trees
 
+[Recursive rival discovery](RIVAL_RECURSION.md) allows fresh
+linear-cost tester runs on ordinary inputs if repeated priorities
+save a logarithmic factor raised to any fixed power greater than one.
+Geometrically shrinking comparison batches suffice for the cost bound.
+
 A rival pair can depend on an unknown contraction. Suppose we have a
 randomised procedure that looks at weights and suggests a grouping of
 labels, represented by a binary tree. How often must we run it?
