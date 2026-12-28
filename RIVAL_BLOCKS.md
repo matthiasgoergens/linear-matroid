@@ -1,5 +1,10 @@
 # Find the last rival outside the public graph
 
+[Shared representatives](SHARED_REPS.md) give exact expected
+O(n log₂(2+kK)) comparisons for fractional exchange-edge covers
+of width k and total weighted tree size Kn. This removes both the
+log of log-star and the need for a per-label load bound.
+
 Suppose different local trees help with different exchanges. Even a
 single outsider may need an unbounded number of them. Sampling trees
 to cover every neighbour can cost a factor log n. We can reduce this

@@ -1,5 +1,10 @@
 # Preparing comparisons before we know which pairs matter
 
+[Shared representatives](SHARED_REPS.md) give exact expected
+O(n log₂(2+kK)) comparisons for fractional exchange-edge covers
+of width k and total weighted tree size Kn. This removes both the
+log of log-star and the need for a per-label load bound.
+
 On the staircase we'd like to compare the private pairs. On a uniform
 matroid every winner may need to precede every loser. A single procedure
 can handle both if we know a suitable tree. It never guesses a basis.

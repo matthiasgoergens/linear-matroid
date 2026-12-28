@@ -1,5 +1,10 @@
 # One tree can test many hidden spanning sets
 
+[Shared representatives](SHARED_REPS.md) give exact expected
+O(n log₂(2+kK)) comparisons for fractional exchange-edge covers
+of width k and total weighted tree size Kn. This removes both the
+log of log-star and the need for a per-label load bound.
+
 [Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
 comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
 guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this

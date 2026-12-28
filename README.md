@@ -5,9 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-[The last nonlocal rival](RIVAL_BLOCKS.md) gives expected
-O(n log(2 + log* n)) comparisons at bounded fractional tree load
-and width, allowing unboundedly many groups per target.
+[Shared representatives](SHARED_REPS.md) give exact expected
+O(n log₂(2+kK)) comparisons for fractional exchange-edge covers
+of width k and total weighted tree size Kn. This removes both the
+log of log-star and the need for a per-label load bound.
+
 [Hidden translations](RIVAL_SHIFTS.md) force large load for fixed trees.
 
 [Competition under random contractions](RIVALS.md) recovers the

@@ -3128,3 +3128,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RivalBlocks.budget
 #print axioms LinearMatroid.RivalBlocks.shifts
 #print axioms LinearMatroid.RivalBlocks.guard
+#print axioms LinearMatroid.SharedReps.crossing
+#print axioms LinearMatroid.SharedReps.loneBest
+#print axioms LinearMatroid.SharedReps.interval
+#print axioms LinearMatroid.SharedReps.thinCharge
+#print axioms LinearMatroid.SharedReps.retention

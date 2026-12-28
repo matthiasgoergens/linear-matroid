@@ -792,3 +792,4 @@ import LinearMatroid.HoldBin
 import LinearMatroid.SimultaneousPacks
 import LinearMatroid.Rival
 import LinearMatroid.RivalBlocks
+import LinearMatroid.SharedReps

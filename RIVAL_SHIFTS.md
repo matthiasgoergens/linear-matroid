@@ -1,5 +1,10 @@
 # How many rival patterns fit in fixed trees?
 
+[Shared representatives](SHARED_REPS.md) give exact expected
+O(n log₂(2+kK)) comparisons for fractional exchange-edge covers
+of width k and total weighted tree size Kn. This removes both the
+log of log-star and the need for a per-label load bound.
+
 The [fractional edge condition](RIVAL_BLOCKS.md) allows different
 trees for each exchange, fractional weights, and different subgraphs
 after seeing the entire optimum. It still has a quantitative limit
