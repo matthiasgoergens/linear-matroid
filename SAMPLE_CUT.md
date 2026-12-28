@@ -1,5 +1,9 @@
 # The two sides of Karger filtering measure a random cut
 
+[The exact filtering law](FILTER_LAW.md) gives the entire distribution
+of Karger rejection counts from the rank-size table, even conditional
+on sample rank and size. A uniform basis needs no recursive solve.
+
 [Correlated filters](FILTER_COUPLING.md) separate the paid sample
 from the rank analysis by coupling a different extension to each
 label. Sampling pairs together gives a linear net gain on a family

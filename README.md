@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[The exact filtering law](FILTER_LAW.md) gives the entire distribution
+of Karger rejection counts from the rank-size table, even conditional
+on sample rank and size. A uniform basis needs no recursive solve.
+
 [Variation of simplification nullity](CLASS_VARIATION.md) counts
 exactly the misses of the two-outsider test and gives a linear
 solver when a hidden layout permits one independent crossing.

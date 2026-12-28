@@ -121,6 +121,10 @@ dominated by the number of independent trials to R successes. This also
 bounds the sorting cost of the survivors for p = 1/2 by O(R log(R+1))
 in expectation, by the exponential upper tail beyond 4R trials.
 
+[The exact filtering law](FILTER_LAW.md) gives the entire distribution
+of Karger rejection counts from the rank-size table, even conditional
+on sample rank and size. A uniform basis needs no recursive solve.
+
 [Two-sided filtering](SAMPLE_CUT.md) leaves exactly E[λ(S)]/p
 labels undecided in expectation, independent of weight order. At half
 sampling the worst expected number classified is Θ(√n), attained

@@ -3193,3 +3193,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ClassVariation.trigger
 #print axioms LinearMatroid.ClassVariation.independent
 #print axioms LinearMatroid.ClassVariation.zero
+#print axioms LinearMatroid.FilterLaw.same
+#print axioms LinearMatroid.FilterLaw.law
+#print axioms LinearMatroid.FilterLaw.swap
+#print axioms LinearMatroid.FilterLaw.invariant
