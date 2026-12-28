@@ -3604,3 +3604,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ForecastDeadlines.activeMass
 #print axioms LinearMatroid.ForecastDeadlines.sparseBudget
 #print axioms LinearMatroid.ForecastDeadlines.stalled
+#print axioms LinearMatroid.PlantedSplit.reflected
+#print axioms LinearMatroid.PlantedSplit.shallow
+#print axioms LinearMatroid.PlantedSplit.stopped
+#print axioms LinearMatroid.PlantedSplit.transfer
+#print axioms LinearMatroid.PlantedSplit.tollSum
+#print axioms LinearMatroid.PlantedSplit.localCount

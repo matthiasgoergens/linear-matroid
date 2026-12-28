@@ -30,6 +30,7 @@
 * [`MENU_BARRIER`](MENU_BARRIER.md) — How much information must choose the projections?
 * [`PAIR_CERT`](PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
 * [`PATH_HALVING`](PATH_HALVING.md) — Short certificates after any linear comparison transcript
+* [`PLANTED_SPLIT`](PLANTED_SPLIT.md) — Choosing even one listed reference and split can require sorting cost
 * [`PREFIX_NET`](PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
 * [`REACH_CLAIMS`](REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons
 * [`REDIRECT`](REDIRECT.md) — Finding every available one-comparison certificate

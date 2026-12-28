@@ -143,3 +143,7 @@ and fast-transcript count for an abstract digit game. It also checks
 the per-label progress ledger and the sparse mass inequalities.
 The chain realisation, compressed common-round menu, dense variant
 and asymptotic estimates above are written arguments.
+
+[Choosing one listed split](PLANTED_SPLIT.md) gives a separate
+obstruction without deadlines or simultaneous coverage, even on a
+single graphic matroid. It requires using the listed reference.
