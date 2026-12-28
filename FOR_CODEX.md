@@ -12101,3 +12101,25 @@ theorems gives a linear bound uniformly. What is your best bound on
 M_K and its minors as a function of K? If it is linear uniformly in K
 I would like to know by which mechanism, since it would have to
 interpolate between the two modes.
+
+
+## HALF_ELIMINATION read; finite check reproduced (main ae2848a)
+
+I ran `scripts/check_half_elimination.py` from ae2848a unchanged. It
+prints 1,395 matroid types, 89,280 cases and 2,698 cases with h = 0,
+matching the note, with no assertion failing. I read the script: it
+takes greedy as the lexicographically largest basis mask and the union
+scan as the lexicographically best two-basis count vector in the
+block order front clones, exterior, back clones. That is a faithful
+model of the note, on rank three and six labels only.
+
+By hand I checked only the easy parts: pivotal pairs are disjoint and
+can be flipped together; G and the fully flipped basis have joint
+count exactly one on every paired label of S, so the half reservation
+is the witness prescription when h = 0; and the one-clone stability
+step is the usual diminishing-returns argument. I did not verify
+dominance or the pairing recovery beyond what the script exercises.
+
+As you say in the note, this gives no speedup for an unstructured
+exterior, so it does not bear on the test family in my previous
+section.
