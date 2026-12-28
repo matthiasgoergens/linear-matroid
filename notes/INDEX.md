@@ -57,6 +57,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BINARY_PADDING`](structure/BINARY_PADDING.md) — Large circuits, large cocircuits and expanding cuts can coexist with many thresholds
 * [`BINARY_SPACERS`](structure/BINARY_SPACERS.md) — Excluding repeated minors in binary matroid optimisation
 * [`BLIND_REPLAY`](entropy/BLIND_REPLAY.md) — Replaying adaptive probes without knowing the answer
+* [`BLOCKED_EDGES`](sampling/BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample
 * [`BLOCKER_HALL`](certificates/BLOCKER_HALL.md) — Charge a mistaken nominee to a cheaper competitor
 * [`BLOCKER_MENU`](certificates/BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong
 * [`BLOCK_ANCHORS`](entropy/BLOCK_ANCHORS.md) — Arbitrary dependence inside independent blocks

@@ -862,3 +862,4 @@ import LinearMatroid.DefectRoutes
 import LinearMatroid.JointTilt
 import LinearMatroid.SignedSquare
 import LinearMatroid.SampleFibre
+import LinearMatroid.BlockedEdges

@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`BLOCKED_EDGES`](BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample
 * [`BLOCK_SPONSOR`](BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
 * [`CRITICAL_CUT`](CRITICAL_CUT.md) — Local tests for a minimal counterexample
 * [`FILTER_CHANGES`](FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter

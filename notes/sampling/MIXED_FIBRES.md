@@ -1,5 +1,8 @@
 # Which mixed samples give the same greedy answer?
 
+[Reopening the pilot](BLOCKED_EDGES.md) permits arbitrary additions
+combined with any subset of a random constant fraction of withdrawals.
+
 For ordinary restriction sampling the [samples giving the same
 answer](FILTER_LAW.md#count-the-fibres-of-sampled-greedy) form a Boolean
 interval. Allow both contraction and deletion and the optional labels

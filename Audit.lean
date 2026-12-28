@@ -3464,3 +3464,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SampleFibre.fibre
 #print axioms LinearMatroid.SampleFibre.insertBlocker
 #print axioms LinearMatroid.SampleFibre.removeBlocker
+#print axioms LinearMatroid.BlockedEdges.encode
+#print axioms LinearMatroid.BlockedEdges.charge
