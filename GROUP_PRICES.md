@@ -1,5 +1,10 @@
 # The exact cost of making labels interchangeable
 
+[Sharing a seed across groups](BATCH_SEEDS.md) gives the sharp
+tradeoff Θ(n + p² + np/t) for prediction with p clone groups and
+at most t possible batches. The upper bound extends to hidden
+classes of ordered exchanges.
+
 Take an arbitrary matroid M and a public partition into g groups.
 How much damage would we do by forgetting all distinctions within
 a group? Allow a set precisely when its group counts can be realised

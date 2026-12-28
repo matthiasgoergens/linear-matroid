@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sharing a seed across groups](BATCH_SEEDS.md) gives the sharp
+tradeoff Θ(n + p² + np/t) for prediction with p clone groups and
+at most t possible batches. The upper bound extends to hidden
+classes of ordered exchanges.
+
 [Random pairing versus fixed batches](CLONE_BATCH.md) gives sharp
 one-round prediction bounds for p groups of interchangeable labels.
 Random comparisons cost Θ(n + p²) in the worst case and a fixed

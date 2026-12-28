@@ -1,5 +1,10 @@
 # Random pairing can beat every fixed batch by a square root
 
+[Sharing a seed across groups](BATCH_SEEDS.md) gives the sharp
+tradeoff Θ(n + p² + np/t) for prediction with p clone groups and
+at most t possible batches. The upper bound extends to hidden
+classes of ordered exchanges.
+
 Suppose there are p known groups of interchangeable labels. Inside a
 group any permutation preserves the matroid. The weights can still be
 arbitrary and distinct. Ask for a rank-sized prediction missing at most

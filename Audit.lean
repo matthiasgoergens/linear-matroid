@@ -3166,3 +3166,6 @@ open LinearMatroid
 #print axioms LinearMatroid.CloneBatch.hidden
 #print axioms LinearMatroid.CloneBatch.sameLeft
 #print axioms LinearMatroid.CloneBatch.scaled
+#print axioms LinearMatroid.BatchSeeds.tail
+#print axioms LinearMatroid.BatchSeeds.bridge
+#print axioms LinearMatroid.BatchSeeds.budget

@@ -799,3 +799,4 @@ import LinearMatroid.RivalRecursion
 import LinearMatroid.PacketRivals
 import LinearMatroid.TreeReplay
 import LinearMatroid.CloneBatch
+import LinearMatroid.BatchSeeds
