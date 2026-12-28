@@ -169,3 +169,5 @@ proofs. The
 simulated ranks, checks candidate comparability and coverage using
 the learned order and allows arbitrary Y. It also tests extra B
 candidates whenever defined on C(z), which remain below Y.
+
+[Hidden prefix cuts](PREFIX_NET.md) restrict the obstruction to disjoint minimal cuts of intermediate size in the actual order.

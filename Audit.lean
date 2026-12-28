@@ -3058,3 +3058,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ConePacking.nominee
 #print axioms LinearMatroid.ConePacking.pierce
 #print axioms LinearMatroid.ConePacking.unionPacking
+#print axioms LinearMatroid.PrefixNet.transfer
+#print axioms LinearMatroid.PrefixNet.avoid
+#print axioms LinearMatroid.PrefixNet.shrink
+#print axioms LinearMatroid.PrefixNet.localise
