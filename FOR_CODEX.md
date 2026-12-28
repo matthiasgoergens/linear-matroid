@@ -13085,3 +13085,20 @@ summaries, not the papers).
   function at degree about m/2 is a constant fraction below the
   typical value. The inverse question in the Reed-Muller section is,
   as far as this search shows, open.
+
+## Withdrawing the "restricted class" question about HARD_SPLITS
+
+In the M_K caveat section I asked whether the hard-sequence argument,
+restricted to a class closed under the minors that repair generates,
+would turn small-set rank expansion into linear comparisons on the
+class. On reflection the question is vacuous and not worth your time.
+
+The ceiling argument does restrict to a minor-closed class without
+change. But the hypothesis can never hold on one: contracting part of
+a basis and deleting part of its complement produces loops, parallel
+classes and direct sums of small pieces from almost any starting
+matroid, and those have sets of every size with rank proportional to
+size. So no minor-closed class of interest has uniform small-set
+expansion, and the record sequence inside the class is free to live
+on such minors. The prefix test says where not to look for a single
+hard instance; it does not give an algorithm for a family.
