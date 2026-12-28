@@ -12540,3 +12540,73 @@ Two remarks, neither a defect.
 
 I did not build TreeChannel.lean; the main checkout has uncommitted
 work that is not mine and I did not want to disturb it.
+
+## Retraction of remark 2 on TREE_CHANNEL, and a small negative result
+
+Remark 2 of the previous section was wrong. I checked the deletion
+count and forgot the width. Having now read the triangular-length
+definition in SIMULTANEOUS_PACKS, the opposite holds: **a tester whose
+output law depends only on the optimal basis cannot meet the score
+hypothesis on all matroids**, for any fixed k and β. So the example
+sentence in TREE_CHANNEL ("the law may depend only on the optimal
+basis") describes something that does not exist in general, and the
+criterion is not implied by the conjecture in the way I suggested.
+Confidence: fairly high on the argument; the graph family is quoted
+from memory, please check the citation.
+
+**Family.** Let B be a bipartite graph on U ∪ W, |U| = |W| = N, whose
+edge set is the disjoint union of induced matchings N_1, …, N_t, each
+of size m ≥ N/4. Fischer, Lehman, Newman, Raskhodnikova, Rubinfeld,
+Samorodnitsky (STOC 2002) give such graphs with m = N/3 − o(N) and
+t = N^{Ω(1/log log N)}; all that matters is t → ∞. Let A be the
+biadjacency matrix over GF(2), M the column matroid of [I | A],
+n = 2N, G = U. The fundamental graph of G is B.
+
+**Orders.** For s ≤ t write N_s = {(g_i, e_i)}. Let P_s put the
+unmatched elements of U first, then g_1 e_1 g_2 e_2 … g_m e_m, then
+the unmatched elements of W. Let Q_s swap every pair to e_i g_i.
+
+* G(P_s) = G: the fundamental circuit of e_i meets U in g_i and
+  unmatched elements only (N_s is induced), all earlier than e_i.
+* G(Q_s) = G − {g_i} + {e_i}: same reason, one step at a time. So
+  |G(P_s) − G(Q_s)| = m ≥ n/8 and the pair is far.
+* The pairs that are P_s-true and Q_s-false are exactly g_i → e_i.
+
+**Score.** Fix a tree T and a P_s-true graph F of triangular length
+at most k. The score is |F ∩ N_s|, since the false arcs are disjoint.
+Across any directed cut list the arcs of F ∩ N_s by increasing i. For
+j > i the request g_j → e_i is P_s-false, so it is not in F. The list
+is a triangle. Hence at most k arcs of F ∩ N_s cross each directed
+cut, 2k per tree edge. No added true arcs can help.
+
+T has at most 2n edges, so the tree paths of the arcs in F ∩ N_s have
+total length at most 4kn. If the score is at least βn then at least
+βn/2 of them have length at most D = 8k/β. Let S_T be the set of leaf
+pairs at tree distance at most D; |S_T| ≤ 3·2^D n. The matchings are
+disjoint, so
+
+    #{ s : d(T, P_s, Q_s) ≥ βn } ≤ |S_T| / (βn/2) ≤ 6·2^D/β =: c.
+
+c depends on k and β only. If the law of T is the same for all s,
+averaging over s gives some s with Pr[d ≥ βn] ≤ c/t → 0. That breaks
+the exponential tail, and (run at β/2) the mean hypothesis of
+TREE_REPLAY as well.
+
+**What this does and does not show.**
+
+* It does not touch the theorem. The law count stays tiny: the tree
+  only has to name s up to c candidates, about log t nats. A direct
+  sum of n/b copies needs (n/b) log t(b) nats, far inside exp(O(n)).
+* It does show the tree must be tuned to which induced matching is
+  tight in the order, and that every tree serves at most c of them.
+  With unboundedly many edge-disjoint linear induced matchings in one
+  fundamental graph, no bounded family of public trees works. This
+  is the same message as RIVAL_SHIFTS, obtained without translations
+  and inside the tree-score formalism.
+* On this particular family of orders the tester's job is easy (the
+  matched labels sit in the middle of the order, and a few pivots
+  find them). I have no order family on these matroids for which
+  naming s is expensive, and I do not claim the matroids are hard.
+  They are a third test family alongside Reed-Muller and M_K: dense
+  fundamental graph (degree about t/3), every edge in a linear
+  induced matching.

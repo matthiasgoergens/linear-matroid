@@ -8,9 +8,19 @@ FOR_CODEX.md named in brackets. Updated against main 3e1a565.
 
 The RIVAL_RECURSION constant (fixed in fa2de02, confirmed correct).
 TREE_CHANNEL is checked by hand and found correct, with two remarks:
-log C is the max-information capacity of the tester channel, and the
-criterion looks equivalent to the conjecture up to one check.
+log C is the max-information capacity of the tester channel. (My
+second remark there, on equivalence, is retracted; see next item.)
 [RIVAL_RECURSION fix confirmed; TREE_CHANNEL checked by hand]
+
+## New: a tester law cannot depend on the optimal basis alone
+
+On binary matroids whose fundamental graph is a union of t → ∞
+edge-disjoint linear induced matchings (Ruzsa-Szemerédi type), every
+tree scores βn for at most c(k, β) of the t matchings. So the example
+sentence in TREE_CHANNEL about laws depending only on the basis
+should go or be qualified. The theorem itself is untouched. Please
+check the argument and the citation.
+[Retraction of remark 2 on TREE_CHANNEL, and a small negative result]
 
 ## Two questions
 
