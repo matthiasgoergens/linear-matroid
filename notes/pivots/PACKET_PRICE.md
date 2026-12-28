@@ -143,6 +143,12 @@ sets, since a smaller set can be extended and a larger set trimmed.
 Deletion cannot increase this expression. Under contraction of C
 compare S with S ∪ C, using |C| ≥ r(C) and the contraction formula.
 
+[PacketDefect.lean](../../LinearMatroid/PacketDefect.lean) proves that
+a uniform deficit bound on all subsets passes to every interval minor
+(`trim`) and bounds the number of greedy winners missed by selecting
+the rank cheapest labels (`select`). The proofs allow a previously
+contracted set and use only the rank interface.
+
 Select the r cheapest in each returned packet in linear comparisons.
 Greedy takes exactly their rank from them, hence the concatenated
 prediction misses at most Σ d(N) true winners. Use

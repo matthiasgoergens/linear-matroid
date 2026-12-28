@@ -3651,3 +3651,5 @@ open LinearMatroid
 #print axioms LinearMatroid.MenuScreen.screen
 #print axioms MenuBarrier.charge
 #print axioms LinearMatroid.PacketPrice.round
+#print axioms LinearMatroid.PacketDefect.trim
+#print axioms LinearMatroid.PacketDefect.select
