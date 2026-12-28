@@ -3517,3 +3517,8 @@ open LinearMatroid
 #print axioms LinearMatroid.RunPackets.total
 #print axioms LinearMatroid.RunPackets.Pack.keep
 #print axioms LinearMatroid.RunPackets.Pack.rootedMerge
+#print axioms LinearMatroid.PacketCrossing.witness
+#print axioms LinearMatroid.PacketCrossing.Pass.crossing
+#print axioms LinearMatroid.PacketCrossing.Pass.exterior
+#print axioms LinearMatroid.PacketCrossing.Pass.moved
+#print axioms LinearMatroid.PacketCrossing.Pass.triangle
