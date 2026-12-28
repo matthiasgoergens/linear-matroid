@@ -19,6 +19,7 @@
 * [`EXTERIOR`](EXTERIOR.md) — Matching outside a smaller problem
 * [`FACE_COMPONENTS`](FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
 * [`HIDDEN_SWEEP`](HIDDEN_SWEEP.md) — Discovering a tree of supports through a hidden quotient
+* [`HYBRID_CELLS`](HYBRID_CELLS.md) — Matching disagreements by switching whole rows
 * [`IMPROVING_CUTS`](IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
 * [`INTERLEAVE`](INTERLEAVE.md) — Inserting matched labels into the scan
 * [`INTERVAL_FACTOR`](INTERVAL_FACTOR.md) — The interval budget alone really loses a logarithm

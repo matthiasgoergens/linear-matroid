@@ -3724,3 +3724,7 @@ open LinearMatroid
 #print axioms LinearMatroid.DenseProbe.rankBill
 #print axioms LinearMatroid.DenseProbe.contradictionOfDefect
 #print axioms LinearMatroid.DenseProbe.conditionStep
+#print axioms LinearMatroid.HybridCells.separated
+#print axioms LinearMatroid.HybridCells.extract
+#print axioms LinearMatroid.HybridCells.localLoss
+#print axioms LinearMatroid.HybridCells.isolation

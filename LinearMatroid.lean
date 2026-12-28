@@ -919,3 +919,4 @@ import LinearMatroid.MovingCut
 import LinearMatroid.BackwardProbe
 import LinearMatroid.CocircuitProbe
 import LinearMatroid.DenseProbe
+import LinearMatroid.HybridCells

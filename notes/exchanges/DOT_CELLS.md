@@ -174,3 +174,7 @@ So the question is whether one can *choose* an inversion matching
 losing only O(number of exceptions) pairs across the two refined
 partitions, without assuming symmetric exchange. This example rules
 out simply charging the canonical paths.
+
+[Switching whole rows](HYBRID_CELLS.md) bounds loss after exceptions
+when interval comparisons separate groups and each column meets a
+bounded number of rows. Both groups may be arbitrarily large.

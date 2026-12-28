@@ -301,6 +301,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HIDDEN_TIERS`](entropy/HIDDEN_TIERS.md) — Pay the general comparison rate only for hidden difficult labels
 * [`HIDDEN_WIRES`](certificates/HIDDEN_WIRES.md) — The algorithm need never see the circuit
 * [`HOLD_BIN`](rivals/HOLD_BIN.md) — Two choices after filtering by span
+* [`HYBRID_CELLS`](exchanges/HYBRID_CELLS.md) — Matching disagreements by switching whole rows
 * [`HYBRID_CHARGES`](batches/HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
 * [`HYBRID_STAIR`](sampling/HYBRID_STAIR.md) — When both half-sampling and weight cuts stall
 * [`HYPOTHESIS`](structure/HYPOTHESIS.md) — Research problem — prove or refute Grace–van Zwam Hypothesis 4.2
