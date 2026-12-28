@@ -252,3 +252,5 @@ transcript with the compiled path in reverse storage order, and proves
 the integer equivalence in both directions. The finite minimax and
 price versions, fundamental exchange application and repair composition
 are written arguments.
+
+For randomised matroid optimisation the [posterior game](POSTERIOR_GAME.md) restricts the adversary to conditionally independent draws and allows preliminary reports.

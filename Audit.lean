@@ -3640,3 +3640,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ProbeTickets.path_split
 #print axioms LinearMatroid.ProbeTickets.combine
 #print axioms LinearMatroid.ProbeTickets.exactDepth
+#print axioms LinearMatroid.ProbeTickets.forecast_loss
+#print axioms LinearMatroid.ProbeTickets.hint_budget

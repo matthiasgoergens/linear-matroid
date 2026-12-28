@@ -509,6 +509,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PORT_TREE`](structure/PORT_TREE.md) — A tree of large local matroids with small interfaces
 * [`POSTERIOR`](prediction/POSTERIOR.md) — How much do we need to learn per comparison?
 * [`POSTERIOR_FLOOD`](general/POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
+* [`POSTERIOR_GAME`](general/POSTERIOR_GAME.md) — Which pairs of orders must a randomised algorithm separate?
 * [`POSTERIOR_PEEL`](prediction/POSTERIOR_PEEL.md) — Ignore the unlikely winners
 * [`PREDECESSOR_FOREST`](graphic/PREDECESSOR_FOREST.md) — Two forests with arbitrary known predecessors
 * [`PREDICT`](repair/PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation
