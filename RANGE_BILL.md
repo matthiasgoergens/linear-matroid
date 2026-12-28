@@ -1,5 +1,8 @@
 # Charge a local solve where uncertainty disappears
 
+[Sorted set maxima](ORDERED_MAXIMA.md) replace triangular width by
+induced matching size in the expected bound.
+
 Given a comparison transcript P, fix any rooted binary tree on the
 labels. Write R(A) for the [range of the winner count](CHAIN_RANGE.md)
 in a subtree A over all extensions of P. At each internal node v put

@@ -417,6 +417,7 @@ import LinearMatroid.QuotaCharge
 import LinearMatroid.DelayedBoundary
 import LinearMatroid.ChainRange
 import LinearMatroid.RangeBill
+import LinearMatroid.OrderedMaxima
 import LinearMatroid.RangeUnion
 import LinearMatroid.RangeCube
 import LinearMatroid.CutPrices

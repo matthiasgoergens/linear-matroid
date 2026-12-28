@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Sorted set maxima](ORDERED_MAXIMA.md) cost expected O(m log₂(2+k))
+comparisons on m keys for induced matching size k. This weakens the
+crossing condition for delayed matroid solves.
+
 [Delaying local solves](RANGE_BILL.md) charges the general comparison
 rate at each merge to the winner-count range lost there. This gives
 an expected bound for laminar repair sensitive to local problem sizes.
