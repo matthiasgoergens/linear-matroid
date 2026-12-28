@@ -1,5 +1,8 @@
 # A random displacement matching pays for local competition
 
+[Choosing the switch order](BATCH_BRIDGE.md) controls crossings on
+several cuts. Two quotas force the square-root loss for uniform orders.
+
 Fix the known comparisons P and any [independent batch](FRONT_EXACT.md)
 of legal advances gaining d winners. Move only the d new winners W.
 They all win and every stationary label can only lose. Write Y for

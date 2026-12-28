@@ -44,6 +44,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BASIS_PRICE`](rivals/BASIS_PRICE.md) — Pricing whole bases and conditioning on hidden groups
 * [`BATCH_BARRIER`](lower-bounds/BATCH_BARRIER.md) — Why a bounded number of comparison rounds cannot suffice
 * [`BATCH_BASES`](batches/BATCH_BASES.md) — Many matroids on one set of keys
+* [`BATCH_BRIDGE`](boundaries/BATCH_BRIDGE.md) — Why the order of a batch matters for matching
 * [`BATCH_CELLS`](exchanges/BATCH_CELLS.md) — Robust inversion matching by promoting batches
 * [`BATCH_CORRECTION`](batches/BATCH_CORRECTION.md) — Correct many predicted bases on the same keys
 * [`BATCH_DISTANCE`](batches/BATCH_DISTANCE.md) — How many independent batches separate two orders?

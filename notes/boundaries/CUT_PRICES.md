@@ -1,5 +1,8 @@
 # Random prices improve the fractional range bound
 
+[Choosing the switch order](BATCH_BRIDGE.md) controls crossings on
+several cuts. Two quotas force the square-root loss for uniform orders.
+
 [Random displacement matchings](REPLAY_CUTS.md) replace the support
 penalty by a square root of the local same-side competitor count.
 

@@ -4,6 +4,7 @@
 
 * [`ADAPTIVE_SHIELD`](ADAPTIVE_SHIELD.md) — Comparing only the unmarked keys
 * [`ANCHOR_ROUNDS`](ANCHOR_ROUNDS.md) — Replace the comparison height by a polylogarithm
+* [`BATCH_BRIDGE`](BATCH_BRIDGE.md) — Why the order of a batch matters for matching
 * [`BLOCK_CONFLICTS`](BLOCK_CONFLICTS.md) — How much of a sample must we sort?
 * [`BLOCK_CREDIT`](BLOCK_CREDIT.md) — Paying only for outsiders
 * [`BLOCK_SANDWICH`](BLOCK_SANDWICH.md) — Local problems shared by every possible optimum

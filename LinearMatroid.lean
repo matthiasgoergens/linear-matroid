@@ -926,3 +926,4 @@ import LinearMatroid.FullPairs
 import LinearMatroid.ScaleBarrier
 import LinearMatroid.IdealRivals
 import LinearMatroid.ReplayCuts
+import LinearMatroid.BatchBridge

@@ -3772,3 +3772,9 @@ open LinearMatroid
 #print axioms LinearMatroid.IdealRivals.enough
 #print axioms LinearMatroid.ReplayCuts.width
 #print axioms LinearMatroid.ReplayCuts.replay
+#print axioms LinearMatroid.BatchBridge.race
+#print axioms LinearMatroid.BatchBridge.change
+#print axioms LinearMatroid.BatchBridge.adjacent
+#print axioms LinearMatroid.BatchBridge.ratio
+#print axioms LinearMatroid.BatchBridge.telescope
+#print axioms LinearMatroid.BatchBridge.convolution
