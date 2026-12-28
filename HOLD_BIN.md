@@ -1,5 +1,9 @@
 # Two choices after filtering by span
 
+[Competition under random contractions](RIVALS.md) recovers the
+bins of a nested quota system and their order up to reversal.
+Relative partner scores suffice even when absolute scores are small.
+
 [Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
 comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
 guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this

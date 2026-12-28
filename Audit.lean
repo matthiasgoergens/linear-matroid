@@ -3115,3 +3115,11 @@ open LinearMatroid
 #print axioms LinearMatroid.SimultaneousPacks.certify
 #print axioms LinearMatroid.SimultaneousPacks.escape
 #print axioms LinearMatroid.SimultaneousPacks.contractGap
+#print axioms LinearMatroid.Rival.swap
+#print axioms LinearMatroid.Rival.symm
+#print axioms LinearMatroid.Rival.exactBit
+#print axioms LinearMatroid.Rival.identity
+#print axioms LinearMatroid.Rival.cancel
+#print axioms LinearMatroid.Rival.between
+#print axioms LinearMatroid.Rival.clone
+#print axioms LinearMatroid.Rival.weighted

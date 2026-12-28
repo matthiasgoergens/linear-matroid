@@ -1,5 +1,9 @@
 # When independent sampling fails, look for frequent threshold partners
 
+[Competition under random contractions](RIVALS.md) recovers the
+bins of a nested quota system and their order up to reversal.
+Relative partner scores suffice even when absolute scores are small.
+
 [Bounded groups](GROUP_LEAKAGE.md) with little external partner
 probability under a uniform permutation have small connectivity
 across every union of groups. This gives an exact expected linear

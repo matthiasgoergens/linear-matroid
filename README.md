@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Competition under random contractions](RIVALS.md) recovers the
+bins of a nested quota system and their order up to reversal.
+Relative partner scores suffice even when absolute scores are small.
+
 [Simultaneous packs](SIMULTANEOUS_PACKS.md) prepare a tree for hidden
 comparison requests in O(n log(2+k/δ)) comparisons, sharp for this
 guarantee. [Approximate circuit ranks](NEAR_CIRCUITS.md) use this
