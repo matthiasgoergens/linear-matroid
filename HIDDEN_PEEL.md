@@ -1,5 +1,9 @@
 # Even a losing label can count towards the short-proof target
 
+[Posterior peeling](POSTERIOR_PEEL.md) allows a common deletion of
+unlikely winners before counting hidden exceptions. Two supplied
+bases suffice even when the prediction can choose either polarity.
+
 Minimise on a matroid of size n, in a strict order. Fix a transcript
 P of m comparisons. Allow each label x to name **its own k other
 labels to delete**. Give x credit if after those deletions at most
@@ -120,9 +124,10 @@ label has not been removed at the end, count it in u. Then
 by the [priced recurrence](LinearMatroid/ContextSuspend.lean).
 The selected score is again at least z−96 ∑ eᵢ. Positive linear
 coverage on **all matroids** therefore suffices here by noisy
-contraction and deletion. We do not invoke the two-base padding
-step for this variant, since its extra prediction can be in the
-opposite polarity.
+contraction and deletion. For **two supplied bases** use the partial
+version of [shared padding](SHARED_PADDING.md) instead. The score
+only improves on lowering the penalty from 96 to 64/5, and that
+transfer accepts either polarity.
 
 ## A separation on one fixed transcript
 

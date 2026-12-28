@@ -1,5 +1,9 @@
 # Almost every half is a basis, yet prediction is as hard as in general
 
+[Posterior peeling](POSTERIOR_PEEL.md) allows a common deletion of
+unlikely winners before counting hidden exceptions. Two supplied
+bases suffice even when the prediction can choose either polarity.
+
 Here is a way to transfer **any** linear-comparison membership prediction
 rate on two bases to arbitrary matroids, with arbitrarily small additive
 loss. The [earlier transfer](TILT_PAIR.md#1-a-balanced-predictor-loses-at-most-half-its-advantage)

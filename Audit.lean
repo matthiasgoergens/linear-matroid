@@ -3079,3 +3079,5 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenPeel.exhaustion
 #print axioms LinearMatroid.HiddenPeel.budget
 #print axioms LinearMatroid.HiddenPeel.chosen
+#print axioms LinearMatroid.HiddenPeel.gross
+#print axioms LinearMatroid.HiddenPeel.absorb

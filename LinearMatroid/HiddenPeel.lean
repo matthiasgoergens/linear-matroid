@@ -88,3 +88,36 @@ theorem chosen (size mistakes paid localErrors z : Nat)
     size + 96 * localErrors ≥ z + 96 * mistakes := by omega
 
 end LinearMatroid.HiddenPeel
+
+namespace LinearMatroid.HiddenPeel
+
+/-- Score in fifths. Give the initial loser guess its full size credit,
+then charge the actual initial winners once, whatever option is chosen. -/
+theorem gross (h w : Nat → Nat) (s rounds z credited uncovered : Nat)
+    (loss : 5*s ≤ z) (start : h 0 = 0)
+    (step : ∀ i, i < rounds → h (i+1) ≤ h i + w i)
+    (nom : ∀ i, i < rounds → 5*w i ≤ 64*h i + z)
+    (cover : credited ≤ s + h rounds + uncovered) :
+    5*credited ≤ (1 + 14^rounds)*z + 5*uncovered := by
+  have bound (i : Nat) (le : i ≤ rounds) :
+      5*h i + z ≤ 14^i*z := by
+    induction i with
+    | zero => simp [start]
+    | succ i ih =>
+      have := step i le
+      have := nom i le
+      specialize ih (by omega)
+      rw [Nat.pow_succ, Nat.mul_comm (14^i), Nat.mul_assoc]
+      omega
+  have := bound rounds (Nat.le_refl _)
+  rw [Nat.add_mul]
+  omega
+
+/-- Summed over equally weighted outcomes, or multiplied through by
+a common denominator. The chosen option may depend on every outcome. -/
+theorem absorb (size mistakes initial errors s z : Nat)
+    (rare : 13*initial ≤ s) (option : 5*s ≤ z)
+    (pay : z + 64*mistakes ≤ 5*size + 64*(initial+errors)) :
+    z + 65*64*mistakes ≤ 65*5*size + 65*64*errors := by omega
+
+end LinearMatroid.HiddenPeel

@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Posterior peeling](POSTERIOR_PEEL.md) allows a common deletion of
+unlikely winners before counting hidden exceptions. Two supplied
+bases suffice even when the prediction can choose either polarity.
+
 [Hidden deletions](HIDDEN_PEEL.md) let even losers count towards the
 short-proof target. Each label may have its own unknown bounded set
 of blockers. Repeated searches recover progress despite shared blockers.
