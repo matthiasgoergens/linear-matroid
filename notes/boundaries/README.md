@@ -30,6 +30,7 @@
 * [`RANGE_BILL`](RANGE_BILL.md) — Charge a local solve where uncertainty disappears
 * [`RANGE_CUBE`](RANGE_CUBE.md) — Predicting from fractional cuts without forming intersections
 * [`RANGE_UNION`](RANGE_UNION.md) — Crossing cuts can cost a factor of the comparison height
+* [`REPLAY_CUTS`](REPLAY_CUTS.md) — A random displacement matching pays for local competition
 * [`REQUEST_SLACK`](REQUEST_SLACK.md) — Pair requests with extra rank
 * [`RUN_ADVICE`](RUN_ADVICE.md) — Learning just enough order to break up large exchanges
 * [`SHARED_BOUNDARY`](SHARED_BOUNDARY.md) — Sharing a boundary can still force sorting

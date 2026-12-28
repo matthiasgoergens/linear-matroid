@@ -640,6 +640,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RELEASE_WITNESS`](projections/RELEASE_WITNESS.md) — How many winners need a large row release?
 * [`REPAIR`](repair/REPAIR.md) — Repairing a prediction on an arbitrary matroid
 * [`REPAIR_FRONTIER`](repair/REPAIR_FRONTIER.md) — One prediction on the original instance
+* [`REPLAY_CUTS`](boundaries/REPLAY_CUTS.md) — A random displacement matching pays for local competition
 * [`REQUEST_SLACK`](boundaries/REQUEST_SLACK.md) — Pair requests with extra rank
 * [`RESERVATION_PATHS`](projections/RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
 * [`RESOLUTION`](trees/RESOLUTION.md) — Paying for different parts of a matroid at different resolutions

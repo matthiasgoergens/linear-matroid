@@ -1,5 +1,8 @@
 # Random prices improve the fractional range bound
 
+[Random displacement matchings](REPLAY_CUTS.md) replace the support
+penalty by a square root of the local same-side competitor count.
+
 [Predicting cut bits](CUT_DECODING.md) bounds the gain of every
 independent batch by twice the mean count range of a random union
 of colour classes of the possible-exchange graph.

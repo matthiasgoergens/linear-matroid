@@ -3770,3 +3770,5 @@ open LinearMatroid
 #print axioms LinearMatroid.IdealRivals.band
 #print axioms LinearMatroid.IdealRivals.count
 #print axioms LinearMatroid.IdealRivals.enough
+#print axioms LinearMatroid.ReplayCuts.width
+#print axioms LinearMatroid.ReplayCuts.replay

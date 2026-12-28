@@ -925,3 +925,4 @@ import LinearMatroid.ThirdCycle
 import LinearMatroid.FullPairs
 import LinearMatroid.ScaleBarrier
 import LinearMatroid.IdealRivals
+import LinearMatroid.ReplayCuts
