@@ -8,7 +8,7 @@ The [research status](../STATUS.md) tracks results and outstanding questions.
 
 ## Algorithms for arbitrary matroids
 
-* **[General upper bounds](general/)** · [Reuse the transcript to recover the hidden blocks](general/FLOOD.md)
+* **[General upper bounds](general/)** · [Pay for hidden splits by counting public continuations](general/FUTURE_TREES.md)
 * **[Sampling, filtering and random minors](sampling/)** · [Karger filtering has an exact order-independent distribution](sampling/FILTER_LAW.md)
 * **[Learning and testing candidate bases](prediction/)** · [How much do we need to learn per comparison?](prediction/POSTERIOR.md)
 * **[Turning predictions into exact answers](repair/)** · [Constant-error prediction suffices for exact matroid optimisation](repair/PREDICT.md)

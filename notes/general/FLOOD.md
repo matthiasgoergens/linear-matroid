@@ -1,5 +1,11 @@
 # Reuse the transcript to recover the hidden blocks
 
+**[Counting future splits](FUTURE_TREES.md)** gives deterministic
+prediction and exact expected O(n H log₂(2H)) comparisons on every
+matroid, H = 1 + log* n. A single pass prices each split by how
+many continuation trees it leaves. Lean verifies the core accounting.
+The complete algorithm has a written proof.
+
 [Reusing degrees](LOAD_REPLAY.md) allows the graphs and the underlying matchings to change across public splits.
 
 [Recovering trigger order](PORTAL_FLOOD.md) improves the bound at

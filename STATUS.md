@@ -1,5 +1,11 @@
 # Research status, 28 December 2026
 
+**[Counting future splits](notes/general/FUTURE_TREES.md)** gives deterministic
+prediction and exact expected O(n H log₂(2H)) comparisons on every
+matroid, H = 1 + log* n. A single pass prices each split by how
+many continuation trees it leaves. Lean verifies the core accounting.
+The complete algorithm has a written proof.
+
 [Deterministic multiselection](notes/pivots/PREFIX_MENU.md) turns short prefix
 lists into exact smaller problems. With 2^d options per cut the
 worst comparison rate is within constant factors of 1 + the

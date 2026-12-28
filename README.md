@@ -10,7 +10,8 @@ This is a research record, not a claim to have settled the literature.
 ## Where to start
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
-* [The general upper bound](notes/general/FLOOD.md) gives the current approach for arbitrary matroids.
+* [Counting future splits](notes/general/FUTURE_TREES.md) gives exact optimisation in expected
+  O(n H log₂(2H)) comparisons on every matroid, H = 1 + log* n.
   [Prediction and repair](notes/repair/PREDICT.md) explains how a sufficiently good guess would imply linear comparisons.
 * [The exact sampling law](notes/sampling/FILTER_LAW.md) counts Karger rejections by sample rank and size.
   [Two-outsider tests](notes/projections/CLASS_VARIATION.md) handle hidden layouts with one independent crossing.

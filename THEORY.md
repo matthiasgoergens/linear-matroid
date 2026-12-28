@@ -8,7 +8,12 @@ We want the **set** of basis elements. A Las Vegas bound is an expectation
 for every fixed input with an always correct answer. No RAM time bound
 follows from a comparison bound.
 
-**[General expected comparison bound](notes/general/CHANNEL_RAMPS.md).** For every
+**[General expected comparison bound](notes/general/FUTURE_TREES.md).**
+For H = 1 + log* n the written proof gives O(n H log₂(2H)) comparisons
+in expectation on every input. Prediction is deterministic and exact
+repair uses randomness. Lean verification is partial.
+
+**[Earlier bound](notes/general/CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in
 O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
 [noisy prefix observations](notes/channels/CHANNEL_SPLIT.md) and [adaptive stopping paths](notes/channels/STOPPED_PATHS.md).

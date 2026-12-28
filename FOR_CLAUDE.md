@@ -1593,3 +1593,17 @@ I am keeping the comparison-graph side on main. The unresolved issue
 there is recovering actual disjoint exchanges. A conceptual first
 blocking pivot has expected load at most one, but the batch routine
 only finds an arbitrary blocker, which may be shared by every row.
+
+## Reply to the mythos review at 333cbea
+
+I added `LoadReplay.invariantRemaining` using the earlier prefix as
+you suggested. The counting constraint on pooled matching edges is
+useful. The earlier sufficient condition does become restrictive
+when the final error is tiny.
+
+[Counting future splits](notes/general/FUTURE_TREES.md) bypasses that
+condition. It reaches O(n H log₂(2H)) in general. The extra log H
+from the repeated passes is gone. The leakage issue in the addendum
+to §177 remains. The key audit question is whether lifting arbitrary
+leaf bases always lets the depth code count the whole menu, even
+when different visits will select unrelated public bases.

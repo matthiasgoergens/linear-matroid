@@ -1,5 +1,11 @@
 # Research log
 
+**[Counting future splits](general/FUTURE_TREES.md)** gives deterministic
+prediction and exact expected O(n H log₂(2H)) comparisons on every
+matroid, H = 1 + log* n. A single pass prices each split by how
+many continuation trees it leaves. Lean verifies the core accounting.
+The complete algorithm has a written proof.
+
 [Browse by topic](README.md) · [Research status](../STATUS.md) · [Project home](../README.md)
 
 [The exact filtering law](sampling/FILTER_LAW.md) gives the entire distribution

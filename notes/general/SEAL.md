@@ -1,5 +1,11 @@
 # Closing a component when it grows too large
 
+**[Counting future splits](FUTURE_TREES.md)** gives deterministic
+prediction and exact expected O(n H log₂(2H)) comparisons on every
+matroid, H = 1 + log* n. A single pass prices each split by how
+many continuation trees it leaves. Lean verifies the core accounting.
+The complete algorithm has a written proof.
+
 **[Recover hidden blocks from earlier probes](FLOOD.md).** On
 arbitrary matroids the expected comparison bound is now
 O(n H log₂²(2H)), H = 1 + log* n. Each successful probe helps

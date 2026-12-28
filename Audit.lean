@@ -3263,3 +3263,9 @@ open LinearMatroid
 #print axioms LinearMatroid.TurnReplay.bill
 #print axioms LinearMatroid.TurnReplay.poolBudget
 #print axioms LinearMatroid.LoadReplay.invariantRemaining
+#print axioms LinearMatroid.FutureTrees.capacity
+#print axioms LinearMatroid.FutureTrees.units
+#print axioms LinearMatroid.FutureTrees.kraft
+#print axioms LinearMatroid.FutureTrees.dropNonneg
+#print axioms LinearMatroid.FutureTrees.telescope
+#print axioms LinearMatroid.FutureTrees.accuracy

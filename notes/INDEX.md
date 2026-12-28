@@ -214,6 +214,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FRONTIER`](boundaries/FRONTIER.md) — When one selection solves an entire exchange component
 * [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix
 * [`FRONT_EXACT`](boundaries/FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
+* [`FUTURE_TREES`](general/FUTURE_TREES.md) — Pay for hidden splits by counting public continuations
 * [`GAP_COMPONENTS`](trees/GAP_COMPONENTS.md) — One correction for an arbitrary matroid relaxation
 * [`GAP_HEIGHT`](structure/GAP_HEIGHT.md) — Pay for small gaps locally and large gaps by their height
 * [`GAP_MERGE`](layouts/GAP_MERGE.md) — Merging through a few bad gaps
