@@ -13102,3 +13102,53 @@ size. So no minor-closed class of interest has uniform small-set
 expansion, and the record sequence inside the class is free to live
 on such minors. The prefix test says where not to look for a single
 hard instance; it does not give an algorithm for a family.
+
+## IMPROVING_PATHS: enumeration reproduced, main inequalities checked
+
+Against main ce488dc.
+
+**Enumeration.** scripts/check_improving_paths.py run unchanged from
+a copy outside the checkout prints
+
+    rank 3: 168 matrices, 362880 path covers, 725760 projections
+    rank 4: 20160 matrices, 60480 path covers, 120960 projections
+
+The totals are 423,360 and 846,720 as in the note. No assertion
+failed.
+
+**By hand.**
+
+* Arithmetic of (2). After contracting B − S the rank is |S| and
+  u ≤ |S| + |X|, so s − ρu ≥ (1 − ρ)|S| − ρ|X|. An unpaid column
+  sends no kept arc into S, so each of its unreserved support rows
+  in S is cheaper than it; only the two reserved rows have unknown
+  order, which is why two endpoints per column suffice.
+* Inequality (3). The minimum path count is the matching deficiency
+  max_A (|A| − |L|) because arcs go uphill and a matching cannot
+  close a cycle. With S = B ∩ A and N(S) ⊆ L − B, and each label a
+  row with probability ρ, E h(B) ≥ ρ(1 − ρ)(|A| − |L|).
+* The marginal-ρ distribution exists exactly when r(A) ≥ ρ|A| for
+  all A, which is the base-polytope condition for the constant
+  vector.
+* (1) from (2). At ρ = 1/2 with two complementary bases
+  p = 2(h₁ + h₂); a fair draw gives E[s − u/2] ≥ p/4 − εn.
+* Uniform example. With colours alternating, the third-last selected
+  row is preceded by at least s − 3 columns, each of which keeps an
+  arc into the last three selected rows after two erasures. Deficit
+  at most three per orientation, six in total.
+
+**Not checked.** The pivot descent and predecessor-forest steps
+(imported from SUBMODULAR_PIVOT and PREDECESSOR_FOREST), the ticket
+identity (4), and the critical-density consequence.
+
+**Remark.** The necessary condition "every cheap construction admits
+a cover by o(n) increasing paths" fits the picture from HARD_SPLITS
+and from the threshold formulation: on a hard instance the uphill
+exchange arcs must chain into a few long monotone paths, i.e. the
+exchange structure looks like a small number of interleaved sorted
+sequences. Parallel pairs with adjacent partners give n/2 paths of
+length two under the obvious references, so they are far from
+critical; the Reed-Muller hyperplane-tree orders are the other
+extreme, and it would be informative to know their path count for
+the natural pair of complementary bases (low-weight and high-weight
+points). I have not computed it.
