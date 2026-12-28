@@ -1,0 +1,26 @@
+# Shuffled packets and repeated keys
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`HIDDEN_PACKETS`](HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
+* [`INTERLEAVED_PACKETS`](INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
+* [`PACKET_ANCHORS`](PACKET_ANCHORS.md) — Predicting packet counts with a single sample
+* [`PACKET_DISAGREEMENT`](PACKET_DISAGREEMENT.md) — Which mistakes can we switch independently?
+* [`PACKET_FLIP`](PACKET_FLIP.md) — One flipped coin witnesses a packet error
+* [`PACKET_FREEZE`](PACKET_FREEZE.md) — Set aside the inversions
+* [`PACKET_GREEDY`](PACKET_GREEDY.md) — Greedy without sorting shuffled packets
+* [`PACKET_MENU`](PACKET_MENU.md) — Sampling hidden predecessor sets with mistakes
+* [`PACKET_RATE`](PACKET_RATE.md) — Repeated keys priced by rank or by count error
+* [`PACKET_SHIFT`](PACKET_SHIFT.md) — Advance packets and repair the order
+* [`PACKET_SPAN`](PACKET_SPAN.md) — Charge each hidden packet for its own span
+* [`PACKET_SPLICE`](PACKET_SPLICE.md) — Witnessing several packet errors in the same order
+* [`PACKET_THRESHOLD`](PACKET_THRESHOLD.md) — Test all extreme rules without sorting the anchors
+* [`PACKET_TREE`](PACKET_TREE.md) — A limit of arbitrary hidden hierarchies
+* [`SHUFFLE_COUNTS`](SHUFFLE_COUNTS.md) — Optimise across arbitrary sibling shuffles without learning them
+* [`SIGNATURE_PACKETS`](SIGNATURE_PACKETS.md) — Many rank functions in nearly linear comparisons
+* [`TRIM_PACKET`](TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels
+* [`UNSORTED_ANCHORS`](UNSORTED_ANCHORS.md) — Give each element the weight of its latest sampled predecessor
+* [`VIRTUAL_PACKETS`](VIRTUAL_PACKETS.md) — Conditional decisions without sorting the anchors
+* [`VIRTUAL_RANGE`](VIRTUAL_RANGE.md) — Exact conditional decisions with a large boundary
+* [`VIRTUAL_SORTING`](VIRTUAL_SORTING.md) — A sharp range obstruction for conditional membership
+* [`VIRTUAL_SPLIT`](VIRTUAL_SPLIT.md) — Pretend the separator is sorted

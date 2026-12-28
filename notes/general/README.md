@@ -1,0 +1,17 @@
+# General upper bounds
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`AMBIGUOUS_FLOOD`](AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
+* [`CHANNEL_RAMPS`](CHANNEL_RAMPS.md) — One spectral ramp per active label
+* [`DENSE_SEAL`](DENSE_SEAL.md) — Nominate or describe a smaller forest
+* [`ERASE_FLOOD`](ERASE_FLOOD.md) — Can we skip the earlier passes?
+* [`FLOOD`](FLOOD.md) — Reuse the transcript to recover the hidden blocks
+* [`KEY_FLOOD`](KEY_FLOOD.md) — Change the basis to save the message
+* [`KEY_SEAL`](KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate
+* [`LATE_FLOOD`](LATE_FLOOD.md) — When an early failure needs later answers
+* [`PORTAL_FLOOD`](PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
+* [`POSTERIOR_FLOOD`](POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
+* [`SEAL`](SEAL.md) — Closing a component when it grows too large
+* [`SPLIT_CODE`](SPLIT_CODE.md) — One forest for every split
+* [`UNSEEN_FLOOD`](UNSEEN_FLOOD.md) — Count the winners an outsider will bring in

@@ -1,0 +1,25 @@
+# Sampling, filtering and random minors
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`BLOCK_SPONSOR`](BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
+* [`CRITICAL_CUT`](CRITICAL_CUT.md) — Local tests for a minimal counterexample
+* [`FILTER_COUPLING`](FILTER_COUPLING.md) — One paid sample, a different extension for each label
+* [`FILTER_LAW`](FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
+* [`FILTER_RESIDUAL`](FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
+* [`FOUR_PARTNERS`](FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
+* [`GROUP_VICTIMS`](GROUP_VICTIMS.md) — Certifying extra losers with correlated samples
+* [`HYBRID_STAIR`](HYBRID_STAIR.md) — When both half-sampling and weight cuts stall
+* [`MANY_PARTNERS`](MANY_PARTNERS.md) — Stable filters withstand deletion of any linear number of pairs
+* [`MASK_BOUNDARY`](MASK_BOUNDARY.md) — When two samples disagree, certify more labels
+* [`MASK_REPLAY`](MASK_REPLAY.md) — Moving comparisons before a random restriction
+* [`MEDIAN_REPAIR`](MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats
+* [`NOISY_CORE`](NOISY_CORE.md) — A majority can afford mistakes
+* [`PAIR_KERNEL`](PAIR_KERNEL.md) — A symmetric rank table with an arbitrary residual matroid
+* [`PAIR_TRANSPORT`](PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?
+* [`RANDOM_MINOR`](RANDOM_MINOR.md) — Random minors as quantitative basis improvement
+* [`RANK_TAIL`](RANK_TAIL.md) — How much can a contraction still change after a cheap prefix?
+* [`SAMPLED_PARTNERS`](SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases
+* [`SAMPLE_CUT`](SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut
+* [`SHARED_SAMPLE`](SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
+* [`TILT_PAIR`](TILT_PAIR.md) — Converting weak predictions into certified progress

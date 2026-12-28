@@ -1,7 +1,7 @@
 # Which Comparisons Still Matter for Matroid Optimisation?
 
 [Read the standalone manuscript](components.pdf) · [LaTeX](components.tex) ·
-[Proof guide](../SWAP_COMPONENTS.md)
+[Proof guide](../notes/exchanges/SWAP_COMPONENTS.md)
 
 Build with `tectonic components.tex`. This second paper treats comparison
 histories, the finest local partition and its relation to ordered matroid
@@ -51,15 +51,15 @@ These tests exercise the Python prototype.
 ## Matroid structure
 
 [Section 8 of the extended draft](structure.tex) characterises open heaps by Higgs lifts and
-proves the block substitution theorem. [MELD.md](../MELD.md) maps the
-structural results to Lean. [QUOTIENTS.md](../QUOTIENTS.md) records
+proves the block substitution theorem. [MELD.md](../notes/heaps/MELD.md) maps the
+structural results to Lean. [QUOTIENTS.md](../notes/structure/QUOTIENTS.md) records
 extensions and open questions. [QuotaFrontier](../LinearMatroid/QuotaFrontier.lean)
 checks the greedy step under abstract prefix-rank hypotheses.
 
 ## Online synchronisation
 
 [Section 8 of the article, Section 9 of the extended draft](meldsync.tex) extends the Sync Heap to destructive meld.
-[The implementation note](../MELD_SYNC.md) maps the Lean proofs of
+[The implementation note](../notes/heaps/MELD_SYNC.md) maps the Lean proofs of
 buffering, forest maintenance, amortisation and the one-queue lower
 bound to the paper and explains the charged operation model.
 
@@ -75,8 +75,8 @@ bound to the paper and explains the charged operation model.
   stretches between forks globally. Lean maintains the corresponding
   reserves locally.
 * [Executable statements](../LinearMatroid/LinearRun.lean) — see
-  [the model and proof boundary](../RAM.md). The text describes a reusable
+  [the model and proof boundary](../notes/heaps/RAM.md). The text describes a reusable
   scratch array. The metered solver uses fresh address intervals.
 
 Build and audit the current formalisation from
-the repository root with the commands in [RAM.md](../RAM.md).
+the repository root with the commands in [RAM.md](../notes/heaps/RAM.md).

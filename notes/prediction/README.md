@@ -1,0 +1,39 @@
+# Learning and testing candidate bases
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`AFFINE_ORDER`](AFFINE_ORDER.md) — Why a useful batch can need log log n comparisons
+* [`AFFINE_ROUNDS`](AFFINE_ROUNDS.md) — How many rounds does affine basis recovery need?
+* [`AUXILIARY_PAIRS`](AUXILIARY_PAIRS.md) — How much can auxiliary problems cancel?
+* [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
+* [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
+* [`CONTEXT_MENU`](CONTEXT_MENU.md) — Testing many block partitions with one sorted sample
+* [`CRITICAL_DENSITY`](CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction
+* [`CROSS_CONTEXT`](CROSS_CONTEXT.md) — Learning how blocks interact from a random cut
+* [`CUT_ENTROPY`](CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
+* [`DUEL_BATCH`](DUEL_BATCH.md) — Linear lists of approximate bases
+* [`DUEL_RACE`](DUEL_RACE.md) — A randomised test of two approximate bases
+* [`DUEL_SAMPLE`](DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
+* [`FAR_HALVING`](FAR_HALVING.md) — Halving the number of distant pairs
+* [`GROWING_CONFLICTS`](GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
+* [`HIDDEN_PIVOT`](HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
+* [`LOCAL_LIST`](LOCAL_LIST.md) — Testing a list of approximate bases
+* [`LOCAL_SIGNAL`](LOCAL_SIGNAL.md) — Localising a pivot comparison by contracting the outside winners
+* [`MENU_FILTER`](MENU_FILTER.md) — Read a menu of bases through its first disagreements
+* [`PAID_DENSITY`](PAID_DENSITY.md) — Charging exact calls inside a partial prediction
+* [`PIVOT_COST`](PIVOT_COST.md) — When provisional exchanges force sorting
+* [`PIVOT_GAIN`](PIVOT_GAIN.md) — A single comparison as a test of a prior
+* [`POSTERIOR`](POSTERIOR.md) — How much do we need to learn per comparison?
+* [`POSTERIOR_PEEL`](POSTERIOR_PEEL.md) — Ignore the unlikely winners
+* [`PRODUCT_GRID`](PRODUCT_GRID.md) — Predict almost the entire basis in one batch
+* [`PRODUCT_PIVOTS`](PRODUCT_PIVOTS.md) — Independent weights give useful comparisons
+* [`RARE_SCALE`](RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits
+* [`REBASE`](REBASE.md) — Which part of a random minor should we keep?
+* [`RECORD_RATE`](RECORD_RATE.md) — What would the hardest priors have to look like?
+* [`RELEASE_TAIL`](RELEASE_TAIL.md) — How likely is a random contraction to miss a set of winners?
+* [`SEED_ORDER`](SEED_ORDER.md) — When can two approximate bases explain the same local order?
+* [`SHORT_CONFLICTS`](SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
+* [`SWITCH_COVER`](SWITCH_COVER.md) — One error budget across a whole tree of changing bases
+* [`THRESHOLD_LIST`](THRESHOLD_LIST.md) — One sorted sample and adaptive outsider tests
+* [`UNIVERSAL_CONFLICTS`](UNIVERSAL_CONFLICTS.md) — A common sample for arbitrary matroids
+* [`WITNESS_RUNS`](WITNESS_RUNS.md) — Changing the reference basis after every decision

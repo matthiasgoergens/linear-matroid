@@ -9,7 +9,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-For online destructive meld, the [proof map](MELD_SYNC.md#lean-proof-map)
+For online destructive meld, the [proof map](notes/heaps/MELD_SYNC.md#lean-proof-map)
 also covers structural charges and the matching lower-bound family.
 
 ## Comparison model
@@ -110,7 +110,7 @@ optimality oracle. The hierarchy permits arbitrary branching via binary joins.
 
 ## Direct recursive implementation
 
-The [port guide](DIRECT.md) maps the Python functions to Lean definitions.
+The [port guide](notes/heaps/DIRECT.md) maps the Python functions to Lean definitions.
 [Two.Direct.loop_correct](LinearMatroid/TwoDirect.lean) proves the
 recursive evaluator correct with at most 35n calls. The public
 [heap](LinearMatroid/TwoExecute.lean) and [flat quota](LinearMatroid/TwoFlatRun.lean)
@@ -121,7 +121,7 @@ in the bounded local sort. This route does not use synthesis.
 [Two.Direct.basis_polynomial](LinearMatroid/TwoBasis.lean) takes the
 same flat upper quotas as the compiler below. It proves the same
 `Comparison.Optimal` predicate for the returned mask, with 35n queries
-including rank determination. The [structural work model](DIRECT.md#structural-work)
+including rank determination. The [structural work model](notes/heaps/DIRECT.md#structural-work)
 also covers building the hierarchy and decoding the mask.
 
 ## Executable compiler for laminar upper quotas
@@ -241,7 +241,7 @@ traces with pops on an empty heap.
    volume for the descending binomial ranks. [Online](LinearMatroid/Online.lean)
    combines both algorithms for an observation. [Epochs](LinearMatroid/Epochs.lean)
    proves the trace and aggregate subroutine bound. The theory and
-   implementation are described in [SYNC.md](SYNC.md).
+   implementation are described in [SYNC.md](notes/heaps/SYNC.md).
 
 ## Two-sided quotas and double-ended heaps
 
@@ -326,12 +326,12 @@ to ordinary laminar upper quotas by setting all lower bounds to zero.
    the root separately at both ends recovers all three sets via two trees.
    Their total comparison depth is at most 15552n.
 
-The [algorithm notes](TWO_SIDED.md) give the mathematical argument and
+The [algorithm notes](notes/heaps/TWO_SIDED.md) give the mathematical argument and
 describe how the Python prototype differs from the Lean construction.
 
 ## Soft heaps for two-sided quotas
 
-The [soft-heap guide](SOFT_TWO.md) traces the first-report invariant,
+The [soft-heap guide](notes/heaps/SOFT_TWO.md) traces the first-report invariant,
 the scan and both recursive calls. In [SoftSolve](LinearMatroid/SoftSolve.lean),
 `LinearMatroid.SoftOrder.raised_heap` and `raised_quotas` discharge the
 drain assumption using a static raised-key implementation. The generic
@@ -399,7 +399,7 @@ pays for obtaining it recursively and solving the residual instance.
   compilers coexist. The direct solver uses bounded local sorts, path
   compression and recursion. Its comparison count excludes unweighted
   work. A separate theorem bounds the structural charges by a polynomial.
-  The [RAM evaluator](RAM.md) also meters the local operations and proves
+  The [RAM evaluator](notes/heaps/RAM.md) also meters the local operations and proves
   polynomial bounds on those charges. The fixed prices for straight-line
   blocks are assigned by hand.
 * The sorted four-item proof uses direct loser certification on raw words.

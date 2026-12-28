@@ -7,7 +7,7 @@ basis exchange. Dates below distinguish the start of a problem from the
 date of a more precise conjecture. The suggested experiments and
 implications for this project are our own unless attributed.
 
-Our own [bounded-degree preparation conjecture](SWAP_COMPONENTS.md#bounded-degree-preparation-conjecture)
+Our own [bounded-degree preparation conjecture](notes/exchanges/SWAP_COMPONENTS.md#bounded-degree-preparation-conjecture)
 is a reformulation of the main optimisation question, separate from
 the literature problems below.
 
@@ -20,7 +20,7 @@ the literature problems below.
 | [Sparse paving prevalence](#sparse-paving) | 1970 antecedent, 2011 formulation | Worst weights on a typical matroid |
 | [Deterministic median constant](#median) | 1970s problem, 1990s–2000s bounds | Uniform matroids and the cost of asking for an ordered boundary |
 | [Unavoidable minors at large girth](#girth) | 2025 | A direct conditional linear algorithm |
-| [Grace–van Zwam 4.2](HYPOTHESIS.md) | 2018 | Highly connected members of proper minor-closed classes |
+| [Grace–van Zwam 4.2](notes/structure/HYPOTHESIS.md) | 2018 | Highly connected members of proper minor-closed classes |
 
 ## Set maxima
 
@@ -95,7 +95,7 @@ as intervals. The coprime theorem leaves the half-rank case untouched
 for r > 1. Also, a cyclic order is chosen without weights. It need not
 make its intervals cheap to solve. In fact the two complementary r-windows
 are both bases and hence have maximum possible connectivity λ = r.
-This shows why [our low-separation method](MINORS.md) cannot just split
+This shows why [our low-separation method](notes/structure/MINORS.md) cannot just split
 there.
 
 ## Rota

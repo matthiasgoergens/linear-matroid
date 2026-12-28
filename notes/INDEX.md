@@ -1,0 +1,767 @@
+# Research notes by filename
+
+[All topics](README.md) · [Research log](LOG.md)
+
+Search for a filename from an earlier revision or a source comment.
+
+* [`ACTIVE_SPAN`](batches/ACTIVE_SPAN.md) — A basis of all true comparisons
+* [`ADAPTIVE_BALLS`](adaptive-tests/ADAPTIVE_BALLS.md) — Learning where two possible answers can disagree
+* [`ADAPTIVE_CHARGES`](batches/ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
+* [`ADAPTIVE_PACKING`](trees/ADAPTIVE_PACKING.md) — Guessing exchange partners after adaptive comparisons
+* [`ADAPTIVE_SHIELD`](boundaries/ADAPTIVE_SHIELD.md) — Comparing only the unmarked keys
+* [`ADAPTIVE_SOURCES`](entropy/ADAPTIVE_SOURCES.md) — Ask for the source of a failed certificate
+* [`ADAPTIVE_TREES`](trees/ADAPTIVE_TREES.md) — Learning where to compare from sampled trees
+* [`ADJACENT_BUDGET`](exchanges/ADJACENT_BUDGET.md) — What changes when two consecutive elements trade places?
+* [`AFFINE_ORDER`](prediction/AFFINE_ORDER.md) — Why a useful batch can need log log n comparisons
+* [`AFFINE_ROUNDS`](prediction/AFFINE_ROUNDS.md) — How many rounds does affine basis recovery need?
+* [`AFFINE_ROWS`](certificates/AFFINE_ROWS.md) — How much information does choosing the rows require?
+* [`ALTERNATING_PEEL`](pivots/ALTERNATING_PEEL.md) — The depth term is necessary for ordered partitions
+* [`AMBIGUOUS_FLOOD`](general/AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
+* [`ANCHOR_CHAIN`](heaps/ANCHOR_CHAIN.md) — Combining arbitrary local basis solvers with one nested heap
+* [`ANCHOR_FILTER`](layouts/ANCHOR_FILTER.md) — One batched filter for all scales, and what can go wrong
+* [`ANCHOR_INFORMATION`](entropy/ANCHOR_INFORMATION.md) — Exact basis selection under hidden mixtures of product laws
+* [`ANCHOR_ROUNDS`](boundaries/ANCHOR_ROUNDS.md) — Replace the comparison height by a polylogarithm
+* [`AREA_GAIN`](ideals/AREA_GAIN.md) — Pricing comparisons by the area they save
+* [`ARRIVAL_SCORES`](projections/ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
+* [`ARROW_CUT`](entropy/ARROW_CUT.md) — Separate the arrows, one pair at a time
+* [`ATOM_BARRIER`](adaptive-tests/ATOM_BARRIER.md) — Exact hidden prices can cost linear mass even when selection is enough
+* [`ATOM_PILOT`](adaptive-tests/ATOM_PILOT.md) — Sample the constraints too
+* [`ATOM_SLICES`](adaptive-tests/ATOM_SLICES.md) — A single price budget for many contractions
+* [`ATOM_WINDOWS`](adaptive-tests/ATOM_WINDOWS.md) — How much of the order must a sample see?
+* [`AUXILIARY_PAIRS`](prediction/AUXILIARY_PAIRS.md) — How much can auxiliary problems cancel?
+* [`AXIS_COVER`](adaptive-tests/AXIS_COVER.md) — Finding a small suspension can require adaptive tests
+* [`BALL_PREDICTION`](channels/BALL_PREDICTION.md) — Use balls of nearby mask bits to predict winners
+* [`BANDWIDTH`](batches/BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
+* [`BAND_SWEEP`](lower-bounds/BAND_SWEEP.md) — Two tests per step remove the iterated logarithm
+* [`BATCH_BARRIER`](lower-bounds/BATCH_BARRIER.md) — Why a bounded number of comparison rounds cannot suffice
+* [`BATCH_BASES`](batches/BATCH_BASES.md) — Many matroids on one set of keys
+* [`BATCH_CELLS`](exchanges/BATCH_CELLS.md) — Robust inversion matching by promoting batches
+* [`BATCH_CORRECTION`](batches/BATCH_CORRECTION.md) — Correct many predicted bases on the same keys
+* [`BATCH_DISTANCE`](batches/BATCH_DISTANCE.md) — How many independent batches separate two orders?
+* [`BATCH_GRAPH`](batches/BATCH_GRAPH.md) — Which pairs of bases fit in one independent batch?
+* [`BATCH_INTERVALS`](batches/BATCH_INTERVALS.md) — Which comparisons work before we know their answers?
+* [`BATCH_REPAIR`](projections/BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
+* [`BATCH_SEEDS`](rivals/BATCH_SEEDS.md) — How many random bits buy the one-batch speedup?
+* [`BATCH_SELECTION`](batches/BATCH_SELECTION.md) — Unordered selection on overlapping sets
+* [`BATCH_SPAN`](exchanges/BATCH_SPAN.md) — Pay for a mark or restart there
+* [`BATCH_UPDATES`](batches/BATCH_UPDATES.md) — How a selection changes the possible batches
+* [`BATCH_VARIANCE`](channels/BATCH_VARIANCE.md) — Sum the variance drops across a batch of levels
+* [`BINARY`](lower-bounds/BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
+* [`BINARY_PACKING`](prices/BINARY_PACKING.md) — Linear comparisons from excluding a fan and a staircase
+* [`BINARY_PADDING`](structure/BINARY_PADDING.md) — Large circuits, large cocircuits and expanding cuts can coexist with many thresholds
+* [`BINARY_SPACERS`](structure/BINARY_SPACERS.md) — Excluding repeated minors in binary matroid optimisation
+* [`BLIND_REPLAY`](entropy/BLIND_REPLAY.md) — Replaying adaptive probes without knowing the answer
+* [`BLOCKER_HALL`](certificates/BLOCKER_HALL.md) — Charge a mistaken nominee to a cheaper competitor
+* [`BLOCKER_MENU`](certificates/BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong
+* [`BLOCK_ANCHORS`](entropy/BLOCK_ANCHORS.md) — Arbitrary dependence inside independent blocks
+* [`BLOCK_CONFLICTS`](boundaries/BLOCK_CONFLICTS.md) — How much of a sample must we sort?
+* [`BLOCK_CREDIT`](boundaries/BLOCK_CREDIT.md) — Paying only for outsiders
+* [`BLOCK_ORDER`](interleavings/BLOCK_ORDER.md) — How much can a random order of whole blocks reveal?
+* [`BLOCK_PILOT`](adaptive-tests/BLOCK_PILOT.md) — Keep local competition together while sampling shared constraints
+* [`BLOCK_SANDWICH`](boundaries/BLOCK_SANDWICH.md) — Local problems shared by every possible optimum
+* [`BLOCK_SPONSOR`](sampling/BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
+* [`BOUNDARY`](boundaries/BOUNDARY.md) — Live elements across a matroid cut
+* [`BRACKET`](pivots/BRACKET.md) — Stopping a sort at unknown, unequal blocks
+* [`BRACKET_LOSS`](structure/BRACKET_LOSS.md) — Disjoint threshold failures force a two-basis minor
+* [`BRACKET_RADIUS`](prices/BRACKET_RADIUS.md) — How far can an unresolved exchange path go?
+* [`BRANCH_BARRIER`](interleavings/BRANCH_BARRIER.md) — A sorting lower bound for nonadaptive laminar projections
+* [`BRANCH_QUOTA`](heaps/BRANCH_QUOTA.md) — Choosing safe caps on a branching quota tree
+* [`BUCKET_ADVICE`](entropy/BUCKET_ADVICE.md) — Learning ordered buckets from unreliable advice
+* [`BUCKET_GRAPH`](batches/BUCKET_GRAPH.md) — Correcting guessed comparisons using only set extrema
+* [`BUCKET_RETENTION`](adaptive-tests/BUCKET_RETENTION.md) — How much of a prediction can we contract?
+* [`BUTTERFLY`](adaptive-tests/BUTTERFLY.md) — Exponential comparison graphs are sometimes necessary
+* [`CALIBRATED`](rivals/CALIBRATED.md) — A random reference basis with exactly the right marginals
+* [`CAPACITY_MENU`](certificates/CAPACITY_MENU.md) — Choosing a reference basis while allowing two improvements per outsider
+* [`CAPPED_BATCH`](batches/CAPPED_BATCH.md) — Recover only the predictions that are close enough
+* [`CAPPED_MERGE`](structure/CAPPED_MERGE.md) — Allow dense interaction at a merge
+* [`CAP_BARRIER`](adaptive-tests/CAP_BARRIER.md) — One batch of capped matroid answers can miss the decisive pairs
+* [`CAP_PACKING`](prices/CAP_PACKING.md) — Group overlapping offers before forecasting a rank
+* [`CAP_REPLAY`](adaptive-tests/CAP_REPLAY.md) — The sampled overflow witnesses still need adaptation across requests
+* [`CAP_RETURNS`](prices/CAP_RETURNS.md) — One bill for a whole run of falling caps
+* [`CAP_WINDOWS`](prices/CAP_WINDOWS.md) — Read the changes from either end
+* [`CELL_GATE`](lower-bounds/CELL_GATE.md) — Probe a list only when it fails
+* [`CELL_SPAN`](batches/CELL_SPAN.md) — Spanning true comparisons by alternating half samples
+* [`CHAIN_CLAIMS`](lower-bounds/CHAIN_CLAIMS.md) — Pooling short proofs along sorted chains
+* [`CHAIN_CONFLICTS`](prediction/CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
+* [`CHAIN_JOIN`](trees/CHAIN_JOIN.md) — One deterministic transcript for many hidden orders
+* [`CHAIN_PIVOTS`](boundaries/CHAIN_PIVOTS.md) — Deterministic linear comparisons for a fixed number of rank functions
+* [`CHAIN_PROBE`](prices/CHAIN_PROBE.md) — A sorted subset buys membership predictions
+* [`CHAIN_RANGE`](boundaries/CHAIN_RANGE.md) — How many winners can a region gain or lose?
+* [`CHAIN_SANDWICH`](entropy/CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
+* [`CHAIN_TIERS`](prices/CHAIN_TIERS.md) — The comparison rate can depend on the number of sorted lists
+* [`CHANNEL_ASSIGNMENT`](channels/CHANNEL_ASSIGNMENT.md) — Compare covariance rows using a regularised assignment
+* [`CHANNEL_BALLS`](channels/CHANNEL_BALLS.md) — Constant separation of covariance rows at a fixed time
+* [`CHANNEL_BANDS`](channels/CHANNEL_BANDS.md) — Use all posterior uncertainty scales together
+* [`CHANNEL_MARGINAL`](channels/CHANNEL_MARGINAL.md) — Charge spectral drift to individual mask bits
+* [`CHANNEL_RAMPS`](general/CHANNEL_RAMPS.md) — One spectral ramp per active label
+* [`CHANNEL_RANGE`](channels/CHANNEL_RANGE.md) — The drift cost depends on spectral spread
+* [`CHANNEL_RETENTION`](channels/CHANNEL_RETENTION.md) — Pay the whole split entropy with the retained labels
+* [`CHANNEL_SPECTRAL`](channels/CHANNEL_SPECTRAL.md) — Track spectral bands of the posterior covariance
+* [`CHANNEL_SPLIT`](channels/CHANNEL_SPLIT.md) — Looking at a prefix through Gaussian noise
+* [`CHANNEL_TIME`](channels/CHANNEL_TIME.md) — Charge the slack across all observation times
+* [`CHECKPOINT`](pivots/CHECKPOINT.md) — Split unordered components for free, even inside hidden intervals
+* [`CHOICE_TREE`](prediction/CHOICE_TREE.md) — Choosing among exponentially many candidate bases
+* [`CIRCUIT_BIRTH`](boundaries/CIRCUIT_BIRTH.md) — Inserting an unordered batch into a solved matroid
+* [`CIRCUIT_FOREST`](trees/CIRCUIT_FOREST.md) — Which circuits can one laminar relaxation preserve?
+* [`CIRCUIT_PRICES`](prices/CIRCUIT_PRICES.md) — A range of prices per label excludes repeated circuits
+* [`CIRCUIT_QUOTA`](structure/CIRCUIT_QUOTA.md) — How much can one nested solve certify?
+* [`CLASS_SELECTION`](projections/CLASS_SELECTION.md) — Selection after all two-row rejections
+* [`CLASS_VARIATION`](projections/CLASS_VARIATION.md) — Exactly when the two-outsider test misses
+* [`CLIQUE_PEEL`](boundaries/CLIQUE_PEEL.md) — Finding a loser by one maximum
+* [`CLONE_BATCH`](rivals/CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
+* [`CLOSURE_SPAN`](batches/CLOSURE_SPAN.md) — Learning the consequences of true comparisons
+* [`COARSE_REPLAY`](entropy/COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
+* [`COLOUR_COUNTS`](projections/COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
+* [`COLOUR_POOL`](cuts/COLOUR_POOL.md) — One shortlist per block for adaptive local releases
+* [`COMMON_ERASURE`](lower-bounds/COMMON_ERASURE.md) — A hidden deletion shared by many short proofs
+* [`CONE_BINS`](lower-bounds/CONE_BINS.md) — Partition the endpoints, leave the targets alone
+* [`CONE_DELETION`](lower-bounds/CONE_DELETION.md) — Recovering just a positive fraction of short wins
+* [`CONE_PACKING`](lower-bounds/CONE_PACKING.md) — One witness per disjoint successor set
+* [`CONFLICT_SCAN`](exchanges/CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
+* [`CONNECTORS`](structure/CONNECTORS.md) — Keeping a prescribed direct sum connected
+* [`CONTACT_FOREST`](entropy/CONTACT_FOREST.md) — A short forest certificate removes pair coverage
+* [`CONTEXT_HEIGHT`](batches/CONTEXT_HEIGHT.md) — Prepaying a few demands to merge pilot choices
+* [`CONTEXT_MENU`](prediction/CONTEXT_MENU.md) — Testing many block partitions with one sorted sample
+* [`CONTEXT_SUSPEND`](certificates/CONTEXT_SUSPEND.md) — How many suspended labels could win together?
+* [`CONTEXT_TRANSFER`](rivals/CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
+* [`CONTINUATIONS`](boundaries/CONTINUATIONS.md) — Exactly what can a continuation ask?
+* [`CONTRACTION_COST`](ideals/CONTRACTION_COST.md) — Knowing where the mistakes are can cost a logarithm
+* [`CORE_PRODUCT`](structure/CORE_PRODUCT.md) — How much difficulty survives connecting the pieces?
+* [`CORE_REPAIR`](repair/CORE_REPAIR.md) — New winners pay for releasing the rows
+* [`COUNT_COVER`](batches/COUNT_COVER.md) — Distinguish changes of greedy counts without fitting their values
+* [`COUNT_NOISE`](channels/COUNT_NOISE.md) — Forecast fluctuations in the number of winners
+* [`COUNT_REPAIR`](repair/COUNT_REPAIR.md) — Predict how many times each key wins
+* [`COVERS`](lower-bounds/COVERS.md) — Certifying decisions with many local computations
+* [`CRITICAL_CUT`](sampling/CRITICAL_CUT.md) — Local tests for a minimal counterexample
+* [`CRITICAL_DENSITY`](prediction/CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction
+* [`CROSSING_PREFIX`](trees/CROSSING_PREFIX.md) — Crossing prefix bounds without a relaxation solver
+* [`CROSSING_REPORT`](prices/CROSSING_REPORT.md) — Earlier reports can replace the path to the trigger
+* [`CROSS_CONTEXT`](prediction/CROSS_CONTEXT.md) — Learning how blocks interact from a random cut
+* [`CROSS_RELEASE`](projections/CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`CUBE_DECODE`](adaptive-tests/CUBE_DECODE.md) — Reading the hidden splits with comparisons
+* [`CUBE_ENTROPY`](lower-bounds/CUBE_ENTROPY.md) — Selecting the comparison graph adaptively matters even at entropy cost
+* [`CUT_BARRIER`](lower-bounds/CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm
+* [`CUT_COVER`](entropy/CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut
+* [`CUT_DECAY`](cuts/CUT_DECAY.md) — Halving the interaction between cells
+* [`CUT_DECODING`](boundaries/CUT_DECODING.md) — How much can the neighbours predict about a cut?
+* [`CUT_ENTROPY`](prediction/CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
+* [`CUT_LOAD`](cuts/CUT_LOAD.md) — Pay for winners across a cut
+* [`CUT_PRICES`](boundaries/CUT_PRICES.md) — Random prices improve the fractional range bound
+* [`CYCLIC_SPLIT`](structure/CYCLIC_SPLIT.md) — Repairing a relaxed basis at its first failure
+* [`DAG`](heaps/DAG.md) — Offline selection under DAG quotas
+* [`DATE_FRONTIER`](prices/DATE_FRONTIER.md) — Encode dates by inserting into a live list
+* [`DEADLINE`](prices/DEADLINE.md) — Which late replies are really needed?
+* [`DECISION_PRICE`](entropy/DECISION_PRICE.md) — A price per certified decision on the hardest priors
+* [`DEFERRED`](boundaries/DEFERRED.md) — How much order does a reusable summary need?
+* [`DELAYED_BOUNDARY`](boundaries/DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge
+* [`DELAY_PACKS`](structure/DELAY_PACKS.md) — Deterministic linear comparisons by delaying packs and replaying the exchanges
+* [`DELETION_SPAN`](batches/DELETION_SPAN.md) — One report survives every allowed deletion
+* [`DENSE_SEAL`](general/DENSE_SEAL.md) — Nominate or describe a smaller forest
+* [`DENSE_SPLIT`](exchanges/DENSE_SPLIT.md) — A single hole defeats cheap splitting
+* [`DEPTH_FIRST`](interleavings/DEPTH_FIRST.md) — The price of keeping subtrees together
+* [`DEPTH_SCAN`](layouts/DEPTH_SCAN.md) — All prefix bases at bounded layout deficit
+* [`DESCENT`](heaps/DESCENT.md) — A sparse sample for arbitrary two-ended trees
+* [`DIRECT`](heaps/DIRECT.md) — Executable elementary two-ended solver
+* [`DONOR`](channels/DONOR.md) — Erase one donor to compare correlated and independent samples
+* [`DOT_CELLS`](exchanges/DOT_CELLS.md) — One matching inside two exchange partitions
+* [`DOT_LAYERS`](exchanges/DOT_LAYERS.md) — What an exceptional set can disconnect
+* [`DOT_REACH`](exchanges/DOT_REACH.md) — Rematching with partial orders
+* [`DOT_WINDOW`](exchanges/DOT_WINDOW.md) — When thousands of new exchanges cost no pairs
+* [`DRAIN_GREEDY`](heaps/DRAIN_GREEDY.md) — Near-sort first, then run matroid greedy
+* [`DROP_CODE`](batches/DROP_CODE.md) — Count the drops, forget the prices
+* [`DUAL_BARRIER`](lower-bounds/DUAL_BARRIER.md) — Alternating the two price completions
+* [`DUEL_BATCH`](prediction/DUEL_BATCH.md) — Linear lists of approximate bases
+* [`DUEL_RACE`](prediction/DUEL_RACE.md) — A randomised test of two approximate bases
+* [`DUEL_SAMPLE`](prediction/DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
+* [`ERASED_PEEL`](pivots/ERASED_PEEL.md) — Even approximate winner runs can cost sorting
+* [`ERASE_FLOOD`](general/ERASE_FLOOD.md) — Can we skip the earlier passes?
+* [`ESSENTIAL_IDEALS`](ideals/ESSENTIAL_IDEALS.md) — Which quota implications can we add for free?
+* [`EXCHANGE_BOUNDARY`](exchanges/EXCHANGE_BOUNDARY.md) — Two local solves certify decisions through every larger release
+* [`EXCHANGE_COVER`](exchanges/EXCHANGE_COVER.md) — Pay for missed winners with disjoint possible exchanges
+* [`EXCHANGE_GRID`](exchanges/EXCHANGE_GRID.md) — Why a missed winner may need a partner that still wins
+* [`EXCHANGE_PACKING`](exchanges/EXCHANGE_PACKING.md) — How widely must the disagreements spread?
+* [`EXCHANGE_SATURATION`](exchanges/EXCHANGE_SATURATION.md) — A single matching covers every mistaken label
+* [`EXPIRY`](prices/EXPIRY.md) — Close a component at its first deadline
+* [`EXTERIOR`](exchanges/EXTERIOR.md) — Matching outside a smaller problem
+* [`EXTREMA_PACKING`](adaptive-tests/EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries
+* [`EXTREMA_SHADOW`](adaptive-tests/EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
+* [`FACE_BUDGET`](rivals/FACE_BUDGET.md) — A uniform reference basis prices an ordered split
+* [`FAR_HALVING`](prediction/FAR_HALVING.md) — Halving the number of distant pairs
+* [`FEEDBACK_SQUARE`](repair/FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
+* [`FILTER_COUPLING`](sampling/FILTER_COUPLING.md) — One paid sample, a different extension for each label
+* [`FILTER_LAW`](sampling/FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
+* [`FILTER_RESIDUAL`](sampling/FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
+* [`FLAG_LOADS`](layouts/FLAG_LOADS.md) — A public scan from the sizes of hidden groups
+* [`FLAT_NOMINATION`](certificates/FLAT_NOMINATION.md) — Suspend the whole flat
+* [`FLAT_PACKING`](structure/FLAT_PACKING.md) — Packing ordered minors by repeating a flat
+* [`FLAT_PREFIX`](pivots/FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks
+* [`FLOOD`](general/FLOOD.md) — Reuse the transcript to recover the hidden blocks
+* [`FORECAST_CHAIN`](prices/FORECAST_CHAIN.md) — Deterministically enforcing the predictions of a causal code
+* [`FORECAST_CODE`](pivots/FORECAST_CODE.md) — Paying for every rank forecast with one sort
+* [`FOREST_LISTS`](prices/FOREST_LISTS.md) — One forest covers a matching at the optimal description cost
+* [`FOREST_RADIUS`](prices/FOREST_RADIUS.md) — Refine both ends of an exchange with one shared forest
+* [`FORWARD_DEGREE`](rivals/FORWARD_DEGREE.md) — What remains after removing verified exchanges
+* [`FOURIER_SWITCH`](trees/FOURIER_SWITCH.md) — The first elements can rewire every adjacent exchange
+* [`FOUR_MASKS`](cuts/FOUR_MASKS.md) — Four guesses in a fixed priority order
+* [`FOUR_PARTNERS`](sampling/FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
+* [`FRACTIONAL_CLAIMS`](lower-bounds/FRACTIONAL_CLAIMS.md) — Short proofs on just one side
+* [`FRACTIONAL_REPLAY`](entropy/FRACTIONAL_REPLAY.md) — A sample can predict just half the information
+* [`FREE_MERGE`](structure/FREE_MERGE.md) — How much can we lose by pretending a split is a free product?
+* [`FREE_ROWS`](certificates/FREE_ROWS.md) — When a random minor changes few decisions
+* [`FRONTIER`](boundaries/FRONTIER.md) — When one selection solves an entire exchange component
+* [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix
+* [`FRONT_EXACT`](boundaries/FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
+* [`GAP_COMPONENTS`](trees/GAP_COMPONENTS.md) — One correction for an arbitrary matroid relaxation
+* [`GAP_HEIGHT`](structure/GAP_HEIGHT.md) — Pay for small gaps locally and large gaps by their height
+* [`GAP_MERGE`](layouts/GAP_MERGE.md) — Merging through a few bad gaps
+* [`GAP_QUERIES`](boundaries/GAP_QUERIES.md) — Comparing just enough to get between two bases
+* [`GAP_SWEEP`](layouts/GAP_SWEEP.md) — All cross-only solves for the price of sorting by average displacement
+* [`GATE_TAIL`](lower-bounds/GATE_TAIL.md) — One unrestricted set per win
+* [`GAUSSIAN_CUT`](cuts/GAUSSIAN_CUT.md) — Gaussian prices for overlapping tight-set guesses
+* [`GRAPH_ANCHORS`](entropy/GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
+* [`GRAPH_ENTROPY`](entropy/GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
+* [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
+* [`GROUP_FORECAST`](prices/GROUP_FORECAST.md) — Passing the sibling-order obstruction with chronological reports
+* [`GROUP_LEAKAGE`](rivals/GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
+* [`GROUP_PORTAL`](cuts/GROUP_PORTAL.md) — Deterministic prediction when one key has many copies
+* [`GROUP_PRICES`](ideals/GROUP_PRICES.md) — The exact cost of making labels interchangeable
+* [`GROUP_REPORT`](batches/GROUP_REPORT.md) — Report a colour once, regardless of how many edges cross
+* [`GROUP_VICTIMS`](sampling/GROUP_VICTIMS.md) — Certifying extra losers with correlated samples
+* [`GROWING_BALLS`](channels/GROWING_BALLS.md) — Grow blocks when Gaussian comparison fails
+* [`GROWING_CONFLICTS`](prediction/GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
+* [`GUARDED_CUBES`](adaptive-tests/GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs
+* [`GUARD_HORIZON`](layouts/GUARD_HORIZON.md) — Stop guarding at the last useful merge
+* [`HALF_GRAPH`](prices/HALF_GRAPH.md) — Two obstructions to short directed exchange paths
+* [`HALF_GROUPS`](entropy/HALF_GROUPS.md) — Independent on half of each group is enough
+* [`HALVING_STALL`](lower-bounds/HALVING_STALL.md) — A long pause in halving over bases
+* [`HARD_SPLITS`](rivals/HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs
+* [`HEAPS`](heaps/HEAPS.md) — Shy heaps, observable soft heaps and matroid certificates
+* [`HEAT_WINDOWS`](channels/HEAT_WINDOWS.md) — Gaussian scores for local prediction
+* [`HEAVY_KEY`](batches/HEAVY_KEY.md) — A quadratic obstruction to signed rank forecasts
+* [`HIDDEN_CHAIN`](lower-bounds/HIDDEN_CHAIN.md) — Sorting almost all of an unknown subsequence
+* [`HIDDEN_CUBE`](interleavings/HIDDEN_CUBE.md) — A laminar tree alone cannot choose a good interleaving
+* [`HIDDEN_EXTREMA`](adaptive-tests/HIDDEN_EXTREMA.md) — Hiding a linear basis change from adaptive set extrema
+* [`HIDDEN_FRAME`](graphic/HIDDEN_FRAME.md) — Finding a graph inside the weight order
+* [`HIDDEN_HIERARCHY`](structure/HIDDEN_HIERARCHY.md) — One description for a hierarchy of ordered and unordered cuts
+* [`HIDDEN_LAYOUT`](ideals/HIDDEN_LAYOUT.md) — A small menu of layouts is insufficient, even for graphs
+* [`HIDDEN_PACKETS`](packets/HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
+* [`HIDDEN_PEEL`](lower-bounds/HIDDEN_PEEL.md) — Even a losing label can count towards the short-proof target
+* [`HIDDEN_PIVOT`](prediction/HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
+* [`HIDDEN_SAMPLE`](certificates/HIDDEN_SAMPLE.md) — Sampling hidden short explanations
+* [`HIDDEN_TARGETS`](certificates/HIDDEN_TARGETS.md) — Testing a menu when the useful rows are hidden
+* [`HIDDEN_WIRES`](certificates/HIDDEN_WIRES.md) — The algorithm need never see the circuit
+* [`HOLD_BIN`](rivals/HOLD_BIN.md) — Two choices after filtering by span
+* [`HYBRID_CHARGES`](batches/HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
+* [`HYBRID_STAIR`](sampling/HYBRID_STAIR.md) — When both half-sampling and weight cuts stall
+* [`HYPOTHESIS`](structure/HYPOTHESIS.md) — Research problem — prove or refute Grace–van Zwam Hypothesis 4.2
+* [`IDEAL_BLOCKS`](ideals/IDEAL_BLOCKS.md) — Solving between changes of context
+* [`IDEAL_CORE`](pivots/IDEAL_CORE.md) — A majority of winners from another matroid
+* [`IDEAL_CUTS`](ideals/IDEAL_CUTS.md) — Localising the rank defect to a cut
+* [`IDEAL_GAP`](ideals/IDEAL_GAP.md) — Small rank errors on possible prefixes suffice
+* [`IDEAL_LIFT`](ideals/IDEAL_LIFT.md) — Fitting a relaxation on arbitrary comparison transcripts
+* [`IDEAL_MATCHING`](cuts/IDEAL_MATCHING.md) — A perfect pairing that avoids known comparisons
+* [`IDEAL_PAIRS`](ideals/IDEAL_PAIRS.md) — How much paired width remains after comparisons?
+* [`IDEAL_POLAR`](ideals/IDEAL_POLAR.md) — How much do two possible prefixes tell us?
+* [`IDEAL_SANDWICH`](ideals/IDEAL_SANDWICH.md) — Signed rank predictions on possible prefixes
+* [`IMPROVING_CUTS`](exchanges/IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
+* [`INDUCED_GRAPH`](boundaries/INDUCED_GRAPH.md) — Any graph can occur among a specified set of possible exchange partners
+* [`INTERFACE_CORNERS`](structure/INTERFACE_CORNERS.md) — Certifying winners using a nearby matroid's exchange graph
+* [`INTERLEAVE`](exchanges/INTERLEAVE.md) — Inserting matched labels into the scan
+* [`INTERLEAVED_CUTS`](prices/INTERLEAVED_CUTS.md) — Separating all disjoint brackets at once
+* [`INTERLEAVED_PACKETS`](packets/INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
+* [`INTERVAL_BARRIER`](interleavings/INTERVAL_BARRIER.md) — Exact interval projections can lose to one fallible prediction
+* [`INTERVAL_CLIENT`](prices/INTERVAL_CLIENT.md) — Revisiting a threshold costs no new setup
+* [`INTERVAL_CONTRACT`](trees/INTERVAL_CONTRACT.md) — Contract a batch of slots without rebuilding the rank table
+* [`INTERVAL_FACTOR`](exchanges/INTERVAL_FACTOR.md) — The interval budget alone really loses a logarithm
+* [`INTERVAL_SCREEN`](batches/INTERVAL_SCREEN.md) — Recover a narrow graph despite hidden exceptions
+* [`INVERSION_MATCH`](exchanges/INVERSION_MATCH.md) — Pairing the differences between two optimum bases
+* [`JOINT_FOREST`](batches/JOINT_FOREST.md) — One forest for a batch of matroids
+* [`JOINT_PRICE`](certificates/JOINT_PRICE.md) — Charging errors jointly can beat every mixture of contractions
+* [`JOINT_REPAIR`](repair/JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
+* [`JOINT_SEEDS`](exchanges/JOINT_SEEDS.md) — How much can two greedy answers disagree?
+* [`JOINT_SPLITS`](channels/JOINT_SPLITS.md) — Information in a full-rank prefix
+* [`JUMP_HISTOGRAM`](batches/JUMP_HISTOGRAM.md) — Comparing candidate bases without sorting the sample
+* [`KEY_FLOOD`](general/KEY_FLOOD.md) — Change the basis to save the message
+* [`KEY_SEAL`](general/KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate
+* [`LABEL_FILTER`](graphic/LABEL_FILTER.md) — A spanning forest with many copies of a weight
+* [`LABEL_LAMINAR`](batches/LABEL_LAMINAR.md) — Hierarchical quotas on repeated keys, with no height dependence
+* [`LABEL_SQUARE`](batches/LABEL_SQUARE.md) — Predicting a basis when many elements share a weight
+* [`LAMINAR`](heaps/LAMINAR.md) — Offline selection under hierarchical quotas
+* [`LAMINAR_MERGE`](heaps/LAMINAR_MERGE.md) — Repair after branching quotas
+* [`LAMINAR_OBSTRUCTIONS`](prices/LAMINAR_OBSTRUCTIONS.md) — Three unavoidable families for recursive packing
+* [`LAMINAR_SCREEN`](heaps/LAMINAR_SCREEN.md) — Using a laminar relaxation on an arbitrary matroid
+* [`LANDMARKS`](trees/LANDMARKS.md) — Comparing through hidden landmarks at every scale
+* [`LATE_FLOOD`](general/LATE_FLOOD.md) — When an early failure needs later answers
+* [`LATE_SUPPORT`](exchanges/LATE_SUPPORT.md) — Making the last competitor lose
+* [`LAYER_DEMAND`](adaptive-tests/LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list
+* [`LAYOUT_SLACK`](layouts/LAYOUT_SLACK.md) — How far does the optimum travel in a public order?
+* [`LAZY_PIVOTS`](pivots/LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?
+* [`LEAKAGE_RATE`](rivals/LEAKAGE_RATE.md) — The exponential cost of missing interactions
+* [`LEVEL_REPLAY`](lower-bounds/LEVEL_REPLAY.md) — Learning a random level can cost the whole tower
+* [`LIGHT_QUERIES`](projections/LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
+* [`LINE_STAIRCASE`](structure/LINE_STAIRCASE.md) — Binary matroids at the smallest possible staircase error scale
+* [`LOAD_VARIATION`](cuts/LOAD_VARIATION.md) — Cut load is half the variation of prefix connectivity
+* [`LOCAL`](lower-bounds/LOCAL.md) — A superlinear lower bound for algorithms combining local optima
+* [`LOCAL_ANCHOR`](batches/LOCAL_ANCHOR.md) — Choosing a different sample in every block
+* [`LOCAL_BATCHES`](exchanges/LOCAL_BATCHES.md) — Run different parts of the exchange graph on different clocks
+* [`LOCAL_BLOCKERS`](lower-bounds/LOCAL_BLOCKERS.md) — Combining local chains with shared deletion
+* [`LOCAL_CORE_BILL`](batches/LOCAL_CORE_BILL.md) — Pay for each prediction at its own scale
+* [`LOCAL_CUT`](cuts/LOCAL_CUT.md) — How much does it cost to ignore the interleaving?
+* [`LOCAL_DECISION_PRICE`](rivals/LOCAL_DECISION_PRICE.md) — One price vector for all local experiments
+* [`LOCAL_ENTROPY`](entropy/LOCAL_ENTROPY.md) — Local order entropy across matroid cuts
+* [`LOCAL_GUARD`](layouts/LOCAL_GUARD.md) — Retain local competitors permanently during thinning
+* [`LOCAL_LIST`](prediction/LOCAL_LIST.md) — Testing a list of approximate bases
+* [`LOCAL_LOAD`](certificates/LOCAL_LOAD.md) — Exchange loads with local ranks and no minimum message length
+* [`LOCAL_PEEL`](trees/LOCAL_PEEL.md) — One chain for every interval
+* [`LOCAL_PIVOTS`](heaps/LOCAL_PIVOTS.md) — Sorting a small sample without sorting the rest
+* [`LOCAL_RELEASE`](projections/LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
+* [`LOCAL_REPAIR`](certificates/LOCAL_REPAIR.md) — Local repair after near-sorting
+* [`LOCAL_SIGNAL`](prediction/LOCAL_SIGNAL.md) — Localising a pivot comparison by contracting the outside winners
+* [`LOCAL_SORT`](lower-bounds/LOCAL_SORT.md) — Sorting selected neighbourhoods to find short proofs
+* [`LOCAL_TIMES`](trees/LOCAL_TIMES.md) — Learning from nearly full sets in an arbitrary matroid
+* [`LOCAL_TRANSPORT`](adaptive-tests/LOCAL_TRANSPORT.md) — Routing greedy disagreements through arbitrary submodular tables
+* [`LONG_DETOURS`](exchanges/LONG_DETOURS.md) — Short paths really can lose a logarithm
+* [`LOSER_COVER`](layouts/LOSER_COVER.md) — When almost everyone has a reciprocal partner
+* [`MAJORITY_CORE`](certificates/MAJORITY_CORE.md) — Find a contraction whose possible winners have a majority
+* [`MANY_PARTNERS`](sampling/MANY_PARTNERS.md) — Stable filters withstand deletion of any linear number of pairs
+* [`MARKED_WITNESS`](certificates/MARKED_WITNESS.md) — Keeping the two witnesses together
+* [`MARK_LEVELS`](lower-bounds/MARK_LEVELS.md) — Recovering one side of the short proofs after any transcript
+* [`MARK_SPAN`](exchanges/MARK_SPAN.md) — Reordering across marks using a small matroid
+* [`MASKED_TRANSCRIPT`](entropy/MASKED_TRANSCRIPT.md) — Recovering an adaptive transcript from hidden projections
+* [`MASK_BOUNDARY`](sampling/MASK_BOUNDARY.md) — When two samples disagree, certify more labels
+* [`MASK_COVER`](certificates/MASK_COVER.md) — One sample per row buys a guarantee on fresh comparisons
+* [`MASK_ENTROPY`](channels/MASK_ENTROPY.md) — Entropy of a nearly tight mask
+* [`MASK_INTERPOLATION`](cuts/MASK_INTERPOLATION.md) — An additive error bound over every field
+* [`MASK_LAYERS`](cuts/MASK_LAYERS.md) — Combining overlapping guesses about tight sets
+* [`MASK_PRICES`](cuts/MASK_PRICES.md) — Random mask prices bound how many cells can disagree
+* [`MASK_REFINE`](cuts/MASK_REFINE.md) — Random priorities and a constant bound over the reals
+* [`MASK_REPLAY`](sampling/MASK_REPLAY.md) — Moving comparisons before a random restriction
+* [`MASK_SCALE`](channels/MASK_SCALE.md) — Use the variance of the mask as well as the variance of the answer
+* [`MASK_SWITCH`](channels/MASK_SWITCH.md) — Switching whole blocks between bases
+* [`MASK_TRANSPORT`](cuts/MASK_TRANSPORT.md) — Pairing basis disagreements by the cost of separating them
+* [`MASK_UNION`](channels/MASK_UNION.md) — Amplify rare bits before choosing neighbourhoods
+* [`MATCHED_CUT`](projections/MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
+* [`MATCHING_ADVICE`](lower-bounds/MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
+* [`MATCHING_PILOT`](certificates/MATCHING_PILOT.md) — Finding a small set of exceptions to a matroid split
+* [`MEDIAN_REPAIR`](sampling/MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats
+* [`MELD`](heaps/MELD.md) — Dual melds, Higgs lifts and the limits of truncation
+* [`MELD_SYNC`](heaps/MELD_SYNC.md) — Online Sync Heap with destructive meld
+* [`MENU_BARRIER`](lower-bounds/MENU_BARRIER.md) — How much information must choose the projections?
+* [`MENU_FILTER`](prediction/MENU_FILTER.md) — Read a menu of bases through its first disagreements
+* [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
+* [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
+* [`MIXED_PEEL`](boundaries/MIXED_PEEL.md) — Choosing the cheaper certificate separately for every label
+* [`MIXED_TABLE`](projections/MIXED_TABLE.md) — Combining a known hierarchy with default nominations
+* [`MIXED_TESTS`](exchanges/MIXED_TESTS.md) — Change the common basis before testing
+* [`MONOTONE_SLOTS`](entropy/MONOTONE_SLOTS.md) — Many copies of one shuffle, in arbitrary monotone layouts
+* [`MST_FLUSH`](graphic/MST_FLUSH.md) — Deterministic MST by pairing full arrays
+* [`MST_PACKETS`](graphic/MST_PACKETS.md) — Quadratic scans suffice for the MST frontier
+* [`MST_ROOT`](graphic/MST_ROOT.md) — Forget the search history when building an MST
+* [`MST_RUNS`](graphic/MST_RUNS.md) — Deterministic MST with a terminal check
+* [`MST_TABLES`](graphic/MST_TABLES.md) — Deterministic MST with no approximate queue at runtime
+* [`MULTI_RESERVE`](exchanges/MULTI_RESERVE.md) — Two marks per timed path
+* [`MUTUAL_BATCH`](certificates/MUTUAL_BATCH.md) — Batching reciprocal exchanges
+* [`MUTUAL_BRACKET`](prices/MUTUAL_BRACKET.md) — When both endpoints have to fit
+* [`MUTUAL_RELEASE`](certificates/MUTUAL_RELEASE.md) — Counting unresolved exchanges exactly by undoing swaps
+* [`NEAR_CIRCUITS`](trees/NEAR_CIRCUITS.md) — Group by approximate circuit rank
+* [`NESTED_REPORTS`](prices/NESTED_REPORTS.md) — Hard nearby replies must nest at both ends
+* [`NESTED_SCAN`](boundaries/NESTED_SCAN.md) — Two orders suffice to price a scan after nested selection
+* [`NOISY`](certificates/NOISY.md) — Noisy partial answers suffice
+* [`NOISY_CORE`](sampling/NOISY_CORE.md) — A majority can afford mistakes
+* [`NOISY_PIVOTS`](boundaries/NOISY_PIVOTS.md) — Chain pivots with hidden exceptions
+* [`NOMINATION`](certificates/NOMINATION.md) — Repairing collisions in Borůvka nominations
+* [`OCCURRENCE_FILTER`](batches/OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
+* [`ONE_BIT_RANK`](boundaries/ONE_BIT_RANK.md) — How much helper rank does one bit cost?
+* [`ONE_CAP`](structure/ONE_CAP.md) — One extra quota can encode every matroid
+* [`ONLINE_MERGE`](prices/ONLINE_MERGE.md) — Merging hidden prices with thresholds that arrive online
+* [`ORDERED_MATCHING`](certificates/ORDERED_MATCHING.md) — Choose the exchanges in advance
+* [`ORDERED_MATRIX`](layouts/ORDERED_MATRIX.md) — The part of a representation that matters in one order
+* [`ORDERED_MAXIMA`](boundaries/ORDERED_MAXIMA.md) — Sorted set maxima with few private witnesses
+* [`ORDER_ENTROPY`](entropy/ORDER_ENTROPY.md) — How much randomness does matroid greedy need?
+* [`ORDER_PROMISES`](entropy/ORDER_PROMISES.md) — Does entropy sensitivity imply linear decision-tree depth?
+* [`ORDER_REPAIR`](repair/ORDER_REPAIR.md) — Using a solver with an unreliable order promise
+* [`PACKET_ANCHORS`](packets/PACKET_ANCHORS.md) — Predicting packet counts with a single sample
+* [`PACKET_DISAGREEMENT`](packets/PACKET_DISAGREEMENT.md) — Which mistakes can we switch independently?
+* [`PACKET_FLIP`](packets/PACKET_FLIP.md) — One flipped coin witnesses a packet error
+* [`PACKET_FREEZE`](packets/PACKET_FREEZE.md) — Set aside the inversions
+* [`PACKET_GREEDY`](packets/PACKET_GREEDY.md) — Greedy without sorting shuffled packets
+* [`PACKET_MENU`](packets/PACKET_MENU.md) — Sampling hidden predecessor sets with mistakes
+* [`PACKET_RATE`](packets/PACKET_RATE.md) — Repeated keys priced by rank or by count error
+* [`PACKET_RIVALS`](rivals/PACKET_RIVALS.md) — Discover small competing groups by contracting whole packets
+* [`PACKET_SHIFT`](packets/PACKET_SHIFT.md) — Advance packets and repair the order
+* [`PACKET_SPAN`](packets/PACKET_SPAN.md) — Charge each hidden packet for its own span
+* [`PACKET_SPLICE`](packets/PACKET_SPLICE.md) — Witnessing several packet errors in the same order
+* [`PACKET_THRESHOLD`](packets/PACKET_THRESHOLD.md) — Test all extreme rules without sorting the anchors
+* [`PACKET_TREE`](packets/PACKET_TREE.md) — A limit of arbitrary hidden hierarchies
+* [`PACKING_DEPTH`](cuts/PACKING_DEPTH.md) — Paying for the order by the size of each closed block
+* [`PACKING_LAMINAR`](cuts/PACKING_LAMINAR.md) — A tree of quotas can have arbitrarily deep packings
+* [`PACK_THRESHOLDS`](structure/PACK_THRESHOLDS.md) — Charge only improving exchanges
+* [`PAID_DENSITY`](prediction/PAID_DENSITY.md) — Charging exact calls inside a partial prediction
+* [`PAIR_BUDGET`](exchanges/PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
+* [`PAIR_CERT`](lower-bounds/PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
+* [`PAIR_ENERGY`](projections/PAIR_ENERGY.md) — How much can two extra releases reveal?
+* [`PAIR_ENVELOPE`](pivots/PAIR_ENVELOPE.md) — The smallest paired extension
+* [`PAIR_KERNEL`](sampling/PAIR_KERNEL.md) — A symmetric rank table with an arbitrary residual matroid
+* [`PAIR_ORACLE`](adaptive-tests/PAIR_ORACLE.md) — What if we get every nomination from a basis?
+* [`PAIR_OVERLAP`](cuts/PAIR_OVERLAP.md) — Large overlap can coexist with perfectly balanced uncertainty
+* [`PAIR_PROJECTION`](projections/PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
+* [`PAIR_STAIR`](structure/PAIR_STAIR.md) — Two unavoidable minors in a long sequence of pairs
+* [`PAIR_TOWER`](structure/PAIR_TOWER.md) — Lifting a paired minor through two nested quota problems
+* [`PAIR_TRANSPORT`](sampling/PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?
+* [`PAIR_VOTE`](rivals/PAIR_VOTE.md) — What does the better of two buy?
+* [`PARALLEL_SCORES`](ideals/PARALLEL_SCORES.md) — Many tight cuts from local scores
+* [`PARALLEL_SPAN`](exchanges/PARALLEL_SPAN.md) — Move the prerequisites of a mark first
+* [`PARALLEL_SPLIT`](ideals/PARALLEL_SPLIT.md) — Guess a comparison and split on the answer
+* [`PARALLEL_TREE`](projections/PARALLEL_TREE.md) — A graphic model from an unordered basis
+* [`PARTIAL_STEP`](projections/PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
+* [`PARTNER_CODE`](pivots/PARTNER_CODE.md) — Finding the splits from a forest of threshold partners
+* [`PARTNER_PAIRS`](rivals/PARTNER_PAIRS.md) — When synthetic partners predict the real answer
+* [`PATCH_COVER`](cuts/PATCH_COVER.md) — Exact optimisation from overlapping local rank bounds
+* [`PATH_HALVING`](lower-bounds/PATH_HALVING.md) — Short certificates after any linear comparison transcript
+* [`PATH_WITNESS`](projections/PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
+* [`PILOT_ORDERS`](entropy/PILOT_ORDERS.md) — Only the order seen by the pilots matters
+* [`PILOT_SQUARE`](repair/PILOT_SQUARE.md) — Predict on one minor to choose another
+* [`PIVOTAL_GRAPH`](rivals/PIVOTAL_GRAPH.md) — When independent sampling fails, look for frequent threshold partners
+* [`PIVOTAL_TREE`](rivals/PIVOTAL_TREE.md) — Pay once for frequent partners throughout a recursion
+* [`PIVOTAL_WINDOW`](rivals/PIVOTAL_WINDOW.md) — One round of real comparisons with guaranteed progress
+* [`PIVOTS`](heaps/PIVOTS.md) — When does random pivoting take linear comparisons?
+* [`PIVOT_COST`](prediction/PIVOT_COST.md) — When provisional exchanges force sorting
+* [`PIVOT_COVER`](certificates/PIVOT_COVER.md) — A linear comparison algorithm for covering improving exchanges
+* [`PIVOT_CUBE`](exchanges/PIVOT_CUBE.md) — One basis change restores many missing exchanges
+* [`PIVOT_DESCENT`](certificates/PIVOT_DESCENT.md) — Nearly minimum covers without learning the offending pairs
+* [`PIVOT_GAIN`](prediction/PIVOT_GAIN.md) — A single comparison as a test of a prior
+* [`PIVOT_LOAD`](structure/PIVOT_LOAD.md) — Global pivots cannot guarantee a cheap hierarchy
+* [`PIVOT_PLAN`](exchanges/PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
+* [`PIVOT_TAGS`](pivots/PIVOT_TAGS.md) — Random pivots can split components independently
+* [`PIVOT_WINDOWS`](exchanges/PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
+* [`PORTAL_FLOOD`](general/PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
+* [`PORTS`](structure/PORTS.md) — Passing unordered candidates between matroids
+* [`PORT_BRANCH`](structure/PORT_BRANCH.md) — Arbitrary branching with low-connectivity slot groups
+* [`PORT_CLOSURE`](structure/PORT_CLOSURE.md) — Which exchanges does a tree of bits add?
+* [`PORT_FIT`](structure/PORT_FIT.md) — How closely can a path relaxation follow a reference basis?
+* [`PORT_SHIFT`](structure/PORT_SHIFT.md) — Matching the layout lower bound for actual membership error
+* [`PORT_SORTING`](structure/PORT_SORTING.md) — Even approximate tree layouts can cost as much as sorting
+* [`PORT_TREE`](structure/PORT_TREE.md) — A tree of large local matroids with small interfaces
+* [`POSTERIOR`](prediction/POSTERIOR.md) — How much do we need to learn per comparison?
+* [`POSTERIOR_FLOOD`](general/POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
+* [`POSTERIOR_PEEL`](prediction/POSTERIOR_PEEL.md) — Ignore the unlikely winners
+* [`PREDECESSOR_FOREST`](graphic/PREDECESSOR_FOREST.md) — Two forests with arbitrary known predecessors
+* [`PREDICT`](repair/PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation
+* [`PREDICTIVE_CUT`](rivals/PREDICTIVE_CUT.md) — Cutting through predictable winner bits
+* [`PREFIX_BLOCKS`](projections/PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis
+* [`PREFIX_FORECAST`](pivots/PREFIX_FORECAST.md) — Predicting positions among many pivots by rank alone
+* [`PREFIX_MEDIANS`](heaps/PREFIX_MEDIANS.md) — Prefix medians from lazy insertion buffers
+* [`PREFIX_MENU`](pivots/PREFIX_MENU.md) — How far short prefix lists take us
+* [`PREFIX_NET`](lower-bounds/PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
+* [`PREFIX_PIVOT`](exchanges/PREFIX_PIVOT.md) — Match the prefix and keep its surplus
+* [`PREFIX_PROBE`](batches/PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
+* [`PREFIX_REPAIR`](repair/PREFIX_REPAIR.md) — One round improves every deficient prefix
+* [`PREFIX_ROWS`](projections/PREFIX_ROWS.md) — Two copies and the circuits of an unknown order
+* [`PREFIX_UNIONS`](trees/PREFIX_UNIONS.md) — Crossing quotas at every level of a tree
+* [`PRICED_WITNESS`](certificates/PRICED_WITNESS.md) — Charging witnesses without finding the first pivot
+* [`PRICE_BANDS`](prices/PRICE_BANDS.md) — Guaranteed price bands from comparisons
+* [`PRICE_BLOCKS`](ideals/PRICE_BLOCKS.md) — Optimising with hidden prices at block boundaries
+* [`PRICE_BRIDGE`](trees/PRICE_BRIDGE.md) — Local prices without locally sorted weights
+* [`PRICE_BUDGET`](trees/PRICE_BUDGET.md) — A smaller budget for simultaneous tree comparisons
+* [`PRICE_CHAIN`](prices/PRICE_CHAIN.md) — Learning a short list of possible dual prices
+* [`PRICE_CONTACTS`](prices/PRICE_CONTACTS.md) — When a hidden matching must nest
+* [`PRICE_REGIONS`](ideals/PRICE_REGIONS.md) — Compare whole price forecasts instead of individual quotas
+* [`PRICE_ROUTES`](prices/PRICE_ROUTES.md) — Routing exchange pairs through ordered prices
+* [`PRICE_SPAN`](trees/PRICE_SPAN.md) — Charging the enclosing interval can lose a full logarithm
+* [`PRIOR`](structure/PRIOR.md) — Existing Lean work on offline priority queues
+* [`PRIORITY_RADIUS`](prices/PRIORITY_RADIUS.md) — Shrink in a measure chosen after the comparisons
+* [`PROBE_REPLAY`](entropy/PROBE_REPLAY.md) — A small random suborder must predict a long adaptive transcript
+* [`PROBE_STABILITY`](rivals/PROBE_STABILITY.md) — What a cheap split must preserve under repeated greedy optimisation
+* [`PRODUCT_EXACT`](entropy/PRODUCT_EXACT.md) — Exact matroid optimisation for independent nonidentical weights
+* [`PRODUCT_GRID`](prediction/PRODUCT_GRID.md) — Predict almost the entire basis in one batch
+* [`PRODUCT_PIVOTS`](prediction/PRODUCT_PIVOTS.md) — Independent weights give useful comparisons
+* [`PROFILE_BUDGET`](exchanges/PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
+* [`PROFILE_DISTANCE`](projections/PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
+* [`PROFILE_THINNING`](exchanges/PROFILE_THINNING.md) — A single matching controls every release
+* [`PROJECTED_ARRIVAL`](projections/PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components
+* [`PROJECTED_PRIORS`](entropy/PROJECTED_PRIORS.md) — Paying entropy deficit on a projection
+* [`PROJECTED_VARIATION`](adaptive-tests/PROJECTED_VARIATION.md) — Local errors survive submodular minimisation without amplification
+* [`PROJECTION`](structure/PROJECTION.md) — Provisional contractions for matroid certificates
+* [`PROJECTION_CHANNEL`](rivals/PROJECTION_CHANNEL.md) — Guess the projected matroid, allowing correlated exterior winners
+* [`PROJECTION_HOLES`](projections/PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
+* [`PROJECTION_LAYERS`](certificates/PROJECTION_LAYERS.md) — Even a linear number of released rows can be too few
+* [`PROJECTION_SPLIT`](interleavings/PROJECTION_SPLIT.md) — Replacing a batch of overlapping projections by one solve
+* [`PROJECTION_TREE`](certificates/PROJECTION_TREE.md) — A limit on collecting winners from small row projections
+* [`PROJECTION_WIDTH`](projections/PROJECTION_WIDTH.md) — When can we afford all projections?
+* [`PROXY_BUDGET`](prices/PROXY_BUDGET.md) — How many exchange partners can fit in a private bracket?
+* [`PROXY_GAPS`](entropy/PROXY_GAPS.md) — How much order do the exchange witnesses need?
+* [`PROXY_LOAD`](certificates/PROXY_LOAD.md) — Change the matroid before counting the exchanges
+* [`PRUNED_FORECAST`](pivots/PRUNED_FORECAST.md) — Stop forecasting a block as soon as it finishes
+* [`PURE_VOLUME`](pivots/PURE_VOLUME.md) — Hidden intervals without a stopping test
+* [`QUOTA_FORECAST`](ideals/QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
+* [`QUOTA_FOREST`](heaps/QUOTA_FOREST.md) — Scheduling jobs on a tree of quotas
+* [`QUOTA_SCHEDULE`](heaps/QUOTA_SCHEDULE.md) — Choosing a nested relaxation by scheduling jobs
+* [`QUOTIENTS`](structure/QUOTIENTS.md) — From open heaps to matroid quotients
+* [`QUOTIENT_PATHS`](structure/QUOTIENT_PATHS.md) — Repairing canonical pairs after contraction
+* [`RADIUS_REPAIR`](repair/RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
+* [`RADIUS_SCHEDULE`](adaptive-tests/RADIUS_SCHEDULE.md) — How fast should the accuracy increase?
+* [`RAM`](heaps/RAM.md) — Charging for the work between comparisons
+* [`RANDOM_EPOCH`](channels/RANDOM_EPOCH.md) — Expose mask bits in a random order
+* [`RANDOM_MINOR`](sampling/RANDOM_MINOR.md) — Random minors as quantitative basis improvement
+* [`RANDOM_SLOTS`](ideals/RANDOM_SLOTS.md) — One question just before each contraction
+* [`RANGE_BILL`](boundaries/RANGE_BILL.md) — Charge a local solve where uncertainty disappears
+* [`RANGE_CUBE`](boundaries/RANGE_CUBE.md) — Predicting from fractional cuts without forming intersections
+* [`RANGE_RELEASE`](trees/RANGE_RELEASE.md) — Persistent prices for interval releases
+* [`RANGE_UNION`](boundaries/RANGE_UNION.md) — Crossing cuts can cost a factor of the comparison height
+* [`RANK_COLOURS`](interleavings/RANK_COLOURS.md) — When does getting the ranks right suffice?
+* [`RANK_CUBE`](interleavings/RANK_CUBE.md) — Hidden interleavings survive true rank quotas
+* [`RANK_PROFILE`](exchanges/RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
+* [`RANK_SLACK`](trees/RANK_SLACK.md) — One tree can tolerate extra rank
+* [`RANK_SPLIT`](exchanges/RANK_SPLIT.md) — Splitting a strong component at a rank cost
+* [`RANK_TAIL`](sampling/RANK_TAIL.md) — How much can a contraction still change after a cheap prefix?
+* [`RARE_PROBE`](batches/RARE_PROBE.md) — Failed probes pay for themselves
+* [`RARE_SCALE`](prediction/RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits
+* [`RARE_TREE`](channels/RARE_TREE.md) — A full tree of correlated rare moves
+* [`REACH_CLAIMS`](lower-bounds/REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons
+* [`READ_DIVERGENCE`](entropy/READ_DIVERGENCE.md) — Charge departures from a bounded-sharing model once
+* [`READ_KEYS`](entropy/READ_KEYS.md) — Linear comparisons when random inputs are shared a bounded number of times
+* [`READ_LIMIT`](entropy/READ_LIMIT.md) — Bounded sharing alone gives linear expected comparisons
+* [`REBASE`](prediction/REBASE.md) — Which part of a random minor should we keep?
+* [`RECEIPT_CUT`](interleavings/RECEIPT_CUT.md) — A sharp random cut estimate for incomplete exchange evidence
+* [`RECIPROCAL_PRICES`](prices/RECIPROCAL_PRICES.md) — One price per reciprocal pair
+* [`RECIPROCAL_WIDTH`](structure/RECIPROCAL_WIDTH.md) — Reciprocal exchanges control median selection
+* [`RECORD_CAPS`](prices/RECORD_CAPS.md) — Forecast from the smallest earlier upper bound
+* [`RECORD_RATE`](prediction/RECORD_RATE.md) — What would the hardest priors have to look like?
+* [`REDIRECT`](lower-bounds/REDIRECT.md) — Finding every available one-comparison certificate
+* [`REFERENCE_BALL`](pivots/REFERENCE_BALL.md) — A whole neighbourhood of poor reference bases
+* [`REFIT`](exchanges/REFIT.md) — Recomputing the optima after deleting exceptions
+* [`REFRESH_SCREEN`](batches/REFRESH_SCREEN.md) — Round the same two pointers again in each minor
+* [`RELEASE`](layouts/RELEASE.md) — Random release, sorting and LP prices
+* [`RELEASE_AREA`](layouts/RELEASE_AREA.md) — Can one release witness all the bad gaps?
+* [`RELEASE_BATCH`](layouts/RELEASE_BATCH.md) — How large should release batches be?
+* [`RELEASE_CONTEXT`](cuts/RELEASE_CONTEXT.md) — One cut predicts every release
+* [`RELEASE_CUBE`](projections/RELEASE_CUBE.md) — One sample competes with hidden choices of rows
+* [`RELEASE_FOLD`](projections/RELEASE_FOLD.md) — Repeating a union of small projections
+* [`RELEASE_GAP`](rivals/RELEASE_GAP.md) — Splitting before or after a random minor
+* [`RELEASE_OVERLAP`](projections/RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
+* [`RELEASE_RANGE`](layouts/RELEASE_RANGE.md) — How much can a prefix count move under arbitrary releases?
+* [`RELEASE_TAIL`](prediction/RELEASE_TAIL.md) — How likely is a random contraction to miss a set of winners?
+* [`RELEASE_TREE`](layouts/RELEASE_TREE.md) — From a release chain to a release tree
+* [`RELEASE_WITNESS`](projections/RELEASE_WITNESS.md) — How many winners need a large row release?
+* [`REPAIR`](repair/REPAIR.md) — Repairing a prediction on an arbitrary matroid
+* [`REPAIR_FRONTIER`](repair/REPAIR_FRONTIER.md) — One prediction on the original instance
+* [`REQUEST_SLACK`](boundaries/REQUEST_SLACK.md) — Pair requests with extra rank
+* [`RESOLUTION`](trees/RESOLUTION.md) — Paying for different parts of a matroid at different resolutions
+* [`RESTART`](exchanges/RESTART.md) — Rematching between greedy disagreements
+* [`RESTORE_TEST`](exchanges/RESTORE_TEST.md) — Setting matched pairs aside without a common basis
+* [`RETIRE_CUT`](layouts/RETIRE_CUT.md) — One outstanding loss per gap
+* [`REVERSE_FORECAST`](pivots/REVERSE_FORECAST.md) — Predict a whole bucket address by hiding one label
+* [`REVERSE_PRICES`](prices/REVERSE_PRICES.md) — When exchange prices run backwards
+* [`RIVALS`](rivals/RIVALS.md) — Which two labels compete?
+* [`RIVAL_BLOCKS`](rivals/RIVAL_BLOCKS.md) — Find the last rival outside the public graph
+* [`RIVAL_DRAIN`](layouts/RIVAL_DRAIN.md) — Learning where the groups compete
+* [`RIVAL_RECURSION`](rivals/RIVAL_RECURSION.md) — Pay for rival discovery again on a smaller set of priorities
+* [`RIVAL_SHIFTS`](rivals/RIVAL_SHIFTS.md) — How many rival patterns fit in fixed trees?
+* [`ROBUST_CELLS`](exchanges/ROBUST_CELLS.md) — Robust matching when one order puts its basis first
+* [`ROBUST_REPLAY`](entropy/ROBUST_REPLAY.md) — A hard matroid would force shared information after adversarial erasures
+* [`ROLLBACK`](prices/ROLLBACK.md) — A jump can pay back an earlier miss
+* [`ROUND_DEFECT`](projections/ROUND_DEFECT.md) — Losing rank once per nomination round
+* [`ROUTE_BARRIER`](prices/ROUTE_BARRIER.md) — How far can repeated price completion reach?
+* [`ROUTE_LOAD`](prices/ROUTE_LOAD.md) — A hard exchange graph must spread its edges across cheap rectangles
+* [`ROUTE_TIMES`](adaptive-tests/ROUTE_TIMES.md) — Linear comparisons through sparse submodular tables
+* [`ROUTE_TOLL`](adaptive-tests/ROUTE_TOLL.md) — Stopping before exponential growth gets expensive
+* [`ROWS`](certificates/ROWS.md) — Combining nominations from different bases
+* [`ROW_ANCHOR`](batches/ROW_ANCHOR.md) — One sample gives every extension of a cover
+* [`ROW_DEFECT`](certificates/ROW_DEFECT.md) — When can several row minima be wrong together?
+* [`ROW_DELAY`](layouts/ROW_DELAY.md) — Delay the rows that make external competitors expensive
+* [`ROW_ERASURE`](projections/ROW_ERASURE.md) — Replacing hidden quotients by ordinary row contractions
+* [`ROW_SKETCH`](batches/ROW_SKETCH.md) — Pay for overlapping projections by total rank
+* [`ROW_SPLIT`](projections/ROW_SPLIT.md) — What the union of two-row projections computes
+* [`ROW_STARS`](projections/ROW_STARS.md) — Sampling one endpoint of a two-row witness
+* [`ROW_WINDOW`](exchanges/ROW_WINDOW.md) — Testing entire rows in disjoint windows
+* [`RUN_ADVICE`](boundaries/RUN_ADVICE.md) — Learning just enough order to break up large exchanges
+* [`RUN_REPAIR`](repair/RUN_REPAIR.md) — Changing the relaxation during median repair
+* [`SAFE_RELEASE`](projections/SAFE_RELEASE.md) — Deleting labels without changing the remaining prefix spans
+* [`SAMPLED_PARTNERS`](sampling/SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases
+* [`SAMPLE_CUT`](sampling/SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut
+* [`SAMPLE_POTENTIAL`](repair/SAMPLE_POTENTIAL.md) — What a sample and its survivors conserve
+* [`SCALED_PILOT`](adaptive-tests/SCALED_PILOT.md) — Learn on a smaller network and test against the original weights
+* [`SCALE_REPAIR`](repair/SCALE_REPAIR.md) — Repair at progressively finer accuracy
+* [`SCAN_CREDIT`](exchanges/SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
+* [`SCORE_WINDOWS`](channels/SCORE_WINDOWS.md) — A different score window for every block
+* [`SCRAMBLED_LOAD`](certificates/SCRAMBLED_LOAD.md) — Absolute prices can pass the load test on an easy connected matroid
+* [`SEAL`](general/SEAL.md) — Closing a component when it grows too large
+* [`SEAM_REPAIR`](layouts/SEAM_REPAIR.md) — Finding the fewest low-depth pieces and paying for what crosses them
+* [`SECOND_CHOICE`](certificates/SECOND_CHOICE.md) — Two nominations for the price of one suspension round
+* [`SEED_COMPONENTS`](exchanges/SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions
+* [`SEED_ORDER`](prediction/SEED_ORDER.md) — When can two approximate bases explain the same local order?
+* [`SELECTION_BARRIER`](lower-bounds/SELECTION_BARRIER.md) — How much can batches of unordered selections learn?
+* [`SELECTIVE_MELD`](heaps/SELECTIVE_MELD.md) — Let winners from one heap compete with losers from another
+* [`SELF_WITNESS`](certificates/SELF_WITNESS.md) — One outsider cannot be the sole suspect twice
+* [`SEPARATOR_WIRES`](prices/SEPARATOR_WIRES.md) — Long paths in a planar network cost a linear number of bits
+* [`SHARED_ANCHOR`](layouts/SHARED_ANCHOR.md) — One training sample for a whole hierarchy
+* [`SHARED_BOUNDARY`](boundaries/SHARED_BOUNDARY.md) — Sharing a boundary can still force sorting
+* [`SHARED_PADDING`](structure/SHARED_PADDING.md) — Almost every half is a basis, yet prediction is as hard as in general
+* [`SHARED_PILOT`](batches/SHARED_PILOT.md) — Pay for a common set of demands once
+* [`SHARED_PRICES`](prices/SHARED_PRICES.md) — Pay for the optimal basis once across adaptive splits
+* [`SHARED_REPS`](trees/SHARED_REPS.md) — Share representatives across fractional tree covers
+* [`SHARED_SAMPLE`](sampling/SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
+* [`SHARED_SWEEP`](certificates/SHARED_SWEEP.md) — Spending the singleton savings only once
+* [`SHARP_MASK`](channels/SHARP_MASK.md) — Charge only mistakes on monochromatic components
+* [`SHIELD_MARGIN`](boundaries/SHIELD_MARGIN.md) — What does extra contraction rank buy?
+* [`SHIELD_REDUCTION`](boundaries/SHIELD_REDUCTION.md) — Finding the cheapest common contraction can encode optimisation
+* [`SHIFTED_PAIRS`](exchanges/SHIFTED_PAIRS.md) — Shifting a matching bounds the height of a triangular support
+* [`SHIFT_ADVICE`](adaptive-tests/SHIFT_ADVICE.md) — How much preparation before choosing the comparison rules?
+* [`SHIFT_HEIGHT`](adaptive-tests/SHIFT_HEIGHT.md) — Even approximate prediction can require a long chain of deductions
+* [`SHIFT_LOAD`](certificates/SHIFT_LOAD.md) — Choosing the groups can take a linear number of comparisons
+* [`SHIFT_PAIRS`](adaptive-tests/SHIFT_PAIRS.md) — A quadratic cost for guessing where to compare
+* [`SHORT_CONFLICTS`](prediction/SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
+* [`SHORT_COVER`](lower-bounds/SHORT_COVER.md) — Predicting from short proofs without finding them
+* [`SHORT_RELEASE`](projections/SHORT_RELEASE.md) — One short explanation per winner can pay for a recursive sample
+* [`SHORT_WITNESS`](rivals/SHORT_WITNESS.md) — Count all labels in short circuits, including after projection
+* [`SHRINKING_SCAN`](batches/SHRINKING_SCAN.md) — Learning adaptive lists that only lose options
+* [`SHUFFLE_BARRIER`](lower-bounds/SHUFFLE_BARRIER.md) — A sorting bill for the hidden-interval bound
+* [`SHUFFLE_COUNTS`](packets/SHUFFLE_COUNTS.md) — Optimise across arbitrary sibling shuffles without learning them
+* [`SHUFFLE_CUT`](exchanges/SHUFFLE_CUT.md) — One shuffle splits every other shuffle
+* [`SIBLING_ORDER`](prices/SIBLING_ORDER.md) — A sharp tradeoff for lists allowed to use every true direction
+* [`SIGNATURE_PACKETS`](packets/SIGNATURE_PACKETS.md) — Many rank functions in nearly linear comparisons
+* [`SIGNED_SKETCH`](batches/SIGNED_SKETCH.md) — Compress a repeated-key problem using signed ranks
+* [`SIMULTANEOUS_PACKS`](trees/SIMULTANEOUS_PACKS.md) — Preparing comparisons before we know which pairs matter
+* [`SIX_PROXIES`](adaptive-tests/SIX_PROXIES.md) — One comparison buys exactly one Vámos block
+* [`SLACK_GRAPH`](rivals/SLACK_GRAPH.md) — Pairing labels before seeing any weights
+* [`SLICE_MASKS`](pivots/SLICE_MASKS.md) — Independent tests inside an approximate split
+* [`SLIDING_SWEEP`](certificates/SLIDING_SWEEP.md) — Only later centres can force a payment
+* [`SLOPE_GAP`](batches/SLOPE_GAP.md) — Two drops can still need almost every copy
+* [`SLOT_BARRIER`](exchanges/SLOT_BARRIER.md) — Eight exceptions can force linearly many false pairs
+* [`SLOT_CROSS`](heaps/SLOT_CROSS.md) — Skip nested stretches in priced slot scheduling
+* [`SLOT_LAYERS`](heaps/SLOT_LAYERS.md) — Priced slots by peeling outer windows
+* [`SLOT_MERGE`](batches/SLOT_MERGE.md) — Dropping rows can unlock a whole subtree
+* [`SLOT_PACKING`](adaptive-tests/SLOT_PACKING.md) — Exact worst-case error of the fundamental matching prediction
+* [`SLOT_PAIR`](heaps/SLOT_PAIR.md) — Solve two crossing families by relaxing one at a time
+* [`SLOT_PIVOT`](heaps/SLOT_PIVOT.md) — Restore just one family of windows
+* [`SLOT_PRIORITY`](ideals/SLOT_PRIORITY.md) — What if we skip sorting the anchors?
+* [`SLOT_TRANSFER`](ideals/SLOT_TRANSFER.md) — One comparison per outsider transfers every prefix bound
+* [`SLOT_TRANSPOSE`](heaps/SLOT_TRANSPOSE.md) — When eligible jobs form a laminar family
+* [`SOFT_TWO`](heaps/SOFT_TWO.md) — One-ended soft heaps for a shy double-ended meldable heap
+* [`SPAN_BARRIER`](lower-bounds/SPAN_BARRIER.md) — How much rank must a single comparison span have?
+* [`SPAN_BATCH`](batches/SPAN_BATCH.md) — Spanning the heavier neighbours at logarithmic cost
+* [`SPAN_DELAY`](boundaries/SPAN_DELAY.md) — How much rank does it cost to suppress external winners?
+* [`SPAN_GAP`](certificates/SPAN_GAP.md) — Counting false span predictions without a representation
+* [`SPARSE_DELETION`](certificates/SPARSE_DELETION.md) — Removing vertices to leave a tractable graph
+* [`SPARSE_HISTORY`](layouts/SPARSE_HISTORY.md) — A logarithmic charge at each gap
+* [`SPARSE_MAXIMA`](batches/SPARSE_MAXIMA.md) — Correcting a sparse set of wrong maxima
+* [`SPARSE_NOISE`](interleavings/SPARSE_NOISE.md) — Sparse changes separate optimisation from projection reports
+* [`SPARSE_PROJECTIONS`](entropy/SPARSE_PROJECTIONS.md) — Projections can miss a graph of pairs
+* [`SPARSE_QUOTAS`](heaps/SPARSE_QUOTAS.md) — Selection with crossing quotas and a prefix guarantee
+* [`SPLITS`](heaps/SPLITS.md) — Splitting and shared heap views
+* [`SPLIT_CODE`](general/SPLIT_CODE.md) — One forest for every split
+* [`SPLIT_DEFICIT`](projections/SPLIT_DEFICIT.md) — Every missed winner can be assigned an earlier repeated date
+* [`SPLIT_FOREST`](graphic/SPLIT_FOREST.md) — Two spanning forests find the splitting columns
+* [`SPLIT_ROUTES`](adaptive-tests/SPLIT_ROUTES.md) — Routing the missing winners, and predicting with a matching
+* [`SPLIT_WIDTH`](structure/SPLIT_WIDTH.md) — Keeping one bit across a cut of an arbitrary matroid
+* [`SPOKES`](boundaries/SPOKES.md) — How much order does a star need?
+* [`SQUARE_REPAIR`](repair/SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
+* [`STABLE_CONTACTS`](prices/STABLE_CONTACTS.md) — Common prices on connected groups of exchange pairs
+* [`STABLE_MATCHING`](certificates/STABLE_MATCHING.md) — Pay the log-log factor only on matched pairs
+* [`STABLE_PIVOTS`](exchanges/STABLE_PIVOTS.md) — Pivot a set without sorting its pairs
+* [`STAIRCASE_RATE`](structure/STAIRCASE_RATE.md) — A fixed staircase is enough to capture the general comparison problem
+* [`STAR_DELETION`](certificates/STAR_DELETION.md) — Leave two improving exchanges per outsider
+* [`STAR_ENTROPY`](entropy/STAR_ENTROPY.md) — Learning any graph of comparisons in O(n + H)
+* [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect
+* [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time
+* [`STOPPED_PRICES`](cuts/STOPPED_PRICES.md) — What fraction of the masks separate each pair?
+* [`SUBMODULAR_PIVOT`](batches/SUBMODULAR_PIVOT.md) — Choose one cover with a submodular cost
+* [`SUBORDER_CUT`](entropy/SUBORDER_CUT.md) — Exact optimisation from the information shared by two suborders
+* [`SUBSORT`](channels/SUBSORT.md) — Beating sorting for arbitrary matroids
+* [`SUMMAND_DISTANCE`](ideals/SUMMAND_DISTANCE.md) — How many whole summands survive a rank approximation?
+* [`SURPLUS_ORDER`](exchanges/SURPLUS_ORDER.md) — Reorder a surplus test using three exchange graphs
+* [`SURPLUS_TEST`](exchanges/SURPLUS_TEST.md) — Vary the candidates instead of contracting the prefix
+* [`SWAP_COMPONENTS`](exchanges/SWAP_COMPONENTS.md) — Which pairs can still change the optimum?
+* [`SWAP_LINK`](exchanges/SWAP_LINK.md) — The possible partners of a label form a connected graph
+* [`SWAP_SHORE`](exchanges/SWAP_SHORE.md) — Sorting a separator splits the optimisation problem
+* [`SWEEP_REPLAY`](entropy/SWEEP_REPLAY.md) — Adaptive monotone probes give sublinear information on hard inputs
+* [`SWING`](lower-bounds/SWING.md) — When short proofs fail, the remaining order can be cheap to describe
+* [`SWING_BANDS`](prices/SWING_BANDS.md) — Count the expensive insertions as a subsequence
+* [`SWING_BRIDGE`](ideals/SWING_BRIDGE.md) — One tall chain with arbitrary cross comparisons
+* [`SWING_BUDGET`](prices/SWING_BUDGET.md) — Pay for completed searches only
+* [`SWING_COST`](lower-bounds/SWING_COST.md) — Local costs for the order of difficult labels
+* [`SWING_CUT`](ideals/SWING_CUT.md) — Long sorted chains and small simultaneous switches
+* [`SWING_INSERT`](prices/SWING_INSERT.md) — Insert only when the two tests fail
+* [`SWING_LAYERS`](ideals/SWING_LAYERS.md) — Charging prefix deficits to simultaneous switches
+* [`SWING_SAMPLE`](prices/SWING_SAMPLE.md) — How much of a sorted sample can we afford to lose?
+* [`SWITCH_COVER`](prediction/SWITCH_COVER.md) — One error budget across a whole tree of changing bases
+* [`SYNC`](heaps/SYNC.md) — Sync heaps without soft heaps
+* [`TABLE_PROBES`](structure/TABLE_PROBES.md) — Read the interface bits instead of listing the item types
+* [`TABLE_RANK`](structure/TABLE_RANK.md) — Linear comparisons from a tree of submodular tables
+* [`TABLE_ROUNDS`](projections/TABLE_ROUNDS.md) — Finding the splitting columns by nominating disagreements
+* [`TABLE_ROUTE`](projections/TABLE_ROUTE.md) — A linear comparison algorithm for all splitting columns
+* [`TABLE_SAMPLE`](projections/TABLE_SAMPLE.md) — Sampling twice to find all splitting columns
+* [`TAPER`](boundaries/TAPER.md) — Keeping packet errors from multiplying
+* [`TARGET_PIVOTS`](projections/TARGET_PIVOTS.md) — One private pivot search per target
+* [`THINNED_SQUARE`](repair/THINNED_SQUARE.md) — Keep the surprises and thin the rest
+* [`THIN_RESTRICTION`](adaptive-tests/THIN_RESTRICTION.md) — A prediction that can be contracted after deleting its exceptions
+* [`THIN_VIEW`](entropy/THIN_VIEW.md) — One hidden sample suffices if it loses information
+* [`THIRD_CLOCK`](certificates/THIRD_CLOCK.md) — Two forests give an additive contribution from every cheap row
+* [`THRESHOLD_COVER`](certificates/THRESHOLD_COVER.md) — Sampling a graph of possible comparisons
+* [`THRESHOLD_LIST`](prediction/THRESHOLD_LIST.md) — One sorted sample and adaptive outsider tests
+* [`TICKET_COVER`](certificates/TICKET_COVER.md) — Biasing a comparison cover without paying for the bias
+* [`TIGHT_LIFT`](ideals/TIGHT_LIFT.md) — One worst order and two disjoint repair problems
+* [`TILE_PIVOT`](layouts/TILE_PIVOT.md) — Turning local optimum bases into a low-rank representation
+* [`TILT_PAIR`](sampling/TILT_PAIR.md) — Converting weak predictions into certified progress
+* [`TIMED_PATHS`](exchanges/TIMED_PATHS.md) — Reserve one vertex of each path
+* [`TRACE_ERASURE`](lower-bounds/TRACE_ERASURE.md) — Charge just the failed tests
+* [`TRANSVERSAL_NOMINATION`](certificates/TRANSVERSAL_NOMINATION.md) — Finding many distinct minima behind unknown blockers
+* [`TREE_CHARGES`](batches/TREE_CHARGES.md) — A tree of charges for arbitrary suspect lists
+* [`TREE_EMBEDDING`](certificates/TREE_EMBEDDING.md) — What the two trees can encode
+* [`TREE_ESCAPE`](trees/TREE_ESCAPE.md) — How many extra comparisons can fractional blocking need?
+* [`TREE_PACKING`](trees/TREE_PACKING.md) — Hide disagreements from every public tree at once
+* [`TREE_PEEL`](interleavings/TREE_PEEL.md) — Choosing the trees and pricing incomplete evidence
+* [`TREE_PRICES`](trees/TREE_PRICES.md) — Comparing across overlapping quota trees
+* [`TREE_REPLAY`](trees/TREE_REPLAY.md) — Choose the competing pairs after seeing the sample
+* [`TREE_SLOTS`](trees/TREE_SLOTS.md) — How many prices does a tree need?
+* [`TREE_SPANS`](trees/TREE_SPANS.md) — One tree can test many hidden spanning sets
+* [`TRIANGULAR_TEST`](exchanges/TRIANGULAR_TEST.md) — Compare both minors at the same basis
+* [`TRIGGER_SWEEP`](prices/TRIGGER_SWEEP.md) — Sweep the triggers in time order
+* [`TRIM_PACKET`](packets/TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels
+* [`TRIPLE_TABLE`](projections/TRIPLE_TABLE.md) — Three released rows via two kinds of table search
+* [`TRUE_WINDOW`](boundaries/TRUE_WINDOW.md) — Only the actual input needs a small radius
+* [`TWIN_CUTS`](batches/TWIN_CUTS.md) — Small circuits and whole-component pivots can stall together
+* [`TWOPATH`](heaps/TWOPATH.md) — Batching a double-ended meld tree
+* [`TWO_DROPS`](batches/TWO_DROPS.md) — When two drops really do mean two copies
+* [`TWO_HEAPS`](heaps/TWO_HEAPS.md) — Deterministic linear comparisons for two heaps with transfers
+* [`TWO_HOP`](exchanges/TWO_HOP.md) — Where new exchanges can appear
+* [`TWO_RADII`](channels/TWO_RADII.md) — Two radii for Gaussian prediction
+* [`TWO_RANKS`](boundaries/TWO_RANKS.md) — Combining two rank functions without sorting
+* [`TWO_SIDED`](heaps/TWO_SIDED.md) — Linear comparisons for laminar lower and upper quotas
+* [`TWO_SLOTS`](exchanges/TWO_SLOTS.md) — Two positions per label
+* [`TWO_SUSPECTS`](certificates/TWO_SUSPECTS.md) — Three errors need at least three suspects
+* [`UNCROSS`](trees/UNCROSS.md) — Which matroids let us draw the exchanges without crossings?
+* [`UNEQUAL_RELEASE`](certificates/UNEQUAL_RELEASE.md) — A surviving fraction of a tiny row sample suffices
+* [`UNIFORM_BLOCKER`](certificates/UNIFORM_BLOCKER.md) — Uniform first blockers cost a double logarithm
+* [`UNIFORM_FLAGS`](layouts/UNIFORM_FLAGS.md) — Combining ordinary selection with a scan across blocks
+* [`UNIFORM_WINDOW`](rivals/UNIFORM_WINDOW.md) — A random order can hide the whole optimisation problem
+* [`UNION_BARRIER`](projections/UNION_BARRIER.md) — Even the union can force sorting
+* [`UNION_CHARGE`](batches/UNION_CHARGE.md) — When many projections keep picking the same winners
+* [`UNION_OBSTRUCTION`](adaptive-tests/UNION_OBSTRUCTION.md) — Can padding turn every matroid into a repeated union?
+* [`UNION_PILOT`](adaptive-tests/UNION_PILOT.md) — Scale the number of copies of an arbitrary matroid
+* [`UNION_ROUTES`](adaptive-tests/UNION_ROUTES.md) — Unions with large, overlapping operands
+* [`UNIVERSAL_CONFLICTS`](prediction/UNIVERSAL_CONFLICTS.md) — A common sample for arbitrary matroids
+* [`UNIVERSAL_PAIRS`](rivals/UNIVERSAL_PAIRS.md) — Pair almost two entire bases before seeing prices
+* [`UNORDERED_PRICES`](ideals/UNORDERED_PRICES.md) — One cutoff per set, without paying for their order
+* [`UNSEEN_FLOOD`](general/UNSEEN_FLOOD.md) — Count the winners an outsider will bring in
+* [`UNSORTED_ANCHORS`](packets/UNSORTED_ANCHORS.md) — Give each element the weight of its latest sampled predecessor
+* [`UPPER`](heaps/UPPER.md) — Two ways past the small-restriction obstruction
+* [`VERIFY_ORACLE`](lower-bounds/VERIFY_ORACLE.md) — What do failed verification reports reveal?
+* [`VIEW_REPLAY`](entropy/VIEW_REPLAY.md) — Optimisation from the shared information of sparse samples
+* [`VIRTUAL_PACKETS`](packets/VIRTUAL_PACKETS.md) — Conditional decisions without sorting the anchors
+* [`VIRTUAL_RANGE`](packets/VIRTUAL_RANGE.md) — Exact conditional decisions with a large boundary
+* [`VIRTUAL_SORTING`](packets/VIRTUAL_SORTING.md) — A sharp range obstruction for conditional membership
+* [`VIRTUAL_SPLIT`](packets/VIRTUAL_SPLIT.md) — Pretend the separator is sorted
+* [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
+* [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?
+* [`WINDOW_SAMPLE`](exchanges/WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too
+* [`WINDOW_SWEEP`](rivals/WINDOW_SWEEP.md) — What all the comparisons together rule out
+* [`WIRE_FORECAST`](prices/WIRE_FORECAST.md) — Saving a rejected rank on a wire
+* [`WIRE_GAP`](certificates/WIRE_GAP.md) — A linear-comparison criterion from bounded-depth linear circuits
+* [`WITNESS_ANCHORS`](boundaries/WITNESS_ANCHORS.md) — One witness chain per label saves a logarithm
+* [`WITNESS_CLOCK`](prices/WITNESS_CLOCK.md) — Predict a residual without reconstructing earlier blocks
+* [`WITNESS_CUT`](certificates/WITNESS_CUT.md) — Choosing which predictions to keep
+* [`WITNESS_RUNS`](prediction/WITNESS_RUNS.md) — Changing the reference basis after every decision
+* [`WITNESS_WINDOW`](certificates/WITNESS_WINDOW.md) — Which columns can a witness use?
+* [`XOR_FOUR`](projections/XOR_FOUR.md) — Four released rows in binary matroids
+* [`ZERO_FIRST`](cuts/ZERO_FIRST.md) — Additive refinement for every matroid

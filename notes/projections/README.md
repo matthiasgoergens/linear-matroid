@@ -1,0 +1,44 @@
+# Row projections and parallel classes
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`ARRIVAL_SCORES`](ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
+* [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
+* [`CLASS_SELECTION`](CLASS_SELECTION.md) — Selection after all two-row rejections
+* [`CLASS_VARIATION`](CLASS_VARIATION.md) — Exactly when the two-outsider test misses
+* [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
+* [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
+* [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
+* [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
+* [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
+* [`PAIR_ENERGY`](PAIR_ENERGY.md) — How much can two extra releases reveal?
+* [`PAIR_PROJECTION`](PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
+* [`PARALLEL_TREE`](PARALLEL_TREE.md) — A graphic model from an unordered basis
+* [`PARTIAL_STEP`](PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
+* [`PATH_WITNESS`](PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
+* [`PREFIX_BLOCKS`](PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis
+* [`PREFIX_ROWS`](PREFIX_ROWS.md) — Two copies and the circuits of an unknown order
+* [`PROFILE_DISTANCE`](PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
+* [`PROJECTED_ARRIVAL`](PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components
+* [`PROJECTION_HOLES`](PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
+* [`PROJECTION_WIDTH`](PROJECTION_WIDTH.md) — When can we afford all projections?
+* [`RELEASE_CUBE`](RELEASE_CUBE.md) — One sample competes with hidden choices of rows
+* [`RELEASE_FOLD`](RELEASE_FOLD.md) — Repeating a union of small projections
+* [`RELEASE_OVERLAP`](RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
+* [`RELEASE_WITNESS`](RELEASE_WITNESS.md) — How many winners need a large row release?
+* [`ROUND_DEFECT`](ROUND_DEFECT.md) — Losing rank once per nomination round
+* [`ROW_ERASURE`](ROW_ERASURE.md) — Replacing hidden quotients by ordinary row contractions
+* [`ROW_SPLIT`](ROW_SPLIT.md) — What the union of two-row projections computes
+* [`ROW_STARS`](ROW_STARS.md) — Sampling one endpoint of a two-row witness
+* [`SAFE_RELEASE`](SAFE_RELEASE.md) — Deleting labels without changing the remaining prefix spans
+* [`SHORT_RELEASE`](SHORT_RELEASE.md) — One short explanation per winner can pay for a recursive sample
+* [`SPLIT_DEFICIT`](SPLIT_DEFICIT.md) — Every missed winner can be assigned an earlier repeated date
+* [`TABLE_ROUNDS`](TABLE_ROUNDS.md) — Finding the splitting columns by nominating disagreements
+* [`TABLE_ROUTE`](TABLE_ROUTE.md) — A linear comparison algorithm for all splitting columns
+* [`TABLE_SAMPLE`](TABLE_SAMPLE.md) — Sampling twice to find all splitting columns
+* [`TARGET_PIVOTS`](TARGET_PIVOTS.md) — One private pivot search per target
+* [`TRIPLE_TABLE`](TRIPLE_TABLE.md) — Three released rows via two kinds of table search
+* [`UNION_BARRIER`](UNION_BARRIER.md) — Even the union can force sorting
+* [`WINDOW_GRAPH`](WINDOW_GRAPH.md) — How many edges do two cutoffs need?
+* [`XOR_FOUR`](XOR_FOUR.md) — Four released rows in binary matroids

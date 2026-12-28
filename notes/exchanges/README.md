@@ -1,0 +1,61 @@
+# Basis exchanges and matchings
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`ADJACENT_BUDGET`](ADJACENT_BUDGET.md) — What changes when two consecutive elements trade places?
+* [`BATCH_CELLS`](BATCH_CELLS.md) — Robust inversion matching by promoting batches
+* [`BATCH_SPAN`](BATCH_SPAN.md) — Pay for a mark or restart there
+* [`CONFLICT_SCAN`](CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
+* [`DENSE_SPLIT`](DENSE_SPLIT.md) — A single hole defeats cheap splitting
+* [`DOT_CELLS`](DOT_CELLS.md) — One matching inside two exchange partitions
+* [`DOT_LAYERS`](DOT_LAYERS.md) — What an exceptional set can disconnect
+* [`DOT_REACH`](DOT_REACH.md) — Rematching with partial orders
+* [`DOT_WINDOW`](DOT_WINDOW.md) — When thousands of new exchanges cost no pairs
+* [`EXCHANGE_BOUNDARY`](EXCHANGE_BOUNDARY.md) — Two local solves certify decisions through every larger release
+* [`EXCHANGE_COVER`](EXCHANGE_COVER.md) — Pay for missed winners with disjoint possible exchanges
+* [`EXCHANGE_GRID`](EXCHANGE_GRID.md) — Why a missed winner may need a partner that still wins
+* [`EXCHANGE_PACKING`](EXCHANGE_PACKING.md) — How widely must the disagreements spread?
+* [`EXCHANGE_SATURATION`](EXCHANGE_SATURATION.md) — A single matching covers every mistaken label
+* [`EXTERIOR`](EXTERIOR.md) — Matching outside a smaller problem
+* [`IMPROVING_CUTS`](IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
+* [`INTERLEAVE`](INTERLEAVE.md) — Inserting matched labels into the scan
+* [`INTERVAL_FACTOR`](INTERVAL_FACTOR.md) — The interval budget alone really loses a logarithm
+* [`INVERSION_MATCH`](INVERSION_MATCH.md) — Pairing the differences between two optimum bases
+* [`JOINT_SEEDS`](JOINT_SEEDS.md) — How much can two greedy answers disagree?
+* [`LATE_SUPPORT`](LATE_SUPPORT.md) — Making the last competitor lose
+* [`LOCAL_BATCHES`](LOCAL_BATCHES.md) — Run different parts of the exchange graph on different clocks
+* [`LONG_DETOURS`](LONG_DETOURS.md) — Short paths really can lose a logarithm
+* [`MARK_SPAN`](MARK_SPAN.md) — Reordering across marks using a small matroid
+* [`MIXED_TESTS`](MIXED_TESTS.md) — Change the common basis before testing
+* [`MULTI_RESERVE`](MULTI_RESERVE.md) — Two marks per timed path
+* [`PAIR_BUDGET`](PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
+* [`PARALLEL_SPAN`](PARALLEL_SPAN.md) — Move the prerequisites of a mark first
+* [`PIVOT_CUBE`](PIVOT_CUBE.md) — One basis change restores many missing exchanges
+* [`PIVOT_PLAN`](PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
+* [`PIVOT_WINDOWS`](PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
+* [`PREFIX_PIVOT`](PREFIX_PIVOT.md) — Match the prefix and keep its surplus
+* [`PROFILE_BUDGET`](PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
+* [`PROFILE_THINNING`](PROFILE_THINNING.md) — A single matching controls every release
+* [`RANK_PROFILE`](RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
+* [`RANK_SPLIT`](RANK_SPLIT.md) — Splitting a strong component at a rank cost
+* [`REFIT`](REFIT.md) — Recomputing the optima after deleting exceptions
+* [`RESTART`](RESTART.md) — Rematching between greedy disagreements
+* [`RESTORE_TEST`](RESTORE_TEST.md) — Setting matched pairs aside without a common basis
+* [`ROBUST_CELLS`](ROBUST_CELLS.md) — Robust matching when one order puts its basis first
+* [`ROW_WINDOW`](ROW_WINDOW.md) — Testing entire rows in disjoint windows
+* [`SCAN_CREDIT`](SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
+* [`SEED_COMPONENTS`](SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions
+* [`SHIFTED_PAIRS`](SHIFTED_PAIRS.md) — Shifting a matching bounds the height of a triangular support
+* [`SHUFFLE_CUT`](SHUFFLE_CUT.md) — One shuffle splits every other shuffle
+* [`SLOT_BARRIER`](SLOT_BARRIER.md) — Eight exceptions can force linearly many false pairs
+* [`STABLE_PIVOTS`](STABLE_PIVOTS.md) — Pivot a set without sorting its pairs
+* [`SURPLUS_ORDER`](SURPLUS_ORDER.md) — Reorder a surplus test using three exchange graphs
+* [`SURPLUS_TEST`](SURPLUS_TEST.md) — Vary the candidates instead of contracting the prefix
+* [`SWAP_COMPONENTS`](SWAP_COMPONENTS.md) — Which pairs can still change the optimum?
+* [`SWAP_LINK`](SWAP_LINK.md) — The possible partners of a label form a connected graph
+* [`SWAP_SHORE`](SWAP_SHORE.md) — Sorting a separator splits the optimisation problem
+* [`TIMED_PATHS`](TIMED_PATHS.md) — Reserve one vertex of each path
+* [`TRIANGULAR_TEST`](TRIANGULAR_TEST.md) — Compare both minors at the same basis
+* [`TWO_HOP`](TWO_HOP.md) — Where new exchanges can appear
+* [`TWO_SLOTS`](TWO_SLOTS.md) — Two positions per label
+* [`WINDOW_SAMPLE`](WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too

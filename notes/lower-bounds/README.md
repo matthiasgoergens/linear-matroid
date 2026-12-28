@@ -1,0 +1,42 @@
+# Lower bounds and limits of restricted algorithms
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`BAND_SWEEP`](BAND_SWEEP.md) — Two tests per step remove the iterated logarithm
+* [`BATCH_BARRIER`](BATCH_BARRIER.md) — Why a bounded number of comparison rounds cannot suffice
+* [`BINARY`](BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
+* [`CELL_GATE`](CELL_GATE.md) — Probe a list only when it fails
+* [`CHAIN_CLAIMS`](CHAIN_CLAIMS.md) — Pooling short proofs along sorted chains
+* [`COMMON_ERASURE`](COMMON_ERASURE.md) — A hidden deletion shared by many short proofs
+* [`CONE_BINS`](CONE_BINS.md) — Partition the endpoints, leave the targets alone
+* [`CONE_DELETION`](CONE_DELETION.md) — Recovering just a positive fraction of short wins
+* [`CONE_PACKING`](CONE_PACKING.md) — One witness per disjoint successor set
+* [`COVERS`](COVERS.md) — Certifying decisions with many local computations
+* [`CUBE_ENTROPY`](CUBE_ENTROPY.md) — Selecting the comparison graph adaptively matters even at entropy cost
+* [`CUT_BARRIER`](CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm
+* [`DUAL_BARRIER`](DUAL_BARRIER.md) — Alternating the two price completions
+* [`FRACTIONAL_CLAIMS`](FRACTIONAL_CLAIMS.md) — Short proofs on just one side
+* [`GATE_TAIL`](GATE_TAIL.md) — One unrestricted set per win
+* [`HALVING_STALL`](HALVING_STALL.md) — A long pause in halving over bases
+* [`HIDDEN_CHAIN`](HIDDEN_CHAIN.md) — Sorting almost all of an unknown subsequence
+* [`HIDDEN_PEEL`](HIDDEN_PEEL.md) — Even a losing label can count towards the short-proof target
+* [`LEVEL_REPLAY`](LEVEL_REPLAY.md) — Learning a random level can cost the whole tower
+* [`LOCAL`](LOCAL.md) — A superlinear lower bound for algorithms combining local optima
+* [`LOCAL_BLOCKERS`](LOCAL_BLOCKERS.md) — Combining local chains with shared deletion
+* [`LOCAL_SORT`](LOCAL_SORT.md) — Sorting selected neighbourhoods to find short proofs
+* [`MARK_LEVELS`](MARK_LEVELS.md) — Recovering one side of the short proofs after any transcript
+* [`MATCHING_ADVICE`](MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
+* [`MENU_BARRIER`](MENU_BARRIER.md) — How much information must choose the projections?
+* [`PAIR_CERT`](PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
+* [`PATH_HALVING`](PATH_HALVING.md) — Short certificates after any linear comparison transcript
+* [`PREFIX_NET`](PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
+* [`REACH_CLAIMS`](REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons
+* [`REDIRECT`](REDIRECT.md) — Finding every available one-comparison certificate
+* [`SELECTION_BARRIER`](SELECTION_BARRIER.md) — How much can batches of unordered selections learn?
+* [`SHORT_COVER`](SHORT_COVER.md) — Predicting from short proofs without finding them
+* [`SHUFFLE_BARRIER`](SHUFFLE_BARRIER.md) — A sorting bill for the hidden-interval bound
+* [`SPAN_BARRIER`](SPAN_BARRIER.md) — How much rank must a single comparison span have?
+* [`SWING`](SWING.md) — When short proofs fail, the remaining order can be cheap to describe
+* [`SWING_COST`](SWING_COST.md) — Local costs for the order of difficult labels
+* [`TRACE_ERASURE`](TRACE_ERASURE.md) — Charge just the failed tests
+* [`VERIFY_ORACLE`](VERIFY_ORACLE.md) — What do failed verification reports reveal?

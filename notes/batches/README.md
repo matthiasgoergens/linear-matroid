@@ -1,0 +1,51 @@
+# Batched optimisation and set extrema
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`ACTIVE_SPAN`](ACTIVE_SPAN.md) — A basis of all true comparisons
+* [`ADAPTIVE_CHARGES`](ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
+* [`BANDWIDTH`](BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
+* [`BATCH_BASES`](BATCH_BASES.md) — Many matroids on one set of keys
+* [`BATCH_CORRECTION`](BATCH_CORRECTION.md) — Correct many predicted bases on the same keys
+* [`BATCH_DISTANCE`](BATCH_DISTANCE.md) — How many independent batches separate two orders?
+* [`BATCH_GRAPH`](BATCH_GRAPH.md) — Which pairs of bases fit in one independent batch?
+* [`BATCH_INTERVALS`](BATCH_INTERVALS.md) — Which comparisons work before we know their answers?
+* [`BATCH_SELECTION`](BATCH_SELECTION.md) — Unordered selection on overlapping sets
+* [`BATCH_UPDATES`](BATCH_UPDATES.md) — How a selection changes the possible batches
+* [`BUCKET_GRAPH`](BUCKET_GRAPH.md) — Correcting guessed comparisons using only set extrema
+* [`CAPPED_BATCH`](CAPPED_BATCH.md) — Recover only the predictions that are close enough
+* [`CELL_SPAN`](CELL_SPAN.md) — Spanning true comparisons by alternating half samples
+* [`CLOSURE_SPAN`](CLOSURE_SPAN.md) — Learning the consequences of true comparisons
+* [`CONTEXT_HEIGHT`](CONTEXT_HEIGHT.md) — Prepaying a few demands to merge pilot choices
+* [`COUNT_COVER`](COUNT_COVER.md) — Distinguish changes of greedy counts without fitting their values
+* [`DELETION_SPAN`](DELETION_SPAN.md) — One report survives every allowed deletion
+* [`DROP_CODE`](DROP_CODE.md) — Count the drops, forget the prices
+* [`GROUPED_PIVOT`](GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
+* [`GROUP_REPORT`](GROUP_REPORT.md) — Report a colour once, regardless of how many edges cross
+* [`HEAVY_KEY`](HEAVY_KEY.md) — A quadratic obstruction to signed rank forecasts
+* [`HYBRID_CHARGES`](HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
+* [`INTERVAL_SCREEN`](INTERVAL_SCREEN.md) — Recover a narrow graph despite hidden exceptions
+* [`JOINT_FOREST`](JOINT_FOREST.md) — One forest for a batch of matroids
+* [`JUMP_HISTOGRAM`](JUMP_HISTOGRAM.md) — Comparing candidate bases without sorting the sample
+* [`LABEL_LAMINAR`](LABEL_LAMINAR.md) — Hierarchical quotas on repeated keys, with no height dependence
+* [`LABEL_SQUARE`](LABEL_SQUARE.md) — Predicting a basis when many elements share a weight
+* [`LOCAL_ANCHOR`](LOCAL_ANCHOR.md) — Choosing a different sample in every block
+* [`LOCAL_CORE_BILL`](LOCAL_CORE_BILL.md) — Pay for each prediction at its own scale
+* [`OCCURRENCE_FILTER`](OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
+* [`PREFIX_PROBE`](PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
+* [`RARE_PROBE`](RARE_PROBE.md) — Failed probes pay for themselves
+* [`REFRESH_SCREEN`](REFRESH_SCREEN.md) — Round the same two pointers again in each minor
+* [`ROW_ANCHOR`](ROW_ANCHOR.md) — One sample gives every extension of a cover
+* [`ROW_SKETCH`](ROW_SKETCH.md) — Pay for overlapping projections by total rank
+* [`SHARED_PILOT`](SHARED_PILOT.md) — Pay for a common set of demands once
+* [`SHRINKING_SCAN`](SHRINKING_SCAN.md) — Learning adaptive lists that only lose options
+* [`SIGNED_SKETCH`](SIGNED_SKETCH.md) — Compress a repeated-key problem using signed ranks
+* [`SLOPE_GAP`](SLOPE_GAP.md) — Two drops can still need almost every copy
+* [`SLOT_MERGE`](SLOT_MERGE.md) — Dropping rows can unlock a whole subtree
+* [`SPAN_BATCH`](SPAN_BATCH.md) — Spanning the heavier neighbours at logarithmic cost
+* [`SPARSE_MAXIMA`](SPARSE_MAXIMA.md) — Correcting a sparse set of wrong maxima
+* [`SUBMODULAR_PIVOT`](SUBMODULAR_PIVOT.md) — Choose one cover with a submodular cost
+* [`TREE_CHARGES`](TREE_CHARGES.md) — A tree of charges for arbitrary suspect lists
+* [`TWIN_CUTS`](TWIN_CUTS.md) — Small circuits and whole-component pivots can stall together
+* [`TWO_DROPS`](TWO_DROPS.md) — When two drops really do mean two copies
+* [`UNION_CHARGE`](UNION_CHARGE.md) — When many projections keep picking the same winners

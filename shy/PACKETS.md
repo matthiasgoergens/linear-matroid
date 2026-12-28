@@ -141,7 +141,7 @@ The bound is deliberately conservative.
 
 A [second proof in Lean](../FORMAL.md) goes from disjoint packets to
 an explicit comparison-tree bound on arbitrary destructive meld trees.
-It uses the two orientations in [the laminar note](../LAMINAR.md).
+It uses the two orientations in [the laminar note](../notes/heaps/LAMINAR.md).
 Its low-rank side uses auxiliary minima and its high-rank side rounds
 each batch separately. The implementation below uses the carry variant.
 

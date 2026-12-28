@@ -8,30 +8,30 @@ We want the **set** of basis elements. A Las Vegas bound is an expectation
 for every fixed input with an always correct answer. No RAM time bound
 follows from a comparison bound.
 
-**[General expected comparison bound](CHANNEL_RAMPS.md).** For every
+**[General expected comparison bound](notes/general/CHANNEL_RAMPS.md).** For every
 matroid and input order the written argument gives an exact answer in
 O(n log₂(2L)) expected comparisons, L = 1 + log₂ n. It uses
-[noisy prefix observations](CHANNEL_SPLIT.md) and [adaptive stopping paths](STOPPED_PATHS.md).
-Formal verification is partial. This and the [earlier square-root bound](BATCH_VARIANCE.md)
+[noisy prefix observations](notes/channels/CHANNEL_SPLIT.md) and [adaptive stopping paths](notes/channels/STOPPED_PATHS.md).
+Formal verification is partial. This and the [earlier square-root bound](notes/channels/BATCH_VARIANCE.md)
 allow expensive structural searches and give no efficient total time guarantee.
 
-[Lazy pivot buffers](LAZY_PIVOTS.md) give an instance-sensitive
+[Lazy pivot buffers](notes/pivots/LAZY_PIVOTS.md) give an instance-sensitive
 bound for every matroid and at most 4n expected comparisons for
 uniform input orders on a fixed matroid.
 
-[Order entropy](ORDER_ENTROPY.md) gives a deterministic median-pivot
+[Order entropy](notes/entropy/ORDER_ENTROPY.md) gives a deterministic median-pivot
 variant with O(n + log(n!) − H) expected comparisons for orders of
 entropy H, including uniform orders followed by adversarial edits.
 
-[Local order entropy](LOCAL_ENTROPY.md) charges interleavings only
+[Local order entropy](notes/entropy/LOCAL_ENTROPY.md) charges interleavings only
 on the live labels. Independent uniform orders within k blocks give
 O(n + (∑ λ) log k) expected comparisons even with adversarial interleaving.
 
-[Prediction repair](REPAIR_FRONTIER.md) gives expected O(n + k b log₂(2b))
+[Prediction repair](notes/repair/REPAIR_FRONTIER.md) gives expected O(n + k b log₂(2b))
 comparisons given any basis missing k winners, without knowing k,
 where b = 1 + log₂(1 + log₂ n).
 
-[Constant-error prediction](PREDICT.md) suffices for a Las Vegas linear
+[Constant-error prediction](notes/repair/PREDICT.md) suffices for a Las Vegas linear
 comparison bound if we can predict anew in each recursive call.
 
 ## Greedy facts used throughout
@@ -105,7 +105,7 @@ best exchange per outside nonloop. Reverse order and dualise for replacements
 of inside elements. Even binary representations [I | A] realise arbitrary
 set systems as supports of fundamental circuits with the outside item removed.
 
-[What failed verifications reveal](VERIFY_ORACLE.md) gives a sharp
+[What failed verifications reveal](notes/lower-bounds/VERIFY_ORACLE.md) gives a sharp
 restriction on using these reports alone. On U(r,2r), classifying k
 labels takes exactly ceil(k/2) deterministic reports in the worst case,
 even with adaptive candidates and both best-partner lists.
@@ -121,11 +121,11 @@ dominated by the number of independent trials to R successes. This also
 bounds the sorting cost of the survivors for p = 1/2 by O(R log(R+1))
 in expectation, by the exponential upper tail beyond 4R trials.
 
-[The exact filtering law](FILTER_LAW.md) gives the entire distribution
+[The exact filtering law](notes/sampling/FILTER_LAW.md) gives the entire distribution
 of Karger rejection counts from the rank-size table, even conditional
 on sample rank and size. A uniform basis needs no recursive solve.
 
-[Two-sided filtering](SAMPLE_CUT.md) leaves exactly E[λ(S)]/p
+[Two-sided filtering](notes/sampling/SAMPLE_CUT.md) leaves exactly E[λ(S)]/p
 labels undecided in expectation, independent of weight order. At half
 sampling the worst expected number classified is Θ(√n), attained
 on balanced uniform matroids.
@@ -206,10 +206,10 @@ class may fail to be closed under the parallel extensions used here.
   upper bound with 1 ≤ k ≤ n/2 use O(n+k log(k+1) log(n/k)), since
   s log(n/s) = O(k log(n/k)) for s ≤ k. A mixed deletion/contraction
   distance works by restoring the two batches in reverse order.
-* [Heap evaluation](HEAPS.md) gives another deterministic linear case.
+* [Heap evaluation](notes/heaps/HEAPS.md) gives another deterministic linear case.
   Laminar capacities generalise a chain to a tree. One can merge child
   survivor sets and truncate at each parent. A reverse pass on this tree is unnecessary.
-  [One-sided certification and sampling](UPPER.md) give expected linear
+  [One-sided certification and sampling](notes/heaps/UPPER.md) give expected linear
   comparisons for all laminar matroids and their duals.
 
 ## A possible incremental formulation
@@ -225,8 +225,8 @@ maintenance for even one order is a different question. A promising
 presentation must come with a proof that every matroid has one, or with
 a characterisation of the class it covers.
 
-[Partial two-basis reduction](PARTIAL_STEP.md) shows that certifying a
+[Partial two-basis reduction](notes/projections/PARTIAL_STEP.md) shows that certifying a
 constant fraction of the winners on two supplied bases also suffices.
 
-[Provisional projections](PROJECTION.md) give a rank-only lifting test
+[Provisional projections](notes/structure/PROJECTION.md) give a rank-only lifting test
 for rejection certificates, inspired by the deterministic MST algorithm.

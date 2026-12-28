@@ -1,0 +1,20 @@
+# Turning predictions into exact answers
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`CORE_REPAIR`](CORE_REPAIR.md) — New winners pay for releasing the rows
+* [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
+* [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
+* [`JOINT_REPAIR`](JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
+* [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise
+* [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another
+* [`PREDICT`](PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation
+* [`PREFIX_REPAIR`](PREFIX_REPAIR.md) — One round improves every deficient prefix
+* [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
+* [`REPAIR`](REPAIR.md) — Repairing a prediction on an arbitrary matroid
+* [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
+* [`RUN_REPAIR`](RUN_REPAIR.md) — Changing the relaxation during median repair
+* [`SAMPLE_POTENTIAL`](SAMPLE_POTENTIAL.md) — What a sample and its survivors conserve
+* [`SCALE_REPAIR`](SCALE_REPAIR.md) — Repair at progressively finer accuracy
+* [`SQUARE_REPAIR`](SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
+* [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest

@@ -1,0 +1,34 @@
+# Choosing which elements to compare
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`BATCH_SEEDS`](BATCH_SEEDS.md) — How many random bits buy the one-batch speedup?
+* [`CALIBRATED`](CALIBRATED.md) — A random reference basis with exactly the right marginals
+* [`CLONE_BATCH`](CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
+* [`CONTEXT_TRANSFER`](CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
+* [`FACE_BUDGET`](FACE_BUDGET.md) — A uniform reference basis prices an ordered split
+* [`FORWARD_DEGREE`](FORWARD_DEGREE.md) — What remains after removing verified exchanges
+* [`GROUP_LEAKAGE`](GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
+* [`HARD_SPLITS`](HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs
+* [`HOLD_BIN`](HOLD_BIN.md) — Two choices after filtering by span
+* [`LEAKAGE_RATE`](LEAKAGE_RATE.md) — The exponential cost of missing interactions
+* [`LOCAL_DECISION_PRICE`](LOCAL_DECISION_PRICE.md) — One price vector for all local experiments
+* [`PACKET_RIVALS`](PACKET_RIVALS.md) — Discover small competing groups by contracting whole packets
+* [`PAIR_VOTE`](PAIR_VOTE.md) — What does the better of two buy?
+* [`PARTNER_PAIRS`](PARTNER_PAIRS.md) — When synthetic partners predict the real answer
+* [`PIVOTAL_GRAPH`](PIVOTAL_GRAPH.md) — When independent sampling fails, look for frequent threshold partners
+* [`PIVOTAL_TREE`](PIVOTAL_TREE.md) — Pay once for frequent partners throughout a recursion
+* [`PIVOTAL_WINDOW`](PIVOTAL_WINDOW.md) — One round of real comparisons with guaranteed progress
+* [`PREDICTIVE_CUT`](PREDICTIVE_CUT.md) — Cutting through predictable winner bits
+* [`PROBE_STABILITY`](PROBE_STABILITY.md) — What a cheap split must preserve under repeated greedy optimisation
+* [`PROJECTION_CHANNEL`](PROJECTION_CHANNEL.md) — Guess the projected matroid, allowing correlated exterior winners
+* [`RELEASE_GAP`](RELEASE_GAP.md) — Splitting before or after a random minor
+* [`RIVALS`](RIVALS.md) — Which two labels compete?
+* [`RIVAL_BLOCKS`](RIVAL_BLOCKS.md) — Find the last rival outside the public graph
+* [`RIVAL_RECURSION`](RIVAL_RECURSION.md) — Pay for rival discovery again on a smaller set of priorities
+* [`RIVAL_SHIFTS`](RIVAL_SHIFTS.md) — How many rival patterns fit in fixed trees?
+* [`SHORT_WITNESS`](SHORT_WITNESS.md) — Count all labels in short circuits, including after projection
+* [`SLACK_GRAPH`](SLACK_GRAPH.md) — Pairing labels before seeing any weights
+* [`UNIFORM_WINDOW`](UNIFORM_WINDOW.md) — A random order can hide the whole optimisation problem
+* [`UNIVERSAL_PAIRS`](UNIVERSAL_PAIRS.md) — Pair almost two entire bases before seeing prices
+* [`WINDOW_SWEEP`](WINDOW_SWEEP.md) — What all the comparisons together rule out

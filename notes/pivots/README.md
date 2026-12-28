@@ -1,0 +1,22 @@
+# Pivots, prefixes and order forecasts
+
+[All topics](../README.md) · [Alphabetical index](../INDEX.md)
+
+* [`ALTERNATING_PEEL`](ALTERNATING_PEEL.md) — The depth term is necessary for ordered partitions
+* [`BRACKET`](BRACKET.md) — Stopping a sort at unknown, unequal blocks
+* [`CHECKPOINT`](CHECKPOINT.md) — Split unordered components for free, even inside hidden intervals
+* [`ERASED_PEEL`](ERASED_PEEL.md) — Even approximate winner runs can cost sorting
+* [`FLAT_PREFIX`](FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks
+* [`FORECAST_CODE`](FORECAST_CODE.md) — Paying for every rank forecast with one sort
+* [`IDEAL_CORE`](IDEAL_CORE.md) — A majority of winners from another matroid
+* [`LAZY_PIVOTS`](LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?
+* [`PAIR_ENVELOPE`](PAIR_ENVELOPE.md) — The smallest paired extension
+* [`PARTNER_CODE`](PARTNER_CODE.md) — Finding the splits from a forest of threshold partners
+* [`PIVOT_TAGS`](PIVOT_TAGS.md) — Random pivots can split components independently
+* [`PREFIX_FORECAST`](PREFIX_FORECAST.md) — Predicting positions among many pivots by rank alone
+* [`PREFIX_MENU`](PREFIX_MENU.md) — How far short prefix lists take us
+* [`PRUNED_FORECAST`](PRUNED_FORECAST.md) — Stop forecasting a block as soon as it finishes
+* [`PURE_VOLUME`](PURE_VOLUME.md) — Hidden intervals without a stopping test
+* [`REFERENCE_BALL`](REFERENCE_BALL.md) — A whole neighbourhood of poor reference bases
+* [`REVERSE_FORECAST`](REVERSE_FORECAST.md) — Predict a whole bucket address by hiding one label
+* [`SLICE_MASKS`](SLICE_MASKS.md) — Independent tests inside an approximate split

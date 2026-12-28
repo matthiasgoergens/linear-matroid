@@ -42,21 +42,21 @@ while these questions develop.
 
 * **Optimisation through matroid interfaces.** Can a recursive
   decomposition pass large sets of candidates without repeatedly
-  paying for the same labels? Start with [alternating truncations](../QUOTIENTS.md)
-  and [interchangeable slots](../PORTS.md). A bound linear in the
+  paying for the same labels? Start with [alternating truncations](../notes/structure/QUOTIENTS.md)
+  and [interchangeable slots](../notes/structure/PORTS.md). A bound linear in the
   original ground set even when the sum of the interface sizes is
   superlinear would give this paper a clear main result.
 * **The cost of partial information.** When should comparisons be made
-  before the exterior is known? [Continuation minors](../CONTINUATIONS.md)
-  and [spoke summaries](../SPOKES.md) supply a model and tight examples.
+  before the exterior is known? [Continuation minors](../notes/boundaries/CONTINUATIONS.md)
+  and [spoke summaries](../notes/boundaries/SPOKES.md) supply a model and tight examples.
   Look for a theorem covering a broader family of cuts and accounting
   for the cost of discovering the requested contraction.
 * **Binary comparison bounds.** Independently check the proposed
-  [binary lower bounds](../BINARY.md) and compare their hypotheses
-  with prior lower bounds. Keep [restricted local solvers](../LOCAL.md)
+  [binary lower bounds](../notes/lower-bounds/BINARY.md) and compare their hypotheses
+  with prior lower bounds. Keep [restricted local solvers](../notes/lower-bounds/LOCAL.md)
   separate in any theorem statement. An unrestricted lower bound on
   comparisons and a participation bound have different implications.
 
-Keep the [pivot experiments](../PIVOTS.md) as a benchmark for simpler
+Keep the [pivot experiments](../notes/heaps/PIVOTS.md) as a benchmark for simpler
 algorithms. Keep the [Gabow computations](../gabow/README.md) in
 their own research thread. Neither is needed for the first paper.

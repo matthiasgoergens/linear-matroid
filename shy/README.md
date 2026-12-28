@@ -8,7 +8,7 @@ sorting and exact queues on **at most 256 items**. In particular we need
 neither randomisation nor a soft heap. Ties are resolved by insertion index.
 
 The linear bound was known. The point here is the elementary construction
-asked for in [the research notes](../HEAPS.md). See
+asked for in [the research notes](../notes/heaps/HEAPS.md). See
 [Matthias Görgens's solution](https://cs.stackexchange.com/a/171695/50292)
 and [Berendsohn, Gorbachev and Kozma, §2](https://arxiv.org/pdf/2608.07134v2)
 for soft-heap approaches. This is a separate derivation. We have not
@@ -23,7 +23,7 @@ counter. [Partition alternatives](PARTITION.md) covers quantiles, random
 pivots and the transition to arbitrary packets.
 
 The [Lean proof guide](../FORMAL.md) covers end-to-end comparison
-proofs for the raw-word and tree variants, and [SYNC.md](../SYNC.md)
+proofs for the raw-word and tree variants, and [SYNC.md](../notes/heaps/SYNC.md)
 explains the online extension.
 
 ## The algorithm in one page
