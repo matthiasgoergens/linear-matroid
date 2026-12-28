@@ -1,5 +1,10 @@
 # Group by approximate circuit rank
 
+[The last nonlocal rival](RIVAL_BLOCKS.md) gives expected
+O(n log(2 + log* n)) comparisons at bounded fractional tree load
+and width, allowing unboundedly many groups per target.
+[Hidden translations](RIVAL_SHIFTS.md) force large load for fixed trees.
+
 Which labels should meet first? A private pair is worth putting in
 a tiny group. In a uniform matroid one group containing everything
 is fine. Both choices follow from the same test.

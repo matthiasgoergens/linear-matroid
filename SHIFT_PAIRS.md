@@ -1,5 +1,10 @@
 # A quadratic cost for guessing where to compare
 
+[The last nonlocal rival](RIVAL_BLOCKS.md) gives expected
+O(n log(2 + log* n)) comparisons at bounded fractional tree load
+and width, allowing unboundedly many groups per target.
+[Hidden translations](RIVAL_SHIFTS.md) force large load for fixed trees.
+
 [Switch networks](BUTTERFLY.md) force exponential comparison graphs
 at every growing accuracy scale up to order log n, even after a
 small linear comparison budget. This holds for sparse job assignments

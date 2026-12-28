@@ -3123,3 +3123,8 @@ open LinearMatroid
 #print axioms LinearMatroid.Rival.between
 #print axioms LinearMatroid.Rival.clone
 #print axioms LinearMatroid.Rival.weighted
+#print axioms LinearMatroid.RivalBlocks.separated
+#print axioms LinearMatroid.RivalBlocks.charge
+#print axioms LinearMatroid.RivalBlocks.budget
+#print axioms LinearMatroid.RivalBlocks.shifts
+#print axioms LinearMatroid.RivalBlocks.guard

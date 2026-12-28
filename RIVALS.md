@@ -1,5 +1,10 @@
 # Which two labels compete?
 
+[The last nonlocal rival](RIVAL_BLOCKS.md) gives expected
+O(n log(2 + log* n)) comparisons at bounded fractional tree load
+and width, allowing unboundedly many groups per target.
+[Hidden translations](RIVAL_SHIFTS.md) force large load for fixed trees.
+
 Suppose both labels fit in the current independent set. They can
 still compete for the last place after other choices. In U(2,3)
 any two fit, yet comparing the first two lets us find the loser

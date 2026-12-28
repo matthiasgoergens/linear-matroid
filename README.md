@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[The last nonlocal rival](RIVAL_BLOCKS.md) gives expected
+O(n log(2 + log* n)) comparisons at bounded fractional tree load
+and width, allowing unboundedly many groups per target.
+[Hidden translations](RIVAL_SHIFTS.md) force large load for fixed trees.
+
 [Competition under random contractions](RIVALS.md) recovers the
 bins of a nested quota system and their order up to reversal.
 Relative partner scores suffice even when absolute scores are small.
