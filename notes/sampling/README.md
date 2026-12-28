@@ -6,6 +6,7 @@
 * [`CRITICAL_CUT`](CRITICAL_CUT.md) — Local tests for a minimal counterexample
 * [`FILTER_COUPLING`](FILTER_COUPLING.md) — One paid sample, a different extension for each label
 * [`FILTER_LAW`](FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
+* [`FILTER_PADDING`](FILTER_PADDING.md) — How much do near-independent sample answers reveal?
 * [`FILTER_RESIDUAL`](FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
 * [`FOUR_PARTNERS`](FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
 * [`GROUP_VICTIMS`](GROUP_VICTIMS.md) — Certifying extra losers with correlated samples

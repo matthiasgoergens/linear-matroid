@@ -3197,3 +3197,9 @@ open LinearMatroid
 #print axioms LinearMatroid.FilterLaw.law
 #print axioms LinearMatroid.FilterLaw.swap
 #print axioms LinearMatroid.FilterLaw.invariant
+#print axioms LinearMatroid.FilterPadding.core
+#print axioms LinearMatroid.FilterPadding.dual
+#print axioms LinearMatroid.FilterPadding.middle
+#print axioms LinearMatroid.FilterPadding.augment
+#print axioms LinearMatroid.FilterPadding.chance
+#print axioms LinearMatroid.FilterPadding.moment

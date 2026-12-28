@@ -805,3 +805,4 @@ import LinearMatroid.ShuffleCounts
 import LinearMatroid.RivalDrain
 import LinearMatroid.ClassVariation
 import LinearMatroid.FilterLaw
+import LinearMatroid.FilterPadding

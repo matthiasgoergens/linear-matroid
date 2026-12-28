@@ -190,6 +190,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FEEDBACK_SQUARE`](repair/FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FILTER_COUPLING`](sampling/FILTER_COUPLING.md) — One paid sample, a different extension for each label
 * [`FILTER_LAW`](sampling/FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
+* [`FILTER_PADDING`](sampling/FILTER_PADDING.md) — How much do near-independent sample answers reveal?
 * [`FILTER_RESIDUAL`](sampling/FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
 * [`FLAG_LOADS`](layouts/FLAG_LOADS.md) — A public scan from the sizes of hidden groups
 * [`FLAT_NOMINATION`](certificates/FLAT_NOMINATION.md) — Suspend the whole flat

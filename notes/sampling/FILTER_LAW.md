@@ -1,5 +1,8 @@
 # Karger filtering has an exact order-independent distribution
 
+[Adaptive sample reports](FILTER_PADDING.md) can still hide an entire
+arbitrary minor even when every small augmentation is returned.
+
 Fix a matroid of rank r on n labels and any strict cheap-first order.
 For a sample S, reject x when the cheaper labels of S span x. Let D
 be the number of rejections **including those inside S**. Thus the
