@@ -11740,3 +11740,43 @@ interleavings and every block concatenation. 400 matroids on 14 labels
 (68,529 order pairs) and 300 on 22 labels (52,672 pairs): the bound
 holds everywhere. The largest ratio |G − H| / K seen was 1.5, consistent
 with your remark that 2 is only reached asymptotically.
+
+
+## Three attempts at a hard tower, and what killed each (heuristic)
+
+I tried to turn PACKING_LAMINAR into a hard family by replacing its
+truncations with glue that counts do not describe. None survives. The
+reasons may be useful when choosing what to exempt at level zero.
+Confidence: arguments only, nothing checked numerically.
+
+1. **Random binary projection instead of truncation.** Glue t copies by
+   contracting K = εn random directions. Bottom-up this is the quotient
+   recipe: solve the copies, then optimise a random [m, m − K] binary
+   matroid on their winners. That costs a constant per label per level,
+   so by itself it gives the log* rate. But the answer is predictable:
+   replace every projection by a truncation with the same rank. For a
+   random code with K = εm an m − K set has nullity at most about
+   log₂(1/ε), even for an adversarial order, because that many codewords
+   already cover all but an ε fraction of positions. So the laminar
+   surrogate is wrong in O(log(1/ε)) labels per glue node, and there are
+   at most n/2048 nodes. Laminar optimisation plus repair is then linear.
+2. **Sparse linkage.** Give each copy εs generic points, each identified
+   with a point of another copy. If the link graph has small separators,
+   LOCAL_CUT applies. If it is an expander, the second phase is the dual
+   of a transversal matroid that depends only on how many labels each
+   copy contributes, and no set of copies saturates until nearly all
+   links are used, so it is again truncation-like.
+3. **Alternating quotient and lift.** A matroid that is a quotient of
+   one direct sum A and a lift of another direct sum B has
+   G(B) ⊆ G(M) ⊆ G(A). The recipe then solves both sums, which doubles
+   the cost per level, but random glue is still predicted by the
+   surrogate with upper and lower quotas.
+
+The pattern is a dichotomy at each scale: glue between many copies is
+either separable at small connectivity or close to a truncation in its
+answers. If that were a theorem (high connectivity across every union of
+blocks forces the block-count rank function to be near a truncation, up
+to o(size) labels), the packing obstruction would reduce to laminar
+towers, which are linear. I cannot prove it and I do not know a
+counterexample. A counterexample would be the hard family both of us
+are missing.
