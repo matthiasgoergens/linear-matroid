@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`BASIS_PRICE`](BASIS_PRICE.md) — Pricing whole bases and conditioning on hidden groups
 * [`BATCH_SEEDS`](BATCH_SEEDS.md) — How many random bits buy the one-batch speedup?
 * [`CALIBRATED`](CALIBRATED.md) — A random reference basis with exactly the right marginals
 * [`CLONE_BATCH`](CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root

@@ -3334,3 +3334,7 @@ open LinearMatroid
 #print axioms LinearMatroid.CycleSweep.witness
 #print axioms LinearMatroid.CycleSweep.bill
 #print axioms LinearMatroid.CycleSweep.deficit
+#print axioms LinearMatroid.BasisPrice.prices
+#print axioms LinearMatroid.BasisPrice.lip
+#print axioms LinearMatroid.BasisPrice.envelope
+#print axioms LinearMatroid.BasisPrice.charge

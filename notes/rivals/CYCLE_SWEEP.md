@@ -9,6 +9,9 @@ with one important change. Which pairs can be charged together
 now depends on the cutoff, but **one real order must work at every
 cutoff**.
 
+[Pricing whole bases](BASIS_PRICE.md) removes the additive coupling
+error and gives a test for mixtures with hidden components.
+
 ## A four-label example
 
 Take two independent parallel pairs (a,b) and (c,d), selecting
