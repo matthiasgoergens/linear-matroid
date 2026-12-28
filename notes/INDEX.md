@@ -597,6 +597,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SCALED_PILOT`](adaptive-tests/SCALED_PILOT.md) — Learn on a smaller network and test against the original weights
 * [`SCALE_REPAIR`](repair/SCALE_REPAIR.md) — Repair at progressively finer accuracy
 * [`SCAN_CREDIT`](exchanges/SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
+* [`SCOPE_PRICES`](general/SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SCORE_WINDOWS`](channels/SCORE_WINDOWS.md) — A different score window for every block
 * [`SCRAMBLED_LOAD`](certificates/SCRAMBLED_LOAD.md) — Absolute prices can pass the load test on an easy connected matroid
 * [`SEAL`](general/SEAL.md) — Closing a component when it grows too large

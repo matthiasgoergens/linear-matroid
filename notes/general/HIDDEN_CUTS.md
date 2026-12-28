@@ -6,6 +6,9 @@ keeping **every** label. The child ranks must then spread out. The
 partition may depend on the unknown optimal basis and need never be
 encoded, even when its blocks have no natural order.
 
+[Overlapping scopes](SCOPE_PRICES.md) combine separate local chains
+using one global basis mask and a shared random sample.
+
 ## A class closed under minors
 
 Fix a minor-closed family F with an exact expected linear comparison

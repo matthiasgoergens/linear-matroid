@@ -18,6 +18,7 @@
 * [`PACKED_FUTURE`](PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition
 * [`PORTAL_FLOOD`](PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
 * [`POSTERIOR_FLOOD`](POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
+* [`SCOPE_PRICES`](SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SEAL`](SEAL.md) — Closing a component when it grows too large
 * [`SPLIT_CODE`](SPLIT_CODE.md) — One forest for every split
 * [`TURN_REPLAY`](TURN_REPLAY.md) — Count changes of direction across many bases

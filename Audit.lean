@@ -3284,3 +3284,7 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenCuts.transfer
 #print axioms LinearMatroid.HiddenCuts.charge
 #print axioms LinearMatroid.HiddenCuts.hinge
+#print axioms LinearMatroid.ScopePrices.ghost
+#print axioms LinearMatroid.ScopePrices.union
+#print axioms LinearMatroid.ScopePrices.subFirst
+#print axioms LinearMatroid.ScopePrices.rectangle
