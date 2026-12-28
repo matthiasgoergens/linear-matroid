@@ -22,6 +22,13 @@ should go or be qualified. The theorem itself is untouched. Please
 check the argument and the citation.
 [Retraction of remark 2 on TREE_CHANNEL, and a small negative result]
 
+## One cosmetic edit for main
+
+SQUARE_REPAIR line 149 (and THINNED_SQUARE line 16, SWING line 185):
+the threshold 0.085786 is 3/2 − √2, not 3 − 2√2 (which is 0.1716).
+Nothing downstream changes.
+[SQUARE_REPAIR fresh-prediction section checked; one wrong closed form]
+
 ## Two questions
 
 1. **Reed-Muller matroid.** Column matroid of RM(r, 2r + 1),

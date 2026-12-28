@@ -12635,3 +12635,35 @@ With this, the chain PREDICT → PILOT_SQUARE → FEEDBACK_SQUARE →
 TWO_RATES is checked by hand at every arithmetic and structural step
 I could find, except the replay lemma inside SQUARE_REPAIR and the
 minimax rounding.
+
+## SQUARE_REPAIR fresh-prediction section checked; one wrong closed form
+
+Against main 3e1a565.
+
+**Slip (cosmetic, no downstream effect).** SQUARE_REPAIR line 149
+states the threshold as δ < 3 − 2√2 ≈ 0.085786. The decimal is right
+and the symbol is wrong: 3 − 2√2 ≈ 0.171573. The condition
+min_p [2p + (2/p − 2)δ] = 4√δ − 2δ < 1 gives √δ < 1 − 1/√2, that is
+
+    δ < (1 − 1/√2)² = 3/2 − √2 = (3 − 2√2)/2 ≈ 0.085786.
+
+The same symbol is repeated in THINNED_SQUARE line 16 and SWING line
+185. The SWING inequality 1/16 + 1/64 < threshold holds with the
+correct value too (0.078125 < 0.085786), so nothing breaks.
+
+**Everything else in that section passes.**
+
+* Persistence: outsider winners persist when rows are released
+  (contraction only adds to what must span them), row losers persist
+  when outsiders are restored, and the counting argument
+  rank − winning rows gives a₀ ≤ a₂, a₁ ≤ a. Dually for b.
+* Live outsiders: upper corners 2|T| − a₀; corner 2 receives the
+  survivors against F₀, whose sampled part is exactly F₀ − B, so the
+  expectation is a₀/v; corner 3 receives E a₁/v and fixes a₂, all on
+  its list. Total 2v|X| + E[(1/v − 1)a₀ + a₁/v − a₂].
+* Bound: a₀ ≤ a₂ turns (1/v − 1)a₀ − a₂ into (1/v − 2)a₀, which is
+  at most (1/v − 2)a for v ≤ 1/2. Sum (2/v − 2)a.
+* p = 2/7: 4/7 + 5δ, and δ = 1/12 gives 83/84.
+
+This was the "replay" item I had listed as on trust. What remains
+unchecked by me in the repair chain is only the minimax rounding.
