@@ -1,5 +1,7 @@
 # One forest covers a matching at the optimal description cost
 
+[Reusing degrees](../general/LOAD_REPLAY.md) allows the graphs and the underlying matchings to change across public splits.
+
 Write H = 1 + log* n with binary logs. Take a known bipartite graph
 on n labels, directed from winners to losers. Consider any strict
 order in which every arrow points forward. A **truthful list** has

@@ -1,5 +1,7 @@
 # Reuse the transcript to recover the hidden blocks
 
+[Reusing degrees](LOAD_REPLAY.md) allows the graphs and the underlying matchings to change across public splits.
+
 [Recovering trigger order](PORTAL_FLOOD.md) improves the bound at
 packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
 deterministic. Exact optimisation uses randomised repair.

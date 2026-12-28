@@ -3245,3 +3245,8 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenTiers.streams
 #print axioms LinearMatroid.HiddenTiers.stopBudget
 #print axioms LinearMatroid.HiddenTiers.stopped
+#print axioms LinearMatroid.LoadReplay.recover
+#print axioms LinearMatroid.LoadReplay.pool
+#print axioms LinearMatroid.LoadReplay.lost
+#print axioms LinearMatroid.LoadReplay.absorb
+#print axioms LinearMatroid.LoadReplay.invariant

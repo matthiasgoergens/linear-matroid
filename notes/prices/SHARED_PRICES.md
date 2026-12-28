@@ -1,5 +1,7 @@
 # Pay for the optimal basis once across adaptive splits
 
+[Reusing degrees](../general/LOAD_REPLAY.md) allows the graphs and the underlying matchings to change across public splits.
+
 **[Recover hidden blocks from earlier probes](../general/FLOOD.md).** On
 arbitrary matroids the expected comparison bound is now
 O(n H log₂²(2H)), H = 1 + log* n. Each successful probe helps

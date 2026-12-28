@@ -10,6 +10,7 @@
 * [`KEY_FLOOD`](KEY_FLOOD.md) — Change the basis to save the message
 * [`KEY_SEAL`](KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate
 * [`LATE_FLOOD`](LATE_FLOOD.md) — When an early failure needs later answers
+* [`LOAD_REPLAY`](LOAD_REPLAY.md) — Carry degrees through changing exchange graphs
 * [`PORTAL_FLOOD`](PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
 * [`POSTERIOR_FLOOD`](POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
 * [`SEAL`](SEAL.md) — Closing a component when it grows too large
