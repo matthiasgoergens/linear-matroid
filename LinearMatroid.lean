@@ -920,3 +920,4 @@ import LinearMatroid.BackwardProbe
 import LinearMatroid.CocircuitProbe
 import LinearMatroid.DenseProbe
 import LinearMatroid.HybridCells
+import LinearMatroid.ThirdMode

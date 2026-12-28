@@ -1,5 +1,8 @@
 # Matching disagreements by switching whole rows
 
+[Three modes per row](THIRD_MODE.md) give loss at most 7k after k
+exceptions under interval separation, with arbitrary group overlap.
+
 Two possible orders can give quite different partitions into groups
 of competing labels. How much do the groups have to agree? Here is
 a robust answer when the comparisons separating groups come from

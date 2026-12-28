@@ -3728,3 +3728,16 @@ open LinearMatroid
 #print axioms LinearMatroid.HybridCells.extract
 #print axioms LinearMatroid.HybridCells.localLoss
 #print axioms LinearMatroid.HybridCells.isolation
+#print axioms LinearMatroid.ThirdMode.Cell.specs
+#print axioms LinearMatroid.ThirdMode.Cell.lower
+#print axioms LinearMatroid.ThirdMode.Cell.bounds
+#print axioms LinearMatroid.ThirdMode.Cell.strict
+#print axioms LinearMatroid.ThirdMode.Cell.precedes
+#print axioms LinearMatroid.ThirdMode.preserve
+#print axioms LinearMatroid.ThirdMode.linear
+#print axioms LinearMatroid.ThirdMode.mono
+#print axioms LinearMatroid.ThirdMode.constant
+#print axioms LinearMatroid.ThirdMode.average
+#print axioms LinearMatroid.ThirdMode.tickets
+#print axioms LinearMatroid.ThirdMode.total
+#print axioms LinearMatroid.ThirdMode.deficiency

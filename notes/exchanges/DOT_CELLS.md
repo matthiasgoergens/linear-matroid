@@ -1,5 +1,8 @@
 # One matching inside two exchange partitions
 
+[Three modes per row](THIRD_MODE.md) give loss at most 7k after k
+exceptions under interval separation, with arbitrary group overlap.
+
 [Repair after contraction](../structure/QUOTIENT_PATHS.md) bounds rematching loss
 by the cells visited by alternating paths when the occupied cells
 form a forest, with an extension to sparse cycles.
