@@ -3296,3 +3296,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SparseScopes.links
 #print axioms LinearMatroid.SparseScopes.route
 #print axioms LinearMatroid.SparseScopes.batch
+#print axioms LinearMatroid.HiddenScopes.thin
+#print axioms LinearMatroid.HiddenScopes.decode

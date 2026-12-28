@@ -1,5 +1,8 @@
 # Linear comparisons for fractional covers by local exchange graphs
 
+[Hidden rectangles](HIDDEN_SCOPES.md) let each rival select only the
+rows and columns needed for a fraction of its disagreements.
+
 **Theorem (written proof).** The [scope theorem](SCOPE_PRICES.md)
 holds in expected **O(n)** weight comparisons without its trace
 condition. For repeated keys the bound below is smaller still.
