@@ -471,6 +471,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKING_LAMINAR`](cuts/PACKING_LAMINAR.md) — A tree of quotas can have arbitrarily deep packings
 * [`PACK_THRESHOLDS`](structure/PACK_THRESHOLDS.md) — Charge only improving exchanges
 * [`PAID_DENSITY`](prediction/PAID_DENSITY.md) — Charging exact calls inside a partial prediction
+* [`PAIRED_PROBE`](batches/PAIRED_PROBE.md) — Probe both keys and choose the graph afterwards
 * [`PAIR_BUDGET`](exchanges/PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
 * [`PAIR_CERT`](lower-bounds/PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
 * [`PAIR_ENERGY`](projections/PAIR_ENERGY.md) — How much can two extra releases reveal?

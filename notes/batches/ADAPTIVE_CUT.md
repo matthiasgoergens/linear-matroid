@@ -1,5 +1,7 @@
 # A hidden cut through the actual dependencies
 
+[Probing both keys](PAIRED_PROBE.md) removes the median tests and allows the public partial order to change between scans.
+
 [Public partial orders](POSET_CUT.md) let the solver reuse earlier comparisons and colour whole groups together.
 
 For a single matroid let G be its minimum basis under a random strict

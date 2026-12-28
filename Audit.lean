@@ -3684,3 +3684,8 @@ open LinearMatroid
 #print axioms LinearMatroid.AdaptiveCut.pointer
 #print axioms LinearMatroid.AdaptiveCut.budget
 #print axioms LinearMatroid.PosetCut.obstruction
+#print axioms LinearMatroid.PairedProbe.lower
+#print axioms LinearMatroid.PairedProbe.upper
+#print axioms LinearMatroid.PairedProbe.pending
+#print axioms LinearMatroid.PairedProbe.retain
+#print axioms LinearMatroid.PairedProbe.budget

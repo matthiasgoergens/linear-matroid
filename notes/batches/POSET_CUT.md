@@ -1,5 +1,7 @@
 # Reusing a public partial order in adaptive searches
 
+[Probing both keys](PAIRED_PROBE.md) removes the median tests and allows the public partial order to change between scans.
+
 Suppose some comparisons have already been made. Can we stop
 paying for dependencies they settle? For example, the two members
 of a parallel pair may be consecutive in the true order. Comparing
