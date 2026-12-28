@@ -3305,3 +3305,10 @@ open LinearMatroid
 #print axioms LinearMatroid.HalfElimination.saturated
 #print axioms LinearMatroid.HalfElimination.prefixBound
 #print axioms LinearMatroid.HalfElimination.vote
+#print axioms LinearMatroid.FilterChanges.sparse
+#print axioms LinearMatroid.FilterChanges.reverseVisit
+#print axioms LinearMatroid.FilterChanges.earlier
+#print axioms LinearMatroid.FilterChanges.once
+#print axioms LinearMatroid.FilterChanges.independent
+#print axioms LinearMatroid.FilterChanges.pivot
+#print axioms LinearMatroid.FilterChanges.expected

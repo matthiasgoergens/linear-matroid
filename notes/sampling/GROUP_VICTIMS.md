@@ -1,5 +1,8 @@
 # Certifying extra losers with correlated samples
 
+[All filter changes](FILTER_CHANGES.md) recover the entire table of
+one-bit effects with expected linear overhead at constant sampling rate.
+
 [Transport between designs](PAIR_TRANSPORT.md) quantifies how much
 the rule can move and gives certificates common to all completions.
 

@@ -1,5 +1,8 @@
 # When two samples disagree, certify more labels
 
+[All filter changes](FILTER_CHANGES.md) recover the entire table of
+one-bit effects with expected linear overhead at constant sampling rate.
+
 [Group insertions](GROUP_VICTIMS.md) turn variation into extra
 certificates for stratified samples and overlapping random groups.
 They also improve the independent single-label bound.

@@ -191,6 +191,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FACE_BUDGET`](rivals/FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FAR_HALVING`](prediction/FAR_HALVING.md) — Halving the number of distant pairs
 * [`FEEDBACK_SQUARE`](repair/FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
+* [`FILTER_CHANGES`](sampling/FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter
 * [`FILTER_COUPLING`](sampling/FILTER_COUPLING.md) — One paid sample, a different extension for each label
 * [`FILTER_LAW`](sampling/FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
 * [`FILTER_PADDING`](sampling/FILTER_PADDING.md) — How much do near-independent sample answers reveal?
