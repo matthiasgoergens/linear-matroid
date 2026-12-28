@@ -8,6 +8,7 @@
 * [`CLASS_VARIATION`](CLASS_VARIATION.md) — Exactly when the two-outsider test misses
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?

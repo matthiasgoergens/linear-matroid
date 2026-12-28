@@ -1,5 +1,8 @@
 # A quadratic cost for guessing where to compare
 
+[Half elimination](../projections/HALF_ELIMINATION.md) recovers hidden
+adjacent pivotal pairs from their union and one exterior solve.
+
 [Random pairing versus fixed batches](../rivals/CLONE_BATCH.md) gives sharp
 one-round prediction bounds for p groups of interchangeable labels.
 Random comparisons cost Θ(n + p²) in the worst case and a fixed

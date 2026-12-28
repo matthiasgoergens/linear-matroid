@@ -237,6 +237,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GROWING_CONFLICTS`](prediction/GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
 * [`GUARDED_CUBES`](adaptive-tests/GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs
 * [`GUARD_HORIZON`](layouts/GUARD_HORIZON.md) — Stop guarding at the last useful merge
+* [`HALF_ELIMINATION`](projections/HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`HALF_GRAPH`](prices/HALF_GRAPH.md) — Two obstructions to short directed exchange paths
 * [`HALF_GROUPS`](entropy/HALF_GROUPS.md) — Independent on half of each group is enough
 * [`HALVING_STALL`](lower-bounds/HALVING_STALL.md) — A long pause in halving over bases

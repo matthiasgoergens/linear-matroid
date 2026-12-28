@@ -1,5 +1,8 @@
 # One round improves every deficient prefix
 
+[Half elimination](../projections/HALF_ELIMINATION.md) recovers hidden
+adjacent pivotal pairs from their union and one exterior solve.
+
 [Mean-position prices](../ideals/AREA_GAIN.md) give the optimal posterior choice
 of starting basis and the exact expected area saved by a comparison.
 

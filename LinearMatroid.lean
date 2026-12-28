@@ -827,3 +827,4 @@ import LinearMatroid.ScopePrices
 import LinearMatroid.SparseScopes
 import LinearMatroid.HiddenScopes
 import LinearMatroid.OverlapScopes
+import LinearMatroid.HalfElimination

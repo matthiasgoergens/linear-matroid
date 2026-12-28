@@ -3301,3 +3301,7 @@ open LinearMatroid
 #print axioms LinearMatroid.OverlapScopes.best
 #print axioms LinearMatroid.OverlapScopes.pay
 #print axioms LinearMatroid.OverlapScopes.sparse
+#print axioms LinearMatroid.HalfElimination.move
+#print axioms LinearMatroid.HalfElimination.saturated
+#print axioms LinearMatroid.HalfElimination.prefixBound
+#print axioms LinearMatroid.HalfElimination.vote
