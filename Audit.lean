@@ -3466,3 +3466,9 @@ open LinearMatroid
 #print axioms LinearMatroid.SampleFibre.removeBlocker
 #print axioms LinearMatroid.BlockedEdges.encode
 #print axioms LinearMatroid.BlockedEdges.charge
+#print axioms LinearMatroid.FreshTickets.oneShore
+#print axioms LinearMatroid.FreshTickets.ownCoin
+#print axioms LinearMatroid.FreshTickets.round
+#print axioms LinearMatroid.FreshTickets.benchmark
+#print axioms LinearMatroid.FreshTickets.cover
+#print axioms LinearMatroid.FreshTickets.combine

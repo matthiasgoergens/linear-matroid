@@ -1,5 +1,8 @@
 # Keep the surprises and thin the rest
 
+[Fresh tickets](FRESH_TICKETS.md) allow arbitrary pilot laws and optimise
+the follow-up pool after the first solve.
+
 [Filtering after thinning](../sampling/MIXED_FIBRES.md#filter-after-thinning)
 saves additional labels without changing either completed side answer.
 

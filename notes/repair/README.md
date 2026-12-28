@@ -5,6 +5,7 @@
 * [`CORE_REPAIR`](CORE_REPAIR.md) — New winners pay for releasing the rows
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
 * [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
+* [`FRESH_TICKETS`](FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`JOINT_REPAIR`](JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
 * [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise
 * [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another

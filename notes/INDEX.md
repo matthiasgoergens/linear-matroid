@@ -227,6 +227,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FRACTIONAL_REPLAY`](entropy/FRACTIONAL_REPLAY.md) — A sample can predict just half the information
 * [`FREE_MERGE`](structure/FREE_MERGE.md) — How much can we lose by pretending a split is a free product?
 * [`FREE_ROWS`](certificates/FREE_ROWS.md) — When a random minor changes few decisions
+* [`FRESH_TICKETS`](repair/FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`FRONTIER`](boundaries/FRONTIER.md) — When one selection solves an entire exchange component
 * [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix
 * [`FRONT_EXACT`](boundaries/FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers

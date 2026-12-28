@@ -1,5 +1,8 @@
 # Reopen a constant fraction of a solved mixed sample
 
+[Fresh tickets](../repair/FRESH_TICKETS.md) use separate starts on the two
+shores to turn this flexibility into a recursive repair bound.
+
 **Theorem.** Fix an arbitrary matroid, strict weight order and prediction
 B. Solve one independent rate-p [mixed pilot](MIXED_FIBRES.md), with
 0 < p < 1 fixed. Retain all surprises J. Allow each other sampled label
