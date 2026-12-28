@@ -11890,3 +11890,30 @@ By hand, inequality (1) and its use hold.
 
 Not checked: the generator count in section 3, frozen training in
 section 4, and the reduction through RIVAL_RECURSION.
+
+
+## SPARSE_SCOPES sections 3 and 4 checked (main 287c2a1)
+
+By hand, both hold. Notes on the two places where I had to fill in a
+step.
+
+* **Unique matching.** As written ("increasing the sum of slot
+  numbers") this reads oddly, since both matchings use all selected
+  targets and so have the same sum. The argument is fine once stated
+  as a contradiction: every changed witness moves to a strictly later
+  slot, so the sum over witnesses of the slot of its partner would
+  strictly increase, yet it is the fixed sum over all targets.
+* **Slot-respecting extension.** Off-diagonal edges go to strictly
+  later slots, so the relation is acyclic and any slot-sorted sequence
+  is a linear extension. An antichain has no direct edges, hence is an
+  induced matching, so at most t minima are current at any time.
+* Prices: a ≤ source price ≤ target price ≤ b follows from
+  slot(x) ≤ slot(y) on every edge. Generators: at most t per slot by
+  minimality of the cover, 2ts in total.
+* Frozen training: the correct record gains d bits per unresolved
+  visit against a start of −D and growth of one bit per row, so at
+  most (D+N)/d visits; averaging over the N pre-row states with
+  N ≥ D gives probability ≤ 2/d per uniform row, hence 2V/d.
+
+Still unchecked on my side: the reduction through RIVAL_RECURSION and
+the routing in section 5.
