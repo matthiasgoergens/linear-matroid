@@ -9,6 +9,7 @@
 * [`CONTEXT_TRANSFER`](CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
 * [`CYCLE_SWEEP`](CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`FACE_BUDGET`](FACE_BUDGET.md) — A uniform reference basis prices an ordered split
+* [`FIVE_PATHS`](FIVE_PATHS.md) — Five disjoint covers and a treewidth finish
 * [`FORWARD_DEGREE`](FORWARD_DEGREE.md) — What remains after removing verified exchanges
 * [`FOUR_PATHS`](FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
 * [`GEOMETRIC_PATHS`](GEOMETRIC_PATHS.md) — A discount at every finite exchange degree

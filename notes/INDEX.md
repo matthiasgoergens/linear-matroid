@@ -205,6 +205,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FILTER_LAW`](sampling/FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
 * [`FILTER_PADDING`](sampling/FILTER_PADDING.md) — How much do near-independent sample answers reveal?
 * [`FILTER_RESIDUAL`](sampling/FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
+* [`FIVE_PATHS`](rivals/FIVE_PATHS.md) — Five disjoint covers and a treewidth finish
 * [`FLAG_LOADS`](layouts/FLAG_LOADS.md) — A public scan from the sizes of hidden groups
 * [`FLAT_NOMINATION`](certificates/FLAT_NOMINATION.md) — Suspend the whole flat
 * [`FLAT_PACKING`](structure/FLAT_PACKING.md) — Packing ordered minors by repeating a flat
@@ -799,6 +800,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`VIRTUAL_SORTING`](packets/VIRTUAL_SORTING.md) — A sharp range obstruction for conditional membership
 * [`VIRTUAL_SPLIT`](packets/VIRTUAL_SPLIT.md) — Pretend the separator is sorted
 * [`VOLUME_FORECAST`](pivots/VOLUME_FORECAST.md) — Reuse a mask and pay for the volume of good samples
+* [`WIDTH_THREE`](exchanges/WIDTH_THREE.md) — Delete at most 19m/100 vertices to leave treewidth three
 * [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
 * [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?
 * [`WINDOW_SAMPLE`](exchanges/WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too

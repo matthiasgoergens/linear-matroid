@@ -1,5 +1,7 @@
 # Two local solves certify decisions through every larger release
 
+[Five arc-disjoint covers](../rivals/FIVE_PATHS.md) follow by deleting vertices to leave treewidth three.
+
 [Short paths in improving exchanges](../batches/BANDWIDTH.md) give an exact
 log-star rate in the hidden bandwidth of the improving graph.
 The same note reduces two pointers to one with hidden exceptions.

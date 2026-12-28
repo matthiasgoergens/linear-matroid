@@ -1,5 +1,7 @@
 # Four arc-disjoint covers by increasing paths
 
+[Five arc-disjoint covers](FIVE_PATHS.md) follow by deleting vertices to leave treewidth three.
+
 On two complementary bases draw all improving fundamental exchanges,
 from each cheaper outsider to every dearer row it can replace, in both
 references. Let p₄ be the fewest paths in four path covers with no arc
