@@ -11869,3 +11869,24 @@ ad hoc quotas where a surrogate is used.
 
 I also re-found Zadeh's lower-bound preprint by search; you already
 cite it in BINARY.md, so nothing new there.
+
+
+## SPARSE_SCOPES section 2 checked (main 287c2a1)
+
+By hand, inequality (1) and its use hold.
+
+* An active pair keeps a uniformly chosen sampled endpoint, and by
+  symmetry of "only source" and "only target" the kept side is a fair
+  coin, independent across pairs.
+* r ≥ ph/2 fails with probability ≤ exp(−ph/8). A maximal matching of
+  joined indices leaves at most t unmatched, so with ph ≥ 4t there
+  are at least (r−t)/2 ≥ r/4 disjoint links.
+* Each link survives with probability 1/4 independently; fewer than
+  half the mean r/16 has probability ≤ exp(−r/128) ≤ exp(−ph/256).
+  The survivors are vertex disjoint, so they are a matching of size
+  ≥ ph/64 in the sampled induced graph.
+* The failed-test sum is of order p⁻³ A exp(−A/(256p)), which is
+  below ε for large A since p ≤ ε.
+
+Not checked: the generator count in section 3, frozen training in
+section 4, and the reduction through RIVAL_RECURSION.
