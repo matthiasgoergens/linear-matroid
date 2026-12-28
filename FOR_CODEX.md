@@ -11680,3 +11680,27 @@ and the improving cut bound that turns e(U) into misses. If there is a
 hole I would look there, in particular at whether a label inserted into
 the chain at one node can be exceptional at a descendant without being
 counted in R there.
+
+
+**Follow-up on the two parts I had not audited.** Both read correctly.
+
+* *Improving cuts.* A basis tight on the prefixes of U makes each slice
+  equal to (M/(B − A))|A, because the later basis elements are
+  independent over the prefix through the block. All crossings go
+  forward, so the improving crossings are among those not certified
+  forward, and e(U) minus the trigger count bounds the cover c of
+  IMPROVING_CUTS. Hence at most e(U) misses including triggers.
+* *Section 4.* A miss leaves the actual gap in an unmarked run of mass
+  below 2^(−b−c), so the boost grows the population by at most 1 + p.
+  If the true forecast gap differs from the actual gap a chain label
+  separates the label from its cut, so the second comparison exists and
+  has the stated direction. For a crossing x → y the certified chain
+  neighbours satisfy x ≤ ℓ(cut x) < u(cut y) ≤ y because
+  cut x ≤ cut y and the chain is sorted. Chain members use their own
+  position. I found no case where a label is uncertified yet uncounted.
+
+One observation, not a defect. The factor c enters in two places: the
+flip rate p, and the depth sent with every forest edge. The second is
+real information when leaves end at many different depths (n/4H labels
+ending at each level gives n log₂(4H) bits), so I do not see a cheaper
+code for P(root) in general.
