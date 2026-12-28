@@ -597,6 +597,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RECIPROCAL_WIDTH`](structure/RECIPROCAL_WIDTH.md) — Reciprocal exchanges control median selection
 * [`RECORD_CAPS`](prices/RECORD_CAPS.md) — Forecast from the smallest earlier upper bound
 * [`RECORD_RATE`](prediction/RECORD_RATE.md) — What would the hardest priors have to look like?
+* [`RECTANGLE_SPAN`](batches/RECTANGLE_SPAN.md) — Matching reports that survive later contractions
 * [`REDIRECT`](lower-bounds/REDIRECT.md) — Finding every available one-comparison certificate
 * [`REFERENCE_BALL`](pivots/REFERENCE_BALL.md) — A whole neighbourhood of poor reference bases
 * [`REFIT`](exchanges/REFIT.md) — Recomputing the optima after deleting exceptions

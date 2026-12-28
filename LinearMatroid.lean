@@ -897,3 +897,4 @@ import LinearMatroid.DisagreementClock
 import LinearMatroid.ProbeTickets
 import LinearMatroid.PrefixGame
 import LinearMatroid.HintGame
+import LinearMatroid.RectangleSpan

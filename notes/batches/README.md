@@ -34,6 +34,7 @@
 * [`OCCURRENCE_FILTER`](OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
 * [`PREFIX_PROBE`](PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
 * [`RARE_PROBE`](RARE_PROBE.md) — Failed probes pay for themselves
+* [`RECTANGLE_SPAN`](RECTANGLE_SPAN.md) — Matching reports that survive later contractions
 * [`REFRESH_SCREEN`](REFRESH_SCREEN.md) — Round the same two pointers again in each minor
 * [`ROW_ANCHOR`](ROW_ANCHOR.md) — One sample gives every extension of a cover
 * [`ROW_SKETCH`](ROW_SKETCH.md) — Pay for overlapping projections by total rank
