@@ -785,3 +785,4 @@ import LinearMatroid.GateTail
 import LinearMatroid.CellGate
 import LinearMatroid.MarkLevels
 import LinearMatroid.HiddenPeel
+import LinearMatroid.CommonErasure

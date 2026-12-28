@@ -1,5 +1,9 @@
 # Recovering one side of the short proofs after any transcript
 
+[A common hidden deletion](COMMON_ERASURE.md) can have linear size
+when the proofs use target-specific chains and blocks of linear total
+length. Different guesses of the deletion can be combined.
+
 [Hidden deletions](HIDDEN_PEEL.md) let even losers count towards the
 short-proof target. Each label may have its own unknown bounded set
 of blockers. Repeated searches recover progress despite shared blockers.

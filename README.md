@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[A common hidden deletion](COMMON_ERASURE.md) can have linear size
+when the proofs use target-specific chains and blocks of linear total
+length. Different guesses of the deletion can be combined.
+
 [Posterior peeling](POSTERIOR_PEEL.md) allows a common deletion of
 unlikely winners before counting hidden exceptions. Two supplied
 bases suffice even when the prediction can choose either polarity.

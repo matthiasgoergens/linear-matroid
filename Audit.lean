@@ -3081,3 +3081,12 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenPeel.chosen
 #print axioms LinearMatroid.HiddenPeel.gross
 #print axioms LinearMatroid.HiddenPeel.absorb
+#print axioms LinearMatroid.CommonErasure.boost
+#print axioms LinearMatroid.CommonErasure.discard
+#print axioms LinearMatroid.CommonErasure.visits
+#print axioms LinearMatroid.CommonErasure.separate
+#print axioms LinearMatroid.CommonErasure.promote
+#print axioms LinearMatroid.CommonErasure.price
+#print axioms LinearMatroid.CommonErasure.potential
+#print axioms LinearMatroid.CommonErasure.gain
+#print axioms LinearMatroid.CommonErasure.bounds
