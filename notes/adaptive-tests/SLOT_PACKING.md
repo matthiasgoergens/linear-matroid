@@ -93,3 +93,6 @@ arguments are written proofs.
 
 [Live cycles](../exchanges/LIVE_CYCLES.md) keep exact local minors in place
 of individual matching edges and bound error by a cycle hitting set.
+
+[Routing local losses](DEFECT_ROUTES.md) pairs each wrongly predicted
+label with a missing winner through a distinct unit of rank loss.

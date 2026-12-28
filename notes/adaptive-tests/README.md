@@ -14,6 +14,7 @@
 * [`CAP_BARRIER`](CAP_BARRIER.md) — One batch of capped matroid answers can miss the decisive pairs
 * [`CAP_REPLAY`](CAP_REPLAY.md) — The sampled overflow witnesses still need adaptation across requests
 * [`CUBE_DECODE`](CUBE_DECODE.md) — Reading the hidden splits with comparisons
+* [`DEFECT_ROUTES`](DEFECT_ROUTES.md) — Pairing every prediction error through a distinct local rank loss
 * [`EXTREMA_PACKING`](EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries
 * [`EXTREMA_SHADOW`](EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
 * [`GUARDED_CUBES`](GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs

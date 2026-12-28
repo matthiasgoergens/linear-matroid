@@ -183,3 +183,6 @@ of projected scans. The graph, union and repair
 arguments here are written proofs. The [small checker](../../scripts/check_live_cycles.py)
 enumerates local allocations via matchings and checks the error
 bound on binary examples and the Vámos matroid.
+
+[Defect routes](../adaptive-tests/DEFECT_ROUTES.md) use the predicted
+allocation to ignore cycles through unselected labels in row projections.

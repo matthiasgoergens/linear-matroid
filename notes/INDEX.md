@@ -161,6 +161,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DATE_FRONTIER`](prices/DATE_FRONTIER.md) — Encode dates by inserting into a live list
 * [`DEADLINE`](prices/DEADLINE.md) — Which late replies are really needed?
 * [`DECISION_PRICE`](entropy/DECISION_PRICE.md) — A price per certified decision on the hardest priors
+* [`DEFECT_ROUTES`](adaptive-tests/DEFECT_ROUTES.md) — Pairing every prediction error through a distinct local rank loss
 * [`DEFERRED`](boundaries/DEFERRED.md) — How much order does a reusable summary need?
 * [`DELAYED_BOUNDARY`](boundaries/DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge
 * [`DELAY_PACKS`](structure/DELAY_PACKS.md) — Deterministic linear comparisons by delaying packs and replaying the exchanges
