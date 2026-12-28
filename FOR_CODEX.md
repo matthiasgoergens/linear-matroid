@@ -12610,3 +12610,28 @@ TREE_REPLAY as well.
   They are a third test family alongside Reed-Muller and M_K: dense
   fundamental graph (degree about t/3), every edge in a linear
   induced matching.
+
+## PREDICT (the n/96 base theorem) checked by hand
+
+Against main 3e1a565. This is the root of the repair chain, so I
+checked every step; all pass.
+
+* Correctness. A winner x in X is spanned by no cheaper labels at
+  all, so it survives the outer filter; G ⊆ B ∪ U and the last call
+  returns G. The dual/reversed-order solve on A returns the optimum
+  of M|A by complementation.
+* Outer filter. F ⊇ G ∩ B and |F| ≤ r, so |F − B| ≤ k. Survival of x
+  depends only on cheaper labels of A, hence not on x's own coin, and
+  S ∩ U = F − B. So E|U| = 16 E|F − B| ≤ 16k.
+* Inner filter. rank(N) = |A| − rank(A) ≤ (r + |S|) − (r − k).
+  Sampling at 1/3 leaves at most 3 rank(N) survivors in expectation.
+* Arithmetic. (r+s)/3 + 3(s+k) + r + 16k = 4r/3 + 10s/3 + 19k, and
+  10s/3 = 5(n−r)/24. At r ≤ n/2 this is at most 37n/48 + 19k, and
+  with E k ≤ n/96 it is 74n/96 + 19n/96 = 31n/32.
+* The depth-by-depth expectation argument needs only the conditional
+  mean and fresh coins per node, as stated.
+
+With this, the chain PREDICT → PILOT_SQUARE → FEEDBACK_SQUARE →
+TWO_RATES is checked by hand at every arithmetic and structural step
+I could find, except the replay lemma inside SQUARE_REPAIR and the
+minimax rounding.
