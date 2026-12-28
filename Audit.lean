@@ -3095,3 +3095,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TraceErasure.hitCost
 #print axioms LinearMatroid.TraceErasure.residual
 #print axioms LinearMatroid.TraceErasure.transversal
+#print axioms LinearMatroid.PairVote.doubleCount
+#print axioms LinearMatroid.PairVote.coordinate
+#print axioms LinearMatroid.PairVote.round
+#print axioms LinearMatroid.PairVote.gadget
+#print axioms LinearMatroid.PairVote.uniformBases

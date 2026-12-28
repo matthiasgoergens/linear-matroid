@@ -1,5 +1,9 @@
 # Reduction to two bases with nearly equal prefix ranks
 
+[Random pair votes](PAIR_VOTE.md) measure the area under the
+prefix-rank excess. Projection converts any weak vote into a
+random feasible basis. Greedy completion can slip below half.
+
 [Shared padding](SHARED_PADDING.md) transfers prediction accuracy with
 arbitrarily small loss even when almost every half is a basis.
 

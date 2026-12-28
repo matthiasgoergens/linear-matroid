@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Random pair votes](PAIR_VOTE.md) measure the area under the
+prefix-rank excess. Projection converts any weak vote into a
+random feasible basis. Greedy completion can slip below half.
+
 [Charging failed tests](TRACE_ERASURE.md) allows adaptive rows
 under a hidden common deletion and measures overlap on the visits
 actually made.

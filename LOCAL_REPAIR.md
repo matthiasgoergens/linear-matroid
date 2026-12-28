@@ -1,5 +1,9 @@
 # Local repair after near-sorting
 
+[Random pair votes](PAIR_VOTE.md) measure the area under the
+prefix-rank excess. Projection converts any weak vote into a
+random feasible basis. Greedy completion can slip below half.
+
 [Two expensive endpoints](HIDDEN_FRAME.md) give a full expected linear
 algorithm when each outsider improves on at most two insiders. This
 requires the bound only at the initial basis.
