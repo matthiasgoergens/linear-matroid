@@ -1,5 +1,7 @@
 # All short releases from sampled winners and their nominees
 
+[Randomising the pilot size](NOMINEE_GAPS.md) makes the extra cost of recovering the nominee order linear once the predecessor sets are known.
+
 [Peeling at one cut](LINK_PEEL.md) left an exceptional set of rows.
 Here we give each row its own cut. A single small projection and
 its one-row extensions supply enough information to reconstruct

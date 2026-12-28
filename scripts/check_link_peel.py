@@ -17,18 +17,27 @@ def check_anchors(B, order, rank, free, witnesses):
         z = {i: next(iter(free(r | {i}) - c)) for i in B-r}
         reports = c | set(z.values())
         pairs = set()
+        support = {x: {j for j in B if rank((B-{j}) | {x}) == len(B)}
+                   for x in reports}
         for i, date in z.items():
             earlier = frozenset(order[:pos[date]])
             price = earlier | {date}
             compressed = (earlier & c) | {date}
             assert rank((B-r) | price) == rank((B-r-{i}) | price)
             eligible = {j for j in z if pos[z[j]] >= pos[date]} - {i}
+            reach = {i}
+            for step in range(4):
+                local = {x for x in c | {date} if reach & support[x]}
+                reach.update(eligible & set().union(*(support[x] for x in local)))
+            restricted = (earlier & local) | {date}
             used = set()
             for d in subsets(eligible, 3):
                 frozen = B-d-{i}
                 assert rank(frozen | compressed) == rank(frozen | price)
                 assert rank(frozen | compressed | {i}) == rank(frozen | price | {i})
-                if rank(frozen | compressed) < rank(frozen | compressed | {i}):
+                assert (rank(frozen | restricted) < rank(frozen | restricted | {i})) == (
+                        rank(frozen | compressed) < rank(frozen | compressed | {i}))
+                if rank(frozen | restricted) < rank(frozen | restricted | {i}):
                     assert d
                     if not used.intersection(d):
                         used.update(d)

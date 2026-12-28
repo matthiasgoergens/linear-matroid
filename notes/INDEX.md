@@ -393,6 +393,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`NOISY_CORE`](sampling/NOISY_CORE.md) — A majority can afford mistakes
 * [`NOISY_PIVOTS`](boundaries/NOISY_PIVOTS.md) — Chain pivots with hidden exceptions
 * [`NOMINATION`](certificates/NOMINATION.md) — Repairing collisions in Borůvka nominations
+* [`NOMINEE_GAPS`](projections/NOMINEE_GAPS.md) — How much order is left between sampled winners?
 * [`OCCURRENCE_FILTER`](batches/OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
 * [`ONE_BIT_RANK`](boundaries/ONE_BIT_RANK.md) — How much helper rank does one bit cost?
 * [`ONE_CAP`](structure/ONE_CAP.md) — One extra quota can encode every matroid

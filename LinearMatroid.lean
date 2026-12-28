@@ -843,3 +843,4 @@ import LinearMatroid.FractionalRelease
 import LinearMatroid.GroupColours
 import LinearMatroid.LinkPeel
 import LinearMatroid.AnchorLinks
+import LinearMatroid.NomineeGaps

@@ -3372,3 +3372,6 @@ open LinearMatroid
 #print axioms LinearMatroid.AnchorLinks.transfer
 #print axioms LinearMatroid.AnchorLinks.remove
 #print axioms LinearMatroid.AnchorLinks.reconstruct
+#print axioms LinearMatroid.NomineeGaps.gap
+#print axioms LinearMatroid.NomineeGaps.split
+#print axioms LinearMatroid.NomineeGaps.walk
