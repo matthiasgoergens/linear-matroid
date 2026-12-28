@@ -91,6 +91,17 @@ Every fundamental circuit of a member of Y avoids X, so G minus X
 spans Y. The union of these two sets has rank r−|X|. Its defect
 gives (1).
 
+In fact **Δ equals the largest side of an empty square in an
+exchange graph, maximised over all bases**. For the converse take
+an r-set S attaining Δ, extend a basis I of S to a basis B of M,
+and look at B minus S versus S minus B. Both have size Δ. No
+exchange is possible across them since I already spans S. The
+quantifier over bases matters. For instance start with r independent
+vectors and add r copies of their sum, for r ≥ 2. At the starting
+basis the exchange graph is complete, yet the copies have defect
+r−1. Thus a check at a single tentative basis could miss the whole
+obstruction.
+
 ### 1. Locate two large groups
 
 Assume alternative 2 fails. Put labels of win probability at least
@@ -234,6 +245,6 @@ argument and adaptive algorithm remain written proofs.
 
 The constant deteriorates rapidly with s. In particular this
 argument gives no uniform linear bound for growing defect or
-arbitrary priors. The part that uses bounded defect beyond (1)
-is step 5. It rules out many disjoint corrections even when the
+arbitrary priors. Step 5 uses the bound even for sets built from several
+different orders. It rules out many disjoint corrections even when the
 lost labels keep repeating.
