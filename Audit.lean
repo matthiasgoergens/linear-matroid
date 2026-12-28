@@ -3075,3 +3075,7 @@ open LinearMatroid
 #print axioms LinearMatroid.MarkLevels.fresh
 #print axioms LinearMatroid.MarkLevels.compatible
 #print axioms LinearMatroid.MarkLevels.rescue
+#print axioms LinearMatroid.HiddenPeel.redirect
+#print axioms LinearMatroid.HiddenPeel.exhaustion
+#print axioms LinearMatroid.HiddenPeel.budget
+#print axioms LinearMatroid.HiddenPeel.chosen

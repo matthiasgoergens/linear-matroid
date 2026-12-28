@@ -784,3 +784,4 @@ import LinearMatroid.PrefixNet
 import LinearMatroid.GateTail
 import LinearMatroid.CellGate
 import LinearMatroid.MarkLevels
+import LinearMatroid.HiddenPeel

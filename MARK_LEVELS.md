@@ -1,5 +1,9 @@
 # Recovering one side of the short proofs after any transcript
 
+[Hidden deletions](HIDDEN_PEEL.md) let even losers count towards the
+short-proof target. Each label may have its own unknown bounded set
+of blockers. Repeated searches recover progress despite shared blockers.
+
 Minimise on an arbitrary matroid with n ≥ 1 labels in a strict order.
 Suppose we have a transcript P of m comparisons. Call a winner covered
 if at most d further true comparisons, together with P, suffice to

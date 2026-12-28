@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Hidden deletions](HIDDEN_PEEL.md) let even losers count towards the
+short-proof target. Each label may have its own unknown bounded set
+of blockers. Repeated searches recover progress despite shared blockers.
+
 [One-sided short proofs after any transcript](MARK_LEVELS.md) suffice
 for noisy recovery with no overlap restriction. For the general conjecture
 it would suffice to expose constant-length proofs for a positive fraction

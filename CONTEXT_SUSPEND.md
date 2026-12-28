@@ -1,5 +1,9 @@
 # How many suspended labels could win together?
 
+[Hidden deletions](HIDDEN_PEEL.md) let even losers count towards the
+short-proof target. Each label may have its own unknown bounded set
+of blockers. Repeated searches recover progress despite shared blockers.
+
 [Majority in a contraction](MAJORITY_CORE.md) gives a sufficient
 condition for expected linear comparisons. In the smaller orientation
 find a list covering the projected winners with more winners than
