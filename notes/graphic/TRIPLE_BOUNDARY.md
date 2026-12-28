@@ -85,3 +85,6 @@ the regular completion and one or two rounds of triangles for all
 689 binary matrices with zero through three rows and columns. It
 checks the projected greedy answer for four seeded orders each.
 The graph and complexity arguments are written proofs.
+
+[Live cycles](../exchanges/LIVE_CYCLES.md) give a complementary positive
+result when the order separates the cycles of the improving graph.

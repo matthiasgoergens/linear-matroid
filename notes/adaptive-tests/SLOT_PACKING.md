@@ -90,3 +90,6 @@ comparisons on 128 presentations. [Lean](../../LinearMatroid/SplitRoutes.lean)
 checks the local gain identity in `diagonalGain`, taking C to be the
 closure of P ∪ D and X to be P ∪ Y_D. The ordering and packing
 arguments are written proofs.
+
+[Live cycles](../exchanges/LIVE_CYCLES.md) keep exact local minors in place
+of individual matching edges and bound error by a cycle hitting set.

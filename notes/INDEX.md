@@ -328,6 +328,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LIGHT_QUERIES`](projections/LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
 * [`LINE_STAIRCASE`](structure/LINE_STAIRCASE.md) — Binary matroids at the smallest possible staircase error scale
 * [`LINK_PEEL`](projections/LINK_PEEL.md) — Finding useful pairs from one cheap set
+* [`LIVE_CYCLES`](exchanges/LIVE_CYCLES.md) — Only cycles that coexist at a price cut need to agree
 * [`LOAD_REPLAY`](general/LOAD_REPLAY.md) — Carry degrees through changing exchange graphs
 * [`LOAD_VARIATION`](cuts/LOAD_VARIATION.md) — Cut load is half the variation of prefix connectivity
 * [`LOCAL`](lower-bounds/LOCAL.md) — A superlinear lower bound for algorithms combining local optima

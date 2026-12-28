@@ -3445,3 +3445,5 @@ open LinearMatroid
 #print axioms LinearMatroid.TripleBoundary.triple
 #print axioms LinearMatroid.LiveCycles.replace
 #print axioms LinearMatroid.LiveCycles.triangular
+#print axioms LinearMatroid.LiveCycles.inside
+#print axioms LinearMatroid.LiveCycles.twice

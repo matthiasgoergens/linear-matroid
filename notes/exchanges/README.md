@@ -24,6 +24,7 @@
 * [`INVERSION_MATCH`](INVERSION_MATCH.md) — Pairing the differences between two optimum bases
 * [`JOINT_SEEDS`](JOINT_SEEDS.md) — How much can two greedy answers disagree?
 * [`LATE_SUPPORT`](LATE_SUPPORT.md) — Making the last competitor lose
+* [`LIVE_CYCLES`](LIVE_CYCLES.md) — Only cycles that coexist at a price cut need to agree
 * [`LOCAL_BATCHES`](LOCAL_BATCHES.md) — Run different parts of the exchange graph on different clocks
 * [`LONG_DETOURS`](LONG_DETOURS.md) — Short paths really can lose a logarithm
 * [`MARK_SPAN`](MARK_SPAN.md) — Reordering across marks using a small matroid
