@@ -890,3 +890,4 @@ import LinearMatroid.ReleaseMenu
 import LinearMatroid.MovingMenu
 import LinearMatroid.ProbePacking
 import LinearMatroid.FractionalProbes
+import LinearMatroid.ForecastDeadlines

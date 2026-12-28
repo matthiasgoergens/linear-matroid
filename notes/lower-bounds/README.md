@@ -15,6 +15,7 @@
 * [`CUBE_ENTROPY`](CUBE_ENTROPY.md) — Selecting the comparison graph adaptively matters even at entropy cost
 * [`CUT_BARRIER`](CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm
 * [`DUAL_BARRIER`](DUAL_BARRIER.md) — Alternating the two price completions
+* [`FORECAST_DEADLINES`](FORECAST_DEADLINES.md) — What deadlines cost on a single sorted chain
 * [`FRACTIONAL_CLAIMS`](FRACTIONAL_CLAIMS.md) — Short proofs on just one side
 * [`GATE_TAIL`](GATE_TAIL.md) — One unrestricted set per win
 * [`HALVING_STALL`](HALVING_STALL.md) — A long pause in halving over bases

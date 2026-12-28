@@ -3596,3 +3596,11 @@ open LinearMatroid
 #print axioms LinearMatroid.FractionalProbes.dualGap
 #print axioms LinearMatroid.FractionalProbes.bucketGap
 #print axioms LinearMatroid.FractionalProbes.gapOfFewTies
+#print axioms LinearMatroid.ForecastDeadlines.advance
+#print axioms LinearMatroid.ForecastDeadlines.ambiguous
+#print axioms LinearMatroid.ForecastDeadlines.unique
+#print axioms LinearMatroid.ForecastDeadlines.fast
+#print axioms LinearMatroid.ForecastDeadlines.remaining
+#print axioms LinearMatroid.ForecastDeadlines.activeMass
+#print axioms LinearMatroid.ForecastDeadlines.sparseBudget
+#print axioms LinearMatroid.ForecastDeadlines.stalled

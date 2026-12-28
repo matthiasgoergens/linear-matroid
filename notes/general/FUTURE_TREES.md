@@ -251,3 +251,8 @@ reduced caps to exercise several levels. On all 512 binary [I₃ | A]
 presentations and four eight-label cases, 17,781 tree/basis codes
 for 17,697 trees decoded correctly. The check enumerates the splits
 from contracted ranks independently of the forest decoder.
+
+[Forecast deadlines](../lower-bounds/FORECAST_DEADLINES.md) show that
+the simultaneous row task can itself require nH log H comparisons
+at this description budget, even with one signed request per label
+per plan. Exploiting the structure of valid splits remains possible.

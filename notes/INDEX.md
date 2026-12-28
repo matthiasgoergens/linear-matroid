@@ -222,6 +222,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FLOOD`](general/FLOOD.md) — Reuse the transcript to recover the hidden blocks
 * [`FORECAST_CHAIN`](prices/FORECAST_CHAIN.md) — Deterministically enforcing the predictions of a causal code
 * [`FORECAST_CODE`](pivots/FORECAST_CODE.md) — Paying for every rank forecast with one sort
+* [`FORECAST_DEADLINES`](lower-bounds/FORECAST_DEADLINES.md) — What deadlines cost on a single sorted chain
 * [`FOREST_LISTS`](prices/FOREST_LISTS.md) — One forest covers a matching at the optimal description cost
 * [`FOREST_RADIUS`](prices/FOREST_RADIUS.md) — Refine both ends of an exchange with one shared forest
 * [`FORWARD_DEGREE`](rivals/FORWARD_DEGREE.md) — What remains after removing verified exchanges
