@@ -1,5 +1,7 @@
 # Probe both keys and choose the graph afterwards
 
+[Directional freezing](MOVING_CUT.md) avoids the graph description charge for growing public orders by counting incoming changes.
+
 There is a simpler solver for [hidden cuts](ADAPTIVE_CUT.md).
 Whenever the scan gets stuck, **probe both named keys**, skipping
 points. There is no attempt to infer which key needs work, whether

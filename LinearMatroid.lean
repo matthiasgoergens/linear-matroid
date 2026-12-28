@@ -915,3 +915,4 @@ import LinearMatroid.IntervalWitness
 import LinearMatroid.AdaptiveCut
 import LinearMatroid.PosetCut
 import LinearMatroid.PairedProbe
+import LinearMatroid.MovingCut

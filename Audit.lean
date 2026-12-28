@@ -3689,3 +3689,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PairedProbe.pending
 #print axioms LinearMatroid.PairedProbe.retain
 #print axioms LinearMatroid.PairedProbe.budget
+#print axioms LinearMatroid.MovingCut.source
+#print axioms LinearMatroid.MovingCut.upperPersists
+#print axioms LinearMatroid.MovingCut.incoming
+#print axioms LinearMatroid.MovingCut.overlap
+#print axioms LinearMatroid.MovingCut.budget
+#print axioms LinearMatroid.MovingCut.proxy
+#print axioms LinearMatroid.MovingCut.survive
