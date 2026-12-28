@@ -1,5 +1,8 @@
 # Converting weak predictions into certified progress
 
+[Editing both groups together](JOINT_TILT.md) gives a stronger sample
+bound and a two-base retention criterion.
+
 [Shared padding](../structure/SHARED_PADDING.md) transfers prediction accuracy with
 arbitrarily small loss even when almost every half is a basis.
 

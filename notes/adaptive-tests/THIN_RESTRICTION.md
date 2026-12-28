@@ -1,5 +1,8 @@
 # A prediction that can be contracted after deleting its exceptions
 
+[A single edited sample](../sampling/JOINT_TILT.md) lowers the two-base
+retention requirement to 73.5% in expectation.
+
 [Optimal retention](BUCKET_RETENTION.md) has a closed formula for
 ordered buckets. General comparison transcripts can guarantee 99%
 correctness while failing to identify even one retainable label.

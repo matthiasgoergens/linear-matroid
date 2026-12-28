@@ -12,6 +12,7 @@
 * [`FOUR_PARTNERS`](FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
 * [`GROUP_VICTIMS`](GROUP_VICTIMS.md) — Certifying extra losers with correlated samples
 * [`HYBRID_STAIR`](HYBRID_STAIR.md) — When both half-sampling and weight cuts stall
+* [`JOINT_TILT`](JOINT_TILT.md) — Edit both sides of a Karger sample in one pass
 * [`MANY_PARTNERS`](MANY_PARTNERS.md) — Stable filters withstand deletion of any linear number of pairs
 * [`MASK_BOUNDARY`](MASK_BOUNDARY.md) — When two samples disagree, certify more labels
 * [`MASK_REPLAY`](MASK_REPLAY.md) — Moving comparisons before a random restriction

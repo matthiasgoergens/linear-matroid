@@ -308,6 +308,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`JOINT_REPAIR`](repair/JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
 * [`JOINT_SEEDS`](exchanges/JOINT_SEEDS.md) — How much can two greedy answers disagree?
 * [`JOINT_SPLITS`](channels/JOINT_SPLITS.md) — Information in a full-rank prefix
+* [`JOINT_TILT`](sampling/JOINT_TILT.md) — Edit both sides of a Karger sample in one pass
 * [`JUMP_HISTOGRAM`](batches/JUMP_HISTOGRAM.md) — Comparing candidate bases without sorting the sample
 * [`KEY_FLOOD`](general/KEY_FLOOD.md) — Change the basis to save the message
 * [`KEY_SEAL`](general/KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate

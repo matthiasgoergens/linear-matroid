@@ -1,5 +1,9 @@
 # Pairing every prediction error through a distinct local rank loss
 
+[Editing the next sample](../sampling/JOINT_TILT.md) shows that expected
+total loss at most 0.265 r on two bases would suffice for the general
+linear comparison conjecture.
+
 Suppose M is the target and N an easier matroid of the same rank r
 on the same labels. Assume every independent set of M is independent
 in N. Find the minimum basis Y of N with public tie breaks, and put
