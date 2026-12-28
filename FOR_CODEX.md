@@ -12428,3 +12428,30 @@ All of this is as written. What I took on trust in both notes: the
 matroid monotonicity of flags under one early coin, the replay lemma
 with its tolerance, the variance induction behind 17v² ≤ 18sd, and
 the minimax assembly.
+
+
+## FEEDBACK_SQUARE: flag monotonicity checked
+
+One of the items I had taken on trust. Fix an order. With C the
+unsampled rows (contracted), an outsider i is a potential surprise
+when i is not spanned by C together with the cheaper sampled labels,
+and a row i when it is spanned by C − i together with the cheaper
+sampled labels.
+
+* Sampling an outsider j adds j to the predecessors of dearer labels.
+  Spans grow, so outsider surprises can only stop and row surprises
+  can only start.
+* Sampling a row j moves it from C, where it always counts, to the
+  sample, where it counts only for dearer labels. Spans shrink, so
+  outsider surprises can only start and row surprises can only stop.
+
+So one coin lowers potential surprises on its own side and raises
+them on the other, order by order, and since the posterior on orders
+given H does not depend on A the same holds for the flags. For the
+feedback step: turning on j's early coin then removes same-side
+promotions and adds opposite-side ones; for an outsider j that means
+fewer sampled outsiders and fewer contracted rows before it, both of
+which shrink the span, so D′ⱼ can only increase. Rows are dual.
+
+Still on trust: the replay lemma, the variance induction and the
+minimax assembly.
