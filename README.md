@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Conditional decisions without sorting](VIRTUAL_PACKETS.md) use
+predecessor packets and an exact minimum-rank helper test.
+[Repeated keys](PACKET_RATE.md) allow arbitrary multiplicity with
+cost depending on rank per key or count error per key.
+
 [Sorted set maxima](ORDERED_MAXIMA.md) cost expected O(m log₂(2+k))
 comparisons on m keys for induced matching size k. This weakens the
 crossing condition for delayed matroid solves.
