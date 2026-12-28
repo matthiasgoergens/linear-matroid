@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ACTIVE_RELEASE`](ACTIVE_RELEASE.md) — Choosing the next releases after seeing the winners
 * [`ANCHOR_BRIDGE`](ANCHOR_BRIDGE.md) — One price from anywhere in the witness
 * [`ANCHOR_LINKS`](ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ARRIVAL_SCORES`](ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis

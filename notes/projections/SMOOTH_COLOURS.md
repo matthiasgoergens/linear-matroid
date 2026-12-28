@@ -1,5 +1,7 @@
 # All fixed-size releases for arbitrarily small recursive volume
 
+[Adaptive release lists](ACTIVE_RELEASE.md) charge only active rows across all parents and cover unions of any fixed number of overlapping groups.
+
 A single colour split can be made **as cheap as desired in
 recursive volume**. Its outputs are exact answers for every child,
 so we can split again using fresh randomness. There is no early

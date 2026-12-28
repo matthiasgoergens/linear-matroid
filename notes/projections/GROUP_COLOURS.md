@@ -1,5 +1,7 @@
 # One proposed group and any two more rows
 
+[Adaptive release lists](ACTIVE_RELEASE.md) charge only active rows across all parents and cover unions of any fixed number of overlapping groups.
+
 [Peeling row links](LINK_PEEL.md) constructs a linear list from one cheap set, with a computable rank bound on the missed late winners.
 
 Suppose we can suggest O(n) pairs of reference rows, perhaps after
