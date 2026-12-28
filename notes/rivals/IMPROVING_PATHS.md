@@ -1,5 +1,7 @@
 # How many increasing paths do improving exchanges need?
 
+[Four arc-disjoint covers](FOUR_PATHS.md) follow from a bipartite deletion bound for fundamental exchanges.
+
 Here is a way of looking for useful comparisons without predicting
 the optimum. Take two complementary bases. Draw an arrow x → b
 if x is cheaper than b and can replace b in the basis containing b.

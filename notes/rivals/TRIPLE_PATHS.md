@@ -1,5 +1,7 @@
 # Three arc-disjoint covers by increasing paths
 
+[Four arc-disjoint covers](FOUR_PATHS.md) follow from a bipartite deletion bound for fundamental exchanges.
+
 Take two complementary bases. Draw an arc from a cheaper outsider
 to each dearer row it can replace, in both directions of reference.
 How many paths do we need to cover the labels **three times**, each

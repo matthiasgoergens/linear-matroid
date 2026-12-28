@@ -218,6 +218,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FOURIER_SWITCH`](trees/FOURIER_SWITCH.md) — The first elements can rewire every adjacent exchange
 * [`FOUR_MASKS`](cuts/FOUR_MASKS.md) — Four guesses in a fixed priority order
 * [`FOUR_PARTNERS`](sampling/FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
+* [`FOUR_PATHS`](rivals/FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
 * [`FRACTIONAL_CLAIMS`](lower-bounds/FRACTIONAL_CLAIMS.md) — Short proofs on just one side
 * [`FRACTIONAL_RELEASE`](projections/FRACTIONAL_RELEASE.md) — What must a winning release hit?
 * [`FRACTIONAL_REPLAY`](entropy/FRACTIONAL_REPLAY.md) — A sample can predict just half the information

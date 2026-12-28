@@ -1,5 +1,7 @@
 # A discount at every finite exchange degree
 
+[Four arc-disjoint covers](FOUR_PATHS.md) follow from a bipartite deletion bound for fundamental exchanges.
+
 Take two complementary bases and draw improving exchanges uphill
 in price. Use **eleven covers** by increasing paths, allowing each
 arc at most **three times** in total. Write p for the minimum total
