@@ -12821,3 +12821,36 @@ assertion failed.
 Not checked: the section relating W to the window sweep and the two
 displayed information inequalities, which depend on WINDOW_SWEEP's
 coupling argument that I have not read.
+
+## WINDOW_SWEEP and the rest of CYCLE_SWEEP checked by hand
+
+Against main 36f9ed4. This closes the part of CYCLE_SWEEP I had left
+open. No defect found.
+
+* Mark probability. With the pair interval (a, b) and
+  z = min(t − a, b − t), a mark needs Sₓ ∈ (t − z, t) and
+  Sᵧ ∈ (t, t + z), probability z² inside the common support, and
+  ∫ z² dt = 2·((b − a)/2)³/3 = (b − a)³/12. Jensen gives q³.
+* Sweep bound (2). Peeling by decreasing distance means that when the
+  first endpoint of a marked pair is peeled at distance b, the prefix
+  A before the adjacent pair contains all other labels below t − b
+  and none above t + b. Parallel over the smaller set and unspanned
+  over the larger one give gain exactly one by diminishing returns,
+  whatever lies in between. Distinct marks use distinct swaps.
+* Information bound (3). f has unit bounded differences, so under
+  fresh uniforms it is sub-Gaussian with proxy n/4 and the transport
+  bound is √(2·(n/4)·D) = √(nD/2). E D_T = I(U; T) ≤ I(G; T) from the
+  chain U – G – T. G ∈ K(P_T) gives f_T(U) ≤ S(G), and the offset
+  sums cancel to leave A − C.
+* CYCLE_SWEEP inclusion. For a marked pair of radius b with C the
+  other labels below t − b: C + x spans y and the other labels below
+  t + b do not, so (x, y) is an edge of D. For a second marked pair
+  (x′, y′) of radius b′ ≤ b: an edge (x, y′) would put x in
+  cl((L − x) + y′), but that set lies below t + b without x, y; and
+  L − x′ ⊇ C + x spans y, so (x′, y) is not an edge. The marked pairs
+  therefore form an induced matching, W dominates the sweep sum, and
+  the two displayed inequalities follow from the same coupling since
+  min_H S(H) − S(B) ≥ W pointwise.
+
+Not checked: the "Consequence for the hard priors" subsection, which
+leans on HARD_SPLITS and CALIBRATED.
