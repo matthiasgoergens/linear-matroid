@@ -3369,3 +3369,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LinkPeel.trials
 #print axioms LinearMatroid.LinkPeel.bound
 #print axioms LinearMatroid.LinkPeel.girth
+#print axioms LinearMatroid.AnchorLinks.transfer
+#print axioms LinearMatroid.AnchorLinks.remove
+#print axioms LinearMatroid.AnchorLinks.reconstruct

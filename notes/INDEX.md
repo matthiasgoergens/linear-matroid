@@ -21,6 +21,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ANCHOR_CHAIN`](heaps/ANCHOR_CHAIN.md) — Combining arbitrary local basis solvers with one nested heap
 * [`ANCHOR_FILTER`](layouts/ANCHOR_FILTER.md) — One batched filter for all scales, and what can go wrong
 * [`ANCHOR_INFORMATION`](entropy/ANCHOR_INFORMATION.md) — Exact basis selection under hidden mixtures of product laws
+* [`ANCHOR_LINKS`](projections/ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ANCHOR_ROUNDS`](boundaries/ANCHOR_ROUNDS.md) — Replace the comparison height by a polylogarithm
 * [`AREA_GAIN`](ideals/AREA_GAIN.md) — Pricing comparisons by the area they save
 * [`ARRIVAL_SCORES`](projections/ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis

@@ -842,3 +842,4 @@ import LinearMatroid.ActiveScale
 import LinearMatroid.FractionalRelease
 import LinearMatroid.GroupColours
 import LinearMatroid.LinkPeel
+import LinearMatroid.AnchorLinks

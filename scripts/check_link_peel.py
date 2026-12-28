@@ -9,6 +9,35 @@ def subsets(s, limit):
         yield from map(frozenset, combinations(s, k))
 
 
+def check_anchors(B, order, rank, free, witnesses):
+    """Every pilot, including empty and full, with strict order fixed."""
+    pos = {x: i for i, x in enumerate(order)}
+    for r in subsets(B, len(B)):
+        c = free(r)
+        z = {i: next(iter(free(r | {i}) - c)) for i in B-r}
+        reports = c | set(z.values())
+        pairs = set()
+        for i, date in z.items():
+            earlier = frozenset(order[:pos[date]])
+            price = earlier | {date}
+            compressed = (earlier & c) | {date}
+            assert rank((B-r) | price) == rank((B-r-{i}) | price)
+            eligible = {j for j in z if pos[z[j]] >= pos[date]} - {i}
+            used = set()
+            for d in subsets(eligible, 3):
+                frozen = B-d-{i}
+                assert rank(frozen | compressed) == rank(frozen | price)
+                assert rank(frozen | compressed | {i}) == rank(frozen | price | {i})
+                if rank(frozen | compressed) < rank(frozen | compressed | {i}):
+                    assert d
+                    if not used.intersection(d):
+                        used.update(d)
+            pairs.update(frozenset((i, j)) for j in used)
+        for y, j in witnesses:
+            if len(j) >= 2 and j.isdisjoint(r) and y not in reports:
+                assert any(e <= j for e in pairs)
+
+
 def check(cols, p, q, order):
     B = frozenset(range(q))
     E = frozenset(order)
@@ -38,6 +67,7 @@ def check(cols, p, q, order):
 
     witnesses = [(y, j) for j in subsets(B, 4) for y in free(j)
                  if all(y not in free(j-{i}) for i in j)]
+    check_anchors(B, order, rank, free, witnesses)
     outside = [x for x in order if x not in B]
     for a in range(1, len(outside)+1):
         P = frozenset(outside[:a])
@@ -80,4 +110,4 @@ if __name__ == '__main__':
             cols = [[int(i == j) for i in range(q)] for j in range(q)]
             cols += [rng.choices(range(p), k=q) for _ in range(q)]
             check(cols, p, q, rng.sample(range(2*q), 2*q))
-    print("90 inputs over GF(2), GF(3) and GF(5), all outsider cuts and three budgets passed")
+    print("90 inputs over GF(2), GF(3) and GF(5), all pilots, outsider cuts and three budgets passed")

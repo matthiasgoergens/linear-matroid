@@ -1,5 +1,7 @@
 # Finding useful pairs from one cheap set
 
+[Row-specific cuts](ANCHOR_LINKS.md) remove the exceptional set using sampled winners and relative order information among their nominees.
+
 The [group colouring reduction](GROUP_COLOURS.md) can try a linear
 list of suggested pairs against **every** remaining pair. Here is
 a way to produce that list even if each winner has only one hidden
