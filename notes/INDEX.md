@@ -350,6 +350,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LOCAL_LOAD`](certificates/LOCAL_LOAD.md) — Exchange loads with local ranks and no minimum message length
 * [`LOCAL_PEEL`](trees/LOCAL_PEEL.md) — One chain for every interval
 * [`LOCAL_PIVOTS`](heaps/LOCAL_PIVOTS.md) — Sorting a small sample without sorting the rest
+* [`LOCAL_RECORD`](prediction/LOCAL_RECORD.md) — A hard prior at the scale of a single label
 * [`LOCAL_RELEASE`](projections/LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`LOCAL_REPAIR`](certificates/LOCAL_REPAIR.md) — Local repair after near-sorting
 * [`LOCAL_SIGNAL`](prediction/LOCAL_SIGNAL.md) — Localising a pivot comparison by contracting the outside winners

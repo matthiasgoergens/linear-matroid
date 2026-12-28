@@ -1,5 +1,8 @@
 # How much of a wrong prediction reaches the next minor?
 
+[A price per comparison](LOCAL_RECORD.md) gives a different hard prior
+with an exact charge even for a single removed label.
+
 [Safe reorderings](BATCH_WINDOWS.md) count which wrong guesses can cancel
 together, with two small graphic examples showing the limits.
 

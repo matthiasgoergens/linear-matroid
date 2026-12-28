@@ -3489,3 +3489,12 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchWindows.maximum
 #print axioms LinearMatroid.BatchWindows.spillBound
 #print axioms LinearMatroid.BatchWindows.frontOfBlockers
+#print axioms LinearMatroid.LocalRecord.slice
+#print axioms LinearMatroid.LocalRecord.uncross
+#print axioms LinearMatroid.LocalRecord.varChange
+#print axioms LinearMatroid.LocalRecord.charge
+#print axioms LinearMatroid.LocalRecord.smallSlice
+#print axioms LinearMatroid.LocalRecord.meanDrift
+#print axioms LinearMatroid.LocalRecord.expansion
+#print axioms LinearMatroid.LocalRecord.separated
+#print axioms LinearMatroid.LocalRecord.marginal
