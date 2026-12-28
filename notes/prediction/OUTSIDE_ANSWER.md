@@ -118,6 +118,56 @@ statement concerns symmetric exchanges between two random optima,
 not the comparisons needed to optimise. A comparison may be useful
 without being such an edge.
 
+## Choosing the list after comparisons
+
+The obstruction extends to adaptive search. Give a player two
+independent hidden orders and the ability to compare any pair
+**within either order**, choosing both the order and the pair afresh
+at every step. The player does not see either optimum. Allow the
+player to name x and a list D from the transcript T, with expected
+length k. Let β be the chance of a symmetric exchange in the
+specified orientation with one of those partners. If c is the
+expected total cost, then
+
+    β log₂(L/(bk)) ≤ bc + h₂(β),                               (6)
+
+where h₂ is binary entropy, L = log₂(1/b)/2 and k > 0.
+In particular, **naming even one such pair anywhere** with constant
+success probability costs Ω(R log₂ R) expected comparisons. The
+same holds for expected list length at most R^(1−ε) for fixed ε > 0.
+It also holds for length O(R) with the weaker cost Ω(R log₂ log₂ R).
+
+Here is why adaptivity between the two runs is legitimate. Let U,V
+be their orders. Reveal all of V to the analyst. Conditional on each
+V the second run can be simulated free, so (3) bounds I(G;T | V)
+by b times the expected number of questions to U. By independence,
+
+    I(G;T) ≤ I(G;T | V),    I(H;T | G) ≤ I(H;T | U).
+
+For the second inequality add U to T before using independence
+of H from U and the fact that G is determined by U. Interchanging
+the runs now gives I(G,H;T) ≤ bc. This does not charge twice for
+the two simulations.
+
+Compare the actual law with one in which T has its true distribution
+but both optima are freshly and independently resampled. In the
+second law success has probability γ ≤ bk/L by the public bound
+at every transcript. Data processing to the success bit gives
+
+    bc ≥ β log₂(1/γ) + (1−β) log₂(1/(1−γ)) − h₂(β).
+
+This proves (6), with zero probability events interpreted by limits.
+For either orientation multiply the bound on γ by two. For a fixed
+uncertain x, success conditional on x belonging to G but not H
+still translates to unconditional success with only a constant loss.
+
+The same argument lets the player propose a graph with O(n)
+expected edges. If it has at least δn symmetric exchange edges
+with constant probability for fixed δ > 0, then c = Ω(R log₂ R).
+Use the graph estimate above and Markov under the resampled law.
+This lower bound on preparation is far below n in general. It
+leaves open amortising the preparation over many successful pairs.
+
 ## A group of hidden labels
 
 Let C = G − S and let D be the matroid on S obtained by contracting
