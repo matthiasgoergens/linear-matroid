@@ -1,5 +1,10 @@
 # Probe a list only when it fails
 
+[One-sided short proofs after any transcript](MARK_LEVELS.md) suffice
+for noisy recovery with no overlap restriction. For the general conjecture
+it would suffice to expose constant-length proofs for a positive fraction
+of winners in expectation using expected linear comparisons.
+
 Give an arbitrary matroid on n labels some public lists of total
 length O(n). The lists need **no relationship to weight order**.
 For each target x and each list independently mark a position. There

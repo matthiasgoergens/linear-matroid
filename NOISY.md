@@ -1,5 +1,10 @@
 # Noisy partial answers suffice
 
+[One-sided short proofs after any transcript](MARK_LEVELS.md) suffice
+for noisy recovery with no overlap restriction. For the general conjecture
+it would suffice to expose constant-length proofs for a positive fraction
+of winners in expectation using expected linear comparisons.
+
 [The exact row mistake test](ROW_DEFECT.md) allows arbitrary sets
 in place of cocircuits when few minima can be wrong together.
 

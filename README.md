@@ -5,6 +5,11 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[One-sided short proofs after any transcript](MARK_LEVELS.md) suffice
+for noisy recovery with no overlap restriction. For the general conjecture
+it would suffice to expose constant-length proofs for a positive fraction
+of winners in expectation using expected linear comparisons.
+
 [Conditional decisions without sorting](VIRTUAL_PACKETS.md) use
 predecessor packets and an exact minimum-rank helper test.
 [Repeated keys](PACKET_RATE.md) allow arbitrary multiplicity with

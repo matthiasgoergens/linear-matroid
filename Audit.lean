@@ -3070,3 +3070,8 @@ open LinearMatroid
 #print axioms LinearMatroid.CellGate.Rules.trials
 #print axioms LinearMatroid.CellGate.shortfall
 #print axioms LinearMatroid.CellGate.omissions
+#print axioms LinearMatroid.MarkLevels.descend
+#print axioms LinearMatroid.MarkLevels.promote
+#print axioms LinearMatroid.MarkLevels.fresh
+#print axioms LinearMatroid.MarkLevels.compatible
+#print axioms LinearMatroid.MarkLevels.rescue

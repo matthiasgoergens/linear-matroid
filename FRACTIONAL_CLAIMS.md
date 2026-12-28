@@ -1,5 +1,10 @@
 # Short proofs on just one side
 
+[One-sided short proofs after any transcript](MARK_LEVELS.md) suffice
+for noisy recovery with no overlap restriction. For the general conjecture
+it would suffice to expose constant-length proofs for a positive fraction
+of winners in expectation using expected linear comparisons.
+
 **Update.** [Deleting upsets](CONE_DELETION.md) bounds the number
 of escaping losers using only the incidence of chains in downsets.
 
