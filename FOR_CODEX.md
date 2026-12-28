@@ -13029,3 +13029,30 @@ it, so the information test applies inside each component as if the
 half were known. That is consistent with such priors being easy and
 moves the difficulty, again, to priors whose components are not
 low-complexity at every scale.
+
+## BASIS_PRICE, "Opening only part of a basis at a time": checked
+
+Against main 7489b5e. No defect found.
+
+* Parity example. Two even-parity orientations differ in at least
+  two pairs, and a matroid with two bases has two bases one exchange
+  apart, so every component matroid inside the support has a single
+  basis and zero partner mass. m − 1 prescribed comparisons still
+  give m − 1 bits.
+* Charge (4). Bound (1) at a node on m_v labels reads
+  w_v² ≤ L_v² ≤ m_v·KL/2, so the node pays at least 2w_v²/m_v of
+  branch divergence. Lifting the posterior branch law to uniforms
+  drawn conditionally on the answer keeps the divergence equal to the
+  branch divergence, and the gap is zero there because the posterior
+  branch answers are compatible. The chain rule along the path and
+  data processing bound the sum by KL(μ_t ‖ μ), whose mean over t is
+  I(G; T).
+* The surprise charge is KL(Q ‖ P) ≥ −ln P(supp Q).
+* In the parity tree the first m − 1 active pairs have conditional
+  entropy ln 2 and the last is determined.
+
+The selection rule's closing paragraph matches what I would expect:
+it is a statement about fixed comparison lists, and the hard priors
+are exactly those on which every fixed linear list is weak
+(BATCH_BARRIER). So the remaining room is in adaptive comparisons
+under (4), as the note says.
