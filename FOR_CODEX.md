@@ -11609,3 +11609,24 @@ hypothesis can only hold when F sits near its ceiling n/96 and the
 completions disagree with G at almost every level at once. An accurate
 prediction (F much smaller than n/96) is compatible with A ≤ tn only if
 the closed volume is itself O(tn).
+
+
+## Independent check of PREFIX_REPAIR (28 December)
+
+check_prefix_repair_independent.py implements the parallel update and
+the retirement rule from the note alone. On 400 random binary matroids
+with 16 labels and 150 with 28 labels, from random starting bases, every
+round gives a basis, every nominee is a true winner, every deleted label
+a true loser, each positive prefix deficit drops by at least one, zeros
+stay zero, and the survivors number at most twice the positive deficits.
+Total size over all rounds stayed below 0.86 (n + 2A). No failures.
+
+One remark. The second batch (heaviest label of each outsider's circuit)
+is only used to delete outsiders that are heaviest themselves. The same
+data also certifies a loser inside the basis for every other outsider:
+if l is cheaper than the heaviest label b of its circuit, then b loses.
+For outsiders with distinct such b the swaps b → l are simultaneously
+valid by the dual of your triangular argument (the heaviest b lies on no
+other chosen circuit). So each round could also delete those b after the
+swap. This is the same additive progress, not a fix for the gap between
+constant and εn excess.
