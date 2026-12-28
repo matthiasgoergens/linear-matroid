@@ -206,3 +206,8 @@ comparison identities, the forced deletion for an erroneous
 insertion, the stopping sum and the factorial estimate. The entropy
 argument, price reduction and algorithmic composition are written
 proofs.
+
+[Choosing one directed matching](PLANTED_LEVEL.md) refutes the
+unrestricted version even for constant error. The menus in that
+construction lack the universal coverage and pairwise conflicts
+available for bases.

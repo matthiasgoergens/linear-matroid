@@ -3662,3 +3662,7 @@ open LinearMatroid
 #print axioms LinearMatroid.RareInsertion.charge
 #print axioms LinearMatroid.RareInsertion.probe
 #print axioms LinearMatroid.RareInsertion.saving
+#print axioms LinearMatroid.PlantedLevel.read_write
+#print axioms LinearMatroid.PlantedLevel.write_read
+#print axioms LinearMatroid.PlantedLevel.ball
+#print axioms LinearMatroid.PlantedLevel.fixMatching

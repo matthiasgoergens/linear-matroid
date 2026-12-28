@@ -503,6 +503,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOT_PLAN`](exchanges/PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
 * [`PIVOT_TAGS`](pivots/PIVOT_TAGS.md) — Random pivots can split components independently
 * [`PIVOT_WINDOWS`](exchanges/PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
+* [`PLANTED_LEVEL`](lower-bounds/PLANTED_LEVEL.md) — Choosing one almost true matching takes a tower of tests
 * [`PLANTED_SPLIT`](lower-bounds/PLANTED_SPLIT.md) — Choosing even one listed reference and split can require sorting cost
 * [`POOL_PIVOT`](graphic/POOL_PIVOT.md) — Discovering supports along arbitrarily long predecessor chains
 * [`PORTAL_FLOOD`](general/PORTAL_FLOOD.md) — Recover the trigger order from two counts per block

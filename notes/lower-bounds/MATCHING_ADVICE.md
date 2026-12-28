@@ -121,3 +121,7 @@ Even guessing directions is too much. The next useful condition has
 to exploit more structure, for example the sorted lists of possible
 partners, or how the **same known rank function** restricts which
 matching can matter on a particular order.
+
+[Planting a level](PLANTED_LEVEL.md) lets the algorithm choose just
+one directed matching from the menu and still forces Ω(n log* n)
+comparisons at fixed error.
