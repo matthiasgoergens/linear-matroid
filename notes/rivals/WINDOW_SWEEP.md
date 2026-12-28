@@ -1,5 +1,8 @@
 # What all the comparisons together rule out
 
+[Charging cycles across cutoffs](CYCLE_SWEEP.md) strengthens the bound
+even when every compared pair has zero partner probability.
+
 The [single-window bound](PIVOTAL_WINDOW.md) charged a matching of
 frequent synthetic partners with bounded shifts. We can charge
 **every known pair at once**, with arbitrary shifts, including when

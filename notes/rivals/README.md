@@ -6,6 +6,7 @@
 * [`CALIBRATED`](CALIBRATED.md) — A random reference basis with exactly the right marginals
 * [`CLONE_BATCH`](CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
 * [`CONTEXT_TRANSFER`](CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
+* [`CYCLE_SWEEP`](CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`FACE_BUDGET`](FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FORWARD_DEGREE`](FORWARD_DEGREE.md) — What remains after removing verified exchanges
 * [`GROUP_LEAKAGE`](GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts

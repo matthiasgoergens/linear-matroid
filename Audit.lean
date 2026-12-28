@@ -3330,3 +3330,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FibreReplay.twisted
 #print axioms LinearMatroid.FibreReplay.volume
 #print axioms LinearMatroid.FibreReplay.contraction
+#print axioms LinearMatroid.CycleSweep.spanned
+#print axioms LinearMatroid.CycleSweep.witness
+#print axioms LinearMatroid.CycleSweep.bill
+#print axioms LinearMatroid.CycleSweep.deficit

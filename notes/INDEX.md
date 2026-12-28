@@ -149,6 +149,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUT_LOAD`](cuts/CUT_LOAD.md) — Pay for winners across a cut
 * [`CUT_PRICES`](boundaries/CUT_PRICES.md) — Random prices improve the fractional range bound
 * [`CUT_REPLAY`](general/CUT_REPLAY.md) — A distribution of competing blocks that tests every completion
+* [`CYCLE_SWEEP`](rivals/CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`CYCLIC_SPLIT`](structure/CYCLIC_SPLIT.md) — Repairing a relaxed basis at its first failure
 * [`DAG`](heaps/DAG.md) — Offline selection under DAG quotas
 * [`DATE_FRONTIER`](prices/DATE_FRONTIER.md) — Encode dates by inserting into a live list
