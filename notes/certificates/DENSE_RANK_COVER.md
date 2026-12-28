@@ -1,5 +1,7 @@
 # Finding a hidden contraction by its private neighbours
 
+[Random releases](../projections/FRACTIONAL_RELEASE.md#the-cost-of-a-hidden-dense-core) trade the private-degree assumptions for an exact sample solve, charging only the projected rank of marked columns.
+
 In the [rank version of pivot descent](../batches/SUBMODULAR_PIVOT.md)
 we have to name the initial contraction before the search. Here we
 can charge the rank **after dropping exactly the rows in the hidden

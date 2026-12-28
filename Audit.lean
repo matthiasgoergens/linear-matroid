@@ -3360,3 +3360,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ActiveScale.peel
 #print axioms LinearMatroid.ActiveScale.truncate
 #print axioms LinearMatroid.ActiveScale.band
+#print axioms LinearMatroid.FractionalRelease.amplify
+#print axioms LinearMatroid.FractionalRelease.pair

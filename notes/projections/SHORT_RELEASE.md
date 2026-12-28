@@ -1,5 +1,7 @@
 # One short explanation per winner can pay for a recursive sample
 
+[Fractional explanations](FRACTIONAL_RELEASE.md) suffice in the same theorem and can reduce the total price from quadratic to linear.
+
 How much of a sampled projection must we solve to certify enough
 winners to pay for it? We can afford the entire sample at a small
 **constant** rate under the following hypothesis.
