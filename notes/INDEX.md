@@ -37,6 +37,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ATOM_WINDOWS`](adaptive-tests/ATOM_WINDOWS.md) — How much of the order must a sample see?
 * [`AUXILIARY_PAIRS`](prediction/AUXILIARY_PAIRS.md) — How much can auxiliary problems cancel?
 * [`AXIS_COVER`](adaptive-tests/AXIS_COVER.md) — Finding a small suspension can require adaptive tests
+* [`BACKWARD_PROBE`](batches/BACKWARD_PROBE.md) — A later obstruction predicts an earlier probe
 * [`BALL_PREDICTION`](channels/BALL_PREDICTION.md) — Use balls of nearby mask bits to predict winners
 * [`BANDWIDTH`](batches/BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
 * [`BAND_SWEEP`](lower-bounds/BAND_SWEEP.md) — Two tests per step remove the iterated logarithm

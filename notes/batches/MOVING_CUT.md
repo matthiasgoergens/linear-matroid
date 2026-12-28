@@ -1,5 +1,7 @@
 # One visible obstruction per round
 
+[Looking back one probe](BACKWARD_PROBE.md) removes the transitive change charge when pairs that rarely separate have bounded degree.
+
 The [paired search](PAIRED_PROBE.md) can reuse comparisons chosen by
 the search itself **without paying for the identities of those
 comparisons**. The price below counts how often a key acquires new

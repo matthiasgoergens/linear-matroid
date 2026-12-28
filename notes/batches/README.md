@@ -7,6 +7,7 @@
 * [`ADAPTIVE_CUT`](ADAPTIVE_CUT.md) — A hidden cut through the actual dependencies
 * [`ADAPTIVE_PRODUCT`](ADAPTIVE_PRODUCT.md) — Adaptive submodular requests on independent nonidentical keys
 * [`ADAPTIVE_SHUFFLE`](ADAPTIVE_SHUFFLE.md) — A lazy comparison tree for adaptive matroid requests
+* [`BACKWARD_PROBE`](BACKWARD_PROBE.md) — A later obstruction predicts an earlier probe
 * [`BANDWIDTH`](BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
 * [`BATCH_BASES`](BATCH_BASES.md) — Many matroids on one set of keys
 * [`BATCH_CORRECTION`](BATCH_CORRECTION.md) — Correct many predicted bases on the same keys

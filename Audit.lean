@@ -3696,3 +3696,10 @@ open LinearMatroid
 #print axioms LinearMatroid.MovingCut.budget
 #print axioms LinearMatroid.MovingCut.proxy
 #print axioms LinearMatroid.MovingCut.survive
+#print axioms LinearMatroid.BackwardProbe.suffix
+#print axioms LinearMatroid.BackwardProbe.backward
+#print axioms LinearMatroid.BackwardProbe.split
+#print axioms LinearMatroid.BackwardProbe.disjoint
+#print axioms LinearMatroid.BackwardProbe.budget
+#print axioms LinearMatroid.BackwardProbe.stale
+#print axioms LinearMatroid.BackwardProbe.once
