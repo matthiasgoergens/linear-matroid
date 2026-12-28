@@ -17,6 +17,8 @@ old [one-scale bound](UNIVERSAL_PAIRS.md) gives a factor proportional
 to m/(d−m+1) in place of the parenthesis. Use the better result
 for small m. The known binary example forces Ω(√log d) at m=d.
 Whether that suffices for perfect matchings is still open here.
+[The scale barrier](SCALE_BARRIER.md) shows why optimising the
+Gaussian mask variances alone cannot close this gap.
 
 No representation is needed. The paired labels need not be feasible
 exchanges. Nor is this a matching of inversions for two prescribed

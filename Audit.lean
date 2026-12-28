@@ -3762,3 +3762,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FullPairs.variance
 #print axioms LinearMatroid.FullPairs.levelCost
 #print axioms LinearMatroid.FullPairs.finish
+#print axioms LinearMatroid.ScaleBarrier.step
+#print axioms LinearMatroid.ScaleBarrier.bounds
+#print axioms LinearMatroid.ScaleBarrier.bill
+#print axioms LinearMatroid.ScaleBarrier.barrier

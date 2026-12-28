@@ -34,6 +34,7 @@
 * [`RIVAL_BLOCKS`](RIVAL_BLOCKS.md) — Find the last rival outside the public graph
 * [`RIVAL_RECURSION`](RIVAL_RECURSION.md) — Pay for rival discovery again on a smaller set of priorities
 * [`RIVAL_SHIFTS`](RIVAL_SHIFTS.md) — How many rival patterns fit in fixed trees?
+* [`SCALE_BARRIER`](SCALE_BARRIER.md) — Why one set of Gaussian mask prices pays for every scale
 * [`SHORT_WITNESS`](SHORT_WITNESS.md) — Count all labels in short circuits, including after projection
 * [`SLACK_GRAPH`](SLACK_GRAPH.md) — Pairing labels before seeing any weights
 * [`TRIPLE_PATHS`](TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths

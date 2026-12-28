@@ -679,6 +679,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SAMPLE_CUT`](sampling/SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut
 * [`SAMPLE_POTENTIAL`](repair/SAMPLE_POTENTIAL.md) — What a sample and its survivors conserve
 * [`SCALED_PILOT`](adaptive-tests/SCALED_PILOT.md) — Learn on a smaller network and test against the original weights
+* [`SCALE_BARRIER`](rivals/SCALE_BARRIER.md) — Why one set of Gaussian mask prices pays for every scale
 * [`SCALE_REPAIR`](repair/SCALE_REPAIR.md) — Repair at progressively finer accuracy
 * [`SCAN_CREDIT`](exchanges/SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
 * [`SCOPE_PRICES`](general/SCOPE_PRICES.md) — Local price searches on overlapping sets
