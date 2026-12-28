@@ -320,6 +320,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LEVEL_REPLAY`](lower-bounds/LEVEL_REPLAY.md) — Learning a random level can cost the whole tower
 * [`LIGHT_QUERIES`](projections/LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
 * [`LINE_STAIRCASE`](structure/LINE_STAIRCASE.md) — Binary matroids at the smallest possible staircase error scale
+* [`LINK_PEEL`](projections/LINK_PEEL.md) — Finding useful pairs from one cheap set
 * [`LOAD_REPLAY`](general/LOAD_REPLAY.md) — Carry degrees through changing exchange graphs
 * [`LOAD_VARIATION`](cuts/LOAD_VARIATION.md) — Cut load is half the variation of prefix connectivity
 * [`LOCAL`](lower-bounds/LOCAL.md) — A superlinear lower bound for algorithms combining local optima

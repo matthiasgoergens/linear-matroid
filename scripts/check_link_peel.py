@@ -1,0 +1,83 @@
+"""Exercise the link peeling theorem over prime fields on small ranks."""
+from functools import lru_cache
+from itertools import combinations
+from random import Random
+
+
+def subsets(s, limit):
+    for k in range(limit+1):
+        yield from map(frozenset, combinations(s, k))
+
+
+def check(cols, p, q, order):
+    B = frozenset(range(q))
+    E = frozenset(order)
+
+    @lru_cache(None)
+    def rank(X):
+        pivots = {}
+        for x in sorted(X):
+            row = cols[x]
+            for i in range(q):
+                if row[i]:
+                    if i not in pivots:
+                        pivots[i] = [a * pow(row[i], -1, p) % p for a in row]
+                        break
+                    row = [(a-row[i]*b) % p for a, b in zip(row, pivots[i])]
+        return len(pivots)
+
+    girth = next(len(a) for a in subsets(E, q+1) if rank(a) < len(a))
+
+    @lru_cache(None)
+    def free(t):
+        s = B-t
+        for y in order:
+            if rank(s | {y}) > len(s):
+                s = s | {y}
+        return s-(B-t)
+
+    witnesses = [(y, j) for j in subsets(B, 4) for y in free(j)
+                 if all(y not in free(j-{i}) for i in j)]
+    outside = [x for x in order if x not in B]
+    for a in range(1, len(outside)+1):
+        P = frozenset(outside[:a])
+        late = set(order[order.index(outside[a-1])+1:])
+
+        def f(t):
+            return rank((B-t) | P) - len(B-t)
+
+        for budget in (0, 1, 3):
+            pairs = set()
+            core = B
+            while True:
+                for i in sorted(core):
+                    links = [d for d in subsets(core-{i}, 3) if f(d | {i}) == f(d)]
+                    cover = next((z for z in subsets(core-{i}, budget)
+                                  if all(z & d for d in links)), None)
+                    if cover is not None:
+                        pairs.update(frozenset((i, j)) for j in cover)
+                        core = core-{i}
+                        break
+                else:
+                    break
+            assert len(pairs) <= budget*q
+            missed = set()
+            for y, j in witnesses:
+                if y in late and not any(e <= j for e in pairs):
+                    assert j <= core
+                    missed.add(y)
+            assert missed <= free(core)
+            assert len(missed) <= len(core)-f(core)
+            if f(core) < a:
+                assert len(missed) <= q-girth+1
+
+
+if __name__ == '__main__':
+    rng = Random(821)
+    for p in (2, 3, 5):
+        for _ in range(30):
+            q = rng.choice([4, 5, 6])
+            cols = [[int(i == j) for i in range(q)] for j in range(q)]
+            cols += [rng.choices(range(p), k=q) for _ in range(q)]
+            check(cols, p, q, rng.sample(range(2*q), 2*q))
+    print("90 inputs over GF(2), GF(3) and GF(5), all outsider cuts and three budgets passed")

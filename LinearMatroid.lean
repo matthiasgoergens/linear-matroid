@@ -841,3 +841,4 @@ import LinearMatroid.DenseRankCover
 import LinearMatroid.ActiveScale
 import LinearMatroid.FractionalRelease
 import LinearMatroid.GroupColours
+import LinearMatroid.LinkPeel

@@ -1,5 +1,7 @@
 # One proposed group and any two more rows
 
+[Peeling row links](LINK_PEEL.md) constructs a linear list from one cheap set, with a computable rank bound on the missed late winners.
+
 Suppose we can suggest O(n) pairs of reference rows, perhaps after
 some comparisons. A four-row witness is covered if **any one** of
 its six pairs was suggested. There is no bound on how many pairs

@@ -12,6 +12,7 @@
 * [`GROUP_COLOURS`](GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
+* [`LINK_PEEL`](LINK_PEEL.md) — Finding useful pairs from one cheap set
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations

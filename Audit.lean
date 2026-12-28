@@ -3364,3 +3364,8 @@ open LinearMatroid
 #print axioms LinearMatroid.FractionalRelease.pair
 #print axioms LinearMatroid.GroupColours.cover
 #print axioms LinearMatroid.GroupColours.square
+#print axioms LinearMatroid.LinkPeel.essential
+#print axioms LinearMatroid.LinkPeel.cover
+#print axioms LinearMatroid.LinkPeel.trials
+#print axioms LinearMatroid.LinkPeel.bound
+#print axioms LinearMatroid.LinkPeel.girth
