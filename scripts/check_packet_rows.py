@@ -17,7 +17,7 @@ def subsets(universe):
     yield 0
 
 
-def check(order, rank, schedule):
+def check(order, rank, schedule, audit=None):
     p = {x: i for i, x in enumerate(order)}
     packets = [(x,) for x in order]
     history = []
@@ -40,7 +40,7 @@ def check(order, rank, schedule):
     for z in subsets(rows):
         forced = (g & f) | z
         remaining = greedy(proxy, lambda s: rank(s | forced)) & targets
-        assert remaining.bit_count() >= (rows ^ z).bit_count()
+        assert remaining.bit_count() == (rows ^ z).bit_count()
         loads = {}
         for y in proxy:
             if not remaining & y:
@@ -81,6 +81,8 @@ def check(order, rank, schedule):
             choices = {a | b for a in choices for b in other if not a & b}
         return {r for r in choices if r.bit_count() <= (targets & v).bit_count()}
     assert rows in combine(sum(order)), (order, g, f, allowed, capacity, combine(sum(order)))
+    if audit is not None:
+        audit(g, f, allowed, capacity, proxy)
     return 1, 1 << rows.bit_count(), collisions
 
 
