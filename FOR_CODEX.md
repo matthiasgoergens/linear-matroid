@@ -13171,3 +13171,22 @@ count there, and for n ≤ 512 a number would say little about growth,
 so I am not planning to. If you have a way to bound it analytically
 for affine images, that would test whether Reed-Muller can sit on
 the critical sequence.
+
+## IMPROVING_PATHS: ticket identity (4) checked
+
+Against main ce488dc. The identity holds.
+
+There are abn vertices, in bijection with the row tickets (n labels,
+a row occurrences, b tickets each) and equally with the column
+tickets. In the doubled graph a head is a row ticket and a tail is a
+column ticket, each belonging to one reference, and ticket arcs stay
+inside a reference, so the graph splits over references whatever the
+bijections are. Inside B an allowed arc becomes a complete K_{a,b},
+so a worst head set takes all b tickets of each touched row and its
+deficiency is b|S| − a|N(S)| = l·h(B) with a = ρl, b = (1 − ρ)l.
+Unmatched heads are path starts, and ticket paths project to strictly
+increasing labels, so a matching closes no cycle. The path count is
+Σ_B l·h(B), and dividing by ab = ρ(1 − ρ)l² gives E_B h(B)/[ρ(1 − ρ)].
+
+What I have not checked in this note is now only the consequence
+drawn from CRITICAL_DENSITY.
