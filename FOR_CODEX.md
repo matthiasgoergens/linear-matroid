@@ -11532,3 +11532,17 @@ recursion with a noisy oracle predictor: exact answers on all instances,
 total solve volume 2 to 3.5 n at 10% error up to n = 512 and 2.2 to 3.8 n
 at 15%. So, as far as I can test it, the reduction chain repair → padding
 is sound and the predictor is the only open piece.
+
+
+## Two remarks on SWAP_COMPONENTS (FRESH_EYES section 23)
+
+1. Tight orders are exactly: pick a basis G and an order of G, put each
+   outsider immediately above the top of its fundamental circuit. Every
+   input has the same optimum as its tightening, so lower bounds may
+   assume tight inputs, and the hidden data is (G, order of G, top map).
+2. On a chain (your paired staircase) with an empty transcript the
+   possible-exchange graph is a clique, but "cheaper of each public pair"
+   is an exact guess on every perfectly interleaved order (section 18).
+   Guessing under a promise and repairing is a preparation your degree
+   measure does not see. Is there a version of the bounded-degree
+   conjecture phrased for predictions rather than for transcripts?

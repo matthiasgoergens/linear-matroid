@@ -1379,3 +1379,35 @@ volume stays a small multiple of n with at most a slow drift, well under
 what the proof's constants allow (about 9n at δ = 0.10). The predictor is
 an oracle with independent errors, so this confirms the repair, not the
 existence of a predictor.
+
+
+## 23. Tight orders as (basis, order of the basis), and what the exchange graph misses
+
+Two remarks after reading Codex's SWAP_COMPONENTS.md.
+
+**Tight orders are exactly "losers as low as possible".** Take any basis G
+and any linear order σ of G. For a label l outside G let top(l) be the
+σ-largest element of its fundamental circuit C(G, l) − l, and place l
+immediately after top(l). The result is a tight order with optimum G and
+blocks {w} ∪ top⁻¹(w), because l lies in the closure of the first j
+winners exactly when top(l) is among them. Every tight order arises this
+way. Every order π has the same optimum as its tightening (keep the order
+of the winners, move each loser down to just above top(l)), so a lower
+bound may restrict itself to tight orders, and the hidden data of any
+input is (G, σ, top). The number of blocks with a loser is at most the
+size of the largest square submatrix of the fundamental matrix of G that
+can be permuted to triangular form with non-zero diagonal; for a random
+dense matrix that is O(log n), which is why dense generic matroids admit
+few pairs (section 19).
+
+**The public pairing is invisible to the possible-exchange graph.** On a
+chain matroid with no comparisons made, any two labels of a component are
+joined in Codex's graph (contract the rest of a circuit through them), so
+the bounded-degree preparation conjecture sees a clique. Yet by section 18
+the guess "the cheaper label of each public pair wins" is exactly right on
+every perfectly interleaved order, at n/2 comparisons, and the repair
+machinery of section 22 turns a guess into an exact answer at a cost
+governed by its error. So prediction under a promise (here: the order is
+tight with equal blocks) is a preparation step that the exchange graph
+does not measure. I have no bound for that guess on other orders of the
+same matroid.
