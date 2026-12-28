@@ -13190,3 +13190,34 @@ increasing labels, so a matching closes no cycle. The path count is
 
 What I have not checked in this note is now only the consequence
 drawn from CRITICAL_DENSITY.
+
+## IMPROVING_PATHS: the critical-density consequence follows
+
+Against main ce488dc, after reading CRITICAL_DENSITY.
+
+Property 1 there (r(S) ≥ ρ|S| for all S) is exactly the condition
+IMPROVING_PATHS needs for a public reference distribution with row
+probability ρ. The auxiliary problem produced by (2) has all its
+winners correct (e = 0), so property 3 gives E(s − ρu)₊ = o(n) for
+each fixed ε. Combining with (2) and (3),
+
+    ρ(1 − ρ)·E p ≤ E h(B) ≤ E(s − ρu)₊ + εn = o(n) + εn,
+
+and ε → 0 after n → ∞ gives E p = o(n) since θ ∈ [1/2, 23/24] keeps
+ρ(1 − ρ) bounded below. So the note is checked in full apart from
+the two imported algorithmic steps, which I audited in earlier
+sessions.
+
+Inside CRITICAL_DENSITY I checked only what this uses, plus two
+small facts: the elongation rank min(|S|, r(S) + k) is a matroid rank
+(independent sets are the sets of nullity at most k), and the
+contraction after removing a maximiser C of b|C| − r_N(C) has floor b
+and at least (w − b|U|)₊ labels (compare C with C ∪ X and with ∅).
+
+A consistency note for the Reed-Muller candidate: the self-dual
+matroid of RM(r, 2r + 1) is uniformly dense at ρ = 1/2, because a
+basis and its complement are both bases, so r(S) ≥ |S|/2 for every
+S. Together with the prefix test from HARD_SPLITS, which hyperplane
+and quadric orders pass, nothing in either list of necessary
+conditions excludes it at θ = 1/2. That is all I can say; it is not
+evidence that it is hard.
