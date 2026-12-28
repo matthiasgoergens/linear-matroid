@@ -753,6 +753,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`VIRTUAL_RANGE`](packets/VIRTUAL_RANGE.md) — Exact conditional decisions with a large boundary
 * [`VIRTUAL_SORTING`](packets/VIRTUAL_SORTING.md) — A sharp range obstruction for conditional membership
 * [`VIRTUAL_SPLIT`](packets/VIRTUAL_SPLIT.md) — Pretend the separator is sorted
+* [`VOLUME_FORECAST`](pivots/VOLUME_FORECAST.md) — Reuse a mask and pay for the volume of good samples
 * [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
 * [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?
 * [`WINDOW_SAMPLE`](exchanges/WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too

@@ -207,3 +207,6 @@ pieces where the forecast becomes expensive.
 
 [Pruned forecasts](PRUNED_FORECAST.md) allow different leaves to stop
 at different levels, charging for the depth assignment.
+
+[Reusing a mask across a phase](VOLUME_FORECAST.md) replaces the
+mean distance by a smaller cost controlled by the number of bases.

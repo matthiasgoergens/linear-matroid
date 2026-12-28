@@ -20,3 +20,4 @@
 * [`REFERENCE_BALL`](REFERENCE_BALL.md) — A whole neighbourhood of poor reference bases
 * [`REVERSE_FORECAST`](REVERSE_FORECAST.md) — Predict a whole bucket address by hiding one label
 * [`SLICE_MASKS`](SLICE_MASKS.md) — Independent tests inside an approximate split
+* [`VOLUME_FORECAST`](VOLUME_FORECAST.md) — Reuse a mask and pay for the volume of good samples

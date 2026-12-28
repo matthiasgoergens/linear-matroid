@@ -3203,3 +3203,6 @@ open LinearMatroid
 #print axioms LinearMatroid.FilterPadding.augment
 #print axioms LinearMatroid.FilterPadding.chance
 #print axioms LinearMatroid.FilterPadding.moment
+#print axioms LinearMatroid.VolumeForecast.volume
+#print axioms LinearMatroid.VolumeForecast.majority
+#print axioms LinearMatroid.VolumeForecast.weighted
