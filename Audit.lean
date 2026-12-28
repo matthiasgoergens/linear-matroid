@@ -3527,3 +3527,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketLocal.rowMono
 #print axioms LinearMatroid.PacketLocal.crossing
 #print axioms LinearMatroid.PacketLocal.nested
+#print axioms LinearMatroid.PacketRows.ordered
+#print axioms LinearMatroid.PacketRows.span
