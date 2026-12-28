@@ -1,5 +1,8 @@
 # Only the disagreements need a simple exchange graph
 
+[Overlapping groups](OVERLAP_SCOPES.md) allow a tester to return
+several trees per draw and count each disagreement once.
+
 The [sparse chain theorem](SPARSE_SCOPES.md) asks for a cover of
 every exchange at a basis. We can let **both orders** choose which
 part of a graph has to be simple. The algorithm never receives the

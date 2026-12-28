@@ -1,5 +1,8 @@
 # Pay for rival discovery again on a smaller set of priorities
 
+[Overlapping groups](../general/OVERLAP_SCOPES.md) allow a tester to return
+several trees per draw and count each disagreement once.
+
 [Sparse price chains](../general/SPARSE_SCOPES.md) supply the repeated-key
 tester for fractional covers by bounded induced matching graphs.
 

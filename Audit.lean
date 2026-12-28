@@ -3298,3 +3298,6 @@ open LinearMatroid
 #print axioms LinearMatroid.SparseScopes.batch
 #print axioms LinearMatroid.HiddenScopes.thin
 #print axioms LinearMatroid.HiddenScopes.decode
+#print axioms LinearMatroid.OverlapScopes.best
+#print axioms LinearMatroid.OverlapScopes.pay
+#print axioms LinearMatroid.OverlapScopes.sparse

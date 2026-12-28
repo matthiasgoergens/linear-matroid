@@ -16,6 +16,7 @@
 * [`KEY_SEAL`](KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate
 * [`LATE_FLOOD`](LATE_FLOOD.md) — When an early failure needs later answers
 * [`LOAD_REPLAY`](LOAD_REPLAY.md) — Carry degrees through changing exchange graphs
+* [`OVERLAP_SCOPES`](OVERLAP_SCOPES.md) — Overlapping groups and much wider hidden rectangles
 * [`PACKED_FUTURE`](PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition
 * [`PORTAL_FLOOD`](PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
 * [`POSTERIOR_FLOOD`](POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter

@@ -10,7 +10,7 @@ from itertools import combinations
 from random import Random
 
 
-def trial(rng, stats):
+def trial(rng, stats, overlap=False):
     n = rng.randrange(16, 65)
     labels = range(n)
     b = rng.choice([2, 3, 4])
@@ -21,7 +21,10 @@ def trial(rng, stats):
         width = rng.randrange(3, n)
         blocks = [sorted(order[i:i+width]) for i in range(0, len(order), width)]
         trees.append({x: block for block in blocks for x in block})
-    samples = [rng.choices(trees, k=2) for _ in range(3)]
+    draws = ([rng.sample(trees, rng.randint(1, 5)) for _ in range(12)]
+             if overlap else [[tree] for tree in trees])
+    samples = [[tree for draw in rng.choices(draws, k=2) for tree in draw]
+               for _ in range(3)]
     pred = [{x} for x in labels]
     for batch in samples:
         for tree in batch:
@@ -43,16 +46,17 @@ def trial(rng, stats):
 
         reps = [min(offer(tree, x) for tree in batch) for x in labels]
         charges = []
-        for tree in trees:
+        for draw in draws:
             paid = set()
-            for x, block in tree.items():
-                window = [y for y in block[::sign] if sign*y >= sign*x][:length]
-                if offer(tree, x) < reps[x]:
-                    paid.add(x)
-                    stats['offer'] += 1
-                elif len(window) == length and retained.isdisjoint(window):
-                    paid.add(x)
-                    stats['gap'] += 1
+            for tree in draw:
+                for x, block in tree.items():
+                    window = [y for y in block[::sign] if sign*y >= sign*x][:length]
+                    if offer(tree, x) < reps[x]:
+                        paid.add(x)
+                        stats['offer'] += 1
+                    elif len(window) == length and retained.isdisjoint(window):
+                        paid.add(x)
+                        stats['gap'] += 1
             charges.append(paid)
         return [sign*r for r in reps], charges
 
@@ -64,19 +68,23 @@ def trial(rng, stats):
     proxy = [(key[x], len(pred[x]), rng.random(), x) for x in labels]
     assert all(proxy[y] <= proxy[x] for x in labels for y in pred[x])
     close, mass, paid = Counter(), Counter(), Counter()
-    for tree, a, c in zip(trees, left, right):
-        live = tree.keys() - a - c
-        for x, y in combinations(sorted(tree), 2):
-            mass[x, y] += 1
-            if tree[x] is tree[y]:
-                block = tree[x]
-                if block.index(y) - block.index(x) + 1 < 2*length:
-                    close[x, y] += 1
-                elif x in live and y in live:
-                    assert up[x] < down[y]
-                    stats['long'] += 1
-            elif x in live and y in live and up[x] >= down[y]:
-                a.add(x)
+    for draw, a, c in zip(draws, left, right):
+        seen, near = set(), set()
+        for tree in draw:
+            live = tree.keys() - a - c
+            for x, y in combinations(sorted(tree), 2):
+                seen.add((x, y))
+                if tree[x] is tree[y]:
+                    block = tree[x]
+                    if block.index(y) - block.index(x) + 1 < 2*length:
+                        near.add((x, y))
+                    elif x in live and y in live:
+                        assert up[x] < down[y]
+                        stats['long'] += 1
+                elif x in live and y in live and up[x] >= down[y]:
+                    a.add(x)
+        mass.update(seen)
+        close.update(near)
         paid.update(a | c)
     for (x, y), count in mass.items():
         if proxy[y] >= proxy[x]:
@@ -97,3 +105,8 @@ if __name__ == '__main__':
         trial(rng, stats)
     assert all(stats[k] for k in ('long', 'offer', 'gap', 'miss', 'bound'))
     print(dict(stats))
+    stats.clear()
+    for _ in range(500):
+        trial(rng, stats, overlap=True)
+    assert all(stats[k] for k in ('long', 'offer', 'gap', 'miss', 'bound'))
+    print("overlapping", dict(stats))
