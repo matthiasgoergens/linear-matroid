@@ -1,5 +1,8 @@
 # Recovering just a positive fraction of short wins
 
+[Adaptive cell probes](CELL_GATE.md) allow unsorted lists with
+target-specific intervals alongside an unrestricted gate.
+
 [Testing one unrestricted set first](GATE_TAIL.md) removes its incidence
 cost and keeps every passing claim when the remaining blocks are sparse.
 

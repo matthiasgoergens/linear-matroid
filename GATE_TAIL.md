@@ -1,5 +1,8 @@
 # One unrestricted set per win
 
+[Probing a cell after its first failure](CELL_GATE.md) lets different
+claims use different intervals of the same unsorted list.
+
 Suppose I tell you that some cocircuit through x has all its other
 elements dearer than x. That proves x wins. Now suppose I only give
 you a list of n sets for the whole matroid. One of the sets covers

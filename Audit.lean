@@ -3066,3 +3066,7 @@ open LinearMatroid
 #print axioms LinearMatroid.GateTail.Menu.trials
 #print axioms LinearMatroid.GateTail.promote
 #print axioms LinearMatroid.GateTail.disjointFailures
+#print axioms LinearMatroid.CellGate.Rules.missed
+#print axioms LinearMatroid.CellGate.Rules.trials
+#print axioms LinearMatroid.CellGate.shortfall
+#print axioms LinearMatroid.CellGate.omissions
