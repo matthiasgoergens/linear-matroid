@@ -853,3 +853,4 @@ import LinearMatroid.FourPaths
 import LinearMatroid.FivePaths
 import LinearMatroid.SupportSweep
 import LinearMatroid.LocalTransfer
+import LinearMatroid.PoolPivot

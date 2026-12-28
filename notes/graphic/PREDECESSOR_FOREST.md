@@ -197,3 +197,5 @@ binary tests, and the strict separation example. The tests do not
 measure the theoretical comparison cost.
 
 [Support sweeps](../exchanges/SUPPORT_SWEEP.md) allow arbitrary certified predecessors in the treewidth and five-path arguments.
+
+[Pool pivots](POOL_PIVOT.md) combine hidden quotients with certified parents at arbitrary depth.

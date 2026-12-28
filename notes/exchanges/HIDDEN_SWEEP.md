@@ -194,3 +194,5 @@ by spanned labels. [The binary check](../../scripts/check_local_transfer.py)
 tests the pivot search, window sizes, row rank equality and existence
 of the lifted certificates. The size proofs, graph search and full
 algorithm remain written arguments.
+
+[Pool pivots](../graphic/POOL_PIVOT.md) dispense with the short preliminary explanations for arbitrary pairs and public bag families.

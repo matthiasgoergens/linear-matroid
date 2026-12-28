@@ -3429,3 +3429,8 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalTransfer.interval
 #print axioms LinearMatroid.LocalTransfer.liftTest
 #print axioms LinearMatroid.LocalTransfer.reveal
+#print axioms LinearMatroid.PoolPivot.progress
+#print axioms LinearMatroid.PoolPivot.accumulate
+#print axioms LinearMatroid.PoolPivot.bound
+#print axioms LinearMatroid.PoolPivot.queryRank
+#print axioms LinearMatroid.PoolPivot.layer

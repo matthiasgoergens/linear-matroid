@@ -467,6 +467,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOT_PLAN`](exchanges/PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
 * [`PIVOT_TAGS`](pivots/PIVOT_TAGS.md) — Random pivots can split components independently
 * [`PIVOT_WINDOWS`](exchanges/PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
+* [`POOL_PIVOT`](graphic/POOL_PIVOT.md) — Discovering supports along arbitrarily long predecessor chains
 * [`PORTAL_FLOOD`](general/PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
 * [`PORTS`](structure/PORTS.md) — Passing unordered candidates between matroids
 * [`PORT_BRANCH`](structure/PORT_BRANCH.md) — Arbitrary branching with low-connectivity slot groups
