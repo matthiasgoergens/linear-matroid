@@ -6,6 +6,7 @@
 * [`CHANNEL_RAMPS`](CHANNEL_RAMPS.md) — One spectral ramp per active label
 * [`CUT_REPLAY`](CUT_REPLAY.md) — A distribution of competing blocks that tests every completion
 * [`DENSE_SEAL`](DENSE_SEAL.md) — Nominate or describe a smaller forest
+* [`DISAGREEMENT_CLOCK`](DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt
 * [`DISCOUNT_TREES`](DISCOUNT_TREES.md) — Stop a prediction at a frontier of minors
 * [`ERASE_FLOOD`](ERASE_FLOOD.md) — Can we skip the earlier passes?
 * [`FLOOD`](FLOOD.md) — Reuse the transcript to recover the hidden blocks

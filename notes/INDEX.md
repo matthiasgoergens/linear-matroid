@@ -179,6 +179,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DEPTH_SCAN`](layouts/DEPTH_SCAN.md) — All prefix bases at bounded layout deficit
 * [`DESCENT`](heaps/DESCENT.md) — A sparse sample for arbitrary two-ended trees
 * [`DIRECT`](heaps/DIRECT.md) — Executable elementary two-ended solver
+* [`DISAGREEMENT_CLOCK`](general/DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt
 * [`DISCOUNT_TREES`](general/DISCOUNT_TREES.md) — Stop a prediction at a frontier of minors
 * [`DONOR`](channels/DONOR.md) — Erase one donor to compare correlated and independent samples
 * [`DOT_CELLS`](exchanges/DOT_CELLS.md) — One matching inside two exchange partitions

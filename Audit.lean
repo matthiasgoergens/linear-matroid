@@ -3613,3 +3613,11 @@ open LinearMatroid
 #print axioms LinearMatroid.FaceComponents.invariant
 #print axioms LinearMatroid.FaceComponents.allTight
 #print axioms LinearMatroid.FaceComponents.bridge
+#print axioms LinearMatroid.DisagreementClock.move
+#print axioms LinearMatroid.DisagreementClock.drift
+#print axioms LinearMatroid.DisagreementClock.clock
+#print axioms LinearMatroid.DisagreementClock.hit
+#print axioms LinearMatroid.DisagreementClock.cutBound
+#print axioms LinearMatroid.DisagreementClock.ready
+#print axioms LinearMatroid.DisagreementClock.shared
+#print axioms LinearMatroid.DisagreementClock.portfolio
