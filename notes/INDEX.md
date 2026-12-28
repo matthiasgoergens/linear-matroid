@@ -148,6 +148,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CROSSING_REPORT`](prices/CROSSING_REPORT.md) — Earlier reports can replace the path to the trigger
 * [`CROSS_CONTEXT`](prediction/CROSS_CONTEXT.md) — Learning how blocks interact from a random cut
 * [`CROSS_RELEASE`](projections/CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`CROSS_TESTS`](prediction/CROSS_TESTS.md) — Comparing many potential exchanges together
 * [`CUBE_DECODE`](adaptive-tests/CUBE_DECODE.md) — Reading the hidden splits with comparisons
 * [`CUBE_ENTROPY`](lower-bounds/CUBE_ENTROPY.md) — Selecting the comparison graph adaptively matters even at entropy cost
 * [`CUT_BARRIER`](lower-bounds/CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm

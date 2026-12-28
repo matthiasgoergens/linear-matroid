@@ -3508,3 +3508,4 @@ open LinearMatroid
 #print axioms LinearMatroid.CrossTests.kill
 #print axioms LinearMatroid.CrossTests.transpose
 #print axioms LinearMatroid.CrossTests.elimination
+#print axioms LinearMatroid.ExchangeScore.budget

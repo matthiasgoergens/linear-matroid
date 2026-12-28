@@ -12,6 +12,7 @@
 * [`CONTEXT_MENU`](CONTEXT_MENU.md) — Testing many block partitions with one sorted sample
 * [`CRITICAL_DENSITY`](CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction
 * [`CROSS_CONTEXT`](CROSS_CONTEXT.md) — Learning how blocks interact from a random cut
+* [`CROSS_TESTS`](CROSS_TESTS.md) — Comparing many potential exchanges together
 * [`CUT_ENTROPY`](CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
 * [`DUEL_BATCH`](DUEL_BATCH.md) — Linear lists of approximate bases
 * [`DUEL_RACE`](DUEL_RACE.md) — A randomised test of two approximate bases
