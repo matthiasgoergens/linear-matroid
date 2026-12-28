@@ -803,6 +803,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`THIN_RESTRICTION`](adaptive-tests/THIN_RESTRICTION.md) — A prediction that can be contracted after deleting its exceptions
 * [`THIN_VIEW`](entropy/THIN_VIEW.md) — One hidden sample suffices if it loses information
 * [`THIRD_CLOCK`](certificates/THIRD_CLOCK.md) — Two forests give an additive contribution from every cheap row
+* [`THIRD_CYCLE`](exchanges/THIRD_CYCLE.md) — Six arcs can obstruct every placement
 * [`THIRD_MODE`](exchanges/THIRD_MODE.md) — Three orders suffice for interval matching
 * [`THIRD_SPLIT`](exchanges/THIRD_SPLIT.md) — Matching with two copies of the precedence constraints
 * [`THRESHOLD_COVER`](certificates/THRESHOLD_COVER.md) — Sampling a graph of possible comparisons

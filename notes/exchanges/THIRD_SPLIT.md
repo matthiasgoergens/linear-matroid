@@ -1,5 +1,9 @@
 # Matching with two copies of the precedence constraints
 
+[A mandatory six-cycle](THIRD_CYCLE.md) can survive every cheap rank
+split, even when the original graph has a perfect matching. The
+induced graph on the Hall rectangle gives a separate rank test.
+
 The [third-mode argument](THIRD_MODE.md) works with unequal local
 ranks. Applying it in both directions improves the interval bound
 to **at most floor(9k/2) lost pairs** after k exceptions. We can

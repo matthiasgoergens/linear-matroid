@@ -3744,3 +3744,13 @@ open LinearMatroid
 #print axioms LinearMatroid.ThirdMode.leaf
 #print axioms LinearMatroid.ThirdMode.tree
 #print axioms LinearMatroid.ThirdMode.omitted
+#print axioms LinearMatroid.ThirdCycle.inverse
+#print axioms LinearMatroid.ThirdCycle.orders
+#print axioms LinearMatroid.ThirdCycle.shared
+#print axioms LinearMatroid.ThirdCycle.impossible
+#print axioms LinearMatroid.ThirdCycle.projection
+#print axioms LinearMatroid.ThirdCycle.tour
+#print axioms LinearMatroid.ThirdCycle.paths
+#print axioms LinearMatroid.ThirdCycle.largeLeaf
+#print axioms LinearMatroid.ThirdCycle.sweep
+#print axioms LinearMatroid.ThirdCycle.hallLoss
