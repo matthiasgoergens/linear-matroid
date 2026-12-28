@@ -3754,3 +3754,11 @@ open LinearMatroid
 #print axioms LinearMatroid.ThirdCycle.largeLeaf
 #print axioms LinearMatroid.ThirdCycle.sweep
 #print axioms LinearMatroid.ThirdCycle.hallLoss
+#print axioms LinearMatroid.FullPairs.clippedTriangle
+#print axioms LinearMatroid.FullPairs.clipDual
+#print axioms LinearMatroid.FullPairs.dualEdge
+#print axioms LinearMatroid.FullPairs.dualList
+#print axioms LinearMatroid.FullPairs.level
+#print axioms LinearMatroid.FullPairs.variance
+#print axioms LinearMatroid.FullPairs.levelCost
+#print axioms LinearMatroid.FullPairs.finish

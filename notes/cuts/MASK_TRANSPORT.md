@@ -1,5 +1,8 @@
 # Pairing basis disagreements by the cost of separating them
 
+[Multiscale matching](../rivals/FULL_PAIRS.md) pairs the two shores completely
+with O(log^(3/2)(2d)) expected splits per unit of slack on any matroid.
+
 The [Gaussian cut bound](GAUSSIAN_CUT.md) uses the closest pair
 across a cut. A single pair with identical signatures can make that
 test vacuous. We can instead charge for a **matching** of close

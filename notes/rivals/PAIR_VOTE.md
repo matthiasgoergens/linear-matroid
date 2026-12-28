@@ -1,5 +1,8 @@
 # What does the better of two buy?
 
+[Multiscale matching](FULL_PAIRS.md) pairs the two shores completely
+with O(log^(3/2)(2d)) expected splits per unit of slack on any matroid.
+
 [Recycling pair losers](HOLD_BIN.md) always produces a basis in at
 most r comparisons. A connected example slips below half overlap.
 Small circuits reveal useful groups even through a global quota.

@@ -922,3 +922,4 @@ import LinearMatroid.DenseProbe
 import LinearMatroid.HybridCells
 import LinearMatroid.ThirdMode
 import LinearMatroid.ThirdCycle
+import LinearMatroid.FullPairs

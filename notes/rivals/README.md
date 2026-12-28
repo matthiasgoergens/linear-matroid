@@ -12,6 +12,7 @@
 * [`FIVE_PATHS`](FIVE_PATHS.md) — Five disjoint covers and a treewidth finish
 * [`FORWARD_DEGREE`](FORWARD_DEGREE.md) — What remains after removing verified exchanges
 * [`FOUR_PATHS`](FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
+* [`FULL_PAIRS`](FULL_PAIRS.md) — Pair both bases completely before seeing the weights
 * [`GEOMETRIC_PATHS`](GEOMETRIC_PATHS.md) — A discount at every finite exchange degree
 * [`GROUP_LEAKAGE`](GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
 * [`HARD_SPLITS`](HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs

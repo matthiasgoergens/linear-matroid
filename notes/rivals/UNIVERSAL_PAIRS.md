@@ -1,5 +1,8 @@
 # Pair almost two entire bases before seeing prices
 
+[Multiscale matching](FULL_PAIRS.md) pairs the two shores completely
+with O(log^(3/2)(2d)) expected splits per unit of slack on any matroid.
+
 [Perfect pairings after comparisons](../cuts/IDEAL_MATCHING.md) avoid all known
 comparisons over real or complex representations if either shore may
 supply both ends. A related prediction bound holds for all matroids.

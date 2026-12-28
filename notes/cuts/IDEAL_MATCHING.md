@@ -1,5 +1,8 @@
 # A perfect pairing that avoids known comparisons
 
+[Multiscale matching](../rivals/FULL_PAIRS.md) pairs the two shores completely
+with O(log^(3/2)(2d)) expected splits per unit of slack on any matroid.
+
 [Three chains](../exchanges/EXCHANGE_GRID.md) show why common winners matter.
 With d missed winners only about 2√d disjoint possible exchanges
 may join the two sets of disagreements. This is sharp for the
