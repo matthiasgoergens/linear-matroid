@@ -234,3 +234,39 @@ are needed throughout. Each added mark costs at most one. The
 same error budget suffices. In the bounded case, after marking
 overflow rows all surviving edges are known, and we can optimise
 the full projected score, which suffices by rank subadditivity.
+
+## One certificate for later deletions
+
+Build the peeling certificate at threshold t+h in a simple graph.
+After seeing it we may delete any vertices and edges, provided
+each surviving vertex loses at most h incident edges in total.
+In particular we may delete any h vertices. Peel the surviving
+certificate at threshold t. Every vertex removed this way also
+peels in the original certificate at threshold t+h. Indeed follow
+the new peeling order in the original graph, leaving even the
+deleted vertices present. Each step sees at most h additional
+neighbours. Thus all the edges incident to the newly peeled
+vertices were already recovered. The full surviving graph has
+the same peeling and the same remaining core as its surviving
+certificate. For the argument it suffices to bound losses in the
+certificate itself, which can be checked without further comparisons.
+
+This holds simultaneously for all such deletions, including
+adaptive choices. For improving exchanges it applies to contracting
+basis rows and deleting outsiders, since the new graph is induced.
+It need not describe a pivot to an unrelated reference basis.
+
+## Checks
+
+[Lean](../../LinearMatroid/ActiveScale.lean) proves that one peeling
+step exposes every incident edge and leaves a maximal slot assignment
+problem on the remainder. It also checks the sorted prefix inclusion
+and the implication from a degree trial in the upper band. The
+sampling, validation and comparison bounds are mathematical proofs.
+
+The [checker](../../scripts/check_active_scale.py) enumerates 41,171
+independent edge sets on six vertices at thresholds zero and one.
+It tests the union of all possible hidden edges for each certificate,
+covering 41,955 possible omissions. In 1,557 cases some omitted
+edge was possible and some vertex peeled. Another 500 seeded tests
+use dense graphs with attached paths and thresholds one through four.

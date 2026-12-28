@@ -3355,3 +3355,8 @@ open LinearMatroid
 #print axioms LinearMatroid.DenseRankCover.repair
 #print axioms LinearMatroid.DenseRankCover.change
 #print axioms LinearMatroid.DenseRankCover.score
+#print axioms LinearMatroid.ActiveScale.restore
+#print axioms LinearMatroid.ActiveScale.restrict
+#print axioms LinearMatroid.ActiveScale.peel
+#print axioms LinearMatroid.ActiveScale.truncate
+#print axioms LinearMatroid.ActiveScale.band
