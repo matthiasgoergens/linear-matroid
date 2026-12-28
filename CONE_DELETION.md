@@ -1,5 +1,8 @@
 # Recovering just a positive fraction of short wins
 
+[Testing one unrestricted set first](GATE_TAIL.md) removes its incidence
+cost and keeps every passing claim when the remaining blocks are sparse.
+
 **Update.** [Partitioning just the endpoints](CONE_BINS.md) can
 remove most of the incidences without classifying the targets.
 

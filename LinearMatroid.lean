@@ -781,3 +781,4 @@ import LinearMatroid.FlagLoads
 import LinearMatroid.UniformFlags
 import LinearMatroid.ConePacking
 import LinearMatroid.PrefixNet
+import LinearMatroid.GateTail

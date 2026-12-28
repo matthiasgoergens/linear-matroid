@@ -3062,3 +3062,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixNet.avoid
 #print axioms LinearMatroid.PrefixNet.shrink
 #print axioms LinearMatroid.PrefixNet.localise
+#print axioms LinearMatroid.GateTail.Menu.noMiss
+#print axioms LinearMatroid.GateTail.Menu.trials
+#print axioms LinearMatroid.GateTail.promote
+#print axioms LinearMatroid.GateTail.disjointFailures

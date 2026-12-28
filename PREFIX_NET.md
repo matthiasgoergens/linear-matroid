@@ -1,5 +1,8 @@
 # Short win proofs can only be hidden by cuts of intermediate size
 
+[One unrestricted set per win](GATE_TAIL.md) bypasses the grid example
+when a suitable common set is available.
+
 Take an arbitrary matroid on n labels, a transcript P of m comparisons,
 and one fixed strict completion. Minimise. For a loser x let Y be
 the labels cheaper than x. A **cut at x** is a subset C of Y

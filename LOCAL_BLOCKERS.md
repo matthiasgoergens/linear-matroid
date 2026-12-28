@@ -1,5 +1,9 @@
 # Combining local chains with shared deletion
 
+[Testing a gate first](GATE_TAIL.md#also-allowing-sorted-lists) permits
+one extra unrestricted set per claim alongside the sorted lists and
+sparse blocks.
+
 The [binary hierarchy](TREE_ESCAPE.md) has many nested deletion sets.
 The same label would be charged on every level. Yet for a fixed
 target, only a few chains may be needed to handle the most expensive
