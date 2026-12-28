@@ -135,12 +135,64 @@ absent with its mate present and dropped, of probability
 (1−p)pq = 4/27 at the repair rates. On a correct basis prediction
 there are no improving edges and the saving vanishes.
 
+## List all conflicts between individually safe additions
+
+**Theorem.** For every fixed order and prediction, after solving one
+independent rate-p pilot we can list every pair of absent labels that
+are safe to add individually but change J when added together. The
+additional expected comparison cost is O(n/p), even conditional on
+any feasible J. In particular it is linear for constant p. The bound
+averages over the pilot given J and over the extrema algorithm's coins.
+It does not hold by this argument conditional on the entire sample.
+
+First obtain I by (1). The desired pairs are precisely the edges of
+H[I]. Let b₁ count vertices with exactly one selected neighbour in H.
+Taking just the coefficient of q in the counting argument gives
+
+    2λ E[|edges of H[I]| | J] = E[b₁ | J] ≤ n.
+
+For clarity, mark an oriented edge v,w in I and insert w. Then v has
+exactly one selected neighbour. Removing that unique neighbour inverts
+the operation. The probability ratio is λ.
+
+To turn a small expected output into a small comparison bound, consider
+any public bipartite graph with m active edges, where an edge is active
+if the left key beats the right key. List them in expected O(n+m)
+comparisons as follows.
+
+1. On **both** shores, ask every remaining vertex for its best remaining
+   public neighbour by batched extrema. Compare the keys to test activity.
+2. Permanently discard vertices with no active neighbour. Report the
+   union of the active answers and remove those edges from the public
+   graph. Repeat until empty.
+
+Every vertex retained for the next pass is incident to a newly reported
+edge, so the next pass charges at most twice the previous output size
+in vertices. This pays for shrinking the key universe as well as the
+query family. Each pass has expected cost linear in its current number
+of vertices with fresh coins. Apply this to the unweighted possible
+incidences on I. This proves the theorem.
+
+**Consequence.** With no further comparisons choose a minimum vertex
+cover K of the listed graph. Adding I − K to S gives a largest superset
+of S with the same surprises. In fact we can now decide every subset
+of I for compatibility with S. We also know that the completed answer
+A differs from the full optimum on at most
+
+    2 (|D(S) − J| + |K|)
+
+labels. Indeed the remaining forced labels are exactly the blocked or
+forbidden absences and K. Release them one by one. Each release changes
+at most its own bit and one other by ordinary insertion or its reversed
+dual. This does not certify the individual bits of A on the full input.
+The bound can be vacuous when many vertices were already blocked.
+
 ## Checks
 
 [Lean](../../LinearMatroid/SampleFibre.lean) proves the rank and greedy
 equivalence in the fibre theorem with C = A − S. Substituting B △ J
-and requiring J ⊆ S gives the stated interpretation. The probability
-and algorithmic consequences are written proofs.
+and requiring J ⊆ S gives the stated interpretation. Lean also checks both inverse operations for the
+unique-blocker count. The probability and algorithmic consequences are written proofs.
 [Enumeration](../../scripts/check_mixed_fibres.py) checks both directions,
 (1) and every coefficient of the thinning identity on all predictions
 and samples of 256 four-column binary presentations, Fano and Vámos.

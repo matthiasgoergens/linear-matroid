@@ -113,3 +113,48 @@ theorem fibre (M : Rank α) (A S : Mask α) (xs : List α)
 
 end
 end LinearMatroid.SampleFibre
+
+namespace LinearMatroid.SampleFibre
+variable {α : Type}
+
+/-- Mark a vertex v. In the counting argument each orientation of an
+idle edge v--w corresponds to a configuration with unique blocker w. -/
+def idle (R : α → α → Prop) (Z : Mask α) (v : α) :=
+  ¬ Z v ∧ ∀ u, Z u → ¬ R v u
+
+def stable (R : α → α → Prop) (Z : Mask α) :=
+  ∀ v, Z v → ∀ u, Z u → ¬ R v u
+
+def single (R : α → α → Prop) (Z : Mask α) (v w : α) :=
+  stable R Z ∧ Z w ∧ R v w ∧ ∀ u, Z u → R v u → u = w
+
+theorem insertBlocker (R : α → α → Prop)
+    (sym : ∀ a b, R a b → R b a) (irr : ∀ a, ¬ R a a)
+    (Z : Mask α) (v w : α) :
+    (stable R Z ∧ idle R Z v ∧ idle R Z w ∧ R v w) ↔
+    (single R (add w Z) v w ∧ without (add w Z) w = Z) := by
+  unfold stable idle single add without
+  constructor
+  · rintro ⟨s,h,k,e⟩
+    refine ⟨⟨?_,Or.inl rfl,e,?_⟩,?_⟩
+    · unfold stable
+      grind
+    · grind
+    · funext a
+      grind
+  · rintro ⟨⟨s,m,e,u⟩,eq⟩
+    unfold stable at s
+    have no : ¬ Z w := by
+      have := congrFun eq w
+      grind
+    grind
+
+theorem removeBlocker (R : α → α → Prop) (Z : Mask α) (v w : α)
+    (h : single R Z v w) :
+    add w (without Z w) = Z := by
+  funext a
+  have := h.2.1
+  unfold add without
+  grind
+
+end LinearMatroid.SampleFibre
