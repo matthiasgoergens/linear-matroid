@@ -7,6 +7,7 @@
 * [`CHAIN_JOIN`](CHAIN_JOIN.md) — One deterministic transcript for many hidden orders
 * [`CIRCUIT_FOREST`](CIRCUIT_FOREST.md) — Which circuits can one laminar relaxation preserve?
 * [`CROSSING_PREFIX`](CROSSING_PREFIX.md) — Crossing prefix bounds without a relaxation solver
+* [`FIBRE_REPLAY`](FIBRE_REPLAY.md) — Test a rival basis against every order that realises it
 * [`FOURIER_SWITCH`](FOURIER_SWITCH.md) — The first elements can rewire every adjacent exchange
 * [`GAP_COMPONENTS`](GAP_COMPONENTS.md) — One correction for an arbitrary matroid relaxation
 * [`INTERVAL_CONTRACT`](INTERVAL_CONTRACT.md) — Contract a batch of slots without rebuilding the rank table

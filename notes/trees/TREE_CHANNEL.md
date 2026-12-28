@@ -1,5 +1,9 @@
 # Learning from the output law of a tree tester
 
+[Testing a basis directly](FIBRE_REPLAY.md) drops the information
+condition when the score holds against every realisation of the rival
+on the same tree. Longer cycles can certify this stronger score.
+
 A tree tester spends comparisons to propose where to look for
 disagreements. Its output can have many independent random choices,
 or globally dependent ones. We give a route around the common tree

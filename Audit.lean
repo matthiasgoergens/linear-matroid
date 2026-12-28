@@ -3322,3 +3322,11 @@ open LinearMatroid
 #print axioms LinearMatroid.TreeChannel.cell
 #print axioms LinearMatroid.TreeChannel.ledger
 #print axioms LinearMatroid.TreeChannel.replay
+#print axioms LinearMatroid.FibreReplay.change
+#print axioms LinearMatroid.FibreReplay.increasing
+#print axioms LinearMatroid.FibreReplay.hit
+#print axioms LinearMatroid.FibreReplay.charge
+#print axioms LinearMatroid.FibreReplay.cycles
+#print axioms LinearMatroid.FibreReplay.twisted
+#print axioms LinearMatroid.FibreReplay.volume
+#print axioms LinearMatroid.FibreReplay.contraction
