@@ -17,6 +17,7 @@
 * [`EXCHANGE_PACKING`](EXCHANGE_PACKING.md) — How widely must the disagreements spread?
 * [`EXCHANGE_SATURATION`](EXCHANGE_SATURATION.md) — A single matching covers every mistaken label
 * [`EXTERIOR`](EXTERIOR.md) — Matching outside a smaller problem
+* [`FACE_COMPONENTS`](FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
 * [`HIDDEN_SWEEP`](HIDDEN_SWEEP.md) — Discovering a tree of supports through a hidden quotient
 * [`IMPROVING_CUTS`](IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
 * [`INTERLEAVE`](INTERLEAVE.md) — Inserting matched labels into the scan

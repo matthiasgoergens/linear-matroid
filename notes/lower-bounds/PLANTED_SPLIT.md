@@ -166,3 +166,7 @@ all 128 input/word/column triples for g = H = 2. It tests connectivity
 after every pair of vertex deletions, computes exchanges by direct
 tree replacement, checks the matching and score and independently
 runs Kruskal. The test concerns the graph identities only.
+
+[Face components](../exchanges/FACE_COMPONENTS.md) give a positive
+replacement using any compatible reference, with a linear separation
+from even the best single-reference certificate on a fixed transcript.

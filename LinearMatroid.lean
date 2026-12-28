@@ -892,3 +892,4 @@ import LinearMatroid.ProbePacking
 import LinearMatroid.FractionalProbes
 import LinearMatroid.ForecastDeadlines
 import LinearMatroid.PlantedSplit
+import LinearMatroid.FaceComponents

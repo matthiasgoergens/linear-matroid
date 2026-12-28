@@ -256,3 +256,8 @@ from contracted ranks independently of the forest decoder.
 the simultaneous row task can itself require nH log H comparisons
 at this description budget, even with one signed request per label
 per plan. Exploiting the structure of valid splits remains possible.
+
+[Face components](../exchanges/FACE_COMPONENTS.md#a-relaxation-of-the-public-split-search)
+allow the reference to vary across compatible orders while retaining
+a common set of forced labels. This can reduce the cover charge
+from linear to zero.

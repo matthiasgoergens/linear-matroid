@@ -3610,3 +3610,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PlantedSplit.transfer
 #print axioms LinearMatroid.PlantedSplit.tollSum
 #print axioms LinearMatroid.PlantedSplit.localCount
+#print axioms LinearMatroid.FaceComponents.invariant
+#print axioms LinearMatroid.FaceComponents.allTight
+#print axioms LinearMatroid.FaceComponents.bridge
