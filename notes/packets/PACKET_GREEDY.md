@@ -1,5 +1,8 @@
 # Greedy without sorting shuffled packets
 
+[Random prefix minors](PACKET_CONTEXT.md) allow arbitrary dependence
+between a uniform packet order and marginally uniform internal orders.
+
 [A random level](../lower-bounds/LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
 to learn an order for fresh tests with hindsight matchings.
 [Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid

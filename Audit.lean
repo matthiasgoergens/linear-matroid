@@ -3669,3 +3669,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LevelPartition.thin
 #print axioms LinearMatroid.LevelPartition.thick
 #print axioms LinearMatroid.LevelPartition.cell
+#print axioms LinearMatroid.PacketContext.nested
+#print axioms LinearMatroid.PacketContext.equal
+#print axioms LinearMatroid.PacketContext.budget
+#print axioms LinearMatroid.PacketContext.move

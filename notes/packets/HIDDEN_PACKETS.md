@@ -1,5 +1,8 @@
 # Shuffled packets without seeing the packets
 
+[Random prefix minors](PACKET_CONTEXT.md) allow arbitrary dependence
+between a uniform packet order and marginally uniform internal orders.
+
 [Interleaved packets](INTERLEAVED_PACKETS.md) allow overlapping runs
 with a joint internal entropy charge.
 
