@@ -808,3 +808,5 @@ import LinearMatroid.FilterLaw
 import LinearMatroid.FilterPadding
 import LinearMatroid.VolumeForecast
 import LinearMatroid.BiasedForecast
+import LinearMatroid.PriceDifferences
+import LinearMatroid.PriceVolume

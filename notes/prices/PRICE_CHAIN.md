@@ -239,3 +239,6 @@ integer masses by counting tree shapes, checks that counts identify the selected
 neighbours and that available choices give independent pairs, and
 tests the final edge inequalities by transitive closure. The check
 uses true ranks only for menu enumeration, comparisons and audits.
+
+[Encoding dual price differences](PRICE_DIFFERENCES.md) uses one
+exchange forest to avoid sending all prices separately.

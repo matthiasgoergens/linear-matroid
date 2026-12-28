@@ -3209,3 +3209,7 @@ open LinearMatroid
 #print axioms LinearMatroid.BiasedForecast.thin
 #print axioms LinearMatroid.BiasedForecast.displacement
 #print axioms LinearMatroid.BiasedForecast.weighted
+#print axioms LinearMatroid.PriceDifferences.one
+#print axioms LinearMatroid.PriceDifferences.size
+#print axioms LinearMatroid.PriceDifferences.read
+#print axioms LinearMatroid.PriceVolume.suffix

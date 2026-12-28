@@ -28,7 +28,9 @@
 * [`PRICE_BANDS`](PRICE_BANDS.md) — Guaranteed price bands from comparisons
 * [`PRICE_CHAIN`](PRICE_CHAIN.md) — Learning a short list of possible dual prices
 * [`PRICE_CONTACTS`](PRICE_CONTACTS.md) — When a hidden matching must nest
+* [`PRICE_DIFFERENCES`](PRICE_DIFFERENCES.md) — Encode the jumps of dual prices along an exchange forest
 * [`PRICE_ROUTES`](PRICE_ROUTES.md) — Routing exchange pairs through ordered prices
+* [`PRICE_VOLUME`](PRICE_VOLUME.md) — Forecast only the digits still needed for each dual price
 * [`PRIORITY_RADIUS`](PRIORITY_RADIUS.md) — Shrink in a measure chosen after the comparisons
 * [`PROXY_BUDGET`](PROXY_BUDGET.md) — How many exchange partners can fit in a private bracket?
 * [`RECIPROCAL_PRICES`](RECIPROCAL_PRICES.md) — One price per reciprocal pair

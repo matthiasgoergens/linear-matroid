@@ -467,9 +467,11 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICE_BUDGET`](trees/PRICE_BUDGET.md) — A smaller budget for simultaneous tree comparisons
 * [`PRICE_CHAIN`](prices/PRICE_CHAIN.md) — Learning a short list of possible dual prices
 * [`PRICE_CONTACTS`](prices/PRICE_CONTACTS.md) — When a hidden matching must nest
+* [`PRICE_DIFFERENCES`](prices/PRICE_DIFFERENCES.md) — Encode the jumps of dual prices along an exchange forest
 * [`PRICE_REGIONS`](ideals/PRICE_REGIONS.md) — Compare whole price forecasts instead of individual quotas
 * [`PRICE_ROUTES`](prices/PRICE_ROUTES.md) — Routing exchange pairs through ordered prices
 * [`PRICE_SPAN`](trees/PRICE_SPAN.md) — Charging the enclosing interval can lose a full logarithm
+* [`PRICE_VOLUME`](prices/PRICE_VOLUME.md) — Forecast only the digits still needed for each dual price
 * [`PRIOR`](structure/PRIOR.md) — Existing Lean work on offline priority queues
 * [`PRIORITY_RADIUS`](prices/PRIORITY_RADIUS.md) — Shrink in a measure chosen after the comparisons
 * [`PROBE_REPLAY`](entropy/PROBE_REPLAY.md) — A small random suborder must predict a long adaptive transcript
