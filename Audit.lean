@@ -3050,3 +3050,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotWindows.switchAt
 #print axioms LinearMatroid.PivotWindows.assemble
 #print axioms LinearMatroid.PivotWindows.bound
+#print axioms LinearMatroid.OneBitRank.lastPivot
+#print axioms LinearMatroid.OneBitRank.dominates
+#print axioms LinearMatroid.OneBitRank.unitTest
+#print axioms LinearMatroid.OneBitRank.essential
+#print axioms LinearMatroid.OneBitRank.principalTest

@@ -766,6 +766,7 @@ import LinearMatroid.VirtualSplit
 import LinearMatroid.ProxyDistance
 import LinearMatroid.VirtualRange
 import LinearMatroid.VirtualPackets
+import LinearMatroid.OneBitRank
 import LinearMatroid.PacketRate
 import LinearMatroid.VirtualSorting
 import LinearMatroid.SharedBoundary

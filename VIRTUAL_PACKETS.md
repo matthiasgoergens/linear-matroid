@@ -152,3 +152,5 @@ examples are written proofs. [Tests](check_virtual_packets.py)
 compare both endpoints with all legal completions on 600 small
 binary examples and check that identical packet count vectors
 always give identical designated bits.
+
+For partial outputs see [how much helper rank one bit costs](ONE_BIT_RANK.md).
