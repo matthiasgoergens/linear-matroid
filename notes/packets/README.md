@@ -5,6 +5,7 @@
 * [`HIDDEN_PACKETS`](HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
 * [`INTERLEAVED_PACKETS`](INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
 * [`PACKET_ANCHORS`](PACKET_ANCHORS.md) — Predicting packet counts with a single sample
+* [`PACKET_CROSSING`](PACKET_CROSSING.md) — One exchange graph pays for all packet errors
 * [`PACKET_DISAGREEMENT`](PACKET_DISAGREEMENT.md) — Which mistakes can we switch independently?
 * [`PACKET_FLIP`](PACKET_FLIP.md) — One flipped coin witnesses a packet error
 * [`PACKET_FREEZE`](PACKET_FREEZE.md) — Set aside the inversions

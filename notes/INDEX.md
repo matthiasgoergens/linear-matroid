@@ -425,6 +425,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`OVERLAP_SCOPES`](general/OVERLAP_SCOPES.md) — Overlapping groups and much wider hidden rectangles
 * [`PACKED_FUTURE`](general/PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition
 * [`PACKET_ANCHORS`](packets/PACKET_ANCHORS.md) — Predicting packet counts with a single sample
+* [`PACKET_CROSSING`](packets/PACKET_CROSSING.md) — One exchange graph pays for all packet errors
 * [`PACKET_DISAGREEMENT`](packets/PACKET_DISAGREEMENT.md) — Which mistakes can we switch independently?
 * [`PACKET_FLIP`](packets/PACKET_FLIP.md) — One flipped coin witnesses a packet error
 * [`PACKET_FREEZE`](packets/PACKET_FREEZE.md) — Set aside the inversions
