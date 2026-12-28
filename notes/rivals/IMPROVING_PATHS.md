@@ -192,3 +192,6 @@ rank-four matrices. For zero, one and two dearest reservations it
 checks the path count via matching and the binary one-forest filter
 on a maximising cut in each orientation. All 423,360 path counts
 and 846,720 projections passed.
+
+[Three covers](TRIPLE_PATHS.md) gives partial credit for the
+first two hits without having to name the rows in advance.

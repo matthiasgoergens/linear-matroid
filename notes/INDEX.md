@@ -745,6 +745,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TRIANGULAR_TEST`](exchanges/TRIANGULAR_TEST.md) — Compare both minors at the same basis
 * [`TRIGGER_SWEEP`](prices/TRIGGER_SWEEP.md) — Sweep the triggers in time order
 * [`TRIM_PACKET`](packets/TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels
+* [`TRIPLE_PATHS`](rivals/TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths
 * [`TRIPLE_TABLE`](projections/TRIPLE_TABLE.md) — Three released rows via two kinds of table search
 * [`TRUE_WINDOW`](boundaries/TRUE_WINDOW.md) — Only the actual input needs a small radius
 * [`TURN_REPLAY`](general/TURN_REPLAY.md) — Count changes of direction across many bases
