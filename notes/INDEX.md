@@ -10,6 +10,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ADAPTIVE_BALLS`](adaptive-tests/ADAPTIVE_BALLS.md) — Learning where two possible answers can disagree
 * [`ADAPTIVE_CHARGES`](batches/ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
 * [`ADAPTIVE_PACKING`](trees/ADAPTIVE_PACKING.md) — Guessing exchange partners after adaptive comparisons
+* [`ADAPTIVE_PRODUCT`](batches/ADAPTIVE_PRODUCT.md) — Adaptive submodular requests on independent nonidentical keys
 * [`ADAPTIVE_SHIELD`](boundaries/ADAPTIVE_SHIELD.md) — Comparing only the unmarked keys
 * [`ADAPTIVE_SHUFFLE`](batches/ADAPTIVE_SHUFFLE.md) — A lazy comparison tree for adaptive matroid requests
 * [`ADAPTIVE_SOURCES`](entropy/ADAPTIVE_SOURCES.md) — Ask for the source of a failed certificate
@@ -321,6 +322,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`INTERVAL_CONTRACT`](trees/INTERVAL_CONTRACT.md) — Contract a batch of slots without rebuilding the rank table
 * [`INTERVAL_FACTOR`](exchanges/INTERVAL_FACTOR.md) — The interval budget alone really loses a logarithm
 * [`INTERVAL_SCREEN`](batches/INTERVAL_SCREEN.md) — Recover a narrow graph despite hidden exceptions
+* [`INTERVAL_WITNESS`](batches/INTERVAL_WITNESS.md) — Two keys suffice to witness an unresolved submodular request
 * [`INVERSION_MATCH`](exchanges/INVERSION_MATCH.md) — Pairing the differences between two optimum bases
 * [`JOINT_FOREST`](batches/JOINT_FOREST.md) — One forest for a batch of matroids
 * [`JOINT_PRICE`](certificates/JOINT_PRICE.md) — Charging errors jointly can beat every mixture of contractions

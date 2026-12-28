@@ -1,5 +1,8 @@
 # A lazy comparison tree for adaptive matroid requests
 
+[Adaptive product requests](../batches/ADAPTIVE_PRODUCT.md) allow
+independent nonidentical keys shared across many successive scans.
+
 Fix k keys in hidden strict order σ. A client keeps asking for the
 minimum basis of a matroid of its choice on these keys, seeing each
 answer before deciding what to ask next. Even the number of requests

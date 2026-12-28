@@ -3675,3 +3675,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketContext.move
 #print axioms LinearMatroid.AdaptiveShuffle.incident
 #print axioms LinearMatroid.AdaptiveShuffle.depthBill
+#print axioms LinearMatroid.IntervalWitness.step
+#print axioms LinearMatroid.IntervalWitness.witness
+#print axioms LinearMatroid.IntervalWitness.unchanged
+#print axioms LinearMatroid.IntervalWitness.probe

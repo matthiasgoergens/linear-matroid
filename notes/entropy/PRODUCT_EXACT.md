@@ -1,5 +1,8 @@
 # Exact matroid optimisation for independent nonidentical weights
 
+[Adaptive product requests](../batches/ADAPTIVE_PRODUCT.md) allow
+independent nonidentical keys shared across many successive scans.
+
 [Half-wise independent groups](HALF_GROUPS.md) allow unbounded group
 sizes with a universal linear comparison constant.
 

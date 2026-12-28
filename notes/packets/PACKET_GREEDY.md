@@ -1,5 +1,8 @@
 # Greedy without sorting shuffled packets
 
+[Adaptive product requests](../batches/ADAPTIVE_PRODUCT.md) allow
+independent nonidentical keys shared across many successive scans.
+
 [Adaptive requests](../batches/ADAPTIVE_SHUFFLE.md) reuse the same
 permutation across many nodes, even at different depths.
 

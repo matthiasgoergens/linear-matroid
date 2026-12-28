@@ -4,6 +4,7 @@
 
 * [`ACTIVE_SPAN`](ACTIVE_SPAN.md) — A basis of all true comparisons
 * [`ADAPTIVE_CHARGES`](ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
+* [`ADAPTIVE_PRODUCT`](ADAPTIVE_PRODUCT.md) — Adaptive submodular requests on independent nonidentical keys
 * [`ADAPTIVE_SHUFFLE`](ADAPTIVE_SHUFFLE.md) — A lazy comparison tree for adaptive matroid requests
 * [`BANDWIDTH`](BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
 * [`BATCH_BASES`](BATCH_BASES.md) — Many matroids on one set of keys
@@ -26,6 +27,7 @@
 * [`HEAVY_KEY`](HEAVY_KEY.md) — A quadratic obstruction to signed rank forecasts
 * [`HYBRID_CHARGES`](HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
 * [`INTERVAL_SCREEN`](INTERVAL_SCREEN.md) — Recover a narrow graph despite hidden exceptions
+* [`INTERVAL_WITNESS`](INTERVAL_WITNESS.md) — Two keys suffice to witness an unresolved submodular request
 * [`JOINT_FOREST`](JOINT_FOREST.md) — One forest for a batch of matroids
 * [`JUMP_HISTOGRAM`](JUMP_HISTOGRAM.md) — Comparing candidate bases without sorting the sample
 * [`LABEL_LAMINAR`](LABEL_LAMINAR.md) — Hierarchical quotas on repeated keys, with no height dependence
