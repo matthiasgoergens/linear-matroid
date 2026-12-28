@@ -178,3 +178,5 @@ perspective inequality, price deduction, sample cancellation and
 geometric amplification. The nomination core uses the existing
 rank proof. The conditional record argument, minimax, expected
 comparison costs and code analysis are written proofs.
+
+[Keeping any subset of rows](../certificates/ROW_BLOCKS.md) gives a simultaneous component bound and lets us price just selected closing blocks.

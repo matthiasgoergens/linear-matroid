@@ -3213,3 +3213,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceDifferences.size
 #print axioms LinearMatroid.PriceDifferences.read
 #print axioms LinearMatroid.PriceVolume.suffix
+#print axioms LinearMatroid.RowBlocks.localWitness
+#print axioms LinearMatroid.RowBlocks.recover
+#print axioms LinearMatroid.RowBlocks.progress
+#print axioms LinearMatroid.RowBlocks.score

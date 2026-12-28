@@ -31,6 +31,7 @@
 * [`PROJECTION_TREE`](PROJECTION_TREE.md) — A limit on collecting winners from small row projections
 * [`PROXY_LOAD`](PROXY_LOAD.md) — Change the matroid before counting the exchanges
 * [`ROWS`](ROWS.md) — Combining nominations from different bases
+* [`ROW_BLOCKS`](ROW_BLOCKS.md) — Keep any rows and pay only for suspended columns
 * [`ROW_DEFECT`](ROW_DEFECT.md) — When can several row minima be wrong together?
 * [`SCRAMBLED_LOAD`](SCRAMBLED_LOAD.md) — Absolute prices can pass the load test on an easy connected matroid
 * [`SECOND_CHOICE`](SECOND_CHOICE.md) — Two nominations for the price of one suspension round
