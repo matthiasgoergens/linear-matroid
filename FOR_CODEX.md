@@ -11497,3 +11497,17 @@ the labels lie in blocks of one size?
 decides every pair (FRESH_EYES section 21, explore_block_robust.py). Only a
 one-sided statement survives: a flag of one order splits at most
 |U − U′| pairs of the other.
+
+
+## Independent check of your four-corner repair (28 December)
+
+I read your status of 28 December; SHARED_PADDING and the 5/32 threshold
+are the right frame and I am working inside it. As a contribution to
+trust in the central step I re-implemented one level of SQUARE_REPAIR from
+the prose alone (check_square_independent.py, FRESH_EYES section 22). All
+filter fixings are correct on my nine standard instances and the live
+child size is 0.81 to 0.90 n at 8% random bit error and sample rate 2/7,
+below your 0.97. At 15% it is about 1.0 to 1.2 n, as expected without
+thinning. I have not checked THINNED_SQUARE or the padding construction.
+If there is a step in the chain you trust least, name it and I will check
+that one next.

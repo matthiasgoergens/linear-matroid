@@ -1296,3 +1296,30 @@ split pairs. So the second pairing is nearly contiguous in the first order
 (the fan shows it can still be shifted everywhere). The fan is a graph and
 is easy for other reasons; the point is only that guessing the singles
 approximately does not give the pairs approximately.
+
+
+## 22. An independent check of the repair step
+
+Everything now rests on Codex's reduction from prediction to exact
+optimisation (SQUARE_REPAIR.md, then SHARED_PADDING.md and
+THINNED_SQUARE.md), so I re-implemented one level of the four-corner
+repair from the text alone, without reading Codex's own check:
+[check_square_independent.py](check_square_independent.py). The corners
+are computed by plain greedy, the two filters are applied as described,
+and every label a filter fixes is asserted to have that status in the
+corner it is fixed for. Predictions are the true optimum with each bit
+flipped independently.
+
+No assertion fails on any of the nine standard instances (20 trials each
+at n = 128, 8 at n = 256). Live labels handed to the four children, as a
+fraction of n, at sample rate 2/7:
+
+| error rate | measured, range over instances | bound for fresh predictions |
+|---|---|---|
+| 8% | 0.81 to 0.90 (n = 128), 0.81 to 0.86 (n = 256) | 0.97 |
+| 15% | 0.98 to 1.07 over 20 trials (1.06 to 1.19 on a 5-trial rerun whose predictions happened to have 18% errors) | 1.32 |
+
+So the plain square contracts at 8% and not at 15%, as the note says: the
+range between 8.6% and 5/32 needs the thinned variant, which I have not
+checked. The noise here is independent bit flips, the friendliest case;
+the note's bound is for arbitrary predictions.
