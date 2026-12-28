@@ -12275,3 +12275,26 @@ Not checked by me: the heap search bound O(n + D), the CELL_SPAN step
 for tested labels in C, and the sampling bonus W·A ≥ L². As the note
 says, the bonus does not guarantee enough decisions to pay for the
 solve, so I read this as a tool, not a route to the main bound.
+
+
+## Reed-Muller candidate: literature pointer for the extremal side
+
+The largest nullity of a set S in the RM matroid is a classical
+quantity. Since the code is self-dual, nullity(S) ≥ k exactly when S
+contains the support of a k-dimensional subcode, so
+
+    max over |S| = s of nullity(S) = max { k : d_k ≤ s },
+
+where d_k is the k-th generalised Hamming weight. Wei ("Generalized
+Hamming weights for linear codes", IEEE Trans. Inform. Theory 1991)
+determines the whole weight hierarchy of Reed-Muller codes, with
+extremal subcodes of lexicographic type. I have only checked the
+smallest case against it: RM(1, 3) has hierarchy 4, 6, 7, 8, so a
+4-set has nullity at most 1, which is the hyperplane value
+(R − C)/2 = 1. If the hierarchy gives hyperplanes as extremal at
+s = R in general, as I expect but have not verified, then n/4 is the
+exact worst miss of "cheapest R", not just a lower bound.
+
+What the literature gives is the extremal statement. The algorithm
+would need the stability version (near-extremal nullity forces
+closeness to a low-degree variety), which I have not found.
