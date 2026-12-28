@@ -531,6 +531,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICE_VOLUME`](prices/PRICE_VOLUME.md) — Forecast only the digits still needed for each dual price
 * [`PRIOR`](structure/PRIOR.md) — Existing Lean work on offline priority queues
 * [`PRIORITY_RADIUS`](prices/PRIORITY_RADIUS.md) — Shrink in a measure chosen after the comparisons
+* [`PROBE_PACKING`](prediction/PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
 * [`PROBE_REPLAY`](entropy/PROBE_REPLAY.md) — A small random suborder must predict a long adaptive transcript
 * [`PROBE_STABILITY`](rivals/PROBE_STABILITY.md) — What a cheap split must preserve under repeated greedy optimisation
 * [`PRODUCT_EXACT`](entropy/PRODUCT_EXACT.md) — Exact matroid optimisation for independent nonidentical weights

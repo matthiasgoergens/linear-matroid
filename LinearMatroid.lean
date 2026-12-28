@@ -888,3 +888,4 @@ import LinearMatroid.FaceWidth
 import LinearMatroid.HalfRelease
 import LinearMatroid.ReleaseMenu
 import LinearMatroid.MovingMenu
+import LinearMatroid.ProbePacking

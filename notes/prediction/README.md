@@ -33,6 +33,7 @@
 * [`PIVOT_GAIN`](PIVOT_GAIN.md) — A single comparison as a test of a prior
 * [`POSTERIOR`](POSTERIOR.md) — How much do we need to learn per comparison?
 * [`POSTERIOR_PEEL`](POSTERIOR_PEEL.md) — Ignore the unlikely winners
+* [`PROBE_PACKING`](PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
 * [`PRODUCT_GRID`](PRODUCT_GRID.md) — Predict almost the entire basis in one batch
 * [`PRODUCT_PIVOTS`](PRODUCT_PIVOTS.md) — Independent weights give useful comparisons
 * [`RARE_SCALE`](RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits

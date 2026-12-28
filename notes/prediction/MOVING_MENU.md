@@ -1,5 +1,8 @@
 # Let candidates correct themselves during the comparisons
 
+[Fixed probe batches](PROBE_PACKING.md) charge actual errors for two
+candidates. The bound weakens for small samples.
+
 [Chain conflicts](CHAIN_CONFLICTS.md) use one sorted sample to eliminate
 incorrect guesses for the minimum basis. Here a comparison that refutes
 a candidate can **repair it instead**. Each correction changes a fresh

@@ -3584,3 +3584,7 @@ open LinearMatroid
 #print axioms LinearMatroid.MovingMenu.improves
 #print axioms LinearMatroid.MovingMenu.fresh
 #print axioms LinearMatroid.MovingMenu.decay
+#print axioms LinearMatroid.ProbePacking.budget
+#print axioms LinearMatroid.ProbePacking.rejected
+#print axioms LinearMatroid.ProbePacking.decode
+#print axioms LinearMatroid.ProbePacking.survives
