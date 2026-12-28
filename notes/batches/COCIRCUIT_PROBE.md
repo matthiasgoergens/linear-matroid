@@ -1,11 +1,11 @@
-# Adaptive requests with bounded circuits and hidden competitors
+# Adaptive selection of arbitrary ranks and bounded-circuit requests
 
 The [earlier cut argument](BACKWARD_PROBE.md) needed a supply of
 obstructions that cross the cut. For the following family of
 requests we can prove this supply exists. The algorithm uses two
 operations. It directly compares a likely exchange pair after
 probing both endpoints. When no pair is likely, it probes the first
-few possible members of a cocircuit.
+few labels of a cocircuit or a uniform component.
 
 ## Result
 
@@ -22,9 +22,9 @@ conditional probability less than 1/h, h ≥ 1. Set
 
     J = I(Π_A ; Π_B | C).
 
-Suppose each request has circuits of size at most k+1, or has
-cocircuits of size at most k+1, with k ≥ 1. The choice can
-differ between direct summands and between requests.
+Suppose each request is uniform of arbitrary rank, has circuits
+of size at most k+1, or has cocircuits of size at most k+1,
+with k ≥ 1. The choice can differ between direct summands and between requests.
 
 **Theorem.** For fixed k,d,h the entire interaction takes
 
@@ -39,9 +39,9 @@ removing all currently forced decisions.
 
 For example, this covers adaptive minimum and maximum queries on
 overlapping sets, and adaptive requests for their cheapest or
-dearest k labels without internal order. The class includes
-unbounded rank, for example arbitrary partitions with bounded
-capacities. Each request can use a different partition.
+dearest subsets of any requested size without internal order.
+This includes partition matroids with arbitrary capacities.
+Each request can use a different partition.
 
 Suppose a hidden Z partitions the labels into groups of size at
 most b. Colour whole groups by independent fair coins. Take h = 4
@@ -76,12 +76,12 @@ fixed winners, and the true optimum is an allowed completion.
 Fundamental exchange edges in the minor lift to exchanges in
 the original answer by adjoining those winners.
 
-Choose a nonempty active component, and work in the orientation
-with short circuits. Dualise and reverse the order if necessary.
+Choose a nonempty active component. For uniform components use
+the rule below. Otherwise work in the orientation with short circuits. Dualise and reverse the order if necessary.
 A reversed dual exchange expresses exactly the same comparison
 in the original order. Deletion and contraction preserve the
 circuit size bound since each minor circuit is contained in an
-original circuit. These reductions and all posterior calculations
+original circuit. Uniform minors are uniform. These reductions and all posterior calculations
 are free.
 
 Separately maintain the chain of points and raw intervals of
@@ -112,7 +112,44 @@ Here and below 'actual exchange' refers to the optimum on the
 hidden order. The solver calculates a probability over orders,
 without knowing that optimum.
 
-## Rule 2. The first few labels of a cheap cocircuit
+## Uniform components of any rank
+
+A likely pair need not exist. A uniformly random minimum among
+many labels is an example. The useful fact is that when Rule 1
+fails, **all active labels have the same likely status**.
+
+Write N for the active component size, r for its rank and pᵢ for
+the posterior winner probability. In a uniform matroid every
+winner exchanges with every loser. Fix i with a predecessors,
+b successors and s = N−1−a−b incomparable labels in the public
+order. When i wins, at least N−r−b incomparable labels lose.
+When i loses, at least r−a incomparable labels win. Both lower
+bounds are positive since i is active and they sum to s+1.
+Taking expectations and using the absence of Rule 1 gives
+
+    (s+1) min(pᵢ,1−pᵢ) ≤ pᵢ(N−r−b) + (1−pᵢ)(r−a) ≤ sτ.
+
+Call a label high if pᵢ ≥ 1−τ and low if pᵢ ≤ τ. Every high
+label must publicly precede every low one. Indeed the chance
+they differ in the high label's favour is at least 1−2τ > τ,
+excluding both incomparability and reverse precedence. If both
+types occur, all highs are forced winners when their count is
+at most r, and all lows are forced losers otherwise. This
+contradicts activity.
+
+Reverse and dualise if necessary so all labels have probability
+at most τ. There are at least 1/τ labels since r ≥ 1. Take the
+first t by raw lower slot and probe their nonpoints. With
+probability at least 3/4 none wins. On this event any one true
+winner precedes every selected label in truth but comes later
+by lower slot. It is therefore inside all t raw intervals and
+is near at most d labels. The expected number of probes with a
+non-near exchange inside is at least 3(t−d)/4 ≥ t/2. This is
+exactly the estimate used below, independently of r. Either
+orientation has the same exchange comparisons on the original
+keys.
+
+## Rule 2 for short circuits. The first labels of a cheap cocircuit
 
 Assume Rule 1 is unavailable. Write pᵢ for the posterior chance
 that i wins in the current orientation. Then
@@ -182,7 +219,7 @@ The algorithm never consults the realised colours, so
 
     τF₁ ≤ dn + hW₁,             t F₂ ≤ 2hW₂.
 
-Let V be the expected number of individual probes. Then
+Count uniform prefix batches as Rule 2 as well. Let V be the expected number of individual probes. Then
 
     V ≤ 2F₁ + t F₂ ≤ 2dn/τ + c(W₁ + W₂).                       (4)
 
@@ -233,17 +270,18 @@ comparison bill is O(mV), proving the result.
 
 ## The remaining structural question
 
-The proof only needs a cocircuit of bounded expected winner count
+The short-circuit proof only needs a cocircuit of bounded expected winner count
 whose first t members each have a short losing certificate in a
 consistent order. One can search for it directly. In particular
 the reference basis used in averaging need not be an attainable
 optimum. What can replace this condition when both orientations
-have large circuits? Even the balanced uniform matroid can have
-large expected counts in every cocircuit. A separate selection
-argument is needed in that regime.
+have large circuits? The uniform argument handles large counts
+using complete exchange between the two sides. How much of that exchange
+property suffices?
 
 [Lean](../../LinearMatroid/CocircuitProbe.lean) checks the common
 rank obstruction for both circuit tests, the slot inequality,
-double counting, the union and prefix bounds, and final absorption.
+double counting, the uniform count and bias inequalities, the
+forced-group implication, the union and prefix bounds, and final absorption.
 The adaptive algorithm, matroid reductions and information argument
 are written proofs.

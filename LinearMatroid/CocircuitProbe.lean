@@ -126,6 +126,34 @@ theorem prefixMass (total early near good : Nat)
     (a : 4*early ≤ total) (b : 4*near ≤ total)
     (c : total ≤ early + near + good) : total ≤ 2*good := by omega
 
+/-- For uniform selection the two conditional lower bounds on
+incomparable partners sum to one more than the number of candidates. -/
+theorem uniformCounts (n r pred succ others win lose : Nat)
+    (partition : n = pred + succ + others + 1)
+    (onWin : win + r + succ = n) (onLoss : lose + pred = r) :
+    win + lose = others + 1 := by omega
+
+/-- Uniform posterior dichotomy. If every pair disagrees on at most
+q samples, one status of the focal label has mass at most q. -/
+theorem uniformBias (w l a b m q : Nat) (counts : a+b = m+1)
+    (rare : w*a + l*b ≤ m*q) : w ≤ q ∨ l ≤ q := by
+  by_cases h : w ≤ q
+  · exact .inl h
+  by_cases j : l ≤ q
+  · exact .inr j
+  have lower := Nat.add_le_add
+    (Nat.mul_le_mul_right a (show q+1 ≤ w by omega))
+    (Nat.mul_le_mul_right b (show q+1 ≤ l by omega))
+  rw [← Nat.mul_add, counts, Nat.mul_add, Nat.add_mul, Nat.mul_comm q m] at lower
+  omega
+
+/-- If a nonempty high group precedes the low group, some membership
+is forced in every fixed-cardinality selection. -/
+theorem uniformForced (r high wonHigh wonLow : Nat)
+    (size : r = wonHigh + wonLow) (cap : wonHigh ≤ high)
+    (before : wonLow > 0 → wonHigh = high) :
+    (r ≤ high → wonLow = 0) ∧ (high ≤ r → wonHigh = high) := by omega
+
 /-- Units have been cleared. c is at least 2h divided by the
 frequency threshold. B includes tape costs, J, H(T) and linear terms. -/
 theorem budget (V Z A B c : Nat)

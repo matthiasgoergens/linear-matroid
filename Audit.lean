@@ -3711,3 +3711,6 @@ open LinearMatroid
 #print axioms LinearMatroid.CocircuitProbe.unionBound
 #print axioms LinearMatroid.CocircuitProbe.prefixMass
 #print axioms LinearMatroid.CocircuitProbe.budget
+#print axioms LinearMatroid.CocircuitProbe.uniformCounts
+#print axioms LinearMatroid.CocircuitProbe.uniformBias
+#print axioms LinearMatroid.CocircuitProbe.uniformForced
