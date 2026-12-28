@@ -3394,3 +3394,10 @@ open LinearMatroid
 #print axioms LinearMatroid.SmoothRelease.bill
 #print axioms LinearMatroid.SmoothRelease.smallPool
 #print axioms LinearMatroid.SmoothRelease.coverage
+#print axioms LinearMatroid.ActiveRelease.difference
+#print axioms LinearMatroid.ActiveRelease.count
+#print axioms LinearMatroid.ActiveRelease.charge
+#print axioms LinearMatroid.ActiveRelease.expandSub
+#print axioms LinearMatroid.ActiveRelease.groupCost
+#print axioms LinearMatroid.ActiveRelease.frontier
+#print axioms LinearMatroid.ActiveRelease.growth
