@@ -3443,3 +3443,5 @@ open LinearMatroid
 #print axioms LinearMatroid.TripleBoundary.injective
 #print axioms LinearMatroid.TripleBoundary.eliminate
 #print axioms LinearMatroid.TripleBoundary.triple
+#print axioms LinearMatroid.LiveCycles.replace
+#print axioms LinearMatroid.LiveCycles.triangular
