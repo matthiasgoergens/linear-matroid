@@ -3454,3 +3454,10 @@ open LinearMatroid
 #print axioms LinearMatroid.JointTilt.removal
 #print axioms LinearMatroid.JointTilt.surplus
 #print axioms LinearMatroid.JointTilt.recurse
+#print axioms LinearMatroid.SignedSquare.signed
+#print axioms LinearMatroid.SignedSquare.low
+#print axioms LinearMatroid.SignedSquare.high
+#print axioms LinearMatroid.SignedSquare.ghost
+#print axioms LinearMatroid.SignedSquare.trade
+#print axioms LinearMatroid.SignedSquare.mix
+#print axioms LinearMatroid.SignedSquare.margin

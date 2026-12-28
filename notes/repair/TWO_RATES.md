@@ -1,5 +1,8 @@
 # Thin the predictable labels or promote the surprises
 
+[Opposite charges](SIGNED_SQUARE.md) allow both edits on one sample
+and raise the sufficient error threshold to 0.1578.
+
 **Theorem.** Suppose that for every known matroid and every strict
 weight order we can predict an arbitrary membership mask in expected
 linear comparisons with at most **0.15728 n** expected wrong bits.

@@ -16,6 +16,7 @@
 * [`RUN_REPAIR`](RUN_REPAIR.md) — Changing the relaxation during median repair
 * [`SAMPLE_POTENTIAL`](SAMPLE_POTENTIAL.md) — What a sample and its survivors conserve
 * [`SCALE_REPAIR`](SCALE_REPAIR.md) — Repair at progressively finer accuracy
+* [`SIGNED_SQUARE`](SIGNED_SQUARE.md) — Opposite charges let us edit both sides of a random minor
 * [`SQUARE_REPAIR`](SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
 * [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest
 * [`TWO_RATES`](TWO_RATES.md) — Thin the predictable labels or promote the surprises

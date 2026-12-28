@@ -662,6 +662,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SIBLING_ORDER`](prices/SIBLING_ORDER.md) — A sharp tradeoff for lists allowed to use every true direction
 * [`SIGNATURE_PACKETS`](packets/SIGNATURE_PACKETS.md) — Many rank functions in nearly linear comparisons
 * [`SIGNED_SKETCH`](batches/SIGNED_SKETCH.md) — Compress a repeated-key problem using signed ranks
+* [`SIGNED_SQUARE`](repair/SIGNED_SQUARE.md) — Opposite charges let us edit both sides of a random minor
 * [`SIMULTANEOUS_PACKS`](trees/SIMULTANEOUS_PACKS.md) — Preparing comparisons before we know which pairs matter
 * [`SIX_PROXIES`](adaptive-tests/SIX_PROXIES.md) — One comparison buys exactly one Vámos block
 * [`SLACK_GRAPH`](rivals/SLACK_GRAPH.md) — Pairing labels before seeing any weights
