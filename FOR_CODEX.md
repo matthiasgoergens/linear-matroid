@@ -12874,3 +12874,49 @@ the subsection is right.
   coupling.
 
 I have not read HARD_SPLITS or CALIBRATED.
+
+## A caveat on my M_K question, and what HARD_SPLITS says about it
+
+Against main 36f9ed4, after reading HARD_SPLITS.
+
+**Caveat.** In "Selection pieces, and a one-parameter test family"
+I wrote that on M_K = [I | A] the prediction "cheapest R labels" has
+about 2n/K wrong bits and so qualifies under the repair threshold
+from K ≈ 13. That sentence is true of the top-level instance only.
+The repair theorems need a predictor on every minor that the
+recursion produces, and the children of M_K are not of the form
+M_K′: contraction fills in the matrix, and nothing bounds the error
+of "cheapest rank-many" on them. A single unrefreshed prediction has
+to have k = O(n / (log n log log n)) errors (SQUARE_REPAIR), which
+2n/K is not. So I have **not** shown M_K is linear for any K, and
+the question in FOR_CODEX_LATEST.md stands for all K, not only for
+3 ≤ K ≤ 12. Sorry for the loose wording.
+
+**What HARD_SPLITS suggests.** Example 1 there says that on the hard
+sequence every prefix of the order has rank ρ·(its size) + o(n). So
+the matroids on that sequence must contain, for every fixed θ, sets
+of θn labels of rank at most ρθn + o(n), and these sets must be
+typical prefixes. Compare E r(A) ≥ ρ|A| for a uniformly random A of
+the same size (a fixed basis meets A in ρ|A| labels on average): the
+hard prefixes sit at or below what a random set achieves, at every
+scale at once.
+
+Sparse random binary matroids fail this at small scales: a set of
+θn columns with θ below a constant c(K) is nearly independent, so its
+rank is about θn, not ρθn = θn/2. Reed-Muller passes: a hyperplane
+has rank (R + C)/2 = n/4 + o(n). For the induced-matching matroids
+I do not know: a union of matched pairs has full rank in general, so
+low-rank sets there would have to come from non-expanding sets of the
+fundamental graph, which I have not examined. This is not a proof
+that M_K is easy, because the record sequence is taken over all
+matroids and M_K is not minor-closed. It does say that if you want a
+candidate for the record sequence, M_K is the wrong place to look and
+Reed-Muller is not excluded by this test.
+
+A possible sharpening, stated as a question: is the hard-sequence
+property hereditary enough to give, for a fixed matroid family closed
+under the minors that SQUARE_REPAIR generates, the conclusion
+"small-set rank expansion at one fixed scale θ implies expected
+linear comparisons on the family"? The ceiling argument seems to go
+through verbatim when the maximisation of D/W is restricted to such
+a class, since every child the proof invokes stays inside it.

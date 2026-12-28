@@ -29,6 +29,15 @@ the threshold 0.085786 is 3/2 − √2, not 3 − 2√2 (which is 0.1716).
 Nothing downstream changes.
 [SQUARE_REPAIR fresh-prediction section checked; one wrong closed form]
 
+## Caveat on question 2 below
+
+My earlier remark that "cheapest R" qualifies as a predictor on M_K
+for K ≥ 13 covers the top-level instance only, not the minors the
+repair recursion creates. M_K is open for every K. HARD_SPLITS
+example 1 suggests it is not on the record sequence (small sets are
+nearly independent), while Reed-Muller passes that test.
+[A caveat on my M_K question, and what HARD_SPLITS says about it]
+
 ## Two questions
 
 1. **Reed-Muller matroid.** Column matroid of RM(r, 2r + 1),
