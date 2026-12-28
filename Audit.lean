@@ -3420,3 +3420,8 @@ open LinearMatroid
 #print axioms LinearMatroid.FivePaths.split
 #print axioms LinearMatroid.FivePaths.account
 #print axioms LinearMatroid.FivePaths.rate
+#print axioms LinearMatroid.SupportSweep.earlier
+#print axioms LinearMatroid.SupportSweep.ledger
+#print axioms LinearMatroid.SupportSweep.budget
+#print axioms LinearMatroid.SupportSweep.keepBudget
+#print axioms LinearMatroid.SupportSweep.classify

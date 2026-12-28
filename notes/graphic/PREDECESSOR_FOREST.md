@@ -195,3 +195,5 @@ with spanning row sets of size at least two and all subsets of
 forward comparisons in a fixed order, random Vámos and longer
 binary tests, and the strict separation example. The tests do not
 measure the theoretical comparison cost.
+
+[Support sweeps](../exchanges/SUPPORT_SWEEP.md) allow arbitrary certified predecessors in the treewidth and five-path arguments.

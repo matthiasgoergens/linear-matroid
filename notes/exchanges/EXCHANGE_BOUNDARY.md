@@ -215,3 +215,5 @@ They use direct greedy and an explicit improving graph.
 Finding a basis with such an improving graph on arbitrary inputs
 remains open. A poor choice can give a complete bipartite graph
 even for uniform matroids. Only weight comparisons are charged.
+
+[Support sweeps](../exchanges/SUPPORT_SWEEP.md) allow arbitrary certified predecessors in the treewidth and five-path arguments.

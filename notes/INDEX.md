@@ -709,6 +709,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SUBORDER_CUT`](entropy/SUBORDER_CUT.md) — Exact optimisation from the information shared by two suborders
 * [`SUBSORT`](channels/SUBSORT.md) — Beating sorting for arbitrary matroids
 * [`SUMMAND_DISTANCE`](ideals/SUMMAND_DISTANCE.md) — How many whole summands survive a rank approximation?
+* [`SUPPORT_SWEEP`](exchanges/SUPPORT_SWEEP.md) — Sweeping supports through a tree
 * [`SURPLUS_ORDER`](exchanges/SURPLUS_ORDER.md) — Reorder a surplus test using three exchange graphs
 * [`SURPLUS_TEST`](exchanges/SURPLUS_TEST.md) — Vary the candidates instead of contracting the prefix
 * [`SWAP_COMPONENTS`](exchanges/SWAP_COMPONENTS.md) — Which pairs can still change the optimum?

@@ -115,3 +115,5 @@ test also detects bounded degree here.
 The comparison and flow reductions above are written proofs.
 The [graph lemma](../exchanges/WIDTH_THREE.md#checks) has separate
 Lean accounting and finite graph checks.
+
+[Support sweeps](../exchanges/SUPPORT_SWEEP.md) allow arbitrary certified predecessors in the treewidth and five-path arguments.
