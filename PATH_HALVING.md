@@ -231,3 +231,5 @@ implement the fast comparison subroutines.
 
 The theorem does not identify which labels have short proofs. That
 stronger [hypergraph search problem](PAIR_CERT.md) remains separate.
+
+[One witness per disjoint successor set](CONE_PACKING.md) uses the same preparation to compress certificates.

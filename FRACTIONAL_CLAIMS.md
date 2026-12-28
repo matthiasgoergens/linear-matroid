@@ -226,3 +226,5 @@ win coverage and conditional LP failure tends to zero after division
 by n. [Lean](LinearMatroid/FractionalClaims.lean) checks the
 single-label advantage inequality. The probabilistic implications
 and minimax argument are written proofs.
+
+[Successor-set packing](CONE_PACKING.md#unions-of-d-cones) gives a sufficient condition for the blocker LP after shared comparisons.
