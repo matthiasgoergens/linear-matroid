@@ -3501,3 +3501,7 @@ open LinearMatroid
 #print axioms LinearMatroid.NoisyProbe.localSim
 #print axioms LinearMatroid.NoisyProbe.bounded
 #print axioms LinearMatroid.NoisyProbe.unbiased
+#print axioms LinearMatroid.OutsideAnswer.decode
+#print axioms LinearMatroid.OutsideAnswer.sameBit
+#print axioms LinearMatroid.OutsideAnswer.product
+#print axioms LinearMatroid.OutsideAnswer.shortlist
