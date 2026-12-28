@@ -203,6 +203,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`EXTREMA_PACKING`](adaptive-tests/EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries
 * [`EXTREMA_SHADOW`](adaptive-tests/EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
 * [`FACE_BUDGET`](rivals/FACE_BUDGET.md) — A uniform reference basis prices an ordered split
+* [`FACE_VOTES`](projections/FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FAR_HALVING`](prediction/FAR_HALVING.md) — Halving the number of distant pairs
 * [`FEEDBACK_SQUARE`](repair/FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FIBRE_REPLAY`](trees/FIBRE_REPLAY.md) — Test a rival basis against every order that realises it

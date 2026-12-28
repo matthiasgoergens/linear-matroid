@@ -1,5 +1,9 @@
 # One unit of prediction advantage per released label
 
+[Recovering the split votes](FACE_VOTES.md) improves the guaranteed
+score to s plus the number of sampled splits, with a definite vote
+on every label. An optimisation over closed sets works for any rank.
+
 The [price test](RESERVATION_PATHS.md) looks at two bases, one of
 which is the unknown answer. Here we can choose a sample **without
 knowing any optimal decisions**. Mistakes are allowed on both sides

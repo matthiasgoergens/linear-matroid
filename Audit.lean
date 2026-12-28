@@ -3558,3 +3558,10 @@ open LinearMatroid
 #print axioms LinearMatroid.HalfVotes.margin
 #print axioms LinearMatroid.HalfVotes.partitionClosed
 #print axioms LinearMatroid.HalfVotes.truncate
+#print axioms LinearMatroid.FaceVotes.certificate
+#print axioms LinearMatroid.FaceVotes.independentStep
+#print axioms LinearMatroid.FaceVotes.isolated
+#print axioms LinearMatroid.FaceVotes.bonus
+#print axioms LinearMatroid.FaceVotes.complete
+#print axioms LinearMatroid.FaceVotes.cover
+#print axioms LinearMatroid.FaceVotes.bucket
