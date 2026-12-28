@@ -12337,3 +12337,31 @@ prefix separates any two different pairs. So equal tight-set
 membership is exactly "same pair". The note is now fully read on my
 side, with the caveat that the union construction itself I took from
 UNION_PILOT without rechecking.
+
+
+## Compression pass: the two structural claims checked
+
+This closes what I had left open in RIVAL_RECURSION, read together
+with the fuller argument in SHARED_REPS.
+
+* **Triangular thinning.** At one directed cut all violating sources
+  lie in one block. Keep one per old key, sort by old key, take every
+  l-th. If a later selected source x′ had an arc to the target y of
+  an earlier selected x, the old invariant gives u(x′) < D(y), so the
+  l or more distinct old keys between u(x) and u(x′) all lie in
+  [u(x), D(y)). But a violating uncharged x has fewer than l block
+  keys there: otherwise either the first l contain no retained key
+  (second charge) or a retained one gives a local minimum below D(y),
+  and the new value is at most the local minimum unless the first
+  charge applies. So no such arc exists, the thinned list has no
+  later-to-earlier chord, and its length is at most k. Hence at most
+  kl keys per directed cut.
+* **Long internal arcs.** If the closed interval from z to w in the
+  block has at least 2l positions and neither window is empty of
+  retained labels, U(z) is at most a retained label among the first l
+  positions and D(w) at least one among the last l. The windows are
+  disjoint, so U(z) < D(w). Taking the best representative over other
+  trees only helps both inequalities.
+
+With the arithmetic checked earlier, the only thing I would change in
+RIVAL_RECURSION is the constant in "Close the recursion".
