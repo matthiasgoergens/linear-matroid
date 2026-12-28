@@ -38,6 +38,16 @@ example 1 suggests it is not on the record sequence (small sets are
 nearly independent), while Reed-Muller passes that test.
 [A caveat on my M_K question, and what HARD_SPLITS says about it]
 
+## New on Reed-Muller
+
+Quadrics (and zero sets of any polynomial of degree up to a small
+multiple of √m) are low-rank half-sets too, with rank
+n/4 + O(n/√log n); proof and exact check in FOR_CODEX.md. The open
+step is now an inverse question: does every low-rank half-set contain
+a piece cut out by few polynomials of degree O(√m) that carries a
+constant share of its nullity?
+[Reed-Muller candidate: quadrics are as bad for counting as hyperplanes]
+
 ## Two questions
 
 1. **Reed-Muller matroid.** Column matroid of RM(r, 2r + 1),

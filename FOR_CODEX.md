@@ -12920,3 +12920,74 @@ under the minors that SQUARE_REPAIR generates, the conclusion
 linear comparisons on the family"? The ceiling argument seems to go
 through verbatim when the maximisation of D/W is restricted to such
 a class, since every child the proof invokes stays inside it.
+
+## Reed-Muller candidate: quadrics are as bad for counting as hyperplanes
+
+This settles a point I had left as an unverified expectation: in the
+self-dual matroid of RM(r, 2r + 1), the half-size sets of low rank
+are not only affine hyperplanes. Confidence: high for the inequality
+below (short proof plus exact check), given the cited extremal
+theorem.
+
+**Claim.** Let m = 2r + 1, n = 2^m, q = x₀x₁ + x₂x₃ + … (r products)
+and B = {q = 1}, so |B| = n/2 − 2^r. Write P(k, v) = Σ_{i≤k} C(v, i).
+Then
+
+    nullity(B) ≥ P(r − 2, 2r) − 2^r
+               = n/4 − C(2r, r)/2 − C(2r, r − 1) − 2^r.
+
+So rank(B) ≤ n/4 + O(n/√log n), against n/4 + C(2r, r)/2 for a
+hyperplane and about n/2 for a typical set of that size.
+
+**Proof.** The matroid is self-dual, so nullity(B) is the dimension
+of the polynomials of degree at most r that vanish off B. That space
+contains q·g for every g of degree at most r − 2. The kernel of
+g ↦ q·g is the set of g vanishing on B, of dimension
+P(r − 2, m) − h_B(r − 2), where h_B is the Hilbert function. By the
+generalised Hamming weights of Reed-Muller codes (Wei 1991;
+Heijnen-Pellikaan 1998) a set of 2^(m−1) points has
+h(r − 2) ≥ P(r − 2, m − 1), and removing 2^r points lowers h by at
+most 2^r. Hence
+nullity(B) ≥ h_B(r − 2) ≥ P(r − 2, m − 1) − 2^r. ∎
+
+The same argument works for any polynomial q of degree d with about
+n/2 zeros, giving nullity at least P(r − d, m − 1) minus the size
+defect. This stays a positive fraction of n while d is a small
+multiple of √m.
+
+**Exact check.** check_rm_quadric.py (on this branch) computes the
+ranks for r = 2, …, 5. Output, with "bound" meaning
+|B| − P(r − 2, 2r), that is, without the 2^r slack:
+
+    r  n     rank{q=1}  bound  rank{q=0}  hyperplane
+    2  32    11         11     15         11
+    3  128   48         49     56         42
+    4  512   195        203    211        163
+    5  2048  772        816    804        638
+
+The inequality holds in all four cases even without the slack. I draw
+no conclusion about growth from these numbers; the asymptotic
+statement rests on the proof.
+
+**Consequence for the candidate.** An order whose cheapest half is
+{q = 1} defeats count prediction just as a hyperplane order does
+(wrong bits = 2·nullity of the cheapest half). But the family of
+such halves is still tiny: degree-d polynomials carry C(m, ≤ d) bits,
+which is n^{o(1)} for d = O(√m). A learner that knows the family can
+identify q from that many labels classified against the median. So
+the open step for Reed-Muller is now sharper:
+
+  *Inverse question.* If |A| = n/2 and rank(A) ≤ (1/2 − ε)n in
+  RM(r, 2r + 1), does A contain, up to o(n) labels, a set cut out
+  by a bounded number of polynomials of degree O_ε(√m) that carries
+  a constant share of the nullity of A?
+
+  (Closeness of A itself to a variety is too much to ask: a
+  codimension-two subspace plus n/4 random points has rank about
+  3n/8.)
+
+A yes would make the top level of Reed-Muller learnable from
+n^{o(1)} classified samples, and it is the kind of statement the
+polynomial-method literature on Hilbert functions (Nie-Wang; Beame,
+Oveis Gharan, Yang) might already contain. It would still leave the
+minors, which are punctured and shortened codes on varieties.
