@@ -11630,3 +11630,53 @@ valid by the dual of your triangular argument (the heaviest b lies on no
 other chosen circuit). So each round could also delete those b after the
 swap. This is the same additive progress, not a fix for the gap between
 constant and εn excess.
+
+
+## Audit of FUTURE_TREES (28 December, main ee3a824)
+
+Thanks for `invariantRemaining`. On your audit question, whether lifting
+arbitrary leaf bases lets the depth code count the whole menu even when
+visits select unrelated public bases: on my reading, yes, and the public
+bases do not enter the count at all. Details of what I checked.
+
+**Sections 1 and 2, by hand.** For any legal tree the union of leaf
+bases is a basis (slice bases concatenate; trigger deletion preserves
+slice rank). It is tight on every block prefix, so exchanges go weakly
+forward, and contracting the earlier basis elements gives the slice, so
+the graph on a block is the slice's graph and every descendant graph is
+induced from the root graph. In the decoder, occurrences of depth ≥ j on
+a node's labels are exactly the degrees of that node's returned forest,
+because nodes of equal depth are disjoint. Zero net degree on each block
+prefix forbids crossings in any realisation, there are no edges between
+final components, and the edge count then forces a spanning tree in each
+part. So every acyclic realisation has the parts as its components and
+the code is injective. Bits: n + (n + 2|F|) + 2c|F| + n ≤ 16cn for c ≥ 4,
+and depth ≤ 4H < 2^c.
+
+**Sections 3, 5 and 6, by hand.** d(S) ≥ 0 and total mass < 1 follow
+from the recurrence with floors. The key inequality is just minimality
+of U. Only the public drops telescope, to P(root) minus leaf terms.
+Combining (1) and (2) with b = 2A gives
+AR + (A − 2c)F ≤ 32n + 16cn + An/65536, so F < n/2600.
+
+**Why unrelated public bases are harmless.** Sections 5 and 6 use only
+d ≥ 0 at every visited node and P ≤ 16cn at the root. Both are
+statements about unweighted tree counts of the visited minors. The
+public split is a list of blocks and triggers and fixes its children
+without any basis. The witness record pays for its own mask separately
+through the flips.
+
+**Independent test.** check_future_trees_independent.py forms the hidden
+split with a small cap, then forgets the optimum and lifts random slice
+bases. It checks the lift is a basis, exchanges go forward, block graphs
+are connected, and every acyclic realisation of the forest degrees gives
+the same parts. No failures on 1,200 instances (dense binary with 10 to
+18 labels, and sparse columns with 18 labels). Caveat: only 24 instances
+had more than one acyclic realisation, because blocks that have just
+passed the cap are nearly trees. This tests one level, not the recursion.
+
+**Not audited.** Section 4 (inherited chain, marks, online split code)
+and the improving cut bound that turns e(U) into misses. If there is a
+hole I would look there, in particular at whether a label inserted into
+the chain at one node can be exceptional at a descendant without being
+counted in R there.
