@@ -3673,3 +3673,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketContext.equal
 #print axioms LinearMatroid.PacketContext.budget
 #print axioms LinearMatroid.PacketContext.move
+#print axioms LinearMatroid.AdaptiveShuffle.incident
+#print axioms LinearMatroid.AdaptiveShuffle.depthBill

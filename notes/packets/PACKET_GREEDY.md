@@ -1,5 +1,8 @@
 # Greedy without sorting shuffled packets
 
+[Adaptive requests](../batches/ADAPTIVE_SHUFFLE.md) reuse the same
+permutation across many nodes, even at different depths.
+
 [Random prefix minors](PACKET_CONTEXT.md) allow arbitrary dependence
 between a uniform packet order and marginally uniform internal orders.
 

@@ -4,6 +4,7 @@
 
 * [`ACTIVE_SPAN`](ACTIVE_SPAN.md) — A basis of all true comparisons
 * [`ADAPTIVE_CHARGES`](ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
+* [`ADAPTIVE_SHUFFLE`](ADAPTIVE_SHUFFLE.md) — A lazy comparison tree for adaptive matroid requests
 * [`BANDWIDTH`](BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
 * [`BATCH_BASES`](BATCH_BASES.md) — Many matroids on one set of keys
 * [`BATCH_CORRECTION`](BATCH_CORRECTION.md) — Correct many predicted bases on the same keys

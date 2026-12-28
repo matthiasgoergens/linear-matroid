@@ -11,6 +11,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ADAPTIVE_CHARGES`](batches/ADAPTIVE_CHARGES.md) — Choosing the row tree after the comparisons
 * [`ADAPTIVE_PACKING`](trees/ADAPTIVE_PACKING.md) — Guessing exchange partners after adaptive comparisons
 * [`ADAPTIVE_SHIELD`](boundaries/ADAPTIVE_SHIELD.md) — Comparing only the unmarked keys
+* [`ADAPTIVE_SHUFFLE`](batches/ADAPTIVE_SHUFFLE.md) — A lazy comparison tree for adaptive matroid requests
 * [`ADAPTIVE_SOURCES`](entropy/ADAPTIVE_SOURCES.md) — Ask for the source of a failed certificate
 * [`ADAPTIVE_TREES`](trees/ADAPTIVE_TREES.md) — Learning where to compare from sampled trees
 * [`ADJACENT_BUDGET`](exchanges/ADJACENT_BUDGET.md) — What changes when two consecutive elements trade places?

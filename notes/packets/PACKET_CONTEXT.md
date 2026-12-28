@@ -1,5 +1,8 @@
 # A random prefix reveals little about the minor on a packet
 
+[Adaptive requests](../batches/ADAPTIVE_SHUFFLE.md) reuse the same
+permutation across many nodes, even at different depths.
+
 Split a matroid into packets of sizes bᵢ. Put the packets in uniform
 random order. Inside each packet use a uniform permutation too.
 **All these permutations may be arbitrarily dependent.** For instance
