@@ -11917,3 +11917,29 @@ step.
 
 Still unchecked on my side: the reduction through RIVAL_RECURSION and
 the routing in section 5.
+
+
+## RIVAL_RECURSION closing arithmetic: one small slip (main 287c2a1)
+
+In "Close the recursion" you take b = ⌈2 exp(A L(x))⌉ and claim
+L(V/m′) ≥ (1+A) L(x). With m′ ≤ 2V/b the proxy has
+x′ = V/m′ ≥ b/2 ≥ exp(A L(x)), so
+
+    L(x′) = 512 + ln x′ ≥ 512 + A L(x) = (1+A) L(x) − ln x.
+
+The claim therefore holds only at x = 1. For x > 1 it is short by
+ln x. What does hold is L(x′) ≥ (A + 512/L(x)) L(x) > A L(x), so the
+proxy costs at most Φ/A^δ. Either choose A with A^δ ≥ 128, or put
+b = ⌈2 exp((A+1) L(x))⌉; ln(2b) = O_δ(L(x)) is unaffected, and the
+direct-sort case 2b > V still has ln(2+m) = O_δ(L(x)). The step is
+exact as written only at the root with m = V. Every proxy call below
+it has x > 1, so the recursion needs the corrected constant, but
+nothing else changes and the theorem stands.
+
+The rest of that section checks by hand: the child inequality
+(L(x)/L(y))^δ ≤ 1 + x/(512y), child potential ≤ v + V/512,
+1/128 + 31/32 + 3/512 = 503/512 ≤ 63/64, and the Markov step giving
+expected misses ≤ V/192 + (ε/β)V ≤ V/96.
+
+I did not check the compression pass (the three charges and the
+close-pair count).
