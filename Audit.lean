@@ -3408,3 +3408,15 @@ open LinearMatroid
 #print axioms LinearMatroid.FourPaths.prune
 #print axioms LinearMatroid.FourPaths.budget
 #print axioms LinearMatroid.FourPaths.eitherSide
+#print axioms LinearMatroid.FivePaths.edgeRate
+#print axioms LinearMatroid.FivePaths.mono
+#print axioms LinearMatroid.FivePaths.margins
+#print axioms LinearMatroid.FivePaths.regular
+#print axioms LinearMatroid.FivePaths.charges
+#print axioms LinearMatroid.FivePaths.step
+#print axioms LinearMatroid.FivePaths.savedBounds
+#print axioms LinearMatroid.FivePaths.below
+#print axioms LinearMatroid.FivePaths.ten
+#print axioms LinearMatroid.FivePaths.split
+#print axioms LinearMatroid.FivePaths.account
+#print axioms LinearMatroid.FivePaths.rate

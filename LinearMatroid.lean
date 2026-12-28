@@ -850,3 +850,4 @@ import LinearMatroid.ColourTower
 import LinearMatroid.SmoothRelease
 import LinearMatroid.ActiveRelease
 import LinearMatroid.FourPaths
+import LinearMatroid.FivePaths
