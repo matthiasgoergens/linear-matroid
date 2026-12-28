@@ -12001,3 +12001,23 @@ RIVAL_RECURSION already left unchecked (section 5 routing, the
 structural claims of the compression pass). The constant slip I
 reported in RIVAL_RECURSION matters more here than before, because
 this note uses the repeated-key recursion at x > 1 in earnest.
+
+
+## SPARSE_SCOPES section 5 routing checked
+
+This closes my reading of that note. By hand:
+
+* A surviving edge has a ≤ u ≤ l ≤ b, and with sources first on ties
+  its source precedes its target on the comb, so every crossing
+  request is forward and u ≤ j ≤ l at the cut with last bound j.
+* For a < b the anchor g = max(a+1, j) satisfies a + 1 ≤ g ≤ b
+  (using j ≤ l ≤ b), so chain member g separates the pair, and
+  g ∈ {j, j+1} because a ≤ u ≤ j. It is nondecreasing along the
+  spine since j is. Two prices per directed spine edge suffice.
+* For a = b the chain forces u = l = a, so every cut on the path has
+  j = a and the request stays in bucket a; fewer than k₀ such requests
+  share a cut by the open-gap bound.
+* Pendant edges carry one request each. Width k₀ + 2 follows.
+
+What I have still not tested in this group of notes is the pair of
+structural claims in the RIVAL_RECURSION compression pass.
