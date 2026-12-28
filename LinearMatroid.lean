@@ -866,3 +866,4 @@ import LinearMatroid.BlockedEdges
 import LinearMatroid.FreshTickets
 import LinearMatroid.TicketReplay
 import LinearMatroid.BatchSpill
+import LinearMatroid.BatchWindows

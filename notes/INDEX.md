@@ -52,6 +52,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_SPILL`](prediction/BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
 * [`BATCH_UPDATES`](batches/BATCH_UPDATES.md) — How a selection changes the possible batches
 * [`BATCH_VARIANCE`](channels/BATCH_VARIANCE.md) — Sum the variance drops across a batch of levels
+* [`BATCH_WINDOWS`](prediction/BATCH_WINDOWS.md) — Which wrong guesses can cancel together?
 * [`BIASED_VOLUME`](pivots/BIASED_VOLUME.md) — One bit per label buys arbitrary hidden sampling rates
 * [`BINARY`](lower-bounds/BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
 * [`BINARY_PACKING`](prices/BINARY_PACKING.md) — Linear comparisons from excluding a fan and a staircase

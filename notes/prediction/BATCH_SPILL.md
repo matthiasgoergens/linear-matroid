@@ -1,5 +1,8 @@
 # How much of a wrong prediction reaches the next minor?
 
+[Safe reorderings](BATCH_WINDOWS.md) count which wrong guesses can cancel
+together, with two small graphic examples showing the limits.
+
 The [ticket theorem](../repair/TICKET_REPLAY.md) makes 17.4% error
 sufficient for exact optimisation in expected linear comparisons.
 Here are two consequences for attempts to reach that target.

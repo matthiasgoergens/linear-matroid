@@ -3485,3 +3485,7 @@ open LinearMatroid
 #print axioms LinearMatroid.BatchSpill.record
 #print axioms LinearMatroid.BatchSpill.saving
 #print axioms LinearMatroid.BatchSpill.rankBand
+#print axioms LinearMatroid.BatchWindows.changes
+#print axioms LinearMatroid.BatchWindows.maximum
+#print axioms LinearMatroid.BatchWindows.spillBound
+#print axioms LinearMatroid.BatchWindows.frontOfBlockers
