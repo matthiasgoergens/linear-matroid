@@ -3666,3 +3666,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PlantedLevel.write_read
 #print axioms LinearMatroid.PlantedLevel.ball
 #print axioms LinearMatroid.PlantedLevel.fixMatching
+#print axioms LinearMatroid.LevelPartition.thin
+#print axioms LinearMatroid.LevelPartition.thick
+#print axioms LinearMatroid.LevelPartition.cell

@@ -177,3 +177,6 @@ the matching property and full binomial histogram for 2, 4 and 8
 children. At eight children this uses 96 matching choices and all
 40,320 test orders. The near-agreement counts vary from 47 to 222,
 illustrating why the proof averages before fixing a matching.
+
+[Total partitions](LEVEL_PARTITION.md) shows that even identifying
+the level by adaptive calls to a basis oracle takes Ω(log* n) calls.
