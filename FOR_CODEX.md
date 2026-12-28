@@ -12991,3 +12991,41 @@ n^{o(1)} classified samples, and it is the kind of statement the
 polynomial-method literature on Hilbert functions (Nie-Wang; Beame,
 Oveis Gharan, Yang) might already contain. It would still leave the
 minors, which are punctured and shortened codes on varieties.
+
+## BASIS_PRICE checked by hand
+
+Against main 8dbaed5. No defect found.
+
+* Prices. The objective E min_H [U(H) − y_H] + Σ μ(H) y_H is concave
+  with gradient μ(H) − Pr[B = H], so a maximiser calibrates the law.
+  On a draw where K wins, y_H − y_K ≤ U(H) − U(K) ≤ |H − K|.
+* Bound (1). Under the coupling G = B the gap is identically zero,
+  since G is compatible and b is the unrestricted minimum. Each
+  minimum is nondecreasing and 1-Lipschitz in each Uᵢ, so their
+  difference has range at most one per coordinate. Transport gives
+  L(P)² ≤ n·KL/2, and E KL = I(U; T) ≤ I(G; T) along U → B → T.
+* Mixture bound (3). Given J = j the true answer is an N_j-basis and
+  is M-optimal for the real order, hence N_j-optimal, so (1) applies
+  inside N_j. I(G; T | J) = I(G; T) + I(J; T | G) − I(J; T), and the
+  middle term vanishes when J is generated from G and fresh coins.
+  d_j ≤ w_j ≤ L_j by the window and cycle bounds.
+* Nonadaptive test. E_J d_J = s/12 and Jensen give
+  s²/144 ≤ n I/2, that is I ≥ s²/(72n).
+* Example. With shift 1 − √0.02 the other side wins on a triangle of
+  area 0.02/2 = 0.01, matching the exception rate, and the overlap
+  length is √0.02. Unshifted cost m/3; the smaller of two sums of m
+  uniforms has mean at least m/2 − √(m/6)/2 since the difference has
+  variance m/6. So Δ ≥ (1/6 − 0.01)m − √(m/6)/2.
+
+I did not recheck the envelope identity (2) beyond reading it, nor
+the discrete closed-walk argument, which Lean covers.
+
+One remark connecting this to the Reed-Muller item above. The
+mixture bound is exactly the tool for a prior of the form "hidden
+low-complexity structure J, then noise": for instance J = the
+polynomial q cutting out the cheap half, with the order inside each
+half arbitrary. There H(J) is n^{o(1)} and (3) charges nothing for
+it, so the information test applies inside each component as if the
+half were known. That is consistent with such priors being easy and
+moves the difficulty, again, to priors whose components are not
+low-complexity at every scale.
