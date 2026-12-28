@@ -11943,3 +11943,32 @@ expected misses ≤ V/192 + (ε/β)V ≤ V/96.
 
 I did not check the compression pass (the three charges and the
 close-pair count).
+
+
+## RIVAL_RECURSION compression pass: parameter arithmetic checked
+
+With α = ε/4, q = ⌈128/ε⌉, l = ⌈4b ln(128/ε)⌉, t = ⌈1024kbl/ε⌉ and
+h = ⌈ln(256l/(αε))/α⌉ the numbers close.
+
+* Retained fraction: ⌊V/(2b)⌋/V ≥ 1/(4b) for all V ≥ 2b (for
+  V < 4b use ⌊V/(2b)⌋ ≥ 1). So an empty window of l positions has
+  probability ≤ exp(−l/(4b)) ≤ ε/128.
+* Better representative: V/(q+1) ≤ εV/128. Cut charge:
+  2Vkl/t ≤ εV/(512b).
+* Two passes: W ≤ 2(ε/128 + ε/128 + ε/(512b))V < εV/4.
+* Escapes: (2Vl/α)·exp(−αh) ≤ εV/128.
+* Total αV/2 + W + M ≤ (1/8 + 1/4 + 1/128)εV < εV.
+
+I checked the arithmetic only. The structural claims (the triangular
+list of every l-th source, and that a live internal arc with at least
+2l positions has U(z) < D(w)) I read but did not test.
+
+Separately, a remark on the tester condition, in case it saves you a
+dead end. A tester whose tree is built from weight buckets alone
+cannot meet the score condition: on a direct sum of parallel pairs,
+Q can reverse every pair while keeping each pair adjacent in P, so
+every reversal is internal to a bucket. The tree has to follow the
+matroid (there, pairs as siblings). And a tester that builds one
+random level of the FUTURE_TREES hierarchy scores only about a 1/H
+share and still pays for the levels above it. So the tester condition
+looks to me as hard as "a quarter suffices", not easier.
