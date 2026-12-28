@@ -3347,3 +3347,7 @@ open LinearMatroid
 #print axioms LinearMatroid.TriplePaths.adaptive
 #print axioms LinearMatroid.TriplePaths.charge
 #print axioms LinearMatroid.TriplePaths.density
+#print axioms LinearMatroid.GeometricPaths.cheapest
+#print axioms LinearMatroid.GeometricPaths.redirect
+#print axioms LinearMatroid.GeometricPaths.discount
+#print axioms LinearMatroid.GeometricPaths.eleven

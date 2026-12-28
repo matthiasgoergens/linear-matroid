@@ -188,3 +188,19 @@ Almost every predecessor of any such tight set must therefore
 have diverging degree into it. The test still allows very dense
 exchange graphs. A universal construction forcing a linear deficit
 remains open.
+
+## Checks
+
+[Lean](../../LinearMatroid/GeometricPaths.lean) verifies the cheapest
+cocircuit implication given the individual span tests, the redirection
+through the contracted outsider, and the mixed cost bounds for every
+degree. The choice of private rows, full algorithm and path and
+probability arguments remain written proofs.
+
+The [checker](../../scripts/check_geometric_paths.py) runs the private
+shortcut with the two-forest prototype on every order of every binary
+rank-three identity presentation with two extra columns, plus seeded
+larger binary and Vámos examples. Of 15,680 cases, 11,750 met the
+hypothesis and agreed with ordinary greedy. Among these, 3,057 had
+several private neighbours of one outsider and 2,400 had an outsider
+with more than two improving neighbours.
