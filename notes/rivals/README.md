@@ -17,6 +17,7 @@
 * [`GROUP_LEAKAGE`](GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
 * [`HARD_SPLITS`](HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs
 * [`HOLD_BIN`](HOLD_BIN.md) — Two choices after filtering by span
+* [`IDEAL_RIVALS`](IDEAL_RIVALS.md) — Pair opposite shores while avoiding every known comparison
 * [`IMPROVING_PATHS`](IMPROVING_PATHS.md) — How many increasing paths do improving exchanges need?
 * [`LEAKAGE_RATE`](LEAKAGE_RATE.md) — The exponential cost of missing interactions
 * [`LOCAL_DECISION_PRICE`](LOCAL_DECISION_PRICE.md) — One price vector for all local experiments

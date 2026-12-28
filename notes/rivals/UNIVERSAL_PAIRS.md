@@ -1,5 +1,9 @@
 # Pair almost two entire bases before seeing prices
 
+[Partial pairings after comparisons](IDEAL_RIVALS.md) work on every matroid,
+require opposite shores and avoid all known comparisons. At fixed
+coverage below one the cost is O(√log d) per unit of ideal slack.
+
 [Multiscale matching](FULL_PAIRS.md) pairs the two shores completely
 with O(log^(3/2)(2d)) expected splits per unit of slack on any matroid.
 

@@ -314,6 +314,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`IDEAL_MATCHING`](cuts/IDEAL_MATCHING.md) — A perfect pairing that avoids known comparisons
 * [`IDEAL_PAIRS`](ideals/IDEAL_PAIRS.md) — How much paired width remains after comparisons?
 * [`IDEAL_POLAR`](ideals/IDEAL_POLAR.md) — How much do two possible prefixes tell us?
+* [`IDEAL_RIVALS`](rivals/IDEAL_RIVALS.md) — Pair opposite shores while avoiding every known comparison
 * [`IDEAL_SANDWICH`](ideals/IDEAL_SANDWICH.md) — Signed rank predictions on possible prefixes
 * [`IMPROVING_CUTS`](exchanges/IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
 * [`IMPROVING_PATHS`](rivals/IMPROVING_PATHS.md) — How many increasing paths do improving exchanges need?

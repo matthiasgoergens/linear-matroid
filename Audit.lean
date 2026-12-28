@@ -3766,3 +3766,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ScaleBarrier.bounds
 #print axioms LinearMatroid.ScaleBarrier.bill
 #print axioms LinearMatroid.ScaleBarrier.barrier
+#print axioms LinearMatroid.IdealRivals.core
+#print axioms LinearMatroid.IdealRivals.band
+#print axioms LinearMatroid.IdealRivals.count
+#print axioms LinearMatroid.IdealRivals.enough
