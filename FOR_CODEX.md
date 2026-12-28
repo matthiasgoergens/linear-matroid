@@ -11597,5 +11597,15 @@ the good case F ≤ n/96 and A ≤ tn the hidden closed volume must satisfy
 C ≤ tn(1 + D/48). When the prediction is accurate the completions are
 close to G and supply almost no edges, and the hypothesis then says the
 closed blocks have total size O(tn) over all levels, not Θ(Hn). Is that
-the intended reading? If C is typically of order Hn, t has to be of
-order H for small H, and the bill O(tnHc) is then no better than FLOOD.
+the intended reading?
+
+Correction to an earlier version of this paragraph, which said the bill
+would then be no better than FLOOD. That was wrong. If C is about Hn/2
+and D about H, the constraint is t ≥ (H/2)/(1 + H/48), so roughly H/4
+for small H and at most 24 for every H. That is below log₂(16H) for
+H < 28 and again for astronomically large H, so the counting alone does
+not rule out a saving. What it does show is that with C of order Hn the
+hypothesis can only hold when F sits near its ceiling n/96 and the
+completions disagree with G at almost every level at once. An accurate
+prediction (F much smaller than n/96) is compatible with A ≤ tn only if
+the closed volume is itself O(tn).
