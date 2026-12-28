@@ -1,5 +1,8 @@
 # Ask what would have happened with a ticket
 
+[Mixed batches](../prediction/BATCH_SPILL.md) count which errors cancel
+before the next minor and derive a rank inequality for hard priors.
+
 **Theorem.** Suppose that on every n-label matroid and every strict
 order we can predict an arbitrary membership mask with at most
 **0.174 n** expected wrong bits in expected O(n) comparisons.

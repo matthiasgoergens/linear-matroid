@@ -49,6 +49,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_SEEDS`](rivals/BATCH_SEEDS.md) — How many random bits buy the one-batch speedup?
 * [`BATCH_SELECTION`](batches/BATCH_SELECTION.md) — Unordered selection on overlapping sets
 * [`BATCH_SPAN`](exchanges/BATCH_SPAN.md) — Pay for a mark or restart there
+* [`BATCH_SPILL`](prediction/BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
 * [`BATCH_UPDATES`](batches/BATCH_UPDATES.md) — How a selection changes the possible batches
 * [`BATCH_VARIANCE`](channels/BATCH_VARIANCE.md) — Sum the variance drops across a batch of levels
 * [`BIASED_VOLUME`](pivots/BIASED_VOLUME.md) — One bit per label buys arbitrary hidden sampling rates

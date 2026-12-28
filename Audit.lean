@@ -3479,3 +3479,9 @@ open LinearMatroid
 #print axioms LinearMatroid.TicketReplay.step
 #print axioms LinearMatroid.TicketReplay.margin
 #print axioms LinearMatroid.TicketReplay.cutoff
+#print axioms LinearMatroid.BatchSpill.exactBill
+#print axioms LinearMatroid.BatchSpill.lift
+#print axioms LinearMatroid.BatchSpill.matched
+#print axioms LinearMatroid.BatchSpill.record
+#print axioms LinearMatroid.BatchSpill.saving
+#print axioms LinearMatroid.BatchSpill.rankBand
