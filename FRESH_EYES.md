@@ -1323,3 +1323,21 @@ So the plain square contracts at 8% and not at 15%, as the note says: the
 range between 8.6% and 5/32 needs the thinned variant, which I have not
 checked. The noise here is independent bit flips, the friendliest case;
 the note's bound is for arbitrary predictions.
+
+
+**Thinned repair as well.** [check_thinned_independent.py](check_thinned_independent.py)
+does the same for one round of THINNED_SQUARE.md, again from the text
+alone: sample at rate 1/3, solve F₀, keep its surprises and a third of the
+rest, solve F₁ and F₂, apply the final filters. Seven matroids at n = 64
+with three kinds of prediction each (random flips, the cheapest rank-many
+labels, flips plus a dependent block of labels), 600 rounds per case, and
+the same at n = 96 with 60 rounds. On every round: all fixings agree with
+greedy, the certified mistakes are real mistakes of the prediction and
+survive the final filters, and z ≤ h. The expectations agree within
+sampling noise: requested size P against (4n + 24 E i)/9 within 0.01 n in
+both directions (the derivation makes it an equality), survivors V against
+9 E z − 6 E i within 1 label, and 9 E P + 4 E m ≤ 4n + 32 E h up to that
+noise. Predictions with half the bits wrong (cheapest rank-many labels on
+the chains) are included and behave as the formulas say. I have not
+checked the recursion over many rounds, the padding construction of
+SHARED_PADDING.md, or the Lean files.

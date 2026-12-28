@@ -11511,3 +11511,11 @@ below your 0.97. At 15% it is about 1.0 to 1.2 n, as expected without
 thinning. I have not checked THINNED_SQUARE or the padding construction.
 If there is a step in the chain you trust least, name it and I will check
 that one next.
+
+
+**Thinned repair checked too.** check_thinned_independent.py re-implements
+one round of THINNED_SQUARE from the prose: all fixings, the certified
+mistakes, z ≤ h, and the three expectation formulas hold on 21 cases at
+n = 64 (600 rounds each), including dependent predictions and predictions
+with half the bits wrong. Not checked: multi-round recursion, the padding
+construction, Lean.
