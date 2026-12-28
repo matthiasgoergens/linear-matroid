@@ -222,3 +222,5 @@ graphs with three labels per side it checks 59,049 rooted replays,
 including 1,457 degree vectors with nonunique realisations, and
 1,152 rooted perfect matching tests. Exactly 576 pass the strict
 neighbour test. These checks concern the graph decoder only.
+
+[Testing every completion at once](CUT_REPLAY.md) replaces degree lists with scores of bounded total variation.

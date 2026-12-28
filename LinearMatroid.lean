@@ -817,3 +817,4 @@ import LinearMatroid.StreamReplay
 import LinearMatroid.SuffixLoss
 import LinearMatroid.HiddenTiers
 import LinearMatroid.LoadReplay
+import LinearMatroid.CutReplay

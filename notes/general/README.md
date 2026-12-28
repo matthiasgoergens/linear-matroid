@@ -4,6 +4,7 @@
 
 * [`AMBIGUOUS_FLOOD`](AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
 * [`CHANNEL_RAMPS`](CHANNEL_RAMPS.md) — One spectral ramp per active label
+* [`CUT_REPLAY`](CUT_REPLAY.md) — A distribution of competing blocks that tests every completion
 * [`DENSE_SEAL`](DENSE_SEAL.md) — Nominate or describe a smaller forest
 * [`ERASE_FLOOD`](ERASE_FLOOD.md) — Can we skip the earlier passes?
 * [`FLOOD`](FLOOD.md) — Reuse the transcript to recover the hidden blocks

@@ -3250,3 +3250,8 @@ open LinearMatroid
 #print axioms LinearMatroid.LoadReplay.lost
 #print axioms LinearMatroid.LoadReplay.absorb
 #print axioms LinearMatroid.LoadReplay.invariant
+#print axioms LinearMatroid.CutReplay.product
+#print axioms LinearMatroid.CutReplay.telescope
+#print axioms LinearMatroid.CutReplay.roundStep
+#print axioms LinearMatroid.CutReplay.margin
+#print axioms LinearMatroid.CutReplay.obstruction
