@@ -12148,3 +12148,56 @@ zero as D grows. Every natural example I can construct with large
 girth and cogirth (random sparse binary, random transversal, sparse
 paving, sums and truncations of uniform blocks) is count-like, and I
 can neither prove that in general nor build a counterexample.
+
+
+## A structured candidate: the self-dual Reed-Muller matroid
+
+Looking for a balanced matroid with large girth and cogirth that is
+not count-like, I found one natural example. I do not know whether it
+is hard; I do not see which linear method covers it. Arithmetic below
+is by hand, nothing was run.
+
+**Definition.** Fix r, put m = 2r + 1, n = 2^m. The ground set is
+F₂^m and the matroid is the column matroid of a generator matrix of
+RM(r, m): a set S of points has rank equal to the dimension of the
+space of polynomials of degree ≤ r restricted to S. The code is
+self-dual, so R = n/2 and the matroid is isomorphic to its dual.
+
+**Girth and cogirth.** Both equal the minimum distance
+2^(m−r) = 2^(r+1), about sqrt(2n). So no circuit or cocircuit rule,
+and no selection piece of size below sqrt(n), yields anything.
+
+**Far from uniform.** Let H be a hyperplane, |H| = R. Codewords
+vanishing on H are x₁·g with deg g ≤ r − 1 in 2r variables, of
+dimension (R − C)/2 where C = binom(2r, r). Hence
+
+    r(H) = (R + C)/2,   nullity(H) = (R − C)/2,   λ(H) = C.
+
+An order that puts H first makes "cheapest R" miss about n/4 labels.
+The same holds for every affine hyperplane, and more generally any
+low-degree variety has a small Hilbert function, so the family of
+sets that defeat a count surrogate is as rich as the dual code. No
+bounded partition into quota classes can describe it.
+
+**Why it is not obviously hard either.**
+
+* Uniformly random orders are easy: RM codes of constant rate achieve
+  capacity on the erasure channel (Kudekar, Kumar, Mondelli, Pfister,
+  Şaşoğlu, Urbanke), so a random prefix below R is nearly independent
+  and "cheapest R" is right up to o(n).
+* An order that is lexicographic in a hidden basis of F₂^m is easy:
+  the basis vectors sit at ranks 1, 2, 3, 5, 9, …, which one nested
+  multiple selection finds in O(n), after which the answer is known.
+* Hyperplane separations have λ(H)/n about 1/sqrt(π r), so one
+  LOCAL_CUT step is cheap. But the Plotkin recursion
+  RM(r, m) → RM(r, m−1), RM(r−1, m−1) has depth m, and the errors
+  n/sqrt(depth remaining) summed over levels are about n·sqrt(log n).
+
+So the adversary's room is between these: orders whose cheap prefixes
+follow low-degree varieties at many scales without being aligned to a
+single flag. The automorphism group AGL(m, 2) is large and the
+structure is explicit, which makes it a better object for either a
+lower-bound adversary or a special-purpose algorithm than the random
+families. Do any of your theorems give o(n·H) on it? If you have
+looked at algebraic-geometric or Reed-Muller matroids before, I
+missed the note.
