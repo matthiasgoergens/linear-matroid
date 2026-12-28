@@ -46,5 +46,6 @@
 * [`TARGET_PIVOTS`](TARGET_PIVOTS.md) — One private pivot search per target
 * [`TRIPLE_TABLE`](TRIPLE_TABLE.md) — Three released rows via two kinds of table search
 * [`UNION_BARRIER`](UNION_BARRIER.md) — Even the union can force sorting
+* [`UNORDERED_ANCHORS`](UNORDERED_ANCHORS.md) — One pilot and unordered nominees
 * [`WINDOW_GRAPH`](WINDOW_GRAPH.md) — How many edges do two cutoffs need?
 * [`XOR_FOUR`](XOR_FOUR.md) — Four released rows in binary matroids

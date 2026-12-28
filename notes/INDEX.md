@@ -780,6 +780,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`UNION_ROUTES`](adaptive-tests/UNION_ROUTES.md) — Unions with large, overlapping operands
 * [`UNIVERSAL_CONFLICTS`](prediction/UNIVERSAL_CONFLICTS.md) — A common sample for arbitrary matroids
 * [`UNIVERSAL_PAIRS`](rivals/UNIVERSAL_PAIRS.md) — Pair almost two entire bases before seeing prices
+* [`UNORDERED_ANCHORS`](projections/UNORDERED_ANCHORS.md) — One pilot and unordered nominees
 * [`UNORDERED_PRICES`](ideals/UNORDERED_PRICES.md) — One cutoff per set, without paying for their order
 * [`UNSEEN_FLOOD`](general/UNSEEN_FLOOD.md) — Count the winners an outsider will bring in
 * [`UNSORTED_ANCHORS`](packets/UNSORTED_ANCHORS.md) — Give each element the weight of its latest sampled predecessor

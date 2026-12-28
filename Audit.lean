@@ -3375,3 +3375,6 @@ open LinearMatroid
 #print axioms LinearMatroid.NomineeGaps.gap
 #print axioms LinearMatroid.NomineeGaps.split
 #print axioms LinearMatroid.NomineeGaps.walk
+#print axioms LinearMatroid.UnorderedAnchors.shorten
+#print axioms LinearMatroid.UnorderedAnchors.dichotomy
+#print axioms LinearMatroid.UnorderedAnchors.repeated

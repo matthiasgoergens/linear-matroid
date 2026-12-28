@@ -1,5 +1,7 @@
 # All short releases from sampled winners and their nominees
 
+[One unordered pilot](UNORDERED_ANCHORS.md) suffices if we include three-row releases after contracting its answer.
+
 [Randomising the pilot size](NOMINEE_GAPS.md) makes the extra cost of recovering the nominee order linear once the predecessor sets are known.
 
 [Peeling at one cut](LINK_PEEL.md) left an exceptional set of rows.

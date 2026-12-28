@@ -42,7 +42,39 @@ def check_anchors(B, order, rank, free, witnesses):
                     if not used.intersection(d):
                         used.update(d)
             pairs.update(frozenset((i, j)) for j in used)
+        # Unordered construction. Only compare each nominee to pilot winners.
+        cover = set()
+        basis = (B-r) | c
+        residual = {x: {i for i in B-r if rank((basis-{i}) | {x}) == len(B)}
+                    for x in set(z.values())}
+        for t in combinations(sorted(B-r), 4):
+            j = frozenset(t)
+            edges = set(map(frozenset, combinations(j, 2)))
+            if edges & cover:
+                continue
+            repeated = [i for i in j if all(z[a] == z[i] for a in j & residual[z[i]])]
+            if not repeated or any(len(j & residual[z[i]]) < 2 for i in j):
+                continue
+            for i in repeated:
+                test = (B-j) | {z[i]} | {x for x in c if pos[x] < pos[z[i]]}
+                if rank(test | {i}) == rank(test):
+                    break
+            else:
+                cover.update(edges)
+                # Charge only in the analysis, using the true earliest nominee.
+                i = min(j, key=lambda a: pos[z[a]])
+                assert i in repeated
+                full = (B-j) | set(order[:pos[z[i]]+1])
+                assert rank(full | {i}) > rank(full)
         for y, j in witnesses:
+            if len(j) == 4 and y not in reports:
+                if not any(y in free(r | (j-{i})) for i in j):
+                    assert j.isdisjoint(r)
+                    assert all(pos[z[i]] < pos[y] for i in j)
+                    assert all(len(j & residual[z[i]]) >= 2 for i in j)
+                    assert any(e <= j for e in cover)
+                    first = min(pos[z[i]] for i in j)
+                    assert sum(pos[z[i]] == first for i in j) >= 2
             if len(j) >= 2 and j.isdisjoint(r) and y not in reports:
                 assert any(e <= j for e in pairs)
 
