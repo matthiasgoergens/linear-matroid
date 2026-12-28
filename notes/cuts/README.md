@@ -5,6 +5,7 @@
 * [`COLOUR_POOL`](COLOUR_POOL.md) — One shortlist per block for adaptive local releases
 * [`CUT_DECAY`](CUT_DECAY.md) — Halving the interaction between cells
 * [`CUT_LOAD`](CUT_LOAD.md) — Pay for winners across a cut
+* [`FLEXIBLE_BLOCK`](FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions
 * [`FOUR_MASKS`](FOUR_MASKS.md) — Four guesses in a fixed priority order
 * [`GAUSSIAN_CUT`](GAUSSIAN_CUT.md) — Gaussian prices for overlapping tight-set guesses
 * [`GROUP_PORTAL`](GROUP_PORTAL.md) — Deterministic prediction when one key has many copies

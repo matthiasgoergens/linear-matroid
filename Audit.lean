@@ -3645,3 +3645,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RectangleSpan.height
 #print axioms LinearMatroid.ProbeTickets.Interleaved.interleaved
 #print axioms LinearMatroid.CappedPivot.forceBound
+#print axioms LinearMatroid.FlexibleBlock.restrictBlock
+#print axioms LinearMatroid.FlexibleBlock.certified
+#print axioms LinearMatroid.FlexibleBlock.gap

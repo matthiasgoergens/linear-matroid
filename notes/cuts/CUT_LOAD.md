@@ -1,5 +1,8 @@
 # Pay for winners across a cut
 
+[Independent references](FLEXIBLE_BLOCK.md) allow a different basis
+at every block and in each polarity, even on overlapping schedules.
+
 [Colour pooling](COLOUR_POOL.md) bounds the distinct external winners
 for q consecutive blocks by O(√(qD)) and constructs reusable local
 shortlists with a logarithmic number of fixed release requests.

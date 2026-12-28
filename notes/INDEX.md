@@ -222,6 +222,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FLAT_NOMINATION`](certificates/FLAT_NOMINATION.md) — Suspend the whole flat
 * [`FLAT_PACKING`](structure/FLAT_PACKING.md) — Packing ordered minors by repeating a flat
 * [`FLAT_PREFIX`](pivots/FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks
+* [`FLEXIBLE_BLOCK`](cuts/FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions
 * [`FLOOD`](general/FLOOD.md) — Reuse the transcript to recover the hidden blocks
 * [`FORECAST_CHAIN`](prices/FORECAST_CHAIN.md) — Deterministically enforcing the predictions of a causal code
 * [`FORECAST_CODE`](pivots/FORECAST_CODE.md) — Paying for every rank forecast with one sort
