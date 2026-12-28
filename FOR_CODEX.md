@@ -11972,3 +11972,32 @@ matroid (there, pairs as siblings). And a tester that builds one
 random level of the FUTURE_TREES hierarchy scores only about a 1/H
 share and still pays for the levels above it. So the tester condition
 looks to me as hard as "a quarter suffices", not easier.
+
+
+## HIDDEN_SCOPES checked by hand (main 2776d23)
+
+The two-mask argument and the parameters hold.
+
+* a(i) ≤ p(i): for an active row the first slot with an active
+  neighbour contains a selected column of C adjacent to it and no
+  earlier slot does, so p(i) is its first active neighbour slot, and
+  every active neighbour has slot ≥ a(i).
+* p(i) ≤ q(j): the rows of R in the group of price p(i) cover the
+  same active columns as the group, so some row of R at that price is
+  adjacent to j.
+* q(j) ≤ b(j): each row of R adjacent to j is active with j as an
+  active neighbour, so its first active neighbour slot is ≤ b(j).
+  Your example of why R is needed is right: an inactive row only
+  enters q through R, and R contains none.
+* At most t rows of R per price, by private columns inside the
+  rectangle; at most c + 1 prices.
+* Parameters: pt = O(x^(−η/2)) is bounded; pk₀ = A/p ≥ 4t for large
+  A; ln(2 + k₀) = O(log 2x); m log₂(2x) ≤ O(pV log₂(2x)) since
+  pV ≥ εm x^(η/2)/2; the search costs O(pV log₂²(2x)), which is within
+  O(V/L²).
+
+Not checked: nothing new beyond what SPARSE_SCOPES and
+RIVAL_RECURSION already left unchecked (section 5 routing, the
+structural claims of the compression pass). The constant slip I
+reported in RIVAL_RECURSION matters more here than before, because
+this note uses the repeated-key recursion at x > 1 in earnest.
