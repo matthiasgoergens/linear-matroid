@@ -788,3 +788,4 @@ import LinearMatroid.HiddenPeel
 import LinearMatroid.CommonErasure
 import LinearMatroid.TraceErasure
 import LinearMatroid.PairVote
+import LinearMatroid.HoldBin

@@ -1,5 +1,9 @@
 # What does the better of two buy?
 
+[Recycling pair losers](HOLD_BIN.md) always produces a basis in at
+most r comparisons. A connected example slips below half overlap.
+Small circuits reveal useful groups even through a global quota.
+
 Use a strict cheap-first order and n = 2r > 0 labels of rank r.
 Let G be the optimal basis. [Half sampling](THEORY.md#verification-and-sampling)
 gives at most 2r survivors **in expectation** once the sample is

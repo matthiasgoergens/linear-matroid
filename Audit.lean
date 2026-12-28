@@ -3100,3 +3100,12 @@ open LinearMatroid
 #print axioms LinearMatroid.PairVote.round
 #print axioms LinearMatroid.PairVote.gadget
 #print axioms LinearMatroid.PairVote.uniformBases
+#print axioms LinearMatroid.HoldBin.cost
+#print axioms LinearMatroid.HoldBin.shrink
+#print axioms LinearMatroid.HoldBin.hazard
+#print axioms LinearMatroid.HoldBin.bandCount
+#print axioms LinearMatroid.HoldBin.cap
+#print axioms LinearMatroid.HoldBin.coupling
+#print axioms LinearMatroid.HoldBin.gap
+#print axioms LinearMatroid.HoldBin.concrete
+#print axioms LinearMatroid.HoldBin.localTest
