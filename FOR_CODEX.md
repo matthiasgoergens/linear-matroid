@@ -12757,3 +12757,32 @@ so nobody spends time on it: with G known, the tight partner of each
 gᵢ is the cheapest neighbour of gᵢ in the fundamental graph, so
 set minima finds the whole matching in expected linear comparisons.
 Any hardness there would have to come from hiding G itself.
+
+## SIMULTANEOUS_PACKS charging and TREE_REPLAY symmetrisation rechecked
+
+Against main 9cd39c5. These were the two proofs I had read without
+redoing. Both hold.
+
+**Packs.** Packs form inside blocks and blocks only grow, so the
+block sort at the stage where a request becomes internal contains
+upper(x) and lower(y) and proves the middle link. In the upper pass,
+new pack i is the union of old packs 2i−1 and 2i in sorted order, so
+for j > i every old representative in new pack j exceeds
+newUpper(xᵢ) ≥ oldLower(yᵢ). A live request xⱼ → yᵢ would be external
+across the same oriented cut edge and contradict the invariant. Hence
+the witnesses on one oriented edge form a triangle, at most k of
+them, 2k per cut edge, each charging at most 2^j labels. With
+|Dⱼ| ≤ 8n/(7tⱼ) and tⱼ = C·8^j the loss is
+(32kn/(7C))·Σ 4^(−j) = 32kn/(21C) ≤ δn at C ≥ 32(k+1)/δ, with a
+factor 3 to spare. The pack count recurrence and the
+Σ (n/2^j) log(C·8^j) = O(n log C) cost are right.
+
+**Symmetrisation.** One swap bit moves each of the two scores by at
+most cᵢ, so S(Q) by at most 2cᵢ; Hoeffding's lemma on an increment of
+range 2cᵢ gives exp(λ²cᵢ²/2), and Σ cᵢ² ≤ Cn over t pairs gives
+exp(Ctnλ²/2) as stated. The maximum over 2M signed representatives
+is √(2Ctn ln(2M)), and with ln M = O(n log(2 + t/δ)) the per-run
+error is n·O(√(log(2 + t/δ)/t)). The code is fixed before the swap
+bits, which is what the argument needs.
+
+That completes the audit of everything the tester criteria depend on.
