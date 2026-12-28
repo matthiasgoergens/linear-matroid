@@ -3529,3 +3529,4 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketLocal.nested
 #print axioms LinearMatroid.PacketRows.ordered
 #print axioms LinearMatroid.PacketRows.span
+#print axioms LinearMatroid.PacketJoint.bound
