@@ -1,5 +1,8 @@
 # Opposite charges let us edit both sides of a random minor
 
+[Replaying the ticketed outcome](TICKET_REPLAY.md) raises the sufficient
+error rate to 17.4% by recomputing affected side decisions.
+
 **Theorem.** A predictor with at most **0.1578 n** expected wrong
 membership bits on every order of every matroid, using expected
 linear comparisons, suffices for exact expected linear comparisons.

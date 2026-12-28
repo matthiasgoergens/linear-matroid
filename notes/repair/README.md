@@ -20,4 +20,5 @@
 * [`SIGNED_SQUARE`](SIGNED_SQUARE.md) — Opposite charges let us edit both sides of a random minor
 * [`SQUARE_REPAIR`](SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
 * [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest
+* [`TICKET_REPLAY`](TICKET_REPLAY.md) — Ask what would have happened with a ticket
 * [`TWO_RATES`](TWO_RATES.md) — Thin the predictable labels or promote the surprises

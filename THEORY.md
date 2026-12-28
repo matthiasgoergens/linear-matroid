@@ -36,8 +36,9 @@ O(n + (∑ λ) log k) expected comparisons even with adversarial interleaving.
 comparisons given any basis missing k winners, without knowing k,
 where b = 1 + log₂(1 + log₂ n).
 
-[Constant-error prediction](notes/repair/PREDICT.md) suffices for a Las Vegas linear
-comparison bound if we can predict anew in each recursive call.
+[Ticket replay](notes/repair/TICKET_REPLAY.md) gives a Las Vegas linear
+comparison bound if on every input we can predict a membership mask
+with at most 17.4% expected wrong bits in expected linear comparisons.
 
 ## Greedy facts used throughout
 

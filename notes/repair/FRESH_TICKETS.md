@@ -1,5 +1,8 @@
 # Choose both follow-up samples after solving the first one
 
+[Replaying the ticketed outcome](TICKET_REPLAY.md) raises the sufficient
+error rate to 17.4% by recomputing affected side decisions.
+
 In [thinned repair](THINNED_SQUARE.md) we passed a random third of
 the predictable labels of a solved sample to the two follow-up
 problems. We can instead **offer tickets to labels that were never

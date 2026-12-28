@@ -3472,3 +3472,10 @@ open LinearMatroid
 #print axioms LinearMatroid.FreshTickets.benchmark
 #print axioms LinearMatroid.FreshTickets.cover
 #print axioms LinearMatroid.FreshTickets.combine
+#print axioms LinearMatroid.TicketReplay.rates
+#print axioms LinearMatroid.TicketReplay.redraw
+#print axioms LinearMatroid.TicketReplay.localBill
+#print axioms LinearMatroid.TicketReplay.signedBill
+#print axioms LinearMatroid.TicketReplay.step
+#print axioms LinearMatroid.TicketReplay.margin
+#print axioms LinearMatroid.TicketReplay.cutoff
