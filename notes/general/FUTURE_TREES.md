@@ -1,5 +1,9 @@
 # Pay for hidden splits by counting public continuations
 
+[Charging average visits](PACKED_FUTURE.md) gives exact expected
+O(n H log₂(2H)) comparisons for H = 1 + packing depth. The predictor
+can use the maximum average number of active visits over legal trees.
+
 **Theorem (written proof).** Put H = 1 + log* n with binary logs.
 On every n-element matroid a deterministic algorithm predicts a basis
 missing at most n/96 members of the minimum basis in

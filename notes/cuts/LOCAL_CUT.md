@@ -1,5 +1,10 @@
 # How much does it cost to ignore the interleaving?
 
+[Interleaving diameter](../general/PACKED_FUTURE.md#a-sharp-interleaving-bound)
+is at most 2K. Thus concatenating blocks in any public order gives
+a basis with at most 2K misses. Disjoint parallel pairs show the
+factor two is sharp for arbitrary concatenation.
+
 [Merging competing packets](../rivals/PACKET_RIVALS.md) uses sampled
 contractions to discover small groups, with an O(d³) approximation
 to the best maximum connectivity of unions of groups of size at most d.

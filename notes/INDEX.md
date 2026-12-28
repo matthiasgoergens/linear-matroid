@@ -387,6 +387,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ORDER_ENTROPY`](entropy/ORDER_ENTROPY.md) — How much randomness does matroid greedy need?
 * [`ORDER_PROMISES`](entropy/ORDER_PROMISES.md) — Does entropy sensitivity imply linear decision-tree depth?
 * [`ORDER_REPAIR`](repair/ORDER_REPAIR.md) — Using a solver with an unreliable order promise
+* [`PACKED_FUTURE`](general/PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition
 * [`PACKET_ANCHORS`](packets/PACKET_ANCHORS.md) — Predicting packet counts with a single sample
 * [`PACKET_DISAGREEMENT`](packets/PACKET_DISAGREEMENT.md) — Which mistakes can we switch independently?
 * [`PACKET_FLIP`](packets/PACKET_FLIP.md) — One flipped coin witnesses a packet error

@@ -1,5 +1,9 @@
 # Recover the trigger order from two counts per block
 
+[Charging average visits](PACKED_FUTURE.md) gives exact expected
+O(n H log₂(2H)) comparisons for H = 1 + packing depth. The predictor
+can use the maximum average number of active visits over legal trees.
+
 Let h be the [packing depth](../cuts/PACKING_DEPTH.md#the-obstruction)
 with the default base level. Put H = 1+h. On every n-element matroid
 there is a **deterministic** comparison algorithm predicting a set

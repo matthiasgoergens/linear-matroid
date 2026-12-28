@@ -1,5 +1,9 @@
 # Paying for the order by the size of each closed block
 
+[Charging average visits](../general/PACKED_FUTURE.md) gives exact expected
+O(n H log₂(2H)) comparisons for H = 1 + packing depth. The predictor
+can use the maximum average number of active visits over legal trees.
+
 [Recovering trigger order](../general/PORTAL_FLOOD.md) improves the bound at
 packing depth h to O(n H log₂²(2H)) for H = 1+h. Prediction is
 deterministic. Exact optimisation uses randomised repair.

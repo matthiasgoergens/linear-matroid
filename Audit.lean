@@ -3269,3 +3269,8 @@ open LinearMatroid
 #print axioms LinearMatroid.FutureTrees.dropNonneg
 #print axioms LinearMatroid.FutureTrees.telescope
 #print axioms LinearMatroid.FutureTrees.accuracy
+#print axioms LinearMatroid.PackedFuture.transfer
+#print axioms LinearMatroid.PackedFuture.perm
+#print axioms LinearMatroid.PackedFuture.diameter
+#print axioms LinearMatroid.PackedFuture.accuracy
+#print axioms LinearMatroid.PackedFuture.depthBill

@@ -1,5 +1,9 @@
 # Research status, 28 December 2026
 
+[Charging average visits](notes/general/PACKED_FUTURE.md) gives exact expected
+O(n H log₂(2H)) comparisons for H = 1 + packing depth. The predictor
+can use the maximum average number of active visits over legal trees.
+
 **[Counting future splits](notes/general/FUTURE_TREES.md)** gives deterministic
 prediction and exact expected O(n H log₂(2H)) comparisons on every
 matroid, H = 1 + log* n. A single pass prices each split by how
