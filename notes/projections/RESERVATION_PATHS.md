@@ -1,5 +1,8 @@
 # When can we hide a batch by changing its prices?
 
+[Half votes](HALF_VOTES.md) give an unconditional prediction
+advantage from the same projection, for any release set on two bases.
+
 [Nominee layers](NOMINEE_LAYERS.md) remove many distinct replacements
 at once. Here is a different test that permits an entire uniform
 selection in one batch, even if every winner nominates the same

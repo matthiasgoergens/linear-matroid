@@ -882,3 +882,4 @@ import LinearMatroid.PacketEscape
 import LinearMatroid.CriticalCopies
 import LinearMatroid.NomineeLayers
 import LinearMatroid.ReservationPaths
+import LinearMatroid.HalfVotes

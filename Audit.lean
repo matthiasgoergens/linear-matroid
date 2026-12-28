@@ -3551,3 +3551,10 @@ open LinearMatroid
 #print axioms LinearMatroid.ReservationPaths.release
 #print axioms LinearMatroid.ReservationPaths.budget
 #print axioms LinearMatroid.ReservationPaths.hideCopy
+#print axioms LinearMatroid.HalfVotes.along
+#print axioms LinearMatroid.HalfVotes.exclusive
+#print axioms LinearMatroid.HalfVotes.forward
+#print axioms LinearMatroid.HalfVotes.gain
+#print axioms LinearMatroid.HalfVotes.margin
+#print axioms LinearMatroid.HalfVotes.partitionClosed
+#print axioms LinearMatroid.HalfVotes.truncate
