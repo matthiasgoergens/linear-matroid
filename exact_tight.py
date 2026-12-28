@@ -133,17 +133,22 @@ def main():
     rng = random.Random(seed)
     best = {}
     hist = {}
+    gaps = {}
     for _ in range(samples):
         R = fixed or rng.randrange(2, n - 1)
         vecs = [1 << i for i in range(R)] + [rng.randrange(1, 1 << R) for _ in range(n - R)]
         rk = rank_table(vecs)
         orders = tight_orders(n, rk)
         d = solve(n, orders)
+        count = (len({g for _, g in orders}) - 1).bit_length()
+        gaps[d - count] = gaps.get(d - count, 0) + 1
         hist[R, d] = hist.get((R, d), 0) + 1
         if d > best.get(R, (0,))[0]:
             best[R] = (d, vecs, len(orders))
     for key in sorted(hist):
         print("rank %d: %d comparisons for %d matroids" % (key[0], key[1], hist[key]))
+    for g in sorted(gaps):
+        print("minimax exceeds the counting bound by %d for %d matroids" % (g, gaps[g]))
     for R in sorted(best):
         print("rank %d worst: %d comparisons (n - R = %d), %d tight orders, vectors %s"
               % (R, best[R][0], n - R, best[R][2], best[R][1]))
