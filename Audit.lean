@@ -3439,3 +3439,7 @@ open LinearMatroid
 #print axioms LinearMatroid.TransposeForest.leaf
 #print axioms LinearMatroid.SupportElimination.boundary
 #print axioms LinearMatroid.SupportElimination.winner
+#print axioms LinearMatroid.TripleBoundary.kernel
+#print axioms LinearMatroid.TripleBoundary.injective
+#print axioms LinearMatroid.TripleBoundary.eliminate
+#print axioms LinearMatroid.TripleBoundary.triple

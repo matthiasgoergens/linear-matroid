@@ -141,3 +141,5 @@ for all 689 binary matrices with each dimension from zero through three,
 checks the direct submatrix route through T.
 
 [Large minors can retain the whole description](../adaptive-tests/MINOR_RECTANGLE.md), even on inputs where selection and repair suffice.
+
+[Private triangles](../graphic/TRIPLE_BOUNDARY.md) retain the equivalence at arbitrarily large fixed separation between degree-three rows.

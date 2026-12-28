@@ -14,3 +14,4 @@
 * [`SPLIT_FOREST`](SPLIT_FOREST.md) — Two spanning forests find the splitting columns
 * [`SUPPORT_ELIMINATION`](SUPPORT_ELIMINATION.md) — Eliminating a block of rows and passing its spare candidates on
 * [`TRANSPOSE_FOREST`](TRANSPOSE_FOREST.md) — Turning predecessor supports around
+* [`TRIPLE_BOUNDARY`](TRIPLE_BOUNDARY.md) — One returning triple per block can carry the sparse binary problem

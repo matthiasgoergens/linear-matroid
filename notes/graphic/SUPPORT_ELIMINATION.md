@@ -169,3 +169,5 @@ decision on binary and Vámos instances, and exercises the cubic
 construction on the triangular prism. Large structural costs and
 the direct path scans in the prototype are outside the theoretical
 comparison bound.
+
+[Private triangles](TRIPLE_BOUNDARY.md) show that one returning triple per block already captures arbitrary sparse binary instances.
