@@ -1,5 +1,9 @@
 # Learning where to compare from sampled trees
 
+[Choosing rivals after sampling](TREE_REPLAY.md) gives a constant
+number of adaptive tester runs for certain random tree distributions.
+The matching can change with the sample. The general case remains open.
+
 [Recursive rival discovery](RIVAL_RECURSION.md) allows fresh
 linear-cost tester runs on ordinary inputs if repeated priorities
 save a logarithmic factor raised to any fixed power greater than one.

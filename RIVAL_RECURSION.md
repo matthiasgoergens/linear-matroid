@@ -1,5 +1,9 @@
 # Pay for rival discovery again on a smaller set of priorities
 
+[Choosing rivals after sampling](TREE_REPLAY.md) gives a constant
+number of adaptive tester runs for certain random tree distributions.
+The matching can change with the sample. The general case remains open.
+
 [Sampling adaptive trees](ADAPTIVE_TREES.md) left a gap. Discovering
 rivals can require linear work even for a very weak test. Paying that
 cost on every independent draw could lose a factor of log of log-star.

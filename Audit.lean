@@ -3158,3 +3158,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketRivals.detectable
 #print axioms LinearMatroid.PacketRivals.decideEdge
 #print axioms LinearMatroid.PacketRivals.budget
+#print axioms LinearMatroid.TreeReplay.transport
+#print axioms LinearMatroid.TreeReplay.triangle
+#print axioms LinearMatroid.TreeReplay.change

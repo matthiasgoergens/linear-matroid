@@ -5,6 +5,10 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
+[Choosing rivals after sampling](TREE_REPLAY.md) gives a constant
+number of adaptive tester runs for certain random tree distributions.
+The matching can change with the sample. The general case remains open.
+
 [Merging competing packets](PACKET_RIVALS.md) uses sampled
 contractions to discover small groups, with an O(d³) approximation
 to the best maximum connectivity of unions of groups of size at most d.
