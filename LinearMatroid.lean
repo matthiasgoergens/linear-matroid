@@ -858,3 +858,4 @@ import LinearMatroid.TransposeForest
 import LinearMatroid.SupportElimination
 import LinearMatroid.TripleBoundary
 import LinearMatroid.LiveCycles
+import LinearMatroid.DefectRoutes

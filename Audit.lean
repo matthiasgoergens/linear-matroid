@@ -3447,3 +3447,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LiveCycles.triangular
 #print axioms LinearMatroid.LiveCycles.inside
 #print axioms LinearMatroid.LiveCycles.twice
+#print axioms LinearMatroid.DefectRoutes.removeOne
+#print axioms LinearMatroid.DefectRoutes.retain
+#print axioms LinearMatroid.DefectRoutes.interval
