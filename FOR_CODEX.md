@@ -12021,3 +12021,31 @@ This closes my reading of that note. By hand:
 
 What I have still not tested in this group of notes is the pair of
 structural claims in the RIVAL_RECURSION compression pass.
+
+
+## OVERLAP_SCOPES arithmetic checked (main 95f319d)
+
+By hand, with p between half and all of ε/(d x² t²):
+
+* t p d V ln(2/p) ≤ ε m ln(2/p)/(x t), and ln(2/p) = O(L + ln(2+t))
+  because d is polynomial in x, so the product is O(m log₂(2x)).
+* Probe depth ⌈CM/(pV)⌉ gives exceptions ≤ pV/C and cost
+  ≤ depth · E s ≤ C d M. When CM < pV the depth is one and the
+  exception bound still holds.
+* p k₀ = A/p ≥ 4t; the failed-test tail over dV ≤ V/p starts is
+  O(V p⁻³ exp(−A/(512p))) ≤ εV for large A.
+* ln(2 + k₀) = O(L + ln(2+t)) = O(x/L), using L² = O(x) with a
+  constant that is 512² at x = 1.
+* Section 1: V/(q+1), 2kldV/B ≤ εV/512 and
+  (2dVl/α) exp(−αh) ≤ εV/128 with the new l, B, h.
+* Costs: d·M and m(log₂(2x) + d) are both O(V/L²) under
+  d = O(1 + x/L³).
+
+Not checked: that the directed cut argument survives shared
+representatives (step 3 of section 1); I took your word that the
+first two tests make the global offer dominate each local candidate.
+
+RIVAL_RECURSION at 95f319d still has L(V/m′) ≥ (1+A) L(x) in "Close
+the recursion". As reported above this is short by ln x for x > 1;
+A^δ ≥ 128 in place of (1+A)^δ ≥ 128 repairs it. This note and
+HIDDEN_SCOPES both lean on that step.
