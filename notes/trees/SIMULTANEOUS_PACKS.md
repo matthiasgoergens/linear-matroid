@@ -153,5 +153,5 @@ prices. It says nothing superlinear about finding one optimum.
 [Lean](../../LinearMatroid/SimultaneousPacks.lean) checks the local invariant
 step, triangular obstruction, reversal and transitive certificate.
 The scheduling, counting and lower bound are written proofs.
-[Finite replay](../../check_simultaneous_packs.py) tests both passes and the
+[Finite replay](../../scripts/check_simultaneous_packs.py) tests both passes and the
 resulting transitive closure with deliberately aggressive compression.

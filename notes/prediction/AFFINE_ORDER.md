@@ -203,7 +203,7 @@ lexicographic polynomial separation rule by recursion on Boolean
 functions, the direction comparison, the overlap inequality and
 some second-moment algebra. The polynomial representation and
 invariance, probability argument and orbit count remain written
-proofs. [The checker](../../check_affine_order.py) compares actual binary
+proofs. [The checker](../../scripts/check_affine_order.py) compares actual binary
 column scans with recovery, enumerates all 1,344 affine orders in
 dimension three and checks the batch posteriors there. It also
 tests random larger maps and the ball overlaps through m = 9.

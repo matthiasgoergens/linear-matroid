@@ -100,5 +100,5 @@ total vertex incidence suffices, even if the edge count is quadratic.
 [Lean](../../LinearMatroid/StableMatching.lean) checks stability of unique
 optima, restriction and composition, the pending implication and
 the geometric ledger. The transversal reduction and comparison
-algorithm are written proofs. The [checker](../../check_stable_matching.py)
+algorithm are written proofs. The [checker](../../scripts/check_stable_matching.py)
 uses sorted keys and direct scans in place of the costed routines.

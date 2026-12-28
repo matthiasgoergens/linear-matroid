@@ -120,7 +120,7 @@ r(Fⱼ ∪ Pⱼ) − |Fⱼ| of them. Therefore
     |P − G| ≤ |H| + ∑ⱼ [q − r(Fⱼ ∪ Pⱼ)].
 
 Both charges can be computed. This is the score returned by
-[the prototype](../../prefix_blocks.py), with no need to solve any
+[the prototype](../../scripts/prefix_blocks.py), with no need to solve any
 ordinary minor. A score of zero certifies the answer. A small
 score bounds the cost of [repair](../repair/SQUARE_REPAIR.md) with symmetric
 difference at most twice the score.
@@ -192,7 +192,7 @@ the selection deficit identity, prefix saturation arithmetic, the
 mixed rank identity under the projected rank assumptions and the
 distinct vanishing step calculation. The assignment construction,
 dual interpretation, block discovery and algorithm assembly are
-written arguments. Run `python3 -B check_prefix_blocks.py` for
+written arguments. Run `python3 -B scripts/check_prefix_blocks.py` for
 small exhaustive binary examples, interleaved blocks, uniform and
 Vámos tests, and comparison with direct greedy. The test extrema
 use scans, so the tests check correctness rather than complexity.

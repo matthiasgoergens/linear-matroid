@@ -165,7 +165,7 @@ record priors. Whether it is always excluded remains open.
 decoding comparisons to old groups, the minimum-date implication,
 common cut, separation and final accounting. The finite poset
 iteration, alternative-order construction and likelihood argument
-are written proofs. [Tests](../../check_date_frontier.py) replay the list
+are written proofs. [Tests](../../scripts/check_date_frontier.py) replay the list
 code without giving dates to the decoder, reconstruct possible edges
 by stub matching and exercise small packs on synthetic graphs. They
 use only graph and interval implications, so they test the weaker

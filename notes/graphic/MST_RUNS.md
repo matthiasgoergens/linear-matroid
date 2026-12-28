@@ -291,7 +291,7 @@ path induction given the competition inequalities. It also checks
 the reverse scan’s local safety and budget invariants,
 the cut recolouring step and the final 5m/16 arithmetic. The implementation
 invariants, graph reduction and RAM bound above are mathematical proofs,
-not end-to-end Lean theorems. [Reference checks](../../check_run_frontier.py)
+not end-to-end Lean theorems. [Reference checks](../../scripts/check_run_frontier.py)
 use slow scans and Kruskal to isolate the candidate containment test.
 They check that the structural flags cover the weight-based audit and
 use the structural flags for the graph reduction. They include earlier pairing levels to exercise errors on small inputs.

@@ -214,7 +214,7 @@ the count movement inequalities and the final prefix conversion.
 clock construction. Sampling, second moments, implementation of
 the count oracle and overall composition remain written arguments.
 
-Run `python3 -B check_packet_anchors.py`. The checker computes hidden
+Run `python3 -B scripts/check_packet_anchors.py`. The checker computes hidden
 orders for verification, exhausts red choices on erroneous target
 times, and reconstructs the final greedy basis from counts and IDs.
 It uses enumeration, not the comparison-efficient count solver.

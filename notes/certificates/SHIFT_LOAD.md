@@ -310,6 +310,6 @@ the product count for prescribed digit lists. The ticket bounds
 use [LocalLoad.lean](../../LinearMatroid/LocalLoad.lean). The construction,
 probability estimates and composition remain written proofs.
 
-Run `python3 -B check_shift_load.py` for binary elimination on five
+Run `python3 -B scripts/check_shift_load.py` for binary elimination on five
 small instances. It checks both public bases, simplicity, cosimplicity,
 connectivity and the exact W support at every shift vector.

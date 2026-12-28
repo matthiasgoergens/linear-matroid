@@ -158,7 +158,7 @@ and victim arithmetic, policy mixture and final strict margin. The
 couplings, probability induction, implementation of the filters and
 assembly of the recursive tree are written arguments.
 
-[Exact enumeration](../../check_pilot_square.py) checks the victim fixings,
+[Exact enumeration](../../scripts/check_pilot_square.py) checks the victim fixings,
 per-rate charge identity, marked group monotonicity and variance bound
 in 79,461 weighted cases on small uniform, loop/parallel and Vámos
 instances. It tests fixed marked groups, without assuming a predictor.

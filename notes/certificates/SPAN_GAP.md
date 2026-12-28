@@ -168,6 +168,6 @@ extra labels between firings, equivalent by diminishing returns.
 recursive numerical rank inequality given its five child bounds.
 [WireGap.lean](../../LinearMatroid/WireGap.lean) supplies the score lemma.
 The graph and extension constructions and algorithmic composition
-above are written proofs. Run [check_span_gap.py](../../check_span_gap.py)
+above are written proofs. Run [scripts/check_span_gap.py](../../scripts/check_span_gap.py)
 for subset DP checks on the first two doubled instances and
 independence numbers through 25 vertices.

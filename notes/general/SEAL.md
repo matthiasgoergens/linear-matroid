@@ -307,7 +307,7 @@ algorithm, grouping invariant, counting and probability arguments
 are written proofs. The executable theorem in [SplitCorrect](../../LinearMatroid/SplitCorrect.lean)
 still concerns the previous O(n log log n) algorithm.
 
-[The small-instance checker](../../check_seal.py) builds advice by
+[The small-instance checker](../../scripts/check_seal.py) builds advice by
 enumerating orders of three binary examples and the Vámos matroid.
 For thresholds 1, 2 and 3 it tries all forests of the indicated
 degrees, checks the decoded partition and every crossing price,

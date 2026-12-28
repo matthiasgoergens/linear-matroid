@@ -207,7 +207,7 @@ to the solver.
 [Lean](../../LinearMatroid/ContactForest.lean) verifies signed cost and
 degree decoding given the two optimality conditions, geodesic tie
 handling, radial distance and path propagation, and packing arithmetic.
-[Finite tests](../../check_contact_forest.py) check lexicographic decoding
+[Finite tests](../../scripts/check_contact_forest.py) check lexicographic decoding
 by exhaustive degree tables, threshold connectivity, contraction
 and packing on binary and Vámos examples. The MST, information and
 full algorithm arguments are written proofs.

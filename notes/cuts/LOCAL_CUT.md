@@ -132,7 +132,7 @@ exact recovery and safety on each side, the two-sided miss bound
 for a prediction covering the pools, and the numerical orientation
 inequalities given the rank identities. The dual interpretation,
 flip search, lower bound and comparison accounting above are
-mathematical arguments. [check_local_cut.py](../../check_local_cut.py)
+mathematical arguments. [scripts/check_local_cut.py](../../scripts/check_local_cut.py)
 checks all locally maximal cuts up to complement on random binary
 examples, including dual padding and exact completion.
 

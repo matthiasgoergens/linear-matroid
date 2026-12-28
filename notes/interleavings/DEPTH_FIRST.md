@@ -156,7 +156,7 @@ q, mean final count x and rank minus reference occupancy g. It proves
 At the root q=d=b and g=z=0. The Lean theorem assumes a tree of
 counts satisfying the split and averaging identities. The translation
 from legal orders, initial deletion and hypercube proof are written
-arguments. Run `python3 -B check_depth_first.py` for independent
+arguments. Run `python3 -B scripts/check_depth_first.py` for independent
 augmenting-path scans on the cube, exhaustive through h=4.
 
 For bounded parallel depth, small mean error on this experiment is

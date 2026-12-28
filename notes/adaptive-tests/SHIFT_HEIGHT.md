@@ -264,7 +264,7 @@ contexts. The translation representation, averaging over priorities
 and assembly of the lower bound are written arguments. The quadratic
 local bound is also a written proof.
 
-Run `python3 check_shift_height.py` for small simultaneous contexts,
+Run `python3 scripts/check_shift_height.py` for small simultaneous contexts,
 exhaustive sign trees with random implication rules and interleaved
 legality checks.
 

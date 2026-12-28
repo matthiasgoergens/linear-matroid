@@ -151,7 +151,7 @@ expected split count at least m/2. This proves sharpness for any
 fixed fraction in (0,1). Already on eight labels every mask in this
 family has s(A) = 2 and splits a given pair with probability 4/7.
 The factor must be at least 2m/7, attained for m = 3,4 in the
-[finite check](../../check_universal_pairs.py).
+[finite check](../../scripts/check_universal_pairs.py).
 
 [Lean](../../LinearMatroid/UniversalPairs.lean) checks the charge for
 exceptions, the response to a weighted family given the threshold

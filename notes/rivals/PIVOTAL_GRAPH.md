@@ -227,6 +227,6 @@ or exploit the small-D case at all scales.
 comparison, summation of the split price given the row and matching
 bounds, the conditional probability jump and the exchange inequality.
 The probability, KKL, matching and hard-prior arguments are written
-proofs. [Exact tests](../../check_pivotal_graph.py) integrate the rank and
+proofs. [Exact tests](../../scripts/check_pivotal_graph.py) integrate the rank and
 pivotal polynomials on every ordered binary split of 24 small binary
 examples with varying shifts, Vámos and the sharp parallel pair.

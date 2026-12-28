@@ -126,8 +126,8 @@ problem for the staircase.
   `one_copy` for threshold semantics, including mixed outcomes and
   arbitrary branching. The group construction and volume corollary
   for multiplicities above are written arguments.
-* [descent.py](../../descent.py) implements both methods. Run
-  `python3 -B check_descent.py`. On the seeded 50,000-label branching
+* [scripts/descent.py](../../scripts/descent.py) implements both methods. Run
+  `python3 -B scripts/check_descent.py`. On the seeded 50,000-label branching
   case, the first chain has sizes 50000, 6258, 786 and the residue has
   17617 labels. Both orientations of a 5000-label staircase start
   with 627 representatives. These are comparison-model experiments.

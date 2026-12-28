@@ -136,7 +136,7 @@ unknown exceptional labels could hide quadratically many improvements.
 identity and the per-column summed injection for any sample-dependent
 neighbourhood, requiring stability under the particular toggle counted.
 The matroid interpretation and recursive reduction above are written
-proofs. [check_free_rows.py](../../check_free_rows.py) enumerates all samples
+proofs. [scripts/check_free_rows.py](../../scripts/check_free_rows.py) enumerates all samples
 on small binary examples, checking sensitivity against independent
 greedy solves and all three bounds (2). Here q means |B| in (2),
 which does not require two supplied bases.

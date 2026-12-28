@@ -197,7 +197,7 @@ remain written proofs. [Guarded cubes](GUARDED_CUBES.md) allow sets
 of arbitrary size including pair comparisons in each round. Their
 lower bound concerns a different query model.
 
-[The checker](../../check_pair_oracle.py) enumerates all feasible swaps
+[The checker](../../scripts/check_pair_oracle.py) enumerates all feasible swaps
 for 64 bases at k = 1 and 10,560 at k = 2. It verifies self-duality,
 the common pool bound and availability of every padded test. It also
 checks tightness and the greedy answer on all 384 promised orders

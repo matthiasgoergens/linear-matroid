@@ -150,5 +150,5 @@ actual joint law with a product when computing the optimum.
 [Lean](../../LinearMatroid/MaskEntropy.lean) checks the count inequality
 used to charge the two errors and the layer recurrence. The rank,
 forecast integration and permutation routing arguments are written
-proofs. [Small tests](../../check_mask_switch.py) enumerate all possible
+proofs. [Small tests](../../scripts/check_mask_switch.py) enumerate all possible
 transfers for random switches on binary and Vámos matroids.

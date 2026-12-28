@@ -119,7 +119,7 @@ pattern likelihood inequality by induction, the cut and pivotal
 tests for the example, and numerical implications. The rank-drop
 lemma is in [GroupLeakage.lean](../../LinearMatroid/GroupLeakage.lean).
 The random experiment, integration and representation argument
-remain written proofs. [Exact checks](../../check_leakage_rate.py)
+remain written proofs. [Exact checks](../../scripts/check_leakage_rate.py)
 enumerate contracted subsets and group cuts for the example through
 d = 7 and 500 seeded binary instances. They test the formulas,
 not sharpness of the constant. Is the two-group example extremal?

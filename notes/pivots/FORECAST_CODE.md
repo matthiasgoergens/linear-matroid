@@ -245,9 +245,9 @@ and the weighted-search comparison bound from mass halving.
 The random-tree analysis, summability, compact subset encoding
 and algorithmic reductions are written proofs.
 
-[The compiler](../../forecast_code.py) tries all orders and minimises
+[The compiler](../../scripts/forecast_code.py) tries all orders and minimises
 over all binary split trees by dynamic programming. The generated
 sorter sees only a comparison callback. Run
-`python3 -B check_forecast_code.py` for exhaustive tests on three
+`python3 -B scripts/check_forecast_code.py` for exhaustive tests on three
 six-label matroids and Vámos with both packet formats. The compiler
 is for small experiments only.

@@ -126,5 +126,5 @@ using the chain.
 [Lean](../../LinearMatroid/Rival.lean) proves the indicator formula,
 cancellation, clone and three-label inequalities, and their weighted
 combination locally. The bin witnesses and reconstruction above are
-written proofs. [Exact tests](../../check_rivals.py) cover all strict bin
+written proofs. [Exact tests](../../scripts/check_rivals.py) cover all strict bin
 sizes and gains through ten labels for p=1/2 and the integrated law.

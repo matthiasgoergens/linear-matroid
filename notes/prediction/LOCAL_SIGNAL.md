@@ -101,6 +101,6 @@ earlier fixed-interval slack estimate vanishes at every scale.
 prefix rank identity from the independence and tightness counts, the
 two-prefix inequality, the shortfall identities and the pair estimate.
 Probability interpretations are written arguments.
-[check_local_signal.py](../../check_local_signal.py) checks all neighbourhoods
+[scripts/check_local_signal.py](../../scripts/check_local_signal.py) checks all neighbourhoods
 and pivots for 64 small binary matrices under two laws each and a
 sampled law on Vámos, including the dual identity. Run with Python 3.

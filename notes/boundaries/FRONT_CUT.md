@@ -146,7 +146,7 @@ of k minus their total two-sided mistakes, truncated at zero.
 A bill at most kD for every start implies the independent batch cap D.
 The probability, circuit, LP and example discussions are on paper.
 
-Run `python3 check_front_cut.py` for all cuts on 926 starting orders
+Run `python3 scripts/check_front_cut.py` for all cuts on 926 starting orders
 from 100 seeded five-label binary instances and all 4096 patterns of
 the length-eight example. The latter give 250 cuts of range two,
 2092 of range three and 1754 of range four.

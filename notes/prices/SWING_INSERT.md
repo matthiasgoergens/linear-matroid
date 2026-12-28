@@ -231,7 +231,7 @@ lemma and extremal tests. The connection to the random algorithm,
 local criterion, bracket construction and overall theorem above are
 mathematical proofs, not an end-to-end Lean verification.
 
-[Small exhaustive checks](../../check_swing_insert.py) derive rules by
+[Small exhaustive checks](../../scripts/check_swing_insert.py) derive rules by
 enumerating compatible orders, then try all arrival permutations on
 twelve binary instances of sizes four through seven. They check
 decisions, finger distances, score moments, gap potential and the

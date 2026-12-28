@@ -83,7 +83,7 @@ bound (Nat.log2 t + 7)n for abstract call trees satisfying the size and
 witness conditions. Here t ≤ n because gap flats are nonempty and nested.
 [CyclicSplit.lean](../../LinearMatroid/CyclicSplit.lean) includes the prefix,
 rank-gap and witness separation lemmas. Connecting all the hypotheses to
-the algorithm remains a paper proof. [The checker](../../check_cyclic_split.py)
+the algorithm remains a paper proof. [The checker](../../scripts/check_cyclic_split.py)
 simulates the algorithm, checking witness disjointness and the final basis.
 
 ## What is missing for arbitrary matroids?

@@ -90,7 +90,7 @@ Choose any capacity schedule meeting the desired bill, retaining
 monotone capacities. For an asymptotic comparison guarantee also
 keep the stated schedule outside the finite test range.
 
-Run `python3 -B check_tree_prices.py`. In addition to the original
+Run `python3 -B scripts/check_tree_prices.py`. In addition to the original
 600 cases it checks 600 shifted instances for merge counts by binary
 scale, discarded sides, pair inequalities and the global rounding
 budget. It exercises neither forecast search nor the full optimiser.

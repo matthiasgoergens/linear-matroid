@@ -74,5 +74,5 @@ not realise the batched comparison bound. The more general
 
 [Lean](../../LinearMatroid/BucketGraph.lean) checks the isolated-error
 implication, the extremum guards and the survival inequality given a
-pair collision bound. The probability and total cost proofs are written. Run `python3 -B check_bucket_graph.py` for a
+pair collision bound. The probability and total cost proofs are written. Run `python3 -B scripts/check_bucket_graph.py` for a
 small exhaustive check of the peeling rule and the survival estimate.

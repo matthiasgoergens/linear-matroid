@@ -1,4 +1,4 @@
-"""Independent checks for WITNESS_CUT.md. Run with python3 check_witness_cut.py."""
+"""Independent checks for WITNESS_CUT.md. Run with python3 scripts/check_witness_cut.py."""
 from random import Random
 
 

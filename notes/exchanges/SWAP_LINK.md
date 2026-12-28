@@ -55,7 +55,7 @@ the matching consequence from the rank axioms and a supplied reverse
 linear extension. It defines the colour using one canonical walk,
 proves its update under any legal last step, then shows every witness
 has the colour at the top of the interval. The theorem uses all
-edges in the induced neighbourhood. [check_link.py](../../check_link.py)
+edges in the induced neighbourhood. [scripts/check_link.py](../../scripts/check_link.py)
 also tests random binary matroids.
 
 ## One-label decision trees

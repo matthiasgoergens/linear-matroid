@@ -176,7 +176,7 @@ the slice inequality, charge, conditional feedback, directed loss,
 mixture and final margin. Replay, monotonicity of the flags, the
 conditional variance induction and minimax assembly are written proofs.
 
-[Small exact checks](../../check_feedback_square.py) construct posterior flags
+[Small exact checks](../../scripts/check_feedback_square.py) construct posterior flags
 for a three-order prior, verify their monotonicity and enumerate 67,200
 weighted outcomes for the feedback policy across all initial masks on
 two four-label examples. The check uses direct rank scans and does not

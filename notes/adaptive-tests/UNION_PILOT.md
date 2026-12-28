@@ -188,7 +188,7 @@ over the general solver.
 coin inequality with arbitrary integer weights for keep and skip,
 the adjacent delay inequality and the loss and gain arithmetic.
 The chain, matroid union and algorithmic arguments are written proofs.
-Run `python3 -B check_union_pilot.py` for an independent subset-rank
+Run `python3 -B scripts/check_union_pilot.py` for an independent subset-rank
 check of both directions of (2) on 513 small binary inputs, including
 loops and repeated columns, at three sampling rates and every
 0 ≤ k ≤ d ≤ 8 with d positive.

@@ -135,7 +135,7 @@ all others. This proves the lemma.
 
 [Lean](../../LinearMatroid/MaskUnion.lean) proves the power difference and
 amplification bound for rational p,v,β,λ under the stated numerical
-conditions on k. [Exact tests](../../check_mask_union.py) enumerate the
+conditions on k. [Exact tests](../../scripts/check_mask_union.py) enumerate the
 conditional histories for 432 laws and check both slack operations on
 500 binary and Vámos examples. The probabilistic interpretation,
 packing, entropy accounting and comparison analysis are written proofs.

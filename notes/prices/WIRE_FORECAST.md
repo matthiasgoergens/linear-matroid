@@ -141,7 +141,7 @@ crossing and ledger invariants, the scan, uniqueness of its
 decoded result and remaining tape, and the fixed-width budget
 for arbitrary valid sequences. The grid reduction, variable
 length variant and comparison algorithm composition are written
-proofs. Run `python3 -B check_wire_forecast.py` to exercise the
+proofs. Run `python3 -B scripts/check_wire_forecast.py` to exercise the
 encoder against a decoder that sees only offers and bits.
 
 [Record caps](RECORD_CAPS.md) bypass the per-wire charge using

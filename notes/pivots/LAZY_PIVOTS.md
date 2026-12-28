@@ -31,7 +31,7 @@ of earlier labels. The same rule applies recursively.
 One can assign independent continuous random priorities at insertion
 and use the least priority still active in each buffer. Given the
 previous pivots and partitions, unused relative priorities in each
-child remain uniform. [The prototype](../../lazy_basis.py) draws the pivot
+child remain uniform. [The prototype](../../scripts/lazy_basis.py) draws the pivot
 when needed instead. This is an offline algorithm. It makes no claim
 about inserting into an already queried tree or updating old answers.
 
@@ -129,7 +129,7 @@ This argument does not cover selective flushing of only part of a buffer.
 [LazyPivot.lean](../../LinearMatroid/LazyPivot.lean) verifies the insertion
 position count and the four-credit inequality given the separation
 rule. The matroid argument, conditioning and fixed-input bound are
-written proofs. Run `python3 -B lazy_basis.py` for direct greedy checks
+written proofs. Run `python3 -B scripts/lazy_basis.py` for direct greedy checks
 and exact rational mean-cost recurrences on small binary examples.
 
 A related data-structure reference is [Sandlund and Wild, Lazy Search

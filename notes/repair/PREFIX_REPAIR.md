@@ -109,7 +109,7 @@ from the nomination witnesses, existence of a crossing from the row
 hyperplanes and rank inequality, strict prefix gain from heaviest
 representatives, and iteration of the deficit bound. The translation
 to fundamental cocircuits, retirement accounting and invocation of
-set extrema are written arguments. [check_prefix_repair.py](../../check_prefix_repair.py)
+set extrema are written arguments. [scripts/check_prefix_repair.py](../../scripts/check_prefix_repair.py)
 checks the update on all 368,640 ordered binary instances [I|A] for
 three-by-three A and on 500 larger examples. It uses direct scans
 rather than the comparison-efficient set extrema algorithm.

@@ -137,7 +137,7 @@ as [free padding](../rivals/UNIFORM_WINDOW.md) illustrates for exact optimisatio
 rank transfer, the symmetrised coin arithmetic, the padding estimates
 and the small-deficit estimate. The averaging, construction of the
 parallel extensions, and paid-game implication are written arguments.
-Run `python3 -B check_filter_residual.py` for exact enumeration on all
+Run `python3 -B scripts/check_filter_residual.py` for exact enumeration on all
 32,768 ordered binary matrices with three rows and five columns,
 including all pairs of masks and every fresh mask on the constructed
 padded instances.

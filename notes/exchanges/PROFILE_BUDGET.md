@@ -153,7 +153,7 @@ reduces the cost and also reduces the guaranteed progress.
 rank budget with missing winners and the span implication used to
 stretch intervals. Interpretation via the profile, factorisation of
 the random choices and comparison costs are written arguments.
-[The checks](../../check_profile_budget.py) used 3,000 random binary and
+[The checks](../../scripts/check_profile_budget.py) used 3,000 random binary and
 Vámos examples plus the four-column example, testing 89,600 cut
 pairs, both completions, incomplete pools, and the two-step marking.
 The direct lift violated (1) on 67 cut pairs.

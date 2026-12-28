@@ -1,7 +1,7 @@
 """Deterministic MST search frontier. No sorted runs or comparison heap.
 
 Use distinct ordered keys (weight, edge ID) and take packet maxima last.
-The graph driver in check_run_frontier.py uses integer ranks instead.
+The graph driver in scripts/check_run_frontier.py uses integer ranks instead.
 """
 from dataclasses import dataclass, field
 

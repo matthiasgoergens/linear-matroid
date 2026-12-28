@@ -239,7 +239,7 @@ prices simultaneously is the outstanding issue.
 price budget, exactness from a tight lower support, and the projected
 directional charge for integer prices after clearing denominators.
 The support construction, sampling and algorithmic bounds are written
-proofs. Run `python3 -B check_block_pilot.py` to exhaust block samples
+proofs. Run `python3 -B scripts/check_block_pilot.py` to exhaust block samples
 at q = 2, 4, 8 on 500 seeded instances with coverage costs and local
 quotas. It checks (4) with the T bound and the per-block augmentation
 identity using integer probability numerators.

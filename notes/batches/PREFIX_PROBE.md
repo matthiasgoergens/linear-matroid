@@ -193,7 +193,7 @@ at an old sample hit for d = 0 and the mass step. It uses the
 sampling estimates, scheduling, Cartesian tree implementation and
 matroid consequences above are mathematical proofs.
 
-[The executable audit](../../check_prefix_probe.py) checks the caps,
+[The executable audit](../../scripts/check_prefix_probe.py) checks the caps,
 individual record losses, mass growth and final verification. It
 deliberately tries small bucket counts to exercise collision failures.
 Direct scans stand in for the batched extrema algorithm, so this

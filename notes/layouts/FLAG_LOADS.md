@@ -131,6 +131,6 @@ has size r+1. Both H and D grow linearly although selection is cheap.
 bound from rank axioms, charging losers to the groups met, the
 transfer given the size inequalities, and the between-boundary
 estimate. The extremal flag argument, examples and composition
-with the scan are written proofs. [The checker](../../check_flag_loads.py)
+with the scan are written proofs. [The checker](../../scripts/check_flag_loads.py)
 tests all 28,272 ordered bases across the 512 matrices [I₃ | A]
 over the binary field and the two example constructions.

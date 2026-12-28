@@ -84,7 +84,7 @@ that such a sparse, low-price basis always exists. In particular the
 [chain of singular pairs](SPLIT_ROUTES.md#global-rank-loss-one-arbitrarily-many-wrong-labels)
 shows why replacing the sum by a single global rank loss fails.
 
-[Regression](../../check_split_routes.py) checks the construction on 6,208
+[Regression](../../scripts/check_split_routes.py) checks the construction on 6,208
 matchings in 640 small binary presentations, with exhaustive order
 comparisons on 128 presentations. [Lean](../../LinearMatroid/SplitRoutes.lean)
 checks the local gain identity in `diagonalGain`, taking C to be the

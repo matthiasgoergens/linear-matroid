@@ -137,7 +137,7 @@ branches across the sequence.
 [Lean](../../LinearMatroid/AnchorChain.lean) checks the scan-to-envelope
 identity, recovery of labels from prefix counts, and the two numerical
 pruning lemmas. The matroid interpretation and comparison reduction
-are written proofs. Run `python3 -B check_anchor_chain.py` to check
+are written proofs. Run `python3 -B scripts/check_anchor_chain.py` to check
 the prefix formula and returned labels on all Vámos orders, binary
 instances with both fixed and order-dependent anchors, and mixed free
 products with and without pruning. The scans in the checker simulate

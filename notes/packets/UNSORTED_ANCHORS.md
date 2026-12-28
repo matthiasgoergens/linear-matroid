@@ -152,7 +152,7 @@ maximality inequality given the earliest order's predecessor property.
 The construction of spare slots, sampling average and comparison cost
 are written proofs.
 
-[check_unsorted_anchors.py](../../check_unsorted_anchors.py) checks 64
+[scripts/check_unsorted_anchors.py](../../scripts/check_unsorted_anchors.py) checks 64
 five-element binary examples. It enumerates every starting order and
 every reachable endpoint order, every sample, every k from 0 to n,
 and all bases for the count decoder. For the reachability test, a

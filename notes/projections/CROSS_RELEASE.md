@@ -204,7 +204,7 @@ used as training. Extra training follows by monotonicity. The extension
 to real biases follows by continuity of finite sums. The averaging,
 batched algorithm and comparison charges are written proofs.
 
-Run `python3 -B check_cross_release.py` for the conditional families
-and sharpness checks, and `python3 -B check_cross_pool.py` for the
-[batch prototype](../../cross_release.py) against direct greedy. Scans
+Run `python3 -B scripts/check_cross_release.py` for the conditional families
+and sharpness checks, and `python3 -B scripts/check_cross_pool.py` for the
+[batch prototype](../../scripts/cross_release.py) against direct greedy. Scans
 stand in for the shared extrema oracles in these tests.

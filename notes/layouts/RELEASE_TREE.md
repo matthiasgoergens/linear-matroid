@@ -125,6 +125,6 @@ may not allow. I have no general all-node linear bound from this argument.
 [ReleaseTree.lean](../../LinearMatroid/ReleaseTree.lean) checks prefix projection,
 the band identity and elementary capacity and sentinel inequalities.
 The probabilistic theorem and the full tree reduction are written proofs.
-[check_tree_release.py](../../check_tree_release.py) checks the band calculation
+[scripts/check_tree_release.py](../../scripts/check_tree_release.py) checks the band calculation
 against direct frozen greedy on random aligned laminar trees, using
 floor rather than ceiling for a stricter cap and a supplied global answer.

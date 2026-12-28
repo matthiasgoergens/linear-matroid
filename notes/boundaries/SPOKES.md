@@ -153,6 +153,6 @@ a leaf covers at most w^N interleavings. There are N!/(m!)^d inputs.
 Using N! ≥ (N/e)^N gives at least N log₂(d/w) − N log₂ e bits.
 Together the bounds prove the claim.
 
-[check_spokes.py](../../check_spokes.py) tests the perfect-summary continuation
+[scripts/check_spokes.py](../../scripts/check_spokes.py) tests the perfect-summary continuation
 against Kruskal, with reference routines for the two preprocessing
 steps. The spider tradeoff is a written proof.

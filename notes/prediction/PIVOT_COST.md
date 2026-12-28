@@ -56,7 +56,7 @@ need pass no test at all.
 
 [PivotCost.lean](../../LinearMatroid/PivotCost.lean) proves this implication
 from covered tests on a padded list, using only the rectangle part of
-separation. [The exhaustive check](../../check_pivot_cost.py) runs through
+separation. [The exhaustive check](../../scripts/check_pivot_cost.py) runs through
 every order and subset of erased pairs up to rank four. Relabelling
 lets us use the same padded pairing throughout.
 

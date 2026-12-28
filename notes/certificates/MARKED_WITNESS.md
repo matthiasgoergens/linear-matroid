@@ -198,5 +198,5 @@ certificate, using the strengthened [window injection](../../LinearMatroid/Witne
 that now returns maximality of z explicitly. It assumes the prefix
 condition and the summed vote inequalities. The marking, cover oracle,
 regret, averaging and family arguments are written proofs.
-[Finite checks](../../check_marked_witness.py) test the certificate at every
+[Finite checks](../../scripts/check_marked_witness.py) test the certificate at every
 threshold on random feasible votes and verify the binary rank examples.

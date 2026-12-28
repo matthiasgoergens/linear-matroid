@@ -191,7 +191,7 @@ Small pointwise rank error on subsets is [insufficient](RANGE_RELEASE.md#why-not
 absolute gap on minors, the block implication, both scaled volume
 steps, telescoping and the one-sided geometric ticket charge.
 The sampling argument, algorithms, applications and asymptotics
-are written proofs. [The checker](../../check_resolution.py) exercises
+are written proofs. [The checker](../../scripts/check_resolution.py) exercises
 the mixed two-child recursion, including dual restrictions, with
 greedy stand-ins for local solvers on 1,000 binary matrices and
 1,000 interval instances. It tests correctness, not performance.

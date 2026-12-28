@@ -101,6 +101,6 @@ constant-size projections is difficult.
 [Lean](../../LinearMatroid/SecondChoice.lean) verifies the rank-two
 pivot, persistence under additional releases with earlier loops,
 and the round arithmetic. Inclusion, counting, the algorithm and
-the record-prior assembly are written arguments. The [checker](../../check_second_choice.py)
+the record-prior assembly are written arguments. The [checker](../../scripts/check_second_choice.py)
 compares the projection and restoration identities to binary
 greedy in 20,000 seeded trials.

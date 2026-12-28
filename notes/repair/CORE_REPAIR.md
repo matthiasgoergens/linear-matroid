@@ -200,7 +200,7 @@ b increases by d_e. Thus each step increases a+b by exactly
 2d_e plus a nonnegative remainder. Subtract also the initial
 a+b for a sharper bound. Thanks to Claude’s audit for the factor
 two. [Lean](../../LinearMatroid/CoreRepair.lean) checks the step identities
-and telescoping. The [test](../../check_core_repair.py) checks the exact
+and telescoping. The [test](../../scripts/check_core_repair.py) checks the exact
 remainder on both steps of every ascent.
 We do not pay for old winners merely because we see their keys again.
 
@@ -228,7 +228,7 @@ for sampled core losses, telescoping along a monotone path, both
 aggregate core estimates and the geometric schedule. The filtering
 and probability arguments and the full composition are written proofs.
 
-[Direct tests](../../check_core_repair.py) ran 3,000 five-level thinnings
+[Direct tests](../../scripts/check_core_repair.py) ran 3,000 five-level thinnings
 on binary and Vámos matroids with arbitrary predicted sets. They
 compared every release with direct greedy and checked the path bill.
 There were 36,594 releases, 3,896 partially retained groups and

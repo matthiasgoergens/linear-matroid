@@ -155,10 +155,10 @@ Neither example is a lower bound for unrestricted algorithms.
 [LocalOrder.lean](../../LinearMatroid/LocalOrder.lean) proves the sandwich,
 the exact width identity and the residual greedy rule for a general
 unit-increment, diminishing-returns rank oracle. The entropy accounting
-and applications are written proofs. [local_order.py](../../local_order.py)
+and applications are written proofs. [scripts/local_order.py](../../scripts/local_order.py)
 uses median-of-medians partition, loop/coloop removal and rank-one
 shortcuts. It counts key comparisons and is intended for small examples.
-Run `python3 -B check_local_order.py`. Independent binary greedy checks
+Run `python3 -B scripts/check_local_order.py`. Independent binary greedy checks
 cover 9,000 inputs. On adjacent copies of a doubled cycle the code gives
 
 | Labels | Parallel partners together | Copies on opposite sides |

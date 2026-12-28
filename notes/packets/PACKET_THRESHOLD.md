@@ -180,7 +180,7 @@ The random sampling, comparison bounds, application to downsets and
 proximity theorem are mathematical proofs.
 
 
-[Finite checks](../../check_packet_threshold.py) enumerate all legal orders
+[Finite checks](../../scripts/check_packet_threshold.py) enumerate all legal orders
 to derive the thresholds independently on 40 binary instances and
 their reversed duals. They try all samples, four caps, and every
 equal-value fallback subset on overflow. They simulate the jump and

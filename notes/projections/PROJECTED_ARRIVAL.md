@@ -169,9 +169,9 @@ The theorem does not give a universal linear bound.
 the membership test, its projected form and the reference-window
 application from rank axioms. The compression, separator algorithm
 and comparison accounting are written proofs.
-[Forest tests](../../check_capped_arrival.py) check single sweeps and
+[Forest tests](../../scripts/check_capped_arrival.py) check single sweeps and
 staged removal of whole small components.
-[Projection tests](../../check_projected_arrival.py) check tied bottlenecks,
+[Projection tests](../../scripts/check_projected_arrival.py) check tied bottlenecks,
 successive terminal projections, and simultaneous primal and dual
 decisions on all four-label matroids, reference bases and orders.
 The tests use sorting as a Kruskal oracle.

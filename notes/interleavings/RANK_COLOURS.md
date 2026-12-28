@@ -182,7 +182,7 @@ trees is proved here.
 
 ## Finite checks
 
-Run `python3 -B check_rank_colours.py`. On 5,000 binary instances
+Run `python3 -B scripts/check_rank_colours.py`. On 5,000 binary instances
 with unrelated quotas this checks the layer construction, the
 potential after each colour choice and (2) by enumerating the group
 coins at three rational rates. There were 2,054 dependent predictions,

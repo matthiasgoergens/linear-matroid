@@ -260,6 +260,6 @@ monotonicity and export, uniqueness of a straddling pack, preservation
 along safe repacking routes and the final comparison certificate from
 separated slot tests on a shared chain. It assumes the slot and route
 invariants. The construction, global accounting and theorem above
-remain mathematical proofs. Run `python3 -B check_tree_prices.py`
+remain mathematical proofs. Run `python3 -B scripts/check_tree_prices.py`
 for random checks of the path decomposition, both pack directions
 and size charges. This test omits the exponential forecast phase.

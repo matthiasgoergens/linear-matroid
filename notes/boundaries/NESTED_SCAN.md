@@ -133,7 +133,7 @@ attainment under the three initial-segment hypotheses, the prefix
 rank identity and the spread bound under the displayed rank budget.
 The construction of the orders, scan accounting and example above
 are mathematical proofs outside this module.
-[The exhaustive check](../../check_nested_scan.py) groups all strict orders
+[The exhaustive check](../../scripts/check_nested_scan.py) groups all strict orders
 by H for both placements of the identity in binary three-by-six
 matrices with three free columns. It checks both extremisers, the
 formula and nullity bound on every cut.

@@ -207,5 +207,5 @@ constructs the integer submodular function from a symmetric cube table
 and proves that it has the prescribed drops. Its fields ignore
 already inserted keys and ignore x in the table for x. The construction
 of orders, integer programme, determinant estimate and cost bounds
-are written proofs. The [test](../../check_count_cover.py) compares both maxima on
+are written proofs. The [test](../../scripts/check_count_cover.py) compares both maxima on
 small instances by enumerating all compatible orders.

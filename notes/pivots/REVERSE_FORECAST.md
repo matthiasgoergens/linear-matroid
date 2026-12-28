@@ -195,7 +195,7 @@ two estimates only. The loops themselves are easy to recognise.
 (2), the simultaneous charge to the scan and the suffix count for
 scaled integer deficits. Averaging, the random decoder mass and the
 tree construction in this note are written arguments.
-Run `python3 -B check_reverse_forecast.py` to enumerate all orders
+Run `python3 -B scripts/check_reverse_forecast.py` to enumerate all orders
 of three five-label matroids, all masks and all remaining sets,
 evaluate the decoder mass by dynamic programming and run the
 compiled insertion tree on every order.

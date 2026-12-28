@@ -160,6 +160,6 @@ The final inequality adds the number of true winner incidences to
 misses on the left, with the sum of mask ranks on the right.
 
 The exchange-batch argument and algorithmic corollaries above are
-written proofs. [The checker](../../check_zero_first.py) compares local
+written proofs. [The checker](../../scripts/check_zero_first.py) compares local
 solves with a stable scan and searches for the batches on small
 binary and Vámos instances.

@@ -117,7 +117,7 @@ Cancel the five zero prefix increments and use nonnegativity at
 the empty set. [Lean](../../LinearMatroid/FourMasks.lean) checks the entire
 rank certificate on ten blocks, using their table order with lowercase
 first in each row. The change of basis and reduction are written proofs.
-[The binary test](../../check_four_masks.py) checks the actual transformation.
+[The binary test](../../scripts/check_four_masks.py) checks the actual transformation.
 
 The argument leaves open the fixed-priority question for four masks
 on general matroids with repeated signatures. Submodularity alone

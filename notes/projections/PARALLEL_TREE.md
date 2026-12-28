@@ -149,7 +149,7 @@ candidate survives and a single circuit maximum finishes the solve.
 
 ## Checks and limits
 
-[Prototype](../../parallel_tree.py) and [checker](../../check_parallel_tree.py)
+[Prototype](../../scripts/parallel_tree.py) and [checker](../../scripts/check_parallel_tree.py)
 use the table and graphic prototypes, with scans in place of shared
 extrema. Tests compare every prefix partition to the rank oracle,
 the date set to singleton and pair births, recognition to the

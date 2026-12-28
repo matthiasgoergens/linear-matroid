@@ -277,7 +277,7 @@ Every terminating tape gives sound certificates on every order.
 There are finitely many orders and almost sure termination on each,
 so fix a tape terminating everywhere with at most the prior mean cost.
 
-[Finite checks](../../check_suborder_cut.py) test the entropy inequality
+[Finite checks](../../scripts/check_suborder_cut.py) test the entropy inequality
 by integer counting and verify single-label message uniqueness on
 two small binary matroids, including ambiguous promotion orders.
 The Lean results are local algebra and rank lemmas. The probabilistic

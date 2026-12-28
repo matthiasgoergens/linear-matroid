@@ -178,7 +178,7 @@ rational laws, and the stability and averaging lemmas. The dynamic
 program, Ramsey and minimax steps and binary construction are
 written proofs.
 
-Run `python3 -B check_interleaved_cuts.py` for 84 exhaustive checks
+Run `python3 -B scripts/check_interleaved_cuts.py` for 84 exhaustive checks
 of the priority algorithm and sampled binary instances at radii
 one through four. The latter check interleaving, twins and greedy
 with both orders of each pair. They do not test the Ramsey sizes.

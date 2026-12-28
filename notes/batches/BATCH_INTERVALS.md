@@ -167,7 +167,7 @@ the two prefix span implications and that the two scans give the two
 disjoint bases. The matroid interpretation of these hypotheses, lifting,
 packing and complexity bounds are written arguments.
 
-[check_batch_intervals.py](../../check_batch_intervals.py) compares the
+[scripts/check_batch_intervals.py](../../scripts/check_batch_intervals.py) compares the
 interval criterion to enumerating all orientations and applying the
 directed graph test. It checks 27,380 ordered basis-pair and query-graph
 combinations and 12,558 matching positions in small binary examples.

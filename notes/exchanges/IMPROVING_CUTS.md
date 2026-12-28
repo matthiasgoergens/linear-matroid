@@ -139,7 +139,7 @@ Generating sufficiently good menus remains open.
 the spanning support hypothesis, the forced-change inequality from
 the greedy tests and deletion rank bound, and cancellation. The minor
 identification, matching duality application and averaging are written
-proofs. [Enumeration](../../check_improving_cuts.py) checks 401,860 binary
+proofs. [Enumeration](../../scripts/check_improving_cuts.py) checks 401,860 binary
 cases, including 1,995 dependent predictions. For represented matroids
 [ordered matrix completion](../layouts/ORDERED_MATRIX.md) extends the comparison
 to arbitrary reference matrices.

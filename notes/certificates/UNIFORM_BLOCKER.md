@@ -115,5 +115,5 @@ concerns a genuine uniform scan coupled to the reports.
 
 [Lean](../../LinearMatroid/UniformBlocker.lean) verifies the overwrite,
 monotonicity, prefix overlap and spacing steps. Counting and entropy
-are written arguments. [Finite checks](../../check_uniform_blocker.py)
+are written arguments. [Finite checks](../../scripts/check_uniform_blocker.py)
 exercise the coupling and early-loss inequality with overlapping windows.

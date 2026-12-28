@@ -226,9 +226,9 @@ The [shared rank charge](../../LinearMatroid/ConeDeletion.lean) and
 The stochastic bounds, global assembly, comparison count and alternative
 linear algebra argument are written proofs.
 
-[Level tests](../../check_mark_levels.py) exercise the algorithm on binary
+[Level tests](../../scripts/check_mark_levels.py) exercise the algorithm on binary
 matroids with a small filter budget. They use simple nested samples
 for valid image inequalities, direct extrema and no degree guarantee.
-[Kernel tests](../../check_mark_kernel.py) check the alternative representative
+[Kernel tests](../../scripts/check_mark_kernel.py) check the alternative representative
 calculation and shared deletion on small menus. Neither measures the
 comparison bound.

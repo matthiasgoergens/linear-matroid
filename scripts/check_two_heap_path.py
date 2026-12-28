@@ -1,6 +1,6 @@
 """Check three-corner compression and deterministic certificates on paths.
 
-Run python3 -B check_two_heap_path.py. Smaller integer labels are cheaper.
+Run python3 -B scripts/check_two_heap_path.py. Smaller integer labels are cheaper.
 W and D insert fresh classes, + promotes a count of losers, - caps winners.
 Sorted scans give independent controls. No recursive solver is needed.
 """

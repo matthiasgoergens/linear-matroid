@@ -348,7 +348,7 @@ exchanges given tightness implications, and reversal at visible
 endpoints given the weak time inequalities. The graph existence and
 the full comparison analysis above remain written proofs.
 
-Run `python3 -B check_union_routes.py` to check the structural steps.
+Run `python3 -B scripts/check_union_routes.py` to check the structural steps.
 The test enumerates feasible colourings by dynamic programming and
 checks the two-order construction on 10,000 random pairs of orders
 of small binary unions. It includes routes revisiting operands,

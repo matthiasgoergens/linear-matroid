@@ -1,4 +1,4 @@
-"""Run python3 -B test_meld_sync.py from the repository root."""
+"""Run python3 -B scripts/test_meld_sync.py from the repository root."""
 import heapq
 from itertools import product
 from random import Random

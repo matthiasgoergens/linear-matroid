@@ -1,4 +1,4 @@
-"""uv run --with scipy check_universal_pairs.py
+"""uv run --with scipy scripts/check_universal_pairs.py
 Find a small distribution by LP, then verify it on every cut with fractions.
 """
 from fractions import Fraction

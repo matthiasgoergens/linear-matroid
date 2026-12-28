@@ -178,6 +178,6 @@ when the useful chain is hidden among many alternatives.
 restriction arithmetic, the scan bound on abstract recursion trees,
 the grouped charge and parts of the interval argument. The algorithm
 and its reduction to these lemmas are given in prose. Run
-`python3 -B check_sparse_quotas.py` for generated prefix certificates
+`python3 -B scripts/check_sparse_quotas.py` for generated prefix certificates
 and all orders of six small binary instances with overlapping
 intervals. The checker uses sorting to simulate median selection.

@@ -147,7 +147,7 @@ coverage inequality above. The translation to these rows, adjacent
 swap argument, passage through level minors and algorithmic
 consequences are written proofs.
 
-[check_range_cube.py](../../check_range_cube.py) checks the promotions,
+[scripts/check_range_cube.py](../../scripts/check_range_cube.py) checks the promotions,
 possible edges and every cut inequality on 120 six-label binary
 instances over all compatible starts and an eight-label example
 with four independent promotions.

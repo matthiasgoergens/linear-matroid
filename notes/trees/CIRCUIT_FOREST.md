@@ -126,6 +126,6 @@ remaining possibilities.
 construction is laminar, covers each circuit, and passes the rank
 test whenever enclosing laminar sets of the requisite ranks exist.
 The quota interpretation, path simplification and predictor are
-written arguments. Run `python3 -B check_circuit_forest.py` to
+written arguments. Run `python3 -B scripts/check_circuit_forest.py` to
 compare with an independent enumeration of binary quota trees on
 1,236 small families, and to check eight minimal obstruction paths.

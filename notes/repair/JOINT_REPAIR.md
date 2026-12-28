@@ -113,7 +113,7 @@ Here D ≤ L. Starting at c₀ = 1 gives cₕ ≤ 33·2^h and
 
 [Lean](../../LinearMatroid/JointRepair.lean) checks the key charge and
 recurrence by reduction to the [single-row estimate](../../LinearMatroid/RepairFrontier.lean).
-[Tests](../../check_joint_repair.py) enumerate every common sample
+[Tests](../../scripts/check_joint_repair.py) enumerate every common sample
 on tiny overlapping batches, weighting each tape exactly for p=1/8.
 They use rank tests in place of sparse maxima. The joint algorithm
 and probabilistic analysis are written proofs.

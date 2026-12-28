@@ -173,7 +173,7 @@ fair coin by summing over the entire sample cube for two rank oracles.
 It also checks
 the clamping inequalities for every integer denominator. The routing,
 probabilistic estimates and total cost arguments are written proofs. Run
-`python3 -B check_scaled_pilot.py` for exhaustive samples on 500 seeded
+`python3 -B scripts/check_scaled_pilot.py` for exhaustive samples on 500 seeded
 networks. The checker computes ranks by enumerating cuts, routes the
 full greedy answer independently by path search, and tests the hidden
 optimum, stability charge and per-label error identity.

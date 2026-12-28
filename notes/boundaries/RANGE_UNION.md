@@ -122,6 +122,6 @@ total rank invariance and both the block and height versions of
 the two-set union inequality. The height theorem takes a supplied
 strictly increasing level assignment. Complementation, the many-set
 extension and the lower bound are written proofs.
-[check_range_union.py](../../check_range_union.py) runs forest greedy on
+[scripts/check_range_union.py](../../scripts/check_range_union.py) runs forest greedy on
 every permitted order through m = 4 and checks all four ranges and
 the substitutions with z.

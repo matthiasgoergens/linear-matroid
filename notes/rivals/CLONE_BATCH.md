@@ -182,6 +182,6 @@ the two local indistinguishable orders and the arithmetic of scaling
 a contraction. The probability bounds, construction, and global
 comparison theorems above are written proofs.
 
-[Finite checks](../../check_clone_batch.py) cover 38,880 proxy orders,
+[Finite checks](../../scripts/check_clone_batch.py) cover 38,880 proxy orders,
 selector ranks through r = 8, and every cross-group query graph
 through b = 4 for the indistinguishability argument.

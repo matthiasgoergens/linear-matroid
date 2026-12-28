@@ -167,7 +167,7 @@ the definition by two cut minors works unchanged.
 estimate, lifting, overlap accounting, the rank count for the
 one-block move, the fair toggle identity and recursive budget.
 The instantiation of the masks in the block algorithm and the
-probabilistic composition are written proofs. [The check](../../check_cross_context.py)
+probabilistic composition are written proofs. [The check](../../scripts/check_cross_context.py)
 enumerates every cut on 1,000 random binary examples and nine
 rank-one examples, testing the intermediate inequalities and the
 averaged side bound.

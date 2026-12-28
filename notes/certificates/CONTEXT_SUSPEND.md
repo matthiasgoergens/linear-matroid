@@ -136,7 +136,7 @@ price test this argument also allows new rows at every round.
 contraction charge, restoration, monotonicity, escape test, residual
 inequality and both score recurrences. The extremisation over orders,
 coverage argument and recursive composition are written proofs.
-Run `python3 -B check_context_suspend.py` for 12,120 small binary
+Run `python3 -B scripts/check_context_suspend.py` for 12,120 small binary
 and Vámos order/transcript cases and a rank-100 example. It uses
 direct scans and checks smaller penalties too, so nonempty optimal
 suspensions occur on small inputs.

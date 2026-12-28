@@ -98,6 +98,6 @@ the row budget given the flush accounting and pointwise path bounds.
 The root cut lemma assumes the cheap paths. The graph interpretation,
 table algorithm and RAM time argument remain mathematical proofs.
 
-Run `python3 -B check_root_audit.py`. It checks candidate containment
+Run `python3 -B scripts/check_root_audit.py`. It checks candidate containment
 against Kruskal, verifies inclusion in the old log flags, then repeats
 without logging. The test harness uses slow exact subroutines.

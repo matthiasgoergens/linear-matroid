@@ -169,9 +169,9 @@ for the third largest reciprocal clock, including ties, the
 finite summation given tail bounds, the potential arithmetic and
 the tree recurrence. With ties the charge is an inequality.
 Continuous integration, the algorithm and the matrix construction
-are written proofs. [The checker](../../check_third_clocks.py) tests
+are written proofs. [The checker](../../scripts/check_third_clocks.py) tests
 771 exact clock integrals, 184,821 small graph representatives,
 the tree margins and binary involutions. Run
-`python3 -B check_third_clocks.py`.
+`python3 -B scripts/check_third_clocks.py`.
 
 For arbitrary weight orders see [what the trees encode](TREE_EMBEDDING.md).

@@ -193,15 +193,15 @@ the merges use the already learned pivot positions.
 
 ## Checks
 
-* [Predictor](../../noisy_pivots.py) uses only the comparison oracle to learn
+* [Predictor](../../scripts/noisy_pivots.py) uses only the comparison oracle to learn
   order information. It accepts arbitrary colours, including wrong ones.
-* [Packet check](../../check_packet_fit.py) enumerates every binary word and
+* [Packet check](../../scripts/check_packet_fit.py) enumerates every binary word and
   sample through length ten, including adversarial tie breaking. It
   checks the 3d bound on all retired errors against Y (at most 2d fresh
   and d dirty), even when extrapolating through the sample itself.
-* [Integration check](../../check_noisy_pivots.py) verifies every pivot's
+* [Integration check](../../scripts/check_noisy_pivots.py) verifies every pivot's
   cheaper set, the minor changes, the potential inequality and final
-  [reference repair](../../check_repair.py) on binary, Vámos and multiscale
+  [reference repair](../../scripts/check_repair.py) on binary, Vámos and multiscale
   examples. The reference repair uses sorted scans to check correctness,
   so only the predictor has a comparison counter here.
 * [Lean](../../LinearMatroid/NoisyPacket.lean) checks the waiting-time recurrence,

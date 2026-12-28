@@ -196,6 +196,6 @@ with large L or how to learn Z. The universal bound remains open.
 slice inequality, two-slice averaging identity, norm combination,
 indicator arithmetic, keep inequality, monotonicity witness and final bonus arithmetic.
 The induction over distributions, redraw counting and algorithm
-are written arguments. Run `python3 -B check_group_victims.py` for
+are written arguments. Run `python3 -B scripts/check_group_victims.py` for
 exact enumeration on 4,096 ordered binary matrices for each of two
 fixed-count packet laws and an overlapping ternary-source law.

@@ -242,7 +242,7 @@ sum to O(n) as well. This proves the theorem.
 the rank cancellation identity given equal completion sizes, and the
 history exponent arithmetic. [The rounding file](../../LinearMatroid/ProductGrid.lean)
 proves uniqueness of the crossing for ordered disjoint ranges.
-[Finite checks](../../check_product_exact.py) exercise stack cancellations,
+[Finite checks](../../scripts/check_product_exact.py) exercise stack cancellations,
 the mark rules and the ambiguity identity on small binary matroids.
 The algorithm, probabilistic estimates and full complexity theorem
 are written mathematical proofs. The very large scale jumps are for

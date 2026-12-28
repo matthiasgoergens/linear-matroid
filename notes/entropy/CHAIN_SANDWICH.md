@@ -121,9 +121,9 @@ proves the predecessor sandwich, the uncertainty bound via the
 rank-based Hall lemma, and the size calculation using the probe
 trace. The fundamental-support and slot assumptions, construction
 of the trace from the algorithm and assembly of the minor are
-mathematical arguments here. The [Python prototype](../../sorted_minor.py)
-uses only the one-call version. In [the batch code](../../local_release.py)
+mathematical arguments here. The [Python prototype](../../scripts/sorted_minor.py)
+uses only the one-call version. In [the batch code](../../scripts/local_release.py)
 pass `shrink=(before, D)` where `before(x,y)` tests x cheaper than y.
 
-    python3 -B check_sorted_minor.py
-    python3 -B check_local_batch.py
+    python3 -B scripts/check_sorted_minor.py
+    python3 -B scripts/check_local_batch.py

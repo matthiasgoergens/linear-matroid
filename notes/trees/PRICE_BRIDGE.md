@@ -257,6 +257,6 @@ for unrestricted interval jobs or settle arbitrary matroids.
 boundary ordering, one-pack charge, comparison through a shared
 chain, neighbour invariant and prefix maximum. The catalogue density,
 multiscale cost and global transfer are written arguments.
-[Finite checks](../../check_price_bridge.py) exhaust weights, capacities
+[Finite checks](../../scripts/check_price_bridge.py) exhaust weights, capacities
 and monotone prices through five labels and sample larger cases.
 They test the boundary and multiplicity argument, not the full sweep.

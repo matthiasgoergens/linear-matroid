@@ -78,7 +78,7 @@ component answer depends only on its internal order.
 [Lean](../../LinearMatroid/CliquePeel.lean) proves the single and double
 removal claims and the rejection from minimal-ideal count hypotheses.
 Existence, iteration and the comparison bound are written proofs.
-[The checker](../../check_clique_peel.py) enumerates all ideals on small
+[The checker](../../scripts/check_clique_peel.py) enumerates all ideals on small
 instances and checks each clique, each removal and the total charge.
 
 ## Charging a single simultaneous circuit
@@ -139,7 +139,7 @@ queries meeting them all must have independence number at most r.
 
 [Lean](../../LinearMatroid/CliquePeel.lean) proves the simultaneous
 availability and rank identities in `frontier` and `circuit`.
-[The checker](../../check_clique_peel.py) enumerates the initial conditional
+[The checker](../../scripts/check_clique_peel.py) enumerates the initial conditional
 circuits and checks the charge and rank identities through every peel.
 
 [Mixing directions separately for each label](MIXED_PEEL.md) gives

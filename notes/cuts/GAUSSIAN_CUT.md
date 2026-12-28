@@ -182,5 +182,5 @@ filled by both witnesses to separate labels for free.
 integer threshold lattice inequality and the finite trace sign
 argument over rationals, including centring and transposition.
 The real analysis, probabilistic comparison and applications here
-remain mathematical proofs. [The checker](../../check_gaussian_cut.py)
+remain mathematical proofs. [The checker](../../scripts/check_gaussian_cut.py)
 tests the bounds directly by enumeration on small instances.

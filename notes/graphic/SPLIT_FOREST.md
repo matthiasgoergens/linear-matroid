@@ -192,6 +192,6 @@ very example in linear comparisons by other means.
 difference equivalence given an inclusion schedule, the local Kruskal
 criterion given component equivalence, and the distance argument for
 distinct charges. The enumeration, comparison costs, tour bound and
-matroid reductions are written proofs. [Executable checks](../../check_split_forest.py)
+matroid reductions are written proofs. [Executable checks](../../scripts/check_split_forest.py)
 compare both forests to direct first differences and count graph edges
 on binary tables through four rows and three columns in every order.

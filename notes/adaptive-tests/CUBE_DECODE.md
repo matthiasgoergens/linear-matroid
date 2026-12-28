@@ -133,5 +133,5 @@ certificates use only transitivity and the matroid, even off promise.
 fault counting, the numerical tail inequality and the final misses
 arithmetic. The probabilistic argument, recursive decoding, use of
 the spanner theorem and matroid reduction above are paper proofs.
-The [Python decoder](../../explore_cube_decode.py) implements both prediction
+The [Python decoder](../../scripts/explore_cube_decode.py) implements both prediction
 schedules through a batch interface, without the spanner step.

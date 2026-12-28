@@ -139,7 +139,7 @@ answers without paying for all their occurrences.
 
 [Lean](../../LinearMatroid/AnchorFilter.lean) proves persistence of retained
 winners under simultaneous release and thinning, individual coverage
-and the coin identity. [Small scans](../../check_anchor_filter.py) check
+and the coin identity. [Small scans](../../scripts/check_anchor_filter.py) check
 pilot contractions, restoration, the weighted identity and the
 binary example. The complexity and asymptotic construction are
 written proofs.

@@ -128,7 +128,7 @@ tagged word and the multiset of label/block pairs along sequences of
 legal swaps. It tracks one colour at a time after suppressing common
 labels. Connecting the matroid solvers to this trace, connectivity of
 linear extensions and the final selection cost are paper arguments.
-[check_two_rank.py](../../check_two_rank.py) checks the construction on binary
+[scripts/check_two_rank.py](../../scripts/check_two_rank.py) checks the construction on binary
 examples, mixed products and selection gadgets using sorted reference scans.
 
 This gives another target for the general problem. Learn a partial

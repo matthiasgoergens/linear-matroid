@@ -153,7 +153,7 @@ linear bound remains open.
 [Lean](../../LinearMatroid/PriorityRadius.lean) checks the token spacing,
 one-split side bounds, scale decay, the matching charge and non-strict multiplication on
 walks. The tree encoding, tape composition and real-weight extension
-are written proofs. Run `python3 -B check_priority_radius.py` for
+are written proofs. Run `python3 -B scripts/check_priority_radius.py` for
 875,000 local nodes over all six-site weights from zero to four,
 plus an uneven example. It checks local root recovery and decay,
 not the full comparison algorithm.

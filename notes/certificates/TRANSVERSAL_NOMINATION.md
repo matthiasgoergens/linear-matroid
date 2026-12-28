@@ -153,7 +153,7 @@ checks the two rank implications given the augmentation inequalities,
 the exact sampling identity and expected coverage from the pointwise
 counts, and score arithmetic. The matching arguments supplying those
 inequalities, the application to flats and the recursion are written
-proofs. [check_transversal_nomination.py](../../check_transversal_nomination.py)
+proofs. [scripts/check_transversal_nomination.py](../../scripts/check_transversal_nomination.py)
 checks all samples and hidden sets for 4,844 families on four labels
 with up to four rows, up to row permutation. It also checks larger
 random families and shared blockers. The exact averages use a = 1/4.

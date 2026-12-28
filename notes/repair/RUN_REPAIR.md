@@ -88,7 +88,7 @@ each failed interval. It derives disjoint switch budgets for the two
 children and uses [SplitCharge](../../LinearMatroid/SplitCharge.lean).
 It also checks the one-disagreement charge for each missed winner.
 The entropy refinement and application to ranks are written proofs.
-[The test](../../check_run_repair.py) uses a greedy chain cover on small
+[The test](../../scripts/check_run_repair.py) uses a greedy chain cover on small
 binary instances and all orders on the Vámos matroid. It checks each
 failure and the final basis using sorted reference scans.
 

@@ -122,7 +122,7 @@ A good tree can depend on the order, and the batch only evaluates
 the supplied cuts. We do not know how to choose a reference and
 hierarchy with linear expected total charge for every input.
 [Lean](../../LinearMatroid/BatchCorrection.lean) checks external winner
-persistence and the squared tree bill. The [tests](../../check_batch_correction.py)
+persistence and the squared tree bill. The [tests](../../scripts/check_batch_correction.py)
 check both pruned endpoints for every cut of each small instance.
 
 ## Even the best tree can be expensive

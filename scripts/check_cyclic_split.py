@@ -1,6 +1,6 @@
 """Check recursive cyclic-flat splits with a rank oracle.
 
-Run python3 check_cyclic_split.py. Orders simulate both greedy algorithms.
+Run python3 scripts/check_cyclic_split.py. Orders simulate both greedy algorithms.
 This checks correctness and split depth, without measuring comparison costs.
 """
 from collections import Counter

@@ -135,7 +135,7 @@ Finally 3 implies 2 since e ≤ 3c.
 [Lean](../../LinearMatroid/TreeEmbedding.lean) proves the parity and involution
 identities, kernel and elimination equations, union correction bit and
 size arithmetic. The placements, circuit constructions and matroid
-reductions are written proofs. Run `python3 -B check_tree_embedding.py`
+reductions are written proofs. Run `python3 -B scripts/check_tree_embedding.py`
 for all 689 binary matrices with each dimension from zero through three,
 384,839 greedy scans and 100 further seeded rectangular cases. This
 checks the direct submatrix route through T.

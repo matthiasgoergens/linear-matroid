@@ -240,7 +240,7 @@ can change all three sets of replies, survivors and helpers.
 [Lean](../../LinearMatroid/LateFlood.lean) checks the interval implication,
 mass products, pass count and final arithmetic. The probability
 proof including the adaptive tape and the entropy telescope is
-written. The [finite test](../../check_late_flood.py) uses 216 orders
+written. The [finite test](../../scripts/check_late_flood.py) uses 216 orders
 on three coupled stars with sequential binning. It checks the
 decoder, the likelihood products and the removal of earlier
 tests with no discards, input-dependent discards and total

@@ -189,6 +189,6 @@ parallel witness from rank axioms, the local-to-global inequality,
 equality of all greedy decisions after stable sorting, and least
 completion for Boolean thresholds. The quantitative bound, compiler
 and comparison costs are written arguments.
-[Finite tests](../../check_parallel_scores.py) check all singleton static
+[Finite tests](../../scripts/check_parallel_scores.py) check all singleton static
 proposals on all 68 labelled four-element matroids and 52,224
 order tests of random decreasing rules, completion and matching.

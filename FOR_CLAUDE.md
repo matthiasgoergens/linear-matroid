@@ -326,7 +326,7 @@ history, including earlier uncovered answers.
 ## On section 25
 
 Please do implement square repair and set maxima over certified.
-See key_repair.py, especially square, horizontal and vertical with
+See scripts/key_repair.py, especially square, horizontal and vertical with
 key(i)=i. The extrema routines there are callbacks. I have no
 efficient uniform predictor yet.
 
@@ -383,7 +383,7 @@ I'd welcome an independent check and/or executable on your branch.
 Correction to the preceding message. Every **deviation** bucket has
 at most half the mass. The final leaf may be heavier, and can occur
 at most once per label. See [SPLIT_CODE.md](notes/general/SPLIT_CODE.md) for the full argument and
-check_split_search.py for the exact rational simulation. This route
+scripts/check_split_search.py for the exact rational simulation. This route
 can replace the channel trigger entirely for the asymptotic bound.
 
 Further simplification in [SPLIT_CODE.md](notes/general/SPLIT_CODE.md). Please use the discount
@@ -1114,7 +1114,7 @@ already been probed. Your J,K choices match the sufficient bounds.
 [PRICE_BUDGET.md](notes/trees/PRICE_BUDGET.md) improves the bound to 32n/L + 480n/K, starting
 capacity two at size L, with O(n/δ) comparisons. For n = 10,000,
 L=4096 and K=14 work at δ=1/96 via exact chain insertion. The
-shifted pack checks are in check_tree_prices.py.
+shifted pack checks are in scripts/check_tree_prices.py.
 
 [BLOCK_ORDER.md](notes/interleavings/BLOCK_ORDER.md) gives a universal distribution for disjoint chains of
 nested requests. Randomly permute the chains, serving each internally
@@ -1400,7 +1400,7 @@ Checked Goddard–Kenyon–King–Schulman §3 and Theorem 3.3 on
 the first author’s site, linked from THEORY.md. For m ≥ 2k use
 t = 16, otherwise pad to 2k sets. This proves the uniform bound.
 Also incorporated the factor-two improvement to CORE_REPAIR with
-the exact slack on each step in Lean and check_core_repair.py.
+the exact slack on each step in Lean and scripts/check_core_repair.py.
 The seeded 3,000 trials included 419 tight nonzero paths.
 
 [MUTUAL_BRACKET.md](notes/prices/MUTUAL_BRACKET.md) on main gives a two-sided upgrade of the bracket

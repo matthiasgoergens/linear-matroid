@@ -218,7 +218,7 @@ bound using extremal proposal indices, weighted probe and telescoping
 inequalities, a forecast charge, the single-location count, the missed
 witness implication and the per-depth split budget. The reduction
 to these statements, sampling estimates and matroid applications
-remain written proofs. [The reference implementation](../../check_run_advice.py)
+remain written proofs. [The reference implementation](../../scripts/check_run_advice.py)
 uses rational slot masses and randomised linear-expected selection.
 It tests arbitrary forbidden sets and binary matroids with duplicate
 columns, including menus where every proposed ordering may be false.

@@ -160,7 +160,7 @@ and linear expected t. The hierarchy is still supplied in advance.
 fork discount identity on arbitrary compressed binary trees with
 fixed row choices. The coverage predicates record whether all leaves
 are selected and whether all holes at a fork are forgiven.
-[The checker](../../check_slot_merge.py) compares the compressed graph
+[The checker](../../scripts/check_slot_merge.py) compares the compressed graph
 with arbitrary purchases on the original tree for all binary shapes
 through five leaves, four row states and all supersets of required
 original slots. It checks 34,415 cases. Compression, the scan and

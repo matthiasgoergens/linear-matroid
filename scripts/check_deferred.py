@@ -1,4 +1,4 @@
-"""Deferred greedy on GF(2) column matroids. Run python3 check_deferred.py.
+"""Deferred greedy on GF(2) column matroids. Run python3 scripts/check_deferred.py.
 
 Orders run from most to least preferred. A is the deferred side and B is
 its complement. Labels distinguish all occurrences, including parallel ones.

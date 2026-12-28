@@ -5,7 +5,7 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-[Browse the research notes by topic](notes/README.md) · [Alphabetical index](notes/INDEX.md) · [Research log](notes/LOG.md)
+[Browse the research notes by topic](notes/README.md) · [Alphabetical index](notes/INDEX.md) · [Research log](notes/LOG.md) · [Python prototypes and checks](scripts/README.md)
 
 ## Where to start
 
@@ -23,7 +23,7 @@ This is a research record, not a claim to have settled the literature.
   — a self-contained paper with the algorithm, examples and proof.
   [LaTeX sources and proof guide](paper/) · [Extended draft](paper/selection.pdf) · [Publication plan](paper/PLAN.md).
 * **[Executable elementary solver in Lean](notes/heaps/DIRECT.md)** — the recursive
-  [Python algorithm](two_sided.py) ported to Lean with correctness and
+  [Python algorithm](scripts/two_sided.py) ported to Lean with correctness and
   a 35n comparison bound for basis selection. The [metered version](notes/heaps/RAM.md)
   proves **linear total charged work** for operation trees and quota
   trees, including empty operations. Try [LinearDemo.lean](LinearDemo.lean).
@@ -62,12 +62,12 @@ This is a research record, not a claim to have settled the literature.
   order. The same trees maximise signed integer sums among bases.
 * **[Soft heaps for the double-ended problem](notes/heaps/SOFT_TWO.md)** — an alternative
   Lean proof using first reports from static soft min-heaps on unsorted
-  batches, with a [Python implementation](soft_two.py).
+  batches, with a [Python implementation](scripts/soft_two.py).
 * **[Lower and upper quotas](notes/heaps/TWO_SIDED.md)** — Lean proves 35n
   comparisons for [flat lists of laminar intervals](LinearMatroid/TwoFlatRun.lean)
   and 70n for the [three final sets of a shy double-ended meldable
   heap](LinearMatroid/TwoExecute.lean). See the [proof guide](FORMAL.md#two-sided-quotas-and-double-ended-heaps),
-  [path lemma](notes/heaps/TWOPATH.md) and [Python prototype](two_sided.py).
+  [path lemma](notes/heaps/TWOPATH.md) and [Python prototype](scripts/two_sided.py).
 * **[Laminar matroids in Lean](FORMAL.md#from-a-family-of-sets-to-a-basis)** — a deterministic
   bound of 65,536n weight comparisons from a list of nested or disjoint
   quotas, with [exchange](LinearMatroid/Exchange.lean) and the selection

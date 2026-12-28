@@ -99,6 +99,6 @@ ground set size up to one label (one parallel class and many coloops).
 
 [Lean](../../LinearMatroid/TightLift.lean) checks survival and the outsider
 bound from the per-winner saturated cuts. The lattice construction
-and dual reduction above are written proofs. The [finite check](../../check_tight_lift.py)
+and dual reduction above are written proofs. The [finite check](../../scripts/check_tight_lift.py)
 enumerates all 68 labelled four-element matroids, all 355 such families
 and every strict order.

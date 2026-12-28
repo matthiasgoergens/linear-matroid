@@ -163,5 +163,5 @@ budgets, subadditivity on arbitrary block lists, the diagonal estimate
 from diminishing returns inequalities and the common direction bound. It also checks the integer harmonic
 charge, truncation and geometric tail.
 The minor interpretation, iteration and mask application are written
-arguments. [The test](../../check_cut_decay.py) checks the sharp example and
+arguments. [The test](../../scripts/check_cut_decay.py) checks the sharp example and
 all cuts on 500 binary and Vámos partitions, including local maxima.

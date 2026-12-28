@@ -1,6 +1,6 @@
 """Arbitrary induced possible-exchange graphs on isolated target labels.
 
-Run python3 -B check_induced_graph.py. Edge columns use reduced binary
+Run python3 -B scripts/check_induced_graph.py. Edge columns use reduced binary
 incidence vectors. Bit 0 is the second hub and the first hub is omitted.
 """
 from itertools import combinations

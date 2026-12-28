@@ -1,4 +1,4 @@
-"""Run python3 -B check_soft_two.py from the project root."""
+"""Run python3 -B scripts/check_soft_two.py from the project root."""
 from random import Random
 from two_sided import Node, evaluate
 from check_two_sided import tree

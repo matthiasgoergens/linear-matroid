@@ -160,6 +160,6 @@ answers alone never justify deleting a label. For general matroids the
 open task is to make inexpensive approximate choices produce plentiful
 independently checkable support, while paying for every recursive call.
 
-[check_projection.py](../../check_projection.py) checks all 256 half-sample
+[scripts/check_projection.py](../../scripts/check_projection.py) checks all 256 half-sample
 masks on each of 300 small binary instances, including deficient samples,
 and verifies the expected count by exact summation.

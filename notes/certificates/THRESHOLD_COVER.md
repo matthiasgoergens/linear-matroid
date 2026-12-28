@@ -181,7 +181,7 @@ sampling identity, matching and cover arithmetic, persistence of
 greedy choices under release, the rank test for a cheaper replacement,
 and the contraction argument for unreliable orders. The transversal
 interpretation, canonical matching implementation and cost analysis
-are mathematical proofs. [The threshold checker](../../check_threshold_cover.py)
-enumerates sample sets on small systems. [The companion checker](../../check_repeat_rows.py)
+are mathematical proofs. [The threshold checker](../../scripts/check_threshold_cover.py)
+enumerates sample sets on small systems. [The companion checker](../../scripts/check_repeat_rows.py)
 also tests the version without dummies, including rerouted keys and
 hidden sets of blockers.

@@ -143,7 +143,7 @@ charge, the rank substitution under arbitrary additional labels,
 persistence under further contractions retaining y, and the direct
 sum contradiction. The translation to minors, the choice of scan
 and the graph argument are on paper. Run
-`python3 -B check_pivot_cube.py` for the independent GF(2) check.
+`python3 -B scripts/check_pivot_cube.py` for the independent GF(2) check.
 It tests every orientation on all binary matrices through dimension
 three and 2,000 further matrices through dimension eight, checking
 the path restriction in the original graph.

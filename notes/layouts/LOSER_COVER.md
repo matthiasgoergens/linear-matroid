@@ -130,6 +130,6 @@ including fractional multiplicities, and its transfer to a larger
 public slope. The link from reciprocal partners, the layout search
 and algorithmic composition are written proofs. The underlying
 [depth scan](DEPTH_SCAN.md) has separate partial formalisation.
-[The checker](../../check_loser_cover.py) compares the exact layout
+[The checker](../../scripts/check_loser_cover.py) compares the exact layout
 parameters, actual reciprocal count and greedy deficits on all
 512 binary matrices [I₃ | A] and all 720 strict orders each.

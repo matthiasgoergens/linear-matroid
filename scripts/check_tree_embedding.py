@@ -1,4 +1,4 @@
-"""Check the binary tree minor embedding. Run python3 -B check_tree_embedding.py.
+"""Check the binary tree minor embedding. Run python3 -B scripts/check_tree_embedding.py.
 
 All matrices use integer columns, with bit i for row i. A leaf holds a
 pair of coordinates. Every chosen row and column uses the first coordinate

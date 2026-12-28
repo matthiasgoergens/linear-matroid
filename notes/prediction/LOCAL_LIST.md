@@ -149,7 +149,7 @@ rule out a much better choice on the same matroid.
 invariance on dropping uninspected labels, and attainment by the
 three-part completion given the spanning property of B. The tournament,
 comparison budgets and examples are written proofs.
-[check_local_list.py](../../check_local_list.py) compares the formula against
+[scripts/check_local_list.py](../../scripts/check_local_list.py) compares the formula against
 20,864 exact minima over completions and verifies the binary construction
 for s from 2 through 32, exhausting the inspected orders through s = 4.
 

@@ -206,7 +206,7 @@ agreement transfer, counting disjoint long routes and the three
 exponential identities. The reduction, linkage correspondence and
 total expected cost are written proofs.
 
-[Finite checks](../../check_radius_repair.py) compare linkage by explicit
+[Finite checks](../../scripts/check_radius_repair.py) compare linkage by explicit
 disjoint paths with eligibility of the complementary slot set on all
 loopless four-vertex directed graphs, exit sets and equally sized
 start sets. They also check the depth identities in rational arithmetic.

@@ -1,4 +1,4 @@
-"""Check the two-rank compiler. Run python3 -B check_two_rank.py.
+"""Check the two-rank compiler. Run python3 -B scripts/check_two_rank.py.
 
 Sorted scans simulate the two solvers and the selections. The compiler
 sees only the unweighted instances and the two unordered answers.

@@ -166,5 +166,5 @@ the entropy, information, variance movement and mean slack double.
 [Lean](../../LinearMatroid/JointSplits.lean) checks the potential telescoping,
 mixture inequality for the noisy channel, and arithmetic of the
 counterexamples. The entropy arguments and matroid constructions
-are written proofs. [Exact enumeration](../../check_joint_splits.py) checks
+are written proofs. [Exact enumeration](../../scripts/check_joint_splits.py) checks
 both variants at small sizes.

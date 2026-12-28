@@ -162,11 +162,11 @@ maximum scan under that promise.
 [RowSplit.lean](../../LinearMatroid/RowSplit.lean) proves the dual signature
 test from rank axioms and the first independent column criterion after
 a nonloop in rank two. The reduction, padding and graph lower bound
-are written proofs. [row_split.py](../../row_split.py) implements the rank
+are written proofs. [scripts/row_split.py](../../scripts/row_split.py) implements the rank
 tests and padding. It uses direct scans for first nominees and a
 known order for the refinement oracle.
 
-Run `python3 -B check_row_split.py`. It checks all 117,480 choices
+Run `python3 -B scripts/check_row_split.py`. It checks all 117,480 choices
 of labelled rank-three matroid on six elements, reference basis and
 outsider order, 1,000 padded tables over the binary and five-element
 fields, and the direction construction up to 64 rows.

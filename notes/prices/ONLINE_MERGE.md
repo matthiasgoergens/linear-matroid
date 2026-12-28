@@ -59,7 +59,7 @@ twice the total number of items. This proves the bound.
 [OnlineMerge.lean](../../LinearMatroid/OnlineMerge.lean) verifies unique
 reading of the split messages, the charge, a telescoping ledger for
 a growing list and the endpoint implications below. The uncharged
-extra split is the ledger’s peel case, using Φ(a) ≤ Φ(a−1)+Φ(1). [Finite checks](../../check_online_merge.py)
+extra split is the ledger’s peel case, using Φ(a) ≤ Φ(a−1)+Φ(1). [Finite checks](../../scripts/check_online_merge.py)
 replayed 2,000 adaptive transcripts (91,607 queries), including
 repeated prices and ties. The cell invariant and applications are
 written arguments.

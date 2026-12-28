@@ -1,4 +1,4 @@
-"""Small independent checks for paper/applications.tex. Run python3 -B check_applications.py.
+"""Small independent checks for paper/applications.tex. Run python3 -B scripts/check_applications.py.
 
 The reductions use the Python prototype. The small optima are computed
 separately by enumerating matchings, schedules, subsequences or allocations.

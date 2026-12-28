@@ -208,7 +208,7 @@ O(nb⁶) expected comparisons on each input.
 
 [Lean](../../LinearMatroid/ChannelBands.lean) checks the supporting-plane
 sign, transfer between masses, dyadic sum, larger-band charge condition
-and width pruning over rationals. [Finite tests](../../check_channel_bands.py)
+and width pruning over rationals. [Finite tests](../../scripts/check_channel_bands.py)
 exercise the new convexity remainder under conditioning on a binary
 observation. Neither verifies the full stochastic or comparison
 argument. Those remain written proofs.

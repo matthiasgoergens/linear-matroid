@@ -214,7 +214,7 @@ stars from the comparison transcript alone is still open.
 construction, strict decrease along runs, pairwise separation,
 the two-order incomparability implication and the terminal packing inequality. The code length,
 search reduction and hard-prior argument above are written proofs.
-[The checker](../../check_reverse_prices.py) tests 150,660 combinations
+[The checker](../../scripts/check_reverse_prices.py) tests 150,660 combinations
 of strict orders, forward bipartite graphs on 3+3 labels and k from
 1 to 3, plus a three-star reverse run at k = 2. It decodes the
 multiplicities and merged prices, checks separation, exhausts

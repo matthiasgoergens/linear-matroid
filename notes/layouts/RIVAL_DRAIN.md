@@ -143,6 +143,6 @@ step, the halving inequality, coverage for a cut through a batch,
 and the deficit bound from the rank interface given tightness and
 the extra labels. The graph algorithm, matching application and
 complexity arguments are written proofs.
-[Finite checks](../../check_rival_drain.py) use direct graph and rank
+[Finite checks](../../scripts/check_rival_drain.py) use direct graph and rank
 operations, checking every gap and running the recursive scan at
 budgets up to four.

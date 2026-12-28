@@ -147,7 +147,7 @@ these costs are large remains open.
 inequality, telescoping, level-set inequality and per-bit saving
 for arbitrary nonnegative submodular functions vanishing on the
 empty set. The greedy application and posterior argument are
-written proofs. [The Python check](../../check_mask_layers.py) tests the
+written proofs. [The Python check](../../scripts/check_mask_layers.py) tests the
 stable moves, the final minors and both bounds on small binary
 matroids and Vámos. It also records the outcome of testing the
 stronger additive conjecture, which is separate from the theorem.

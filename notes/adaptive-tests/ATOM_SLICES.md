@@ -120,6 +120,6 @@ not explain how to find good surrogates for arbitrary matroids.
 [Lean](../../LinearMatroid/AtomSlices.lean) checks the dummy support
 inequality and restriction and partition of the price sums. The
 construction, balance argument and sampling analysis are written
-proofs. [Tests](../../check_atom_slices.py) check all intervals, live
+proofs. [Tests](../../scripts/check_atom_slices.py) check all intervals, live
 subsets, local dummy subsets and free hidden states on small
 instances with private quotas and shared resources.

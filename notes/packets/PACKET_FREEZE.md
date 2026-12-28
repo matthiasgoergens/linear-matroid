@@ -176,8 +176,8 @@ by counting die strings, their combination for the pair and the local
 potential update. The algorithm, sampling interpretation and global
 comparison analysis above are written proofs.
 
-The [implementation](../../freeze_pivots.py) returns the prediction.
-[Checks](../../check_freeze.py) enumerate probe outcomes and coin flips for
+The [implementation](../../scripts/freeze_pivots.py) returns the prediction.
+[Checks](../../scripts/check_freeze.py) enumerate probe outcomes and coin flips for
 all binary words of lengths two through six, all pair splits and
 reference prefixes at p = 1/2 and 1/5. They also check every pivot's
 cheaper set, the live minor and reference repair on random examples.

@@ -164,7 +164,7 @@ on [RangeCube.lean](../../LinearMatroid/RangeCube.lean). The averaging
 over the grid, Gaussian argument, sparsification and algorithmic
 consequences are written proofs.
 
-[check_cut_prices.py](../../check_cut_prices.py) exhausts the two-dimensional
+[scripts/check_cut_prices.py](../../scripts/check_cut_prices.py) exhausts the two-dimensional
 grid for two binary examples. It checks the signed differences even
 at multiple ties, isolated-threshold coverage, the good-event frequency
 for each switch and the total price-line budget.

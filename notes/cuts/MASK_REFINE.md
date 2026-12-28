@@ -235,5 +235,5 @@ considerably more structure.
 budget for a split, the averaging arithmetic, the three-cell count
 and directed charging for rational masses. The greedy argument,
 random recursion and projection proof above are mathematical proofs.
-[The test](../../check_mask_refine.py) averages over every priority order
+[The test](../../scripts/check_mask_refine.py) averages over every priority order
 on 1,000 small binary and Vámos examples, and checks the K₄ example.

@@ -148,7 +148,7 @@ tightening and witness invariants, the descending scan, the
 fresh and repeated-pair exclusions, the triangle and empty
 rectangle implications, and the index code. The assembly into
 a preparation, the summation and the example are written proofs.
-Run `python3 -B check_record_caps.py` for independent replay on
+Run `python3 -B scripts/check_record_caps.py` for independent replay on
 2,000 random streams and the plane construction through q=31.
 
 [Reading the changes from either end](CAP_WINDOWS.md) removes the

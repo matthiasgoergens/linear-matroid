@@ -195,6 +195,6 @@ in rational units and the prediction arithmetic given a matching with
 the aggregate bound, as well as the chain step and absorption in the
 arbitrary-matroid argument. The matrix argument, matching polytope theorem,
 averaging and arbitrary-matroid proof are written mathematics.
-[Finite checks](../../check_ideal_matching.py) search by LP and verify
+[Finite checks](../../scripts/check_ideal_matching.py) search by LP and verify
 the resulting laws using exact fractions on every ideal, including
 the sharp factor 3/2 for K₄.

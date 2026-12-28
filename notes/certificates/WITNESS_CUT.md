@@ -158,5 +158,5 @@ inequality from the rank-based target injection. Use xs = H, ys = Y
 without repetitions and extend C,D by true off Y. The order preservation
 and maximum-score hypotheses are as in the target proof. The comparison
 algorithm, flow interpretation and family above are paper arguments.
-[Finite checks](../../check_witness_cut.py) test the cover reduction and
+[Finite checks](../../scripts/check_witness_cut.py) test the cover reduction and
 the binary witnesses.

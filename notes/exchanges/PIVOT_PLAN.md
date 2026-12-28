@@ -134,6 +134,6 @@ holds irrespective of the row order and interleaving.
 rank calculation for separation, the one-new-winner bound from
 greedy tests, and the error accounting. The reduction to these
 hypotheses and the menu argument are written proofs.
-[check_pivot_plan.py](../../check_pivot_plan.py) tests every prefix of
+[scripts/check_pivot_plan.py](../../scripts/check_pivot_plan.py) tests every prefix of
 mixed plans against exact greedy and minimum vertex covers on
 103,800 small binary cases and 1,000 Vámos cases.

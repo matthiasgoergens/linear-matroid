@@ -185,7 +185,7 @@ the cut-price inequality and total comparison accounting are written
 proofs. The Lean positions use natural numbers, which suffice by
 numbering the combined order of all positions.
 
-[check_anchor_rounds.py](../../check_anchor_rounds.py) enumerates every
+[scripts/check_anchor_rounds.py](../../scripts/check_anchor_rounds.py) enumerates every
 subset in each batch on 2,000 random ten-label binary instances,
 including movements across several gaps in one batch. It uses
 arbitrary anchor sets to stress the schedules independently of

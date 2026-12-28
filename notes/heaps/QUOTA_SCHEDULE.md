@@ -165,7 +165,7 @@ needed along exchange paths, saturation from those paths, nesting,
 the terminal counting step and the false-positive implication.
 Mapping schedules to the abstract exchange paths, the optimisation
 over row orders and the distributional argument are written proofs.
-[The checker](../../check_quota_schedule.py) enumerates schedules, explores
+[The checker](../../scripts/check_quota_schedule.py) enumerates schedules, explores
 their swaps, and compares with independent dynamic programming on
 chains. It also tests the free-order identity by enumerating maximal
-chains and row permutations. Run `python3 -B check_quota_schedule.py`.
+chains and row permutations. Run `python3 -B scripts/check_quota_schedule.py`.

@@ -155,7 +155,7 @@ filter safety and exact half-sampling identity, rank preservation by
 retained greedy jumps, existence of the required projection, the
 clipping inequality and joint progress given the two dual rank identities.
 The representation of the dual, sorting cost and implementation of the
-set maxima calls are written arguments. [check_batch_repair.py](../../check_batch_repair.py)
+set maxima calls are written arguments. [scripts/check_batch_repair.py](../../scripts/check_batch_repair.py)
 tests the recursive filter and every prefix on 15,360 ordered binary
 batches and 1,000 Vámos batches. The tests evaluate set maxima by scans.
 

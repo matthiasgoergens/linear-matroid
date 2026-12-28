@@ -30,7 +30,7 @@ endpoint. Visit l from right to left.
 
 Finally erase C from each output window using prefix counts of
 surviving slots. No output window becomes empty. The code in
-[interval_contract.py](../../interval_contract.py) uses lazy range addition
+[scripts/interval_contract.py](../../scripts/interval_contract.py) uses lazy range addition
 and minima on a segment tree. To find z, skip positive subtrees
 and descend to the first zero in the remaining suffix. Only the
 boundary paths and their siblings need inspection. All counters
@@ -126,8 +126,8 @@ tie breaks. All earlier eligible extractions have gone to larger keys,
 and at the first free one the key is available and beats every
 remaining competitor. Discard the dummy answers.
 
-[contract_common_end](../../interval_contract.py) uses one slot per insertion
-including the dummy tail. It calls [assign](../../slot_cross.py) with a
+[contract_common_end](../../scripts/interval_contract.py) uses one slot per insertion
+including the dummy tail. It calls [assign](../../scripts/slot_cross.py) with a
 common exclusive right endpoint so it processes the supplied order.
 Successor with deletion takes linear total work. Keep bitmaps of
 Θ(log n) bits with a first-set-bit lookup table of size O(√n).
@@ -157,6 +157,6 @@ extension queries and exact repair to implement efficiently.
 the Hall tests to one row, the first zero test, emission arithmetic
 and both local counting implications. The matching interpretation
 and implementation proof above are on paper. Running
-`python3 -B check_interval_contract.py` compares every basis with
+`python3 -B scripts/check_interval_contract.py` compares every basis with
 direct matching enumeration on every feasible window multiset and
 contraction through four slots, then on 3,000 larger random inputs.

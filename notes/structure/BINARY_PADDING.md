@@ -136,7 +136,7 @@ sparse **improving** graphs even with no sparse unweighted cut.
 [Lean](../../LinearMatroid/BinaryPadding.lean) checks the cut case split,
 separation counts, factor-count inequality and other arithmetic.
 The random construction, rank arguments and information bound
-are written proofs. [Tests](../../check_binary_padding.py) exhaust small
+are written proofs. [Tests](../../scripts/check_binary_padding.py) exhaust small
 cuts and contiguous partitions and sample larger partitions.
 
 ## Exact optimisation reduces to linear girth and expanding cuts

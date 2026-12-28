@@ -293,7 +293,7 @@ bound asymptotically only. No efficient RAM implementation follows.
 [Lean](../../LinearMatroid/ChannelSplit.lean) checks scalar inequalities
 for covariance separation, overload, movement near the threshold
 and the squared signal bound in rational arithmetic.
-[Finite checks](../../check_channel_split.py) exercise the capped kernel
+[Finite checks](../../scripts/check_channel_split.py) exercise the capped kernel
 on random bit tables and their two conditional laws, including
 the supporting plane, TV remainder and spatial estimate. These
 checks do not simulate the continuous channel. The stochastic

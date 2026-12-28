@@ -144,8 +144,8 @@ argument does not require the identities of all greedy winners to be F.
 [Lean](../../LinearMatroid/PortFit.lean) proves rank interpolation, the
 backwards step and existence of the whole nested chain from the stated
 rank bounds. The layout conversion, extremal order and comparison
-analysis are written proofs. [Python](../../port_fit.py) constructs the
-layout using a rank oracle. [The checker](../../check_port_fit.py) evaluates
+analysis are written proofs. [Python](../../scripts/port_fit.py) constructs the
+layout using a rank oracle. [The checker](../../scripts/check_port_fit.py) evaluates
 the path by independent minimisation over the Boolean interface bits,
 then checks the equality for all within-bucket permutations on 800
 random binary instances (11,492 orders with the fixed seed).

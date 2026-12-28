@@ -76,7 +76,7 @@ can still require sorting, already at depth one.
 
 [TableRounds.lean](../../LinearMatroid/TableRounds.lean) proves the
 default choice, strict progress and exact decomposition of all
-first differences. [The prototype](../../row_split.py) accepts a batch
+first differences. [The prototype](../../scripts/row_split.py) accepts a batch
 minimum oracle and a maximum oracle. The checker implements them by
 scans against a known order and compares with direct refinement on
 3,000 generated tables, including empty cases.

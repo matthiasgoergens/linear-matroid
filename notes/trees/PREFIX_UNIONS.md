@@ -208,7 +208,7 @@ of prefix implications and the spine ordering step. The public path
 algorithm, packing budget and application to matchings are written
 proofs, using the [earlier formalised pieces](TREE_PRICES.md#verification-scope).
 
-Run `python3 -B check_prefix_unions.py` to exercise hidden unions and
+Run `python3 -B scripts/check_prefix_unions.py` to exercise hidden unions and
 both types of search on 500 random trees with binary rank oracles,
 and the private-slot construction for t from 1 to 13. The checker
 tests the price inequalities, not the exponential forecast routine.

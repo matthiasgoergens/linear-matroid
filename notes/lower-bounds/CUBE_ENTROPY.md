@@ -126,7 +126,7 @@ matching size is pn/8 and D catches pm/(2d) in expectation.
 An adaptive tester, in contrast, can recover j on success with
 d comparisons and catch the entire matching with n/4 edges.
 
-[The checker](../../check_cube_entropy.py) enumerates the cube branch
+[The checker](../../scripts/check_cube_entropy.py) enumerates the cube branch
 through d = 5 and tests coordinate recovery, the greedy formula,
 disjointness of the edge lists and every individual exchange.
 The entropy and comparison bounds are written proofs.

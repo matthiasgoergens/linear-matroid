@@ -251,7 +251,7 @@ the packing inequality and the fair-coin bound for arbitrary
 witnessed charges using monotonicity alone. The capped algorithm
 and its cost are written proofs.
 
-`python3 check_closure_span.py` tests random Horn implications,
+`python3 scripts/check_closure_span.py` tests random Horn implications,
 both sampling axes, every pilot mask and tiny recursive merges.
 It checks inherited stops by enumerating legal subsequences.
 Active stops trigger a recursive thinning and repair, with independent

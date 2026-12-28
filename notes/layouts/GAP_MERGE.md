@@ -123,7 +123,7 @@ for the window solves is a separate issue.
 [Lean](../../LinearMatroid/GapMerge.lean) checks the upper inequality and
 the single-gap offset charge. The lower inequality is in
 [LayoutSlack](../../LinearMatroid/LayoutSlack.lean). The algorithm and
-expectations are written arguments. The [test](../../check_gap_merge.py)
+expectations are written arguments. The [test](../../scripts/check_gap_merge.py)
 uses the recursive scan with naive maxima, verifies the reason for
 each fallback against global deficits, and checks the results against
 greedy on binary instances.

@@ -179,7 +179,7 @@ groups of four. Lean uses a buffer potential for the batching lemma and
 allows unsuccessful pops. [Skeleton.large](../../LinearMatroid/Skeleton.lean)
 also checks the explicit skeleton accounting above.
 
-The [checker](../../check_laminar.py) uses exact sample solves. Its assertions
+The [checker](../../scripts/check_laminar.py) uses exact sample solves. Its assertions
 are proved for arbitrary sizes in [PathCheck](../../LinearMatroid/PathCheck.lean)
 and [PassCheck](../../LinearMatroid/PassCheck.lean). The [proof guide](../../FORMAL.md#what-the-laminar-checker-tests)
 maps each assertion to its theorem and documents the hypotheses.

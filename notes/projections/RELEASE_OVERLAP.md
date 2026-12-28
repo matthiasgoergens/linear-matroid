@@ -153,6 +153,6 @@ or to use the concentrated pool cheaply.
 spectral sum inequality given coefficient energies, pivotal cap,
 absorption and threshold arithmetic. The product expansion, matroid
 interpretation and recursion are written proofs.
-[check_release_overlap.py](../../check_release_overlap.py) checks the
+[scripts/check_release_overlap.py](../../scripts/check_release_overlap.py) checks the
 nomination identity and both bounds in (1) with exact probabilities
 at p = 1/4 on small binary instances.

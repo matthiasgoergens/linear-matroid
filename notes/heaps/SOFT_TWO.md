@@ -119,7 +119,7 @@ instantiate it with C = 4,194,305, giving 67,140,080n and 33,570,040n
 comparisons respectively. These are conservative decision-tree bounds.
 They say nothing about machine time or an online heap.
 
-Run `python3 -B check_soft_two.py` for [prototype](../../soft_two.py) tests
+Run `python3 -B scripts/check_soft_two.py` for [prototype](../../scripts/soft_two.py) tests
 including adversarial first reports. Lean proves the mathematical
 algorithm independently of the Python implementation.
 

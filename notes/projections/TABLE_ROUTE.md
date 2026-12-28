@@ -220,8 +220,8 @@ recurrence. [TableSample.lean](../../LinearMatroid/TableSample.lean) includes
 the tournament and grouping tests. The complete tree construction,
 probability estimates and algorithmic composition are paper proofs.
 
-[The prototype](../../table_route.py) takes extrema oracles and distinct
-nonnegative row IDs. Run `python3 -B check_table_route.py` for direct
+[The prototype](../../scripts/table_route.py) takes extrema oracles and distinct
+nonnegative row IDs. Run `python3 -B scripts/check_table_route.py` for direct
 checks of every bottleneck and batched searches including external
 queries. The test oracles use scans and do not implement the comparison
 bound. This solves the projection union. A general matroid winner can

@@ -174,6 +174,6 @@ the potential increase and the integer height theorem for arbitrary
 lists of anchors. It also proves the coordinate-flip averaging step
 of the lower bound. The algorithmic reduction, fractional extension
 and combinatorial constructions above are written proofs.
-[The checker](../../check_context_height.py) enumerates 65,880 padding
+[The checker](../../scripts/check_context_height.py) enumerates 65,880 padding
 strategies on the small cubes and checks the missing-one example
 through ten resources.

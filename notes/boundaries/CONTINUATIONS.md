@@ -148,7 +148,7 @@ Thus row counts alone cannot give a KKZZ bound for arbitrary matroids.
 
 ## Checks
 
-Run `python3 -B check_deferred.py` for exhaustive small binary tests
+Run `python3 -B scripts/check_deferred.py` for exhaustive small binary tests
 and seeded larger instances. The tests check both interleaving and
 prescribed-contraction directions. The Lean theorem
 `Deferred.contract_outside` checks the central rank identity under

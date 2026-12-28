@@ -168,7 +168,7 @@ labels in a restriction and restores omitted N losers one by one.
 The matching refinement, converse, example and cost analysis above
 are written arguments.
 
-[Exhaustive checks](../../check_parallel_split.py) cover all 4,624 ordered
+[Exhaustive checks](../../scripts/check_parallel_split.py) cover all 4,624 ordered
 pairs of labelled four-element matroids on every order, all 17,408
 single-rectangle updates from the empty transcript and the two-guess
 counterexample. They caught an incorrect symmetry assumption about

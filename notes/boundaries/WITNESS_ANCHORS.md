@@ -132,7 +132,7 @@ than the true score, and the VC dimension implication. Its cap uses
 P. Alignment by padding, choosing a minimiser, the extension to Q,
 the sampling average and asymptotic consequences are written arguments.
 
-[check_witness_anchors.py](../../check_witness_anchors.py) enumerates all
+[scripts/check_witness_anchors.py](../../scripts/check_witness_anchors.py) enumerates all
 orders and samples for 42 six-label binary examples, tests delayed
 endpoints from both directions, and checks the aggregate miss count
 against the exact hypergeometric bound. It includes cases where

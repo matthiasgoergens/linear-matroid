@@ -147,8 +147,8 @@ other uses of the answers open.
 greatest feasible potentials from shortest distances. It also checks
 the last-layer obstruction and the connectivity arithmetic. The rank
 interpretation, slice argument and graph construction are written
-proofs. [Python](../../circuit_quota.py) implements the optimiser.
-Run `python3 -B check_circuit_quota.py` to compare with exhaustive
+proofs. [Python](../../scripts/circuit_quota.py) implements the optimiser.
+Run `python3 -B scripts/check_circuit_quota.py` to compare with exhaustive
 quota enumeration. It checks every single-element rank marginal for
 201,194 quota vectors on 6,159 ordered partitions across all 2,053
 labelled rank-three matroids on six elements.

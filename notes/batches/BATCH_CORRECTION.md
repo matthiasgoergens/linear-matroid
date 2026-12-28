@@ -141,6 +141,6 @@ moments. This proves the second bound without guessing any kᵢ.
 [Lean](../../LinearMatroid/BatchCorrection.lean) proves the moment bound
 for adaptive binary trials with a pathwise head cap. The matroid
 interpretation, recursive algorithm and expectations above are
-written arguments. [Small tests](../../check_batch_correction.py) check
+written arguments. [Small tests](../../scripts/check_batch_correction.py) check
 both paths around the square by rank scans. See [cut loads](../cuts/CUT_LOAD.md)
 for simultaneous requests that produce an exact single basis.

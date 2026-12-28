@@ -192,7 +192,7 @@ bounds, the entire abstract tier bill, population telescoping and
 the scaled volume inequalities. The hidden-list sampling,
 comparison algorithm and matroid composition are written proofs.
 
-Run `python3 -B check_chain_tiers.py` for 46,656 small samples
+Run `python3 -B scripts/check_chain_tiers.py` for 46,656 small samples
 with three choices of gap cutoff, a mixture update example, and
 1,000 binary tier scans with 24,718 carry occurrences. These
 checks isolate the local operations and do not simulate the full

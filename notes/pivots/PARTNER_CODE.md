@@ -211,7 +211,7 @@ guided split, its bit count, and the forest accounting inequality
 including the 1+5j prices of accepted offers, given the lifetime
 and maximum forest identities. The graph selection, probability budget
 and comparison compilation are mathematical proofs.
-[Exact tests](../../check_partner_code.py) run the adaptive encoder and a
+[Exact tests](../../scripts/check_partner_code.py) run the adaptive encoder and a
 separate decoding pass given only the decision stream and matroid.
 They check the component sum, recovery and total code mass over all
 orders of Vámos and five small binary examples.

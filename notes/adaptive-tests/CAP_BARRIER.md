@@ -167,6 +167,6 @@ then average and compare with r²/4. This proves the theorem.
 intersection of reference subsets and the predecessor test for a
 candidate. [ShiftPairs](../../LinearMatroid/ShiftPairs.lean) contains the
 fair-bit loss argument. The selector dimension, probability bounds
-and overall reduction are written proofs. The [test](../../check_cap_barrier.py)
+and overall reduction are written proofs. The [test](../../scripts/check_cap_barrier.py)
 checks the rank identities and marking implication on auxiliary
 binary queries, enumerating middle orientations.

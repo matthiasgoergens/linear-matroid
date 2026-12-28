@@ -112,10 +112,10 @@ uniform orders. This wrapper is optional and is not in the prototype.
 
 A search can walk past many already empty buffers. The theorem counts
 key comparisons, not pointer traversals. It makes no claim about the
-two-pairing-heap method. [prefix_medians.py](../../prefix_medians.py) checks
+two-pairing-heap method. [scripts/prefix_medians.py](../../scripts/prefix_medians.py) checks
 both frozen-pivot rules on all permutations through n = 8 and compares
 their joint histograms of comparisons and visits. Run
-`python3 -B prefix_medians.py`. The proof here is written mathematics.
+`python3 -B scripts/prefix_medians.py`. The proof here is written mathematics.
 
 ## Connection to matroid queries
 

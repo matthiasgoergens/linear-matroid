@@ -183,6 +183,6 @@ not claim to return this particular F.
 of a pair's direction, the level and triangularity inequalities,
 prefix insensitivity, and the local and aggregate arithmetic.
 The graph construction, probabilistic exposure and entropy proof
-remain mathematical arguments. [The small checker](../../check_axis_cover.py)
+remain mathematical arguments. [The small checker](../../scripts/check_axis_cover.py)
 tests varying dimensions and small alphabets, including the adaptive
 witness count and the bound for arbitrary suspensions.

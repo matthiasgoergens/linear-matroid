@@ -156,6 +156,6 @@ extension from tight dual witnesses for rational distances, transfers
 a test bound to the assignment, and checks the short-edge and
 discard arithmetic. Assignment duality, minimax, the Gaussian proof
 and algorithmic applications remain written arguments.
-[The checker](../../check_gaussian_cut.py) enumerates assignments on small
+[The checker](../../scripts/check_gaussian_cut.py) enumerates assignments on small
 binary and Vámos instances with correlated prices and tests (1),
 (2) where applicable, and (3) for three thresholds.

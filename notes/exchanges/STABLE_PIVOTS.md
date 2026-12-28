@@ -162,8 +162,8 @@ assembles the two injections from the endpoint bounds.
 single pivot rank identities. The greedy interpretation, poset
 and comparison arguments are written proofs.
 
-[Pivot enumeration](../../check_stable_pivots.py) compared all reachable
+[Pivot enumeration](../../scripts/check_stable_pivots.py) compared all reachable
 endpoint sets with the two tests on 4,440 binary and Vámos instances.
-[Join tests](../../check_profile_join.py) checked the explicit interval
+[Join tests](../../scripts/check_profile_join.py) checked the explicit interval
 map on 59,080 samples including every five-label binary presentation
 with a displayed coordinate basis of rank one through four.

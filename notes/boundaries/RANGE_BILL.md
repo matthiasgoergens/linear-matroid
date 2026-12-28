@@ -173,6 +173,6 @@ of size at most n/2 equal the smaller shore size. One can instead
 solve that instance immediately by selection.
 
 [Lean](../../LinearMatroid/RangeBill.lean) verifies (2) for abstract runs.
-[Tests](../../check_range_bill.py) maximise its violation by dynamic
+[Tests](../../scripts/check_range_bill.py) maximise its violation by dynamic
 programming through 32 leaves and stress balanced and comb trees.
 The reduction to those runs and the weighted sum are written proofs.

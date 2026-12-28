@@ -197,7 +197,7 @@ the rounding cost, the edge and star charges, the scaled thinning
 bound, coordinate projection, descent, telescoping and margin
 arithmetic. The probability laws, graph implementation and use of
 the matroid reductions are written arguments. Run
-`python3 -B check_star_deletion.py` for exact one-round checks on
+`python3 -B scripts/check_star_deletion.py` for exact one-round checks on
 all subgraphs of the three-by-two bipartite graph with half-grid
 prices. The checker uses thinning rate 1/2 and tests the charge
 before substituting the algorithm's smaller rate.

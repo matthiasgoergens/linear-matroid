@@ -249,7 +249,7 @@ by selecting the cheapest k elements of Y and then the cheapest
 
 [Lean](../../LinearMatroid/ChannelSpread.lean) checks the scalar occupation
 and entropy rate inequalities, fairness and variance arithmetic, and
-the quota rank and connectivity inequalities. [Numerical checks](../../check_channel_marginal.py)
+the quota rank and connectivity inequalities. [Numerical checks](../../scripts/check_channel_marginal.py)
 exercise the trace gap, bit entropy and ramp drift inequalities on
 finite priors and enumerate the balanced example. The stochastic
 and comparison arguments are written proofs.

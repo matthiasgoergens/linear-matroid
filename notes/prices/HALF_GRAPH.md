@@ -232,6 +232,6 @@ for every proposed long exchange, the no-shortcut implication, the
 path distance calculation and the local price test. The Ramsey
 extractions, minor constructions,
 graph argument and composition of the preparation are written proofs.
-[check_half_graph.py](../../check_half_graph.py) tests the switch on products
+[scripts/check_half_graph.py](../../scripts/check_half_graph.py) tests the switch on products
 of two Vandermonde matrices with zero blocks below the diagonal and
 tests the staircase basis predicates on an upper triangular example.

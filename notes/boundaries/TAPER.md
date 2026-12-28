@@ -144,8 +144,8 @@ No packet guarantee on a minor was used.
 [Lean](../../LinearMatroid/Taper.lean) checks the block inequalities and
 potential update, conditional on the indicated counts. The probability,
 partition and total cost arguments above are written proofs.
-[Python](../../noisy_pivots.py) accepts the block size as the optional
-argument `block`. The [integration check](../../check_noisy_pivots.py) uses
+[Python](../../scripts/noisy_pivots.py) accepts the block size as the optional
+argument `block`. The [integration check](../../scripts/check_noisy_pivots.py) uses
 small blocks to exercise mistakes, checks perfect prefixes and runs
 reference repair. The tests do not establish the asymptotic estimates.
 

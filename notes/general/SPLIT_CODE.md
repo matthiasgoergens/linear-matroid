@@ -213,13 +213,13 @@ separation, bit propagation, hit and miss inequalities, geometric
 decay and the final multiplicative budget given survival.
 [Degree decoding](../../LinearMatroid/ContactForest.lean) is separate.
 The full theorem above is a written proof.
-[Decoder tests](../../check_split_code.py) compare against direct minor
-computations. [Discount tests](../../check_split_discount.py) exercise
+[Decoder tests](../../scripts/check_split_code.py) compare against direct minor
+computations. [Discount tests](../../scripts/check_split_discount.py) exercise
 the simulator separately with exact rational weights.
 
 ## Appendix. An earlier search with height-dependent overhead
 
-The following alternative explains [the bucket tests](../../check_split_search.py).
+The following alternative explains [the bucket tests](../../scripts/check_split_search.py).
 Start again with unit weights and the same cache convention.
 
 From v walk to depth H, at each node following the heavier child

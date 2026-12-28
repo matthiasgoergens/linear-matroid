@@ -138,7 +138,7 @@ no claim about all minors of arbitrary matroids. The general
 comparison bound is unchanged.
 
 [Lean](../../LinearMatroid/NestedReports.lean) proves the endpoint,
-heavy-list, chain and accounting inequalities. [Tests](../../check_nested_reports.py)
+heavy-list, chain and accounting inequalities. [Tests](../../scripts/check_nested_reports.py)
 use exact posterior bins on finite distributions of permutations
 and test the interval decoder with extra sources. Targeted cases
 exercise the branches that random trials rarely reach.
@@ -147,5 +147,5 @@ dates 1 through 6 gives a strict drop for K = 2. At K = 3 the
 target is heavy by equality and neither endpoint lists it. Other
 cases check repeated dates, clipping, both endpoint equalities
 and a list attaining K+2. The degree reconstruction is tested
-[separately](../../check_crossing_report.py). The distributional and
+[separately](../../scripts/check_crossing_report.py). The distributional and
 asymptotic arguments are written proofs.

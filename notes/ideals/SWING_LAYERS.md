@@ -175,7 +175,7 @@ h+1 on the mistakes, by taking any maximal packing and deleting its
 vertices. Disjointness here concerns the mistake vertices only.
 The paths in the original graph witnessing comparability may overlap.
 
-[Finite checks](../../check_swing.py) enumerate all compatible reference
+[Finite checks](../../scripts/check_swing.py) enumerate all compatible reference
 bases and all ideals on the small fixtures. They check the active-layer
 inequality, the membership and cardinality of each failed set and
 the two-closure characterisation for every subset. The two-closure and

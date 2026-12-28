@@ -129,7 +129,7 @@ price calculation to remove the log-log loss in the [batched bound](BATCH_VARIAN
 cut inequality from symmetry and submodularity, the signed gap and
 active error arithmetic, and the one-fixing rank bound. The integration
 and comparison-tree arguments are written proofs.
-[Exact checks](../../check_score_windows.py) allow arbitrary integer scores
+[Exact checks](../../scripts/check_score_windows.py) allow arbitrary integer scores
 and widths, including zero. They enumerate all signs and individual
 grid offsets, testing the integrated bound against the actual signed
 gaps and checking the residual prediction on binary and Vámos examples.

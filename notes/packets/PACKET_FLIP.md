@@ -169,6 +169,6 @@ from the clock inequalities, the greedy witness with public ties,
 and the sum bound for edge-specific permutations of a finite coin
 space given pointwise witness and cover bounds. The matching,
 window estimates, sampling law and algorithmic composition are
-written proofs. [The checker](../../check_packet_flip.py) exhausts each
+written proofs. [The checker](../../scripts/check_packet_flip.py) exhausts each
 chosen fine sample's thinnings on small binary instances, including
-the sharp example. Run `python3 -B check_packet_flip.py`.
+the sharp example. Run `python3 -B scripts/check_packet_flip.py`.

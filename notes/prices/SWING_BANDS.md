@@ -196,7 +196,7 @@ stage absorption. It uses the [fixed mass lemma](../../LinearMatroid/SwingBudget
 The sample argument, bracket construction and overall algorithm are
 written proofs.
 
-[Small binary checks](../../check_swing_insert.py) enumerate orders on every
+[Small binary checks](../../scripts/check_swing_insert.py) enumerate orders on every
 support and verify the s^r bound. They also check the interval exclusion
 at each far state and the potential at admission and omission branches.
 Only six far states arise on these tiny inputs, all in the first band.

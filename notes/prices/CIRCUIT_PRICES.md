@@ -211,7 +211,7 @@ remain written proofs. See also [the earlier price
 proof](PRICE_CHAIN.md#checks-and-formal-scope) and
 [nomination lemmas](../certificates/NOMINATION.md#formal-scope).
 
-[The small-instance check](../../check_circuit_prices.py) enumerates
+[The small-instance check](../../scripts/check_circuit_prices.py) enumerates
 all orders of three six-element binary matroids and the Vámos
 matroid for k = 1, 2, 3. It tests the counts, the interval choices
 and rank formula, then runs the price searches and nominations

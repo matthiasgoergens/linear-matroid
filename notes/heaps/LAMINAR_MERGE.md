@@ -136,6 +136,6 @@ with both small nullity and small penalties in general remains open.
 and zero penalty under the disjoint-or-containing condition, using
 the [rectangle and attainment lemmas](../../LinearMatroid/NestedScan.lean).
 The tree construction, compatibility of the extremisers and merge
-accounting are written proofs. [The test](../../check_laminar_merge.py)
+accounting are written proofs. [The test](../../scripts/check_laminar_merge.py)
 checks rank budgets, both attaining orders and their relaxed answers
 on random binary instances with branching quotas.

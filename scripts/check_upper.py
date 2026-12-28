@@ -1,4 +1,4 @@
-"""Small exhaustive checks for UPPER.md. Run with python3 check_upper.py."""
+"""Small exhaustive checks for UPPER.md. Run with python3 scripts/check_upper.py."""
 from itertools import combinations, product
 from math import comb
 

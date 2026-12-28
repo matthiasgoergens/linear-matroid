@@ -138,7 +138,7 @@ remain possible. The general comparison bound is unchanged.
 
 [Lean](../../LinearMatroid/CrossingReport.lean) proves safety and
 completeness of the possible-edge union, the colour and split
-implications, and the numerical elimination. [Tests](../../check_crossing_report.py)
+implications, and the numerical elimination. [Tests](../../scripts/check_crossing_report.py)
 enumerate degree realisations and replay complete synthetic batch
 histories on 5,000 random ordered graphs. They check every firing in the trigger, earlier-residual,
 crossing and split cases, including attempts before retirement.

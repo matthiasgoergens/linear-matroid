@@ -114,13 +114,13 @@ of how the occupied set was found.
 
 ## Checks and limits
 
-[Python](../../slot_cross.py) includes the bitmap assignment and both
+[Python](../../scripts/slot_cross.py) includes the bitmap assignment and both
 reductions. The default oracles scan repeatedly for testing. To use
 the linear heap algorithms, run the following after building
 LinearMatroid.LinearRun. The text bridges use integer prices and add
 process startup and I/O outside the in-memory bound.
 
-    python3 -B check_slot_layers.py
+    python3 -B scripts/check_slot_layers.py
     python3 -B - <<'PY'
     from slot_cross import schedule, lean_tree
     from slot_layers import lean_choose

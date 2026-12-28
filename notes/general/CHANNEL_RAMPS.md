@@ -207,7 +207,7 @@ on the splits for which prediction does not apply.
 
 [Lean](../../LinearMatroid/RampBands.lean) checks the threshold margin and
 geometric price bound, complementing the [ramp inequalities](../../LinearMatroid/SpectralDrift.lean).
-[Finite checks](../../check_channel_ramps.py) test spectral inequalities,
+[Finite checks](../../scripts/check_channel_ramps.py) test spectral inequalities,
 price capture and the larger-scale charge on 300 posterior changes,
 including observations forcing previously distinct bits to agree.
 They use finite ramp ranges and omit the block construction. The

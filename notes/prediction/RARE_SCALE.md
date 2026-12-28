@@ -148,7 +148,7 @@ arithmetic, midpoint window, grid and dyadic bounds, adaptive departure
 accounting, local probability shift, list elimination logic and a
 coordinate inequality giving the list bound at V > n/192. The matroid
 exchange proof, probability, entropy and algorithmic composition are
-written arguments. [check_rare_scale.py](../../check_rare_scale.py) checks
+written arguments. [scripts/check_rare_scale.py](../../scripts/check_rare_scale.py) checks
 the distribution for d = 4 and 8, including greedy by direct quota
 tests and every comparison at d = 4.
 

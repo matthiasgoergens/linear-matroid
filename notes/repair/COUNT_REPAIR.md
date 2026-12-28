@@ -155,7 +155,7 @@ keys of a large predicted basis.
 as a rank function, proves its axioms, and verifies the whole-group
 identity. The earlier [group filter](../../LinearMatroid/LabelSquare.lean)
 and [repair bill](../../LinearMatroid/JointRepair.lean) cover separate
-steps. [Tests](../../check_count_repair.py) exhaust tiny rank tables,
+steps. [Tests](../../scripts/check_count_repair.py) exhaust tiny rank tables,
 predictions and count decodings and include larger random examples.
 The full composition and comparison accounting are written proofs.
 

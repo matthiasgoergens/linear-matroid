@@ -126,7 +126,7 @@ therefore needs more than the original cut range alone.
 coin calculation given the payoff decomposition and pointwise
 range inequality, the count subtraction and a geometric sum.
 The matroid reduction and reconstruction are written proofs.
-[Enumeration](../../check_shared_anchor.py) checks arbitrary old sets,
+[Enumeration](../../scripts/check_shared_anchor.py) checks arbitrary old sets,
 all fresh samples at p=1/4 and both directions on small binary
 and Vámos examples, including persistence from singleton children.
 

@@ -200,11 +200,11 @@ more permissive lists.
 
 [LocalPeel.lean](../../LinearMatroid/LocalPeel.lean) verifies padding, the
 invariant needed to merge the three old chunks, its preservation, and
-the volume charge. [local_peel.py](../../local_peel.py) constructs the lists
+the volume charge. [scripts/local_peel.py](../../scripts/local_peel.py) constructs the lists
 from an initial partial order with access to a comparator. It uses
-expensive unweighted operations. [The checker](../../check_local_peel.py)
+expensive unweighted operations. [The checker](../../scripts/check_local_peel.py)
 tests the sweep on all transitive closures compatible with the
 six-label identity order with seeded layouts, larger samples and
-end-to-end interval lists from [chain joins](../../chain_join.py). It also
+end-to-end interval lists from [chain joins](../../scripts/chain_join.py). It also
 checks the order convention for nested jobs by augmenting paths.
 The matching and complexity proofs above are mathematical arguments.

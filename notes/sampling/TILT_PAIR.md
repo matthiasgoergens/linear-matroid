@@ -250,7 +250,7 @@ At g = 0 it recovers the fixed-instance conclusion of mask replay.
 inequality, replay telescoping and decision loss, the addition
 covariance, the paired score inequality and optimisation arithmetic.
 The repeated conditional experiment, summation of probabilities and
-minimax are written arguments. [Exact checks](../../check_tilt_pair.py)
+minimax are written arguments. [Exact checks](../../scripts/check_tilt_pair.py)
 enumerate both policies on four-label binary examples with three
 order laws and three rates, including parallel labels and loops.
 They test the covariance charge, expected sample rank and final score

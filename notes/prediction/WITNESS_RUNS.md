@@ -126,6 +126,6 @@ witness when changing bases freely.
 tests, the release bound and accumulation for arbitrary finite traces
 of changes and locally correct moves. Converting a covered sequence
 to such a trace and the binary example are written arguments.
-[check_witness_runs.py](../../check_witness_runs.py) checks all covers of
+[scripts/check_witness_runs.py](../../scripts/check_witness_runs.py) checks all covers of
 3,000 random binary traces, verifies the witnesses by rank, and
 tests the sharp family through m = 32.

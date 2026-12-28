@@ -12,7 +12,7 @@ can arise among untouched labels even in planar graphic matroids.
 The [open-heap viewpoint](../structure/QUOTIENTS.md) gives a bottom-up algorithm
 for every matroid. It also singles out a choice that provably costs
 too much even in graphic matroids. These are mathematical arguments
-and a [tested prototype](../../check_boundary.py), with no priority claim
+and a [tested prototype](../../scripts/check_boundary.py), with no priority claim
 or RAM bound. We charge comparisons of weights only.
 
 [Local order entropy](../entropy/LOCAL_ENTROPY.md) charges interleavings only
@@ -275,7 +275,7 @@ the residual can contain an arbitrary invertible binary matrix. The
 challenge is to discover useful subspaces or weight-dependent cuts
 without first learning the complete priority order on either basis.
 
-For the executable check run `python3 -B check_boundary.py`. The test
+For the executable check run `python3 -B scripts/check_boundary.py`. The test
 compares every node with independent elimination in the opposite
 pivot order, including loops, parallel columns and unbalanced trees.
 The Python checks concern the traversal in Section 1, independently of the Lean summary bound.

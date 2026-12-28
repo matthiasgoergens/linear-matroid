@@ -226,11 +226,11 @@ A general optimisation algorithm needs a separate progress argument.
 and conditional cube at rational odds with extra training, and the
 winner preservation implication for both restrictions. The expectation,
 algorithm assembly and repeated-key adaptation above are written
-proofs. The Python [prototype](../../local_release.py) takes an ordinary
+proofs. The Python [prototype](../../scripts/local_release.py) takes an ordinary
 minor solver and batch extrema oracles. Run the following checks with
 Python 3.10 or newer. They use scans for extrema and check correctness,
 not comparison counts.
 
-    python3 -B check_local_release.py
-    python3 -B check_key_repair.py
-    python3 -B check_local_batch.py
+    python3 -B scripts/check_local_release.py
+    python3 -B scripts/check_key_repair.py
+    python3 -B scripts/check_local_batch.py

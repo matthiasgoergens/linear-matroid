@@ -230,7 +230,7 @@ that the example itself requires a new algorithm.
 [Lean](../../LinearMatroid/RankSlack.lean) checks the rank bill from the
 flat property of closure times, monotonicity within a colour and the
 large-pack role exclusion. The global search, packing and algorithm
-are written proofs. Run `python3 -B check_rank_slack.py` for 2,010
+are written proofs. Run `python3 -B scripts/check_rank_slack.py` for 2,010
 binary instances checking the rank and sequence bounds. A second
 elimination checks the ranks on either side of each claimed first
 closure, and every support must reconstruct its column by XOR. The test

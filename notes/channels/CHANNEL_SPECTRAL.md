@@ -258,6 +258,6 @@ exact repair give the claimed result.
 [Lean](../../LinearMatroid/SpectralDrift.lean) verifies the scalar ramp
 energy, drift and capture inequalities on finite lists. The matrix,
 probability and comparison arguments are written proofs.
-[Finite checks](../../check_channel_spectral.py) test the trace remainder,
+[Finite checks](../../scripts/check_channel_spectral.py) test the trace remainder,
 expected drift and spectral feature bounds on 500 random priors with
 three possible observations each, including singular covariances.

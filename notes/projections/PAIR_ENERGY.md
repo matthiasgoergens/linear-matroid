@@ -170,6 +170,6 @@ the mixed difference bound, the normalised derivative inequality,
 absorption and threshold arithmetic. The product expansion,
 probability arguments and algorithmic composition are written proofs.
 
-Run `python3 -B check_pair_energy.py` to test the projection identity
+Run `python3 -B scripts/check_pair_energy.py` to test the projection identity
 using the actual table routine and to check the moments by exact
 enumeration of the release coins on small binary matroids.

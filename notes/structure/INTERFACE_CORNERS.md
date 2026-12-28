@@ -203,7 +203,7 @@ blocked set and proves the segment count using the closed-set rank
 identity. The global shrinkage arithmetic is checked too. The tree
 decomposition, graph characterisation of tight sets, comparison
 algorithm and assembly of the recursion remain written proofs.
-[The checker](../../check_interface_corners.py) tests the segment routine
+[The checker](../../scripts/check_interface_corners.py) tests the segment routine
 against direct greedy scans on 12,000 small binary minor and dual
 instances. It has the order available to simulate median splits.
 It tests the decisions, not comparison complexity.

@@ -224,7 +224,7 @@ elsewhere need not matter.
 [Lean](../../LinearMatroid/TriggerSweep.lean) verifies the quantile
 dichotomy, threshold implications, jump ratio and final error
 calculation. The entropy and traversal proofs are written.
-[The test](../../check_trigger_sweep.py) enumerates 216 placements on
+[The test](../../scripts/check_trigger_sweep.py) enumerates 216 placements on
 three stars under two laws and two probe orders, plus a three-point
 burst example. It checks the simulated answers, the walk, the
 forced replies and the numerical entropy bounds. At δ = 1/4

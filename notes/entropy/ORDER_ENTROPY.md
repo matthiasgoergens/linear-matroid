@@ -178,7 +178,7 @@ on entropy deficit can therefore be necessary for this *strategy*.
 
 [GapCode.lean](../../LinearMatroid/GapCode.lean) proves the bit length, prefix
 property and recovery of the ranks for any fixed predictor satisfying
-the one-sided rank condition. [check_gap_code.py](../../check_gap_code.py)
+the one-sided rank condition. [scripts/check_gap_code.py](../../scripts/check_gap_code.py)
 checks exchange thresholds against direct prefix closure, and the
 deterministic volume bound on 8,640 small binary orders and 63 paired
 examples. The matroid argument, entropy inequalities and cost proof

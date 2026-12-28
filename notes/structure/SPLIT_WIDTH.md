@@ -258,7 +258,7 @@ algorithm only sees the final tree.
 from rank, preservation under joint minimisation, the pointwise
 bound and the exact peak-to-variation identity. The assembly of
 the tree, comparison algorithm and examples are written arguments.
-[The checker](../../check_split_width.py) enumerates bit states and all
+[The checker](../../scripts/check_split_width.py) enumerates bit states and all
 subsets on 600 small trees, with a dynamic programme over all
 orders checking exact per-split variation and the sum bound.
 It uses binary, uniform and truncated binary ranks.

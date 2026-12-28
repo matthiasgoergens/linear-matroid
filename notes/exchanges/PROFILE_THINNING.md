@@ -158,7 +158,7 @@ including independence of the expensive selected elements after
 contraction. The identification with the profile, duality, injections
 and cost estimates are written proofs.
 
-[Direct checks](../../check_profile_thinning.py) enumerate every release
+[Direct checks](../../scripts/check_profile_thinning.py) enumerate every release
 and complementary merge on 7,680 ordered binary examples and 1,000
 Vámos cases. All 77,440 releases and merges passed. Of 44,984
 surviving intervals, 13,070 shortened strictly. In 8,461 releases

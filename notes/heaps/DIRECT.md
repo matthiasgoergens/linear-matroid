@@ -1,14 +1,14 @@
 # Executable elementary two-ended solver
 
 [DirectDemo.lean](../../DirectDemo.lean) calls the recursive Lean port of
-[Solver.solve](../../two_sided.py). It needs only the operation tree and a
+[Solver.solve](../../scripts/two_sided.py). It needs only the operation tree and a
 Boolean comparison oracle on labels. It uses neither soft heaps nor
 exhaustive search.
 
 ```sh
 lake build
 lake env lean -s 65536 DirectDemo.lean
-python3 -B check_direct.py
+python3 -B scripts/check_direct.py
 ```
 
 Here is a complete closed example. The children each insert two labels.
@@ -125,7 +125,7 @@ use a direct sort with at most 12n comparisons.
 The query count is the `calls` field of the executable result.
 The following work analysis accounts separately for structural operations.
 
-[check_direct.py](../../check_direct.py) runs Lean and compares the returned
+[scripts/check_direct.py](../../scripts/check_direct.py) runs Lean and compares the returned
 sets with both Python's recursive implementation and its reference
 evaluator, including ties, branching and path compression. The Lean
 proof compares the executable with the [sorted-batch semantics](../../LinearMatroid/TwoCompileHeap.lean).

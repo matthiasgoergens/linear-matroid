@@ -184,7 +184,7 @@ bounds, the rejection test and the two-sided count implication.
 The composition with chain forecasting and the branching argument
 are written proofs.
 
-Run `python3 -B check_cap_windows.py`. The test recovers each
+Run `python3 -B scripts/check_cap_windows.py`. The test recovers each
 backward assignment by matching against copies of the histogram
 without knowing the scores, then checks the scan and charges.
 For the [finite-plane example](RECORD_CAPS.md#why-the-bill-can-still-be-large),

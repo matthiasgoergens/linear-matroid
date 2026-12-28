@@ -169,7 +169,7 @@ search composition, minor application and repair bound above are
 written proofs. The sweep theorem permits equal slots and directed
 cycles.
 
-Run `python3 -B check_expiry.py`. The exhaustive test checks
+Run `python3 -B scripts/check_expiry.py`. The exhaustive test checks
 18,400 small directed instances including loops of reachability
 through tied slots. On 240 binary and Vámos trials the checker
 enumerates public plans, probes chain thresholds, minimises the

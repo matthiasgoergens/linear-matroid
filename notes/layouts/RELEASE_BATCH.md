@@ -135,7 +135,7 @@ only certificates, or to [coordinated release permutations](RELEASE.md).
 [ReleaseBatch.lean](../../LinearMatroid/ReleaseBatch.lean) checks the interval
 sandwich and size inequality, weak ordering of last times and a loss
 witness for each disappearing label. The schedule analysis and entropy
-proof are written arguments. [check_release_batch.py](../../check_release_batch.py)
+proof are written arguments. [scripts/check_release_batch.py](../../scripts/check_release_batch.py)
 implements the recursion and checks random binary instances using a
 sorting oracle for static solves. It tests input volume and correctness,
 without claiming that sorting gives a linear static solver.

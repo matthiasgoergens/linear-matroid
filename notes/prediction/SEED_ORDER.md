@@ -98,6 +98,6 @@ and checks the decreasing-cost condition and penalty identity for
 the matroid tests. Its abstract order theorem uses a single test
 that may depend on the label, so the two projections can be combined
 by disjunction. The packing and cycle arguments are written proofs.
-[check_seed_order.py](../../check_seed_order.py) compares all three tests
+[scripts/check_seed_order.py](../../scripts/check_seed_order.py) compares all three tests
 on 122,472 choices of binary representation, inspected subset and
 seed set, including every invertible three-by-three binary matrix.

@@ -176,7 +176,7 @@ at intermediate prefixes from the rank axioms, the gain of an
 adjacent swap, the sum over a legal sweep, the cubic tangent and
 the cost cancellation. Constructing the sweep, its probability
 integral and information arguments are written proofs.
-[Exact enumeration](../../check_window_sweep.py) tests integrated marks
+[Exact enumeration](../../scripts/check_window_sweep.py) tests integrated marks
 against the least compatible score gap on five four-label rank
 tables, three shift patterns and all 24 assignments of distinct
 grid residuals, for every consistent subset of pair answers.

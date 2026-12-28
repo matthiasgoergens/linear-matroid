@@ -259,5 +259,5 @@ under the cover and rank monotonicity hypotheses, the prefix branch
 test, rank identities, necessary imbalance, and the two local
 contraction arguments for the selections. The finite set construction,
 assembly of the selections, LP and probabilistic lower bounds are
-written proofs. [The checker](../../check_pair_kernel.py) tests all 40,320
+written proofs. [The checker](../../scripts/check_pair_kernel.py) tests all 40,320
 orders of an asymmetric example and 1,920 orders of embedded instances.

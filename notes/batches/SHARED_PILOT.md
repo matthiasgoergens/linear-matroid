@@ -177,7 +177,7 @@ specific preparation.
 [Lean](../../LinearMatroid/SharedPilot.lean) checks the load budget, the
 exceptional charge, existence of a heavy exceptional child and both
 extension inequalities. The list construction, probability and
-comparison accounting are written proofs. [The checker](../../check_shared_pilot.py)
+comparison accounting are written proofs. [The checker](../../scripts/check_shared_pilot.py)
 tests 225,984 extensions of pilot choices with overlapping owners
 and binary ranks. The remaining issue is to find suitable pilots
 and local pieces on general two-basis inputs. A common cost might

@@ -117,7 +117,7 @@ equality-search transcript, the one-exception-per-comparison cover
 for arbitrary adaptive trees, centring and
 probability inequalities and rate accounting. The graphic construction,
 coupling and probability arguments are written proofs.
-[check_hidden_pivot.py](../../check_hidden_pivot.py) enumerates the distribution
+[scripts/check_hidden_pivot.py](../../scripts/check_hidden_pivot.py) enumerates the distribution
 for m = 2 through 5 using binary graphic columns, checks the two trees,
 the conditional exchange, the membership bounds and every subset of
 blocks queried on the null path. Run with Python 3.

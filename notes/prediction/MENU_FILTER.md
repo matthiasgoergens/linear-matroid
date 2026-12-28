@@ -114,6 +114,6 @@ additional structure when first differences are numerous.
 the threshold equivalence, preservation and the functional-dependence
 test. The expected comparison account is a written proof.
 
-[Reference checks](../../check_menu_filter.py) compare with enumerating all
+[Reference checks](../../scripts/check_menu_filter.py) compare with enumerating all
 pairwise first differences. They also sum the survivor identity over
 all half-sample outcomes on three five-column examples under all orders.

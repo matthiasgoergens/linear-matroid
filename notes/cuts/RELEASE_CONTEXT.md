@@ -159,6 +159,6 @@ block makes K zero while leaving the original problem as a local solve.
 and loss estimates, combination of the directional bounds and budget
 arithmetic. The direct-sum construction, duality, matrix argument and
 recursive algorithm above remain paper proofs.
-[The checker](../../check_release_context.py) tries every cut and release on
+[The checker](../../scripts/check_release_context.py) tries every cut and release on
 small binary and Vámos instances and also checks the binary matrix
 model against the local projections.

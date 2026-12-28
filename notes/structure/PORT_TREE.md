@@ -212,7 +212,7 @@ for a whole chunk and the number of marks given the rank bounds.
 minimiser and coordinate arguments. The auxiliary table construction,
 comparison algorithm and recursion remain written proofs.
 
-[The checker](../../check_port_tree.py) generates 2,000 trees with local
+[The checker](../../scripts/check_port_tree.py) generates 2,000 trees with local
 binary ranks and modular costs on bits. Direct enumeration of
 minimisers and local prefix scans stand in for the comparison
 algorithms. It deliberately uses small chunks even at vertices below

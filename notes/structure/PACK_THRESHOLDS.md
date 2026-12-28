@@ -138,6 +138,6 @@ the two sorted lists supplied, even merging them would be cheap.
 a trace with local order preservation, uniqueness of the straddling
 pack, the ordered triangle and rejection of the blocker given the
 circuit span. The schedule, set maxima bound and example are paper
-arguments. Run `python3 -B check_pack_thresholds.py` to audit the
+arguments. Run `python3 -B scripts/check_pack_thresholds.py` to audit the
 forward algorithm on all Vámos orders and random binary layouts.
 The audit uses direct maxima and known ranks as a test oracle.

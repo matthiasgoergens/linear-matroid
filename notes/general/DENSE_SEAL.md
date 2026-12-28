@@ -263,7 +263,7 @@ volume charge and total loss inequality. It uses the existing
 [forest](../../LinearMatroid/Seal.lean) developments. The full algorithm,
 probability argument and asymptotic estimates are written proofs.
 
-[The decoder test](../../check_dense_seal.py) constructs 3,000 small
+[The decoder test](../../scripts/check_dense_seal.py) constructs 3,000 small
 bipartite graphs with ordered connected blocks, crosses only in
 the forward direction, and optional terminal vertices. It tries all
 decoding forests of the transmitted degrees on the selected set.

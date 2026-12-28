@@ -143,5 +143,5 @@ The test for small loads alone does not remove that obstruction.
 [Lean](../../LinearMatroid/CappedBatch.lean) checks the capped second
 moment by a recurrence summing over all quarter-coin tapes. The
 sampling, algorithm and menu arguments are written proofs. The
-[test](../../check_capped_batch.py) exercises the shared recursion with
+[test](../../scripts/check_capped_batch.py) exercises the shared recursion with
 direct scans in place of ordinary batch correction.

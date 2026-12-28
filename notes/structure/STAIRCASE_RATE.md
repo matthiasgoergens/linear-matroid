@@ -230,7 +230,7 @@ of packets, exposure identities, prefix formula and sharp cut bound.
 padding connectivity. The structural matroid arguments, comparison
 reduction and complexity estimates are written proofs.
 
-Run `python3 -B check_staircase_rate.py`. It checks 311,552 combinations
+Run `python3 -B scripts/check_staircase_rate.py`. It checks 311,552 combinations
 of middle subsets and padding counts on five small constructions,
 including loops, coloops and a triangle. At fixed counts, putting
 padding earliest and latest checks both extremes of staircase rank.

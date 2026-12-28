@@ -159,7 +159,7 @@ bound, the shifted integral arithmetic, the positive variation sum,
 the path maximum argument, insertion credit and tree telescoping.
 The [two-slice identity](../../LinearMatroid/ReleaseGap.lean) is formalised
 separately. The continuous probability model, its coupling and the
-graph algorithm above are written proofs. [Exact checks](../../check_pivotal_tree.py)
+graph algorithm above are written proofs. [Exact checks](../../scripts/check_pivotal_tree.py)
 integrate the probabilities on all interval splits of the supplied
 examples. The test uses that the early child's free winners only
 increase and the late child's only decrease, so absolute differences

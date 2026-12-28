@@ -165,6 +165,6 @@ not the complexity of solving this particular input.
 amplification for an arbitrary event requiring a hit in a fixed
 list, plus single-scale arithmetic. The explanation argument,
 averaging over rates and recursive reduction are written proofs.
-[Tests](../../check_short_release.py) check the individual and summed
+[Tests](../../scripts/check_short_release.py) check the individual and summed
 inequalities for every X on small binary instances and verify
 minimality in the example.

@@ -115,5 +115,5 @@ inequalities, directional settlement and the iterated budget.
 It also contains arithmetic lemmas for a two-quantile entropy
 argument superseded by the one-probe proof. The menu updates,
 entropy and matroid application above remain written proofs.
-[Finite tests](../../check_interval_client.py) check arbitrary interleaved
+[Finite tests](../../scripts/check_interval_client.py) check arbitrary interleaved
 thresholds, weighted menus, retries and the potential at every probe.

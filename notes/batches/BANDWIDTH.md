@@ -222,7 +222,7 @@ vertex even when neither endpoint is exceptional.
 stretch transfer, the layout and proxy inequalities, score boosting
 and the numerical ball-growth contradiction. The graph construction,
 sampling argument and comparison bounds are written proofs.
-[Small tests](../../check_bandwidth.py) use explicit graphs, check the
+[Small tests](../../scripts/check_bandwidth.py) use explicit graphs, check the
 packing sum under every row sample on small cases and test paths
 on larger fixtures. They also check proxy rounding. They do not
 implement the sparse extrema solver or the final matroid solves.

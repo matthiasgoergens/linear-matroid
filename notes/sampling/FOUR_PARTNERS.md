@@ -144,6 +144,6 @@ star bound, aggregation given uniform local pattern counts and the
 cut arithmetic. [Transport](../../LinearMatroid/PairTransport.lean) proves
 the deterministic missed-mark inequality. The coupling, graph
 construction, flow and posterior arguments above are written proofs.
-Run `python3 -B check_four_partners.py` to enumerate every graph up
+Run `python3 -B scripts/check_four_partners.py` to enumerate every graph up
 to three vertices per side and all maximum matching, minimum cover
 and ownership choices.

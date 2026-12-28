@@ -181,7 +181,7 @@ summing independent worst cases as a universal proof.
 uniqueness of the token test and the disjoint sum bound. The
 weighted iteration uses [the existing recurrence](../../LinearMatroid/AmbiguousFlood.lean)
 after clearing denominators. The comparison and probability
-argument is written. [Tests](../../check_ambiguous_flood.py) exercise
+argument is written. [Tests](../../scripts/check_ambiguous_flood.py) exercise
 both decoders on generated graphs and enumerate all 256 joint
 positions at h = r = 4 (the construction itself works for
 r < a too).

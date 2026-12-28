@@ -117,6 +117,6 @@ equivalence of the cap and the score bound for all orders and global
 mark sets. The proofs of both directions preserve the starting order.
 The DP, probability calculation and examples are written arguments.
 
-Run `python3 check_front_exact.py` to compare the DP and its recovered
+Run `python3 scripts/check_front_exact.py` to compare the DP and its recovered
 play with all starting orders and subsets of earliest moves on 100
 seeded binary instances. It also runs the four-chain examples.

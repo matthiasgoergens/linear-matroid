@@ -211,8 +211,8 @@ first-pivot argument establishing these hypotheses for the algorithm,
 the expectation estimates and the multiple-pivot extension are written
 proofs.
 
-[check_pivot_tree.py](../../check_pivot_tree.py) instruments the standalone
-[reference pivot solver](../../pivot_scan.py). Run `python3 -B check_pivot_tree.py`. It checks the intact-support invariant at each
+[scripts/check_pivot_tree.py](../../scripts/check_pivot_tree.py) instruments the standalone
+[reference pivot solver](../../scripts/pivot_scan.py). Run `python3 -B scripts/check_pivot_tree.py`. It checks the intact-support invariant at each
 first hit, coverage, the answer, actual scan counts and the inequality.
 Median and extreme pivot choices are supplied for free in these tests.
 
@@ -265,7 +265,7 @@ the recursion is a written argument.
 
 ### Reproducible experiment
 
-Run `python3 -B check_orientations.py`. Entries are mean weight
+Run `python3 -B scripts/check_orientations.py`. Entries are mean weight
 comparisons per label for 30 seeded uniform-pivot runs per cell.
 The tests compare every answer to independent bottom-up truncation
 and check that the required supports are intact at their first hit.

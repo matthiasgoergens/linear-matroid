@@ -88,5 +88,5 @@ identities, class count invariance under permutation, equivalence to
 the row pair tests, and zero defect from the local projection conditions
 in `thin`. Its list runs in reverse layout order. The passage from a
 layout to those conditions and the algorithmic applications are written
-proofs. [Finite checks](../../check_class_selection.py) compare increases
+proofs. [Finite checks](../../scripts/check_class_selection.py) compare increases
 step by step with the graphic algorithm, including Vámos examples.

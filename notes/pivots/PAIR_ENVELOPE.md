@@ -75,7 +75,7 @@ progress on mates, so this reduction asks for the final answer.
 
 [PairEnvelope.lean](../../LinearMatroid/PairEnvelope.lean) checks the
 rank-gap and lower-bound arguments. The block characterisation, duality
-and expansion are written proofs. [check_pair_envelope.py](../../check_pair_envelope.py)
+and expansion are written proofs. [scripts/check_pair_envelope.py](../../scripts/check_pair_envelope.py)
 computes P independently by block search on all 512 binary [I₃|A]
 examples, checks every one-label minor, constructs the extensions and
 checks recovery on 20 orders per example.

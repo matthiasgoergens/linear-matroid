@@ -190,7 +190,7 @@ the recursion does not automatically preserve that invariant.
 [Lean](../../LinearMatroid/Landmarks.lean) verifies the extrema, separation,
 first crossing with moving thresholds and uniqueness of a straddling
 pack. The tree, price encoding, algorithm and summations are written
-proofs. [The checker](../../check_landmarks.py) tests the exchange condition
+proofs. [The checker](../../scripts/check_landmarks.py) tests the exchange condition
 by an independent job assignment oracle on 500 instances and exercises
 the price painting and rounding on those and 1,000 random time arrays.
 It deliberately uses small cells and large packs. It does not implement

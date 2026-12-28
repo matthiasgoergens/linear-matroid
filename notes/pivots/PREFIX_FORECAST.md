@@ -147,6 +147,6 @@ does not yet give a linear sum of the costs across recursive levels.
 identity and mistake bound from the rank axioms, nesting and the
 slot-distance identity. The search, sampling and recursion bounds
 and unequal-rate extension are written proofs.
-[The executable check](../../check_prefix_forecast.py) exercises pivot
+[The executable check](../../scripts/check_prefix_forecast.py) exercises pivot
 insertion, slot location, exact bills and lifting on binary and
 Vámos examples.

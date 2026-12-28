@@ -230,7 +230,7 @@ The matching existence, probability, induction over tests and
 extremal-prior argument are written proofs.
 
 
-[Exact checks](../../check_probe_stability.py) check (1) by summing over all priority
+[Exact checks](../../scripts/check_probe_stability.py) check (1) by summing over all priority
 permutations using the mean order statistics of uniform scores on
 24 binary examples and one Vámos example. They also test the
 one-exchange construction for m from 2 through 40.

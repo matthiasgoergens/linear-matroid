@@ -74,7 +74,7 @@ bottom mass to top mass is (cd)^j, giving the formula.
 one-sided batching implications directly from greedy rank tests given
 the single-label outcomes and cardinality budgets. Duality, pairing
 and the probability calculation are written arguments.
-[check_mutual_batches.py](../../check_mutual_batches.py) independently
+[scripts/check_mutual_batches.py](../../scripts/check_mutual_batches.py) independently
 enumerates top pair subsets and bottom choices and checks the bijection
 and weighted counts in every degree on small binary examples.
 

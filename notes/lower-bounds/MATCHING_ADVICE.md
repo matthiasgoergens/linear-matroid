@@ -109,7 +109,7 @@ then use prefix-freeness of each deterministic comparison transcript.
 elementary bound for arbitrary maps from bit strings to transcripts
 and arbitrary forecasts using a transcript and the correct prefix.
 The packet construction, reduction from requests and probabilistic
-interpretation are written proofs. [The check](../../check_matching_advice.py)
+interpretation are written proofs. [The check](../../scripts/check_matching_advice.py)
 exhausts the 256 encoded orders on eight labels and samples a
 three-level example, testing the matching and decoding assertions.
 

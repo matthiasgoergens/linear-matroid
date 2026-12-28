@@ -142,7 +142,7 @@ given the menu size, the pin endpoint adjustment, credit invariant,
 depth accounting and residual arithmetic. The ID scan count uses
 [SortedMinor.trim](../../LinearMatroid/SortedMinor.lean). The rank argument,
 construction of probe traces, omission bookkeeping and splitting
-are written proofs. Run `python3 -B check_block_sandwich.py` for
+are written proofs. Run `python3 -B scripts/check_block_sandwich.py` for
 the unsplit version on small binary matroids. The checker enumerates
 bases and checks exact recovery, including a pair of parallel classes
 on opposite sides of the omission threshold.

@@ -73,7 +73,7 @@ of the specified nonzero cross entries gives a completion of rank
 at most its size by zero filling and separating covered rows and
 remaining covered columns.
 
-The proof is mathematical. [Exhaustive checks](../../check_ordered_matrix.py)
+The proof is mathematical. [Exhaustive checks](../../scripts/check_ordered_matrix.py)
 compare the claimed minimum with all binary completions at small size.
 
 [Bounded-depth linear circuits](../certificates/WIRE_GAP.md) give a sufficient

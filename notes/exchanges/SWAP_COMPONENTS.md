@@ -149,7 +149,7 @@ has rank one with both x and y available. In fact comparing just x
 against y and b against d suffices. The four possible combinations
 of local choices include {y,d}, which cannot occur in a joint order.
 
-[check_exchange_components.py](../../check_exchange_components.py) checks
+[scripts/check_exchange_components.py](../../scripts/check_exchange_components.py) checks
 all greedy transitions along the ideal lattice on this example,
 staircases and random small binary instances. It also tests when the
 simple freezing shortcut disagrees with the projected counts.
@@ -268,7 +268,7 @@ with [Srinivasan's ordered decomposition](https://www.math.iitb.ac.in/~mks/notes
 is modular against all ideals exactly when no swap edge crosses it.
 Section 4 of the paper derives the strongly connected component
 description and separates the two partitions on wheels.
-[Wheel checks](../../check_swap_wheels.py) exercise the ideal lattice and
+[Wheel checks](../../scripts/check_swap_wheels.py) exercise the ideal lattice and
 all remaining pair orientations through seven spokes. The wheel family,
 the graph interpretation of modular separators and the bounded
 branch-width preparation in Section 5 have written proofs.

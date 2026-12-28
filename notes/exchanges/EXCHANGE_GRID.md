@@ -151,7 +151,7 @@ pairs for h²+2h misses on 4h²+4h labels.
 [Lean](../../LinearMatroid/ExchangeGrid.lean) proves the corner arithmetic
 and the bound from interval tracks, the cover identity and the
 blocked-row recurrence. The derivation from matroid rank and the
-vector construction are written proofs. The [checker](../../check_exchange_grid.py)
+vector construction are written proofs. The [checker](../../scripts/check_exchange_grid.py)
 computes the graph from prefix spans over the binary field for all
 1 ≤ a,b ≤ 6 and checks the five-vertex example using path coordinates
 on the tree 0–1–2–3–4 with bits 4,1,2,8 respectively.

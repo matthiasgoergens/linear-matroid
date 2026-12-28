@@ -187,7 +187,7 @@ missing hypothesis. Even a small menu can have many different
 extrema at many labels. The gain here is that a large number of
 different partner sets alone no longer forces us to sort S.
 
-Run `python3 check_jump_histogram.py` for small exhaustive order
+Run `python3 scripts/check_jump_histogram.py` for small exhaustive order
 checks with coverage functions and random binary matroid checks
 of the local conflict count.
 

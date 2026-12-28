@@ -159,7 +159,7 @@ Fresh arrival permutations condition on each call's starting state.
 the private-witness implication, its induced matching bound and
 preservation under relational composition. The probability argument,
 search accounting and application are written proofs.
-[The implementation](../../check_ordered_maxima.py) checks all 786,432
+[The implementation](../../scripts/check_ordered_maxima.py) checks all 786,432
 pairs of a family of nonempty subsets and arrival order on four
 labels, plus 600 larger cases. It checks every intermediate list
 and comparison count. Its explicit incidence scans can be expensive.

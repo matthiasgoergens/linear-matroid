@@ -206,8 +206,8 @@ the weighted budget, the occupancy inequality and the per-level avoidance estima
 The probabilistic composition, algorithms and recursion above are
 paper proofs. Run the small-instance checks with
 
-    python3 -B check_label_square.py
-    python3 -B check_quota_routing.py
+    python3 -B scripts/check_label_square.py
+    python3 -B scripts/check_quota_routing.py
 
 See also [ordinary prediction repair](../repair/SQUARE_REPAIR.md),
 [whole-key filtering](../graphic/LABEL_FILTER.md) and the sharper

@@ -87,5 +87,5 @@ to the prefix. In particular no final winner is in the pool.
 This also works with arbitrary forecasts of Hᵢ without G if the
 end answer is available or separately charged.
 
-The [test](../../check_capped_batch.py) checks both interpolation rules
+The [test](../../scripts/check_capped_batch.py) checks both interpolation rules
 on small binary and Vámos instances. The cost proof is mathematical.

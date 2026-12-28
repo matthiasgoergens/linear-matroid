@@ -143,5 +143,5 @@ H(W | Z) = O(n + E S), substitution proves (1).
 
 [Lean](../../LinearMatroid/PacketSpan.lean) checks inversion containment,
 the aggregate restricted-span bound and the extremal distance
-identity. [Tests](../../check_packet_span.py) decode fragmented words
+identity. [Tests](../../scripts/check_packet_span.py) decode fragmented words
 and check the two span budgets. The probabilistic argument is written.

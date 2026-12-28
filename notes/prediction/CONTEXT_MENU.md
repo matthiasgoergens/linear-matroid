@@ -164,7 +164,7 @@ inequality on full binary trees of cuts and both sides of the
 rounded update after clearing roots. The [threshold file](../../LinearMatroid/ThresholdList.lean)
 proves the rank and sampling lemmas. The relative entropy calculation
 and algorithm composition are written proofs.
-[The test](../../check_context_menu.py) enumerates all cut answers on small
+[The test](../../scripts/check_context_menu.py) enumerates all cut answers on small
 binary inputs and checks survival, scan coverage, the cap, the
 weight decrease and the probe budget. Its extra check max k(c) ≤ 4K
 follows by thinning the rows of a fixed cut by fair block coins,

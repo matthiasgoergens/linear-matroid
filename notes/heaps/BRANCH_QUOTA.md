@@ -3,7 +3,7 @@
 Fix a tree with every label assigned to exactly one node. We want
 as many guaranteed winners as possible in a single solve, using
 any upper quotas on this tree chosen before seeing the weights.
-[branch_quota.py](../../branch_quota.py) finds optimal caps with exponential
+[scripts/branch_quota.py](../../scripts/branch_quota.py) finds optimal caps with exponential
 unweighted work. The actual solve then takes [35n comparisons](DIRECT.md).
 The [lower bound](../interleavings/BRANCH_BARRIER.md) shows why more is needed for
 arbitrary matroids.
@@ -68,7 +68,7 @@ all-zero vector starts as a feasible solution.
 
 [QuotaCut.lean](../../LinearMatroid/QuotaCut.lean) checks the path criterion
 and the branch inequality. The tree normalisation and search proof
-are written here. Run `python3 -B check_branch_quota.py` to compare
+are written here. Run `python3 -B scripts/check_branch_quota.py` to compare
 the optimiser on the three-node tree above with exhaustive search
 over all 32 normalised vectors for all 2,053 labelled rank-three
 matroids on six elements. The independent oracle checks every

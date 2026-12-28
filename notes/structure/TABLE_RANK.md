@@ -245,6 +245,6 @@ The table construction, full recursion and heap application are
 written proofs.
 
 The last three Lean lemmas also check the free bit and both modular
-transition costs. [Finite checks](../../check_table_rank.py) exercise the
+transition costs. [Finite checks](../../scripts/check_table_rank.py) exercise the
 bit encoding and the one-sided sample on three-factor paths. They
 do not implement the recursive compiler.

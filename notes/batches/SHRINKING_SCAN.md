@@ -173,9 +173,9 @@ the histogram first-difference condition from the state transition
 rule. It proves both local arc facts for the component lemma.
 The recursive cost and loss arguments above are written proofs.
 
-* `python3 check_shrinking_scan.py` checks history-dependent tables,
+* `python3 scripts/check_shrinking_scan.py` checks history-dependent tables,
   recursive outputs and induced components against direct execution.
-* `python3 check_capped_menu.py` checks the loss inequality with
+* `python3 scripts/check_capped_menu.py` checks the loss inequality with
   entry-dependent omissions on random binary matroids.
 
 [Stopping keys](CLOSURE_SPAN.md) remove the iterated logarithm for

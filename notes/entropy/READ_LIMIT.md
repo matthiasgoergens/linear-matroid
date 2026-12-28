@@ -250,6 +250,6 @@ arithmetic, disjoint bands, the two coding alternatives and final
 absorption, building on [propagation](../../LinearMatroid/GraphAnchor.lean)
 and [scan coding](../../LinearMatroid/ScanTotals.lean). The probabilistic
 proof and full algorithm remain written arguments.
-[Directed tests](../../check_read_graph.py) exercise asymmetric requests,
+[Directed tests](../../scripts/check_read_graph.py) exercise asymmetric requests,
 popular sources, unequal brackets and both local charge identities
 on binary and Vámos instances.

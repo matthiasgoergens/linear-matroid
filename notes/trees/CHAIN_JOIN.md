@@ -150,11 +150,11 @@ remains open.
 
 ## Checks
 
-[chain_join.py](../../chain_join.py) implements the comparison procedure
+[scripts/chain_join.py](../../scripts/chain_join.py) implements the comparison procedure
 with configurable height cutoff and root chain threshold. It uses
 expensive transitive closures. [Lean](../../LinearMatroid/ChainJoin.lean)
 verifies the join, single-cut pack charge and residual height argument.
 The asymptotic sums and matroid applications are written proofs.
-[The checker](../../check_chain_join.py) exhausts 155,136 hidden subsets
+[The checker](../../scripts/check_chain_join.py) exhausts 155,136 hidden subsets
 across 48 seeded orders with small test parameters. It also reconstructs
 reachability from the executable's actual comparison calls.

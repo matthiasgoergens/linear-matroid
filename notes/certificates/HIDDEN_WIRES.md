@@ -184,7 +184,7 @@ simultaneous failure lemma and the full finite expectation inequality
 for arbitrary lists and contexts. [HiddenSample.lean](../../LinearMatroid/HiddenSample.lean)
 and [WireGap.lean](../../LinearMatroid/WireGap.lean) check further ingredients.
 The circuit application, minor operations and randomised recursive
-composition are written proofs. [Small checks](../../check_hidden_sample.py)
+composition are written proofs. [Small checks](../../scripts/check_hidden_sample.py)
 now explicitly enumerate simultaneous failures.
 
 [Testing hidden targets](HIDDEN_TARGETS.md) gives another way to

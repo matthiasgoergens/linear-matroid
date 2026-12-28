@@ -242,7 +242,7 @@ asserts an efficient implementation in ordinary running time.
 finite charge inequalities, persistence after retirement and the
 residual budget. The information argument, gap concentration,
 minimax and composition with matroid solvers are written proofs.
-[The checker](../../check_bucket_advice.py) exercises the Bayesian
+[The checker](../../scripts/check_bucket_advice.py) exercises the Bayesian
 algorithm on finite priors, checks chain and gap certificates by
 transitive closure, and uses sorting in place of final multiselection.
 It does not implement the minimax compiler.

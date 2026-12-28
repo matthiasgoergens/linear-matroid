@@ -194,7 +194,7 @@ small inputs and exhaustive search then suffice.
 count with arbitrary records, the fresh draw arithmetic, the weight
 update and the averaging inequality. The probability tails, scan
 implementation and reductions are written arguments.
-Run `python3 -B check_capacity_menu.py` for exhaustive small graphs,
+Run `python3 -B scripts/check_capacity_menu.py` for exhaustive small graphs,
 masks and edge records. Row capacity one tests the disjoint construction.
 Higher capacities also check a variant subtracting one per intersecting
 pair of sampled triples.

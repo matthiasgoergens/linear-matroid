@@ -149,6 +149,6 @@ neighbourhood. No order of the roots is transmitted here.
 equal multiplicities expressed as permutations, the walk, the price
 inequalities given neighbour minima, the group witness, strict
 precedence and the arithmetic of the recursive error budget. The coding bounds, sampling and matroid reductions above
-are written arguments. [The checker](../../check_reciprocal_prices.py)
+are written arguments. [The checker](../../scripts/check_reciprocal_prices.py)
 exhausts all forward graphs and orders on two labelled triples and
 tests the path example.

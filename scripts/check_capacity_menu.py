@@ -1,6 +1,6 @@
 """Exhaust the star packing and sample inequalities on K_{4,3} and K_{6,2}.
 
-Run with python3 -B check_capacity_menu.py. Each column is a row bit mask.
+Run with python3 -B scripts/check_capacity_menu.py. Each column is a row bit mask.
 All ordered draws are covered, including repeated columns. At capacity one
 this checks disjoint triples. Higher capacities check a collision variant.
 The second shape permits disjoint triples, the first permits triple collisions.

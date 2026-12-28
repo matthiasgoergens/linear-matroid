@@ -96,6 +96,6 @@ for many admissions the retrospective walk gets for free.
 
 [Lean](../../LinearMatroid/IntervalClient.lean) checks the rollback
 implication and elimination with scaled counts. The two coding
-arguments are written proofs. [Finite tests](../../check_rollback.py)
+arguments are written proofs. [Finite tests](../../scripts/check_rollback.py)
 check both walks and the rare pretests on three stars with
 twenty joint laws and two row orders.

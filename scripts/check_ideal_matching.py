@@ -1,4 +1,4 @@
-"""uv run --with scipy check_ideal_matching.py
+"""uv run --with scipy scripts/check_ideal_matching.py
 Find perfect matching laws numerically and check them with rational arithmetic.
 """
 from fractions import Fraction

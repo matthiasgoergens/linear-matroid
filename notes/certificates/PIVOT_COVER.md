@@ -152,7 +152,7 @@ half-prefix inequality. The uniform counting interpretation, summing
 over edges, comparison primitives and matroid consequences above are
 paper arguments. No bound on total machine time is claimed.
 
-Run `python3 check_pivot_cover.py` to compare the recursive algorithm
+Run `python3 scripts/check_pivot_cover.py` to compare the recursive algorithm
 against the direct scan for all 512 labelled three-by-three graphs
 and all 720 orders each. It also checks the residual edge bound and
 every row subset bound by exact enumeration, using explicit adjacency.

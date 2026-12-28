@@ -99,7 +99,7 @@ too early for that layer. The assignment fits the same bound.
 
 ## Implementation and proof boundary
 
-[Python](../../slot_layers.py) implements both the hybrid and pure peeling.
+[Python](../../scripts/slot_layers.py) implements both the hybrid and pure peeling.
 Its default quota oracle uses repeated scans for independent testing.
 For the linear algorithm use the [Lean backend](../../SlotBackend.lean),
 which converts each cut to forced acceptances and rejections, calling
@@ -108,7 +108,7 @@ with word indices and constant-time price comparisons. The demonstration
 bridge uses integer prices and pays extra text I/O and Lean startup.
 
     lake build LinearMatroid.LinearRun
-    python3 -B check_slot_layers.py
+    python3 -B scripts/check_slot_layers.py
     python3 -B - <<'PY'
     from slot_layers import schedule, lean_choose
     print(schedule([-2,1,5,4,3,0,6,0],

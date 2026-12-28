@@ -176,6 +176,6 @@ all coincide and reveal only a short initial segment.
 [Lean](../../LinearMatroid/UnionCharge.lean) checks the unseen multiplicity
 inequality, mass arithmetic and extraction of the two bounds from
 the existing joint recurrence. The reductions and asymptotic sums
-are written proofs. The [pool test](../../check_union_charge.py) enumerates
-training masks and the [joint test](../../check_joint_repair.py) checks
+are written proofs. The [pool test](../../scripts/check_union_charge.py) enumerates
+training masks and the [joint test](../../scripts/check_joint_repair.py) checks
 the added mass and rank inequalities using direct rank filters.

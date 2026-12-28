@@ -116,7 +116,7 @@ The result is a basis. A fixed cover of labels costs at most
 Σ (1+floor(j/2)) with j the number of reference changes on each
 covered label through retirement. Thus even one sign change on
 every covered label is free. Ignoring all changes is unsound.
-The [binary regression](../../check_switch_cover.py) has four misses
+The [binary regression](../../scripts/check_switch_cover.py) has four misses
 despite a three-label cover. The sharp family in
 [witness runs](WITNESS_RUNS.md#why-a-static-cover-alone-fails)
 also applies by choosing fundamental witnesses.
@@ -149,9 +149,9 @@ The prediction bound itself needs no verification step.
 answer change bound using rank differences, the two parity prices
 and their sum. The tree construction and the conversion to a
 trace of constraint changes are written proofs.
-[20,000 retirement tests](../../check_switch_cover.py) exercise both
+[20,000 retirement tests](../../scripts/check_switch_cover.py) exercise both
 covers, including 71 failures of the naive unit charge.
-[5,000 branching tests](../../check_tree_cover.py) enumerate choices of
+[5,000 branching tests](../../scripts/check_tree_cover.py) enumerate choices of
 which endpoint covers each violation, optimising the periods on
 each path. They include 165 dependent predictions and 2,597 trees
 where the period bound improved on separate covers.

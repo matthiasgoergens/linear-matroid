@@ -225,7 +225,7 @@ and [ChainClaims.lean](../../LinearMatroid/ChainClaims.lean) cover earlier
 search lemmas. The sampling, size analysis and end-to-end composition
 are mathematical proofs.
 
-[The reference check](../../check_path_halving.py) checks the projected graph,
+[The reference check](../../scripts/check_path_halving.py) checks the projected graph,
 all disappearing pairs, and the two-test search under the resulting
 partial information. It also forces a path of length 64 with no
 retained vertex on any path between its endpoints. That fixture tests

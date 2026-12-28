@@ -209,7 +209,7 @@ can succeed even with linear root defect.
 group increment from greedy tests, the nested rank bound by induction,
 and the deficit arithmetic. The precedence characterisation, attaining
 order and applications to the algorithms are written proofs.
-[check_laminar_screen.py](../../check_laminar_screen.py) tests the rank
+[scripts/check_laminar_screen.py](../../scripts/check_laminar_screen.py) tests the rank
 claims and local basis extensions on 3,000 binary instances and the
 nullity-one family through rank 32. It compares the sharp bound to
 all consistent orders on 100 six-label chains.

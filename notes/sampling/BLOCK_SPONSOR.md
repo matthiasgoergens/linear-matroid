@@ -138,7 +138,7 @@ to the stated family of later queries.
 persistence rule and the biased sampling identity for a sum of
 block payoffs insensitive to their own coins. The application
 to the counts, duality and algorithm are written proofs.
-The [test](../../check_block_sponsor.py) enumerates all samples and all
+The [test](../../scripts/check_block_sponsor.py) enumerates all samples and all
 later releases on small binary and Vámos inputs, checks the
 directional certificates even for partial blocks, and checks (1)
 with exact integer weights for p = 1/4.

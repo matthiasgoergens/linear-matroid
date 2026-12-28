@@ -131,6 +131,6 @@ between steps, or for keeping certificates instead of a lifted basis.
 containment, composition with any retained old winners, exact pool
 loss and deterministic free-answer coupling inequality. The random
 laws and the graph argument above are written proofs.
-[check_rebase.py](../../check_rebase.py) tests the two one-sided identities
+[scripts/check_rebase.py](../../scripts/check_rebase.py) tests the two one-sided identities
 on binary matroids and checks the distance polynomial coefficient by
 coefficient through m = 6.

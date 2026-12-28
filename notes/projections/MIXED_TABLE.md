@@ -105,9 +105,9 @@ for the extra one in the bound.
 
 [TrieMessage.lean](../../LinearMatroid/TrieMessage.lean) checks the two-key
 compression and its preservation under merge and capping. The tree
-invariants and rank reduction are written proofs. The [prototype](../../row_split.py)
+invariants and rank reduction are written proofs. The [prototype](../../scripts/row_split.py)
 uses the same solver with an optional tree. Run
-`python3 -B check_row_split.py` for 3,000 mixed tests using a binary
+`python3 -B scripts/check_row_split.py` for 3,000 mixed tests using a binary
 background and a second alphabet of up to five symbols. The checker
 builds the sorted background basis by direct Gaussian elimination in
 the known test order. It does not implement the sampling bound.

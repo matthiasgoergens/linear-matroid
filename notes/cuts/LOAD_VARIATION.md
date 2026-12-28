@@ -92,7 +92,7 @@ of marks in A. Robustness is just one way to supply marks.
 identity, signed scan step, total variation formula given endpoint
 closure, and the last sum over residues. The interpretation as
 connectivity, tree partition and robustness argument are written
-proofs. [Finite checks](../../check_prefix_load.py) verify every prefix
+proofs. [Finite checks](../../scripts/check_prefix_load.py) verify every prefix
 and every aligned interval on small binary and Vámos inputs.
 
 See [the pivot obstruction](../structure/PIVOT_LOAD.md) for a use on expanding

@@ -104,7 +104,7 @@ coloops directly. These tests require no further weight comparisons,
 though unweighted search may be expensive. They concern the entire
 contract-compatible family, not the exact image of a particular program.
 
-[check_drain_greedy.py](../../check_drain_greedy.py) enumerates all five-label
+[scripts/check_drain_greedy.py](../../scripts/check_drain_greedy.py) enumerates all five-label
 report times up to relabelling and compares both tests to all compatible
 orders on random binary matroids.
 

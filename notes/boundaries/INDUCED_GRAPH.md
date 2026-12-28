@@ -65,7 +65,7 @@ One spanning tree uses a–z and every edge from a to a non-hub vertex,
 replacing a–f₁ by z–f₁. The remaining edges form another spanning
 tree. This version uses 2(k+max(t,2))+2 labels.
 
-[The checker](../../check_induced_graph.py) enumerates all ideals for every
+[The checker](../../scripts/check_induced_graph.py) enumerates all ideals for every
 graph on up to four targets in the basic construction and up to three
 in the two-tree version. It also checks witnesses on larger examples.
-Run `python3 -B check_induced_graph.py`.
+Run `python3 -B scripts/check_induced_graph.py`.

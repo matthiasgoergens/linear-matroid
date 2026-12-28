@@ -146,6 +146,6 @@ and charging estimates, summary compaction and median inequalities,
 and the effect of deletions on representative order. The overall
 algorithm, cost summation and composition are written proofs.
 
-[Finite checks](../../check_shuffle_counts.py) exercise count projections,
+[Finite checks](../../scripts/check_shuffle_counts.py) exercise count projections,
 deletion decoding, and dyadic summaries on shuffled trees with and
 without misplaced labels.

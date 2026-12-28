@@ -13,7 +13,7 @@ Save those edges separately for the final recursive call.
 
 ## Algorithm
 
-In [packet_frontier.py](../../packet_frontier.py), each packet is a linked
+In [scripts/packet_frontier.py](../../scripts/packet_frontier.py), each packet is a linked
 list of live edges with its **actual maximum last**. Use edge IDs
 to break ties. The interior need not be sorted.
 
@@ -108,8 +108,8 @@ Since 3/256 < 1/32, the [same graph reduction](MST_RUNS.md#from-pieces-to-total-
 gives deterministic O(m+n) RAM time. It still uses tiny graph tables,
 the Khanna–Putterman–Song comparison bound, Fredman–Tarjan on the
 dense remainder and two Borůvka rounds. The packet code implements
-only the frontier. Run `python3 check_packets.py` for independent
+only the frontier. Run `python3 scripts/check_packets.py` for independent
 full-scan checks and candidate containment against Kruskal. Run
-`python3 check_live_packets.py` to enforce the live-key interface and
+`python3 scripts/check_live_packets.py` to enforce the live-key interface and
 comparison-free terminal scan. The graph test
 driver deliberately uses slow exact subroutines.

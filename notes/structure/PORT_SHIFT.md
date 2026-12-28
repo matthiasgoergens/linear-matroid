@@ -107,7 +107,7 @@ bound for this distribution. The construction uses the public identities
 of the winners and their partners. It does not give this tradeoff on
 arbitrary matroids.
 
-[Direct rank checks](../../check_port_sorting.py) minimise over the path and
+[Direct rank checks](../../scripts/check_port_sorting.py) minimise over the path and
 pendant bits on 952 price prefixes, including uneven buckets. They use an
 invertible triangular A, as the upper bound needs only invertibility.
 The scheduling of the buckets and the matroid reduction are paper proofs.

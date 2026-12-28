@@ -271,7 +271,7 @@ potential characterisation, contraction (1) for arbitrary hidden
 bits with attained minima, monotone substitution, the triangle
 inequality and the collision inequality. The rank interpretations,
 algorithm and summations are written proofs.
-[The checker](../../check_projected_variation.py) uses subset DP to test
+[The checker](../../scripts/check_projected_variation.py) uses subset DP to test
 both directed inequalities over all orders in 500 random unions
 and 500 two-edge layouts with unrelated groupings. It enumerates
 states and does not benchmark the comparison algorithms.

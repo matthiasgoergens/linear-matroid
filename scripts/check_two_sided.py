@@ -1,4 +1,4 @@
-"""Deterministic stress checks for two_sided.py. Run with python3 -B."""
+"""Deterministic stress checks for scripts/two_sided.py. Run with python3 -B."""
 from random import Random
 from itertools import combinations
 from two_sided import Node, Solver, batch, evaluate, quota, sample, prune, reverse

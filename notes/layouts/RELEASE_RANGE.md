@@ -154,6 +154,6 @@ pay its parent's high per-label comparison rate.
 using the rank identities of an independent, spanning reference,
 the interval inequality and geometric accounting lemmas. The
 hierarchy algorithm and its expected bound are written proofs.
-The [test](../../check_release_range.py) compares the two extremal
+The [test](../../scripts/check_release_range.py) compares the two extremal
 releases with every release on every cut of small binary and
 Vámos instances.

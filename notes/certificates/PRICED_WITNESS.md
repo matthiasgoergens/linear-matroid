@@ -201,7 +201,7 @@ cover, fresh-mask bounds or the priced theorem above.
 geometric layer sum given endpoint charges, the restricted-key
 test, inverse-scale inequality, and estimate and rounding arithmetic.
 The probabilistic analysis, matching arguments and algorithmic
-composition are written proofs. [The checker](../../check_priced_witness.py)
+composition are written proofs. [The checker](../../scripts/check_priced_witness.py)
 exhausts all 512 three-by-three active graphs and all main scan orders
 with seeded prices, checking layer inequalities, the estimator formula
 at three scales, band search and first-pivot price. It does not test

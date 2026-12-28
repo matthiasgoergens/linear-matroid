@@ -150,7 +150,7 @@ For this reason the cover algorithm alone does not solve optimisation.
 edge charge, scalar amortisation, telescoping and final arithmetic
 with expectations scaled to integers. The scan law, summation over
 random bands and matroid reduction are written arguments.
-[The exact checker](../../check_pivot_descent.py) enumerates all 16 subgraphs
+[The exact checker](../../scripts/check_pivot_descent.py) enumerates all 16 subgraphs
 of K₂,₂ and 625 price vectors at D = 4. It computes the joint law
 of three fresh scans, testing feasibility, rounding, expected load and
 the one-step potential bound. It uses explicit graphs for testing.

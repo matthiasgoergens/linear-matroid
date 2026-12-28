@@ -187,6 +187,6 @@ integer tables after clearing denominators. Each column is assigned
 a submultiset of the virtual rows. The price lemma checks the
 corresponding column inequality for weak duality. The LP equality,
 cost analysis and examples are written arguments. Run
-`python3 -B check_filter_coupling.py` for all 4,096 binary three-row,
+`python3 -B scripts/check_filter_coupling.py` for all 4,096 binary three-row,
 four-column matrices with overlapping cycle groups, and exact paired
 versus independent expectations at three sizes.

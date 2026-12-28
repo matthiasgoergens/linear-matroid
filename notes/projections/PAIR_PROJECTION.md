@@ -74,5 +74,5 @@ orders on unrestricted matroids.
 [PairProjection.lean](../../LinearMatroid/PairProjection.lean) proves the
 rank test for the last removed row and the potential accounting for
 a sequence of charged steps. The reverse construction and application
-to batch repair are written proofs. [check_projection_width.py](../../check_projection_width.py)
+to batch repair are written proofs. [scripts/check_projection_width.py](../../scripts/check_projection_width.py)
 also checks the bound on 24,576 ordered binary restrictions.

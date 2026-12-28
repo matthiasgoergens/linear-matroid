@@ -1,4 +1,4 @@
-"""Run from the repository root with python3 -B check_wire_forecast.py."""
+"""Run from the repository root with python3 -B scripts/check_wire_forecast.py."""
 from collections import Counter
 from random import Random
 

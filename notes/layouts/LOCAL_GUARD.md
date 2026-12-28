@@ -164,7 +164,7 @@ effect of a single distant coordinate on many protection decisions.
 external exclusion given a spanning support, inheritance, the
 old-basis restriction, coin accounting and size arithmetic. The
 algorithmic assembly and asymptotics are written proofs.
-[Reference scans](../../check_local_guard.py) compare both reduced
+[Reference scans](../../scripts/check_local_guard.py) compare both reduced
 solves with fresh scans, check list containment and exercise
 both binary examples.
 

@@ -156,7 +156,7 @@ lack a universal way to avoid both losses.
 [Lean](../../LinearMatroid/LocalAnchor.lean) checks truncation, summing
 costs, recovering each summand, removing the cap after conditional
 replacement, and combining reports. The comparison and probability
-arguments are written proofs. [The checker](../../check_local_anchor.py)
+arguments are written proofs. [The checker](../../scripts/check_local_anchor.py)
 uses overlapping groups and blocks, varying caps and binary vector
 ranks. It checks affordability and 90,399 combined offers over
 1,000 seeded instances.

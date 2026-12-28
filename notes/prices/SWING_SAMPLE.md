@@ -144,7 +144,7 @@ the induced order on U after interpreting the order tests in the full
 instance, or count intervening anchors directly by monotonicity. The
 sampling and time bounds are written proofs.
 
-[The finite check](../../check_swing_sample.py) assigns arbitrary rules to
+[The finite check](../../scripts/check_swing_sample.py) assigns arbitrary rules to
 tuples and enumerates every sample and retained subsample for each
 fixture. It checks the seed bound, discrepancy inequality, threshold
 locality, capped gap counts and the full-sample expectation.

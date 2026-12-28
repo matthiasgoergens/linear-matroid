@@ -173,6 +173,6 @@ connection between availability and the output, distinct endpoints,
 monotonicity of length under adding rows, the absent-row test and
 exact replay. The symmetry argument, sampling, cost, price guarantee
 and lower bound above are written proofs. The
-[exhaustive check](../../check_ordered_matching.py) exercises all 512 active
+[exhaustive check](../../scripts/check_ordered_matching.py) exercises all 512 active
 graphs on three rows and three keys in three orders, including all
 covers and samples. At this size the numerical tail bound is vacuous.

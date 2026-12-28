@@ -259,7 +259,7 @@ given the spanning support, the report guess and the volume arithmetic
 in integer units. The linear advice argument, probability calculations
 and comparison-tree construction are written proofs.
 
-[The rounding check](../../check_arrow_cut.py) ran 15,000 random binary
+[The rounding check](../../scripts/check_arrow_cut.py) ran 15,000 random binary
 instances with overlapping brackets, old partial orders and points.
 All 10,032 new winners had the predicted report. In 153 of those
 cases the last circuit member was protected, so the omission rule

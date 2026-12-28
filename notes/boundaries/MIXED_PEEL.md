@@ -154,7 +154,7 @@ from minimality, the exchange and rejection steps, the rank
 identities, persistence of pivotal labels, the necessary comparisons
 in a certificate and the one-step amortised bound. Enumeration,
 the dual interpretation, iteration and the example above are
-mathematical arguments. [The checker](../../check_mixed_peel.py) compares
+mathematical arguments. [The checker](../../scripts/check_mixed_peel.py) compares
 both width definitions, checks refinements and runs the mixed
 algorithm on random binary and Vámos instances. It checks the
 connected example separately at m = 2,3.

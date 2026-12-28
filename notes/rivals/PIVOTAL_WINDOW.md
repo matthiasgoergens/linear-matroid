@@ -115,7 +115,7 @@ small independent rounding loss.
 [Lean](../../LinearMatroid/PivotalGraph.lean) checks the window probability
 arithmetic, distance step and final cost calculation. The structural
 and probabilistic reasoning above is a written proof.
-[Exhaustive checks](../../check_pivotal_window.py) range over prefix and
+[Exhaustive checks](../../scripts/check_pivotal_window.py) range over prefix and
 window sets, synthetic bases tight there, and possible real bases.
 For any proposed reversal of more pairs than the basis distance,
 they check for a cycle among the proposed comparisons and the

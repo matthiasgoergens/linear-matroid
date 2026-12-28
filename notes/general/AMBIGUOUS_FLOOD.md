@@ -162,6 +162,6 @@ a transcript in the algorithm.
 [Lean](../../LinearMatroid/AmbiguousFlood.lean) verifies the interval
 decision, unresolved-test charge, token transition and recurrence
 (with integer scaling). The algorithm composition, probability
-and code bounds are written arguments. The [decoder test](../../check_ambiguous_flood.py)
+and code bounds are written arguments. The [decoder test](../../scripts/check_ambiguous_flood.py)
 checks 10,000 generated graphs and all insertion positions for
 2 ≤ h ≤ 16.

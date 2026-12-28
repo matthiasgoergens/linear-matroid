@@ -107,5 +107,5 @@ four-face equivalence under persistence of optima, the matching step
 under single exchange, the conditional mass identity and the distance
 arithmetic. The interpretation using matroid exchanges, derivatives
 and algorithmic composition are written proofs. The
-[enumeration check](../../check_free_rows.py) verifies both directions,
+[enumeration check](../../scripts/check_free_rows.py) verifies both directions,
 matching, the exact weighted equality and both derivative counts.

@@ -143,7 +143,7 @@ to one failure per pair, while including the pair quotas solves them at once.
 given the closure rank and membership properties, lifting, rank-gap
 inheritance and the final counting inequality for uniqueness. The algorithm,
 its comparison recurrence and the remaining matroid arguments above are
-paper proofs. Run `python3 -B check_cyclic_split.py` for small binary
+paper proofs. Run `python3 -B scripts/check_cyclic_split.py` for small binary
 instances and every order on the Vámos matroid. The test simulates sorted
 greedy, checks the exact winners and recursion depth, and independently
 solves the restriction as a cross-check. It does not measure comparisons.

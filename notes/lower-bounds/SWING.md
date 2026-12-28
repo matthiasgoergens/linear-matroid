@@ -213,7 +213,7 @@ size and constructing ideals from (1).
 The coding argument, probabilistic algorithms and their composition
 are written proofs.
 
-[The finite check](../../check_swing.py) enumerates compatible permutations
+[The finite check](../../scripts/check_swing.py) enumerates compatible permutations
 on 160 small uniform and binary instances. It computes switches directly
 by holding the exterior order fixed and comparing insertion slots, then
 checks the formula for every designated subset. For k = 1,2 it computes

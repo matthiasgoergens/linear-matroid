@@ -1,5 +1,5 @@
 """Independent tests of the two laminar packet passes and path summaries.
-Run python3 -B check_laminar.py. Keys are distinct integer ranks.
+Run python3 -B scripts/check_laminar.py. Keys are distinct integer ranks.
 The small instances use exact answers in place of the recursive calls.
 """
 from random import Random

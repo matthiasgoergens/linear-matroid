@@ -339,7 +339,7 @@ drain assumption using a static raised-key implementation. The generic
 
 ## What the laminar checker tests
 
-The assertions in [check_laminar.py](check_laminar.py) have universal
+The assertions in [scripts/check_laminar.py](scripts/check_laminar.py) have universal
 Lean counterparts. The random generator and Python interpreter are
 outside the proof. A node with many children uses binary joins, which
 contribute zero to the batch count.

@@ -160,7 +160,7 @@ functionals. The rank ceiling for a sample is still |S|.
 one-endpoint rule, rational product inequality and scalar deductions
 (2) and (4) given the cost and coverage premises. The nomination
 algorithm, comparison accounting, record argument and examples above
-are mathematical proofs. [Executable checks](../../check_row_stars.py)
+are mathematical proofs. [Executable checks](../../scripts/check_row_stars.py)
 compare actual cocircuit nominations to pair coverage on 8,088 ordered
 binary instances and check both tree families through eight leaves.
 The missing step is a strategy beating (3) on every possible hard

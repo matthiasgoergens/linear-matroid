@@ -1,6 +1,6 @@
 """Exhaust small incidence graphs and integrate heterogeneous third clocks.
 
-Run with python3 -B check_third_clocks.py. All comparisons use integers
+Run with python3 -B scripts/check_third_clocks.py. All comparisons use integers
 or exact rationals, with ln(2) kept symbolic in the integral identities.
 """
 

@@ -138,6 +138,6 @@ rank tests and (5) by induction on the sampling tree over rational
 rates, including the normalisation. It uses no independence
 assumption on the resulting tests. The algorithmic deductions and
 real logarithm estimates above are written proofs.
-[Exhaustive checks](../../check_release_cube.py) verify (4), stability and
+[Exhaustive checks](../../scripts/check_release_cube.py) verify (4), stability and
 the law of Z for all 7,680 orders and representations [I₂ | A]
 with three additional binary columns, including loops and parallels.

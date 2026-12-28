@@ -1,8 +1,15 @@
 """Comparison-model prototype for destructive melds. See MELD_SYNC.md."""
 from itertools import count
 
+from pathlib import Path
+import sys
+
+# Direct script execution puts scripts/ alone on the local import path.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from shy.sync_heap import _Forest, _Key, evaluate
-from two_sided import Node, Solver
+from scripts.two_sided import Node, Solver
 
 
 def _combine(a, b):

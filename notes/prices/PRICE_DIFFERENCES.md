@@ -167,7 +167,7 @@ checks the integer code and unique reconstruction along a traversal.
 The forest selection, component identity and applications above are
 written arguments.
 
-The [finite check](../../check_price_differences.py) exhausts all
+The [finite check](../../scripts/check_price_differences.py) exhausts all
 25,287 forward assignments on two winners and two losers, all
 subgraphs and all words of length at most two. It checks degree
 recovery, literal reconstruction and the component identity.

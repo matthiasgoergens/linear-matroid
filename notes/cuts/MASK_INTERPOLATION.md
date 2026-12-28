@@ -162,5 +162,5 @@ The functional is evaluation at zero by recursive divided differences.
 Linearity and locality give the displayed linear combination by
 expanding the sampled function in node indicators. The matrix,
 determinant, matroid and comparison arguments are written proofs.
-[The binary check](../../check_mask_interpolation.py) exercises the
+[The binary check](../../scripts/check_mask_interpolation.py) exercises the
 triangular reduction and the stronger exchange certificate.

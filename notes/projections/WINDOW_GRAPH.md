@@ -114,6 +114,6 @@ distinct indispensable edges ordered by index sum, and indispensability
 of every dyadic edge. Its product is over vertices, with each factor
 the number of listed vertices connected to that vertex. The logarithmic
 form, enumeration of diagonals and binary realisation above are written
-arguments. The [exhaustive check](../../check_window_graph.py) compares all
+arguments. The [exhaustive check](../../scripts/check_window_graph.py) compares all
 19,683 graph/subgraph pairs on three rows and three columns, tests the
 dyadic examples through h = 6, and reproduces the degree collision.

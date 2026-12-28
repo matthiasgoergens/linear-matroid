@@ -186,7 +186,7 @@ entropy and recursion charges. The probabilistic argument, the use
 of the published contraction lemma and the record construction
 are written mathematics.
 
-[The finite check](../../check_face_budget.py) enumerates all 70,844
+[The finite check](../../scripts/check_face_budget.py) enumerates all 70,844
 reference and release combinations across 42 binary and Vámos
 splits. It checks both exact directional maxima, the basis product
 and inequality (1).

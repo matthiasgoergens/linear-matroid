@@ -186,7 +186,7 @@ quantifiers, including the random-menu version.
 from a matched inversion, exclusivity across spacings, the quadratic
 crossing count and phase uniqueness. Packing, the common benchmark
 and the probabilistic argument are written proofs.
-Run `python3 -B check_hidden_cube.py` for 240 local matching scans
+Run `python3 -B scripts/check_hidden_cube.py` for 240 local matching scans
 with background sources, including parity orders that beat the
 depth-first score. These check the crossing inequalities and the
 score bound by an independent maximum matching. Three small packed instances

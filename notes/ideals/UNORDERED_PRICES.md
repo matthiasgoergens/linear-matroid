@@ -203,6 +203,6 @@ expectation, proving (3).
 the fibre count implication and the price inequalities from tight
 row closure. The [earlier module](../../LinearMatroid/PriceRegions.lean)
 proves stability and the budget cancellation. The statistical
-arguments remain written proofs. [The small check](../../check_unordered_prices.py)
+arguments remain written proofs. [The small check](../../scripts/check_unordered_prices.py)
 enumerates two binary matroids, all orders and sample masks and
 checks the hidden row construction and the calibration inequalities.

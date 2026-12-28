@@ -223,7 +223,7 @@ the local reversal charge and the potential arithmetic, extending
 [repair arithmetic](../../LinearMatroid/Repair.lean). The analytic estimates,
 probability bounds and recursive composition are written proofs.
 
-[The one-pass stress test](../../check_rival_recursion.py) checks the
+[The one-pass stress test](../../scripts/check_rival_recursion.py) checks the
 internal window and reversal inequalities with public ties, absent
 labels and tiny samples. It charges external failures directly.
 It does not test the width estimate or implement recursive optimisation.

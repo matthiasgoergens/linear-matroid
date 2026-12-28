@@ -109,7 +109,7 @@ deferring some comparisons is essential to this route.
 [Lean](../../LinearMatroid/ChoiceTree.lean) proves the split-label bound
 and inheritance of first differences under disjoint combination.
 The tree induction, application to priors and all-bases limitation are
-written proofs. [Python](../../check_choice_tree.py) implements the merge
+written proofs. [Python](../../scripts/check_choice_tree.py) implements the merge
 with a comparison callback. It checks all 40,320 orders on four
 pairs, 1,000 random set systems against enumeration, and a parity
 example with 8,192 labels without expanding its candidate family.

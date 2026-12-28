@@ -176,7 +176,7 @@ particular example. We have no general grouping rule.
 [Lean](../../LinearMatroid/RowAnchor.lean) proves the minimised cost is
 submodular given the right-side cost hypotheses, recovery of the
 largest optimum, simultaneous replacement of any list of groups
-and the marginal sum bound. [The checker](../../check_row_anchor.py)
+and the marginal sum bound. [The checker](../../scripts/check_row_anchor.py)
 tests 1,611,061 lifts on small cover graphs, the fair-sample bill
 and the three-colour inequality. The comparison algorithm, sampling
 and application to matroids above remain written proofs.

@@ -84,7 +84,7 @@ winning guess only needs a single threshold. No general linear method
 for implementing these simultaneous guesses has been established.
 
 [Frontier.ordered](../../LinearMatroid/Frontier.lean) proves the structural
-fact about each packet. [The small-instance test](../../check_clique_peel.py)
+fact about each packet. [The small-instance test](../../scripts/check_clique_peel.py)
 uses packet sizes two through four and even allows pairs of different
 colours if they have equal increments whenever available together.
 It checks that the enumerated list contains G. The probabilistic and

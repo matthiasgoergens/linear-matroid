@@ -156,7 +156,7 @@ of small local comparison problems.
 inequality for finite weighted outcomes, the routed boundary charge
 given pairwise probabilities, the signed gap accounting and the
 cubic cutoff. The probability, differentiation and integration
-arguments remain written proofs. [Exact small checks](../../check_count_noise.py)
+arguments remain written proofs. [Exact small checks](../../scripts/check_count_noise.py)
 enumerate sample subsets and verify the covariance identity, flip
-directions, slack and forecast inequalities. The [grid tests](../../check_score_windows.py)
+directions, slack and forecast inequalities. The [grid tests](../../scripts/check_score_windows.py)
 also exercise different widths on labels within the same block.

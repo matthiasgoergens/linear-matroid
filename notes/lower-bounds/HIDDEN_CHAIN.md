@@ -183,6 +183,6 @@ condition.
 ticket argument, the decreasing subsequence implication from slot
 and rank inequalities, and the scale arithmetic including the finite
 geometric sum. The random permutation bound, search implementation
-and matroid applications are written proofs. [The checker](../../check_hidden_chain.py)
+and matroid applications are written proofs. [The checker](../../scripts/check_hidden_chain.py)
 runs the weighted searches and audits the certificates and corrections
 on binary and Vámos instances. It counts only actual algorithm probes.

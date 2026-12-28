@@ -237,7 +237,7 @@ This supplies both orientations on all recursive instances.
 protection, the first crossing with its common threshold, exclusion
 of a second straddling pack and the band clamp identity. The global
 count, queue construction, matching reduction and runtime analysis
-are written proofs. Run `python3 -B check_range_release.py` for
+are written proofs. Run `python3 -B scripts/check_range_release.py` for
 2,000 seeded matching tests against an independent deletion oracle.
 The checker deliberately enlarges packs to exercise errors and checks
 short-band catalogue answers against direct scans. It rebuilds tables
@@ -307,7 +307,7 @@ a total-time improvement nor literature priority.
 
 ## A deterministic sweep in total time
 
-[slot_sweep.py](../../slot_sweep.py) computes the exact occupied set in
+[scripts/slot_sweep.py](../../scripts/slot_sweep.py) computes the exact occupied set in
 O(n + m log(m+1)) total time and O(n) space for m feasible jobs on n
 slots, using only the endpoints and the slot prices. This separate
 algorithm bypasses both the approximate queue and recursive repair.
@@ -357,14 +357,14 @@ that boundary. Moreover the exact repair route would need efficient
 minor construction and filtering. The direct exact sweep avoids those
 two requirements if its price and boundary operations can be batched.
 
-Run `python3 -B check_range_release.py` to cross-check the sweep against
+Run `python3 -B scripts/check_range_release.py` to cross-check the sweep against
 the deletion oracle as well as testing the approximate queue.
 
 ## A linear sweep in the number of eligible pairs
 
 There is a simpler implementation with no search trees.
 For windows [l,r) write e = Σ(r−l), the number of eligible job-slot
-pairs. [cached_occupied](../../slot_sweep.py) takes **O(n+m+e) total time**
+pairs. [cached_occupied](../../scripts/slot_sweep.py) takes **O(n+m+e) total time**
 and O(n+m) space, including all price comparisons. This gives linear
 time in compact input size for bounded average window length, with
 arbitrary crossings, unbounded maximum length and arbitrary prices.
@@ -408,7 +408,7 @@ proves correctness and these extra scans cost at most e.
 [Lean](../../LinearMatroid/SlotCache.lean) checks the suffix recurrence,
 reset and amortised scan count given the potential balance. The
 Hall argument and correspondence with the program are on paper.
-Run `python3 -B check_slot_cache.py` for exhaustive binary prices
+Run `python3 -B scripts/check_slot_cache.py` for exhaustive binary prices
 and window multisets through n = 4 and m = n+1, including infeasible
-instances. The random tests in `check_range_release.py` check both
+instances. The random tests in `scripts/check_range_release.py` check both
 implementations against the independent oracle.

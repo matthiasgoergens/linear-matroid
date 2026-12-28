@@ -202,7 +202,7 @@ bound for arbitrary predictions, and the size and cost recurrences,
 including the refined directional charge and the rational-rate margin.
 [Repair.lean](../../LinearMatroid/Repair.lean) supplies the biased filter
 bound. Duality, assembly of the four minors and asymptotic analysis
-are written arguments. [The reference check](../../check_square_repair.py)
+are written arguments. [The reference check](../../scripts/check_square_repair.py)
 uses direct rank scans in place of fast set extrema. It checks all
 corner fixings, sizes, error totals and answers on 1,000 recursive
 binary and Vámos cases and all 8,192 prediction/sample choices across

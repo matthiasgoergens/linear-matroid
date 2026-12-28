@@ -109,7 +109,7 @@ the layout basis.
 
 [Lean](../../LinearMatroid/RetireCut.lean) proves the retirement rule from
 rank axioms and the rolling sum estimate. The algorithm and expected
-cost use written arguments. The [executable check](../../check_retire_cut.py)
+cost use written arguments. The [executable check](../../scripts/check_retire_cut.py)
 uses naive maxima as a stand-in for each batch, checks the batch
 budgets and compares against from-scratch greedy on all prefixes.
 It does not implement the fast maxima routine.

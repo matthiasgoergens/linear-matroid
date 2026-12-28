@@ -79,7 +79,7 @@ The hypothesis on finding B remains open in general.
 
 [Lean](../../LinearMatroid/HiddenSample.lean) checks the coin identity, local
 rank charge, retry counting and budget lemmas. The matroid reduction
-above is a paper proof. [Small examples](../../check_hidden_sample.py) exercise
+above is a paper proof. [Small examples](../../scripts/check_hidden_sample.py) exercise
 the sample and retry steps.
 
 [Hidden wires](HIDDEN_WIRES.md) replaces the quotient by simultaneous

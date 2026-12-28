@@ -191,5 +191,5 @@ witnesses are unavailable in the family.
 matching, (3) with error allowances, rounding on sample labels and
 the cancellation of the selected record's budget. The statistical
 bound and application to quota chains are written proofs.
-[The executable check](../../check_price_regions.py) enumerates two-layer
+[The executable check](../../scripts/check_price_regions.py) enumerates two-layer
 forecasts and fits with a common penalty on small binary matroids.

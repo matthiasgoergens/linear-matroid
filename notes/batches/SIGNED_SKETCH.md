@@ -174,6 +174,6 @@ positive representation without the offset, already excluded.
 [Lean](../../LinearMatroid/SignedSketch.lean) proves the signed second
 moment calculation, the arithmetic of the parallelism inequality
 and the last shrinkage estimate. The remaining reductions, LP dual
-and asymptotic estimates are written proofs. The [finite check](../../check_signed_sketch.py)
+and asymptotic estimates are written proofs. The [finite check](../../scripts/check_signed_sketch.py)
 enumerates the 68 labelled four-key matroids and exercises signed
 coin rounding on every order of the four-key example.

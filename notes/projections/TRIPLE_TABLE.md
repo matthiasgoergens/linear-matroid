@@ -181,7 +181,7 @@ outside-only formulation projected winners need not win globally.
 from rank axioms, the closest-row coverage lemma, the pivot choice
 and a budget inequality. The split extraction, reduction to the
 tables and overall comparison bound are written proofs.
-[Regression](../../check_triple_table.py) compares the complete union to
+[Regression](../../scripts/check_triple_table.py) compares the complete union to
 direct greedy on the Vámos matroid and random binary matrices. It
 uses a reference tree for the first groups and the table routine
 for the new searches, with extrema oracles. It does not measure

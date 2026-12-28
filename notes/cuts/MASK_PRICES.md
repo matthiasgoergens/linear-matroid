@@ -237,7 +237,7 @@ bound under coordinate flip invariance, the offset and variance
 arithmetic, and the cell, width, and prediction budget calculations.
 The minimisation, limiting argument, probability interpretation and
 composition of the algorithms are written proofs.
-[The Python test](../../check_mask_prices.py) enumerates ternary price
+[The Python test](../../scripts/check_mask_prices.py) enumerates ternary price
 grids on 500 binary and Vámos instances. It checks the actual
 marginals, several target mixtures, the exceptional-cell counts
 and the local predictions. It does not approximate the limiting

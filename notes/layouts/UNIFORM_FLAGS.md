@@ -169,6 +169,6 @@ A universal proof cannot simply assume bounded E.
 inequality, the rank adjustment, the cut sweep given the one-sided
 bounds, and the final arithmetic. The slope monotonicity application,
 matroid construction and composition with the scan are written proofs.
-[The checker](../../check_uniform_flags.py) enumerates all uniform-slice
+[The checker](../../scripts/check_uniform_flags.py) enumerates all uniform-slice
 flags on binary [I₃ | A], checks the bounds against every basis,
 and tests the reordered prefix deficits for every strict order.

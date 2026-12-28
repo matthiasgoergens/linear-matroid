@@ -242,7 +242,7 @@ inequality and the final abort arithmetic. The probabilistic argument
 and algorithm composition remain written proofs.
 
 
-[An exhaustive test](../../check_erasure.py) takes an alternating eight-cycle
+[An exhaustive test](../../scripts/check_erasure.py) takes an alternating eight-cycle
 with fixed winners and three fixed anchors. For all 1,088 compatible
 orders it recovered every omitted bin (612 erasures, including 113
 orders with multiple erasures). For each message and sorted sample it

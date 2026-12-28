@@ -199,10 +199,10 @@ rank arithmetic, the exact coin charge given pointwise matching
 bounds, the packing and drift arithmetic, and the wave recurrence.
 The matching interpretation, noisy scan, probability tail and full
 recursion are written arguments.
-[The scan test](../../check_menu_scan.py) checks the mass and comparison
+[The scan test](../../scripts/check_menu_scan.py) checks the mass and comparison
 inequalities with exact rational arithmetic.
-[The bundle test](../../check_bundle_menu.py) checks every target, sample
-and hidden set in small systems. [An alternative test](../../check_blocker_wave.py)
+[The bundle test](../../scripts/check_bundle_menu.py) checks every target, sample
+and hidden set in small systems. [An alternative test](../../scripts/check_blocker_wave.py)
 checks a single-slot approach. If a target survives removing the
 sample optimum and the next minima, its enlarged-row assignment is
 a cheaper removed key. This would allow repeated transversal solves.

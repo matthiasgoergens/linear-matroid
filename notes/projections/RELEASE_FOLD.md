@@ -200,7 +200,7 @@ extension for prefix preservation, the exception argument for (2),
 the group cases, the two-release intersection lemma, the triangle
 contradiction and the numerical bounds. The release-map and
 parallel-class proofs above are written arguments. Run
-`python3 -B check_release_fold.py` to enumerate every release of the
+`python3 -B scripts/check_release_fold.py` to enumerate every release of the
 obstruction and of 1,200 seeded binary examples, checking the
 incidence bound, width criterion, applicable batches and witness
 shrinkage. This does not establish general linear comparisons.

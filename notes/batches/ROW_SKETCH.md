@@ -154,6 +154,6 @@ now applies unchanged. Existence of these lists remains open.
 
 [Lean](../../LinearMatroid/RowSketch.lean) checks the scalar second moment,
 absolute error inequality and bill arithmetic. The matroid reduction,
-thinning and portfolio are written proofs. The [finite test](../../check_row_sketch.py)
+thinning and portfolio are written proofs. The [finite test](../../scripts/check_row_sketch.py)
 enumerates both sets of masks for small overlapping batches, using
 direct rank tests in place of batched comparisons.

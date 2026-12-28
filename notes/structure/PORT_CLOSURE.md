@@ -132,6 +132,6 @@ in a different order.
 [Lean](../../LinearMatroid/PortClosure.lean) proves projection by predecessor
 closure, the reachability test from the tight-set lifting identity and
 the simultaneous price extension theorem. The matroid interpretation,
-cost and error analysis are written proofs. The [checker](../../check_port_closure.py)
+cost and error analysis are written proofs. The [checker](../../scripts/check_port_closure.py)
 compares all exchanges at 4,126 bases against independent rank-table
 minimisation, including the displayed counterexample.

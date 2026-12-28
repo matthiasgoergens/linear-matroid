@@ -197,7 +197,7 @@ sequence of earlier sides does not escape the lower bound.
 
 [Lean](../../LinearMatroid/CutBarrier.lean) checks the dyadic charge,
 uniqueness of its scale, boundary and persistence lemmas.
-[Tests](../../check_cut_barrier.py) exercise the three-choice decoder
+[Tests](../../scripts/check_cut_barrier.py) exercise the three-choice decoder
 with arbitrary within-location orders. The entropy argument,
 graphic construction and reduction to one rank tree are written proofs.
 The formal nested proof below dispenses with transmitting the tree.

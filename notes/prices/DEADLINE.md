@@ -131,7 +131,7 @@ this kind is known here for arbitrary matroids.
 cardinality check, abstract closure safety and replay, and timing
 inequality. The construction of the graph rules from the hidden
 plan and the information argument remain written proofs.
-[Tests](../../check_deadline.py) generate arbitrary legal retirement
+[Tests](../../scripts/check_deadline.py) generate arbitrary legal retirement
 thresholds on 5,000 random ordered bipartite graphs, minimise the
 helper set by enumeration, and compare the decoder's predictions
 to the exact residuals. They exercise deterministic implications

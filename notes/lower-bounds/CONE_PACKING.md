@@ -165,7 +165,7 @@ weights and use k equal to d times the common denominator. Rational
 weights suffice since the finite packing LP has rational data.
 The preparation cost, LP duality step and applications are written
 proofs. The
-[random test](../../check_cone_packing.py) runs the path preparation on
+[random test](../../scripts/check_cone_packing.py) runs the path preparation on
 simulated ranks, checks candidate comparability and coverage using
 the learned order and allows arbitrary Y. It also tests extra B
 candidates whenever defined on C(z), which remain below Y.

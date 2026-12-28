@@ -178,7 +178,7 @@ This is no lower bound on comparisons.
 pair coverage, (2), the update magnitude and the local tradeoff,
 complementing the [descent arithmetic](../../LinearMatroid/StarDeletion.lean).
 The probabilistic algorithm and matroid application remain written proofs.
-Run `python3 -B check_sparse_deletion.py` for exact small graph checks of
+Run `python3 -B scripts/check_sparse_deletion.py` for exact small graph checks of
 feasibility and the weighted search inequality with column degree two.
 
 See [the reference neighbourhood obstruction](../pivots/REFERENCE_BALL.md) for a limit on the attainable margin.

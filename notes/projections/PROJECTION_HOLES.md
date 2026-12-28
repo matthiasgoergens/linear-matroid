@@ -112,5 +112,5 @@ rank axioms for constant-code holes, the tagged construction given
 the code and size conditions, and the union and maxima equivalences
 using the shifted dual rank formula after identifying copies. The
 two-basis realisation, code allocation and optimisation bound are
-paper arguments. [Direct regression](../../explore_projection_holes.py)
+paper arguments. [Direct regression](../../scripts/explore_projection_holes.py)
 checks the entire union by greedy scans on small inputs.

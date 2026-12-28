@@ -80,14 +80,14 @@ of the demands on every basis. The common optimum need never be found.
 
 ## Implementation and checks
 
-[Python](../../slot_pair.py) recognises the two-chain case by bucket sorting
+[Python](../../scripts/slot_pair.py) recognises the two-chain case by bucket sorting
 on increasing start and decreasing end at ties. The first increase
 in deadline starts the second chain. Check the three extreme endpoint
 inequalities. The code uses the earlier peeling driver on each relaxed
 input. It removes the enlarged family on the first round, leaving
 at most one nested chain, so a constant number of passes suffices.
 
-[Exhaustive checks](../../check_slot_pair.py) compare with enumeration.
+[Exhaustive checks](../../scripts/check_slot_pair.py) compare with enumeration.
 Default Python selection backends scan repeatedly for testing. For
 the Lean solvers use the following from the repository root after
 building LinearMatroid.LinearRun. The bridge uses integer inputs

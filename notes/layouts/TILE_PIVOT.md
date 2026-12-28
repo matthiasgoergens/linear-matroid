@@ -162,6 +162,6 @@ of that existence in general. No efficient running time is claimed.
 argument and entry agreement given the pivot equations and absence
 of improving exchanges. [ScaleRepair](../../LinearMatroid/ScaleRepair.lean)
 checks the multiscale recurrence. The field argument and algorithmic
-composition are written proofs. The [binary test](../../check_tile_pivot.py)
+composition are written proofs. The [binary test](../../scripts/check_tile_pivot.py)
 checks the replacement, area inequalities and greedy answers. It
 also compares all releases in the five-label cases.

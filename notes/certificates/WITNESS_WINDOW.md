@@ -135,6 +135,6 @@ the two-list algorithm.
 proves the injection with (1) and derives the cover score inequality.
 It assumes basis preservation under F, bounded public tie orders and
 the defining properties of the maximum scores. The comparison cost
-and the family are written arguments. [Finite checks](../../check_witness_window.py)
+and the family are written arguments. [Finite checks](../../scripts/check_witness_window.py)
 enumerate the legal squares independently and check every target subset
 on 2,000 small binary inputs, plus the family at four sizes.

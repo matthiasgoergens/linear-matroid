@@ -187,7 +187,7 @@ invariant, pivot separation arithmetic, adjacent votes, weighted
 median existence, the mass ledger, a cut averaging lemma and the
 total correction inequality. The search composition, coding,
 matroid argument and asymptotics are written proofs.
-[The checker](../../check_prefix_menu.py) tests every order and bucket
+[The checker](../../scripts/check_prefix_menu.py) tests every order and bucket
 size through eight labels with weighted competing proposals and
 200 larger random cases. It uses sorting as a stand-in for median
 selection and checks the exact grid, vote halving and survival.

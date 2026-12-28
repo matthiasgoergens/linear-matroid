@@ -1,6 +1,6 @@
 """Check the pair-threshold reduction by direct greedy runs on every release.
 
-Run with python3 explore_projection_holes.py. A bit for x represents both x
+Run with python3 scripts/explore_projection_holes.py. A bit for x represents both x
 and its parallel copy in the rank oracle. All other labels have private bits.
 """
 from itertools import combinations, permutations

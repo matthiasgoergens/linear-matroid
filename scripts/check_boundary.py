@@ -1,6 +1,6 @@
 """Check greedy boundary propagation on binary column matroids.
 
-Run with python3 check_boundary.py.  Only comparisons in merge count towards
+Run with python3 scripts/check_boundary.py.  Only comparisons in merge count towards
 the algorithm.  The independent reference sorts whole subtrees for testing.
 """
 from itertools import combinations, product

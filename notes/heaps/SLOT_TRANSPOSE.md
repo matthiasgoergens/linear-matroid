@@ -75,8 +75,8 @@ Two bucket sorts and a stack suffice for the interval traversal.
 Finally use the [linear assignment sweep](SLOT_CROSS.md#recover-the-assignment-in-linear-work-for-arbitrary-windows)
 in the original slot order.
 
-[Python](../../slot_transpose.py) uses integer negation to illustrate reversal
+[Python](../../scripts/slot_transpose.py) uses integer negation to illustrate reversal
 and defaults to a slow test oracle. Pass slot_cross.lean_tree for the
-Lean heap bridge. [Tests](../../check_slot_transpose.py) check recognition,
+Lean heap bridge. [Tests](../../scripts/check_slot_transpose.py) check recognition,
 feasibility and optimality independently by enumeration. The reduction
 and cost analysis are paper proofs.

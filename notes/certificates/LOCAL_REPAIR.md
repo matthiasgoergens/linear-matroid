@@ -112,7 +112,7 @@ distinct nominations or learn where a weight split would be useful.
 [LocalRepair.lean](../../LinearMatroid/LocalRepair.lean) checks the hyperplane
 safety implication, the collision witness and distinctness under the
 local bound one. The quantitative counting and application to drains
-are written proofs. [check_local_repair.py](../../check_local_repair.py)
+are written proofs. [scripts/check_local_repair.py](../../scripts/check_local_repair.py)
 enumerates all binary representations [I|A] with A three by three
 and every ordering of their six labels.
 

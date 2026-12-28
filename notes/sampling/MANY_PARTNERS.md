@@ -137,5 +137,5 @@ handling the other critical densities.
 [ManyPartners.lean](../../LinearMatroid/ManyPartners.lean) proves the
 support witness and the contraction loss bound given the indicated
 mask and support hypotheses. The expectation and packing steps are
-written proofs. Run `python3 -B check_many_partners.py` for all
+written proofs. Run `python3 -B scripts/check_many_partners.py` for all
 rectangles and masks on 1,946 binary matrix and order pairs.

@@ -134,6 +134,6 @@ The construction of F, comparison costs and applications are written
 arguments. This does not yet give a prediction with small error on
 every matroid.
 
-[Finite checks](../../check_exchange_saturation.py) verify the example and
+[Finite checks](../../scripts/check_exchange_saturation.py) verify the example and
 search for both matchings independently on 2,000 random binary
 instances, testing every subset of the predicted basis.

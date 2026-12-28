@@ -260,6 +260,6 @@ a weighted squared-bias inequality and the final normalised count
 bounds. The information inequalities, translation construction
 and reduction to comparison transcripts are written proofs.
 
-Run `python3 check_shift_advice.py` for random implications across
+Run `python3 scripts/check_shift_advice.py` for random implications across
 copies with parity advice. The tests vary hidden signs even when
 this would change the message and verify replay for the fixed plan.

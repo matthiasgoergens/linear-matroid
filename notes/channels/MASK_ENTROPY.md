@@ -166,7 +166,7 @@ coverage in bounded blocks, contradicting the hard sequence property.
 [Lean](../../LinearMatroid/MaskEntropy.lean) proves the conditional cost
 inequality given the two rank bounds and separation, mixing over
 contexts, replay from the mistakes, and the mistake bound from the
-prefix potentials. [Exact tests](../../check_mask_entropy.py) exercise
+prefix potentials. [Exact tests](../../scripts/check_mask_entropy.py) exercise
 independent block copies of a greedy basis law with two-valued
 priorities and its actual marginals. They check the terminal bound
 for every mask on 60 small binary and Vámos examples and the

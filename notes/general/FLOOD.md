@@ -264,7 +264,7 @@ stamp and tree hypotheses, the pass recurrence and the final error
 arithmetic. The code lengths, probability analysis, and composition
 of the comparison algorithms remain written proofs.
 
-[The decoder test](../../check_flood.py) generated 12,000 ordered bipartite
+[The decoder test](../../scripts/check_flood.py) generated 12,000 ordered bipartite
 graphs, computed their hidden closed blocks and compared them with
 the traversal on simulated stamps. All agreed, including 762 empty
 samples, 1,553 cases with coincident trigger positions and 160 cases

@@ -67,7 +67,7 @@ The example shows why deletions below a join must stay on their
 own branches. The donor becomes reusable. Pending reports travel
 with the heap. Ties use global insertion order.
 
-Run python3 -B test_meld_sync.py. The [Python prototype](../../meld_sync.py)
+Run python3 -B scripts/test_meld_sync.py. The [Python prototype](../../scripts/meld_sync.py)
 uses the recursive comparison solver for fresh branching trees.
 Very deep branching inputs can reach Python's recursion limit.
 The RAM bound concerns the paper algorithm.

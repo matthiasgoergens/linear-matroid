@@ -296,16 +296,16 @@ in the quotient, both pivot updates and the sampling budget. The dual
 layers, graph proof, construction of the algorithm and full cost
 composition are mathematical arguments.
 
-[hidden_frame.py](../../hidden_frame.py) discovers the supports, restores
+[scripts/hidden_frame.py](../../scripts/hidden_frame.py) discovers the supports, restores
 contractions and implements parallel replacement.
-[context_frame.py](../../context_frame.py) runs the two forests.
-[ghost_frame.py](../../ghost_frame.py) implements the direct pivot proof.
+[scripts/context_frame.py](../../scripts/context_frame.py) runs the two forests.
+[scripts/ghost_frame.py](../../scripts/ghost_frame.py) implements the direct pivot proof.
 The prototypes scan sets instead of efficient batched extrema.
 The tests check correctness, not the comparison bound.
 
-    python3 -B context_frame.py
-    python3 -B ghost_frame.py
-    python3 -B check_hidden_frame.py
+    python3 -B scripts/context_frame.py
+    python3 -B scripts/ghost_frame.py
+    python3 -B scripts/check_hidden_frame.py
 
 This is an order-dependent sufficient condition. We have no way to
 choose a suitable reference basis in linear comparisons on all inputs.

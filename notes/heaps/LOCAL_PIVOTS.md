@@ -147,8 +147,8 @@ that removes pop rounding but can leave too many distinct representatives.
 rounding, legality, threshold preservation, protection through a pop,
 the volume implication given the counting hypotheses and the 33h bound. The entropy
 argument, group construction, tree induction and overall recurrence
-above are written proofs. [local_pivots.py](../../local_pivots.py) implements
+above are written proofs. [scripts/local_pivots.py](../../scripts/local_pivots.py) implements
 the deterministic sorted-sample algorithm and counts weight comparisons.
 The structural work, including evaluation by integer ranks, is free here.
-Run `python3 -B check_local_pivots.py` to check mixed orientations,
+Run `python3 -B scripts/check_local_pivots.py` to check mixed orientations,
 ties, short groups and branching against exact evaluation.

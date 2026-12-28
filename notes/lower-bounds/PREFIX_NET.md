@@ -175,6 +175,6 @@ union size bound, shrinking and simultaneous extraction of disjoint
 minimal cuts. [ConeDeletion](../../LinearMatroid/ConeDeletion.lean)
 checks the promotion charge. The sampling analysis, LP application,
 size lower bound and examples are mathematical proofs.
-[The test](../../check_prefix_net.py) simulates the ordered jump oracle
+[The test](../../scripts/check_prefix_net.py) simulates the ordered jump oracle
 and checks hitting conditional on sufficient sampling, including a
 scaled version exercising missed lists.

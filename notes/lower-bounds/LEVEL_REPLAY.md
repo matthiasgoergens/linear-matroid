@@ -96,6 +96,6 @@ bound and uniqueness of a permutation reconstructed from deleted
 ranks and surviving order. The tree construction and information
 bound are written proofs.
 
-[Finite checks](../../check_shuffle_counts.py) exercise count projections,
+[Finite checks](../../scripts/check_shuffle_counts.py) exercise count projections,
 deletion decoding, and dyadic summaries on shuffled trees with and
 without misplaced labels.

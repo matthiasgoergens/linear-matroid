@@ -243,5 +243,5 @@ charge underlying (4), the local degree bound, the cut and cover
 arithmetic and the bitwise prediction bound. The [contraction lemmas](../../LinearMatroid/ManyPartners.lean)
 supply the rank arguments. The coding, concentration, flow and
 endpoint deductions are written proofs. Run
-`python3 -B check_sampled_partners.py` for 1,283,072 cut/sample checks
+`python3 -B scripts/check_sampled_partners.py` for 1,283,072 cut/sample checks
 on 340 binary matrix and order pairs.

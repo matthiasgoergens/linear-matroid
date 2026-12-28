@@ -143,8 +143,8 @@ of a selected prefix under soundness and lateness. The projection
 and graphic reductions, construction of a worst interleaving,
 and comparison complexity are written proofs.
 
-The [prototype](../../class_selection.py) implements the repeated-date
-algorithm. [Tests](../../check_class_selection.py) check exact agreement
+The [prototype](../../scripts/class_selection.py) implements the repeated-date
+algorithm. [Tests](../../scripts/check_class_selection.py) check exact agreement
 with the small-witness test, rank error and the first missed rank
 on 9,531 cases, including 500 truncated graphic examples. They
 also verify the worst-interleaving equality exhaustively for 516

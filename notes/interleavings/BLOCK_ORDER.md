@@ -136,6 +136,6 @@ Previously learned cross-block comparisons may be ignored, with a
 possible cost in V. The argument does not cover arbitrary shared
 prerequisites across blocks.
 
-Run `python3 -B check_block_order.py` for exact dynamic programming
+Run `python3 -B scripts/check_block_order.py` for exact dynamic programming
 over interleavings and enumeration of block permutations on 1,000
 small binary instances, including dependent predictions.

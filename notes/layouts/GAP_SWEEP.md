@@ -127,6 +127,6 @@ preserving the savings from shared sampling.
 [Lean](../../LinearMatroid/GapSweep.lean) proves nesting from rank
 diminishing returns, the triangular spacing bound and the pointwise
 squared-error inequality. The probability and algorithm analysis
-above are written proofs. The [reference test](../../check_gap_sweep.py)
+above are written proofs. The [reference test](../../scripts/check_gap_sweep.py)
 uses direct scans for the batch oracle and checks the reconstructed
 sweep, sampled widths, spacing and displacement identity.

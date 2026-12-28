@@ -155,5 +155,5 @@ what happens if the graph depends on a comparison transcript.
 survival of a winning occurrence, the fair-coin bound on the retained
 label count and the child potential inequality given the rank drop.
 The support implementation, contractions and algorithmic induction
-are mathematical arguments above. The [reference implementation](../../check_label_forest.py)
+are mathematical arguments above. The [reference implementation](../../scripts/check_label_forest.py)
 uses scans in place of batched extrema and checks against Kruskal.

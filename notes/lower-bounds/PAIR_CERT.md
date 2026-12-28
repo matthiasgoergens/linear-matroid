@@ -111,7 +111,7 @@ graph it has length at most two even at unbounded rank.
 
 [PairCert.lean](../../LinearMatroid/PairCert.lean) constructs the rank function
 for arbitrary paired holes and proves the cover-size bound and hole
-test used in the reduction. [check_pair_cert.py](../../check_pair_cert.py)
+test used in the reduction. [scripts/check_pair_cert.py](../../scripts/check_pair_cert.py)
 checks rank axioms and all sets of up to two additional true comparisons
 on small instances. The algorithmic bounds are mathematical arguments.
 
@@ -171,5 +171,5 @@ unbounded triangular length, so the general pair case is still open.
 
 [EdgeMin.lean](../../LinearMatroid/EdgeMin.lean) proves triangular growth,
 preservation of the minimum of each covered column and replacement
-inside any downward-closed cheap set. [check_edge_min.py](../../check_edge_min.py)
+inside any downward-closed cheap set. [scripts/check_edge_min.py](../../scripts/check_edge_min.py)
 checks the distinct minima and every threshold on random families.

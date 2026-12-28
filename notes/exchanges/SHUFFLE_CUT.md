@@ -117,6 +117,6 @@ much easier the children become.
 argument, winner lifting under fundamental support hypotheses and the
 final error accounting given the stationary bounds. The refinement,
 matching and expanded-minor arguments are written proofs.
-[check_shuffle_cut.py](../../check_shuffle_cut.py) checks the matching and
+[scripts/check_shuffle_cut.py](../../scripts/check_shuffle_cut.py) checks the matching and
 answer decompositions on 76,800 binary and 21,000 Vámos shuffle pairs,
 also testing predicted cuts on the latter.

@@ -159,6 +159,6 @@ The [predecessor lemma](../../LinearMatroid/ChainSandwich.lean) applies
 unchanged. It also checks the skip charge and residual size arithmetic.
 Constructing the trace and building the minors are written arguments.
 
-Run `python3 -B check_block_sandwich.py` for enumerated bases of
+Run `python3 -B scripts/check_block_sandwich.py` for enumerated bases of
 small random binary matroids, including changes of internal order
 and repeated absorption.

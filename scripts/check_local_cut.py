@@ -1,6 +1,6 @@
 """Check all one-block local maxima on random binary matroids.
 
-Run with python3 check_local_cut.py. The full priority order is used as
+Run with python3 scripts/check_local_cut.py. The full priority order is used as
 an oracle for testing. No comparison bound is inferred from this script.
 """
 from random import Random

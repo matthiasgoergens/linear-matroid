@@ -173,6 +173,6 @@ Zero-probability histories can always sort.
 propagation under arbitrary rule order, seed and pretest bounds,
 and the scaled error inequalities. The path construction, fan
 minor argument and information-theoretic analysis are written
-proofs. [Finite checks](../../check_witness_clock.py) test selective
+proofs. [Finite checks](../../scripts/check_witness_clock.py) test selective
 paths, intervening thresholds and the two seed conventions on
 random ordered graphs and a crossing example.

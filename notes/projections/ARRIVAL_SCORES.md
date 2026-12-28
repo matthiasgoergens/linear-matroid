@@ -221,7 +221,7 @@ property in cut form and the reordering theorem from rank axioms,
 using [the generalised support lemma](../../LinearMatroid/DotCells.lean).
 [ArrivalScores.lean](../../LinearMatroid/ArrivalScores.lean) proves both
 component identities behind recursion. The complexity, free extension
-and verifier arguments are written proofs. [Finite tests](../../check_arrival_scores.py)
+and verifier arguments are written proofs. [Finite tests](../../scripts/check_arrival_scores.py)
 check all 4,032 four-label matroid, reference basis and order triples,
 and compare the pivot recursion and verifier with direct sweeps on
 1,500 random forests with ties.

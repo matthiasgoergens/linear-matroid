@@ -232,7 +232,7 @@ written proofs. The earlier [repair](../repair/PREDICT.md) and
 [exchange matching](../exchanges/EXCHANGE_PACKING.md) notes describe their own
 Lean scope.
 
-[The executable check](../../check_price_chain.py) enumerates orders to
+[The executable check](../../scripts/check_price_chain.py) enumerates orders to
 construct the price menu for two binary examples and the Vámos
 matroid, then runs 1,080 searches at three probe depths. It tracks
 integer masses by counting tree shapes, checks that counts identify the selected

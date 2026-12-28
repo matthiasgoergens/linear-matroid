@@ -158,7 +158,7 @@ All minors are uniform up to loops, so a paired minor has size at
 most one. In particular, the two-basis parameter in this note differs
 from the paired parameter controlling median recursion.
 
-[Direct enumeration](../../check_bracket_loss.py) checks all disjoint
+[Direct enumeration](../../scripts/check_bracket_loss.py) checks all disjoint
 failed subfamilies of 5,000 random small binary systems and two
 explicit instances. It tests every separating cut and searches
 for representatives and contractions by brute force. This run

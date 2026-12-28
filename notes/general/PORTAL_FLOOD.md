@@ -276,7 +276,7 @@ recurrence accounting. [Flood](../../LinearMatroid/Flood.lean) supplies
 the degree-union identity. The tree construction, matroid reductions,
 codes and comparison algorithm composition remain written proofs.
 
-[The graph test](../../check_portal_flood.py) checks the decoder from
+[The graph test](../../scripts/check_portal_flood.py) checks the decoder from
 endpoint degrees on 5,000 generated ordered graphs. It includes
 later candidates passing both counts and cases where the degree
 union strictly enlarges the transmitted edges. It tests the lemma,

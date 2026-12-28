@@ -169,8 +169,8 @@ no claim that an arbitrary matroid has such a partition.
 rank scans, including when H meets J, and checks the growth, exception
 and per-chunk arithmetic. The construction of the contexts, the
 assembly of the witnesses and the repair application are written
-proofs. [The checker](../../check_rank_tail.py) compares both local scans
+proofs. [The checker](../../scripts/check_rank_tail.py) compares both local scans
 to full greedy on perturbed uniform sums and lifted pairs. It varies
 the quota by one and optionally transposes two labels. Either change
 alters each union rank by at most one. Run
-`python3 -B check_rank_tail.py`.
+`python3 -B scripts/check_rank_tail.py`.

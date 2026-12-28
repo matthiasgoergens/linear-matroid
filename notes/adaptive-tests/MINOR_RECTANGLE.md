@@ -144,6 +144,6 @@ uniqueness implications for maps given the stated detection and
 surjectivity properties, the minor deficit arithmetic and the
 comparison budget inequality. Pivot existence, matroid translation,
 probability and coding arguments are written proofs.
-Run `python3 -B check_minor_rectangle.py` for all binary square matrices
+Run `python3 -B scripts/check_minor_rectangle.py` for all binary square matrices
 through size three, testing 231,377 choices of full basis and nonempty
 live blocks for collisions in the proposed decoding data.

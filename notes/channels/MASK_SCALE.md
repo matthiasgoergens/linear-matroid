@@ -158,7 +158,7 @@ keeps the conditional laws in the proof valid.
 [Lean](../../LinearMatroid/MaskScale.lean) verifies recovery from the two
 flag streams and the forecast mistake bound from the potential
 increments. It also checks the deferred error budget and final
-contraction arithmetic. [Exact rational tests](../../check_mask_entropy.py)
+contraction arithmetic. [Exact rational tests](../../scripts/check_mask_entropy.py)
 leave skipped blocks random and check the terminal bound on every
 mask of each small example. The entropy and scale arguments above
 are written proofs.

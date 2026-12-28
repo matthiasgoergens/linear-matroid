@@ -97,7 +97,7 @@ on incomparable branches, the charge at release and the row bound.
 The maximum-schedule exchange lemmas are in
 [QuotaSchedule.lean](../../LinearMatroid/QuotaSchedule.lean). The two
 constructions linking the optimisation problems are written proofs.
-Run `python3 -B check_quota_forest.py` to compare exhaustive piece
+Run `python3 -B scripts/check_quota_forest.py` to compare exhaustive piece
 and slot searches with a separate binary-tree dynamic program on
 854 small inputs, including two six-release regression cases. The latter may restrict attention to binary trees
 since completing a laminar family with true rank quotas never increases

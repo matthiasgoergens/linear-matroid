@@ -3,7 +3,7 @@ from itertools import combinations, product
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from check_expiry import dates
 from check_seal import parts
 

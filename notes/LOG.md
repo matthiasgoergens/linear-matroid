@@ -1444,7 +1444,7 @@ allow expensive structural searches and give no efficient total time guarantee.
 * **[Two heaps with transfers](heaps/TWO_HEAPS.md)** — deterministic linear
   comparisons through arbitrary alternations of direct sums, truncations
   and dual truncations above disjoint leaf solvers. Includes a
-  [Python implementation](../two_heaps.py).
+  [Python implementation](../scripts/two_heaps.py).
 * **[Multiscale repair](repair/SCALE_REPAIR.md)** — use finer partitions of the
   original matroid to predict answers deeper in the recursion.
 * **[A uniform reference basis prices a split](rivals/FACE_BUDGET.md)** —

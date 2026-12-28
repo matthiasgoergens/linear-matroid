@@ -243,7 +243,7 @@ Finding such preparations universally remains open.
 [Lean](../../LinearMatroid/SharedReps.lean) checks the surviving weight,
 strict-best uniqueness, local interval and thinning arguments and
 retention arithmetic. The probabilistic argument, graph construction
-and recursion above are written proofs. [Stress tests](../../check_shared_reps.py)
+and recursion above are written proofs. [Stress tests](../../scripts/check_shared_reps.py)
 use tiny samples and irregular partitions to exercise all three
 charges and check transitive certificates, without testing the cost
 of the batched comparison implementation.

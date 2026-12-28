@@ -107,7 +107,7 @@ their operator-norm bound in this energy-weighted sense.
 These restrictions concern the conditional mask laws along the
 client. The general O(n log log n) bound still applies.
 
-[Finite checks](../../check_channel_range.py) exercise the interval clipping
+[Finite checks](../../scripts/check_channel_range.py) exercise the interval clipping
 identity, the trace remainder, expected drift and the final ratio
 tail inequality on random mask distributions. The analytic argument
 above remains a written proof.

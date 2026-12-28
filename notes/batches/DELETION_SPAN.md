@@ -179,7 +179,7 @@ context without learning all its alternatives.
 [Lean](../../LinearMatroid/DeletionSpan.lean) proves the closure laws and
 the probe bound for a finite multiset of probes. Clearing the common
 denominator realises the independent sampling law above.
-[The checker](../../check_deletion_span.py) enumerates legal prefixes
+[The checker](../../scripts/check_deletion_span.py) enumerates legal prefixes
 on small binary ranks with overlapping groups, several contexts and
 varying caps. It checks the height inequality and 20,820 below-cap
 report extensions across 500 seeded instances. The sampling law,

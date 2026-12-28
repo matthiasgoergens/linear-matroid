@@ -169,7 +169,7 @@ rank axioms. A basis is represented by an order selecting it.
 [TargetGame.lean](../../LinearMatroid/TargetGame.lean) proves existence of
 the forcing moves and terminal witnesses. The cost summation,
 projection equivalence and comparison batching are written arguments.
-[Pivot checks](../../check_target_pivots.py) test the trace and
-[game checks](../../check_target_game.py) independently enumerate unit-cost and weighted
+[Pivot checks](../../scripts/check_target_pivots.py) test the trace and
+[game checks](../../scripts/check_target_game.py) independently enumerate unit-cost and weighted
 strategies and certificates on all four-label instances and random
 binary instances.

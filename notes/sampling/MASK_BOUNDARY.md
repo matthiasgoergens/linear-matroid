@@ -160,5 +160,5 @@ It uses a rational induction carrying a credit for previously seen
 pivots. [Single insertion](../../LinearMatroid/MaskReplay.lean) already
 bounds the change in actual greedy answers. The matching of circuits
 to evictions, aggregation and paid consequences are written arguments.
-Run `python3 -B check_mask_boundary.py` for exact enumeration of all
+Run `python3 -B scripts/check_mask_boundary.py` for exact enumeration of all
 five-column binary matrices with two rows, three rates and every mask.

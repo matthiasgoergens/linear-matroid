@@ -212,7 +212,7 @@ induction over steps, exposure exponents, union-bound arithmetic
 and transfer to local error. Duality, the structural matroid steps,
 probability argument and algorithm reduction are written proofs.
 
-Run `python3 -B check_line_staircase.py`. The checker tries six
+Run `python3 -B scripts/check_line_staircase.py`. The checker tries six
 planted packets, tests all internal orders including the Fano
 plane, builds 80 successive four-loss examples and enumerates
 all 4,096 lifts against all 42 staircase bases on four pairs.

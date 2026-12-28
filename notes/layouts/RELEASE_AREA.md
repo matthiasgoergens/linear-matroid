@@ -141,6 +141,6 @@ can give a stronger rate when only F is small.
 [Lean](../../LinearMatroid/ReleaseArea.lean) checks the shell arithmetic
 and the residue sum through the final dyadic bound assuming the
 per-residue packing inequalities. The matroid packing argument
-and price cover above are written proofs. The [test](../../check_release_area.py)
+and price cover above are written proofs. The [test](../../scripts/check_release_area.py)
 enumerates all releases on small binary and Vámos instances, checks
 each residue bill and constructs the price cover.

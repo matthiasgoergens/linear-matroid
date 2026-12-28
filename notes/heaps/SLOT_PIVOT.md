@@ -90,11 +90,11 @@ as [one outer layer](SLOT_LAYERS.md#the-step-that-removes-the-interval-tests).
 For nested families the interior is one offline heap. In particular
 there is no loop over families running a fresh solver on all n slots.
 
-[Python](../../slot_pivot.py) uses the existing peeling driver. On the chain
+[Python](../../scripts/slot_pivot.py) uses the existing peeling driver. On the chain
 class its first pass removes all exterior jobs and the remaining nested
 jobs need at most one more pass. For arbitrary interiors the driver
 may spend superlinear time there. The default scan backends are for
-[small exhaustive checks](../../check_slot_pivot.py). For the linear solver
+[small exhaustive checks](../../scripts/check_slot_pivot.py). For the linear solver
 backends, with subprocess and serialisation costs outside the RAM bound,
 use e.g.
 

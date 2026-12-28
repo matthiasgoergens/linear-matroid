@@ -187,6 +187,6 @@ prior for the paid game.
 [PairTransport.lean](../../LinearMatroid/PairTransport.lean) proves (3),
 (4), the fair coupled bit and the double-hit cost. Averaging, the
 algorithmic consequences and the example are written arguments.
-Run `python3 -B check_pair_transport.py` for exact checks of the
+Run `python3 -B scripts/check_pair_transport.py` for exact checks of the
 two deterministic inequalities for every triple of masks and of
 the adaptive maximum in (1) on 259 ordered binary matrices.

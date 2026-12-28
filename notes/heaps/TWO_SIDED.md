@@ -7,7 +7,7 @@ feasible k-set can be found deterministically with at most **35n**
 weight comparisons. This includes the maximum feasible size. Infeasibility
 and the attainable sizes can be determined without weight comparisons.
 
-The [Lean port](DIRECT.md) and [Python implementation](../../two_sided.py) use no soft heaps. Only pairwise
+The [Lean port](DIRECT.md) and [Python implementation](../../scripts/two_sided.py) use no soft heaps. Only pairwise
 comparisons of original items are charged. Resolve ties consistently by
 label. When reversing the order, reverse the tie breaker too. The exact
 constant assumes a comparison of strict keys costs one unit. For a
@@ -190,7 +190,7 @@ The comparison model leaves all other work free. The separate
 [RAM evaluator](RAM.md) bounds charges for the direct algorithm.
 Python source refinement and compiler costs remain outside the proof.
 
-Run `python3 -B check_two_sided.py` for brute-force subset comparisons,
+Run `python3 -B scripts/check_two_sided.py` for brute-force subset comparisons,
 full versus batched outputs, certificates, residuals and recursive solves.
 Small blocks deliberately stress recursion with a fallback when no
 progress is made. The default Python setting B = 1408 disables that fallback.

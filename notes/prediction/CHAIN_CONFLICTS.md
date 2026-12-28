@@ -160,7 +160,7 @@ surviving side. Constructing the fictitious order from exchange
 data, the averaging and sample bounds, and the full comparison
 algorithm remain written proofs.
 
-[The checker](../../check_chain_conflicts.py) uses actual basis exchanges.
+[The checker](../../scripts/check_chain_conflicts.py) uses actual basis exchanges.
 On 500 binary and uniform examples it checked 54,794 surviving pairs
 and 478 adaptive queries, including preservation of the real optimum.
 

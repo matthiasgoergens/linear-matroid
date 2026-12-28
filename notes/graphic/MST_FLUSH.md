@@ -99,7 +99,7 @@ trees, and two Borůvka rounds leaving at most 5m/16 edges per
 connected input. This gives deterministic O(m+n) RAM time. The
 preprocessing is asymptotically affordable and impractical.
 
-Run `python3 -B flush_frontier.py` for the reference implementation
+Run `python3 -B scripts/flush_frontier.py` for the reference implementation
 and tests. The graph harness compares candidate containment with
 Kruskal on multigraphs. It uses deliberately small S as well as 32
 to stress the errors. The Python harness uses sets, integer ranks

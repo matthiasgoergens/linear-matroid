@@ -131,7 +131,7 @@ bill and its telescoping over a sequence satisfying the group
 rank inequalities. The matroid facts giving those premises and
 the one-action argument above are written proofs.
 
-[The binary checker](../../check_row_erasure.py) enumerates all complete
+[The binary checker](../../scripts/check_row_erasure.py) enumerates all complete
 flags through rank four and all linear quotient kernels at each
 rank. A flag is the sequence of spans of the growing prefix, with
 repetitions removed. At rank four this covers 315 flags and 67

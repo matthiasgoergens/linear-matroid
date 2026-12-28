@@ -193,6 +193,6 @@ property, the distinct-time rank bill with fixed premises, removal of
 earlier losses, and the final promotion inequality under support
 certificates. It assumes the first-time equivalence and growth rules.
 The construction of the searches and the probabilistic implication
-are written proofs. Run `python3 -B check_local_times.py` for two batches of 500
+are written proofs. Run `python3 -B scripts/check_local_times.py` for two batches of 500
 seeded binary cases testing prefix unions, spans and distinct times
 with and without growing outside premises.

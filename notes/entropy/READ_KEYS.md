@@ -208,7 +208,7 @@ structural computation. The probabilistic proof is on paper.
 
 [Lean](../../LinearMatroid/ReadKeys.lean) checks the report length,
 popular destination alternative and absorption arithmetic.
-[Finite tests](../../check_read_keys.py) exercise both orientations,
+[Finite tests](../../scripts/check_read_keys.py) exercise both orientations,
 rounded-bin collisions, promotions and repeated destinations.
 They check the decoding implications, without simulating the
 probabilistic analysis or the entire multistage algorithm.

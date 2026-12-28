@@ -177,7 +177,7 @@ above use the established set-maxima and meldable soft-heap results.
 
 ### Small checks and a useful pitfall
 
-Run `python3 check_upper.py` (Python 3.9+). It checks 3,840 sample cases
+Run `python3 scripts/check_upper.py` (Python 3.9+). It checks 3,840 sample cases
 across all binary 2 by 4 representations and 14,580 two-child tree cases
 against brute force. It is a check of the argument, not an implementation
 of the data structure.

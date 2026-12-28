@@ -88,7 +88,7 @@ The depth is finite almost surely by the same geometric estimate.
 [CellSpan.lean](../../LinearMatroid/CellSpan.lean) proves the fair-mask
 identity, deletion bound and assembly of simultaneous reports at
 one frozen certificate. The comparison subroutine and expected cost
-composition are written proofs. Run `python3 -B check_cell_span.py`
+composition are written proofs. Run `python3 -B scripts/check_cell_span.py`
 for binary rank and coverage checks, including all masks on both
 axes. Direct scans stand in for efficient comparison batches.
 

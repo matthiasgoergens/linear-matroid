@@ -163,6 +163,6 @@ subsets of a cell merely because their minima can be computed.
 pruning and disjoint failures and bounds omissions given the charge
 to distinct probe rows using [the probe trace](../../LinearMatroid/ChainProbe.lean).
 The record count, construction of the traces, probability calculation
-and overall complexity here are written proofs. [The test](../../check_cell_gate.py)
+and overall complexity here are written proofs. [The test](../../scripts/check_cell_gate.py)
 uses sampled records including the actual one and direct extrema on
 binary examples with prefix options.

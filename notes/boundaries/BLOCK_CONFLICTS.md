@@ -164,7 +164,7 @@ the strict witnesses and U must span each tied witness over its earlier
 rows. The choice of U by local bases, the triangular extraction and
 the algorithmic cost are written proofs.
 
-[The checker](../../check_block_conflicts.py) tested 112,194 ordered pairs
+[The checker](../../scripts/check_block_conflicts.py) tested 112,194 ordered pairs
 in 500 small binary and uniform examples. It constructs the local
 bases, checks both rank identities and tests both outcomes of the
 median vote. Of 50,957 cases with T nonempty, 49,733 attained

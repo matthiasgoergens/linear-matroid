@@ -249,7 +249,7 @@ all stages and the final sort. Fix the random tape by averaging.
 All decisions remain correct on every strict order.
 
 The Lean files linked above verify the outside interface and pivot
-identities. [Finite checks](../../check_block_anchor.py) test the decoder
+identities. [Finite checks](../../scripts/check_block_anchor.py) test the decoder
 on all orders for four six-column binary examples. The block algorithm, simultaneous decoder and information
 bounds are mathematical proofs. The partition is common to the
 reference components. Allowing arbitrary unknown partitions or

@@ -96,6 +96,6 @@ two comparisons. Thus this obstruction concerns fixed comparison
 plans. It does not rule out linear adaptive optimisation.
 
 [Lean](../../LinearMatroid/RivalBlocks.lean) checks the last arithmetic
-step in the layout bound. [The existing binary test](../../check_shift_pairs.py)
+step in the layout bound. [The existing binary test](../../scripts/check_shift_pairs.py)
 checks the underlying matching minors for dimensions one through three.
 The tree counting and product construction are written proofs.

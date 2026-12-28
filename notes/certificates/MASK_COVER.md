@@ -146,7 +146,7 @@ targets for the allowance test. It does not replace the
 live-set invariant, independence of the disabled scan from its row,
 the fresh-test implication, and payment arithmetic. The averaging,
 sampling probabilities and matroid application are written arguments.
-[The exact checker](../../check_mask_cover.py) enumerates two rows on three
+[The exact checker](../../scripts/check_mask_cover.py) enumerates two rows on three
 keys with two equiprobable alternatives per row, all hidden subsets
 and ticket ratios one and two. It computes fresh loss against each
 output using the entire law.

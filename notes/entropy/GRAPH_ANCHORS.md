@@ -266,7 +266,7 @@ By data processing D ≥ E[V/3 − length]. Choose m_1 so that
 This pays for A and the final sort. Fix a tape by averaging. The
 bound concerns comparisons only.
 
-[Finite checks](../../check_graph_anchor.py) test both orientations on
+[Finite checks](../../scripts/check_graph_anchor.py) test both orientations on
 random connected graphs and binary matroids. The Lean lemmas above
 and in [BlockAnchor](../../LinearMatroid/BlockAnchor.lean) cover the local
 rank and threshold steps. The full algorithm and information proof

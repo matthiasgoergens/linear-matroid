@@ -164,6 +164,6 @@ pairs can be used to discover a constant fraction of the optimum.
 [Lean](../../LinearMatroid/SlackGraph.lean) proves the simultaneous routing
 inequalities for a monotone submodular resampling score and some
 local algebra. Calibration, the probability identities and matroid
-applications are written proofs. [Exact tests](../../check_slack_graph.py)
+applications are written proofs. [Exact tests](../../scripts/check_slack_graph.py)
 use independent two-valued priorities and their actual marginals,
 checking every cut on 200 binary and Vámos instances.

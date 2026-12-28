@@ -203,7 +203,7 @@ labels without reports at the price of t incidences each.
 
 [TwinCuts.lean](../../LinearMatroid/TwinCuts.lean) checks the two-radius
 exclusion, common cut, bucket population, distance under puncturing
-and progress arithmetic. [The test](../../check_twin_cuts.py) checks
+and progress arithmetic. [The test](../../scripts/check_twin_cuts.py) checks
 2,187 small cut trees on 13,122 centres, three wider-scale schedules
 and both local matrix tests with two negative controls. The small
 trees deliberately use close scales to exercise ambiguity. The

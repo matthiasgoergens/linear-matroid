@@ -188,5 +188,5 @@ decisions across identical copies. This takes O(m) comparisons on
 [Lean](../../LinearMatroid/HeavyKey.lean) checks the single-key change
 bound from rank axioms, the weighted sum and cap arithmetic. The
 counting, approximation and selection proofs are written.
-[Finite checks](../../check_heavy_key.py) test augmentation, rank identities
+[Finite checks](../../scripts/check_heavy_key.py) test augmentation, rank identities
 and the selection algorithm on small cap families.

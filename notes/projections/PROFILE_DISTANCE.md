@@ -135,7 +135,7 @@ concentrate the entire pool on a short cheap prefix.
 the two-copy scan count inequality for arbitrary fixed and optional
 masks in a rank oracle. The interleaving and interpretation as
 intervals, Hall argument, and probability calculation are written
-proofs. [The test](../../check_profile_distance.py) independently checks
+proofs. [The test](../../scripts/check_profile_distance.py) independently checks
 the interleaving and enumerates every subset of the output intervals
 and every release on 2,000 small binary and Vámos examples. It checked
 13,140 scan counts and 73,454 Hall inequalities. In 12,419 tests

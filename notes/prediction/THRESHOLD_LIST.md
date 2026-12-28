@@ -135,6 +135,6 @@ surviving basis behaves like a fixed basis under sampling.
 rank test, safety under cheaper-basis span, (2), its rational
 generating-function inequality, and the residual count in an equal-ticket
 quantile scan. The weighted algorithm, expectations and consequences
-above are written proofs. [The test](../../check_threshold_list.py) uses
+above are written proofs. [The test](../../scripts/check_threshold_list.py) uses
 literal basis exchanges and checks the count, coverage, survival
 and comparison budget on small binary matroids.

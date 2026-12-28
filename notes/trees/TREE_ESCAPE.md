@@ -154,7 +154,7 @@ properties, confinement after extra comparisons, and fractional
 obstruction for rational masses by double counting. The written
 argument also works for real masses. The graph construction, tier
 counts and asymptotics are mathematical proofs.
-[The finite check](../../check_tree_escape.py) directly runs binary greedy
+[The finite check](../../scripts/check_tree_escape.py) directly runs binary greedy
 on both bases and checks every designated coordinate and claim for
 t = 2,3,4. It checks confinement on sampled augmentations as well.
 

@@ -194,6 +194,6 @@ on all orders. The proof gives no efficient prior computation.
 
 [Lean](../../LinearMatroid/MonotoneSlots.lean) verifies the two-sided
 interval decoder, uniqueness for monotone rows, the change witness
-and prefix absorption. [Finite checks](../../check_monotone_slots.py)
+and prefix absorption. [Finite checks](../../scripts/check_monotone_slots.py)
 exercise both monotone and shuffled layouts. The comparison-tree
 and entropy proof is mathematical.

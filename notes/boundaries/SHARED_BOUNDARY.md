@@ -141,7 +141,7 @@ constant, so can be removed. The full matroid construction, reduction
 to those queries, expected bound and adaptive two-direction variant
 are written proofs.
 
-[Small-instance check](../../check_shared_boundary.py) computes extremal
+[Small-instance check](../../scripts/check_shared_boundary.py) computes extremal
 predecessor counts by transitive closure for every local order up to
 three keys and four rows. For five keys it also checks all 7,140
 pairs of distinct hard row orders for a position where neither

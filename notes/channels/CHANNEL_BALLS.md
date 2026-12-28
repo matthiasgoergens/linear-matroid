@@ -111,6 +111,6 @@ is why bounding individual row movement wastes information.
 
 [Lean](../../LinearMatroid/ChannelBalls.lean) checks the scalar energy,
 geometric summation and peeling accounting. The graph and channel
-arguments are written mathematics. [Finite checks](../../check_channel_balls.py)
+arguments are written mathematics. [Finite checks](../../scripts/check_channel_balls.py)
 test the diameter bound before geometric summation and simulate the
 two-mask example.

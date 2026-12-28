@@ -162,7 +162,7 @@ proves the support union rule, the touch implication from a
 separating support, the induction keeping the union below the cap
 and the layer charge. The separating functional, random matrix
 construction and summation are written arguments.
-[The checker](../../check_projection_layers.py) enumerates all binary
+[The checker](../../scripts/check_projection_layers.py) enumerates all binary
 3-by-3 matrices, ordered consecutive layer splits, suspensions and
 positive release limits up to three, plus larger random cases.
 It checks the support and union bounds directly, without assuming

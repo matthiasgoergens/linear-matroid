@@ -134,7 +134,7 @@ needed. All completed answers are exact.
 coverage, feasibility and transfer from the ordered prefix interface,
 assuming the cutoff spacing and prefix completeness. The algorithms
 producing that interface, the comparison bounds and repair argument
-are written proofs. [The finite test](../../check_interval_screen.py)
+are written proofs. [The finite test](../../scripts/check_interval_screen.py)
 constructs the lists directly on binary instances and tries every
 minimum feasible deletion, checking the induced edges and lifted
 prediction. It does not measure comparison complexity.

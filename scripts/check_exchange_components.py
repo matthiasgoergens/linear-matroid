@@ -2,7 +2,7 @@
 
 Sets are bit masks. A predecessor list gives the full strict down-set of
 each label. For each instance test every compatible order and prefix.
-Run python3 -B check_exchange_components.py.
+Run python3 -B scripts/check_exchange_components.py.
 """
 from itertools import combinations
 from random import Random

@@ -136,6 +136,6 @@ process such batches without returning their individual partners.
 monotonicity, the rectangle update from its two rank conditions,
 parallelism over enlarged sets and persistence from the adjacency
 change rule. The matching construction and comparison analysis are
-written proofs. [check_rank_profile.py](../../check_rank_profile.py) checks
+written proofs. [scripts/check_rank_profile.py](../../scripts/check_rank_profile.py) checks
 all rectangle sums before and after each pivot, the greedy answer and
 the round bound on 7,680 ordered binary cases and 1,000 Vámos cases.

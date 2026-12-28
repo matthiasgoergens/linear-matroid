@@ -139,7 +139,7 @@ This lower bound cannot be applied to final-only optimisation.
 [Lean](../../LinearMatroid/DepthScan.lean) proves the witness shift, audit
 load increment, geometric trial bound, epoch summation and rate
 inequality. The recursive simulation and its correctness argument
-above are written proofs. The [Python test](../../check_depth_scan.py)
+above are written proofs. The [Python test](../../scripts/check_depth_scan.py)
 uses naive maxima in place of the comparison primitive, checks the
 12-fold bound within each call and compares each stopping log with
 greedy recomputed from scratch. It includes all labelled four-column

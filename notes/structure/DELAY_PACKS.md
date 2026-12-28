@@ -258,8 +258,8 @@ through arbitrarily many stages from the local key inequalities,
 the triangular witnesses and the final rejection test from spanning.
 It also checks the perturbation, volume and progress arithmetic.
 The layout, scheduling and structural claims are written proofs.
-[Python](../../delay_packs.py) implements one pass. Run
-`python3 -B check_delay_packs.py` for all 40,320 orders of Vámos,
+[Python](../../scripts/delay_packs.py) implements one pass. Run
+`python3 -B scripts/check_delay_packs.py` for all 40,320 orders of Vámos,
 1,000 binary examples and larger uniform and paired instances.
 The tests also check the surviving edges and every charged triangle.
 
@@ -307,7 +307,7 @@ This uses the [short circuit argument](LINE_STAIRCASE.md) with the
 additional requirement that the circuit cross the specified cut.
 
 [Lean](../../LinearMatroid/DelayPacks.lean) checks the numerical induction
-step. [The cut checker](../../check_paired_cut.py) compares the slice,
+step. [The cut checker](../../scripts/check_paired_cut.py) compares the slice,
 parallel-pair and triangular exchange tests on all 128 unoriented
 Vámos cuts and 600 binary cuts, including the binary inequality
 on the latter.

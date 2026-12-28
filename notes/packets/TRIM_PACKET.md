@@ -220,7 +220,7 @@ within-block predecessors and successors.
 false-loss charge, the rule implication from packet availability,
 replacement under arbitrary backgrounds and the conditional rank bound.
 The preparation, sampling, and comparison analysis are written proofs.
-[Finite checks](../../check_trim_packet.py) exercise both orientations and
+[Finite checks](../../scripts/check_trim_packet.py) exercise both orientations and
 all samples on small binary instances. They compare the jump scan
 against direct rank tests, including reserve contraction and tied
 packet maxima, and check the rank charge and gain domination. Both raw and basis

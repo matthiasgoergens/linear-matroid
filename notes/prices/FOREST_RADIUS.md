@@ -158,6 +158,6 @@ intervals even if the final searches imply stronger bounds.
 
 [Lean](../../LinearMatroid/ForestRadius.lean) proves the interior and grid
 width inequalities, the visit and batch charges, and growth along
-walks. [The checker](../../check_forest_radius.py) tests 1,029,330 interval
+walks. [The checker](../../scripts/check_forest_radius.py) tests 1,029,330 interval
 predictions and 2,000 mass batches. The coding, composition of the
 comparison searches and projection application are written arguments.

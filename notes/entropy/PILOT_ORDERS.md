@@ -182,7 +182,7 @@ any finite replay tree. The rounding, gap and volume lemmas are the
 same Lean results used in ARROW_CUT. The information argument and
 comparison-tree construction are written proofs.
 
-[A small check](../../check_pilot_orders.py) enumerates 720 orders under
+[A small check](../../scripts/check_pilot_orders.py) enumerates 720 orders under
 a nonuniform prior, with four adaptive binary probes and actual
 exchange partners. There were 200 records and 9,190 compatible
 record-order pairs. A single order extended as many as 24 records,

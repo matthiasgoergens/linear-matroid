@@ -1,6 +1,6 @@
 """Exact finite check of sparse deletion rounding on every subgraph of K_{3,2}.
 
-Run with python3 check_sparse_deletion.py. Vertex and edge sets use separate
+Run with python3 scripts/check_sparse_deletion.py. Vertex and edge sets use separate
 bit masks. The benchmark is the cheapest feasible deletion in the full graph,
 so checking it implies the inequality for every feasible benchmark.
 """

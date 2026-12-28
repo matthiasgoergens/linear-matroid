@@ -132,6 +132,6 @@ by heredity. This permits linear area with linearly many seams.
 [Lean](../../LinearMatroid/SeamRepair.lean) proves that canonical pairs
 cross pieces and checks the one-seam and sum-of-squares estimates.
 The algorithms and remaining arguments above are written proofs.
-The [test](../../check_seam_repair.py) uses the recursive scan with naive
+The [test](../../scripts/check_seam_repair.py) uses the recursive scan with naive
 maxima, checks the segmentation against dynamic programming over all
 intervals and compares the residual formula with direct greedy.

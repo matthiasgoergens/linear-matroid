@@ -85,7 +85,7 @@ inequalities. For i = floor(log₂ W) use
 This is the minimum over nonnegative indices i of the displayed
 expression. Keep the old index when upper bounding Φ(Z). Since
 2^i ≤ W < 2^(i+1), (1) gives Φ(Z) + f ≤ Φ(W) + 2B.
-The [executable audit](../../check_rare_probe.py) exercises the scan,
+The [executable audit](../../scripts/check_rare_probe.py) exercises the scan,
 including ties, false positives in the sampled tests and the
 joint budget. The search and sampling arguments are written proofs.
 

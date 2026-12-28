@@ -109,7 +109,7 @@ The test therefore needs to tolerate **even one nearby exceptional
 row per region**. The limitation concerns list output under this
 rule and does not exclude linear optimisation on the family.
 
-[Small reference scans](../../check_local_guard.py) check regional carry,
+[Small reference scans](../../scripts/check_local_guard.py) check regional carry,
 list containment and the distant-row example as well as the global
 variant. The proof here applies the local rank lemmas in each region.
 

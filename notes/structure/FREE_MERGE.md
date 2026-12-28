@@ -223,5 +223,5 @@ prefix counts, exact peak loss, additive stability and the arithmetic
 of the transfer formula. [Resolution](../../LinearMatroid/Resolution.lean)
 checks the scaled recurrence. The structural witness, compiler
 application, linear algebra and probability arguments here are written
-proofs. Run `python3 -B check_free_merge.py` for subset-chain checks on
+proofs. Run `python3 -B scripts/check_free_merge.py` for subset-chain checks on
 Vámos and 300 small binary instances, plus 100 triangular matrix tests.

@@ -142,7 +142,7 @@ pays the latter amount for the concatenated explicit table too.
 [Lean](../../LinearMatroid/XorFour.lean) proves the quartet classification
 including the three possible pairings, and why a closest match
 preserves a new date. The representation and cost arguments are
-written proofs. The [regression](../../check_xor_four.py) compares explicit,
+written proofs. The [regression](../../scripts/check_xor_four.py) compares explicit,
 implicit and mixed searches against direct XOR enumeration, using
 oracles for the hidden order. This is an instance-sensitive result
 for binary representations. The unrestricted [four-row union](PROJECTION_HOLES.md)

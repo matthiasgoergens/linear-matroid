@@ -119,7 +119,7 @@ already costs n−1 comparisons. Rank zero or corank zero is free.
 [TwoScale](../../LinearMatroid/TwoScale.lean) proves the general stride
 schedule, invariant and local guards. [SharedQuota.residual](../../LinearMatroid/SharedQuota.lean)
 checks the simultaneous size accounting with slightly relaxed slack.
-Run `python3 -B check_shared_quota.py` to compare both marks and the
+Run `python3 -B scripts/check_shared_quota.py` to compare both marks and the
 reconstructed answer to exact evaluation. The test uses sorting for
 subsolves. The shared graph and random recursion are not verified
 end to end in Lean.

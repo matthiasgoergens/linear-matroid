@@ -222,6 +222,6 @@ between requests is required.
 The proof above is mathematical. [Lean](../../LinearMatroid/CapReplay.lean)
 checks the deeper-level implication, the disjoint charge count and
 some arithmetic. [Earlier Lean lemmas](../../LinearMatroid/HiddenExtrema.lean)
-cover triangular evaluation. The [test](../../check_cap_replay.py) compares
+cover triangular evaluation. The [test](../../scripts/check_cap_replay.py) compares
 pivot replay to greedy and checks two-orientation charging for
 sampled answers and both completions.

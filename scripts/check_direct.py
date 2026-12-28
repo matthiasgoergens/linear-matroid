@@ -1,6 +1,6 @@
 """Compare the executable Lean two-ended solver with both Python evaluators.
 
-Run lake build LinearMatroid.TwoExecute, then python3 -B check_direct.py.
+Run lake build LinearMatroid.TwoExecute, then python3 -B scripts/check_direct.py.
 The two recursive solvers use different block sizes and local sorting
 strategies. Check labels and query budgets, not identical query traces.
 """
@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from two_sided import Node, Solver, evaluate
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 HEADER = """import LinearMatroid.TwoExecute
 open LinearMatroid.Two LinearMatroid.Two.Direct
 

@@ -145,6 +145,6 @@ inequalities, independence from the outsider mask, the thinning
 identity and the generating-function inequality for rational p,z.
 The basis hypothesis gives the contracted rank equality for every
 insider mask. The coupling, exponential estimates and information
-argument are written proofs. [Enumeration](../../check_shared_sample.py)
+argument are written proofs. [Enumeration](../../scripts/check_shared_sample.py)
 checks the entire cumulative distribution in 8,700 binary cases,
 including equality on every order of three parallel pairs.

@@ -137,7 +137,7 @@ laminar matroid with a fixed optimum.
 simultaneous charge given agreement on stopped labels and the
 whole suffix budget given the threshold condition. The choice of
 masks, averaging, message mass and conversion to comparisons are
-written proofs. Run `python3 -B check_pruned_forecast.py` for an
+written proofs. Run `python3 -B scripts/check_pruned_forecast.py` for an
 exact rational check of the conditional decoder mass after the
 header on small trees. The nine-label example actually skips
 depth one and forecasts at depth two.

@@ -1,4 +1,4 @@
-"""Check weighted graphic continuations. Run python3 -B check_spokes.py.
+"""Check weighted graphic continuations. Run python3 -B scripts/check_spokes.py.
 
 Vertices of H are 0,...,n-1. Edge i < n joins i to hub n. Remaining
 edge IDs index H in input order. Higher (weight, ID) wins. Only the

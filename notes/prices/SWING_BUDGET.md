@@ -159,7 +159,7 @@ uses integer weights (round positive real multipliers up, costing at
 most one extra unit per label). The geometry, expected cost and
 composition with the other solvers above are written proofs.
 
-[Small-instance tests](../../check_swing_insert.py) enumerate reachable
+[Small-instance tests](../../scripts/check_swing_insert.py) enumerate reachable
 admission and omission paths on twelve binary instances, compare
 the sandwich and residual greedy answer to direct greedy, and check
 the gap endpoint tests and payment identity with exact rational

@@ -226,7 +226,7 @@ of all probability estimates.
 
 [Lean](../../LinearMatroid/AdaptiveSources.lean) checks freshness, uniqueness
 of the charging round, the marginal union arithmetic, the savings
-from sending one report and final absorption. [Tests](../../check_read_graph.py)
+from sending one report and final absorption. [Tests](../../scripts/check_read_graph.py)
 run five rounds on binary and Vámos examples. The full comparison
 and information argument is a written proof. The theorem still
 needs a suitable law or projection. In particular the suborder

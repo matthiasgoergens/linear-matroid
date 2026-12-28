@@ -211,7 +211,7 @@ K = 2^⌊γm⌋ for sufficiently small absolute γ > 0, E T = O(n/m).
 from filtered endpoint messages, the forward direction inequality and
 the scaled online split ledger. The recursive encoding, grid application
 and algorithmic composition are written proofs. Run
-`python3 -B check_forest_lists.py` for 52,251 compatible graph/order
+`python3 -B scripts/check_forest_lists.py` for 52,251 compatible graph/order
 cases through three vertices per side. It uses half-size caps to
 exercise recursion at small sizes and checks every acyclic realisation
 of each local degree vector.

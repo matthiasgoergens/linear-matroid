@@ -179,6 +179,6 @@ For a linear ordinary solver the same calculation drops a factor B.
 sample identity for jumps, the canonical-ID implication from equal
 gains and the simultaneous essential-label loss inequality. The
 comparison algorithm, probability composition and total cost are
-written arguments. [Reference tests](../../check_occurrence_filter.py)
+written arguments. [Reference tests](../../scripts/check_occurrence_filter.py)
 compare with direct greedy on every sample of 300 random small
 binary examples. They simulate the graph and maxima primitives.

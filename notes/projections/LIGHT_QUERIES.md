@@ -48,7 +48,7 @@ has P linear, whereas the [earlier row budget](TRIPLE_TABLE.md)
 is quadratic. For example use rows with common first bit 1 and
 distinct later unit bits, and a second copy of each later unit
 without the common bit. The balanced example in the
-[binary check](../../check_centroid_queries.py) has P of order n log n
+[binary check](../../scripts/check_centroid_queries.py) has P of order n log n
 and a new winner at every internal node.
 
 ## One search per light pair
@@ -207,12 +207,12 @@ the stated estimate.
 [Lean](../../LinearMatroid/LightQuery.lean) proves the flat intersection
 and symbol equivalence, departure and elementary budget lemmas.
 The structural and expected comparison bounds are written proofs.
-The [abstract check](../../check_light_queries.py) tests the union, symbol
+The [abstract check](../../scripts/check_light_queries.py) tests the union, symbol
 extension and both choices of largest child against greedy. The
-[centroid check](../../check_centroid_splits.py) tests ancestor lookup
+[centroid check](../../scripts/check_centroid_splits.py) tests ancestor lookup
 and capped recovery against graph walks. These use oracle batches.
 
-The [binary prototype](../../check_centroid_queries.py) uses a simpler
+The [binary prototype](../../scripts/check_centroid_queries.py) uses a simpler
 specialisation. For every i and group centroid ancestor c with
 D(i,c) = z, query i XOR k for every k in G_z against the full binary
 table including zero. One of the two endpoints of every split pair

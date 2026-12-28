@@ -229,6 +229,6 @@ enlargement by dependency closure using [JointForest](../../LinearMatroid/JointF
 The existing [Flood](../../LinearMatroid/Flood.lean) decoder and
 [KeySeal](../../LinearMatroid/KeySeal.lean) count lemma apply unchanged.
 The complete algorithm and its expected bound are written proofs.
-[The finite check](../../check_clock_rebase.py) exercises successive
+[The finite check](../../scripts/check_clock_rebase.py) exercises successive
 replacements on binary examples, including changes of basis and
 new crossings. It does not simulate the probe budget.

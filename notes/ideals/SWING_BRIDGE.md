@@ -97,8 +97,8 @@ precise tightness hypothesis using the formal one-difference bound.
 parts. The choice of pivots, projection and complexity are written
 arguments.
 
-[The geometry check](../../check_swing_geometry.py), run by
-`python3 check_swing.py`, tries every nonempty chain on the small
+[The geometry check](../../scripts/check_swing_geometry.py), run by
+`python3 scripts/check_swing.py`, tries every nonempty chain on the small
 fixtures, every gap produced by a compatible order, and every possible
 price prefix in that gap. It checks the stabbing count, legality of
 the reference order and the deficit bound. It also checks the

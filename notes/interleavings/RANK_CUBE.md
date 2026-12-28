@@ -229,7 +229,7 @@ giving the rank profile, the staggered depth inequalities, the local
 slot injection and survival rules, and the final rank arithmetic.
 [HiddenCube.lean](../../LinearMatroid/HiddenCube.lean) checks the earlier
 crossing charge. The matroid construction, traversal and probability
-arguments are written proofs. Run `python3 -B check_rank_cube.py`
+arguments are written proofs. Run `python3 -B scripts/check_rank_cube.py`
 for independent augmenting-path checks of full and source-only ranks at every node, both
 announced bases and the common benchmark on five small instances.
 The tests use the identity tree automorphism and reduced heights.

@@ -200,7 +200,7 @@ m 2^(m/r), this completes the tradeoff.
 
 ## Checks
 
-Run `python3 -B check_affine_rounds.py`. Each batch is fixed before
+Run `python3 -B scripts/check_affine_rounds.py`. Each batch is fixed before
 the comparator returns any replies. The checker tests every budget
 from 1 to m on all 1,344 affine orders in dimension three and on
 48 sampled orders in dimensions 1, 5, 7 and 9. It checks the stated

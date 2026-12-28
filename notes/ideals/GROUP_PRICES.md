@@ -125,4 +125,4 @@ parallel elements, giving two errors.
 comparison, triangle inequality, price modification and hidden error
 budget given the matching count. The construction of the attaining
 prices and algorithmic composition are written arguments.
-[Exhaustive tests](../../check_group_prices.py) minimise (1) directly.
+[Exhaustive tests](../../scripts/check_group_prices.py) minimise (1) directly.

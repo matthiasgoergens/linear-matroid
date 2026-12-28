@@ -212,12 +212,12 @@ window count and shrink arithmetic. These are parts of the proof.
 The complete expression compiler and recursive solver have not been
 verified end to end in Lean.
 
-[Path tests](../../check_two_heap_path.py) include artificial prefix
+[Path tests](../../scripts/check_two_heap_path.py) include artificial prefix
 counts, clipped requests and representative certificates.
 
 ## Executable example
 
-[The Python solver](../../two_heaps.py) uses a strict comparison callback.
+[The Python solver](../../scripts/two_heaps.py) uses a strict comparison callback.
 For example give labels 0 through 3 costs 8,2,5,1.
 
 ```python
@@ -230,7 +230,7 @@ solver = Solver(lambda x, y: cost[x] < cost[y])
 assert solver.solve(tree) == {1, 3}
 ```
 
-Run `python3 -B check_two_heaps.py` to exercise ranks, contractions,
+Run `python3 -B scripts/check_two_heaps.py` to exercise ranks, contractions,
 duality and recursive solves. The prototype uses recursive Python
 tree traversals, so very deep expressions can hit the interpreter's
 recursion limit. It deliberately simulates dummies and sorts by

@@ -197,7 +197,7 @@ optimisation.
 [Lean](../../LinearMatroid/SafeRelease.lean) proves the prefix span
 induction and completeness of maximal answers under the no-crossing
 test. The matching, forest and runtime arguments are written proofs.
-Run `python3 -B check_safe_release.py` for 14,212 masks on small
+Run `python3 -B scripts/check_safe_release.py` for 14,212 masks on small
 binary examples. It checks maximality, the price bound, matching
 conditions, width-two completeness, the marked tree rule and the
 mean live count at each round. The checker enumerates releases and

@@ -187,8 +187,8 @@ the final rejection implication from two paths to the root and
 the scaled record arithmetic. The forest facts, assembly, binary
 shortcut and probabilistic estimates remain written proofs.
 
-The [prototype](../../predecessor_forest.py) uses a comparison oracle and
-the existing graphic solver with direct path scans. The [checker](../../check_predecessor_forest.py)
+The [prototype](../../scripts/predecessor_forest.py) uses a comparison oracle and
+the existing graphic solver with direct path scans. The [checker](../../scripts/check_predecessor_forest.py)
 compares the containment and size claims with unrestricted greedy.
 It includes all four-label binary presentations in dimension two
 with spanning row sets of size at least two and all subsets of

@@ -88,5 +88,5 @@ Total subtree size at each depth is at most n, giving O(nh).
 [Lean](../../LinearMatroid/PriceSpan.lean) checks forced prices, digit
 concatenation, dominance by the leading digits, the grid path bound
 and a span calculation. The construction and summation are written
-arguments. [Checks](../../check_price_span.py) run quota greedy through
+arguments. [Checks](../../scripts/check_price_span.py) run quota greedy through
 h=5 and examine all tight spans through h=3.

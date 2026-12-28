@@ -367,7 +367,7 @@ degree certificate and [CoreRepair.lean](../../LinearMatroid/CoreRepair.lean)
 for the path and core estimates. The full algorithm and probabilistic
 composition are written mathematics.
 
-[check_key_seal.py](../../check_key_seal.py) exercises the new grouped
+[scripts/check_key_seal.py](../../scripts/check_key_seal.py) exercises the new grouped
 construction on binary matroids, including mixed triggers, alternative
 forest decodings and candidate orders different from the actual
 order. It tests the structural inequalities, not comparison rates.

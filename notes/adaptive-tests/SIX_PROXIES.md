@@ -140,5 +140,5 @@ optimal hidden assignment.
 profiles and the conditional error-versus-comparisons inequality under
 the stated rank exclusion and transcript stability. The exclusion
 and averaging arguments are written proofs. Run
-`python3 -B check_six_proxies.py` to check the resource graphs and
+`python3 -B scripts/check_six_proxies.py` to check the resource graphs and
 both upper bounds on all 40,320 orders.

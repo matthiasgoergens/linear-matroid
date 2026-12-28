@@ -195,8 +195,8 @@ threshold certificate from the stated span and independence conditions.
 The matroid reduction, exact expectation, passage to adaptive histories
 and derivation from the paired rank condition above are written proofs.
 
-[check_hybrid_stair.py](../../check_hybrid_stair.py) exhausts residual masks
-and samples through six pairs. [check_pair_filter.py](../../check_pair_filter.py)
+[scripts/check_hybrid_stair.py](../../scripts/check_hybrid_stair.py) exhausts residual masks
+and samples through six pairs. [scripts/check_pair_filter.py](../../scripts/check_pair_filter.py)
 checks all binary unit triangular matrices of size four and all orders
 respecting the representative order.
 

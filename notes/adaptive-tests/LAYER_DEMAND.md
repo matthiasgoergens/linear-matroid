@@ -199,7 +199,7 @@ terms sum to O(n) and (3) sums geometrically to the theorem.
 charging, the cleared second moment recurrence and induction, and
 the layer accounting inequality. The rank reduction, sampling
 algorithm and complexity proof are written arguments. The
-[finite test](../../check_layer_demand.py) computes the ranks directly
+[finite test](../../scripts/check_layer_demand.py) computes the ranks directly
 on binary subspace polymatroids, searches for lists by merging,
 and checks the two pointwise error bounds and the expectations
 for every sample at q = 1, 2, 4, 8. It does not simulate the

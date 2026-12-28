@@ -164,7 +164,7 @@ labels in the lower bound. The vector interpretation, exchange
 optimality criterion, direct sums and counting converse above are
 written arguments.
 
-[check_batch_graph.py](../../check_batch_graph.py) also enumerates all 525
+[scripts/check_batch_graph.py](../../scripts/check_batch_graph.py) also enumerates all 525
 compatible Fano orders, using binary greedy directly. It compares all
 126 reachable ordered basis pairs with the graph test, and checks
 3,045 ordered pairs on 200 small random binary instances.

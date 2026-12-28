@@ -205,6 +205,6 @@ tape by averaging for a deterministic tree.
 
 [Lean](../../LinearMatroid/InterleavedPackets.lean) checks the index and
 distance bounds and entropy cancellation arithmetic.
-[Finite tests](../../check_interleaved_packets.py) exercise the directional
+[Finite tests](../../scripts/check_interleaved_packets.py) exercise the directional
 extrema, restricted words and slot volume on binary and Vámos
 examples. The probability and comparison-tree proof remains written.

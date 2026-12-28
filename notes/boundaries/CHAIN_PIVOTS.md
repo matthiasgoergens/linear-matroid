@@ -148,7 +148,7 @@ enumeration and repartitioning each round could be extremely expensive.
 
 ## Implementation and evidence
 
-[chain_pivots.py](../../chain_pivots.py) takes the full predecessor relation
+[scripts/chain_pivots.py](../../scripts/chain_pivots.py) takes the full predecessor relation
 on integer labels, a colour dictionary, an unweighted rank function
 and a strict comparison oracle. It uses bipartite matching for the
 monochromatic antichains and chains, groups of five for selection and
@@ -166,10 +166,10 @@ hypotheses, poset decomposition, merge implementation and connection
 of the pivot queries to matroid minors are paper arguments. The
 [incomparable pair lemma](../../LinearMatroid/Frontier.lean) is in Lean.
 
-Run `python3 -B check_three_ranks.py` for all 40,320 orders on the
+Run `python3 -B scripts/check_three_ranks.py` for all 40,320 orders on the
 Vámos matroid. The checker verifies the minimum-rank identity on
 all subsets and constructs P and the colours from the three answers
-alone. Run `python3 -B check_chain_pivots.py` for binary, Vámos and
+alone. Run `python3 -B scripts/check_chain_pivots.py` for binary, Vámos and
 multiscale uniform inputs and direct tests of the merge bound. It
 also checks a simpler randomised variant. With dyadic layers, choose
 j maximising 2^(j/2) mⱼ and try a uniform chain from that layer.

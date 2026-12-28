@@ -121,6 +121,6 @@ since S_h ≤ 1 + 18k. Finally k log n ≤ k log k + O(n) for k positive.
 stability on inserting an unmatched row, the biased sampling bound
 per row and the two-split arithmetic. The recursion coupling, cost
 summation and application to matroids are written arguments.
-Run `python3 -B check_matching_pilot.py` for finite sampling checks
+Run `python3 -B scripts/check_matching_pilot.py` for finite sampling checks
 and a comparison against the global edge order. The harness scans
 the active graph directly in place of the set-extrema algorithm.

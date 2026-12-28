@@ -222,6 +222,6 @@ contributions of both signs.
 support on subsamples and the signed second moment, complementing
 the [correction bound](../../LinearMatroid/BlockPilot.lean). Support
 existence, application to networks and resources and comparison
-accounting are written proofs. [Tests](../../check_atom_pilot.py) exhaust
+accounting are written proofs. [Tests](../../scripts/check_atom_pilot.py) exhaust
 both sets of coins on small seeded instances, checking the pointwise
 imbalance bound against cut oracles and independent witness searches.

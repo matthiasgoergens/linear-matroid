@@ -182,7 +182,7 @@ by projecting the independent reference to the two suborders.
 This rules out the bounded-coverage product explanation even if
 only single-label coverage is required.
 
-[Checks](../../check_rare_tree.py) enumerate individual satellite laws and
+[Checks](../../scripts/check_rare_tree.py) enumerate individual satellite laws and
 small correlated groups, and sample anchor placements. They do not
 implement the entire client. [Lean](../../LinearMatroid/ReadKeys.lean)
 checks the gain and induced-edge arithmetic. The asymptotic and

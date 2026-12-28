@@ -46,7 +46,7 @@ difference, since each implied comparison and its composition with
 a B exchange already give paths in J.
 
 [Lean](../../LinearMatroid/BatchUpdates.lean) proves the shortcut, acyclicity
-test and update for arbitrary relations. The [checker](../../check_batch_updates.py)
+test and update for arbitrary relations. The [checker](../../scripts/check_batch_updates.py)
 recomputes J after adaptive splits on small binary and uniform examples.
 
 ## Choosing a query

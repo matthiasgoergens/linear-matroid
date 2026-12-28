@@ -203,7 +203,7 @@ correlation inequality and (1) in covariance form over rational
 release coins assuming monotonicity of both counts. Individual
 monotonicity is in [CrossRelease.lean](../../LinearMatroid/CrossRelease.lean).
 Differentiation, integration and the algorithmic consequences are
-written proofs. Run `python3 -B check_release_tail.py` to check
+written proofs. Run `python3 -B scripts/check_release_tail.py` to check
 the score at every integer tolerance and the tail and packet bounds
 on small binary instances. The checker integrates Eᵤ Y/u exactly,
 dropping the factor 1/(1−u) to use rational arithmetic.

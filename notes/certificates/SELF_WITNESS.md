@@ -187,5 +187,5 @@ not every run, other choices of transcript, or hardness of the family.
 injection given a suitable order, and the unique-hit error count
 from rank axioms and the stated order-preservation hypotheses.
 The graph criteria, cost bounds and family are written arguments.
-[Finite checks](../../check_self_witness.py) enumerate legal squares and
+[Finite checks](../../scripts/check_self_witness.py) enumerate legal squares and
 test the prefix and Hall conclusions on small binary inputs.

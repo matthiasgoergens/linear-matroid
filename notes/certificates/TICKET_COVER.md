@@ -198,6 +198,6 @@ uniform tickets or for finding only a cover.
 repeats, the prefix substitution and first-ticket tests, prefix
 length and counting arithmetic, and the suspension score arithmetic.
 The permutation double counts, entropy argument and reductions are
-written proofs. [The test](../../check_ticket_cover.py) exhausts all ticket
+written proofs. [The test](../../scripts/check_ticket_cover.py) exhausts all ticket
 words and graphs for three small cost vectors, checking edge balance,
 the prefix inequality, weighted approximation and bucket work.

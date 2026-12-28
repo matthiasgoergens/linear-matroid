@@ -120,5 +120,5 @@ charge a whole adaptive hierarchy only once.
 [Lean](../../LinearMatroid/ColourPool.lean) proves capture and simultaneous
 coverage from the rank interface, plus the sum-of-squares step
 given the boundary charges. The pairing and complexity arguments
-are written proofs. The [test](../../check_colour_pool.py) checks all
+are written proofs. The [test](../../scripts/check_colour_pool.py) checks all
 internal choices on small binary and Vámos instances by direct scans.

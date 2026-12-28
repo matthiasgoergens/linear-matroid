@@ -144,7 +144,7 @@ addresses, flip permutations and comparison locality. Use a tape
 of 2r orientations, reused across the r alternative shifts, and
 dummy addresses for irrelevant probes. The binary representation,
 its locality proof and the advice extension are mathematical arguments
-above. [The binary rank test](../../check_shift_pairs.py) checks both bases
+above. [The binary rank test](../../scripts/check_shift_pairs.py) checks both bases
 and every translation for k = 1,2,3.
 
 This rules out one way of obtaining an approximate answer. The

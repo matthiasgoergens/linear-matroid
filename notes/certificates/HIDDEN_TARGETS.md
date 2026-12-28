@@ -171,7 +171,7 @@ bound 2^(−bk) for one plan, conditional on the one-step bound
 and the fresh bundle sizes. The incidence construction, weighted
 scan and recursive application are written proofs.
 
-[Exhaustive checks](../../check_hidden_targets.py) test repeated draws,
+[Exhaustive checks](../../scripts/check_hidden_targets.py) test repeated draws,
 threshold counts and fresh bundle coverage for every four-label
 cheaper-neighbour system with optional absent targets. The
-[weighted scan checks](../../check_menu_scan.py) cover the probe rule.
+[weighted scan checks](../../scripts/check_menu_scan.py) cover the probe rule.

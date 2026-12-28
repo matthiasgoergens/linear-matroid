@@ -44,7 +44,7 @@ use signed rewards, hierarchical rounding uses fractional parts, and
 resource allocation uses explicit marginal gains. These reductions are
 mathematical corollaries. The Lean theorems cover the common solver.
 
-Run `python3 -B check_applications.py` from the repository root to
+Run `python3 -B scripts/check_applications.py` from the repository root to
 compare the five reductions against brute-force optima on small inputs.
 These tests exercise the Python prototype.
 

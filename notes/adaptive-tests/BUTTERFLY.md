@@ -148,7 +148,7 @@ the experiment are deliberately insufficient to identify the routes.
 
 [Lean](../../LinearMatroid/Butterfly.lean) checks the unique intermediate
 word, path incidence bound, the two endpoint decisions and the
-arithmetic of the union bound. [Finite checks](../../check_butterfly.py)
+arithmetic of the union bound. [Finite checks](../../scripts/check_butterfly.py)
 enumerate small switch configurations, verify route probabilities,
 and compare both basis constructions against independent greedy
 oracles. The full distributional proof is written mathematics.

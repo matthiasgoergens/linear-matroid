@@ -162,6 +162,6 @@ quotient and the scalar parent axioms above, proves the child greedy
 step and proves monotonicity of the expanded rank difference.
 The derivation of the scalar axioms from permutation symmetry, the
 tree algorithm, its accounting and the examples are written proofs.
-[check_ports.py](../../check_ports.py) checks graphic children with quota
+[scripts/check_ports.py](../../scripts/check_ports.py) checks graphic children with quota
 parents, including every assignment of live elements to slots for
 each tested order. No classification or priority claim is intended.

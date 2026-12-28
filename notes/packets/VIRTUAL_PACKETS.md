@@ -148,7 +148,7 @@ if we ask only for the early target vector.
 order to packet prefixes, proves stability of the designated bit
 on a flat packet increment, the helper decoding implication and
 the drop-chain calculation. The algorithm, probabilistic bounds and
-examples are written proofs. [Tests](../../check_virtual_packets.py)
+examples are written proofs. [Tests](../../scripts/check_virtual_packets.py)
 compare both endpoints with all legal completions on 600 small
 binary examples and check that identical packet count vectors
 always give identical designated bits.

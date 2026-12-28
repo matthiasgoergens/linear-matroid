@@ -221,7 +221,7 @@ A fixed finite grid followed by a vanishing mesh proves (2).
 identity with greedy rank tests, directional error accounting under
 refinement, and the penalty and transfer arithmetic. The induction
 over partitions, probability arguments and extremal application
-are written proofs. [The reference test](../../check_release_gap.py)
+are written proofs. [The reference test](../../scripts/check_release_gap.py)
 checks both directions on 2,000 random multislice binary and Vámos
 cases and the exact formula for every split and three-way assignment
 on a fixed order of the eight Vámos labels.

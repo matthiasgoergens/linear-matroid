@@ -206,7 +206,7 @@ greedy implication with spanning supports, the dual bracket logic,
 count arithmetic and a finite forest bound for solver volume.
 The dual identification, matching application, tree construction
 and algorithmic composition are written proofs.
-Run `python3 -B check_exchange_boundary.py` for exhaustive five-label
+Run `python3 -B scripts/check_exchange_boundary.py` for exhaustive five-label
 binary checks and random Vámos tests of the recursive fixings.
 They use direct greedy and an explicit improving graph.
 

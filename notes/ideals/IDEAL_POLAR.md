@@ -189,7 +189,7 @@ the recursive conflict bound and the sum of misses on the full tree.
 The probabilistic interpretation, minimax, graphic construction
 and comparison consequences are paper proofs.
 
-Run `python3 -B check_ideal_polar.py` for exhaustive ideal-pair tests
+Run `python3 -B scripts/check_ideal_polar.py` for exhaustive ideal-pair tests
 through height four, including connectedness by actual exchange
 squares and the best mean loss against the path law. The largest
 case has 59 labels and 13,248 ideals before optional area padding.

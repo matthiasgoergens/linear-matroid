@@ -190,7 +190,7 @@ original ranges force small projected matchings.
 the fundamental-support cover implication, the certificate loss
 given the rank difference, and the charge schedule. The full
 algorithm and complexity proof are written arguments. The
-[reference test](../../check_row_delay.py) compares reduced and exact
+[reference test](../../scripts/check_row_delay.py) compares reduced and exact
 queries in both directions, with independent delay times, on
 binary and Vámos instances. It enumerates the relevant active
 edges directly in place of the comparison-efficient cover solver.
@@ -252,7 +252,7 @@ Hence the new algorithm takes expected linear comparisons on
 this family. The point is to separate the two algorithmic tests.
 The copies could also be discarded directly on this example.
 
-[Graph checks](../../check_delay_star.py) inspect both projections over
+[Graph checks](../../scripts/check_delay_star.py) inspect both projections over
 every release and anchor of a one-cell summand and sampled releases
 and anchors of nine-cell summands.
 

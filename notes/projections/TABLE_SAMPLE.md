@@ -175,8 +175,8 @@ rounds. Summing the conditional bounds proves the theorem.
 [Lean](../../LinearMatroid/TableSample.lean) checks the tournament choice,
 the bucket criterion, sample exclusion and the pair decomposition.
 The sampling estimates and comparison accounting above are written
-proofs. [The implementation](../../table_sample.py) takes batched extrema
-oracles. [The audit](../../check_table_sample.py) uses direct scans and
+proofs. [The implementation](../../scripts/table_sample.py) takes batched extrema
+oracles. [The audit](../../scripts/check_table_sample.py) uses direct scans and
 varies the rates and cutoffs to exercise recursion on small tables.
 
 This result concerns the projection union. The later tree algorithm reuses

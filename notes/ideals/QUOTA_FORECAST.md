@@ -171,7 +171,7 @@ otherwise the trivial e ≤ m suffices.
 [Lean](../../LinearMatroid/QuotaForecast.lean) proves the run bound on lists,
 the score inequalities and the adaptive budget calculation. The
 probability analysis and matroid application are written proofs.
-[The executable check](../../check_quota_forecast.py) enumerates sample
+[The executable check](../../scripts/check_quota_forecast.py) enumerates sample
 masks and orders on three small binary examples and exercises a
 600-label crossing family. It checks comparison counts for queries,
 excluding the initial sample sort.

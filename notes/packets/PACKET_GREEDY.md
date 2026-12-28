@@ -189,7 +189,7 @@ no special exchange structure of the matroid.
 
 [Lean](../../LinearMatroid/PacketGreedy.lean) verifies tight closure,
 clipping, isolation, slack splitting and the tree potential
-inequality for natural-valued slack. [Tests](../../check_packet_greedy.py) check the surviving witnesses and
+inequality for natural-valued slack. [Tests](../../scripts/check_packet_greedy.py) check the surviving witnesses and
 all child basis families across 5,896 sibling orders on binary and
 Vámos examples. The full algorithm, real-valued
 extension and coding arguments are written proofs.

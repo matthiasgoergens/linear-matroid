@@ -175,5 +175,5 @@ claims, disjoint failed trials and promotion after deletion, assuming
 the gate choice and block tests meet their specifications.
 [The underlying charge](../../LinearMatroid/ConeDeletion.lean) is also
 formalised. The probability calculation, comparison count and extensions
-above are mathematical proofs. [The binary tests](../../check_gate_tail.py)
+above are mathematical proofs. [The binary tests](../../scripts/check_gate_tail.py)
 use direct extrema and exercise overlapping blocks and shared deletions.

@@ -150,7 +150,7 @@ natural-valued slack, and signed forest recovery. Related proofs
 cover [clipping](../../LinearMatroid/PacketGreedy.lean),
 [aggregate decoding](../../LinearMatroid/ScanTotals.lean) and
 [split and search inequalities](../../LinearMatroid/SplitCode.lean).
-[Tests](../../check_joint_forest.py) compare the union-graph client to
+[Tests](../../scripts/check_joint_forest.py) compare the union-graph client to
 separate greedy computations and exhaust tiny decodes.
 
 The client needs the family in advance. A hidden choice of matroid

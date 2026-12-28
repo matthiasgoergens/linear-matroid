@@ -131,8 +131,8 @@ l = i, u = i−1, so it is forced from slot i on and never active.
 The construction of the reference order, the lift to the full
 instance and the comparison account are written arguments.
 
-[The finite check](../../check_slot_transfer.py) runs from
-`python3 check_swing.py`. It enumerates all choices of C on every
+[The finite check](../../scripts/check_slot_transfer.py) runs from
+`python3 scripts/check_swing.py`. It enumerates all choices of C on every
 compatible order of the fixtures, computes thresholds from the public
 data, tests them against the prices and checks both inequalities at
 every nonempty prefix. Its exhaustive enumeration does not implement

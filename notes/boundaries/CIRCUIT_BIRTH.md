@@ -183,9 +183,9 @@ and existence of minimal witnesses, the disappearing-circuit cover
 (`split`), the positive-birth equivalence (`birth`), pivot removal
 (`drop`), persistent loss tests (`batchLoss`) and the edge witness
 (`partners`). Enumeration, the component argument and the comparison
-bound are written proofs. The [prototype](../../circuit_birth.py) defaults
+bound are written proofs. The [prototype](../../scripts/circuit_birth.py) defaults
 to batch maxima for all priority queries. The checker uses scans for
 these oracles and compares all three-way choices against greedy.
 
-    python3 -B check_circuit_birth.py
-    python3 -B check_induced_graph.py
+    python3 -B scripts/check_circuit_birth.py
+    python3 -B scripts/check_induced_graph.py

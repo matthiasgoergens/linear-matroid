@@ -174,10 +174,10 @@ each round. For R > 0 take
 scans per round. Observations lie in [−2d,2d]. Hoeffding and a union
 bound conditional on each current partition give the simultaneous
 guarantee. The fourth powers of the halving scales sum to O(d⁴).
-The simple [implementation](../../packet_rivals.py) explicitly updates all
+The simple [implementation](../../scripts/packet_rivals.py) explicitly updates all
 pairs, so its time is larger than its rank query count.
 
-[Tests](../../check_packet_rivals.py) compare exact contraction sums with
+[Tests](../../scripts/check_packet_rivals.py) compare exact contraction sums with
 all permutations, check energy identities, bounds and single-rank truncations, and recover
 small direct sums. [Lean](../../LinearMatroid/PacketRivals.lean) checks the
 local covariance and merge identities, moment inequality, neighbour

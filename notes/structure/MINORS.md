@@ -196,7 +196,7 @@ under a quotient hypothesis. The construction of these trees from actual
 minor operations, the structural applications and comparison costs are
 written arguments. No structural hypothesis is a Lean axiom.
 
-Run `python3 check_separation.py` (Python 3.10+) for an independent
+Run `python3 scripts/check_separation.py` (Python 3.10+) for an independent
 exhaustive check of the two child certificates, the loss on both sides,
 and the small-side alternative on all 32,768 labelled binary 3 by 5
 matrices and all 15 nontrivial unordered splits of each.

@@ -108,5 +108,5 @@ arbitrarily small row rate. The two operating regimes are distinct.
 row, score and child-size arithmetic after clearing denominators.
 [FreeRows.lean](../../LinearMatroid/FreeRows.lean) verifies the mass injection.
 The greedy interpretation and probabilistic recursion are written
-arguments. [check_free_rows.py](../../check_free_rows.py) now checks unequal
+arguments. [scripts/check_free_rows.py](../../scripts/check_free_rows.py) now checks unequal
 rates including t = 1 on binary instances.

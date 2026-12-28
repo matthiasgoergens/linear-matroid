@@ -196,7 +196,7 @@ mass charge. [LocalSort.lean](../../LinearMatroid/LocalSort.lean) checks
 the weighted median inequalities with masses cleared to repetitions.
 The choice of levels, comparison costs and assembly are written proofs.
 
-[The executable check](../../check_band_sweep.py) simulates only the
+[The executable check](../../scripts/check_band_sweep.py) simulates only the
 comparisons specified above. It uses arbitrary levels, tests both
 directions, and checks every nomination and removal against the
 transitive closure of what was learned.

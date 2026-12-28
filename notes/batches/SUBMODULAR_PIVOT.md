@@ -160,6 +160,6 @@ forecast. The theorem does not remove that repeated cost.
 the chain support inequality, the edge charge, the square identity
 and the aggregate one-step arithmetic. The optimisation, probability
 and matroid arguments above remain mathematical proofs.
-[Exact tests](../../check_submodular_pivot.py) enumerate all two-by-two
+[Exact tests](../../scripts/check_submodular_pivot.py) enumerate all two-by-two
 graphs, 81 memory states and all feasible comparators for a cost
 with rank-one key charge and a directed cut penalty.

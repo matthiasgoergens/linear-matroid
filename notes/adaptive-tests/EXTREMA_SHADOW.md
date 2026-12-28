@@ -169,7 +169,7 @@ exposure for ordered prefixes, transfer to a new order with fewer
 blockers, the two-dice coupling and the final density arithmetic.
 The fair-bit loss uses [the earlier flip lemma](../../LinearMatroid/ShiftPairs.lean).
 The distributional and entropy arguments are written proofs.
-[Small exact tests](../../check_extrema_shadow.py) enumerate block orders,
+[Small exact tests](../../scripts/check_extrema_shadow.py) enumerate block orders,
 subsets and prefix decodings for random report families. They use
 one direction, where retention 1/4 and predecessor probability 1/2
 also work.

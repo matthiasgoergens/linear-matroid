@@ -204,7 +204,7 @@ to A or B as needed. This completes the packing proof.
 identity, the square correction given the restricted coordinates,
 idempotence, proper image, path substitution and median tail bound.
 The matrix-to-minor argument, Ramsey extraction and induction are
-written proofs. [The checker](../../check_binary_spacer.py) performs literal
+written proofs. [The checker](../../scripts/check_binary_spacer.py) performs literal
 pivots on seven-block matrices and compares all surviving rectangles
 with the formula, including the rank drop. It also exhibits a case
 where one spacer per gap does not preserve homogeneity.

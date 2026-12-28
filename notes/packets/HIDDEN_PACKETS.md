@@ -241,6 +241,6 @@ tape by averaging as usual.
 crossing, shifted-cell collision and separation inequalities,
 second-moment arithmetic and terminal degree sum. The coding,
 expectation and full solver are written proofs.
-[Tests](../../check_hidden_packets.py) check directional contacts,
+[Tests](../../scripts/check_hidden_packets.py) check directional contacts,
 terminal graph degrees and every rank of projected fragments in
 2,000 sampled binary and Vámos examples.

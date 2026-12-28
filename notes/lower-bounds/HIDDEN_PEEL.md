@@ -192,7 +192,7 @@ basis X itself has few improving neighbours per row in this example.
 
 [Lean](../../LinearMatroid/HiddenPeel.lean) checks the redirected proof at
 the first live label, exhaustion of the short list, the priced budget
-and the score correction. [The exhaustive test](../../check_hidden_peel.py)
+and the score correction. [The exhaustive test](../../scripts/check_hidden_peel.py)
 uses exact short-proof sets on small binary examples with scaled
 penalties. The conditioning argument, graph construction and overall
 cost are mathematical proofs.

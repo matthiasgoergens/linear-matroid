@@ -1,6 +1,6 @@
 """Check a greedy composition through interchangeable parent slots.
 
-Run python3 check_ports.py. Rank tables index subsets by bit masks.
+Run python3 scripts/check_ports.py. Rank tables index subsets by bit masks.
 An order is a tuple of singleton masks, highest priority first.
 """
 from itertools import combinations, permutations

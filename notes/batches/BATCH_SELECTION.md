@@ -146,5 +146,5 @@ bound how much a fixed batch or boundedly many batches can accomplish.
 recurrence bound and orientation uniqueness from the histogram of
 cheaper endpoints (equivalently reverse all edges above). The graph
 coding, concentration and composition are written arguments.
-[Reference tests](../../check_batch_selection.py) use known ranks to simulate
+[Reference tests](../../scripts/check_batch_selection.py) use known ranks to simulate
 graph and extrema answers. They do not implement the graph learner.

@@ -131,8 +131,8 @@ and lifting of each greedy winner. The construction of the towers,
 height identity, dual argument and composition of costs are written
 proofs here. The quota solver has its own Lean proof.
 
-[pair_tower.py](../../pair_tower.py) uses exponential unweighted preprocessing
-and the Python quota solver. Run `python3 -B check_pair_tower.py`.
+[scripts/pair_tower.py](../../scripts/pair_tower.py) uses exponential unweighted preprocessing
+and the Python quota solver. Run `python3 -B scripts/check_pair_tower.py`.
 The check enumerates all 2,053 labelled rank-three matroids on six
 elements. For the 893 passing the exclusion it checks the height
 identity and both projected ranks on every subset. It checks the

@@ -204,7 +204,7 @@ matters because the calibration prices need not be uniformly bounded.
 compression arithmetic, threshold premium, cancellation, cubic
 charge and aggregate bill. The optimisation, ramp argument and
 hard-prior construction are written proofs.
-[Exact integration](../../check_calibrated.py) partitions half-integer
+[Exact integration](../../scripts/check_calibrated.py) partitions half-integer
 shift examples by the half containing each uniform and the permutation
 of the residual uniforms. It checks both inequalities, symmetric
 partner probabilities, cost identities and marginal calibration

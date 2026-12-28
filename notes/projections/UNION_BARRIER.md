@@ -142,6 +142,6 @@ not make computing these unions linear in general.
 directions of the probe rule from the overflow expressions, feasibility
 of the packed counts, preservation of comparisons under minima, and the
 mixed-order collision. The rank interpretation, decision-tree counting
-and direct sums are written arguments. [check_union_barrier.py](../../check_union_barrier.py)
+and direct sums are written arguments. [scripts/check_union_barrier.py](../../scripts/check_union_barrier.py)
 runs greedy using only quota independence on 16,184 projected instances
 through m = 3, then checks 14,400 pairs of permutations at m = 5.

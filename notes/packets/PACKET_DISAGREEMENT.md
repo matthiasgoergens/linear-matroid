@@ -160,6 +160,6 @@ proves simultaneous legality, the exact pattern of greedy bits on
 A and fixed times outside A, preservation of separated arcs, and
 the numerical cut and budget lemmas. The construction of rectangles,
 colouring argument and cost composition are written proofs.
-[The checker](../../check_packet_disagreement.py) enumerates extensions
+[The checker](../../scripts/check_packet_disagreement.py) enumerates extensions
 on small binary instances, tests all independent subsets of D and
 all choices of K, and includes the tight example.

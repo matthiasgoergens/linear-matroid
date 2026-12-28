@@ -194,7 +194,7 @@ inequality. It also checks the rescaled weight change and skip
 bound. Enumeration, price construction, tags, and the comparison
 and repair bounds are mathematical arguments.
 
-[The executable check](../../check_chain_claims.py) tries every interleaving
+[The executable check](../../scripts/check_chain_claims.py) tries every interleaving
 of three two-label chains on 60 generated systems. It checks histogram
 uniqueness, every elimination, correctness on nonblank passes and the
 joint weight bound. It uses b=2 to exercise skips even on tiny instances.

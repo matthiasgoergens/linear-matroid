@@ -126,5 +126,5 @@ and endpoint reduction from (2), a uniform upper bound on d and a
 lower bound on the last h diagonals. Using the uniform bound W/k
 and the weakest of those diagonals gives 2W/√k by the same choice
 of h. The sharper constants, probabilistic inequalities and LP
-application above are written proofs. [Exact tests](../../check_donor.py)
+application above are written proofs. [Exact tests](../../scripts/check_donor.py)
 enumerate assignments and donor draws on small instances.

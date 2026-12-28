@@ -116,7 +116,7 @@ prepare a transcript is still open.
 [Redirect.lean](../../LinearMatroid/Redirect.lean) checks the prefix
 construction, sufficiency and single-comparison redirection.
 The cost, cycle criterion and examples are mathematical proofs.
-[check_redirect.py](../../check_redirect.py) exhausts every completion and
+[scripts/check_redirect.py](../../scripts/check_redirect.py) exhausts every completion and
 every single comparison of small random binary instances and checks
 the exact worst-case count by target deletion.
 

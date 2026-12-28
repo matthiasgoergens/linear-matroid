@@ -197,6 +197,6 @@ report inequality, chain bound and sample account inequality.
 [StarEntropy.lean](../../LinearMatroid/StarEntropy.lean) proves the mask
 averaging identity and conditional cost arithmetic. The recursive
 algorithm, application reductions and lower bound are written proofs.
-Run `python3 -B active_span.py` and `python3 -B binary_flag_masks.py`
+Run `python3 -B scripts/active_span.py` and `python3 -B scripts/binary_flag_masks.py`
 for tests against direct span computation and all prefix cut ranks.
 The prototypes scan sets, so these test correctness only.

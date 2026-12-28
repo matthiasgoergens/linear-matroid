@@ -193,6 +193,6 @@ rank budget, exact price in a fixed order, sufficiency of a common
 span witness, and optimality from an extension with no extra
 unmarked predecessors outside the known flats. The construction
 of the nested-flat extension, hierarchy and
-cost bounds are written proofs. [Small checks](../../check_span_delay.py)
+cost bounds are written proofs. [Small checks](../../scripts/check_span_delay.py)
 compare the minimum with a dynamic program over ideals and check
 the gap on four parallel pairs.

@@ -183,6 +183,6 @@ filtering argument above requires the stronger zero-error condition.
 time construction, preservation of both greedy bits, single-transfer
 endpoint implication, and arithmetic for prediction and W+4K.
 The colouring, matching and sampling composition are written arguments.
-Run `python3 -B check_packet_splice.py` for exhaustive extensions of
+Run `python3 -B scripts/check_packet_splice.py` for exhaustive extensions of
 small random binary instances. The checker uses sorting to expose the
 chunks and compares against true winners. It is not a cost benchmark.

@@ -288,5 +288,5 @@ which can be vacuous on very small trees.
 inequalities, retention arithmetic and score summation, supplementing
 the [shared-map lemmas](../../LinearMatroid/SharedReps.lean). The sampling,
 minimax and algorithmic bounds are written proofs. The
-[stress test](../../check_shared_reps.py) uses smaller sample sizes and
+[stress test](../../scripts/check_shared_reps.py) uses smaller sample sizes and
 slower scale growth to exercise missed thresholds and proxy reversals.

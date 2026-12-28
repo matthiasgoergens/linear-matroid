@@ -143,7 +143,7 @@ via [FlatPacking](../../LinearMatroid/FlatPacking.lean), the two-label rank
 increase and quota accounting. The iterative extraction, pigeonholing
 and global comparison bound are written proofs.
 
-[Witness checker](../../check_pair_stair.py) takes a rank oracle on a sequence
+[Witness checker](../../scripts/check_pair_stair.py) takes a rank oracle on a sequence
 of pairs. It returns explicit contracted and retained labels, deleting
 the rest, and checks all subset ranks of returned witnesses. Below the
 threshold its greedy search may return no witness even if one exists.
