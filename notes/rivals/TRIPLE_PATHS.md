@@ -171,3 +171,6 @@ the cut formula with direct subgraph optimisation, verifies the
 matching decomposition and checks the three-hit payment inequality
 on every 3×3 and 4×4 bipartite graph. There are 198,144 graph and
 capacity cases and 1,052,672 payment checks.
+
+[Switching to the dual after the cut](GEOMETRIC_PATHS.md) discounts
+every finite degree for fundamental exchanges.

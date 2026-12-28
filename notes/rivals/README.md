@@ -10,6 +10,7 @@
 * [`CYCLE_SWEEP`](CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`FACE_BUDGET`](FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FORWARD_DEGREE`](FORWARD_DEGREE.md) — What remains after removing verified exchanges
+* [`GEOMETRIC_PATHS`](GEOMETRIC_PATHS.md) — A discount at every finite exchange degree
 * [`GROUP_LEAKAGE`](GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
 * [`HARD_SPLITS`](HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs
 * [`HOLD_BIN`](HOLD_BIN.md) — Two choices after filtering by span

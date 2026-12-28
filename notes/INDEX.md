@@ -227,6 +227,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GAP_SWEEP`](layouts/GAP_SWEEP.md) — All cross-only solves for the price of sorting by average displacement
 * [`GATE_TAIL`](lower-bounds/GATE_TAIL.md) — One unrestricted set per win
 * [`GAUSSIAN_CUT`](cuts/GAUSSIAN_CUT.md) — Gaussian prices for overlapping tight-set guesses
+* [`GEOMETRIC_PATHS`](rivals/GEOMETRIC_PATHS.md) — A discount at every finite exchange degree
 * [`GRAPH_ANCHORS`](entropy/GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
 * [`GRAPH_ENTROPY`](entropy/GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
