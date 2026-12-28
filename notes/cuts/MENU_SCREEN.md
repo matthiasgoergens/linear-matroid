@@ -98,7 +98,11 @@ many before looking at the outsider coins. Each retained mark
 survives deleting other outsiders. Thus z dominates a binomial
 with k trials and success probability p². This does not imply
 E z ≤ p k. One cheap direction with many interchangeable labels
-can survive almost every sample.
+can survive almost every sample. For example take r binary unit rows
+and r cheaper copies of their sum as outsiders. The full test loses
+one row. A half sample loses one exactly when it includes at least
+one row and at least one outsider, with probability (1−2^(−r))².
+Already at r = 2 this exceeds 1/2.
 
 Use the estimate
 
@@ -178,6 +182,14 @@ Pr[z ≤ t] ≤ 2^(−h) for k ≥ M(h+t). The calculations use separate
 insider and outsider masks, which have exactly the per-request law
 of one common sample. Joint batch complexity, selection and the
 asymptotic bounds are written arguments.
+
+[The finite check](../../scripts/check_menu_screen.py) enumerates all
+half-sample masks on 64 five-label binary instances and one Vámos
+instance. For each block it tests two references, checks (3) and
+the cover and edge expectations with integer arithmetic, chooses
+a minimum estimated cost tree by dynamic programming, and runs
+the two certificate passes bottom up. These 2,304 checks use a
+single sampling rate and direct greedy scans in place of batching.
 
 [The pivot barrier](MENU_BARRIER.md) shows why even a menu of varying
 references prepared with global quantiles need not have a cheap tree.
