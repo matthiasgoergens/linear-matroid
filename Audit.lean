@@ -3509,3 +3509,9 @@ open LinearMatroid
 #print axioms LinearMatroid.CrossTests.transpose
 #print axioms LinearMatroid.CrossTests.elimination
 #print axioms LinearMatroid.ExchangeScore.budget
+#print axioms LinearMatroid.RunPackets.Pack.merged
+#print axioms LinearMatroid.RunPackets.Pack.onePacket
+#print axioms LinearMatroid.RunPackets.Pack.coarsen
+#print axioms LinearMatroid.RunPackets.Pack.ordered
+#print axioms LinearMatroid.RunPackets.Pack.spill
+#print axioms LinearMatroid.RunPackets.total

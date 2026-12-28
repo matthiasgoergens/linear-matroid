@@ -872,3 +872,4 @@ import LinearMatroid.NoisyProbe
 import LinearMatroid.OutsideAnswer
 import LinearMatroid.CrossTests
 import LinearMatroid.ExchangeScore
+import LinearMatroid.RunPackets
