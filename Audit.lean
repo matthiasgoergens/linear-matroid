@@ -3656,3 +3656,9 @@ open LinearMatroid
 #print axioms LinearMatroid.RetiredAnchor.tail
 #print axioms LinearMatroid.RetiredAnchor.average
 #print axioms LinearMatroid.RetiredAnchor.telescoping
+#print axioms LinearMatroid.RareInsertion.fits
+#print axioms LinearMatroid.RareInsertion.rows
+#print axioms LinearMatroid.RareInsertion.outside
+#print axioms LinearMatroid.RareInsertion.charge
+#print axioms LinearMatroid.RareInsertion.probe
+#print axioms LinearMatroid.RareInsertion.saving

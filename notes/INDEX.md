@@ -590,6 +590,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RANK_SLACK`](trees/RANK_SLACK.md) — One tree can tolerate extra rank
 * [`RANK_SPLIT`](exchanges/RANK_SPLIT.md) — Splitting a strong component at a rank cost
 * [`RANK_TAIL`](sampling/RANK_TAIL.md) — How much can a contraction still change after a cheap prefix?
+* [`RARE_INSERTION`](lower-bounds/RARE_INSERTION.md) — The cost of choosing one order promise
 * [`RARE_PROBE`](batches/RARE_PROBE.md) — Failed probes pay for themselves
 * [`RARE_SCALE`](prediction/RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits
 * [`RARE_TREE`](channels/RARE_TREE.md) — A full tree of correlated rare moves

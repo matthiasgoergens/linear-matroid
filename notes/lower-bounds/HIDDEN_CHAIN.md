@@ -186,3 +186,7 @@ geometric sum. The random permutation bound, search implementation
 and matroid applications are written proofs. [The checker](../../scripts/check_hidden_chain.py)
 runs the weighted searches and audits the certificates and corrections
 on binary and Vámos instances. It counts only actual algorithm probes.
+
+[Hidden insertions](RARE_INSERTION.md) give a deterministic simultaneous
+bound by forecasting actual ranks and a matching Ω(n/ε) example for
+menus with linear description length.

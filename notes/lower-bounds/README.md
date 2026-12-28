@@ -32,6 +32,7 @@
 * [`PATH_HALVING`](PATH_HALVING.md) — Short certificates after any linear comparison transcript
 * [`PLANTED_SPLIT`](PLANTED_SPLIT.md) — Choosing even one listed reference and split can require sorting cost
 * [`PREFIX_NET`](PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
+* [`RARE_INSERTION`](RARE_INSERTION.md) — The cost of choosing one order promise
 * [`REACH_CLAIMS`](REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons
 * [`REDIRECT`](REDIRECT.md) — Finding every available one-comparison certificate
 * [`SELECTION_BARRIER`](SELECTION_BARRIER.md) — How much can batches of unordered selections learn?

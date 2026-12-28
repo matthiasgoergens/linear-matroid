@@ -160,3 +160,7 @@ the cardinality bound for missed winners, and the budget arithmetic.
 The sampling analysis, algorithm composition and list guarantee
 above are mathematical proofs. The file contains no executable
 promise solver.
+
+[Selecting a promise](../lower-bounds/RARE_INSERTION.md) permits
+exp(O(n)) partial orders with bounded induced matching number,
+including interval orders, and allows errors in the best proposal.
