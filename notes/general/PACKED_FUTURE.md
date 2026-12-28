@@ -1,5 +1,8 @@
 # Pay for the average number of visits in a packing decomposition
 
+[Stopping at a frontier](DISCOUNT_TREES.md) allows a comparison-dependent
+stopping rule and bounds the loss before all children are solved.
+
 **Theorem.** For [packing depth](../cuts/PACKING_DEPTH.md#the-obstruction)
 h, write H = 1+h. On an n-element matroid there is a deterministic
 predictor returning a basis with at most n/96 missed winners in

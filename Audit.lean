@@ -3274,3 +3274,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PackedFuture.diameter
 #print axioms LinearMatroid.PackedFuture.accuracy
 #print axioms LinearMatroid.PackedFuture.depthBill
+#print axioms LinearMatroid.DiscountTrees.kraft
+#print axioms LinearMatroid.DiscountTrees.valid
+#print axioms LinearMatroid.DiscountTrees.envelope
+#print axioms LinearMatroid.DiscountTrees.telescope
+#print axioms LinearMatroid.DiscountTrees.accuracy
+#print axioms LinearMatroid.DiscountTrees.restart
