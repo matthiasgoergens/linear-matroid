@@ -13067,3 +13067,21 @@ at m = 4): the minimum rank equals P(k, m − 1) in every case. That is
 only a sanity check on the statement as I quoted it; for general m
 it still rests on the generalised Hamming weight theorem for
 Reed-Muller codes, and someone should confirm the citation.
+
+## Quadric bound: citation for the extremal fact, and the inverse question
+
+A web search on 28 December 2026 gives the following (I read search
+summaries, not the papers).
+
+* The minimum Hilbert function of a subset of F₂ⁿ of given size is a
+  solved problem, attributed to Keevash and Sudakov and to
+  Ben-Eliezer, Hod and Lovett. "Hilbert Functions and Low-Degree
+  Randomness Extractors" (arXiv:2405.10277) restates it and extends
+  it to grids via down-closed sets, building on Beelen and Datta
+  (arXiv:1706.02114), who extend Heijnen-Pellikaan's generalised
+  Hamming weights of Reed-Muller codes. These are better citations
+  for the fact used in the quadric bound than the ones I gave.
+* I found no stability or inverse theorem for sets whose Hilbert
+  function at degree about m/2 is a constant fraction below the
+  typical value. The inverse question in the Reed-Muller section is,
+  as far as this search shows, open.
