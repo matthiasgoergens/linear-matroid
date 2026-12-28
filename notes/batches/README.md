@@ -36,6 +36,7 @@
 * [`LOCAL_ANCHOR`](LOCAL_ANCHOR.md) — Choosing a different sample in every block
 * [`LOCAL_CORE_BILL`](LOCAL_CORE_BILL.md) — Pay for each prediction at its own scale
 * [`OCCURRENCE_FILTER`](OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
+* [`POSET_CUT`](POSET_CUT.md) — Reusing a public partial order in adaptive searches
 * [`PREFIX_PROBE`](PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
 * [`RARE_PROBE`](RARE_PROBE.md) — Failed probes pay for themselves
 * [`RECTANGLE_SPAN`](RECTANGLE_SPAN.md) — Matching reports that survive later contractions

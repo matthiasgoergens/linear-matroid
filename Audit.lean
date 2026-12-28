@@ -3683,3 +3683,4 @@ open LinearMatroid
 #print axioms LinearMatroid.AdaptiveCut.unresolved
 #print axioms LinearMatroid.AdaptiveCut.pointer
 #print axioms LinearMatroid.AdaptiveCut.budget
+#print axioms LinearMatroid.PosetCut.obstruction

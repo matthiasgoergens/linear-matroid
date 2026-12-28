@@ -520,6 +520,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PORT_SHIFT`](structure/PORT_SHIFT.md) — Matching the layout lower bound for actual membership error
 * [`PORT_SORTING`](structure/PORT_SORTING.md) — Even approximate tree layouts can cost as much as sorting
 * [`PORT_TREE`](structure/PORT_TREE.md) — A tree of large local matroids with small interfaces
+* [`POSET_CUT`](batches/POSET_CUT.md) — Reusing a public partial order in adaptive searches
 * [`POSTERIOR`](prediction/POSTERIOR.md) — How much do we need to learn per comparison?
 * [`POSTERIOR_FLOOD`](general/POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
 * [`POSTERIOR_GAME`](general/POSTERIOR_GAME.md) — Which pairs of orders must a randomised algorithm separate?

@@ -1,5 +1,7 @@
 # A hidden cut through the actual dependencies
 
+[Public partial orders](POSET_CUT.md) let the solver reuse earlier comparisons and colour whole groups together.
+
 For a single matroid let G be its minimum basis under a random strict
 order Π on n labels, and L its complement. Write Π_S for the order
 restricted to S. **There is an exact deterministic algorithm using**
