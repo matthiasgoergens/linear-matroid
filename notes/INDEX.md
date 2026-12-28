@@ -126,6 +126,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CLONE_BATCH`](rivals/CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
 * [`CLOSURE_SPAN`](batches/CLOSURE_SPAN.md) — Learning the consequences of true comparisons
 * [`COARSE_REPLAY`](entropy/COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
+* [`COCIRCUIT_PROBE`](batches/COCIRCUIT_PROBE.md) — Adaptive requests with bounded circuits and hidden competitors
 * [`COLOUR_COUNTS`](projections/COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_POOL`](cuts/COLOUR_POOL.md) — One shortlist per block for adaptive local releases
 * [`COLOUR_TOWER`](projections/COLOUR_TOWER.md) — Faster progress for every fixed release size

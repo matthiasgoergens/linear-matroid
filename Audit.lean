@@ -3703,3 +3703,11 @@ open LinearMatroid
 #print axioms LinearMatroid.BackwardProbe.budget
 #print axioms LinearMatroid.BackwardProbe.stale
 #print axioms LinearMatroid.BackwardProbe.once
+#print axioms LinearMatroid.CocircuitProbe.hit
+#print axioms LinearMatroid.CocircuitProbe.interior
+#print axioms LinearMatroid.CocircuitProbe.transpose
+#print axioms LinearMatroid.CocircuitProbe.rowBound
+#print axioms LinearMatroid.CocircuitProbe.cheapRow
+#print axioms LinearMatroid.CocircuitProbe.unionBound
+#print axioms LinearMatroid.CocircuitProbe.prefixMass
+#print axioms LinearMatroid.CocircuitProbe.budget

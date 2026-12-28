@@ -1,5 +1,7 @@
 # A later obstruction predicts an earlier probe
 
+[The cocircuit test](COCIRCUIT_PROBE.md) proves coverage for adaptive requests with bounded circuit or cocircuit size, including overlapping set extrema.
+
 A single comparison can add predecessors to thousands of keys.
 The [moving-cut bound](MOVING_CUT.md) paid separately for each
 affected key. Here we eliminate that charge when the pairs that
