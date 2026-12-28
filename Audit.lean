@@ -3152,3 +3152,9 @@ open LinearMatroid
 #print axioms LinearMatroid.RivalRecursion.reversed
 #print axioms LinearMatroid.RivalRecursion.child
 #print axioms LinearMatroid.RivalRecursion.contraction
+#print axioms LinearMatroid.PacketRivals.covariance
+#print axioms LinearMatroid.PacketRivals.merge
+#print axioms LinearMatroid.PacketRivals.moment
+#print axioms LinearMatroid.PacketRivals.detectable
+#print axioms LinearMatroid.PacketRivals.decideEdge
+#print axioms LinearMatroid.PacketRivals.budget

@@ -1,5 +1,9 @@
 # Which two labels compete?
 
+[Merging competing packets](PACKET_RIVALS.md) uses sampled
+contractions to discover small groups, with an O(d³) approximation
+to the best maximum connectivity of unions of groups of size at most d.
+
 [The last nonlocal rival](RIVAL_BLOCKS.md) gives expected
 O(n log(2 + log* n)) comparisons at bounded fractional tree load
 and width, allowing unboundedly many groups per target.

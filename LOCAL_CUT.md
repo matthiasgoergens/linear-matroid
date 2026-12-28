@@ -1,5 +1,9 @@
 # How much does it cost to ignore the interleaving?
 
+[Merging competing packets](PACKET_RIVALS.md) uses sampled
+contractions to discover small groups, with an O(d³) approximation
+to the best maximum connectivity of unions of groups of size at most d.
+
 [Depth of direct-sum packings](PACKING_DEPTH.md) refines the
 iterated-logarithm bound by combining low-connectivity cuts with
 an order code that pays according to each block's size.

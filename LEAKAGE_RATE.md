@@ -1,5 +1,9 @@
 # The exponential cost of missing interactions
 
+[Merging competing packets](PACKET_RIVALS.md) uses sampled
+contractions to discover small groups, with an O(d³) approximation
+to the best maximum connectivity of unions of groups of size at most d.
+
 [Uniform random prefixes](UNIFORM_WINDOW.md) can hide an arbitrary
 optimisation instance. Even with exactly calibrated zero shifts,
 the synthetic partner laws on all shallow minors can be exponentially
