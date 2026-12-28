@@ -398,6 +398,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MIXED_TABLE`](projections/MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`MIXED_TESTS`](exchanges/MIXED_TESTS.md) — Change the common basis before testing
 * [`MONOTONE_SLOTS`](entropy/MONOTONE_SLOTS.md) — Many copies of one shuffle, in arbitrary monotone layouts
+* [`MOVING_MENU`](prediction/MOVING_MENU.md) — Let candidates correct themselves during the comparisons
 * [`MST_FLUSH`](graphic/MST_FLUSH.md) — Deterministic MST by pairing full arrays
 * [`MST_PACKETS`](graphic/MST_PACKETS.md) — Quadratic scans suffice for the MST frontier
 * [`MST_ROOT`](graphic/MST_ROOT.md) — Forget the search history when building an MST

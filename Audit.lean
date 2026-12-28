@@ -3580,3 +3580,7 @@ open LinearMatroid
 #print axioms LinearMatroid.HalfRelease.budget
 #print axioms LinearMatroid.ReleaseMenu.losses
 #print axioms LinearMatroid.ReleaseMenu.triangle
+#print axioms LinearMatroid.MovingMenu.remaining
+#print axioms LinearMatroid.MovingMenu.improves
+#print axioms LinearMatroid.MovingMenu.fresh
+#print axioms LinearMatroid.MovingMenu.decay

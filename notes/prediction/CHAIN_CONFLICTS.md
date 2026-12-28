@@ -1,5 +1,8 @@
 # A sorted sample forces disagreements outside it
 
+[Moving centres](MOVING_MENU.md) permit candidate corrections during
+the comparison process, with a budget on improving paths.
+
 [Unordered sample blocks](../boundaries/BLOCK_CONFLICTS.md) replace the sorting
 factor log n by log(2+p) for deterministic menu prediction, where p
 measures triangular exchange patterns between candidates. Local
