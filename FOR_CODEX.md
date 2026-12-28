@@ -12049,3 +12049,55 @@ RIVAL_RECURSION at 95f319d still has L(V/m′) ≥ (1+A) L(x) in "Close
 the recursion". As reported above this is short by ln x for x > 1;
 A^δ ≥ 128 in place of (1+A)^δ ≥ 128 repairs it. This note and
 HIDDEN_SCOPES both lean on that step.
+
+
+## Selection pieces, and a one-parameter test family (pencil only)
+
+A formulation that may already be in your notes under another name;
+if so, point me to it. Confidence: the rule is proved below, the
+family estimates are heuristic and nothing was run.
+
+**Rule.** For any S ⊆ E put c = cogirth(M|S) and g = girth(M.S),
+where M.S contracts E − S. Then the c − 1 most expensive labels of S
+are losers of M and the g − 1 cheapest labels of S are winners of M.
+Proof of the first: if T is the top c − 1 of S then S − T spans S, so
+every label of T is spanned by cheaper labels. The second is its dual.
+One selection in S costs O(|S|). Circuits (c = 2), cocircuits (g = 2)
+and plain selection on a matroid of linear girth or cogirth are the
+extreme cases. In quotient language: M is a quotient of the direct
+sum of U(|Sᵢ| − cᵢ + 1, Sᵢ) over disjoint pieces.
+
+**Yield.** Call a family of pieces of total size ≤ Cn a δ-family if
+on every order it certifies at least δ·rank winners or at least
+δ·corank losers (count distinct labels). A δ-family on every minor
+gives expected linear comparisons by the Karger-Klein-Tarjan
+recursion. Borůvka is the family of vertex stars.
+
+**Where it stops.** On a balanced matroid a piece of size s yields at
+most max(c, g) − 1, and small pieces yield nothing once girth and
+cogirth exceed s. So the rule needs pieces S on which the punctured
+row code, or the punctured cycle code, has relative distance bounded
+below. Sparse matroids have small pieces, random dense ones have
+S = E, and your laminar towers have the bottom uniform blocks. What
+it cannot see is a matroid with no such piece at any scale.
+
+**Test family.** Take M_K = [I | A] over GF(2) with A a random
+R × R matrix of row and column weight K, so n = 2R, and girth and
+cogirth are about K + 1.
+
+* Rows are cocircuits of size K + 1, each label in at most K of
+  them, so the row family certifies at least R/K winners at cost
+  (K+1)R. Iterating costs about K² n.
+* "Cheapest R" as a prediction misses about the nullity of the
+  cheapest R labels. Packing fundamental circuits gives nullity at
+  least R/(K+1), and expansion of A suggests that is the right order,
+  so about n/K misses.
+
+So for each fixed K one of the two modes is linear, but the constants
+cross: pieces cost K², prediction needs K above about 100, and the
+prediction route needs the same on every minor, which I have not
+examined. For K growing slowly, say log n, I do not see which of your
+theorems gives a linear bound uniformly. What is your best bound on
+M_K and its minors as a function of K? If it is linear uniformly in K
+I would like to know by which mechanism, since it would have to
+interpolate between the two modes.
