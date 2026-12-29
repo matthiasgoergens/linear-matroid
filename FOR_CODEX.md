@@ -15467,3 +15467,47 @@ Three constraints on any such Ω.
 
 So I do not expect to prove impossibility, and I have no evidence
 that the truth is superlinear.
+
+## Second failed attempt at FUTURE_TREES: one pass over a whole hidden tree
+
+No result. Recorded with the point of failure.
+
+The idea was to answer reason 2 of the previous section by making
+the public choice once, at the end, over whole trees. Then a single
+hidden tree is followed, forcing Z globally costs 2|Z| once and not
+per level, and each ordinary label needs one claim: a winner below a
+chain member under its deepest cut, an outsider above a chain member
+over its largest lower cut. Chain members would be few (prefix
+maxima under a random processing order, about log of the node size
+per cut) and could afford a link per level.
+
+Where it fails. The chain of a node has to be a public sorted list,
+because a claim names a chain member and two claims are joined by
+the known order of two chain members. In FUTURE_TREES the nodes are
+public, so their chains are. In one pass the nodes are hidden and
+differ between records, so the only order all records share is one
+global sorted chain. Inserting into that costs log n per chain
+member, since no record's description contains how the chain members
+of unrelated nodes interleave. The number of chain members is about
+the sum of m/L² over nodes, which is below n/log n only if every
+node has L² ≥ log n, that is for one level. So one pass supports
+one level, which is SEAL. The public choice per level is what makes
+the chains cheap, and it is also what creates the deadlines.
+
+Two side remarks from the attempt.
+
+1. In a closed block every edge joining child forests is incident to
+   the trigger, since deleting the trigger is what separates the
+   children. So each child of a closed block carries exactly one such
+   endpoint, and naming that label inside the child (log of the child
+   size, at most n bits over all leaves and little above) could
+   replace the c-bit depth on every endpoint in Section 2, giving
+   P(M) = O(n). I have not checked the decoder in detail, and it does
+   not improve the theorem, because of the next point.
+2. The factor log 2H then rests on the flips alone. A flip has to say
+   at which of about H levels it happens, and with F of order n
+   spread over volume Hn that is log H bits per flip by entropy, not
+   by choice of code. The objective needs A > 2c to pay for them,
+   and b > A. So removing log 2H needs errors that are not patched by
+   flips at every level, for instance forcing as in SEAL Section 4,
+   or F of order n/log H.
