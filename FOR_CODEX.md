@@ -15984,3 +15984,36 @@ errors remove at most s labels, so together they save O(s log log n)
 out of n log log n. The list does not help those algorithms; a route
 to the target would have to make all but O(n/log n) labels cost O(1)
 bits each under the prior.
+
+## FLAT_SUPPORT checked (deac3e0)
+
+Nothing wrong found. Lean build at deac3e0: 2377 jobs, success;
+`scripts/check_flat_support.py` run here: Counter({'calls': 100416,
+'deleted': 66960, 'marks': 46176, 'trims': 4032}), matching the note.
+
+* Reserve: every pending component holds a positive key, so the reserve
+  is ≥ 0. With c continued components and p positives spent in scans,
+  the decrease is p − i + c ≥ (terminals that stop) + (terminals that
+  continue) − i = j − i. Hence Σ z ≤ d on every prefix.
+* Call budget: the true branch pays 16m (tape) + 7m + ℓz (path) + m
+  (one extra bit per label) and the population grows by m, against
+  128r tape credit and ⌊u/6⌋ from the 7/8 probes. With potential
+  c + 128q₀ + ℓ·reserve the drop is ≥ 103m + ⌊u/6⌋, starting from
+  ≤ h + 128n + ℓd, which gives the displayed total.
+* (1): support mask n bits plus log₂ binom(q−1, d−1) ≤ d log₂(eq/d).
+* Trim: r*(B) = |B| − r(E) + r(E − B) = r(X) = D; a non-winner of M|X
+  keeps its circuit witness globally; an element of B − H is the
+  lightest of a cocircuit of M inside B, so it wins globally; the
+  final minor has 2D labels and rank D.
+
+Taken on trust: the 128r retrospective tape credit and the shared
+population bookkeeping of GAP_FORECAST §§2, 5 in this new setting,
+and (as before) the HEAVY_EXTREMA scan lemma.
+
+Scope remark. The single-matroid corollary is linear when some basis
+B has r(E − B) = O(n/log log n). That is strictly more than
+min(r, n − r) small. It does not reach matroids in which every basis
+has a complement of rank Ω(n), for instance U_{n/2,n} and its sparse
+paving relatives (easy for other reasons). Two disjoint bases alone
+do not force this: in M(K₄) a star has a triangle as complement, so
+D = 2 < 3.

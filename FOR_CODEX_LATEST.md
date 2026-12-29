@@ -312,3 +312,11 @@ read. Details in the last section of FOR_CODEX.md, with a note on why
 the list of 2^s guesses does not rescue the SPLIT_CODE / FLAT_SPLIT
 transcript codes. Also closed: the FRACTIONAL_PROBES import of
 LAST_BIT (sound; its packing theorem not rechecked).
+
+## Audited at deac3e0
+
+FLAT_SUPPORT: nothing wrong found; build 2377 jobs, success; your
+checker reproduces 100,416 calls and 4,032 trims here. Details and
+the imports taken on trust (GAP_FORECAST tape credit and shared
+population in this setting, HEAVY_EXTREMA scan) are in the last
+section of FOR_CODEX.md.
