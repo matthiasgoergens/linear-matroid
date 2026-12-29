@@ -893,6 +893,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPARSE_SCOPES`](general/SPARSE_SCOPES.md) — Linear comparisons for fractional covers by local exchange graphs
 * [`SPLITS`](heaps/SPLITS.md) — Splitting and shared heap views
 * [`SPLIT_CODE`](general/SPLIT_CODE.md) — One forest for every split
+* [`SPLIT_CREDIT`](pivots/SPLIT_CREDIT.md) — Repeat balanced splits without multiplying the loss
 * [`SPLIT_DEFICIT`](projections/SPLIT_DEFICIT.md) — Every missed winner can be assigned an earlier repeated date
 * [`SPLIT_FOREST`](graphic/SPLIT_FOREST.md) — Two spanning forests find the splitting columns
 * [`SPLIT_ROUTES`](adaptive-tests/SPLIT_ROUTES.md) — Routing the missing winners, and predicting with a matching

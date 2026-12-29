@@ -34,6 +34,7 @@
 * [`SLACK_CODE`](SLACK_CODE.md) — Locate many pivots using the slack of the cuts alone
 * [`SLICE_MASKS`](SLICE_MASKS.md) — Independent tests inside an approximate split
 * [`SPAN_GRID`](SPAN_GRID.md) — Exact bucket slices without locating the losers
+* [`SPLIT_CREDIT`](SPLIT_CREDIT.md) — Repeat balanced splits without multiplying the loss
 * [`SWITCH_BARRIER`](SWITCH_BARRIER.md) — One switch per label can still cost a double logarithm
 * [`SWITCH_TIMES`](SWITCH_TIMES.md) — A soft reporting problem equivalent to matroid optimisation
 * [`TRACE_SLACK`](TRACE_SLACK.md) — A nearly inverse-rate bound for the slack of a real prefix

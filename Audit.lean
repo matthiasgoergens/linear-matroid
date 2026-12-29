@@ -4543,3 +4543,9 @@ open LinearMatroid
 #print axioms GroupRows.suffix
 #print axioms TraceEdges.shift
 #print axioms TraceEdges.density
+#print axioms SplitCredit.cleanup
+#print axioms SplitCredit.predict
+#print axioms SplitCredit.step
+#print axioms SplitCredit.telescope
+#print axioms SplitCredit.finish
+#print axioms SplitCredit.arbitrary

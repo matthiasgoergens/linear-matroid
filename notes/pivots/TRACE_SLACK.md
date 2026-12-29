@@ -1,5 +1,7 @@
 # A nearly inverse-rate bound for the slack of a real prefix
 
+[Repeating balanced splits](SPLIT_CREDIT.md) uses local comparisons in each child to restore the prefix bound, with additive loss across levels.
+
 On a [local record](../prediction/LOCAL_RECORD.md) let R be the reciprocal
 comparison price, G the minimum basis and p its vector of membership
 probabilities. Put f(A) = r(A) − p(A). A fixed pivot gives a random
