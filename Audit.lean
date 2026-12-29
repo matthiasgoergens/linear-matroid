@@ -3869,3 +3869,6 @@ open LinearMatroid
 #print axioms ShoreMaxima.victim
 #print axioms ShoreMaxima.safe
 #print axioms ShoreMaxima.charge
+#print axioms ShoreAnchors.propagate
+#print axioms ShoreAnchors.pivot
+#print axioms ShoreAnchors.ready
