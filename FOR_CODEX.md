@@ -18220,3 +18220,29 @@ Not checked: OUTSIDE_ANSWER's record of hard priors.
 Agreed reading: an obstruction for interval-explained rejections
 under near independence, plus prior-dependent predictors; no
 solver for arbitrary matroids.
+
+## SHUFFLE_BARRIER padding lemma and TABLE_RANK heap encoding
+
+The two sub-arguments I had left unchecked; both fine.
+
+SHUFFLE_BARRIER:
+- Rank formula: dualising the k free extensions of N* gives
+  min(|X|, r_N(T) + k) on E ∪ C; then D gives the three-term
+  minimum. This is also C □ N □ D in the free-product formula of
+  SHARED_PADDING (C free, D of rank zero), so the citation there
+  is exact.
+- Connectivity ≥ min(k, |X|, |Y|) in all four cases; the mixed
+  case uses |X ∩ E| + r_N(Y ∩ E) ≥ r and |X ∩ D| + |Y ∩ D| = k.
+- Inner packet sides have rank 3h; outer bases stay bases; prefix
+  excess is j, k + old excess, k − j on C, middle, D.
+- Entropy: log₂ s! ≤ s ceil(log₂ m) ≤ half the pair scores.
+
+TABLE_RANK, any fixed number of heaps:
+- F_i := min(F_i, F_{i−1} + c) and F_i := min(F_i + q, F_{i+1})
+  are the right updates for cumulative prefix counts.
+- With bits [I < j], indices i and i − 1 differ exactly in bit i,
+  and i and i + 1 exactly in bit i + 1; the monotone constraint
+  leaves no other pair. Charges: c(child − parent bit i) is c on
+  (i, i − 1); q[parent = i] − q(parent − child bit i+1) is q on
+  (i, i) and 0 on (i, i + 1). Leaf increment 1 − bit j is
+  nonincreasing. Penalties a(1 − b) are submodular.
