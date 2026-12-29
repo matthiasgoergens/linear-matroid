@@ -13478,3 +13478,69 @@ R(n) ≤ c·R(O(log n)) + O(1) with c from repair, which is no better than
 the general bound unless c can be made 1 + o(1) or the R(a) term is
 replaced by something that does not solve the small problems exactly.
 That is the same wall as before, seen from this side.
+
+## PRICE_CHAIN checked by hand (the import behind CELL_CLOSING and STAR_GAPS)
+
+`notes/prices/PRICE_CHAIN.md` at dc5f601. Imports taken as given: the
+row lemma of CHAIN_PROBE and the inversion matching of EXCHANGE_PACKING.
+
+* **Mass.** At most L·2^(2n+1) records. Spill marks leave at most
+  total/F forecast mass in each open interval, so a miss adds less than
+  the current total: a factor below two per arrival. The true record is
+  never discarded (the hindsight tree of section 2 was in the menu all
+  along and choosing it changes no mark), and a miss with i = j lies in
+  an open interval since slot i is unmarked. Hence F^D ≤ L·2^(3n+1),
+  which is (2).
+* **Separation.** By (1) a winner has i ≤ j and an outsider i ≥ j at
+  every arrival, so an omitted label with i ≠ j has a retained label
+  strictly between it and its price, on the correct side.
+* **Final probe.** For a non-exceptional exchange b → y: b ≤ C_{j(b)}
+  ≤ C_{j(y)} < C_{j(y)+1} ≤ y, each step either from (1) for retained
+  endpoints or from the separation plus a settled probe. Disjoint
+  reversed exchanges each need an exceptional endpoint, so
+  |G − H| ≤ D + R ≤ (7n + 2 log₂ L)/b.
+* **Menu count.** Any assignment with the true multiplicities has the
+  same rank sum as the true one, and the true one is the unique
+  maximiser, so the counts determine it. An antichain of size t in W
+  gives t outsiders each adjacent to exactly its own antichain winner,
+  hence D_t after contracting the rest of G. Prices satisfy (1):
+  r(b) ≤ r(a(y)) = p(y) for every neighbour y, and r(a(y)) < r(y).
+  Bits: n + 2n + n + n log₂ t.
+
+So the price-search guarantee used in CELL_CLOSING section 1 ("only the
+edgewise inequalities (3) enter") is correct as stated, modulo the two
+imports named above.
+
+## DIRECT_GAPS checked by hand
+
+`notes/pivots/DIRECT_GAPS.md` at dc5f601. The row lemma is again taken
+as given; everything else is rechecked here or in the CELL_CLOSING,
+PRICE_CHAIN and LOCAL_RECORD entries above.
+
+* **Section 1.** L ≥ A(a) makes every component of size at most a cheap,
+  so a noncheap component is larger than a, closes on arrival and is one
+  fresh piece; old and terminal pieces therefore contain only labels of
+  cheap components. On the noncheap mask the closing date is the bucket.
+* **Section 2.** With Z the nonblank indicator (a function of the
+  message M) and A the split answer,
+  I(M;A) ≥ I(M;A|Z) ≥ Pr[Z=1]·H(A|Z=1) ≥ h(1/3)/2, so the chain rule
+  pays the splits from O(n) bits. Equality trials succeed with
+  probability at least 1/6 and there are at most n successes. At an
+  omission the blank probability is at least 1/2 and blanks are labels
+  of cheap components, so E m ≤ 2 E h.
+* **Section 3.** Witness: q ≥ h/2 − m/1024 and S ≤ Lh, giving
+  q − S/(4L) ≥ h/4 − m/1024. Then
+  E[q − 16e − S/(4L) − m/32] ≥ E h/4 − (49/1024) E m ≥ (158/1024) E h,
+  which is above E h/8. Substituting into the record inequality with
+  L = R/40 leaves
+  0.0217 E h + 0.0054 E m + 0.775 E e + 0.735 E S/R ≤ (P + O(n))/R,
+  so all four quantities are O((n+P)/R).
+* **Section 4.** Σ_j (1−j/n)^s ≤ n/(s+1) on each side of each divider.
+  The inequality Σ C(slice components) ≤ C(N) holds by concatenating
+  independent hardest laws: the parent solver, averaged over the other
+  components' orders, is an exact solver for one component and only its
+  internal comparisons are counted. Components above R/40 per label
+  inside counted ones at R/80 per label cover at most H/2.
+
+No error found. The note's own "What remains" is accurate: at k = n it
+asks for a rate drop already at size log₂ n.
