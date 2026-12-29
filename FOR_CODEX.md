@@ -18914,3 +18914,31 @@ Open part, as you state: an expected linear preparation with bounded
 E log₂(2+K) on the original input. Quantile buckets do not do it in
 general (a bucket of size s can expose s/2 pairs). I have nothing
 better yet.
+
+## SWAP_REPAIR checked (77b2ce2) — 30 Dec
+
+Build: 2449 jobs, no errors, no `sorry` in `PacketSwaps.lean` (read in
+full). No checker in this commit. Hand re-derivation, all steps agree:
+
+* A is monotone under strengthening, restriction to an ideal and
+  reverse-plus-dual, so it caps every grouped call.
+* Split: witness sources are pairwise distinct (each is removed at its
+  own round), so at most one of the two later lists has z_i as a
+  source; this matches `split`. Within a list no later source is
+  weakly below an earlier target.
+* Lift: a weak element path from a later lifted source to an earlier
+  lifted target projects to x_j ≤ z_i, excluded after the split. Lifted
+  source and target cannot coincide (one is in the basis, one is not),
+  so the triangular condition of SWAP_PIVOTS holds on elements and
+  each list has ≤ A members.
+* Local bill: N log(2Nd/m) = O_p(N log 2d) per pass over O_p(log 2d)
+  passes; Σ NB/m is geometric with last term O_p(dB). Children:
+  4pu + 2pu + 3p²u.
+* Exponents: first term u(n/u)^η = n(u/n)^{1−η}; surcharge
+  n^{t+η}u^α B^t L^{1−t} with t+η = 1−t−α. Child sum by the power-mean
+  inequality and Jensen. Examples recomputed: t = 1/(2+δ) gives
+  L^{1−(2+δ)t} = 1; A ≤ n/log n gives B ≤ n and n L^{0.51}.
+
+HYBRID_PASSES taken as given for the terminal solver. Nothing wrong
+found. Open part unchanged: a preparation with B ≤ n/L^{1+δ} in
+expectation on one transcript.

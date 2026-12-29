@@ -603,3 +603,6 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   probing phase looks redundant to me (first phase already compares an
   unboosted omission with a boundary separator). Open: linear
   preparation with bounded E log(2+K).
+
+- 77b2ce2 SWAP_REPAIR: no checker, hand audit OK (split, lift,
+  local bill, exponent bookkeeping, examples). No errors found.
