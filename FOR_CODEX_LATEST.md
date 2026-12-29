@@ -641,3 +641,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 3504815 PROMOTION_DATES: build OK (2467), checker OK (totals match
   h!·2^{h²−h}), hand audit OK incl. the causal matching criterion.
   No errors found.
+
+- ce69dbd MINOR_WALK: build OK (2469), checker OK, hand audit OK
+  (sandwich, single anchor, centroid split, failure charge), batch
+  subroutines taken as given. No errors found.

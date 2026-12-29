@@ -19250,3 +19250,36 @@ Hand re-derivation agrees with the note:
 Nothing wrong found. As the note says, this is a bound on recovering
 masks along one prescribed tree; the optimiser is not forced onto it,
 and sorting the public reservoirs removes the obstruction at o(nH).
+
+## MINOR_WALK checked (ce69dbd) — 30 Dec
+
+Build: 2469 jobs, no errors, no `sorry` reported for `MinorWalk.lean`
+(not read). Checker (it and its two imported modules read first, then
+run): `answered 30240, regions 27234, gap 18303, overflow 5426`, all
+six status transitions exercised about 5000 times each.
+
+Hand re-derivation agrees with the note, taking the two batch
+subroutines (BATCH_CORRECTION uneven bound, CAPPED_BATCH) as given.
+
+* Sandwich: an element of P is tested against cheaper members of P
+  plus some subset of D, so F ⊆ selected ∩ P ⊆ U at every vertex, and
+  |U − F| = r(P) + r(D) − r(P ∪ D) ≤ |D| ≤ m.
+* One anchor: its winners on P sit between F and U, so the two
+  forecast errors add up to |U − F| ≤ m. After contracting F and
+  deleting P − U the fixed decisions agree with each local optimum.
+* Split: every branch at a centroid has at most ⌊(m+1)/2⌋ ≤ 2m/3
+  edges (for m = 2 the floor gives 1 ≤ 4/3, for m ≥ 3 no floor is
+  needed); greedy filling lands in [m/3, 2m/3].
+* Caps: Σ over clusters of (1 + √m) is O(q), by charging 1/√m to each
+  token along its geometric path.
+* Failure charge: a stopped region has an all-failed child of size
+  a ≥ m/3 whose descendants total ≥ a(1 + ⌊log₃ a⌋), disjoint across
+  stopped regions. Expected failed volume of a cluster is the number
+  of its tokens with kᵥ above the cap, and a token qualifies at
+  O(log(1 + kᵥ)) clusters.
+* Every region entered has an exact anchor: the root at the top, and a
+  solved token in each child when descending.
+
+Nothing wrong found. Scope as the note says: unit updates on a public
+offline tree; future split trees differ on many labels per edge and are
+chosen adaptively, so this does not yet touch the main bound.
