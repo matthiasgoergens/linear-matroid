@@ -9,6 +9,7 @@
 * [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
 * [`CLASS_SELECTION`](CLASS_SELECTION.md) — Selection after all two-row rejections
 * [`CLASS_VARIATION`](CLASS_VARIATION.md) — Exactly when the two-outsider test misses
+* [`CLONE_SAMPLE`](CLONE_SAMPLE.md) — Even a one-percent sample can encode the whole problem
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones

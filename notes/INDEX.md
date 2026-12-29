@@ -137,6 +137,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CLEAN_POSTERIOR`](prediction/CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap
 * [`CLIQUE_PEEL`](boundaries/CLIQUE_PEEL.md) — Finding a loser by one maximum
 * [`CLONE_BATCH`](rivals/CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
+* [`CLONE_SAMPLE`](projections/CLONE_SAMPLE.md) — Even a one-percent sample can encode the whole problem
 * [`CLOSURE_SPAN`](batches/CLOSURE_SPAN.md) — Learning the consequences of true comparisons
 * [`COARSE_REPLAY`](entropy/COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
 * [`COCIRCUIT_PROBE`](batches/COCIRCUIT_PROBE.md) — Adaptive selection of arbitrary ranks and bounded-circuit requests

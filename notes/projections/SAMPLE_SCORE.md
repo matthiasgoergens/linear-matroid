@@ -1,5 +1,7 @@
 # Approximate sample counts suffice even on occasional success
 
+[Calibrating the block capacities](CLONE_SAMPLE.md) makes any fixed positive sampling density suffice at total absolute error below 0.348 times sample size.
+
 A single misplaced unit can break the [face decoder](FACE_WIDTH.md).
 We can avoid decoding the face entirely. Use only the answers **on
 the sampled labels**, giving each an inverse probability weight.

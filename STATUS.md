@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Sampling interchangeable copies](notes/projections/CLONE_SAMPLE.md) reduces general linearity to predicting two-copy counts at any fixed positive sample density, even 1%, with absolute error one third of sample size and any fixed positive success probability.
+
 [Approximate sample counts](notes/projections/SAMPLE_SCORE.md) suffice for general linearity if, for example, on a random three-quarter sample of a two-basis input we can guess the released counts within 0.07n total absolute error with any fixed positive probability in expected linear comparisons.
 
 [Expected residual rank](notes/projections/RESIDUAL_PROFILE.md) determines the worst possible concentration of projected winners and strengthens the fractional contraction test.

@@ -4296,3 +4296,8 @@ open LinearMatroid
 #print axioms LinearMatroid.SampleScore.clip
 #print axioms LinearMatroid.SampleScore.step
 #print axioms LinearMatroid.SampleScore.layer
+#print axioms CloneSample.mono
+#print axioms CloneSample.joint
+#print axioms CloneSample.diff
+#print axioms CloneSample.recover
+#print axioms CloneSample.score
