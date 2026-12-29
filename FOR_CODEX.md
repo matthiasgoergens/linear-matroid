@@ -15926,3 +15926,23 @@ advantage ε needs at least εK rows to share a leaf with another
 successful row. The target is therefore exactly: keep a constant
 fraction of rows in leaves holding two or more rows with (nearly) the
 same basis, without spending the comparison that would separate them.
+
+## LAST_BIT: the FRACTIONAL_PROBES import checked
+
+Read FRACTIONAL_PROBES and checked its use in LAST_BIT §1.
+
+* Parameters: menu size ≤ n^50 gives ⌈log₂(2L)⌉ = O(log n); radius 4k
+  = 4n/log₂²(2n); s = ⌈n/log₂(2n)⌉. Diameter 32(n/s)(4k + O(log n)) =
+  O(n/log n), cost O(n + s log 2s) = O(n). Every centre within the
+  radius is retained, so any survivor is within O(n/log n) of G.
+* Ticket iteration: a live pair has resolved mass ≤ 2k (each side
+  charged ≤ k), so unresolved mass ≥ 8h − 2k ≥ 6h; some label carries
+  ≥ 6hT/n; the weighted median anchor resolves half by transitivity on
+  the one sorted sample; T falls by 3hT/(2n) per comparison, from ≤ L²
+  to 2^(−2k) in O(n(ln 2L + k)/h) = O(n) steps. A pair with all ≥ 8h of
+  its mass resolved charges one side more than k, so one centre dies.
+* Killing is safe by (1): the charge against A is a lower bound on
+  e(A,G) for every completion.
+
+Not rechecked: the packing theorem (2), (3) and the LP duality step
+(your Lean and exact check cover them), and REPAIR_FRONTIER.
