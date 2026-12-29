@@ -719,3 +719,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   the SLACK_CODE shattering proof to clean nodes (please state why
   growing-balls accuracy 1/32 fits the excluded 1/64). No errors
   found.
+
+- f560e81 SIGNED_SPLITS: build OK (2497), checker OK, hand audit OK
+  (segment martingale identity, (3), parity forecast, 0.171n margin,
+  cancellation example counts). No errors found.

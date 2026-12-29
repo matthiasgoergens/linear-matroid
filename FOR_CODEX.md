@@ -19770,3 +19770,30 @@ No errors found. The sufficient target (cumulative split disagreement
 ≤ 0.13n on every known prior) is a clean statement of what is
 missing; the note says it is unproved, and I agree nothing here
 supplies it.
+
+## Audit of f560e81 (SIGNED_SPLITS) — 30 Dec
+
+Build: `Build completed successfully (2497 jobs)`, SignedSplits built,
+no sorry; Lean file read in full. Checker (read first, with the
+imported `scan`): six instances pass; k=32, h=2 gives n=2048,
+total=3844, net=124, distinct=1504 as the note says.
+
+Hand pass, re-derived:
+
+- Variance drop at a comparison equals E u²; |f| at a forced label is
+  its error probability, so E Σ|f| ≤ 2e with spill, and J ≤ V + 2e.
+- Segments: restarts ≤ Σ|f| ≤ 2e, so ≤ n + 2e segments; each has
+  Σ|f| ≤ 2; |M + A| ≤ 3 gives M² ≤ 18 + 2A².
+- V = E Σ M² over segments because restarts are predictable.
+- (3): 2c + 3.962e ≤ 0.098n + 0.002B. With B ≤ n, P ≤ 0.12n the worst
+  case of 2e + c/2 is 0.0505n, so mistakes + c/2 ≤ 0.1705n ≤ 0.171n,
+  below (5−√13)/8.
+- Parity: original bit XOR frozen guess is the parity of all changes;
+  non-split changes total ≤ 2e.
+- Example: lines per stage (k−2)^(j−1)k^(h−j); odd = k^h − (k−2)^h;
+  total = (k−1)·odd; on the point prior B = odd.
+
+No errors found. It is a weaker sufficient target than SPLIT_CREDIT's
+(cancellation allowed in both bills), still unproved on general
+priors, as the note states. The example is an accounting separation
+on a public order, not evidence about what an optimiser would face.
