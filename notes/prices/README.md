@@ -46,6 +46,7 @@
 * [`STABLE_CONTACTS`](STABLE_CONTACTS.md) — Common prices on connected groups of exchange pairs
 * [`SWING_BANDS`](SWING_BANDS.md) — Count the expensive insertions as a subsequence
 * [`SWING_BUDGET`](SWING_BUDGET.md) — Pay for completed searches only
+* [`SWING_COVER`](SWING_COVER.md) — A hidden cover of easy insertions suffices
 * [`SWING_INSERT`](SWING_INSERT.md) — Insert only when the two tests fail
 * [`SWING_SAMPLE`](SWING_SAMPLE.md) — How much of a sorted sample can we afford to lose?
 * [`TRIGGER_SWEEP`](TRIGGER_SWEEP.md) — Sweep the triggers in time order

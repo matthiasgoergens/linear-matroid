@@ -816,6 +816,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SWING_BRIDGE`](ideals/SWING_BRIDGE.md) — One tall chain with arbitrary cross comparisons
 * [`SWING_BUDGET`](prices/SWING_BUDGET.md) — Pay for completed searches only
 * [`SWING_COST`](lower-bounds/SWING_COST.md) — Local costs for the order of difficult labels
+* [`SWING_COVER`](prices/SWING_COVER.md) — A hidden cover of easy insertions suffices
 * [`SWING_CUT`](ideals/SWING_CUT.md) — Long sorted chains and small simultaneous switches
 * [`SWING_INSERT`](prices/SWING_INSERT.md) — Insert only when the two tests fail
 * [`SWING_LAYERS`](ideals/SWING_LAYERS.md) — Charging prefix deficits to simultaneous switches

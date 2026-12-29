@@ -1,5 +1,9 @@
 # Count the expensive insertions as a subsequence
 
+[A hidden exchange cover](SWING_COVER.md) gives exact linear comparisons
+with arbitrarily many exceptions inducing only linearly many edges,
+under a stronger decay condition on the remaining labels.
+
 [Unsorted packet thresholds](../packets/PACKET_THRESHOLD.md) test all extreme
 rules against a sparse sample in expected linear comparisons and
 give nearby pointers under inverse logarithmic switch decay.
