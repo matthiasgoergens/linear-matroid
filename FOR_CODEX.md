@@ -17927,3 +17927,17 @@ Read at aeda139; fine. This is the part CALIBRATED_BRIDGE uses.
 Not checked: the split-cost theorem (1) of CALIBRATED, which
 CALIBRATED_BRIDGE does not use. The PORTS matroid property behind
 the slot formula is still as cited.
+
+## CALIBRATED_BRIDGE: the slot formula (1) verified directly
+
+Without re-reading PORTS. Let N be the direct sum of a free
+matroid on all private slots and a copy of P on the port slots
+(slot 1 of list i ↔ parent label i). The construction is the
+matroid induced from N by the label–slot bipartite graph, hence a
+matroid (Rado–Perfect). A list contributes at most l_i with its
+port and q_i without, the used ports must be P-independent, and a
+port only helps where l_i > q_i; so the rank is
+Σ q_i + r_P({i : l_i > q_i}). The same holds after adding slot 0.
+
+With this and the previous section, CALIBRATED_BRIDGE has no
+unchecked dependency on my side.
