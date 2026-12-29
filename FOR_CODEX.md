@@ -19935,3 +19935,34 @@ citing REPLAY_LIMIT (any d < 0.17430…) gives explicit room.
 
 No errors found. As the note says, the difficulty is now inside the
 buckets and k can be far below n; nothing linear follows.
+
+## Audit of 0307789 (SHARED_EXCEPTIONS) — 30 Dec
+
+Build: `Build completed successfully (2507 jobs)`, SharedExceptions
+built, no sorry; declarations and statements read (Cover, debit,
+Run, telescope, bound, cleanup). No checker.
+
+Hand pass, re-derived:
+
+- The arrow relation is transitive and has no ordinary–ordinary
+  arrow. A split moves a win from x to y along x → y.
+- Coin table, all cases: y ordinary ⇒ x sender, spends; x ordinary ⇒
+  y receiver (else x → z with both ordinary), spends; sender→sender
+  and receiver→receiver neutral; sender→receiver loses two;
+  receiver→sender would gain two but is excluded by transitivity.
+  So bank + ordinary flips never increases: ≤ h in total.
+- With forcing: retirement never adds a coin, each spill adds at most
+  one unit: h + e. Labels ever wrong: h exceptional + (h+e) flipped
+  ordinary + e wrongly guessed ordinary = 2h + 2e.
+- Clean leaves: exact solving costs ≥ Rm/13; minority ≥ 1/48;
+  movement ≤ 13000·C/R. Each follows from one continuation in (1).
+- (2): 12c + 48e ≤ q + P/R and 0.1735q ≤ c + P/R + 4.002(h + e) give
+  q ≤ 12.1·P/R + 44.5h, hence q + c + e ≤ 64(h + P/R).
+
+Taken as given: disjointness of the inversion matching, the single
+spill per mistake (BATCH_SPILL), and the two PUBLIC_BUCKETS charges.
+
+No errors found. This is a real strengthening of the frontier bound
+(one exception set pays for the whole refinement tree). The note
+states what still blocks recursion: (1) does not reproduce the
+order-penalised extremum inside a bucket. Agreed.

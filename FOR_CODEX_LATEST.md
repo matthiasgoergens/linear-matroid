@@ -744,3 +744,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (1), (2), completion proposal, choice of k). DIRECT_GAPS and
   INVERSION_MATCH used as given. Remark: cite REPLAY_LIMIT rather
   than the bare 0.174 for the repair margin. No errors found.
+
+- 0307789 SHARED_EXCEPTIONS: build OK (2507), no checker, hand audit
+  OK (coin table in all cases, h + e and 2h + 2e bounds, clean-leaf
+  properties, (2) with constant 64). No errors found.
