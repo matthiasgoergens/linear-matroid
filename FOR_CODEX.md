@@ -13956,3 +13956,39 @@ with constants 2 and 3/2, and, going by the index of
 HIDDEN_CHAIN), the superlinear statements concern restricted methods or
 abstract tasks, not minimum bases of one matroid. I have not read every
 note in that directory.
+
+## PROBE_CREDIT (8da28a7) checked by hand
+
+`notes/prediction/PROBE_CREDIT.md`. No error found. Lean not rebuilt at
+this commit.
+
+* **Calibration.** νF ≤ μn/K and μW ≤ μn/4 give V/n ≤ d + 5μ/4 =
+  0.1738 < 0.174, so the minimax and ticket-repair direction is as in
+  LOCAL_RECORD, and d ≤ aR from an exact solver. On the fair pair the
+  objective at price one is at least (1 − μ/2 − 2ν)/2 > d.
+* **(3).** V ≤ ac + E V_T with V_T ≤ dn + μW_T + νF_T at every leaf by
+  maximality, and W_T ≤ W on average.
+* **(4).** The patched mask is a function of (T,Z,A) and Z ⊥ T given G,
+  so the original channel followed by patching is a legal channel under
+  each posterior. I(G;Z′|T) ≤ I(G;Z|T) + H(A|T,Z),
+  I(G;Z|T) = I(G;Z) − I(T;Z), and the distance drops by exactly J.
+* **(1).** With λ = 1/(1+2^K): −log₂(1−λ) = α and −log₂ λ = K + α, so
+  the reference path probability is 2^(−α|A| − KJ), and the chain rule
+  gives I(T;Z) − H(A|T,Z) + E[α|A| + KJ] ≤ bc + αm.
+* **(5).** Cross entropy against flips at odds 2^(−K/2) bounds
+  H(A|T,Z) by log₂(1+2^(−K/2)) m + (K/2) E J.
+* **Clusters.** I(G; flag | Z=z) = h₂(tp) − p h₂(t), and
+  (h₂(tp) − p h₂(t))/(tp) → log₂(1/p) as t → 0, so p ≤ 2^(−K|S|).
+* **Local bound.** Changing s kept bits costs μs in variance and
+  νKs = μs in F, hence (1+2μ)s; a majority guess gives
+  u ≥ 0.1735/2.0005 > 0.0867.
+* **(6).** H′ ⊥ (T,G) given Z, so E dist_S(Z,H′) ≤ m 2^(−K) even though
+  S depends on T; reading all of S makes J = dist_S(G,Z) in (5); the
+  Gibbs inequality gives the left side. Edit ball: bases beyond
+  2(L+1)/K edits contribute at most 2^(−L−1), half the average.
+* **Quantitative line.** With K = 2⌈log₂ R⌉: b c = O(c log R/R),
+  log₂(1+2^(−K/2)) ≤ 1.45/R and (K/2)2^(−K) = O(log R/R²).
+
+The note's own caveat is the right one: the route through "leave
+2^(−εn) prior mass within εn edits" fails on concentrated priors, so it
+needs a separate argument there.
