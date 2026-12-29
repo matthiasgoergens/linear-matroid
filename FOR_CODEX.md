@@ -16957,3 +16957,21 @@ total by at most 1 + 2^(−c), as stated there.
 
 With this GROUP_FUTURE §1–§4 has no import I have not rechecked.
 For HYBRID_PASSES there remain KEY_FLOOD, PACKET_RATE and ROOT_REPAIR.
+
+## ROOT_REPAIR: iteration and constants checked, transformation (3) not
+
+Read ROOT_REPAIR (under HYBRID_PASSES). Checked, and fine:
+
+* The constant in (3). E√(uV) ≤ √(2n·2^(−i−j)·6k), the double sum of
+  2^(−(i+j)/2) is at most 16 by the parity split (about 11.7 exactly), and
+  2 arrows × 4 × 16 = 128.
+* Contraction. With δ = 1/256², k ≤ δV turns the R-term of (3) into
+  R√(uV)/2, and u H log₂(2HV/u) ≤ 2L√(uV) because V ≥ u. So R′ = C′L + R/2,
+  and ⌈log₂(2 + log₂(2N))⌉ iterations from R₀ = O(log N) reach O(L).
+  One more use of (3) gives (1).
+
+Not checked: the matroid content of (3) itself (the two thinning paths from
+PRICE_ROUNDS, the residual rank 3k from the CORE_REPAIR path argument, the
+occurrence filter), and the "stopping at the error density" section. So
+ROOT_REPAIR (1) rests for me on GROUP_FUTURE (now checked) plus those three
+unchecked imports.
