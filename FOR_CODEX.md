@@ -13898,3 +13898,31 @@ about whether each statement is the one its note needs.
 Imports not reopened: the single ramp prediction lemma of CHANNEL_RAMPS
 with CHANNEL_RETENTION, and the stopped path simulator (whose discount
 argument I checked in its SPLIT_CODE form).
+
+## A remark: GRID_DEFICIT applied level by level gives back (log*)², and shows where the loss is
+
+Not a new bound. Fix the price 1/R once. For a size ceiling m let v(m)
+be the record value at that ceiling (the maximum of (V − ηW)/size over
+sizes up to m), so v is nondecreasing and v(N) = d. Take tower sizes
+m₀ < m₁ < … < m_j = N with m_i about 2 log₂ m_{i+1}, so j is about
+log* N, and put δ_i = v(m_{i+1}) − v(m_i).
+
+Run the proof of GRID_DEFICIT on the record at ceiling m_{i+1}, with
+v(m_{i+1}) in place of d. Its deficit is zero, every N of size at most
+m_i has deficit at least δ_i |N|, and a grid of n/log n sorted sample
+pivots costs P = O(n) and leaves all but o(n) labels in buckets, hence
+slice components, of size at most m_i. Inequality (3) then reads
+
+    δ_i n (1 − o(1))/2 ≤ O(n/R) + O(n/(δ_i R)),
+
+so δ_i = O(1/√R) at every level, and d = Σ δ_i gives
+√R = O(log* N). That is the SEAL-type bound O(n (1 + log* n)²), below
+the current H log 2H. The quadratic loss comes from one place: the
+row-lemma depth 16(m + bits)/(δ m), i.e. paying 1/δ comparisons per
+omitted label to make the uncovered set a δ-fraction. If that step
+cost O(log(1/δ)) per omitted label instead, the same computation would
+give δ_i = O(log R / R), hence R / log R = O(log* N), which is exactly
+the H log 2H shape of FUTURE_TREES. A bounded R needs more than a
+better exponent: the bounds on the δ_i would have to sum to less than d
+over arbitrarily many levels, so the per-level bound must decay along
+the tower and not only in R. I do not see a mechanism for that.
