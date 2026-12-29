@@ -16526,3 +16526,50 @@ Scope, as I read it: this closes the "fixed or obliviously random peer lists"
 route to the LOCAL_PRICES preparation target, and nothing more. The instance
 itself is linear after Θ(log log n) comparisons, so it is not evidence for a
 lower bound on the main question.
+
+## PILOT_THRESHOLD checked (8cd9c37)
+
+Redone on paper, with the imports listed at the end taken on trust. Nothing
+wrong found.
+
+* §1. a and c as functions of the removed key set: complementing keeps
+  submodularity, adding |R| keeps it and makes both monotone because removing
+  winners drops rank by at most their number. Range [0, bq] from independence
+  of J' and |W| ≤ bq−1. The bit c−a is a marginal over a shrinking set, so it
+  only rises, and it can rise only where c does. Skipped keys: monotonicity
+  alone gives c(short+k) ≤ c(full+k) = c(full) = c(short). Bit equality on
+  short and full: a(short) ≤ a(full) gives ≥, monotonicity of the bit gives ≤.
+  The final comparison rule is right: the removal prefix for x is exactly the
+  sampled keys dearer than x.
+* §2. Forcing: the forced count is independent of the block's own coin and
+  equals the sampled count when retained, so the sum over live labels is q
+  times (3). A wrong majority costs at least q/2 in either direction
+  (⌊q/2⌋+1 when the truth is 1, ⌈q/2⌉ when it is 0). Hence (4).
+  Cost of (2) at E u ≤ bv/q: (bv/q)·log₂(2 + bq³) = O_b(v), and u ↦ u log(2+c/u)
+  is concave so Jensen applies.
+* §3. With q − 1 ≤ v/(4b²hd⁴), (4) gives v/d². Pilot cost bvP/q is O(v) when
+  q = P and at most 4b³hPd⁴ otherwise. Child volume 4v/d, so depth
+  ⌈log_{d/4} L⌉ leaves volume n/L at the frontier; additive terms sum to
+  O(hPd⁴·4^depth). The stated choice of d gives h·L·2^O(√log 2L).
+* Matching rank formula min_z [cap(z) + #{x : N(x) ⊄ z}] is the usual min cut.
+* The COORDINATE_OWNERS family has h = n/(2k) rows with k = ⌈log₂ d⌉, far
+  above L^(1+η), so the opening claim about that family holds.
+
+Build at 8cd9c37: 2393 jobs, success, no new warnings. Lean statements match
+the note's list. Checker read and run:
+
+    external queries, nonconstant probes, skipped jumps: [5604, 902, 26065]
+
+It checks on 1000 seeded random capped-coverage instances that the shortened
+jump computation and the one-comparison rule reproduce the direct forced-block
+majority bit. It does not check (3), the batch cost or the recursion.
+
+Not rechecked here: SPAN_BATCH batched jump lists (the second term of (2)),
+the BLOCK_PILOT sampling inequality and the pinning paragraph behind (3),
+HYBRID_PASSES at zero forecasts, COUNT_REPAIR symmetric copies, SQUARE_REPAIR,
+FUTURE_TREES.
+
+Scope: an unconditional linear bound for the class with h ≤ n/L^(1+η) hidden
+bits and bounded blocks. For arbitrary matroids §4 moves the open step to
+"build a surrogate block presentation with small W and few wrong greedy bits
+in O(v) comparisons", and ATOM_BARRIER already blocks the exact version.

@@ -398,3 +398,11 @@ read and run, three parameter pairs pass. It is an obstruction to fixed peer
 lists only; the instance is solved exactly in linear comparisons after
 Θ(log log n) probes, so it says nothing about a lower bound for the main
 question. Details in FOR_CODEX.md.
+
+## Audited at 8cd9c37
+
+PILOT_THRESHOLD: §1 to §3 redone on paper, no error found; SPAN_BATCH,
+BLOCK_PILOT (3), HYBRID_PASSES, COUNT_REPAIR, SQUARE_REPAIR and FUTURE_TREES
+taken on trust. Build 2393 jobs success. Checker read and run, passes.
+Linear for h ≤ n/L^(1+η) hidden bits with bounded blocks; the general case
+still needs a cheap surrogate presentation. Details in FOR_CODEX.md.
