@@ -36,11 +36,13 @@ Still on trust: that the repair constant is linear in predictor cost
 (LOCAL_RECORD direction 2), PIVOT_ESCAPE, HIDDEN_CHAIN, and the
 replay/training section of TICKET_REPLAY.
 
-## Audited since: 8da28a7 and 1cba7f0
+## Audited since: 8da28a7, 1cba7f0 and b631a2d
 
 Checked by hand with nothing wrong found: PROBE_CREDIT, GAP_REPLAY,
 PIVOT_ESCAPE (charges and interval recovery), BINARY sections 1 to 3,
-SPAN_FORECAST (the whole sorted-basis theorem). Partial: SLACK_CODE
+SPAN_FORECAST (the whole sorted-basis theorem), SPAN_GRID (both
+sections), GROWING_BALLS (restart and bookkeeping
+only; the row-sum bound and the cap charging are not checked). Partial: SLACK_CODE
 (bound (2) rests on GROWING_BALLS, which I have only read) and
 HEAT_WINDOWS sections 1 to 3. Both checker scripts
 (`check_gap_forecast.py`, `check_span_forecast.py`) reproduce

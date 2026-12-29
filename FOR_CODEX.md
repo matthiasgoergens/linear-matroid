@@ -14207,3 +14207,62 @@ Not checked: the claim that the row sum of Lᵢₖ across a block is at
 most 1/(M√(t−z)), and the "whichever are fewer" charging that
 produces the cap in J. Those are the analytic core, and I would want
 them written out with the smoothing explicit before relying on them.
+
+## SPAN_GRID (b631a2d) checked by hand
+
+Read at b631a2d. Both sections of the proof check.
+
+Section 1. Same argument as SPAN_FORECAST with a fixed grid. A label
+in buckets through the minimum lower bound a(x) is known, settled,
+discarded with strictly earlier settled witnesses, or pending; the
+last is excluded because a pending y has b(y) > a(y) ≥ a(x). Left
+miss removes more than 1/8; right miss grows the total by at most
+11/8; an unboosted true record has t(x) ≤ z = a(x) and is discarded
+next visit, so R ≤ B + f. A discarded label has t < b, so it is a
+slice loop, and every slice nonloop is settled with t = b.
+
+Section 2. The public completion is globally optimal because the
+hidden part of the bucket sum is a constant. Arcs from an optimal
+basis go weakly forward. For the degree message: in the bipartite
+fundamental graph the sum of (target bucket − source bucket) over the
+edges of any realisation is Σ deg·b over nonbasis vertices minus the
+same over basis vertices, so it is fixed by the degrees, equals zero,
+and has nonnegative terms. Hence every decoded edge is inside a
+bucket, and a forest with as many edges as a spanning forest of the
+same-bucket hole graph is a spanning forest of it. A hole component
+that is not a whole slice component has an edge to a known vertex in
+its bucket (the slice component is connected in the fundamental graph
+and a hole neighbour would be in the same hole component), so it can
+be marked; min for a marked basis label and max for a marked nonbasis
+label are right by weak forward orientation. A rank-zero connected
+slice component is one loop. Count: f + 3f + f + c ceil(log₂ k). Once
+the basis addresses are known, t(x) is the largest bucket on the
+fundamental circuit of x minus x.
+
+The forest, the marks and the component addresses are taken from the
+public completion G, not from the encoder's first basis. The note
+defines G that way and the second checker does the same
+(`different completion` is positive), so nothing needs changing.
+
+Reproduced, unchanged: `check_span_grid.py` prints, through four
+labels and three buckets, `hit 19369, slice nonloops 16992, left
+15972, discard 9167, runs 7322, right 2293, expired 2293, matroids
+91`, and for two labels and eight buckets `left 924, hit 349, slice
+nonloops 328, runs 320, discard 291, right 68, expired 35, boosted
+33`. `check_grid_anchors.py` prints `cases 91776, anchor 16476,
+different completion 7896, multiple dates 1878`. No assertion fails.
+Neither script tests the degree decoding itself; that step is covered
+only by the argument above and by `SealForest.lean`, which I have not
+compared with the note. Full `lake build` at b631a2d completes (2347
+jobs).
+
+On section 3: the inequality for E q has no rate at size log k in it,
+which removes the objection I raised against GAP_REPLAY (1). The
+remaining cost is the preparation P. To make q a constant fraction of
+the labels the slices must be mostly singletons, so the grid has about
+n buckets on those labels, and I do not see a preparation of such a
+grid below n log of something unless the addresses are themselves
+predicted. So my single-scale remark stands in a different form: the
+theorem turns a good address predictor into certified memberships at
+cost O(f + c log k), and the open step is a predictor with few holes
+and few wholly unknown components.
