@@ -174,3 +174,43 @@ gluing, entropy and asymptotic arguments are written proofs.
 Run `python3 -B scripts/check_packet_energy.py` for all 4,096 paired
 orders at m=8 and smaller sizes, exact posterior variance sums,
 and binary elimination at every frontier of small glued examples.
+
+## How to escape this example with approximate tests
+
+Here is a positive statement even for adaptive quotas. Partition each
+fixed packet of size s into b consecutive rank bands of sizes differing
+by at most one (allow empty bands). The hidden band Zₓ of each label
+has entropy at most ln b. At a public transcript choose a quota in
+each packet, and hold it fixed during an arbitrary comparison experiment.
+Write Yₓ for membership at that quota and Aₓ for the bit obtained
+by rounding the quota down to a band boundary. Write J for the sum
+over labels of expected squared posterior jumps of Yₓ from the start
+to the end of this experiment, conditional on its starting transcript.
+
+Repeat any finite number of times, carrying the full transcript forward.
+With fresh J at each step we have
+
+    E Σ_steps (max(0, √J − √(n/b)))² ≤ (n/2) ln b.
+
+Indeed at most floor(s/b) labels in a packet can disagree with
+rounding, since only a proper prefix of one band was omitted.
+The squared L² norm of the posterior jump for the vector Y−A is
+at most its conditional second moment, at most n/b. The triangle
+inequality gives the stated lower bound inside the sum on the
+squared jump for A. Each Aₓ is a public function of Zₓ at the start
+of the step. So twice that squared jump in expectation is paid by
+the drop in the sum of conditional band entropies, as above. The
+potential telescopes even when the next quota depends on the outcome.
+
+For instance, all experiments with J ≥ 4n/b **together** earn
+at most 2n ln b expected variance drop. For experiments on a public
+subset of whole packets use their size in place of n in the threshold,
+keeping the same global budget. One cannot substitute an arbitrary
+subset of labels for whole packets, since it could consist entirely
+of labels near the cut.
+
+This suggests asking for a gain on a constant fraction of a packet
+before refining it. There is no guarantee such gains exist. The
+example spends most of its work on ever thinner slices of each packet.
+The argument controls the cost of large gains, with no bound on the
+sum of the small ones or on the error of ignoring them all.
