@@ -1,5 +1,7 @@
 # Research log
 
+[Ordered release tests](projections/ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.
+
 [Screening projected ranks](projections/RELEASE_SCREEN.md) chooses among many reference bases and hidden row sets before solving one release.
 
 [Learning a hidden flat](certificates/FLAT_MENU.md) allows a linear number of paid deletions generated in O(n/log n) steps in a public closure system.

@@ -1,5 +1,7 @@
 # A sorted subset buys membership predictions
 
+[Ordered release tests](../projections/ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.
+
 [Local peeling](../trees/LOCAL_PEEL.md) produces a sorted list for every
 interval simultaneously. For exchanges only one endpoint needs
 to be on the list. The other can lie anywhere in that interval.

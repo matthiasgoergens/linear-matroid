@@ -4710,3 +4710,8 @@ open LinearMatroid
 #print axioms ReleaseScreen.restore
 #print axioms ReleaseScreen.force
 #print axioms ReleaseScreen.select
+#print axioms OrderedRelease.persist
+#print axioms OrderedRelease.extend
+#print axioms OrderedRelease.insertion
+#print axioms OrderedRelease.branch
+#print axioms OrderedRelease.skipped

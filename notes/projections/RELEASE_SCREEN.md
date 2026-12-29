@@ -1,5 +1,7 @@
 # Let the sampled rows choose the auxiliary matroid
 
+[Ordered release tests](ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.
+
 The [flat menu](../certificates/FLAT_MENU.md) asks for a public
 closure in which a useful deletion has low rank. Here the original
 matroid supplies it, **after sampling**. We pay rank for the

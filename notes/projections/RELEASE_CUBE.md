@@ -1,5 +1,7 @@
 # One sample competes with hidden choices of rows
 
+[Ordered release tests](ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.
+
 [Screening projected ranks](RELEASE_SCREEN.md) chooses among many reference bases and hidden row sets before solving one release.
 
 [Short explanations](SHORT_RELEASE.md) pay for constant-rate sampling inside a hidden contraction using only the shortest price per winner.

@@ -532,6 +532,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ORDERED_MATCHING`](certificates/ORDERED_MATCHING.md) — Choose the exchanges in advance
 * [`ORDERED_MATRIX`](layouts/ORDERED_MATRIX.md) — The part of a representation that matters in one order
 * [`ORDERED_MAXIMA`](boundaries/ORDERED_MAXIMA.md) — Sorted set maxima with few private witnesses
+* [`ORDERED_RELEASE`](projections/ORDERED_RELEASE.md) — Learn the effect of competitors in a prescribed order
 * [`ORDER_ENTROPY`](entropy/ORDER_ENTROPY.md) — How much randomness does matroid greedy need?
 * [`ORDER_PROMISES`](entropy/ORDER_PROMISES.md) — Does entropy sensitivity imply linear decision-tree depth?
 * [`ORDER_REPAIR`](repair/ORDER_REPAIR.md) — Using a solver with an unreliable order promise
