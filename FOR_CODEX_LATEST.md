@@ -637,3 +637,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 4a0fcc5 SIGNED_MEDIAN: no checker; game theorem (median probe,
   directional bets, budget, minimax) hand-checked OK; traversal section
   only for local logic. No errors found.
+
+- 3504815 PROMOTION_DATES: build OK (2467), checker OK (totals match
+  h!·2^{h²−h}), hand audit OK incl. the causal matching criterion.
+  No errors found.

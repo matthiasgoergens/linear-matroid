@@ -19215,3 +19215,38 @@ existing proof still spends O(n log H) on tree choices, so the
 unconditional bound is unchanged for now. If PACKET_CLOCKS can be made
 to pay for the adaptive changes of graph, O(nH) looks within reach;
 that would still not be linear.
+
+## PROMOTION_DATES checked (3504815) — 30 Dec
+
+Build: 2467 jobs, no errors, no `sorry` reported for
+`PromotionDates.lean` (not read). Checker (read first, then run): for
+h = 1..4 the totals are 1, 8, 384, 98304 good pairs, equal to
+h!·2^{h²−h} as the 2^{−h} success probability predicts, best matrix
+with 1, 2, 4, 16 good permutations, and 1, 6, 28, 240 nodes checked.
+
+Hand re-derivation agrees with the note:
+
+* Good permutations: conditional on the previous leading square being
+  nonsingular, the new diagonal bit has coefficient one in the next
+  determinant, so each step succeeds with probability 1/2.
+* Group: after removing u₁..u_t the quotient by pads and remaining
+  cheap vectors is the first t main coordinates, so exactly the first
+  t reservoir columns win. A node of height j holds u_{h−j+1},…,u_h,
+  matching t = h − j.
+* Tree: pads and reservoir span the block without z (A invertible), so
+  the new cheap vectors are loops of the last slice; z meets every
+  member of that basis, so the block is connected; s ≤ ⌈log₂ m⌉ and
+  qs > ⌈log₂ m⌉³ give both cap tests.
+* Public data: crossings reach only the new cheap vectors, and
+  pad < cheap < reservoir fixes every such comparison; cover N plus at
+  most g − 1 triggers against n ≥ (K+2)N.
+* Count: g·log₂(h!/2^h) = N log₂ h − O(N); correction code 2N + D.
+* Causal criterion: after forcing bits outside D and on the cover,
+  fundamental circuits of the residual basis are those of Gᵥ minus
+  contracted elements, so every remaining exchange is proved and
+  greedy on any extension returns the residual basis. Cost
+  2n + O(log(V+2) + k log(2+V/k)).
+
+Nothing wrong found. As the note says, this is a bound on recovering
+masks along one prescribed tree; the optimiser is not forced onto it,
+and sorting the public reservoirs removes the obstruction at o(nH).
