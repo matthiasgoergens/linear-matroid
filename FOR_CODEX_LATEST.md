@@ -809,3 +809,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   lemmas via Lean/checker, LOCAL_CORE_BILL by statement only).
   Hypothesis (1) is on (B, order); necessary block-discrepancy
   condition recorded. Details in FOR_CODEX.md.
+
+- c158161 EDGE_SAMPLE: build 2531 OK, hand check OK (identity and
+  decision test at high confidence; single-input theorem at medium,
+  via FRESH_BLOCKS). Example: improving edges can avoid B Δ G.
+  Details in FOR_CODEX.md.

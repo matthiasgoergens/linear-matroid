@@ -20517,3 +20517,48 @@ Remarks:
    gaps on hard priors), the natural next question is whether hard
    priors force (1) for some public B and partition; prefix gaps
    control only nested U, whereas (1) needs all unions of blocks.
+
+## Audit of c158161 (EDGE_SAMPLE), 30 Dec
+
+Lean: `Build completed successfully (2531 jobs)`. No checker script.
+Hand check of notes/certificates/EDGE_SAMPLE.md: no error found.
+Confidence high for the sampling identity and the decision test
+arithmetic; medium for the single-input theorem, which rests on
+FRESH_BLOCKS (audited above at medium), RELEASE_RANGE,
+IMPROVING_CUTS, BATCH_SPILL and REPAIR_FRONTIER as given. I re-read
+PIVOT_COVER to confirm that its O(n) scan and E|C| ≤ 2τ hold for an
+arbitrary public proposal graph, which is what the sampled graph is.
+
+Re-derived:
+
+- (1): readiness of an edge ignores its own coin; coin off and ready
+  ⇔ unsampled error between kept vertices; coin on and ready ⇔ the
+  later endpoint is rejected with exactly one earlier kept sampled
+  neighbour, and each such vertex has exactly one such edge.
+- (2): S plus one endpoint per sampled error of H − S is a cover of
+  the sampled error graph, expected size s + pW.
+- Bill: E R ≤ (2s + 2pW)/p, concavity of the bucket bound.
+- Single input: the release exchange graph at B − Z is the induced
+  subgraph; a crossing matched pair in either extremal release meets
+  the extra deletion; the two directions use disjoint endpoint
+  classes, so w(U) ≤ Kn 2^(−αi) with the original n, and
+  n − |Z| ≥ n/2 turns K into 2K. S − C certifies that the free
+  search finds a further deletion of size ≤ s.
+- Decision test: components ≤ b give W ≤ bn/2; p = δ/b gives
+  E|C| ≤ 3δn; success ≥ 1/2 · (1 − 1/2 − 1/4) = 1/8; 14δ = 14/1024
+  is well inside the fresh-repair tolerance.
+
+Remarks:
+
+1. In the single-input theorem the algorithm must know K, α and the
+   edge constant to run the free search. They are fixed in the
+   hypothesis, so this is fine, but the statement "only the original
+   instance needs this property" should not be read as "no
+   parameters are supplied".
+2. A small example to keep in mind when thinking about which B are
+   good: H can have edges avoiding B Δ G entirely. Rank 2, a ∥ x,
+   b and c generic, a < x < b < c, B = {b, c}: G = {a, b}, and
+   (b, x) is an improving edge with b ∈ G and x ∉ G. So the
+   fragmentation of H(B) is not controlled by |B Δ G| alone; it also
+   depends on how the correct part of B sits relative to cheaper
+   losers.
