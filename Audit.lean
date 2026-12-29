@@ -4464,3 +4464,14 @@ open LinearMatroid
 #print axioms PacketClocks.unmarked
 #print axioms PacketClocks.marked
 #print axioms PacketClocks.crossing
+#print axioms SignedMedian.predicts
+#print axioms SignedMedian.gains
+#print axioms SignedMedian.bet
+#print axioms SignedMedian.work
+#print axioms SignedMedian.cost
+#print axioms SignedMedian.tangent
+#print axioms SignedMedian.average
+#print axioms SignedMedian.clock
+#print axioms SignedMedian.cap
+#print axioms SignedMedian.fair
+#print axioms SignedMedian.worstPlan

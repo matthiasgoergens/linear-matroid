@@ -45,6 +45,7 @@
 * [`SEPARATOR_WIRES`](SEPARATOR_WIRES.md) — Long paths in a planar network cost a linear number of bits
 * [`SHARED_PRICES`](SHARED_PRICES.md) — Pay for the optimal basis once across adaptive splits
 * [`SIBLING_ORDER`](SIBLING_ORDER.md) — A sharp tradeoff for lists allowed to use every true direction
+* [`SIGNED_MEDIAN`](SIGNED_MEDIAN.md) — A signed forecast pays only for its description, even with deadlines
 * [`STABLE_CONTACTS`](STABLE_CONTACTS.md) — Common prices on connected groups of exchange pairs
 * [`SWING_BANDS`](SWING_BANDS.md) — Count the expensive insertions as a subsequence
 * [`SWING_BUDGET`](SWING_BUDGET.md) — Pay for completed searches only

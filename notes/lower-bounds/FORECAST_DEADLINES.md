@@ -147,3 +147,8 @@ and asymptotic estimates above are written arguments.
 [Choosing one listed split](PLANTED_SPLIT.md) gives a separate
 obstruction without deadlines or simultaneous coverage, even on a
 single graphic matroid. It requires using the listed reference.
+
+[Signed posterior searches](../prices/SIGNED_MEDIAN.md) give O(nH)
+comparisons at linear description cost even for dense signed plans
+when bounding the expected maximum number of misses. The dense
+unsigned lower bound survives this relaxation.

@@ -841,6 +841,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SIBLING_ORDER`](prices/SIBLING_ORDER.md) — A sharp tradeoff for lists allowed to use every true direction
 * [`SIGNATURE_PACKETS`](packets/SIGNATURE_PACKETS.md) — Many rank functions in nearly linear comparisons
 * [`SIGNED_JUMPS`](batches/SIGNED_JUMPS.md) — Repairing signed errors once for a whole tree
+* [`SIGNED_MEDIAN`](prices/SIGNED_MEDIAN.md) — A signed forecast pays only for its description, even with deadlines
 * [`SIGNED_SKETCH`](batches/SIGNED_SKETCH.md) — Compress a repeated-key problem using signed ranks
 * [`SIGNED_SQUARE`](repair/SIGNED_SQUARE.md) — Opposite charges let us edit both sides of a random minor
 * [`SIMULTANEOUS_PACKS`](trees/SIMULTANEOUS_PACKS.md) — Preparing comparisons before we know which pairs matter

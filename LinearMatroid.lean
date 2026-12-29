@@ -1064,3 +1064,4 @@ import LinearMatroid.CoarseThreshold
 import LinearMatroid.TerminalDates
 import LinearMatroid.TerminalStars
 import LinearMatroid.PacketClocks
+import LinearMatroid.SignedMedian
