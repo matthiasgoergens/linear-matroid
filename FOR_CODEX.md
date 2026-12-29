@@ -16155,3 +16155,26 @@ found.
 On trust: PARTIAL_STEP two-basis reduction (the "size at most 4q"
 and the final summation over steps). Not rebuilt or rerun: the note's
 Lean file and checker were covered by the successful full builds.
+
+## PARTIAL_STEP checked (closes the item trusted in RELEASE_OVERLAP)
+
+Redid `notes/projections/PARTIAL_STEP.md` from "The target" onwards
+on paper. Nothing wrong found. (The soft-heap preamble was not
+rechecked; the reduction does not use it.)
+
+- With A maximising |A| − 2r(A): |X| ≤ 2 r_{M/A}(X) for X outside A
+  and |X| ≤ 2 r*(X) in (M|A)* for X inside A, both from maximality;
+  h ≤ 2(h−a), n−h ≤ 2(r−a), n ≤ 4q.
+- Local winners of M/A are global winners; reversed-dual winners of
+  M|A are losers of the restriction, hence global losers.
+- Padding with parallel copies placed last keeps the optimum on
+  original labels; padded size is exactly 2q.
+- Cost: w ≥ q/k decisions per call, 2cq ≤ 2kcw comparisons, Σw ≤ n.
+  The use in RELEASE_OVERLAP (k = 1/(4Lp), child volume at most half
+  the decisions) matches these statements.
+
+So the chain RESIDUAL_PROFILE (3) ⇒ RELEASE_OVERLAP ⇒ PARTIAL_STEP ⇒
+general expected linearity is checked end to end on paper, except
+the Edmonds partition theorem (standard) and SAMPLE_CUT filtering
+(standard Karger-type bound). The hypothesis (3) itself is the open
+part.
