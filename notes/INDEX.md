@@ -137,6 +137,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CONE_BINS`](lower-bounds/CONE_BINS.md) — Partition the endpoints, leave the targets alone
 * [`CONE_DELETION`](lower-bounds/CONE_DELETION.md) — Recovering just a positive fraction of short wins
 * [`CONE_PACKING`](lower-bounds/CONE_PACKING.md) — One witness per disjoint successor set
+* [`CONE_SPLIT`](exchanges/CONE_SPLIT.md) — What a failed basis verification can separate
 * [`CONFLICT_SCAN`](exchanges/CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CONNECTORS`](structure/CONNECTORS.md) — Keeping a prescribed direct sum connected
 * [`CONTACT_FOREST`](entropy/CONTACT_FOREST.md) — A short forest certificate removes pair coverage

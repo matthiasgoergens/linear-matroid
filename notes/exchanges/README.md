@@ -7,6 +7,7 @@
 * [`BATCH_SPAN`](BATCH_SPAN.md) — Pay for a mark or restart there
 * [`CELL_STARS`](CELL_STARS.md) — Verifying a basis at the scale of an exchange cover
 * [`CHAIN_BARS`](CHAIN_BARS.md) — Repair through several sorted chains on just one side
+* [`CONE_SPLIT`](CONE_SPLIT.md) — What a failed basis verification can separate
 * [`CONFLICT_SCAN`](CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CROSSING_PAIRS`](CROSSING_PAIRS.md) — Deleting a vanishing fraction can destroy every disagreement pair
 * [`DENSE_SPLIT`](DENSE_SPLIT.md) — A single hole defeats cheap splitting

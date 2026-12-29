@@ -1,5 +1,8 @@
 # Verifying a basis at the scale of an exchange cover
 
+[A failed verification](CONE_SPLIT.md) can separate independent
+subproblems in the same expected comparison budget.
+
 Let P be a known strict comparison order. Minimise in a hidden
 extension with public tie breaking. Let W of size m cover every
 [possible exchange](SWAP_COMPONENTS.md), and put C = E−W.
