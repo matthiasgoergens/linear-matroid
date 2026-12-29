@@ -1,5 +1,7 @@
 # Deterministic exact optimisation by forecasting the gaps left behind
 
+[Splitting at flats](FLAT_SPLIT.md) charges the double logarithm to rank or corank, and to the number of queries for set minima on more keys than queries.
+
 **Theorem (written proof).** On every n-label matroid, an exact
 minimum basis can be found in deterministic worst-case
 

@@ -1017,3 +1017,4 @@ import LinearMatroid.SeparatedOrders
 import LinearMatroid.FilterPortfolio
 import LinearMatroid.TableCutoff
 import LinearMatroid.RowCode
+import LinearMatroid.FlatSplit

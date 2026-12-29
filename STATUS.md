@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Splitting at flats](notes/general/FLAT_SPLIT.md) gives deterministic O(n + r log₂(2+log₂(r+1))) comparisons at rank or corank r. The same bound holds for r set minima on n keys when r ≤ n.
+
 [Small projections](notes/prediction/ROW_PROJECTIONS.md) sharpen the conditional table lower bound. Every sufficiently large suborder would identify the row, and an exact linear-cost basis solver on the table would reveal all but o(n) bits of its identity.
 
 [Predicting before identifying the row](notes/prediction/TABLE_CUTOFF.md) gives a sharper dichotomy. If linearity fails, on some uniform tables every strategy abstaining below n¹² remaining rows earns at most a vanishing reward per comparison.

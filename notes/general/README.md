@@ -11,6 +11,7 @@
 * [`DISAGREEMENT_CLOCK`](DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt
 * [`DISCOUNT_TREES`](DISCOUNT_TREES.md) — Stop a prediction at a frontier of minors
 * [`ERASE_FLOOD`](ERASE_FLOOD.md) — Can we skip the earlier passes?
+* [`FLAT_SPLIT`](FLAT_SPLIT.md) — Charge split depths to rank by following the first spanning prefix
 * [`FLOOD`](FLOOD.md) — Reuse the transcript to recover the hidden blocks
 * [`FUTURE_TREES`](FUTURE_TREES.md) — Pay for hidden splits by counting public continuations
 * [`GAP_FORECAST`](GAP_FORECAST.md) — Deterministic exact optimisation by forecasting the gaps left behind

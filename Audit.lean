@@ -4269,3 +4269,9 @@ open LinearMatroid
 #print axioms RowCode.fits
 #print axioms RowCode.product
 #print axioms RowCode.overhead
+#print axioms FlatSplit.finish
+#print axioms FlatSplit.live
+#print axioms FlatSplit.hit
+#print axioms FlatSplit.right
+#print axioms FlatSplit.shrink
+#print axioms FlatSplit.branches

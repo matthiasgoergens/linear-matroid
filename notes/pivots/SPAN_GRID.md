@@ -1,5 +1,7 @@
 # Exact bucket slices without locating the losers
 
+[Splitting at flats](../general/FLAT_SPLIT.md) allows different stopping depths for different components while keeping the one-sided span test.
+
 Suppose a sorted list of pivots is available. We want to break a
 matroid problem into independent problems between consecutive pivots.
 A loser may have a huge number of possible addresses. When cheaper

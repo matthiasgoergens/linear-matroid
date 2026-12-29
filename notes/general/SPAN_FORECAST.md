@@ -1,5 +1,7 @@
 # Finding the sorted greedy basis in O(n + r log r) comparisons
 
+[Splitting at flats](FLAT_SPLIT.md) improves the deterministic unordered bound to O(n + r log₂(2+log₂(r+1))).
+
 [One sample for every surviving order](../sampling/UNIFORM_FILTER.md) gives deterministic O(n log₂(2t)) comparisons when Dₜ, the direct sum of t parallel pairs, is excluded as a minor.
 
 [Bucket slices](../pivots/SPAN_GRID.md) adapt the search to ties, partial addresses and a charge per unanchored positive-rank component.
