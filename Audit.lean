@@ -3786,3 +3786,6 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceWindow.precision
 #print axioms GroupFuture.recover
 #print axioms GroupFuture.accuracy
+#print axioms PriceRounds.cap
+#print axioms PriceRounds.series
+#print axioms PriceRounds.rounds
