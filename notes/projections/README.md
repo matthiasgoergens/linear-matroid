@@ -37,6 +37,7 @@
 * [`PROJECTED_ARRIVAL`](PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components
 * [`PROJECTION_HOLES`](PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
 * [`PROJECTION_WIDTH`](PROJECTION_WIDTH.md) — When can we afford all projections?
+* [`RANDOM_ROWS`](RANDOM_ROWS.md) — Random pivots turn small rank gaps into exact optimisation
 * [`RANK_PATH`](RANK_PATH.md) — When random contractions must expose the same winners
 * [`RELEASE_ALIGNMENT`](RELEASE_ALIGNMENT.md) — Which price windows can a small release reach?
 * [`RELEASE_CUBE`](RELEASE_CUBE.md) — One sample competes with hidden choices of rows

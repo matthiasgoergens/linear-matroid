@@ -1,5 +1,8 @@
 # Which price windows can a small release reach?
 
+[Random singleton pivots](RANDOM_ROWS.md) give exact optimisation in expected
+linear comparisons for bounded average gaps on both original orientations.
+
 Fix a reference basis B of rank r. Write W for the minimum basis,
 with a strict price order. For a release J ⊆ B let F(J) be the free
 winners after contracting B − J. Let Uₕ be the union of F(J) over

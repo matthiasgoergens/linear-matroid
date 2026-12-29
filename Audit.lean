@@ -4013,3 +4013,10 @@ open LinearMatroid
 #print axioms ReleaseAlignment.between
 #print axioms ReleaseAlignment.fill
 #print axioms ReleaseAlignment.window
+#print axioms RandomRows.bill
+#print axioms RandomRows.lateTest
+#print axioms RandomRows.charge
+#print axioms RandomRows.mismatch
+#print axioms RandomRows.distance
+#print axioms RandomRows.spread
+#print axioms RandomRows.pathBound

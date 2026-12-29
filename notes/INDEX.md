@@ -619,6 +619,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RAM`](heaps/RAM.md) — Charging for the work between comparisons
 * [`RANDOM_EPOCH`](channels/RANDOM_EPOCH.md) — Expose mask bits in a random order
 * [`RANDOM_MINOR`](sampling/RANDOM_MINOR.md) — Random minors as quantitative basis improvement
+* [`RANDOM_ROWS`](projections/RANDOM_ROWS.md) — Random pivots turn small rank gaps into exact optimisation
 * [`RANDOM_SLOTS`](ideals/RANDOM_SLOTS.md) — One question just before each contraction
 * [`RANGE_BILL`](boundaries/RANGE_BILL.md) — Charge a local solve where uncertainty disappears
 * [`RANGE_CUBE`](boundaries/RANGE_CUBE.md) — Predicting from fractional cuts without forming intersections
