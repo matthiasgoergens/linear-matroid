@@ -251,6 +251,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FREE_CHAIN`](batches/FREE_CHAIN.md) — An arbitrarily long sorted chain is free
 * [`FREE_MERGE`](structure/FREE_MERGE.md) — How much can we lose by pretending a split is a free product?
 * [`FREE_ROWS`](certificates/FREE_ROWS.md) — When a random minor changes few decisions
+* [`FREE_SHORE`](exchanges/FREE_SHORE.md) — Two extreme orders outside a vertex cover
 * [`FRESH_TICKETS`](repair/FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`FRONTIER`](boundaries/FRONTIER.md) — When one selection solves an entire exchange component
 * [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix

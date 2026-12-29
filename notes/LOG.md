@@ -1,5 +1,9 @@
 # Research log
 
+[Two extreme orders](exchanges/FREE_SHORE.md) leave at most m uncertain
+labels outside an m-key possible-exchange cover. The two solves together
+use only comparisons inside the cover.
+
 [A free sorted chain](batches/FREE_CHAIN.md) removes any known chain
 from both the key count and the legal drop bound, including during
 recursive repair. Only keys outside it pay for comparisons.

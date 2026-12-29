@@ -20,6 +20,7 @@
 * [`EXCHANGE_SATURATION`](EXCHANGE_SATURATION.md) — A single matching covers every mistaken label
 * [`EXTERIOR`](EXTERIOR.md) — Matching outside a smaller problem
 * [`FACE_COMPONENTS`](FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
+* [`FREE_SHORE`](FREE_SHORE.md) — Two extreme orders outside a vertex cover
 * [`HIDDEN_SWEEP`](HIDDEN_SWEEP.md) — Discovering a tree of supports through a hidden quotient
 * [`HYBRID_CELLS`](HYBRID_CELLS.md) — Matching disagreements by switching whole rows
 * [`IMPROVING_CUTS`](IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges

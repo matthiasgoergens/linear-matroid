@@ -1,5 +1,9 @@
 # An arbitrarily long sorted chain is free
 
+[An unordered extension](../exchanges/FREE_SHORE.md) allows any set
+without internal possible exchanges in place of the chain for matroids,
+with an extra set extrema term.
+
 A public sorted list can be much larger than the set of new keys.
 Where do the new keys land? Locating even one among N entries can
 take log N comparisons. Greedy increments can be cheaper.

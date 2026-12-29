@@ -1,5 +1,9 @@
 # Sorting a separator splits the optimisation problem
 
+[Two extreme orders](FREE_SHORE.md) handle an independent separator
+with an m-key complement in expected O(m log₂(2+n/m) + m L(m))
+comparisons, where L is the current ordinary comparison rate.
+
 [Pretending the separator is sorted](../packets/VIRTUAL_SPLIT.md) gives
 ordinary smaller problems with no new comparisons. Each discarded
 label or hidden order exception costs at most one missed winner.
