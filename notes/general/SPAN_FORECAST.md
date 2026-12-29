@@ -1,5 +1,7 @@
 # Finding the sorted greedy basis in O(n + r log r) comparisons
 
+[Bucket slices](../pivots/SPAN_GRID.md) adapt the search to ties, partial addresses and a charge per unanchored positive-rank component.
+
 **Theorem (written proof).** Fix a matroid on n labels, with strict
 weight order (use public tie breaks). There is a deterministic comparison
 tree returning the minimum basis **in increasing order**, using

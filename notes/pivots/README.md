@@ -33,6 +33,7 @@
 * [`REVERSE_FORECAST`](REVERSE_FORECAST.md) — Predict a whole bucket address by hiding one label
 * [`SLACK_CODE`](SLACK_CODE.md) — Locate many pivots using the slack of the cuts alone
 * [`SLICE_MASKS`](SLICE_MASKS.md) — Independent tests inside an approximate split
+* [`SPAN_GRID`](SPAN_GRID.md) — Exact bucket slices without locating the losers
 * [`SWITCH_BARRIER`](SWITCH_BARRIER.md) — One switch per label can still cost a double logarithm
 * [`SWITCH_TIMES`](SWITCH_TIMES.md) — A soft reporting problem equivalent to matroid optimisation
 * [`VOLUME_FORECAST`](VOLUME_FORECAST.md) — Reuse a mask and pay for the volume of good samples

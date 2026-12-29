@@ -1,5 +1,7 @@
 # Pay for exit times instead of all separation times
 
+[First spanning times](SPAN_GRID.md) remove the additive bucket count in the hole code and skip the addresses of slice loops.
+
 [Direct gap search](DIRECT_GAPS.md) avoids exit dates altogether for a fixed grid.
 
 We can repeat [posterior cleanup](../prediction/CLEAN_POSTERIOR.md)

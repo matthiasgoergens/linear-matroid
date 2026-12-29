@@ -4207,3 +4207,8 @@ open LinearMatroid
 #print axioms SpanForecast.finish
 #print axioms SpanForecast.mass
 #print axioms SpanForecast.budget
+#print axioms SpanGrid.cutSpan
+#print axioms SpanGrid.extend
+#print axioms SpanGrid.active
+#print axioms SpanGrid.expires
+#print axioms SpanGrid.anchor
