@@ -971,6 +971,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TOTAL_EXTREMA`](batches/TOTAL_EXTREMA.md) — Two candidates suffice when the total price error is small
 * [`TOWER_REPLAY`](entropy/TOWER_REPLAY.md) — Sparse samples still agree after adversarial erasure
 * [`TRACE_ERASURE`](lower-bounds/TRACE_ERASURE.md) — Charge just the failed tests
+* [`TRANSLATION_LIFT`](lower-bounds/TRANSLATION_LIFT.md) — Hiding arbitrary binary matroids by translation
 * [`TRANSPOSE_FOREST`](graphic/TRANSPOSE_FOREST.md) — Turning predecessor supports around
 * [`TRANSVERSAL_NOMINATION`](certificates/TRANSVERSAL_NOMINATION.md) — Finding many distinct minima behind unknown blockers
 * [`TREE_CHANNEL`](trees/TREE_CHANNEL.md) — Learning from the output law of a tree tester

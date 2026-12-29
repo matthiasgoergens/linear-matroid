@@ -1,5 +1,7 @@
 # How much can batches of unordered selections learn?
 
+[Recursive translations](TRANSLATION_LIFT.md) give a polynomial overhead for any fixed number of batches at sufficiently small prediction error.
+
 The [batched selection algorithm](../batches/BATCH_SELECTION.md) makes it
 affordable to use a large family of overlapping uniform matroids.
 Here is a limit on this approach to general basis optimisation.

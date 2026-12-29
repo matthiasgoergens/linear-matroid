@@ -10,6 +10,9 @@ This is a research record, not a claim to have settled the literature.
 ## Where to start
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
+* [Recursive translations](notes/lower-bounds/TRANSLATION_LIFT.md) force
+  Ω_R(n^(1+1/(2^R−1))) work for exact optimisation in R comparison
+  rounds, even allowing unordered selections at their total quota.
 * [Hidden lattice blocks](notes/lower-bounds/LATTICE_ROUNDS.md) show that
   linear work requires Ω(log log n) comparison rounds even to predict
   membership with any fixed advantage over guessing on binary matroids.

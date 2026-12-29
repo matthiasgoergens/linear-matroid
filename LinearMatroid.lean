@@ -1074,3 +1074,4 @@ import LinearMatroid.AnchorBarrier
 import LinearMatroid.SpanSlots
 import LinearMatroid.ParallelSlots
 import LinearMatroid.LatticeRounds
+import LinearMatroid.TranslationLift

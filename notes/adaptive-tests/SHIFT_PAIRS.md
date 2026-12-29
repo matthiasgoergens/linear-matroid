@@ -1,5 +1,7 @@
 # A quadratic cost for guessing where to compare
 
+[Lifting an arbitrary child](../lower-bounds/TRANSLATION_LIFT.md) extends the translation construction to any number of rounds.
+
 [Half elimination](../projections/HALF_ELIMINATION.md) recovers hidden
 adjacent pivotal pairs from their union and one exterior solve.
 

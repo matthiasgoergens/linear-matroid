@@ -1,5 +1,7 @@
 # Linear comparisons require at least doubly logarithmic rounds
 
+[Recursive translations](TRANSLATION_LIFT.md) give a stronger fixed-round exponent for exact optimisation and sufficiently small error, even for multiset selection queries.
+
 A binary matroid can hide a large number of independent two-element
 choices. A useful comparison has to hit the right pair. We hide these
 pairs recursively, using a matrix with many different decompositions
@@ -222,6 +224,29 @@ two labels next. Thus at most 2k labels there have degree at most k.
 Take k/s and the boundary loss sufficiently small. The first lift
 now also uses the field, giving the weaker fixed-round exponent
 1+1/(3^R−1)−o(1), still with the same growing-round obstruction.
+
+## Decoding these orders with one extra round
+
+For the exact prediction construction with a single pair at each
+leaf, the hidden splits can be learned in one round per level.
+Assume h ≥ 4. In the translation and field versions compare a row
+at horizontal unit vector i and height zero against rows at horizontal
+zero and heights 2s−1 for s = 1,…,q. Use any one public local label
+at each point in the field version. These points are valid sources
+for every translation. Scores 2vᵢ and 2s−1 are unequal, so the
+replies determine vᵢ. In the integer lift use row bases at
+(b,2pb) and (0,2pb+(2s−1)b) for s = 1,…,p. They are in the used
+range for every slope and compare 2tb against (2s−1)b after removing
+the common term. In each case only comparisons across children are
+needed, so their interiors can be arbitrary.
+
+After learning all splits, ask every actual leaf pair in one final
+batch. In the integer lift the split cost per parent divided by
+its size is at most 1/(96h²), summable over heights. For the fixed-R
+construction the dq queries per parent are at most linear. Thus
+R+1 rounds suffice with O(n) comparisons on these promised orders.
+This includes the growing-round integer examples that force
+Ω(log log n) rounds. It does not address general orders of the matrix.
 
 ## A limit on universal rank-based skipping
 

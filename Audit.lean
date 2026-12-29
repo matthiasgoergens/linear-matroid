@@ -4524,3 +4524,7 @@ open LinearMatroid
 #print axioms LatticeRounds.supporting
 #print axioms LatticeRounds.collision
 #print axioms LatticeRounds.exposure
+#print axioms TranslationLift.graph
+#print axioms TranslationLift.unique
+#print axioms TranslationLift.eliminate
+#print axioms TranslationLift.quota

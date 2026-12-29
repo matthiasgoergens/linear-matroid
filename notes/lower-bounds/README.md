@@ -47,4 +47,5 @@
 * [`SWING`](SWING.md) — When short proofs fail, the remaining order can be cheap to describe
 * [`SWING_COST`](SWING_COST.md) — Local costs for the order of difficult labels
 * [`TRACE_ERASURE`](TRACE_ERASURE.md) — Charge just the failed tests
+* [`TRANSLATION_LIFT`](TRANSLATION_LIFT.md) — Hiding arbitrary binary matroids by translation
 * [`VERIFY_ORACLE`](VERIFY_ORACLE.md) — What do failed verification reports reveal?
