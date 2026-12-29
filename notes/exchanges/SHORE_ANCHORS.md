@@ -1,5 +1,9 @@
 # Shared deadlines for a projected solve
 
+[Adaptive deadlines](SHORE_ROUNDS.md) target at most 2m labels per pass.
+A long run requires a chain of simultaneous winners with strictly
+increasing prerequisite sets.
+
 Suppose W meets every [possible exchange](SWAP_COMPONENTS.md) under
 the current strict comparison order P. Let C be its complement,
 m = |W| > 0 and L(m) = (1+log* m) log₂(2+2 log* m). We minimise

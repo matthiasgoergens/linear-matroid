@@ -1,5 +1,9 @@
 # Research log
 
+[Adaptive deadlines](exchanges/SHORE_ROUNDS.md) target at most 2m labels per pass.
+A long run requires a chain of simultaneous winners with strictly
+increasing prerequisite sets.
+
 [Shared deadlines](exchanges/SHORE_ANCHORS.md) let one maximum serve
 many outside prerequisite edges. The number of required searches
 can be independent of both height and outside size.
