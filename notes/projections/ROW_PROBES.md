@@ -171,3 +171,7 @@ checks the bounds over all 4,203 matroid, basis and order triples
 through four labels, including 14,193 choices of a nonempty row group.
 It tests all hidden partitions, including 8,195 unseen-row and
 4,179 full-row witnesses.
+
+[Release queues](RELEASE_QUEUES.md) characterise the unseen-row condition
+by ordinary selections for every contraction of reference rows. They
+also give an exact bottleneck algorithm with sparse candidate lists.

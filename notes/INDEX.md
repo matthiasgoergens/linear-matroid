@@ -665,6 +665,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RELEASE_GAP`](rivals/RELEASE_GAP.md) — Splitting before or after a random minor
 * [`RELEASE_MENU`](projections/RELEASE_MENU.md) — Test exponentially many starting pairs with one pilot
 * [`RELEASE_OVERLAP`](projections/RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
+* [`RELEASE_QUEUES`](projections/RELEASE_QUEUES.md) — One selection rule for every release of rows
 * [`RELEASE_RANGE`](layouts/RELEASE_RANGE.md) — How much can a prefix count move under arbitrary releases?
 * [`RELEASE_TAIL`](prediction/RELEASE_TAIL.md) — How likely is a random contraction to miss a set of winners?
 * [`RELEASE_TREE`](layouts/RELEASE_TREE.md) — From a release chain to a release tree

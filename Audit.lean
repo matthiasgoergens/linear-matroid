@@ -4029,3 +4029,7 @@ open LinearMatroid
 #print axioms RowProbes.pure
 #print axioms RowProbes.boundary
 #print axioms RowProbes.rounding
+#print axioms ReleaseQueues.balance
+#print axioms ReleaseQueues.sumBalance
+#print axioms ReleaseQueues.rankIffSelection
+#print axioms ReleaseQueues.forceFull
