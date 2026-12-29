@@ -17547,3 +17547,26 @@ cited SHARED_PADDING reduction in "What this rules out".
 Agreed reading: this defeats raw forced-majority bits as the
 predictor on a family that is as hard as the general problem, and
 says nothing about the comparison complexity itself.
+
+## SHARED_PADDING: the parts PILOT_PADDING relies on, checked
+
+Read at 4679e30. Checked and fine:
+
+- The rank update a′ = min(a+|Y|, b+s(Y)) is a matroid rank: a
+  left label gains iff its old marginal is one and
+  b−a > |Y|−s(Y); a right label gains iff its own marginal is one
+  or that strict inequality holds; b−a falls and the nullity rises
+  under inclusion.
+- Sizes: N = 2k+2tn = 2(t+4)n, rank k+tn = N/2.
+- On a true prefix every earlier factor is full (a = b), so rank
+  adds and greedy decides inside each factor: C wins, each M gives
+  its optimum, each reversed M* gives the complement, D loses.
+- Two bases: an even split has u_j = k/2+jn, so the unused rank
+  k+jn−u_j = 2n ≥ n covers any nullity inside a packet; the last
+  factor fits by size. Complement is again an even split.
+- Projection: a uniform copy among 2t gets δN/(2t) = δ(1+4/t)n
+  expected errors.
+
+Taken on trust (not needed for the two-base reduction itself):
+associativity of the product, self-duality, the connectivity
+bullet, the random-half tail bound, and the partial-score version.
