@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Probe padding](notes/adaptive-tests/PILOT_PADDING.md) embeds arbitrary two-basis problems with growing freedom in both orientations, yet every bounded-block forced majority test with q ≥ 3 predicts only a vanishing fraction of labels in expectation.
+
 [Mixed blocks](notes/adaptive-tests/MIXED_FREEDOM.md) can defeat the binary forest count. On binary matroids, if many labels can reach high thresholds using bounded blocks, disjoint local minima already give many accurate predictions.
 
 [Matroid freedom](notes/adaptive-tests/PILOT_FREEDOM.md) bounds how many sampled copies can win. On two binary bases with blocks of size at most s contained in individual bases, only O(sn/q) labels can reach the majority threshold.

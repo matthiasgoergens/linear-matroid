@@ -4346,3 +4346,4 @@ open LinearMatroid
 #print axioms MixedFreedom.restoration
 #print axioms MixedFreedom.packing
 #print axioms MixedFreedom.rounds
+#print axioms ProbePadding.majority

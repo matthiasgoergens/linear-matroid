@@ -1,5 +1,7 @@
 # How many copies can win after comparisons?
 
+[Probe padding](PILOT_PADDING.md) embeds arbitrary two-basis problems with growing freedom in both orientations, yet every bounded-block forced majority test with q ≥ 3 predicts only a vanishing fraction of labels in expectation.
+
 [Mixed blocks](MIXED_FREEDOM.md) can defeat the binary forest count. On binary matroids, if many labels can reach high thresholds using bounded blocks, disjoint local minima already give many accurate predictions.
 
 The [rigidity examples](PILOT_RIGIDITY.md) have a classical explanation.

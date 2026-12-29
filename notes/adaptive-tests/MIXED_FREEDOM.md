@@ -1,5 +1,7 @@
 # When different blocks can straddle both bases
 
+[Probe padding](PILOT_PADDING.md) embeds arbitrary two-basis problems with growing freedom in both orientations, yet every bounded-block forced majority test with q ≥ 3 predicts only a vanishing fraction of labels in expectation.
+
 The [forest count](PILOT_FREEDOM.md#a-forest-bound-for-binary-matroids)
 uses blocks disjoint from a common basis. Its numerical bound fails
 for mixed blocks, even disjoint pairs whose individual deletion
