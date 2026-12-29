@@ -1,5 +1,7 @@
 # A hidden cut through the actual dependencies
 
+[A short adaptive sequence](../certificates/RANK_PILOT.md) of O(n/log n) set extrema costs expected linear comparisons and lets menu tests bound rank instead of counting competitors.
+
 [The cocircuit test](COCIRCUIT_PROBE.md) proves coverage for adaptive requests with bounded circuit or cocircuit size, including overlapping set extrema.
 
 [Probing both keys](PAIRED_PROBE.md) removes the median tests and allows the public partial order to change between scans.

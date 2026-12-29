@@ -1,5 +1,7 @@
 # Splitting and shared heap views
 
+[A short adaptive sequence](../certificates/RANK_PILOT.md) of O(n/log n) set extrema costs expected linear comparisons and lets menu tests bound rank instead of counting competitors.
+
 We only observe final label sets. The distinction that matters is whether
 a view is specified by rank or by label.
 

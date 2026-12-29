@@ -724,6 +724,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RANK_CUBE`](interleavings/RANK_CUBE.md) — Hidden interleavings survive true rank quotas
 * [`RANK_LIST`](repair/RANK_LIST.md) — Catch any positive fraction of the winners in a short list
 * [`RANK_PATH`](projections/RANK_PATH.md) — When random contractions must expose the same winners
+* [`RANK_PILOT`](certificates/RANK_PILOT.md) — Paying for rank instead of the number of cheaper keys
 * [`RANK_PROFILE`](exchanges/RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
 * [`RANK_SLACK`](trees/RANK_SLACK.md) — One tree can tolerate extra rank
 * [`RANK_SPLIT`](exchanges/RANK_SPLIT.md) — Splitting a strong component at a rank cost

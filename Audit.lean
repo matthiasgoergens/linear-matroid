@@ -4694,3 +4694,9 @@ open LinearMatroid
 #print axioms PaidMenu.missed
 #print axioms PaidMenu.score
 #print axioms PaidMenu.truncateGain
+#print axioms RankPilot.collect
+#print axioms RankPilot.decreasing
+#print axioms RankPilot.pilot
+#print axioms RankPilot.chargeStep
+#print axioms RankPilot.traceBound
+#print axioms RankPilot.rankRule

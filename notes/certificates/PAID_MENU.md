@@ -1,5 +1,7 @@
 # What would decide linear comparisons?
 
+[A short adaptive sequence](RANK_PILOT.md) of O(n/log n) set extrema costs expected linear comparisons and lets menu tests bound rank instead of counting competitors.
+
 For the Las Vegas question one can use a finite game at each size.
 There is also a relaxation in which the player gets advice **after**
 stopping. The advice can name a plan, exceptional keys, the useful

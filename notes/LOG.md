@@ -1,5 +1,7 @@
 # Research log
 
+[A short adaptive sequence](certificates/RANK_PILOT.md) of O(n/log n) set extrema costs expected linear comparisons and lets menu tests bound rank instead of counting competitors.
+
 [The bounded comparison game](certificates/PAID_MENU.md) characterises both outcomes and permits hindsight choices among local certificates.
 
 [A shared matching estimate](certificates/FLOW_SCREEN.md) tests exponentially many plans at once when large matchings can spread across competing pairs.

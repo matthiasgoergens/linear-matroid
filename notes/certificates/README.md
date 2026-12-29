@@ -37,6 +37,7 @@
 * [`PROJECTION_LAYERS`](PROJECTION_LAYERS.md) — Even a linear number of released rows can be too few
 * [`PROJECTION_TREE`](PROJECTION_TREE.md) — A limit on collecting winners from small row projections
 * [`PROXY_LOAD`](PROXY_LOAD.md) — Change the matroid before counting the exchanges
+* [`RANK_PILOT`](RANK_PILOT.md) — Paying for rank instead of the number of cheaper keys
 * [`ROWS`](ROWS.md) — Combining nominations from different bases
 * [`ROW_BLOCKS`](ROW_BLOCKS.md) — Keep any rows and pay only for suspended columns
 * [`ROW_DEFECT`](ROW_DEFECT.md) — When can several row minima be wrong together?
