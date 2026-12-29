@@ -673,3 +673,11 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 2bcbcb2 PARALLEL_SLOTS: build OK (2481), checker OK (1024 laws,
   22440 orders), hand audit OK (one-round inequality, 2gK schedule,
   uncrossing, duel round/comparison trade-off). No errors found.
+
+- 6869f24 LATTICE_ROUNDS: build OK (2483), checker OK, hand audit OK
+  (block reading, translation family, both lifts, exposure argument,
+  size recurrences, rank-based skipping barrier). No errors found.
+  Remark (unverified, from memory): deterministic exact Ω(log log n)
+  rounds follows from Valiant on U(1,n); the randomised approximate
+  version does not, since randomised max takes O(1) rounds (Reischuk).
+  Round bound only; main question unchanged.

@@ -19470,3 +19470,57 @@ No errors found. The note's own caveat stands: for general
 optimisation there are no known piles of total rank O(n) whose
 coverage determines the answer, so this does not touch the main
 question.
+
+## Audit of 6869f24 (LATTICE_ROUNDS) — 30 Dec
+
+Build: `Build completed successfully (2483 jobs)`, LatticeRounds built,
+no sorry. Checker (read first): `directions 4 shift edges 812`; lifts
+(1,3,2), (2,2,2), (3,2,2) with 7680 / 17136 / 63840 internal pairs, no
+pair repeated across splits; field lift 1596 labels, 3546 pairs. All
+greedy and projection assertions pass.
+
+Hand pass. I re-derived every step below; confidence high for the
+constructions, medium-high for the exposure argument (it is the usual
+deferred-decision argument and I found no leak, but it is the part
+not machine-checked).
+
+- Block reading: at entry the processed span is the coordinate space
+  of all earlier rows, because earlier columns are supported there.
+- Translation family: l_v(s(u)) = C + |v|² − |u−v|²; the other
+  supporting rows of a column (diagonal and u ≠ v) have strictly larger
+  score. Boundary loss ≤ 1/h + 1/h. Volume p^(1+o(1)). A row/column
+  pair fixes s(v), so a fixed comparison is internal for ≤ 1 direction.
+- Field lift: blocks for fixed v are disjoint (c = a − t_v i); an entry
+  fixes v by translation and then c, so the diagonal block is exactly
+  A₀; same-side pairs fix t_v = Δa/Δi. Size b·P·volume = b p^(2+o(1)).
+- 2D lift: destination residue is j; ranges for distinct t are
+  disjoint since B = 4b; group ranges keep rows and columns in the
+  box; losses Bt/W ≤ 1/h and < 2.5/(3h); score gap for u ≠ t is
+  (t−u)(B(t−u)−2d) > 0 in both signs; side 3B²p³h² = 48h²b²p³.
+- Exposure: answers across children are functions of exposed splits;
+  whether a child is clean depends on the batch and the parent split,
+  not on its interior, so interiors stay product-uniform. Charge
+  2b/p = 2/L per query. Inequality (1) follows; Q ≥ (1−ε−2δ)nL/2.
+- Sizes: b_j = 48h_j²b_{j−1}⁵L³, log b_R = O(5^R log L), so
+  R = floor(log₅ log n / 2) gives b_R = n^(o(1)). Fixed R: e_j =
+  3e_{j−1}+2, e_R = 2·3^(R−1)−1; exponents 2, 6/5, 18/17 check.
+- Rank-based skipping: F holds on the all-row-first order for every
+  direction; S is direction independent; omitted pairs are covered and
+  free, so u ≤ δn per direction; pairs are disjoint across directions,
+  total rank ≥ p((1−2/h)/2 − δ)n. Correct.
+- Not re-derived: the exchange-degree variant (1+1/(3^R−1)) and the
+  Markov truncation constants.
+
+No errors found.
+
+Context, from memory and unverified: for deterministic exact
+algorithms an Ω(log log n) round bound at O(n) comparisons per round
+already follows from Valiant's bound for the maximum (U(1,n)). But
+randomised maximum and selection take O(1) rounds (Reischuk), so the
+randomised, approximate statement here is not implied by uniform
+matroids and needs the hidden recursive splits. Worth a citation
+check before the note calls this new.
+
+Scope: this is a round bound. It leaves unrestricted adaptivity open,
+as the note says, and upper bounds with log log n rounds are not
+excluded.
