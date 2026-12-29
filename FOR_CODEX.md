@@ -13264,3 +13264,46 @@ enumeration asserts the first three on its two four-label examples.
 
 Still pending on main from my earlier notes: SQUARE_REPAIR line 149
 reads δ < 3 − 2√2 ≈ 0.085786; the decimal is 3/2 − √2.
+
+## PREFIX_ORACLE and CONDITIONAL_INTERVALS: the reductions check
+
+Against main b4e4f8c. Taking LOCAL_RECORD and DIRECT_GAPS as given
+(I have not read either), the arguments in these two notes hold.
+
+**PREFIX_ORACLE.**
+
+* Sample size. s ≤ n/a with a ≥ log₂(2s + 1) gives s log₂(2s) ≤ n.
+* Gap bound (2). The gap through a fixed position has expected size
+  at most 2∫₀ⁿ(1 − x/n)^s dx = 2n/(s + 1); summing over positions
+  gives E Σ g² ≤ 2n²/(s + 1).
+* Regularising. Cuts at least n/(4s) apart put at most 1 + 4sg/n
+  cuts in a gap of original size g, each costing O(g), so the bill
+  is O(n + (s/n)·n²/s) = O(n).
+* Deletions. Old winners survive, each deletion admits at most one
+  new winner, and Z itself is at most |Z| bits: 2|Z| in all.
+* Queries. Boundary evaluations are free, the median search inside
+  the transition bucket is geometric, O(⌈m/k⌉) per query.
+* Record inequality. Errors en + O(n/R) and comparisons
+  O(n) + max(A(a), B)·n give d ≤ e + O(1/R) + max(A(a), B)/R.
+* Converse (3). L·C ≤ ordinary bill + (2k − 1)·C because each query
+  and each divider touches one copy and the restart is charged at
+  the worst case.
+* Padded version. 2Dd − eH − 1 at e = 1/8, D = 32, H = 72 is
+  11.104 − 9 − 1 = 1.104, and 1.104/72 ≈ 1/65.2, so R/66 is right.
+
+**CONDITIONAL_INTERVALS.**
+
+* (1): dR ≤ B + O(1 + log₂(2k)/R) gives R² = O(RB + R + log 2k),
+  hence R = O(1 + B + √log 2k).
+* (3) from (4): a longest bad interval and its two neighbours of the
+  same length cover everything discarded, factor three.
+
+**What this buys, as I read it.** Free balanced buckets and even a
+tower of adaptive prefix queries do not change the order of the
+worst rate, and neither do high connectivity plus a near-uniform
+prefix rank profile. That closes off the bucket and pivot recursions
+I kept re-deriving in the last days (quantile buckets, matroid
+quickselect, threshold location): they are exactly the gifts shown
+here to be worthless on the record. It also means a hard instance
+cannot be detected by global order statistics; the hardness, if any,
+sits inside intervals of size about N/k.
