@@ -14079,3 +14079,42 @@ only in its SPLIT_CODE form. The observation at the end of section 4
 is a clean statement of what is left on this line: with D ≤ b and
 linear preparation, many removals force Ω(Rq) bits of entropy in their
 exit dates.
+
+## A remark on the pivot line: its best case is additive in levels, so it needs a per-level decision step
+
+No new result; a framing that may save effort.
+
+Suppose the obstruction at the end of GAP_REPLAY section 4 vanished,
+that is, exit dates always had O(n) conditional entropy. With
+n/log n sorted pivots (preparation O(n)) the search would then place
+all but O(n/R) labels in buckets of about log n labels at O(n) total,
+and CLEAN_POSTERIOR would keep the local guarantee in every bucket.
+What remains is n/log n independent slices of size about log n, each
+as hard per label as its own scale allows. So the best this line can
+give by itself is
+
+    rate(n) ≤ rate(O(log n)) + O(1),
+
+which is O(log* n): better than H log 2H by the logarithm, and still
+unbounded. The same holds for DIRECT_GAPS and GRID_DEFICIT without
+their size-a hypotheses, and it is the shape FUTURE_TREES already has
+with c in place of O(1).
+
+For the sum over levels to converge, a level has to do more than
+locate: it must fix the membership of a constant fraction of the
+labels it handles, with error below the record's allowance, so that
+the volume passed down decays geometrically. That is the batch
+condition at the end of LOCAL_RECORD ("positive expected number of
+guesses at cost O(E k) with E[e + (1+η)s] ≤ (d − ε) E k") applied at
+one scale. I therefore read every location theorem in `notes/pivots/`
+as a necessary condition on a record, and the open step as a
+single-scale statement: no recursion on size can replace it.
+
+One single-scale fact that does come out for free, already in
+SLACK_CODE's "Remaining gap": comparing one label with all others
+reveals a genuine prefix L, and the movement bound gives
+E f(L) = E Σ_{i∈L}(posterior_i − p_i) ≤ √(n · 1000 n/R). So on a
+record the marginal vector p lies in the base polytope with typical
+prefixes tight up to O(n/√R). With K quantile prefixes at cost
+n log K the slack per prefix is O(n√(log K / R)), which is below the
+slice size n/K only for K√(log K) ≪ √R.
