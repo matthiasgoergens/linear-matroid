@@ -4133,3 +4133,9 @@ open LinearMatroid
 
 #print axioms StopGame.test
 #print axioms StopGame.liftBound
+#print axioms PivotEscape.deleted
+#print axioms PivotEscape.contracted
+#print axioms PivotEscape.badReport
+#print axioms PivotEscape.endBudget
+#print axioms PivotEscape.absorb
+#print axioms PivotEscape.escape

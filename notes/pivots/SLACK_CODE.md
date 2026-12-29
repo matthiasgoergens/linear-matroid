@@ -1,5 +1,7 @@
 # Locate many pivots using the slack of the cuts alone
 
+[Many adaptive pivots](PIVOT_ESCAPE.md) catch few threshold partners on a hard prior, even without a total slack hypothesis.
+
 [Refinement histories](REFINEMENT_HISTORY.md) show that adjacent greedy answers can change n(L+1)/2 bits in total on a balanced tree of depth L, even for binary matroids.
 
 The [rank forecast](PREFIX_FORECAST.md) pays the independent rounding

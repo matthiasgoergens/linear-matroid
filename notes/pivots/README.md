@@ -15,6 +15,7 @@
 * [`PACKET_PRICE`](PACKET_PRICE.md) — Paying once for each hidden interval
 * [`PAIR_ENVELOPE`](PAIR_ENVELOPE.md) — The smallest paired extension
 * [`PARTNER_CODE`](PARTNER_CODE.md) — Finding the splits from a forest of threshold partners
+* [`PIVOT_ESCAPE`](PIVOT_ESCAPE.md) — How many actual competitions can many pivots catch?
 * [`PIVOT_TAGS`](PIVOT_TAGS.md) — Random pivots can split components independently
 * [`PREFIX_FORECAST`](PREFIX_FORECAST.md) — Predicting positions among many pivots by rank alone
 * [`PREFIX_MENU`](PREFIX_MENU.md) — How far short prefix lists take us
