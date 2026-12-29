@@ -1,5 +1,7 @@
 # How many approximate answers can we afford to guess?
 
+[Repeating a fixed block](PRODUCT_ROWS.md) raises the tolerance to n/12 mistakes and allows exponentially many guesses with exponentially small excess success.
+
 Consider the [one-bit game](LAST_BIT.md) on K = 2^(Ln) public orders
 with one uniform hidden row. Fix any positive constant C and put
 

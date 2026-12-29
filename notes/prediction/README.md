@@ -46,6 +46,7 @@
 * [`PROBE_POOL`](PROBE_POOL.md) — Choose the inspected labels before learning any anchor prices
 * [`PRODUCT_GRID`](PRODUCT_GRID.md) — Predict almost the entire basis in one batch
 * [`PRODUCT_PIVOTS`](PRODUCT_PIVOTS.md) — Independent weights give useful comparisons
+* [`PRODUCT_ROWS`](PRODUCT_ROWS.md) — One comparison short, with a linear allowance for mistakes
 * [`RARE_SCALE`](RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits
 * [`REBASE`](REBASE.md) — Which part of a random minor should we keep?
 * [`RECORD_RATE`](RECORD_RATE.md) — What would the hardest priors have to look like?

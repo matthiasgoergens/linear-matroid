@@ -1076,3 +1076,4 @@ import LinearMatroid.ParallelSlots
 import LinearMatroid.LatticeRounds
 import LinearMatroid.TranslationLift
 import LinearMatroid.ReplayLimit
+import LinearMatroid.ProductRows

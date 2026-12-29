@@ -4537,3 +4537,4 @@ open LinearMatroid
 #print axioms ReplayLimit.Witness.signedBill
 #print axioms ReplayLimit.Witness.step
 #print axioms ReplayLimit.Witness.margin
+#print axioms ProductRows.transfer

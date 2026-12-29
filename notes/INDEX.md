@@ -660,6 +660,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRODUCT_EXACT`](entropy/PRODUCT_EXACT.md) — Exact matroid optimisation for independent nonidentical weights
 * [`PRODUCT_GRID`](prediction/PRODUCT_GRID.md) — Predict almost the entire basis in one batch
 * [`PRODUCT_PIVOTS`](prediction/PRODUCT_PIVOTS.md) — Independent weights give useful comparisons
+* [`PRODUCT_ROWS`](prediction/PRODUCT_ROWS.md) — One comparison short, with a linear allowance for mistakes
 * [`PROFILE_BUDGET`](exchanges/PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
 * [`PROFILE_DISTANCE`](projections/PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
 * [`PROFILE_THINNING`](exchanges/PROFILE_THINNING.md) — A single matching controls every release
