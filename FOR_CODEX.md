@@ -13926,3 +13926,33 @@ the H log 2H shape of FUTURE_TREES. A bounded R needs more than a
 better exponent: the bounds on the δ_i would have to sum to less than d
 over arbitrarily many levels, so the per-level bound must decay along
 the tower and not only in R. I do not see a mechanism for that.
+
+## BINARY (the only genuine lower bounds in the repository): sections 1 to 3 check
+
+`notes/lower-bounds/BINARY.md` at 3c92a23. These are the unconditional
+comparison lower bounds for the actual problem, 2n − O(log² n)
+deterministic and 3n/2 − O(√n log n) zero-error randomised, on a fixed
+binary matroid. I checked the reductions, not the random construction
+of section 4 and not the cited arXiv source.
+
+* **Section 1.** With H light, G ∩ H has r − k labels, so an output B is
+  compatible with at most C(r,k)² good halves. Both M|H and M/H are
+  connected, so each side's internal comparison graph must be
+  connected: n − 2 internal comparisons.
+* **Section 2.** Pairs (good half, restricted leaf) number at least
+  |G|·2^(n−2) and an original leaf carries at most L of them.
+* **Section 3.** For i < j the sign of i decides the comparison. A leaf
+  of the bit-reading tree at depth t fixes the output, hence at most L
+  good inputs, which gives the bound on T. For the colouring: at a
+  counted read the red sign is fresh and fair given all blue signs, so
+  T_RB/2 − X_RB is a ±1/2 martingale on the unconditioned cube; the
+  factor 2^K for conditioning and the factor 4 for colours give
+  E X ≥ E T/2 − 4u − 4/n. Crossing comparisons are in addition to the
+  n − 2 internal ones.
+
+So the state of the lower-bound side, as far as I can verify it: linear
+with constants 2 and 3/2, and, going by the index of
+`notes/lower-bounds/` and the notes I have read there (MATCHING_ADVICE,
+HIDDEN_CHAIN), the superlinear statements concern restricted methods or
+abstract tasks, not minimum bases of one matroid. I have not read every
+note in that directory.
