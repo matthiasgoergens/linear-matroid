@@ -1,5 +1,7 @@
 # Charge only the demand trapped inside a resource set
 
+[Matroid freedom](PILOT_FREEDOM.md) bounds how many sampled copies can win. On two binary bases with blocks of size at most s contained in individual bases, only O(sn/q) labels can reach the majority threshold.
+
 [When scaling leaves ranks unchanged](PILOT_RIGIDITY.md), every majority test with q ≥ 3 rejects every label. Some binary matroids force this for all exact block presentations even with linear-size blocks, in both orientations.
 
 Suppose m cheap labels and m dear ones all qualify for the same

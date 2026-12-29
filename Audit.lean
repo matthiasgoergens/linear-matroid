@@ -4339,3 +4339,6 @@ open LinearMatroid
 #print axioms PilotRigidity.singleton
 #print axioms PilotRigidity.collect
 #print axioms PilotRigidity.rigid
+#print axioms PilotFreedom.step
+#print axioms PilotFreedom.pack
+#print axioms PilotFreedom.threshold

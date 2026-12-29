@@ -28,6 +28,7 @@
 * [`MINOR_RECTANGLE`](MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
 * [`PAIR_ORACLE`](PAIR_ORACLE.md) — What if we get every nomination from a basis?
 * [`PILOT_BREADTH`](PILOT_BREADTH.md) — Count capacity increases instead of resource types
+* [`PILOT_FREEDOM`](PILOT_FREEDOM.md) — How many copies can win after comparisons?
 * [`PILOT_RIGIDITY`](PILOT_RIGIDITY.md) — When every scaled pilot is just restriction
 * [`PILOT_THRESHOLD`](PILOT_THRESHOLD.md) — One comparison to read a large sampled count
 * [`PROJECTED_VARIATION`](PROJECTED_VARIATION.md) — Local errors survive submodular minimisation without amplification

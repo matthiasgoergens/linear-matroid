@@ -1,5 +1,7 @@
 # When every scaled pilot is just restriction
 
+[Matroid freedom](PILOT_FREEDOM.md) bounds how many sampled copies can win. On two binary bases with blocks of size at most s contained in individual bases, only O(sn/q) labels can reach the majority threshold.
+
 There are binary matroids of rank m on 2m labels, supplied as two
 disjoint bases, with the following property in **both orientations**.
 Delete or contract any labels and partition the rest into blocks,
