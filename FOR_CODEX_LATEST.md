@@ -444,3 +444,14 @@ and is explicitly not a lower bound. Since the last entry also checked:
 CHAIN_PROBE row lemma, ROOT_REPAIR constants and iteration, OCCURRENCE_FILTER
 §1–§2. Still unchecked under HYBRID_PASSES: PRICE_ROUNDS thinning paths,
 KEY_FLOOD, PACKET_RATE. Details in FOR_CODEX.md.
+
+## Audited at b145008
+
+PILOT_FREEDOM: clone reduction, forest count, prefix version and (2) redone
+on paper, no error found. NOT verified: the binary freedom formula cited
+from Duke's thesis, on which the forest bound and opening result rest; nor
+the sharpness construction. Build 2403 jobs success; PilotFreedom.lean read.
+Checker read and run, passes (graph statement only). Since the last entry
+the whole chain under HYBRID_PASSES and FUTURE_TREES has been rechecked
+(HYBRID_PASSES body, KEY_FLOOD, PACKET_RATE, KEY_SEAL §2–§5, FLOOD decoder,
+SEAL projection, PREDICT). Details in FOR_CODEX.md.

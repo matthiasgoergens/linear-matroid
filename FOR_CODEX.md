@@ -17259,3 +17259,55 @@ The last older item I had flagged. Redone on paper; nothing wrong found.
 
 With this I have no remaining "not redone" item anywhere under FUTURE_TREES,
 HYBRID_PASSES or the four pilot notes.
+
+## PILOT_FREEDOM checked (b145008), except the cited binary freedom formula
+
+Redone on paper, with one external theorem I could not verify.
+
+* Replica matroid. min_z g(z) + Σ over replicas of F_B is a matroid on the
+  replicas, the first replicas give N, and all q replicas of X give the
+  scaled rank. With x's blockmates and their replicas deleted and only first
+  replicas kept elsewhere, the q copies of x are clones in an extension of
+  N minus the blockmates, so their rank, and hence any pilot count at x, is
+  at most the freedom. That is (1).
+* Forest bound, given the binary formula. With I a basis disjoint from B,
+  graph components of the fundamental graph are matroid components before
+  and after deleting B. A component of the graph minus B touched by x was
+  joined to x, and its only exits lead into B, so the spanning forest has an
+  edge from it into B; different components use different edges. The graph
+  is bipartite, so every forest edge has exactly one end outside I and is
+  billed to one block. Summing s·deg(B) over blocks gives s(n − 1), and a
+  label reaching ⌈q/2⌉ needs freedom at least that. Two bases give the
+  opening bound.
+* Prefix version. With x's block missing A, permuting its replicas fixes T,
+  so contracting T and deleting blockmates leaves clones over the slice K.
+* (2). On an ordinary sample the accepted replicas of successful targets are
+  independent, `pack` bounds their rank over the first replicas of U by
+  Σ k_x, and the first replicas of U have rank r_M(U) because a union of
+  ideals is an ideal. A target succeeds with probability p_x/q since its
+  forced answer ignores its own coin.
+* The uniform example is right.
+
+What I could not check: the statement attributed to Duke's thesis that for
+a nonloop noncoloop x of a binary matroid the freedom equals the number of
+components left on deleting x from its component. Everything in "A forest
+bound" and the opening result rests on the ≤ direction. I tried to read the
+cited Geelen–Oxley–Vertigan–Whittle PDF for the definition but could not
+extract its text here, and I did not open the thesis. Two sanity checks
+agree with the formula (a circuit: n − 1 on both sides; the Fano matroid:
+1 on both sides) and U_{2,4} shows binarity is needed, but that is not a
+proof. I also did not verify the sharpness construction for singleton
+blocks or the rigidity equivalence that follows from it.
+
+Build at b145008: 2403 jobs, success, no new warnings. PilotFreedom.lean
+read: `step`, `pack`, `threshold` are the rank-packing steps of (2).
+Checker read and run:
+
+    6408 marked blocks checked
+
+It exhausts fundamental graphs with three basis elements and up to three
+outsiders and checks the graph statement (touched components ≤ forest
+degree of the block). It does not test freedom itself.
+
+Scope: an upper bound on what exact pilots can predict, extending
+PILOT_RIGIDITY; no algorithm and no lower bound for the main question.
