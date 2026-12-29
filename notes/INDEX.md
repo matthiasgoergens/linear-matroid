@@ -795,6 +795,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPAN_BATCH`](batches/SPAN_BATCH.md) — Spanning the heavier neighbours at logarithmic cost
 * [`SPAN_DELAY`](boundaries/SPAN_DELAY.md) — How much rank does it cost to suppress external winners?
 * [`SPAN_GAP`](certificates/SPAN_GAP.md) — Counting false span predictions without a representation
+* [`SPARSE_COVER`](certificates/SPARSE_COVER.md) — One comparison transcript protects every small cover
 * [`SPARSE_DELETION`](certificates/SPARSE_DELETION.md) — Removing vertices to leave a tractable graph
 * [`SPARSE_HISTORY`](layouts/SPARSE_HISTORY.md) — A logarithmic charge at each gap
 * [`SPARSE_MAXIMA`](batches/SPARSE_MAXIMA.md) — Correcting a sparse set of wrong maxima

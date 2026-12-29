@@ -43,6 +43,7 @@
 * [`SHIFT_LOAD`](SHIFT_LOAD.md) — Choosing the groups can take a linear number of comparisons
 * [`SLIDING_SWEEP`](SLIDING_SWEEP.md) — Only later centres can force a payment
 * [`SPAN_GAP`](SPAN_GAP.md) — Counting false span predictions without a representation
+* [`SPARSE_COVER`](SPARSE_COVER.md) — One comparison transcript protects every small cover
 * [`SPARSE_DELETION`](SPARSE_DELETION.md) — Removing vertices to leave a tractable graph
 * [`STABLE_MATCHING`](STABLE_MATCHING.md) — Pay the log-log factor only on matched pairs
 * [`STAR_DELETION`](STAR_DELETION.md) — Leave two improving exchanges per outsider

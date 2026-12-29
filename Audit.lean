@@ -4050,3 +4050,8 @@ open LinearMatroid
 #print axioms OutsiderSpan.lift
 #print axioms OutsiderSpan.skipColumn
 #print axioms OutsiderSpan.extendReport
+#print axioms SparseCover.trace
+#print axioms SparseCover.budget
+#print axioms SparseCover.errors
+#print axioms SparseCover.comparisons
+#print axioms SparseCover.extend

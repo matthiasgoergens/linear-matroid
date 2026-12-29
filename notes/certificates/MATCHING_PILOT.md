@@ -1,5 +1,9 @@
 # Finding a small set of exceptions to a matroid split
 
+[Simultaneous cover extensions](SPARSE_COVER.md) preserve every cover
+up to a relative increase in size, with linear expected comparisons
+when the hidden matching size is O(n/log n).
+
 [Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
 exchanges in any public priority order. Decreasing prices give a
 factor-two approximation at every cardinality budget. The required
