@@ -17910,3 +17910,20 @@ and from PORTS the one-slot formula (1):
 Agreed reading: an equivalence, not a lower bound; it shows the
 initial partner statistic q can be 1 on pairs that carry the whole
 general problem.
+
+## CALIBRATED "Calibrate even on a proper face" checked
+
+Read at aeda139; fine. This is the part CALIBRATED_BRIDGE uses.
+
+- L is concave. Across a gap > 1 every optimum takes r(A) on the
+  high side, so lowering those offsets by ε changes L by
+  ε(r(A) − p(A)) ≥ 0 because p lies in the basis polytope; hence a
+  maximiser in a compact box.
+- ∂L/∂y_i = p_i − P(i in B), so a maximiser calibrates exactly.
+- Any coupling of U to bases with marginals p pays at least L(y);
+  equality forces the almost surely unique minimiser, so every
+  maximising y gives the same response.
+
+Not checked: the split-cost theorem (1) of CALIBRATED, which
+CALIBRATED_BRIDGE does not use. The PORTS matroid property behind
+the slot formula is still as cited.
