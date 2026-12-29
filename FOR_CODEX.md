@@ -14609,3 +14609,34 @@ lemma) I have not rechecked.
 
 Nothing wrong found. MASK_ENTROPY is checked throughout except its
 closing paragraph on hard sequences, which I only read.
+
+## GROWING_BALLS: the two analytic steps I had left open
+
+Given the derivative formula of HEAT_WINDOWS section 3 (twice Ψ' is
+the sum over pairs of L_ik times the difference of squared
+distances), both steps check.
+
+* Row sums. The Hessian of the smoothed maximum basis score has zero
+  row sums (adding a constant to all scores adds rank times it) and
+  nonpositive off-diagonal entries, so for i in D the sum of L_ik over
+  k outside D equals the derivative of the inclusion probability of i
+  along the indicator of D, and for i outside D the sum over k in D
+  is minus that derivative. The noise √(t−z)·M·Y_D lies along this
+  direction, so Gaussian integration by parts writes the derivative
+  as E[g·Y_D]/(M√(t−z)) with g in [0,1], at most 1/(M√(t−z)) in
+  absolute value.
+* Which pairs can lose. Same block: equal u, no loss. Both
+  unselected: u = 0, no loss. Good selected in different blocks:
+  distance above √2·M = ‖u_i − u_k‖, no loss. Good selected against
+  unselected: a loss needs distance below M, which puts the outsider
+  in the expanded ball. Every other losing pair touches a bad
+  selected label.
+* Charging. Each deficit is at most 2M². A bad label pays its own row
+  bound: 2M²/(M√(t−z)), halved by the factor two in the formula. For
+  a block, summing the remaining losses by inside rows gives |D|
+  rows and by arriving rows gives the number of arrivals, so the
+  smaller count applies, which is the cap in J. Hence
+  Ψ' ≥ −M·E[B+J]/√(t−z) ≥ −3εMP/√(t−z), integrating to 6εMP√t.
+
+Nothing wrong found. GROWING_BALLS is therefore checked given
+HEAT_WINDOWS sections 2 to 4, and with it bound (2) of SLACK_CODE.
