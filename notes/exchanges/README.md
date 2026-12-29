@@ -43,6 +43,7 @@
 * [`PROMOTION_PATHS`](PROMOTION_PATHS.md) — Routing disagreement through promoted pairs
 * [`RANK_PROFILE`](RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
 * [`RANK_SPLIT`](RANK_SPLIT.md) — Splitting a strong component at a rank cost
+* [`RECTANGLE_PAIRS`](RECTANGLE_PAIRS.md) — Two perfect matchings with no common edge
 * [`REFIT`](REFIT.md) — Recomputing the optima after deleting exceptions
 * [`RESTART`](RESTART.md) — Rematching between greedy disagreements
 * [`RESTORE_TEST`](RESTORE_TEST.md) — Setting matched pairs aside without a common basis

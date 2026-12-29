@@ -1,5 +1,9 @@
 # Research log
 
+[Two perfect matchings with no common edge](exchanges/RECTANGLE_PAIRS.md)
+lose nearly 5k/2 pairs after removing k labels in binary matroids.
+This is sharp for a recursive family of rectangle layouts.
+
 [Routing through promoted pairs](exchanges/PROMOTION_PATHS.md) forces
 path covers on every subset where two surviving matchings disagree,
 with simultaneous disjoint routes at each price threshold.
