@@ -18353,3 +18353,33 @@ again asks for public blocks in which most losers follow their
 block's winners at the sampled resolution, as in BLOCK_FIT. On
 adjacent parallel pairs with pair blocks nothing is exposed. I
 have no example either way for well-connected matroids.
+
+## BLOCK_GUARD checked (27ca59d)
+
+Build at 27ca59d: 2421 jobs, success. BlockGuard.lean read: no
+sorry. Checker diff read, then run: `Counter({'nested samples':
+343980, 'promotions': 149816, 'rank tests': 62580, 'guard orders':
+52920, 'required exposure': 13624, 'joint exposures': 1866,
+'inputs': 210})`.
+
+(1) re-derived term by term, nothing wrong:
+
+- Bad labels: every downset member is in the pool, so badness
+  needs the last l of them unsampled; fixed per y, so n·e^(−l/D).
+- R ≤ b(l−1) deterministically. s is monotone along P, equals w
+  off R and equals t at protected winners, so the s-order is the
+  true order with only R advanced.
+- A protected winner's s-predecessors are t-predecessors (s ≥ t),
+  so it wins; a true loser off R keeps all true predecessors
+  (s ≤ w), so it loses. With t(y) > w(x) = s(x) the protected
+  winner is a later winner in a piece of each original block of
+  x, so x is exposed for the original blocks.
+- Stretch: a sampled piece member in (w(x), w(y)] lies in the pool
+  of y, so y would be a good winner above w(x); b·l plus fixed
+  windows m·e^(−l/D).
+- Parameters: bl ≤ (aCc + ad/A)n; sample comparisons A·m.
+
+Reading agreed: a sufficient condition (X(ηn) ≤ n/50 after linear
+preparation on every minor) with a constant coefficient, replacing
+the sum over thinning levels in BLOCK_RESTORE (5); no universal
+construction, as the note says.

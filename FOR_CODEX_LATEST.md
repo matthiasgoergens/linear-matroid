@@ -525,3 +525,8 @@ the SHUFFLE_BARRIER padding lemma and the TABLE_RANK heap encoding.
 Build 2419 jobs OK, checker run (210 inputs, 343980 nested
 samples), hand re-derivation OK, no errors. The uniform example
 was not re-derived.
+
+## Audited at 27ca59d (BLOCK_GUARD)
+
+Build 2421 jobs OK, checker run (52920 guard orders, 1866 joint
+exposures), hand re-derivation of (1) OK, no errors.
