@@ -645,3 +645,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - ce69dbd MINOR_WALK: build OK (2469), checker OK, hand audit OK
   (sandwich, single anchor, centroid split, failure charge), batch
   subroutines taken as given. No errors found.
+
+- 1159647 BLOCK_WALK: build OK (2471), checker OK, hand audit OK
+  (bracket, 2d(P) identity, laminar regions, weighted expansion);
+  CUT_LOAD and batch bound taken as given. No errors found.

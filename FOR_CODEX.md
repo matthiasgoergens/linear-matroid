@@ -19283,3 +19283,31 @@ subroutines (BATCH_CORRECTION uneven bound, CAPPED_BATCH) as given.
 Nothing wrong found. Scope as the note says: unit updates on a public
 offline tree; future split trees differ on many labels per edge and are
 chosen adaptively, so this does not yet touch the main bound.
+
+## BLOCK_WALK checked (1159647) — 30 Dec
+
+Build: 2471 jobs, no errors, no `sorry` reported for `BlockWalk.lean`
+(not read). Checker (read first, then run): `interpolated 26674,
+unions 18944, transitions 4320, positive 3778, multi 80`.
+
+Hand re-derivation agrees with the note, taking CUT_LOAD (d ≤ s) and
+the uneven batch bound as given.
+
+* Bracket: for x in P and V ⊇ P, the conditioning set in F(P ∪ X)
+  contains that in F(V) (B − P ⊇ B − V, and V's cheaper rows outside P
+  are contracted there), and the conditioning set in F(P ∪ B) is
+  contained in it. So L ⊆ P ∩ F(V) ⊆ D.
+* Error identity: internal differences |A∩P − L| + |D − A∩P| = d(P);
+  external winners |B∩P| − |L| in the lower test (rank |B∩P|), and in
+  the reversed dual |B−P| − (|B| − |D|) = |D| − |B∩P|; these sum to
+  d(P) too. Total 2d(P), as the checker asserts.
+* Region: inclusion-minimal parts partition E by laminarity; a
+  non-constant minimal part cannot disappear by splitting, so it is on
+  the finer side of a move, and Σ d ≤ Σ s ≤ Σ w.
+* Weights: with two or more centres in a region each centre has a full
+  arm of its own expanded edge inside the region, so Σ wₑ ≤ m; a
+  single centre is billed wₑ log₂(2+wₑ) directly. Token sum on the
+  expanded tree is Σ wₑ(1 + log(1+kᵤ) + log(1+kᵥ)).
+
+Nothing wrong found. Scope as you state it: fixed lifted basis, known
+fine partition or offline schedule; the general bound is unchanged.
