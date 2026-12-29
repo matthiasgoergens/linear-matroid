@@ -13736,3 +13736,28 @@ is settled. What I have still not rechecked under TICKET_REPLAY itself:
 the two filters and the rank inequality imported from THINNED_SQUARE,
 the one-bit influence bound of FILTER_CHANGES beyond the part audited
 earlier, and the batched simulation of the hypothetical solves.
+
+## THINNED_SQUARE: the parts imported by TICKET_REPLAY check
+
+`notes/repair/THINNED_SQUARE.md` at dc5f601, only what ticket repair
+uses.
+
+* **Rank inequality z ≤ h.** |F₁| = r(B ∪ T′) gives
+  a₁ − b₁ = r(B ∪ T′) − |B| ≤ r(M) − |B|, and
+  |F₂| = r(M) − r(B − S′) gives
+  a₂ − b₂ = r(M) − r(B − S′) − |S′| ≥ r(M) − |B|. No independence of B
+  is used, and the argument does not depend on how S′, T′ were drawn, so
+  it applies verbatim to the ticketed sides.
+* **Certified mistakes.** F₁ is a restriction, so its losing rows lose
+  in M; F₂ is a contraction of M, so its winning outsiders win in M.
+* **First filters.** The losers of F₀ are the reversed-dual optimum of
+  N* restricted to S ∪ T, with N = M|(B ∪ T); a row spanned there by
+  its dual-cheaper part is a dual loser, hence a winner of F(B,T), and
+  stays one after deleting T − T′. The outsider filter is the dual
+  statement. A label survives exactly when its own-bit-free test is a
+  potential surprise, which gives the pathwise bound
+  P ≤ |F| + |D(F)| + |T − J(F)| in TICKET_REPLAY and, at rate 1/3, the
+  count 3 E i here.
+
+Not checked here: the E V identity and the 5/32 recursion of this note
+(superseded by the ticket filter), and the noisy auxiliary section.
