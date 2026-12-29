@@ -3901,3 +3901,7 @@ open LinearMatroid
 #print axioms CoverRepair.diagonal
 #print axioms CoverRepair.account
 #print axioms CoverRepair.visits
+#print axioms SwingCover.finish
+#print axioms SwingCover.radius
+#print axioms SwingCover.charge
+#print axioms SwingCover.transfer

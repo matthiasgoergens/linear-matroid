@@ -75,6 +75,7 @@ def check(columns, edges):
                 valid += 1
         assert valid <= sigma[v]**len(xs)
 
+    proof = {}
     table = {}
     costs = {}
     far = 0
@@ -129,8 +130,65 @@ def check(columns, edges):
                     assert admitted*c == (1-admitted)*price
             else:
                 assert decision == (optimum >> x & 1)
+                proof[a,x] = (x,lo) if decision else (hi,x)
             table[a, x] = decision, score
         assert mass <= 5*s*len(xs)
+
+    # Determine initial possible exchanges independently by adjacent swaps.
+    legal = {pi:greedy(pi) for pi in permutations(labels)
+             if all(pi.index(x) < pi.index(y) for x,y in edges)}
+
+    def swaps(worlds):
+        return {tuple(sorted(pi[i:i+2])) for pi in worlds for i in range(n-1)
+                if (q := pi[:i]+pi[i:i+2][::-1]+pi[i+2:]) in worlds
+                and legal[pi] != legal[q]}
+
+    possible = swaps(legal)
+    penalties = [sum(x not in v and y not in v for x,y in possible) for v in members]
+
+    @lru_cache(None)
+    def race(pilot, omitted):
+        # Keep pair tests, the sorted chain and membership witnesses.
+        # Failed range comparisons need not be kept.
+        selected = pilot
+        tested = set()
+        cost = [0]*n
+        visits = [0]*n
+        for x in members[omitted]:
+            v = pilot | (1 << x)
+            span = min((members[t][-1]-members[t][0]+1
+                        for t in rules[x] if not t & ~v), default=n)
+            cost[x] = span.bit_length()
+        while True:
+            edge = next(((a,b) for a,b in sorted(possible)
+                         if (a,b) not in tested and omitted >> a & 1 and omitted >> b & 1),None)
+            if not edge:
+                break
+            tested.add(edge)
+            for x in edge:
+                visits[x] += 1
+                decision, _ = table[selected,x]
+                if decision is not None:
+                    assert decision == optimum >> x & 1
+                elif costs[selected,x] <= visits[x]:
+                    selected |= 1 << x
+                else:
+                    assert visits[x] < cost[x]
+                    continue
+                omitted ^= 1 << x
+        assert all(len(tested) <= p+sum(1+cost[x] for x in v)
+                   for p,v in zip(penalties,members))
+        fixed = full ^ (selected | omitted)
+        tests = [proof[selected,x] for x in members[fixed]] + list(tested)
+        worlds = {pi for pi in legal
+                  if all(a < 0 or b >= n or pi.index(a)<pi.index(b) for a,b in tests) and
+                  [x for x in pi if selected >> x & 1] == members[selected]}
+        residual = swaps(worlds)
+        assert all(sum(x in e for e in residual) <= 1 for x in labels)
+        # The fixed bits were certified again on the grown chain.
+        assert all(legal[pi] == optimum for pi in worlds
+                   if all(pi.index(x)<pi.index(y) for x,y in residual))
+        return len(tested)
 
     def gaps(a, todo):
         z = [[] for _ in range(len(members[a])+1)]
@@ -175,6 +233,7 @@ def check(columns, edges):
         # Reach every state of the budgeted variant. A positive score
         # makes both admission and omission possible at any finite price.
         if not todo:
+            race(a, omitted)
             early = greedy(members[a], win)
             late = greedy(members[a], win | omitted)
             carry = early ^ late
