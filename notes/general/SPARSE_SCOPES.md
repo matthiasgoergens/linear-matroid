@@ -1,5 +1,9 @@
 # Linear comparisons for fractional covers by local exchange graphs
 
+[Public gap blocks](GAP_LOCALIZATION.md) replace the fixed matching
+by a cover of all remaining crossings and reduce the dependence on
+induced matching size to an iterated logarithm times its logarithm.
+
 [Hidden rectangles](HIDDEN_SCOPES.md) let each rival select only the
 rows and columns needed for a fraction of its disagreements.
 

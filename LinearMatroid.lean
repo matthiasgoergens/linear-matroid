@@ -981,3 +981,4 @@ import LinearMatroid.SparseCover
 import LinearMatroid.ThinCover
 import LinearMatroid.OrderedBlocks
 import LinearMatroid.DenseAssignment
+import LinearMatroid.GapLocalization

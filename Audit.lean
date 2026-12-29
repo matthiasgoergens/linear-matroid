@@ -4065,3 +4065,8 @@ open LinearMatroid
 #print axioms DenseAssignment.narrow
 #print axioms DenseAssignment.sound
 #print axioms DenseAssignment.split
+#print axioms GapLocalization.pin
+#print axioms GapLocalization.fixed
+#print axioms GapLocalization.single
+#print axioms GapLocalization.budget
+#print axioms GapLocalization.shortest
