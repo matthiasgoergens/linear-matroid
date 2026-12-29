@@ -14996,3 +14996,24 @@ this chain. What I have not redone for it is the projection identity
 of SEAL (I argued the two places it is used directly) and the repair
 recursion of PREDICT. Sections 1, 2 and 4 of PORTAL_FLOOD itself,
 which FUTURE_TREES supersedes, I did not check.
+
+## PREDICT rechecked
+
+* Outer filter. The r − k true winners in B win on A and
+  rank(A) ≤ r, so |F − B| ≤ k. For x in X, the event that x is in the
+  optimum of B ∪ S ∪ {x} does not depend on x's coin, it is the
+  survival event, and the sampled survivors are exactly F − B. So
+  E|U| = 16 E|F − B| ≤ 16k.
+* Inner filter. The dual of M|A has rank
+  |A| − rank(A) ≤ |S| + k, and sampling at 1/3 leaves at most
+  3(|S| + k) in expectation.
+* Sizes. (r+s)/3 + 3(s+k) + r + 16k = 4r/3 + 10s/3 + 19k, and with
+  s = (n−r)/16 and r ≤ n/2 this is at most 37n/48 + 19k, hence
+  31n/32 at E k ≤ n/96.
+* Correctness. Every dropped label is spanned by cheaper labels, so
+  the final restriction has the same optimum.
+
+Nothing wrong found. So the chain from FUTURE_TREES to an exact
+expected bound is checked end to end, apart from the set maxima
+filter cited from THEORY.md, which I take to be the known randomised
+set maxima result and have not rechecked.
