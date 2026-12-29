@@ -1,5 +1,9 @@
 # Parking the few keys that can beat a forecast
 
+[Four-element circuits](../sampling/FOUR_FILTER.md) give a one-sided exclusion theorem.
+Excluding a direct sum of t such circuits suffices for deterministic
+O(n log₂(2t)) comparisons. The dual exclusion alone also suffices.
+
 Let q nonempty queries be subsets of p keys in an unknown strict order.
 We want the exact minimum of every query. Suppose we cannot choose t
 queries each with k private keys, meaning keys belonging to none of

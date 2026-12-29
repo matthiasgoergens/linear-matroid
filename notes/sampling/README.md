@@ -10,6 +10,7 @@
 * [`FILTER_LAW`](FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
 * [`FILTER_PADDING`](FILTER_PADDING.md) — How much do near-independent sample answers reveal?
 * [`FILTER_RESIDUAL`](FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
+* [`FOUR_FILTER`](FOUR_FILTER.md) — Deterministic optimisation excluding a sum of four-element circuits
 * [`FOUR_PARTNERS`](FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
 * [`GROUP_VICTIMS`](GROUP_VICTIMS.md) — Certifying extra losers with correlated samples
 * [`HYBRID_STAIR`](HYBRID_STAIR.md) — When both half-sampling and weight cuts stall

@@ -1,5 +1,9 @@
 # Deterministic optimisation beyond independent pairs
 
+[Four-element circuits](FOUR_FILTER.md) give a one-sided exclusion theorem.
+Excluding a direct sum of t such circuits suffices for deterministic
+O(n log₂(2t)) comparisons. The dual exclusion alone also suffices.
+
 [Parking early keys](../batches/PARKED_EXTREMA.md) gives deterministic linear filtering
 for a supplied basis under the circuit exclusion alone at fixed k,t.
 The choice of sample is a separate step.

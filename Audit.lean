@@ -4233,3 +4233,12 @@ open LinearMatroid
 #print axioms ParkedExtrema.penalty
 #print axioms ParkedExtrema.last
 #print axioms ParkedExtrema.budget
+#print axioms TriangleFilter.capture
+#print axioms TriangleFilter.reject
+#print axioms TriangleFilter.children
+#print axioms TriangleFilter.dense
+#print axioms TriangleFilter.unlock
+#print axioms TriangleFilter.effective
+#print axioms TriangleFilter.cross
+#print axioms TriangleFilter.fourChildren
+#print axioms TriangleFilter.fourDense

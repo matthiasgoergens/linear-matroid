@@ -261,6 +261,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FOREST_RADIUS`](prices/FOREST_RADIUS.md) — Refine both ends of an exchange with one shared forest
 * [`FORWARD_DEGREE`](rivals/FORWARD_DEGREE.md) — What remains after removing verified exchanges
 * [`FOURIER_SWITCH`](trees/FOURIER_SWITCH.md) — The first elements can rewire every adjacent exchange
+* [`FOUR_FILTER`](sampling/FOUR_FILTER.md) — Deterministic optimisation excluding a sum of four-element circuits
 * [`FOUR_MASKS`](cuts/FOUR_MASKS.md) — Four guesses in a fixed priority order
 * [`FOUR_PARTNERS`](sampling/FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
 * [`FOUR_PATHS`](rivals/FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
