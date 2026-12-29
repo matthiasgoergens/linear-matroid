@@ -1,5 +1,7 @@
 # Resolving overlaps by the extremes of a connected antichain
 
+[Local optima determine the global answer](ANTICHAIN_LIFT.md) even when maximal connected antichains overlap arbitrarily.
+
 Given a known matroid and some comparison results, which collections
 of labels can still compete **at the same time**? There is a useful
 answer between the [possible-exchange graph](SWAP_COMPONENTS.md) and

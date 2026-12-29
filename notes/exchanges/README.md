@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`ADJACENT_BUDGET`](ADJACENT_BUDGET.md) — What changes when two consecutive elements trade places?
+* [`ANTICHAIN_LIFT`](ANTICHAIN_LIFT.md) — Local optima on overlapping connected antichains determine the answer
 * [`BATCH_CELLS`](BATCH_CELLS.md) — Robust inversion matching by promoting batches
 * [`BATCH_SPAN`](BATCH_SPAN.md) — Pay for a mark or restart there
 * [`CELL_STARS`](CELL_STARS.md) — Verifying a basis at the scale of an exchange cover

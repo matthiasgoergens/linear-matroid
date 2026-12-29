@@ -4087,3 +4087,5 @@ open LinearMatroid
 #print axioms ConnectedAntichain.extremes
 #print axioms ConnectedAntichain.triple
 #print axioms ConnectedAntichain.monochrome
+#print axioms AntichainLift.attach
+#print axioms AntichainLift.expand

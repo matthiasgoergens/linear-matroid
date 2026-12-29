@@ -29,6 +29,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ANCHOR_INFORMATION`](entropy/ANCHOR_INFORMATION.md) — Exact basis selection under hidden mixtures of product laws
 * [`ANCHOR_LINKS`](projections/ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ANCHOR_ROUNDS`](boundaries/ANCHOR_ROUNDS.md) — Replace the comparison height by a polylogarithm
+* [`ANTICHAIN_LIFT`](exchanges/ANTICHAIN_LIFT.md) — Local optima on overlapping connected antichains determine the answer
 * [`AREA_GAIN`](ideals/AREA_GAIN.md) — Pricing comparisons by the area they save
 * [`ARRIVAL_SCORES`](projections/ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
 * [`ARROW_CUT`](entropy/ARROW_CUT.md) — Separate the arrows, one pair at a time
