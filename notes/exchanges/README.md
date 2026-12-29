@@ -43,6 +43,7 @@
 * [`PREFIX_PIVOT`](PREFIX_PIVOT.md) — Match the prefix and keep its surplus
 * [`PROFILE_BUDGET`](PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
 * [`PROFILE_THINNING`](PROFILE_THINNING.md) — A single matching controls every release
+* [`PROJECTED_SHORE`](PROJECTED_SHORE.md) — A projection in place of all predecessor searches
 * [`PROMOTION_PATHS`](PROMOTION_PATHS.md) — Routing disagreement through promoted pairs
 * [`RANK_PROFILE`](RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
 * [`RANK_SPLIT`](RANK_SPLIT.md) — Splitting a strong component at a rank cost

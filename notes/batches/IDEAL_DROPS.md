@@ -1,5 +1,8 @@
 # Only marginal drops on legal prefixes count
 
+[Projecting onto an exchange cover](../exchanges/PROJECTED_SHORE.md)
+uses slack minimisation as the auxiliary comparison problem itself.
+
 [A sorted chain is free](FREE_CHAIN.md). One can exclude any single
 public chain from both n and D in the bound below.
 

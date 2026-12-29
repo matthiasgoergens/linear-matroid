@@ -1,5 +1,8 @@
 # Two extreme orders outside a vertex cover
 
+[A projected solve](PROJECTED_SHORE.md) removes the set extrema term
+when W also meets every Hasse edge, including when C is an antichain.
+
 Suppose the comparisons so far leave a set C in which no pair can
 exchange. Its members may all be incomparable. We can settle all
 but m of them **without comparing any of them**, where m is the

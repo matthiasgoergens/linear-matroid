@@ -583,6 +583,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PROFILE_THINNING`](exchanges/PROFILE_THINNING.md) — A single matching controls every release
 * [`PROJECTED_ARRIVAL`](projections/PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components
 * [`PROJECTED_PRIORS`](entropy/PROJECTED_PRIORS.md) — Paying entropy deficit on a projection
+* [`PROJECTED_SHORE`](exchanges/PROJECTED_SHORE.md) — A projection in place of all predecessor searches
 * [`PROJECTED_VARIATION`](adaptive-tests/PROJECTED_VARIATION.md) — Local errors survive submodular minimisation without amplification
 * [`PROJECTION`](structure/PROJECTION.md) — Provisional contractions for matroid certificates
 * [`PROJECTION_CHANNEL`](rivals/PROJECTION_CHANNEL.md) — Guess the projected matroid, allowing correlated exterior winners

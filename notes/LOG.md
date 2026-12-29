@@ -1,5 +1,9 @@
 # Research log
 
+[One slack projection](exchanges/PROJECTED_SHORE.md) removes the set
+extrema term when the cover also meets every Hasse edge. It leaves
+at most 2m uncertain labels outside the m-key cover.
+
 [Two extreme orders](exchanges/FREE_SHORE.md) leave at most m uncertain
 labels outside an m-key possible-exchange cover. The two solves together
 use only comparisons inside the cover.
