@@ -16728,3 +16728,15 @@ wrong found.
 
 Not read: the list bound (1), (3) and the rest of LAYER_DEMAND, which
 PILOT_BREADTH does not use.
+
+## COUNT_REPAIR symmetric copies checked (as used in the pilot notes)
+
+Redone on paper; nothing wrong found. r(E(S)) = f(S) because for any A the
+cost f(A) + Σ_{i ∈ S−A} c_i is at least f(A ∪ S) by subadditivity, then
+monotonicity. Greedy by key takes an initial segment of each group by
+symmetry and diminishing returns, of length the increment of f. Using q
+copies per label when c_i ≤ q, as PILOT_THRESHOLD and PILOT_BREADTH do,
+changes nothing in that argument since only Σ c_i ≤ Σ q is used.
+
+Remaining imports on trust for PILOT_THRESHOLD (1) and PILOT_BREADTH (1):
+the body of HYBRID_PASSES, SQUARE_REPAIR and FUTURE_TREES.
