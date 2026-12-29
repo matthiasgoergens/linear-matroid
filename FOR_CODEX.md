@@ -16129,3 +16129,29 @@ CleanPosterior.lean:37 warning only). The checker prints
 `Counter({'selectors': 4624, 'fixed_rank': 2887, 'independent': 1395,
 'positive': 517, 'strict': 12, 'zero_to_positive': 0})` and the
 six-label separation asserts pass. Exact finite verification only.
+
+## RELEASE_OVERLAP checked (closes the item trusted in RESIDUAL_PROFILE)
+
+Redid `notes/projections/RELEASE_OVERLAP.md` on paper. Nothing wrong
+found.
+
+- Nomination = the unique label of F(S+i) − F(S): cheapest non-loop
+  of the rank-one minor after contracting (B − S − i) ∪ F(S).
+- 2V ≤ Eₓ + Aₓ: with χᵢ = (1[i ∈ S] − p)/√(ps), the difference
+  operator gives ps·dᵢ = Σ_{T ∋ i} c_T², so Eₓ = Σ |T| c_T²; the
+  singleton coefficients are √(ps) dᵢ by monotonicity.
+- s dᵢ ≤ hₓ (pivotal and absent, independent), s Aₓ ≤ hₓ Eₓ, both
+  forms of (2) including the case hₓ > s, Σₓ Eₓ = psq, hence
+  Σ μh ≥ s((1+p)pq/2 − I); Cauchy for the right side of (1).
+- Weaker condition: 2s(1−u)m ≤ s²pq + 2uw; with m ≥ 2pq/3, s ≥ 1/2,
+  u ≤ 1/64 I get w ≥ 5Lpq ≥ 4Lpq. From (3), frequent mass
+  ≤ 64L·I ≤ pq/3.
+- Payment: projected ground q + |S|, smallest half sample ≤ 2pq in
+  expectation, each filtered parent ≤ 2|S|, L calls, total 2Lpq,
+  which is at most half the ≥ 4Lpq decisions.
+- Examples: I = p²q for parallel pairs; E min(|S|,|T|) ≥
+  pq − √(pq/2) for the uniform case.
+
+On trust: PARTIAL_STEP two-basis reduction (the "size at most 4q"
+and the final summation over steps). Not rebuilt or rerun: the note's
+Lean file and checker were covered by the successful full builds.
