@@ -18094,3 +18094,26 @@ Compression, rounding, safety and recursion re-derived; all fine.
 
 Not re-derived line by line: the heap encoding by bits [i < j]
 and the dual/minor identities on non-prefix subsets.
+
+## TABLE_PROBES re-read (was on my unread list)
+
+Re-derived through the cost section; nothing wrong.
+
+- Bias: ≤ 3Kd² complete chunks at ≤ 1 + d each is ≤ 6t, plus
+  t/8 + d + 1; within 8t. Slack 64t ≥ 4·8t; drop 32t > 2·8t.
+- Marks: x_i ⊆ (original state before the last key of I) ⊆
+  (sample state at each probe), coordinate by coordinate, and
+  h_i is nonincreasing.
+- Thresholds: z_I ⊆ every later sample state, A_I nonincreasing,
+  and the count of j with A_I ≥ 8j is floor(A_I/8) since A_I ≤ l.
+- P ≤ 3t per piece; H = 32td² + 8t; (27 + 640d²)t·6/(Ktd²)
+  ≤ 0.123 < 7/40.
+
+Also ran check_local_cut.py at 3793e2d:
+`3000 instances, 27324 local cuts, 10446 sides tight at positive
+overlap`.
+
+With LOCAL_CUT, TABLE_RANK and TABLE_PROBES done, what remains
+unread on my side: SHARED_PADDING's side claims (associativity,
+self-duality, connectivity, random halves, partial scores), the
+per-node properties in COUNT_REPAIR, and CORE_REPAIR §3.
