@@ -81,6 +81,45 @@ its edges (at most m) and take any extension. This proves the
 bound. One can alternatively solve the actual [exchange components](SWAP_COMPONENTS.md)
 using the [two extreme orders](FREE_SHORE.md) when that is cheaper.
 
+## Progress before merging, even when the split fails
+
+**Theorem.** If the active graph on S has i isolated vertices and
+c nonsingleton components, expected O(m) comparisons certify at least
+i+2c distinct decisions, including at least c changes in each direction
+from B. The algorithm need not find the components. This bound uses
+the graph **before** joining cones.
+
+For every s in B ∩ S take the cheapest t in S−B with s → t in Z,
+skipping empty rows. If t precedes s, **t wins**. Dually for every
+t in S−B take the latest such s and if t precedes s, **s loses**.
+In the dual reverse the priority order, complement the basis and
+transpose Z. Use two [batches of set extrema](../../THEORY.md#verification-and-sampling)
+on at most 2m keys, then test the reported pairs. The same tests
+identify all isolated vertices, whose bits were proved fixed above.
+
+To see why the row rule works, walk a Hasse path from s to t.
+Look for the first step entering the actual prefix through t.
+It must be a new edge a → b since old edges go forward. Its head b
+is a reachable core target, so minimality forces b = t. In particular
+a is later than t and t can replace a.
+
+No cheaper y can replace a. Otherwise follow a Hasse path from a
+to y and take its first step into the prefix strictly before t.
+Again it is a new edge. Its head is a core target reachable from s
+via a, strictly earlier than t, a contradiction. Consequently t is
+the minimum of the fundamental cocircuit of a and wins. This argument
+allows s → t itself to be a transitive comparison with no exchange.
+
+Every nontrivial component supplies a successful row and column,
+and the resulting endpoints stay in that component. Deduplicate
+within each direction. Contract certified winners and delete certified
+losers. If every active component has size at most D ≥ 2 this settles
+at least 2|S|/D labels. For a global linear bound by geometric shrinkage
+one would still need a repeatable way to obtain enough distinct
+certificates on each residual instance. Even a balanced uniform
+matroid with empty P and all nonbasis labels first can give a single
+complete bipartite active graph and just two distinct extrema.
+
 ## A seven-label obstruction
 
 Over the binary field take basis w₁,b₁,w₂,b₂, triangles
@@ -134,14 +173,18 @@ size three. The rank after adding any subset D of W₀ to the first
 two groups is d+k+r_N(D). Thus the w decisions solve N exactly.
 Every comparison except between w's can be answered publicly.
 The construction uses 3d+k labels. This is a reduction concerning
-the information in the partition alone. A particular forest
+solving the whole problem from the partition alone. The extrema
+rule still certifies each tᵢ and the later of wᵢ,bᵢ, leaving the
+hidden minor on the w labels after the chain is contracted. A particular forest
 algorithm may also learn useful comparisons in its transcript.
 
 ## Checks
 
 [Lean](../../LinearMatroid/ConeSplit.lean) checks path compression,
 the endpoint replacement, localisation at a prefix, and lifting
-a local winner using the support and grouping hypotheses. The cost
+a local winner using the support and grouping hypotheses. It also
+checks the prefix crossing argument and the row rule through the
+greedy rank test given the fundamental exchange interface. The cost
 analysis and the obstruction above are written proofs.
 [Small tests](../../scripts/check_cell_stars.py) enumerate legal orders
 and check block solutions and adjacent swaps even when only the

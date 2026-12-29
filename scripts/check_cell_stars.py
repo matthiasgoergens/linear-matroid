@@ -32,6 +32,19 @@ def check_split(pred, z, core, b, orders, f, stats):
         for s,t in pairs:
             if pos[t] < pos[s]:
                 merge(part, s | t)
+        # Even with overlapping cones, every active row minimum wins
+        # and every active column maximum loses.
+        for a in bits(core):
+            if a & b:
+                t = min((y for x,y in pairs if x == a),key=pos.get,default=a)
+                if pos[t] < pos[a]:
+                    assert ans & t
+                    stats['row minima'] += 1
+            else:
+                s = max((x for x,y in pairs if y == a),key=pos.get,default=a)
+                if pos[a] < pos[s]:
+                    assert not ans & s
+                    stats['column maxima'] += 1
         signature = tuple(part.values())
         blocks = part.copy()
         for a in bits(core):

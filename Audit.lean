@@ -3895,3 +3895,5 @@ open LinearMatroid
 #print axioms ConeSplit.anchor
 #print axioms ConeSplit.localize
 #print axioms ConeSplit.lift
+#print axioms ConeSplit.cross
+#print axioms ConeSplit.minimum

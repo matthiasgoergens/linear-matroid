@@ -81,4 +81,44 @@ theorem lift (c : Core P F B S) (block : α → β) (d : β)
   have eq := localize c block (fun z => z ∈ l) ideal grouped (ins y b hb) ny p h hy
   exact (out (eq.symm.trans inside)).elim
 
+/-- A path entering a prefix must cross on a new edge. -/
+theorem cross (c : Core P F B S) (U : Mask α)
+    (ideal : ∀ a b, P a b → U b → U a)
+    {x y : α} (h : Path P F x y) (late : ¬ U x) (early : U y) :
+    ∃ a b, Path P F x a ∧ F a b ∧ ¬ U a ∧ U b := by
+  induction h with
+  | old p => exact (late (ideal _ _ p early)).elim
+  | @newEdge a b f => exact ⟨a,b,.old (c.refl a),f,late,early⟩
+  | @join a b d l _ il ir =>
+    by_cases u : U b
+    · exact il late u
+    obtain ⟨v,w,p,f,n,e⟩ := ir u early
+    exact ⟨v,w,.join l p,f,n,e⟩
+
+/-- The first reachable core target t is a cocircuit minimum if it
+precedes the source. The two prefix ideals stop before and after t. -/
+theorem minimum (c : Core P F B S) (M : Rank α) (s t : α) (l : List α)
+    (ideal : ∀ a b, P a b → b ∈ l → a ∈ l)
+    (closed : ∀ a b, P a b → b = t ∨ b ∈ l → a = t ∨ a ∈ l)
+    (late : ¬ (s = t ∨ s ∈ l)) (reach : Path P F s t)
+    (first : ∀ b, S b → ¬ B b → Path P F s b → b ∉ l)
+    (fund : ∀ a b, F a b →
+      M.r (fun x => B x ∧ x ≠ a) < M.r (add b (fun x => B x ∧ x ≠ a)))
+    (arcs : ∀ a y, B a →
+      M.r (fun x => B x ∧ x ≠ a) < M.r (add y (fun x => B x ∧ x ≠ a)) →
+      Path P F a y) :
+    takeItem M allItems t l := by
+  obtain ⟨a,b,p,f,n,e⟩ := cross c (fun x => x = t ∨ x ∈ l) closed reach late (.inl rfl)
+  obtain ⟨ba,_,nb,sb⟩ := c.ends a b f
+  have eq : b = t := e.resolve_right (first b sb nb (.join p (.newEdge f)))
+  subst b
+  refine ⟨trivial, ImprovingCuts.close M _ t l (fund a t f) ?_⟩
+  intro y hy
+  apply Nat.le_of_not_gt
+  intro inc
+  obtain ⟨v,w,q,g,_,hw⟩ := cross c (fun z => z ∈ l) ideal (arcs a y ba inc)
+    (fun z => n (.inr z)) hy
+  obtain ⟨_,_,nw,sw⟩ := c.ends v w g
+  exact first w sw nw (.join p (.join q (.newEdge g))) hw
+
 end LinearMatroid.ConeSplit
