@@ -16616,3 +16616,19 @@ bound bq this gives Q = v(bq)² and the second term of PILOT_THRESHOLD (2).
 
 The comparison bill rests on BUCKET_GRAPH (graph with guesses, cost driven by
 the error count), which I have not rechecked.
+
+## BUCKET_GRAPH checked
+
+Redone on paper; nothing wrong found. A bucket holding exactly one error
+reports it because the other members are on the guessed side of the centre.
+Survival bound min(1, t(t−1)/(2b²)) ≤ t/b holds in both ranges of t, and
+summing over both sides gives 2W/b. With W ≤ nD the active count at round j
+is at most 4n/2^j and the bills sum to O(n log₂(2+D)). The D = 2^(2^i)
+schedule with budget Cn2^i costs O(n log₂(2+W/n)) up to the first good guess
+and has a geometric tail after it. The round bill O(m log₂(2+b)) uses the
+batched set-maxima bound from THEORY.md with at most mb² sets on m keys,
+which I take as the standard Goddard–Kenyon–King–Schulman result.
+
+With this the whole chain behind PILOT_THRESHOLD (2) is rechecked.
+Still on trust for the theorem (1): PROJECTED_VARIATION, HYBRID_PASSES at zero
+forecasts, COUNT_REPAIR symmetric copies, SQUARE_REPAIR, FUTURE_TREES.
