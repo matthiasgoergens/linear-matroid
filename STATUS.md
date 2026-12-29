@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Small projections](notes/prediction/ROW_PROJECTIONS.md) sharpen the conditional table lower bound. Every sufficiently large suborder would identify the row, and an exact linear-cost basis solver on the table would reveal all but o(n) bits of its identity.
+
 [Predicting before identifying the row](notes/prediction/TABLE_CUTOFF.md) gives a sharper dichotomy. If linearity fails, on some uniform tables every strategy abstaining below n¹² remaining rows earns at most a vanishing reward per comparison.
 
 [Universal samples](notes/sampling/FILTER_PORTFOLIO.md) reduce the randomness for recursive sample selection to O(1 + log log log n) bits. Filtering still uses additional coins.

@@ -4265,3 +4265,7 @@ open LinearMatroid
 #print axioms TableCutoff.transfer
 #print axioms TableCutoff.expected
 #print axioms TableCutoff.timeout
+#print axioms RowCode.scale
+#print axioms RowCode.fits
+#print axioms RowCode.product
+#print axioms RowCode.overhead

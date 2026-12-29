@@ -737,6 +737,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ROW_DELAY`](layouts/ROW_DELAY.md) — Delay the rows that make external competitors expensive
 * [`ROW_ERASURE`](projections/ROW_ERASURE.md) — Replacing hidden quotients by ordinary row contractions
 * [`ROW_PROBES`](projections/ROW_PROBES.md) — Probe a price chunk without solving the projection
+* [`ROW_PROJECTIONS`](prediction/ROW_PROJECTIONS.md) — Every small projection would identify the row
 * [`ROW_SKETCH`](batches/ROW_SKETCH.md) — Pay for overlapping projections by total rank
 * [`ROW_SPLIT`](projections/ROW_SPLIT.md) — What the union of two-row projections computes
 * [`ROW_STARS`](projections/ROW_STARS.md) — Sampling one endpoint of a two-row witness

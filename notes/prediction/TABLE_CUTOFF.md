@@ -1,5 +1,7 @@
 # When predicting a basis requires almost identifying the row
 
+[Small projections](ROW_PROJECTIONS.md) reduce the cost of identifying the row to Ln + o(n) using any t = o(n) labels at a suitable size t. The same tables resist parity queries about their row numbers.
+
 Suppose expected linear comparisons fail. Fix **any** positive integer
 L and any constant 0 < δ < 1. There are arbitrarily large matroids on
 n labels with a public table of exactly K = 2^(Ln) distinct orders,
