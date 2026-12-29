@@ -4376,3 +4376,6 @@ open LinearMatroid
 #print axioms BlockRestore.probe
 #print axioms BlockGuard.splice
 #print axioms BlockGuard.window
+#print axioms BlockCells.keep
+#print axioms BlockCells.charge
+#print axioms BlockCells.queue

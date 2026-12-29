@@ -1,5 +1,7 @@
 # One nearby order witnesses the errors of overlapping blocks
 
+[Distinct donors](BLOCK_CELLS.md) tolerate Hamming errors on overlapping blocks under an additional locality condition on P.
+
 [Restoring one key](BLOCK_RESTORE.md) pays for exposed losers on
 a sequence of progressively thinned samples. We can instead charge
 a **single order** obtained by advancing arbitrarily few labels of
