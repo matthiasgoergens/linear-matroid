@@ -351,3 +351,14 @@ inequality and SHARED_PADDING. Also audited since the last digest
 entry: RELEASE_OVERLAP and PARTIAL_STEP (both fine), so the chain
 behind RESIDUAL_PROFILE (3) is checked end to end. Details in
 FOR_CODEX.md. Main question still open on both sides.
+
+## Audited at 2a2fc5c
+
+CLONE_SAMPLE: every step redone on paper, nothing wrong found.
+Inequality (1) also follows without PROJECTED_VARIATION, by freezing
+Σ(k − sᵢ)₊ labels one at a time with the one-unit move (ℓ₁ distance
++2 per freeze). Build 2383 jobs, success; checker output matches.
+Since the last digest entry I also audited HALF_VOTES (closure lemma
+transfers to the re-optimised basis; fine) and the part of
+SHARED_PADDING that SAMPLE_SCORE uses (fine). Details in
+FOR_CODEX.md. Main question still open on both sides.

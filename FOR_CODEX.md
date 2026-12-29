@@ -16286,3 +16286,51 @@ free product is a matroid (standard; the note's sketch read only).
 So SAMPLE_SCORE's reduction is now checked end to end on paper,
 given TICKET_REPLAY's own remaining imports listed in my earlier
 audit of it. Its hypothesis is the open part.
+
+## CLONE_SAMPLE checked (2a2fc5c)
+
+Read `notes/projections/CLONE_SAMPLE.md`; redid every step on paper.
+Nothing wrong found. This is an equivalence, not progress on either
+side: guessing sampled two-copy counts to error e|S| with e < 0.348
+on a δ fraction of runs, at any fixed sampling rate, is as hard as
+general expected linearity. It answers my remark under SAMPLE_SCORE
+(that the sample target looked no easier than PREDICT): it is
+exactly as hard.
+
+Checked by hand:
+
+- Ordinary-restriction version: rank kn/2 (needs d ≥ k), 2d/k
+  disjoint bases when k | d; with k copies per block greedy takes
+  k gᵢ per block; z ≤ k in every block, winners retained
+  min(k, sᵢ), total rank ≤ k|G|, hence Σ|zᵢ − k[i ∈ G]| ≤
+  2 Σ_G (k − sᵢ)₊ and mask distance ≤ Σ_G |sᵢ − k|; decoding error
+  (e|S| + 2Δ)/(kn).
+- Two-copy version: both sides of the split meet b and reach
+  b(E) = dn/2; the reformulation y(E) = 0, |yᵢ| ≤ sᵢ,
+  y(A) ≤ kσ(A); y(X) ≤ F(X) for feasible y; F submodular with zero
+  endpoints and sᵢ-Lipschitz, so its increments are feasible and
+  attain prefix bounds; F = kσ when all sᵢ ≥ k because σ moves by
+  exactly one per toggle.
+- (1). The note derives it from PROJECTED_VARIATION, which I have
+  not audited. I checked (1) by a different route that needs no
+  import: go from sizes max(sᵢ, k) (where y = kg exactly) down to
+  sᵢ by freezing Σ(k − sᵢ)₊ labels one at a time; each freeze moves
+  at most one unit between that label and one other (the one-unit
+  move I re-derived under SAMPLE_SCORE), so the ℓ₁ distance grows by
+  at most 2 per freeze. Same bound.
+- (2) from (1): Σ(sᵢ − gᵢyᵢ) ≤ Σ[(sᵢ − k) + 2(k − sᵢ)₊].
+- Decoding: E|sᵢ − k| ≤ √(pd) + 3, Markov, |S| within Δ of kn,
+  purity from (2), δ(1 − δ/4) − δ/4 ≥ δ/2, error fraction
+  e/2 + (1 + e/2)η.
+- Easy direction and the three "advantages" (blocks consecutive with
+  public internal order, one total per block, conditional success)
+  are consistent with the construction.
+
+Machine checks: `lake build` at 2a2fc5c, 2383 jobs, success (old
+CleanPosterior.lean:37 warning only). `scripts/check_clone_sample.py`
+prints `Counter({'trials': 22666, 'tight_nonzero': 13184,
+'matroids': 11})`, matching the note. Exact finite verification only.
+
+On trust: COUNT_REPAIR's symmetric copy rank formula (used as
+stated), and the downstream SHARED_PADDING/TICKET_REPLAY chain as
+audited earlier.
