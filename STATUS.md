@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Mixed blocks](notes/adaptive-tests/MIXED_FREEDOM.md) can defeat the binary forest count. On binary matroids, if many labels can reach high thresholds using bounded blocks, disjoint local minima already give many accurate predictions.
+
 [Matroid freedom](notes/adaptive-tests/PILOT_FREEDOM.md) bounds how many sampled copies can win. On two binary bases with blocks of size at most s contained in individual bases, only O(sn/q) labels can reach the majority threshold.
 
 [When scaling leaves ranks unchanged](notes/adaptive-tests/PILOT_RIGIDITY.md), every majority test with q ≥ 3 rejects every label. Some binary matroids force this for all exact block presentations even with linear-size blocks, in both orientations.

@@ -1,5 +1,7 @@
 # Noisy partial answers suffice
 
+[Mixed blocks](../adaptive-tests/MIXED_FREEDOM.md) can defeat the binary forest count. On binary matroids, if many labels can reach high thresholds using bounded blocks, disjoint local minima already give many accurate predictions.
+
 [One-sided short proofs after any transcript](../lower-bounds/MARK_LEVELS.md) suffice
 for noisy recovery with no overlap restriction. For the general conjecture
 it would suffice to expose constant-length proofs for a positive fraction

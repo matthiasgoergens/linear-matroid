@@ -1,5 +1,7 @@
 # How many copies can win after comparisons?
 
+[Mixed blocks](MIXED_FREEDOM.md) can defeat the binary forest count. On binary matroids, if many labels can reach high thresholds using bounded blocks, disjoint local minima already give many accurate predictions.
+
 The [rigidity examples](PILOT_RIGIDITY.md) have a classical explanation.
 More generally we obtain a budget for a presentation that is exact
 only on the possible prefixes after comparisons. A later label can

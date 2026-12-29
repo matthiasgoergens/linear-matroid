@@ -466,6 +466,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
 * [`MIXED_FIBRES`](sampling/MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?
 * [`MIXED_FILTER`](sampling/MIXED_FILTER.md) — Packing connected minors with a long circuit and a long cocircuit
+* [`MIXED_FREEDOM`](adaptive-tests/MIXED_FREEDOM.md) — When different blocks can straddle both bases
 * [`MIXED_PEEL`](boundaries/MIXED_PEEL.md) — Choosing the cheaper certificate separately for every label
 * [`MIXED_TABLE`](projections/MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`MIXED_TESTS`](exchanges/MIXED_TESTS.md) — Change the common basis before testing

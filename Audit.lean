@@ -4342,3 +4342,7 @@ open LinearMatroid
 #print axioms PilotFreedom.step
 #print axioms PilotFreedom.pack
 #print axioms PilotFreedom.threshold
+#print axioms MixedFreedom.nominate
+#print axioms MixedFreedom.restoration
+#print axioms MixedFreedom.packing
+#print axioms MixedFreedom.rounds

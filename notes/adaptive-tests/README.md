@@ -26,6 +26,7 @@
 * [`LAYER_DEMAND`](LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list
 * [`LOCAL_TRANSPORT`](LOCAL_TRANSPORT.md) — Routing greedy disagreements through arbitrary submodular tables
 * [`MINOR_RECTANGLE`](MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
+* [`MIXED_FREEDOM`](MIXED_FREEDOM.md) — When different blocks can straddle both bases
 * [`PAIR_ORACLE`](PAIR_ORACLE.md) — What if we get every nomination from a basis?
 * [`PILOT_BREADTH`](PILOT_BREADTH.md) — Count capacity increases instead of resource types
 * [`PILOT_FREEDOM`](PILOT_FREEDOM.md) — How many copies can win after comparisons?

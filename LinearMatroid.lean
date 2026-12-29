@@ -1034,3 +1034,4 @@ import LinearMatroid.FaceRepair
 import LinearMatroid.ForcedDemand
 import LinearMatroid.PilotRigidity
 import LinearMatroid.PilotFreedom
+import LinearMatroid.MixedFreedom
