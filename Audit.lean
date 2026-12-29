@@ -4218,3 +4218,11 @@ open LinearMatroid
 #print axioms UniformFilter.hit
 #print axioms UniformFilter.low
 #print axioms UniformFilter.general
+#print axioms HeavyExtrema.Scan.replay
+#print axioms HeavyExtrema.Scan.stays
+#print axioms HeavyExtrema.Scan.byArrival
+#print axioms HeavyExtrema.Scan.erase
+#print axioms HeavyExtrema.Scan.drop
+#print axioms HeavyExtrema.low
+#print axioms HeavyExtrema.rounds
+#print axioms HeavyExtrema.shrink

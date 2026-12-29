@@ -316,6 +316,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HARD_SPLITS`](rivals/HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs
 * [`HEAPS`](heaps/HEAPS.md) — Shy heaps, observable soft heaps and matroid certificates
 * [`HEAT_WINDOWS`](channels/HEAT_WINDOWS.md) — Gaussian scores for local prediction
+* [`HEAVY_EXTREMA`](batches/HEAVY_EXTREMA.md) — Sort only the keys answering many new queries
 * [`HEAVY_KEY`](batches/HEAVY_KEY.md) — A quadratic obstruction to signed rank forecasts
 * [`HIDDEN_CHAIN`](lower-bounds/HIDDEN_CHAIN.md) — Sorting almost all of an unknown subsequence
 * [`HIDDEN_CUBE`](interleavings/HIDDEN_CUBE.md) — A laminar tree alone cannot choose a good interleaving
@@ -843,6 +844,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STAIRCASE_RATE`](structure/STAIRCASE_RATE.md) — A fixed staircase is enough to capture the general comparison problem
 * [`STAR_DELETION`](certificates/STAR_DELETION.md) — Leave two improving exchanges per outsider
 * [`STAR_ENTROPY`](entropy/STAR_ENTROPY.md) — Learning any graph of comparisons in O(n + H)
+* [`STAR_FILTER`](sampling/STAR_FILTER.md) — Deterministic optimisation beyond independent pairs
 * [`STAR_GAPS`](general/STAR_GAPS.md) — Localising exchanges while leaving a few competitors per row
 * [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect
 * [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time

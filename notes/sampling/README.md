@@ -27,5 +27,6 @@
 * [`SAMPLED_PARTNERS`](SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases
 * [`SAMPLE_CUT`](SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut
 * [`SHARED_SAMPLE`](SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
+* [`STAR_FILTER`](STAR_FILTER.md) — Deterministic optimisation beyond independent pairs
 * [`TILT_PAIR`](TILT_PAIR.md) — Converting weak predictions into certified progress
 * [`UNIFORM_FILTER`](UNIFORM_FILTER.md) — One deterministic sample for every surviving order

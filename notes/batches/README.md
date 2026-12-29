@@ -32,6 +32,7 @@
 * [`FREE_CHAIN`](FREE_CHAIN.md) — An arbitrarily long sorted chain is free
 * [`GROUPED_PIVOT`](GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
 * [`GROUP_REPORT`](GROUP_REPORT.md) — Report a colour once, regardless of how many edges cross
+* [`HEAVY_EXTREMA`](HEAVY_EXTREMA.md) — Sort only the keys answering many new queries
 * [`HEAVY_KEY`](HEAVY_KEY.md) — A quadratic obstruction to signed rank forecasts
 * [`HYBRID_CHARGES`](HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
 * [`IDEAL_DROPS`](IDEAL_DROPS.md) — Only marginal drops on legal prefixes count

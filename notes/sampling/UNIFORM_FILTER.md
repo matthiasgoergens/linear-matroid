@@ -1,5 +1,7 @@
 # One deterministic sample for every surviving order
 
+[Thresholded filters](../sampling/STAR_FILTER.md) give deterministic linear comparisons for fixed parameters when both the circuit sum and its dual are excluded.
+
 **Theorem (written proof).** Let Dₜ be the direct sum of t parallel
 pairs, t ≥ 1. On every n-element matroid excluding Dₜ as a minor,
 an exact minimum basis takes

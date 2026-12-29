@@ -1007,3 +1007,4 @@ import LinearMatroid.ProbeCredit
 import LinearMatroid.SpanForecast
 import LinearMatroid.SpanGrid
 import LinearMatroid.UniformFilter
+import LinearMatroid.HeavyExtrema

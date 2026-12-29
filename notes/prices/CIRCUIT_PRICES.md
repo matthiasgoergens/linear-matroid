@@ -1,5 +1,7 @@
 # A range of prices per label excludes repeated circuits
 
+[Thresholded filters](../sampling/STAR_FILTER.md) give deterministic linear comparisons for fixed parameters when both the circuit sum and its dual are excluded.
+
 [Star gaps](../general/STAR_GAPS.md) improves the dependence on the number of excluded copies.
 
 **Update.** [Closing components](../general/SEAL.md) gives a general
