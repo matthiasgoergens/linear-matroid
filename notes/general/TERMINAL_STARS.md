@@ -1,5 +1,8 @@
 # Price only winners with crossing exchanges
 
+[Packet clocks](../prices/PACKET_CLOCKS.md) remove the dates of all
+small terminal components by closing on groups of outsiders.
+
 [Terminal dates](TERMINAL_DATES.md) showed why describing a split
 tree can take Θ(n log₂ H) bits, H = 1 + log* n. That example made
 a winner obey a cutoff even when it had no external competitor.

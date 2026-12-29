@@ -1,5 +1,8 @@
 # A sharp tradeoff for lists allowed to use every true direction
 
+[Packet clocks](PACKET_CLOCKS.md) give a matching upper bound for
+arbitrary bipartite graphs throughout the volume range.
+
 The [alternating completion obstruction](../lower-bounds/DUAL_BARRIER.md) limited
 how one could infer directions. Here we drop that restriction
 entirely. Even an encoder seeing the order and the matching for

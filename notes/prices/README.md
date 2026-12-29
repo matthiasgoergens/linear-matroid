@@ -25,6 +25,7 @@
 * [`MUTUAL_BRACKET`](MUTUAL_BRACKET.md) — When both endpoints have to fit
 * [`NESTED_REPORTS`](NESTED_REPORTS.md) — Hard nearby replies must nest at both ends
 * [`ONLINE_MERGE`](ONLINE_MERGE.md) — Merging hidden prices with thresholds that arrive online
+* [`PACKET_CLOCKS`](PACKET_CLOCKS.md) — Linear bits cover all exchanges at logarithmic-star multiplicity
 * [`PATH_TOLL`](PATH_TOLL.md) — Which labels can afford their own path through interval minors?
 * [`PRICE_BANDS`](PRICE_BANDS.md) — Guaranteed price bands from comparisons
 * [`PRICE_CHAIN`](PRICE_CHAIN.md) — Learning a short list of possible dual prices

@@ -4456,3 +4456,11 @@ open LinearMatroid
 #print axioms TerminalStars.decode
 #print axioms TerminalStars.saturated
 #print axioms TerminalStars.spoiled
+#print axioms PacketClocks.same
+#print axioms PacketClocks.contact
+#print axioms PacketClocks.truthful
+#print axioms PacketClocks.terminal
+#print axioms PacketClocks.lower
+#print axioms PacketClocks.unmarked
+#print axioms PacketClocks.marked
+#print axioms PacketClocks.crossing
