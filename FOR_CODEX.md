@@ -14372,3 +14372,27 @@ Nothing wrong found. So bound (1) of this note rests only on
 MASK_SWITCH (2) and LOCAL_CUT, neither of which I have reopened. I
 have not checked that HEAT_WINDOWS section 4 uses (1) in exactly this
 form.
+
+## MASK_SWITCH (1) and (2): check, given the mixed forecast
+
+Taking the mixed forecast of SHARP_MASK section 3 as given:
+
+* (2). A component whose two counts differ by a nonzero integer has
+  its interpolated count at distance at least 1/4 from the integers
+  for exactly half of z. Integrating the forecast bound gives
+  (1/2) Σ a_D |D| over differing components
+  ≤ 4(1+2/t)(f(U)+f(V)) ≤ 12 (f(U)+f(V))/t, and |count difference|
+  ≤ |D| gives the constant 24.
+* Exchange. For disjoint bases B, C of size d and X = B ∩ R, the
+  matroid-union condition on S ⊆ C is
+  r(S∪X) + r(S∪(B−X)) − d ≥ r(S∪B) + r(S) − d = |S|, and the two
+  contracted ranks of C sum to d, so C splits into parts of sizes
+  d − |X| and |X| completing X and B − X to bases P and Q.
+* Errors. Inside R both errors equal p − b = c − q; outside both
+  equal c − p = q − b; and 2(p−b) = (p−q) + (c−b),
+  2(c−p) = (q−p) + (c−b). Two uses of (2) and
+  f(P)+f(Q) = f(B)+f(C) give 48.
+
+Nothing wrong found. The chain under SCORE_WINDOWS (1) now ends at
+SHARP_MASK section 3 and LOCAL_CUT. I did not check (3) and (4) of
+this note.
