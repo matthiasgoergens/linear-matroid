@@ -1,5 +1,9 @@
 # Only terminal components need depth fields
 
+[Pricing only crossings](TERMINAL_STARS.md) removes the date charge
+for one-outsider components under a different scheduling rule and
+shows why using more triggers can help.
+
 The [future tree algorithm](FUTURE_TREES.md) describes a hierarchy
 of matroid splits. Its current worst-case comparison rate is
 O(H log₂(2H)), where H = 1 + log* n. Can the description be made

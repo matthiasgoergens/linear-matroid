@@ -939,6 +939,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TARGET_PIVOTS`](projections/TARGET_PIVOTS.md) — One private pivot search per target
 * [`TENT_REPAIR`](batches/TENT_REPAIR.md) — Recurse on the marked keys too
 * [`TERMINAL_DATES`](general/TERMINAL_DATES.md) — Only terminal components need depth fields
+* [`TERMINAL_STARS`](general/TERMINAL_STARS.md) — Price only winners with crossing exchanges
 * [`THINNED_SQUARE`](repair/THINNED_SQUARE.md) — Keep the surprises and thin the rest
 * [`THIN_COVER`](certificates/THIN_COVER.md) — Sort a few endpoints and expose the remaining errors
 * [`THIN_RESTRICTION`](adaptive-tests/THIN_RESTRICTION.md) — A prediction that can be contracted after deleting its exceptions

@@ -4452,3 +4452,7 @@ open LinearMatroid
 #print axioms TerminalDates.recover
 #print axioms TerminalDates.forced
 #print axioms TerminalDates.unique
+#print axioms TerminalStars.crossing
+#print axioms TerminalStars.decode
+#print axioms TerminalStars.saturated
+#print axioms TerminalStars.spoiled

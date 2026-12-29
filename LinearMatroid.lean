@@ -1062,3 +1062,4 @@ import LinearMatroid.FrontierCubes
 import LinearMatroid.CubeDictionary
 import LinearMatroid.CoarseThreshold
 import LinearMatroid.TerminalDates
+import LinearMatroid.TerminalStars
