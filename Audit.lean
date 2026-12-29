@@ -4541,3 +4541,5 @@ open LinearMatroid
 #print axioms GroupRows.chord
 #print axioms GroupRows.pairPrice
 #print axioms GroupRows.suffix
+#print axioms TraceEdges.shift
+#print axioms TraceEdges.density

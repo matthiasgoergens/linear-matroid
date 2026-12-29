@@ -1078,3 +1078,4 @@ import LinearMatroid.TranslationLift
 import LinearMatroid.ReplayLimit
 import LinearMatroid.ProductRows
 import LinearMatroid.GroupRows
+import LinearMatroid.TraceEdges

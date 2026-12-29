@@ -144,6 +144,8 @@ Both conversions give (1).
 
 ## Remaining gap
 
+[Sampling traces](TRACE_SLACK.md) improves the single-cut estimate below to O(na log²(2/a)) for fixed pivots and prescribed ranks.
+
 This gives a choice between an accurate local prediction somewhere
 and a short joint code for low-slack cuts. It does not give a bound
 on S on arbitrary inputs. On a local record, any one genuine prefix
