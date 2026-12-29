@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Expected residual rank](notes/projections/RESIDUAL_PROFILE.md) determines the worst possible concentration of projected winners and strengthens the fractional contraction test.
+
 [Fractional contractions](notes/projections/GREEDY_CONTRACTION.md) give a rank-saving test for any prescribed feasible inclusion probabilities. Random priorities on an auxiliary matroid also let the contraction packets obey a basis constraint.
 
 [Distinct winners](notes/general/FLAT_SUPPORT.md) charge deterministic flat searches to the number of distinct keys returned across a batch. Two low-rank trims also give linear comparisons when every basis differs from a reference basis by O(n/log log n) exchanges.

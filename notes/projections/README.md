@@ -51,6 +51,7 @@
 * [`RELEASE_QUEUES`](RELEASE_QUEUES.md) — One selection rule for every release of rows
 * [`RELEASE_WITNESS`](RELEASE_WITNESS.md) — How many winners need a large row release?
 * [`RESERVATION_PATHS`](RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
+* [`RESIDUAL_PROFILE`](RESIDUAL_PROFILE.md) — Measure competition by expected rank after contraction
 * [`ROUND_DEFECT`](ROUND_DEFECT.md) — Losing rank once per nomination round
 * [`ROW_ERASURE`](ROW_ERASURE.md) — Replacing hidden quotients by ordinary row contractions
 * [`ROW_PROBES`](ROW_PROBES.md) — Probe a price chunk without solving the projection

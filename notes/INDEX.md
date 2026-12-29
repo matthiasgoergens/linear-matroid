@@ -714,6 +714,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RESERVE_BUCKETS`](prediction/RESERVE_BUCKETS.md) — Small probe batches give small optimisation problems
 * [`RESERVE_CORE`](prediction/RESERVE_CORE.md) — Easy probes can hide an arbitrary auxiliary optimum
 * [`RESERVE_SPLIT`](prediction/RESERVE_SPLIT.md) — Half the anchors by moving one outsider at a time
+* [`RESIDUAL_PROFILE`](projections/RESIDUAL_PROFILE.md) — Measure competition by expected rank after contraction
 * [`RESOLUTION`](trees/RESOLUTION.md) — Paying for different parts of a matroid at different resolutions
 * [`RESTART`](exchanges/RESTART.md) — Rematching between greedy disagreements
 * [`RESTORE_TEST`](exchanges/RESTORE_TEST.md) — Setting matched pairs aside without a common basis

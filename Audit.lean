@@ -4289,3 +4289,5 @@ open LinearMatroid
 #print axioms GreedyContraction.release
 #print axioms GreedyContraction.charge
 #print axioms GreedyContraction.overload
+#print axioms GreedyContraction.profile
+#print axioms GreedyContraction.prefixProfile

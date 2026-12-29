@@ -1,5 +1,7 @@
 # Choose fractional contractions by running greedy on another matroid
 
+[Expected residual rank](RESIDUAL_PROFILE.md) strengthens the fractional test and characterises worst-order variation within a factor of two.
+
 In [rank paths](RANK_PATH.md), independent packets choose the
 contractions. Here we can enforce a matroid constraint on the
 **choice of packets**. With singleton packets we can prescribe
@@ -92,6 +94,24 @@ by conditioning on all other priorities and using concavity. This
 proves (2). The product inequality applies to continuous priorities
 as well by finite discretisation for atomless laws, or directly by
 the same integral proof. Only finite laws are needed below.
+
+### Packets with fixed total contraction rank
+
+If r(C) is constant on the support we can replace bk in (2) by
+
+    E Σ_{i in B} [r(C) − r(Dᵢ)] ≤ r(C) − r(fixed contractions).
+
+Indeed split the redraw gains into coordinates i leaving B and
+coordinates i entering B. Redrawing one coordinate is reversible.
+Since |F| is constant, the numbers of new winners in the two
+directions of each swap are equal. The two parts therefore have
+equal expectation. In the leaving part each selected i contributes
+at most its rank drop by the release witness above. Sum and apply
+the disjoint charge of [rank paths](RANK_PATH.md#one-draw-many-releases),
+extending a basis of the fixed contractions to a basis of C.
+This affects the variation bound only. The cost of recovering
+the actual extra winners still depends on packet ranks. For varying
+r(C) reversibility alone does not equate gains with losses on a swap.
 
 ## From a fractional vector to a finite sampler
 

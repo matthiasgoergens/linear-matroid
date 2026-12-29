@@ -78,5 +78,51 @@ theorem overload (xs : List α) (C F H S : Mask α) (r : Nat)
   | nil => simp [tally]
   | cons x t ih => simp only [tally]; grind
 
+
+/-- The projected mass captured by H is bounded by the rank of H
+in the contraction, with equality when H is processed first. -/
+theorem profile (M : Rank α) (C A H : Mask α) (xs : List α)
+    (full : ∀ x, x ∈ xs) (ha : Sub H A) :
+    M.r C + tally (fun x t => H x ∧ pick M C A x t) xs ≤ M.r (Freeze.join C H) := by
+  have bound : tally (fun x t => H x ∧ pick M C A x t) xs ≤ tally (pick M C H) xs := by
+    clear full
+    induction xs with
+    | nil => exact Nat.le_refl _
+    | cons x t ih =>
+      have imp : H x ∧ pick M C A x t → pick M C H x t :=
+        fun p => ⟨p.1, Rank.smaller (fun y h =>
+          Or.imp id (fun a => ⟨a.1, ha y a.2⟩) h) p.2.2⟩
+      simp only [tally]
+      split <;> split <;> first | omega | grind
+  have e : pool C H xs = Freeze.join C H := by
+    funext x
+    simp [pool,Freeze.join,seen,full]
+  have h := total M C H xs
+  rw [e] at h
+  omega
+
+theorem prefixProfile (M : Rank α) (C A H : Mask α) (xs : List α)
+    (full : ∀ x, x ∈ xs) (ha : Sub H A)
+    (first : xs.Pairwise (fun x y => H x → H y)) :
+    M.r C + tally (fun x t => H x ∧ pick M C A x t) xs = M.r (Freeze.join C H) := by
+  have e : pool C H xs = Freeze.join C H := by
+    funext x
+    simp [pool,Freeze.join,seen,full]
+  rw [← e, ← total]
+  congr 1
+  clear e full
+  induction xs with
+  | nil => rfl
+  | cons x t ih =>
+    obtain ⟨head,tail⟩ := List.pairwise_cons.mp first
+    simp only [tally, ih tail]
+    by_cases hx : H x
+    · have eq : pool C A t = pool C H t := by
+        funext y
+        exact propext ⟨Or.imp id (fun u => ⟨u.1, head y u.1 hx⟩),
+          Or.imp id (fun u => ⟨u.1, ha y u.2⟩)⟩
+      simp [pick, hx, ha x hx, eq]
+    · simp [pick, hx]
+
 end
 end LinearMatroid.GreedyContraction

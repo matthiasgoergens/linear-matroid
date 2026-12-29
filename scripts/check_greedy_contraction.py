@@ -19,12 +19,13 @@ def check(f, dist, stats):
     ans = [greedy(f, w, c) for c in range(16)]
     total = sum(dist.values())
     assert total == 24
-    saved = gap = 0
+    saved = gap = drops = 0
     for c, p in dist.items():
         extra = 0
         for x in bits(c):
             plus = ans[c ^ x] & ~ans[c]
             assert plus.bit_count() == f[c] - f[c ^ x]
+            drops += p * plus.bit_count()
             extra |= plus
         assert (extra | ans[c]) & ~ans[0] == 0
         saved += p * extra.bit_count()
@@ -35,6 +36,9 @@ def check(f, dist, stats):
             gap += p * q * change.bit_count()
     k = next(iter(dist)).bit_count()
     assert gap**2 <= 2 * k * saved * total**3
+    if len({f[c] for c in dist}) == 1:
+        assert gap**2 <= 2 * drops * saved * total**2
+        stats['fixed_rank'] += 1
     stats['selectors'] += 1
     if not all(f[c] == k for c in dist):
         return
@@ -42,9 +46,39 @@ def check(f, dist, stats):
     x = [sum(p * (c & s).bit_count() for c, p in dist.items()) for s in range(16)]
     h = [u for u in range(16) if not u & ~ans[0] and u.bit_count() == f[-1]-k]
     defect = min(max(x[s]+total*((u & s).bit_count()-f[s]) for s in range(16)) for u in h)
-    assert defect * total <= gap
+    rank_gain = [sum(p*(f[c | u]-k) for c, p in dist.items()) for u in range(len(f))]
+    for u, gain in enumerate(rank_gain):
+        captured = sum(p*(ans[c] & u).bit_count() for c, p in dist.items())
+        assert captured <= gain
+        first = sorted(w, key=lambda y: not y & u)
+        assert sum(p*(greedy(f, first, c) & u).bit_count() for c, p in dist.items()) == gain
+    residual = f[-1]-k
+    rho = total*residual - max(rank_gain[u] for u in h)
+    worst = total*residual - max(rank_gain[u] for u in range(len(f)) if u.bit_count() == residual)
+    assert 0 <= worst <= rho and defect <= rho and rho*total <= gap
+    stats['strict'] += int(defect < rho)
+    stats['zero_to_positive'] += int(defect == 0 < rho)
     stats['independent'] += 1
     stats['positive'] += int(defect > 0)
+
+
+def separation():
+    # Two direct summands U(2,3). In each, the last label is the pair sum.
+    f = [min(2, (u & 19).bit_count()) + min(2, (u & 44).bit_count()) for u in range(64)]
+    law = [c for c in range(16) if c.bit_count() == 2]
+    assert max((s & 15).bit_count() + 2*(s & 48).bit_count()-2*f[s] for s in range(64)) == 0
+    assert min(sum(4-f[c | u] for c in law) for u in range(64) if u.bit_count() == 2) == 2
+    for order in permutations(bits(63)):
+        a = [greedy(f, order, c) for c in law]
+        gap = sum((u & ~v).bit_count() for u in a for v in a)
+        assert gap >= 12
+        mu = [sum(bool(x & u) for u in a) for x in bits(63)]
+        for h in range(64):
+            captures = sum((u & h).bit_count() for u in a)
+            assert captures <= sum(f[c | h]-2 for c in law)
+        for price in range(7):
+            assert sum(max(m-price, 0) for m in mu) <= max(
+                sum(f[c | h]-2 for c in law)-price*h.bit_count() for h in range(64))
 
 
 if __name__ == '__main__':
@@ -55,3 +89,4 @@ if __name__ == '__main__':
         for f in fs:
             check(f, law, stats)
     print(stats)
+    separation()
