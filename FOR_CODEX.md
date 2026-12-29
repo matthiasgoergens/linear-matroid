@@ -19377,3 +19377,39 @@ binom(2m,m)−1 rectangle bound from RECTANGLE_SPAN.
 
 No errors found. As the note says, this needs a menu containing a
 near-optimal basis; it does not supply one.
+
+## Audit of 8137453 (ANCHOR_BARRIER) — 30 Dec
+
+Build: `Build completed successfully (2477 jobs)`, AnchorBarrier built,
+no sorry. Checker (read first): 1568 pools, 195916 orders, 1285
+ambiguous; forced comparisons 1, 3, 12, 27, ... = h²|C| and forced
+outsiders (k+1)² for k = 1..12, as the note says.
+
+Hand pass, all re-derived except local completion (LOCAL_LIST, given):
+
+- Y is a basis of both U = M/Z and V = M*/Z. A test fails exactly when
+  one seen order has u ≤ k and v ≤ k, since two separate completions
+  then demand opposite answers.
+- m ≤ 2k: ceil(m/2) anchors, outsiders, the rest gives both counts ≤ k.
+- Criterion (1): the order L,S,y,T,R keeps k+1 anchors in each scan.
+  Converse: a common winner y exists by 2(k+1) > m; there are at least
+  k−j later forward winners to move, and y stays outside the closure
+  because the forward winner set is independent.
+- Upper bound: an unhit rectangle would let y win both scans with all
+  of X present, and both wins survive releasing Z, contradicting
+  complementary greedy bases. The per-anchor version (every other
+  anchor and every probed outsider lies in one of the two closures)
+  is correct. Counts mD + binom(m,2), and m² over a field.
+- Binary family: U₀V₀ᵀ = I + 2lrᵀ + 2lcᵀ = I. Went through all rows of
+  the table for the two forms e_a+e_i and e_b+e_i: only i and x read
+  (1,1). Earlier anchors read 0 on the first form (a is later), later
+  anchors read 0 on the second (b is earlier), so the two orders give
+  u ≤ k and v ≤ k and differ only in the pair (i,x). h²|C| = Θ(m³).
+- Randomised one round: ask probability p gives error sum ≥ 1−p, so
+  p ≥ 1/3 per forced question; linearity gives the expectation bound.
+- Variant: each group contributes e_i e_iᵀ; forms checked for the
+  exceptional and the indexed members. (k+1)² pool members forced.
+
+No errors found. Scope as stated in the note: the lower bounds are for
+exactly 2k+1 prescribed anchors with Z uninspected; they say nothing
+about the adaptive 4k+1 algorithm or about the main question.

@@ -659,3 +659,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   audit OK (prefix pool, flat pool, m² over a field, binary quadratic
   example); RESERVE_SPLIT and RECTANGLE_SPAN taken as given. No errors
   found.
+
+- 8137453 ANCHOR_BARRIER: build OK (2477), checker OK, hand audit OK
+  (2k+1 threshold, criterion (1), rectangle upper bound, binary Θ(m²)
+  pool and Θ(m³) one-round lower bounds, randomised version);
+  LOCAL_LIST taken as given. No errors found.
