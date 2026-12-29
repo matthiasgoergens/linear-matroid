@@ -14345,3 +14345,30 @@ derivative bounds of CHANNEL_BANDS and score windows:
 Nothing wrong found in these steps. Section 5 (the global transfer)
 I have not rechecked; its bound n log(2L) is in any case superseded
 by FUTURE_TREES.
+
+## SCORE_WINDOWS: the argument from (2) to (4) checks
+
+Taking as given the count inequality (2) of MASK_SWITCH, the 2L bit
+cost of a stable promotion and the 3K bound of LOCAL_CUT:
+
+* Layer identity: a maximising basis fills every strict upper level
+  set to rank, both bases have the same size, so
+  h(H) − h(G) = ∫ L({h > z}) dz.
+* λ(U) in (M/S)|F expands to
+  r(S∪U) + r(S∪(F−U)) − r(S) − r(S∪F), and the G-counts cancel, giving
+  the stated formula in L.
+* K ≤ 2 E λ(U): λ(X) ≤ λ(X∩U) + λ(X−U); submodularity on U and F−V
+  with symmetry gives λ(U−V) + λ(V−U) ≤ λ(U) + λ(V); V = U △ X has
+  the law of U.
+* E(z) ≤ 2L(S) + 2L(S∪F) + 6 E[L(S∪U) + L(S∪(F−U))] − 6L(S) − 6L(S∪F)
+  ≤ 12 E L(S∪U), and S ∪ U is the level set for plus signs on selected
+  blocks, so ∫E ≤ 12·(5/4) f(G) = 15 f(G).
+* Grid: a_D/(2w_D) = 48/t, so (1) holds with 48·15 = 720.
+* Consequence: the two discards each lose at most tm price,
+  a_D ≤ 1/(2|D|) gives v ≥ 2t and |D| ≤ 1/(2t), and the one-fixing
+  bound doubles the errors to 1440 v s/t².
+
+Nothing wrong found. So bound (1) of this note rests only on
+MASK_SWITCH (2) and LOCAL_CUT, neither of which I have reopened. I
+have not checked that HEAT_WINDOWS section 4 uses (1) in exactly this
+form.
