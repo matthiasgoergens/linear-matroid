@@ -1,5 +1,8 @@
 # Locate unresolved exchanges in small public blocks
 
+[Combining gap blocks with adaptive balls](../adaptive-tests/ASSIGNMENT_REGIONS.md)
+gives exact linear comparisons for trees of dense assignment regions.
+
 The [sparse price chains](SPARSE_SCOPES.md) were designed to help a
 tree find a fixed matching. Here we ask for a public partition, with
 a guarantee for **every matching chosen after the comparisons**.

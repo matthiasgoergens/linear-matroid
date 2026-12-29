@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`ADAPTIVE_BALLS`](ADAPTIVE_BALLS.md) — Learning where two possible answers can disagree
+* [`ASSIGNMENT_REGIONS`](ASSIGNMENT_REGIONS.md) — Many dense assignment regions with sparse links
 * [`ATOM_BARRIER`](ATOM_BARRIER.md) — Exact hidden prices can cost linear mass even when selection is enough
 * [`ATOM_PILOT`](ATOM_PILOT.md) — Sample the constraints too
 * [`ATOM_SLICES`](ATOM_SLICES.md) — A single price budget for many contractions

@@ -4070,3 +4070,6 @@ open LinearMatroid
 #print axioms GapLocalization.single
 #print axioms GapLocalization.budget
 #print axioms GapLocalization.shortest
+#print axioms AssignmentRegions.cleanWalk
+#print axioms AssignmentRegions.localize
+#print axioms AssignmentRegions.keep

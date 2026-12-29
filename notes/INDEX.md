@@ -32,6 +32,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`AREA_GAIN`](ideals/AREA_GAIN.md) — Pricing comparisons by the area they save
 * [`ARRIVAL_SCORES`](projections/ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
 * [`ARROW_CUT`](entropy/ARROW_CUT.md) — Separate the arrows, one pair at a time
+* [`ASSIGNMENT_REGIONS`](adaptive-tests/ASSIGNMENT_REGIONS.md) — Many dense assignment regions with sparse links
 * [`ATOM_BARRIER`](adaptive-tests/ATOM_BARRIER.md) — Exact hidden prices can cost linear mass even when selection is enough
 * [`ATOM_PILOT`](adaptive-tests/ATOM_PILOT.md) — Sample the constraints too
 * [`ATOM_SLICES`](adaptive-tests/ATOM_SLICES.md) — A single price budget for many contractions

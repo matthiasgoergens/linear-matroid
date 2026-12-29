@@ -1,5 +1,9 @@
 # Exact selection with dense eligibility and sparse exceptions
 
+[Many dense regions](ASSIGNMENT_REGIONS.md) allow an unbounded tree of
+interacting staircases and improve the dependence on induced matching
+number for a single dense region.
+
 There are n slots with costs and a bipartite graph of jobs eligible
 for slots. Among maximum matchings, find one minimising the sum of
 the occupied slot costs. This is minimum basis in a transversal
