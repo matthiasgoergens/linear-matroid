@@ -1011,3 +1011,4 @@ import LinearMatroid.HeavyExtrema
 import LinearMatroid.ShuffleGame
 import LinearMatroid.ParkedExtrema
 import LinearMatroid.TriangleFilter
+import LinearMatroid.PathFilter

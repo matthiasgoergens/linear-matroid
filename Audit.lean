@@ -4242,3 +4242,10 @@ open LinearMatroid
 #print axioms TriangleFilter.cross
 #print axioms TriangleFilter.fourChildren
 #print axioms TriangleFilter.fourDense
+#print axioms PathFilter.exchange
+#print axioms PathFilter.reduce
+#print axioms PathFilter.trace
+#print axioms PathFilter.pack
+#print axioms PathFilter.children
+#print axioms PathFilter.dense
+#print axioms PathFilter.pathCircuit

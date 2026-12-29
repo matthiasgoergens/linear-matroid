@@ -1,5 +1,9 @@
 # Deterministic optimisation beyond independent pairs
 
+[Paths with a common cut](PATH_FILTER.md) give deterministic O_k(n log₂(2t))
+comparisons when a direct sum of t circuits of size k+1 is excluded
+as a minor, for every fixed k. The dual exclusion alone also suffices.
+
 [Four-element circuits](FOUR_FILTER.md) give a one-sided exclusion theorem.
 Excluding a direct sum of t such circuits suffices for deterministic
 O(n log₂(2t)) comparisons. The dual exclusion alone also suffices.

@@ -1,5 +1,9 @@
 # A range of prices per label excludes repeated circuits
 
+[Paths with a common cut](../sampling/PATH_FILTER.md) give deterministic O_k(n log₂(2t))
+comparisons when a direct sum of t circuits of size k+1 is excluded
+as a minor, for every fixed k. The dual exclusion alone also suffices.
+
 [Thresholded filters](../sampling/STAR_FILTER.md) give deterministic linear comparisons for fixed parameters when both the circuit sum and its dual are excluded.
 
 [Star gaps](../general/STAR_GAPS.md) improves the dependence on the number of excluded copies.

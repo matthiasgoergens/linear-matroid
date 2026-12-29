@@ -1,5 +1,9 @@
 # Deterministic optimisation excluding a sum of four-element circuits
 
+[Paths with a common cut](PATH_FILTER.md) give deterministic O_k(n log₂(2t))
+comparisons when a direct sum of t circuits of size k+1 is excluded
+as a minor, for every fixed k. The dual exclusion alone also suffices.
+
 **Theorem (written proof).** If a matroid has no minor isomorphic to
 a direct sum of t four-element circuits, t ≥ 1, exact minimum basis
 takes deterministic worst-case O(n log₂(2t)) weight comparisons.

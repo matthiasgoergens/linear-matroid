@@ -23,6 +23,7 @@
 * [`NOISY_CORE`](NOISY_CORE.md) — A majority can afford mistakes
 * [`PAIR_KERNEL`](PAIR_KERNEL.md) — A symmetric rank table with an arbitrary residual matroid
 * [`PAIR_TRANSPORT`](PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?
+* [`PATH_FILTER`](PATH_FILTER.md) — One excluded sum of circuits suffices for deterministic filtering and optimisation
 * [`RANDOM_MINOR`](RANDOM_MINOR.md) — Random minors as quantitative basis improvement
 * [`RANK_TAIL`](RANK_TAIL.md) — How much can a contraction still change after a cheap prefix?
 * [`SAMPLED_PARTNERS`](SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases

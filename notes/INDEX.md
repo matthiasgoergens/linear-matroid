@@ -541,6 +541,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PARTNER_CODE`](pivots/PARTNER_CODE.md) — Finding the splits from a forest of threshold partners
 * [`PARTNER_PAIRS`](rivals/PARTNER_PAIRS.md) — When synthetic partners predict the real answer
 * [`PATCH_COVER`](cuts/PATCH_COVER.md) — Exact optimisation from overlapping local rank bounds
+* [`PATH_FILTER`](sampling/PATH_FILTER.md) — One excluded sum of circuits suffices for deterministic filtering and optimisation
 * [`PATH_HALVING`](lower-bounds/PATH_HALVING.md) — Short certificates after any linear comparison transcript
 * [`PATH_TOLL`](prices/PATH_TOLL.md) — Which labels can afford their own path through interval minors?
 * [`PATH_WITNESS`](projections/PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
