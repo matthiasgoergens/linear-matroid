@@ -17744,3 +17744,26 @@ Not checked: the two lemmas the rounding argument cites (the
 simultaneous advance recurrence in BATCH_DISTANCE and the endpoint
 lemma in WITNESS_ANCHORS). So the miss bound
 k D + n exp(−m(k+1)/n) itself is still on trust.
+
+## UNSORTED_ANCHORS miss bound checked (advance recurrence, endpoint lemma)
+
+Read BATCH_DISTANCE "A label can move more than once" and
+WITNESS_ANCHORS "Stop the paths early" at 7a9f5e3; fine.
+
+- Targets: c(y) = a(h(y)) ≤ a(y), and c is monotone along P since
+  the predecessor sets are nested.
+- f_1 ≤ a and monotonicity give f_{i+1} ≤ f_i; for x <_P y,
+  f_{i+1}(x) ≤ f_i(x) ≤ f_{i+1}(y) ≤ f_i(y), so every mixture is
+  an extension and each round gains at most D.
+- Propagation: f_i(y) > t ≥ c(y) forces a predecessor x with
+  f_{i−1}(x) > t and c(x) ≤ c(y); induction gives a P-chain of
+  i+1 labels ending at y, each with c ≤ t < a.
+- Endpoint: a sampled weak predecessor z of y has a(z) ≤ c(y), so
+  the whole chain is unsampled. The chain depends on the sample,
+  but the fixed chain with latest start then also lies after c(y)
+  and consists of weak predecessors of y, hence is unsampled too.
+- Last jump: labels already at c only gain predecessors, so new
+  winners are among the delayed ones.
+
+So E|H ∖ G(a)| ≤ kD + n exp(−m(k+1)/n) is verified, and with it
+KEY_SEAL §6.
