@@ -1,5 +1,8 @@
 # Half a sorted sample gives reliable unit comparisons
 
+[Reserve splitting](RESERVE_SPLIT.md) also certifies individual local
+memberships and replaces sorting by one auxiliary matroid optimum.
+
 Suppose A and B are proposed minimum bases at exchange distance d.
 We know the increasing order of just m labels Y = (y₁,…,yₘ) in A−B.
 Break ties publicly. Before asking anything else we can specify

@@ -3947,3 +3947,8 @@ open LinearMatroid
 #print axioms StableProbes.advance
 #print axioms StableProbes.schedule
 #print axioms StableProbes.sameSize
+#print axioms ReserveSplit.bridge
+#print axioms ReserveSplit.inclusion
+#print axioms ReserveSplit.half
+#print axioms ReserveSplit.transfer
+#print axioms ReserveSplit.probe

@@ -665,6 +665,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`REPLAY_CUTS`](boundaries/REPLAY_CUTS.md) — A random displacement matching pays for local competition
 * [`REQUEST_SLACK`](boundaries/REQUEST_SLACK.md) — Pair requests with extra rank
 * [`RESERVATION_PATHS`](projections/RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
+* [`RESERVE_SPLIT`](prediction/RESERVE_SPLIT.md) — Half the anchors by moving one outsider at a time
 * [`RESOLUTION`](trees/RESOLUTION.md) — Paying for different parts of a matroid at different resolutions
 * [`RESTART`](exchanges/RESTART.md) — Rematching between greedy disagreements
 * [`RESTORE_TEST`](exchanges/RESTORE_TEST.md) — Setting matched pairs aside without a common basis

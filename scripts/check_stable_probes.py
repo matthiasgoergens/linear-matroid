@@ -84,7 +84,7 @@ def check_tables(m, low, high, stats, d=3):
     stats['scenarios'] += len(scenarios)
 
 
-def larger():
+def larger(test=check_tables):
     stats = Counter()
     seen = set()
 
@@ -101,7 +101,7 @@ def larger():
                 high = tuple(rank(s) for s in subsets)
                 if (low, high) not in seen:
                     seen.add((low, high))
-                    check_tables(m, low, high, stats, d)
+                    test(m, low, high, stats, d)
 
     for a in combinations(range(8), 4):
         x = tuple(i for i in range(8) if i not in a)
