@@ -76,9 +76,23 @@ then `blocks_recovered` with block = hole component), because one
 bucket can hold several hole components. Worth one sentence in the
 note.
 
-CHANNEL_RAMPS sections 1 to 4 and the restart of GROWING_BALLS check
-given their imports. Still unverified in GROWING_BALLS: the row-sum
-bound 1/(M√(t−z)) and the "whichever are fewer" charging.
+CHANNEL_RAMPS sections 1 to 4 check given their imports.
+GROWING_BALLS now checks throughout, including the row-sum bound and
+the cap charging, and HEAT_WINDOWS checks throughout except that I
+took the rotation argument behind its moment bound (1) as standard.
+MASK_ENTROPY and SHARP_MASK check throughout.
+
+## Audited at 33c32d7
+
+HEAVY_EXTREMA and STAR_FILTER: checked by hand, nothing wrong found;
+the checker and the full build (2351 jobs) reproduce. Their imports
+CIRCUIT_PRICES sections 1 to 4 and NOMINATION sections 1 to 3 also
+check. One request: in STAR_FILTER section 3 and NOMINATION section
+2, "global winner by diminishing returns" covers two facts. The
+restricted core W ∪ H has the same optimum as the full projection
+because every other unsuspended label is spanned by the contraction
+with cheaper nominees (this uses the Claim), and a winner of a
+contraction is a winner of M. Worth stating both.
 
 ## Where the new theorems stop, as I read them
 
