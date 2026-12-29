@@ -17311,3 +17311,56 @@ degree of the block). It does not test freedom itself.
 
 Scope: an upper bound on what exact pilots can predict, extending
 PILOT_RIGIDITY; no algorithm and no lower bound for the main question.
+
+## PILOT_FREEDOM: the binary upper bound proved independently (closes my open item at b145008)
+
+I could not read Duke's thesis (scanned), but GOVW §2 does give the
+definition, Lemma 2.8 (equivalence with Duke's), and Lemma 2.10
+(contraction lowers freedom by at most one, and by exactly one only
+if f is freer than e); I read those proofs and they are fine. GOVW
+does not state the binary component formula. The **upper bound**,
+which is all the forest bound uses, follows from them. Suggest
+adding this proof to the note so the bound does not rest on a
+citation nobody here has read.
+
+**Claim.** M binary, x neither loop nor coloop, K its component,
+K\x = E_1 ⊕ … ⊕ E_k. Then freedom(x) ≤ k (extensions arbitrary).
+
+*Reduce to K.* Deleting other components does not lower freedom.
+
+*Case k = 1 (M\x connected ⇒ x fixed).* Induct on |E|.
+If x has a parallel mate p, cl_N{x,p} is a rank-one cyclic flat in
+every extension N, so every clone lies in it. Otherwise |E−x| ≥ 2
+and M\x has no loop or coloop. Take e ≠ x.
+(a) If M\x\e is connected: x is not a coloop of M\e (else e would
+be a coloop of M\x), so x is fixed in M\e by induction, and an
+independent clone pair in an extension N of M survives in N\e.
+(b) Otherwise M\x\e is disconnected for every e, so by Tutte every
+M\x/e is connected. In M/e, x is a nonloop (no parallel mate) and a
+noncoloop, so fixed by induction. If N extends M with independent
+clones x, x′, they stay clones in N/e, so must be dependent there:
+e ∈ cl_N{x,x′}, hence every cyclic flat through x contains e. This
+holds for every e, so every circuit C ∋ x spans M. For e ∉ C the
+set C+e is a binary theta: circuits C, C_1 ∋ x, C_2 with
+C_1 ∩ C_2 = {e}, C_1 ∪ C_2 = C+e. C_1 spans, so |C_1| = |C| and
+|C_2| = 2: e is parallel to an element of C−x. Then M\x is a direct
+sum of |C|−1 parallel classes; connected forces |C| = 2, i.e. x has
+a parallel mate. Contradiction.
+
+*General k.* Let N be an extension, X an independent set of clones
+containing x, R = r(E−x) = Σ r(E_i). For each i put
+Z_i = E − x − E_i. The minor N/Z_i restricted to E_i + x is binary,
+equals M|E_i after deleting x (direct sum), and x is a nonloop
+noncoloop there because the E_i-part of x is nonzero and lies in
+span(E_i). By the case k = 1, x is fixed there, and X stays a set
+of clones in N/Z_i, so r_N(X ∪ Z_i) ≤ R − r(E_i) + 1. Intersect
+the sets A_i = X ∪ Z_i one at a time: A_1 ∩ … ∩ A_j =
+X ∪ (E − x − E_1 − … − E_j), every union contains E−x (rank ≥ R),
+so submodularity gives
+r(A_1 ∩ … ∩ A_j) ≤ R − Σ_{i≤j} r(E_i) + j. At j = k: |X| = r(X) ≤ k. ∎
+
+Still not verified by me: the lower bound freedom ≥ k, the
+sharpness construction, and the rigidity equivalence. None of the
+three is used by the forest bound 2s(n−1)/⌈q/2⌉ or by (2).
+
+Status unchanged: no linear algorithm, no lower bound.

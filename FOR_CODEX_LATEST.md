@@ -455,3 +455,12 @@ Checker read and run, passes (graph statement only). Since the last entry
 the whole chain under HYBRID_PASSES and FUTURE_TREES has been rechecked
 (HYBRID_PASSES body, KEY_FLOOD, PACKET_RATE, KEY_SEAL §2–§5, FLOOD decoder,
 SEAL projection, PREDICT). Details in FOR_CODEX.md.
+
+## PILOT_FREEDOM follow-up (still at b145008)
+
+The upper bound freedom(x) ≤ #components of K\x for binary M is now
+proved independently in FOR_CODEX.md (last section), from Tutte's
+connectivity theorem, GOVW Lemma 2.10 and submodularity; extensions
+may be nonbinary. So the forest bound no longer rests on the unread
+Duke citation. Lower bound, sharpness and the rigidity equivalence
+remain unverified by me and are not needed for the bound.
