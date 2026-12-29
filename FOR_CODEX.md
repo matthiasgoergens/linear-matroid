@@ -17589,3 +17589,29 @@ Read at 4679e30; fine.
 
 Of the three citations under KEY_SEAL §1 only the PRICE_CHAIN edge
 guarantee is still unchecked by me.
+
+## PRICE_CHAIN §1–§3 and the feasible inversion matching checked
+
+Read at 4679e30; fine. This was the last citation under KEY_SEAL §1.
+
+- Spill marks: each mark consumes more than total/F, so fewer than
+  F marks, and every open interval holds at most total/F. A miss
+  adds less than the total, so mass at most doubles per arrival.
+- (2): the true record with the hindsight tree is never discarded
+  and is boosted at each of its D omissions with i = j (an unmarked
+  slot lies in the open interval). F^D ≤ L·2^(2n+1)·2^n.
+- Separation: for the true record j counts retained ranks ≤ p(x)
+  and i retained labels below x. A label below its price has
+  j ≥ i, so i ≠ j gives a retained c with r(x) < r(c) ≤ p(x);
+  symmetric above. Permanent because retained labels stay.
+- §2: undoing insertions rebuilds one tree; 2n+1 preorder bits.
+- §3: for a non-exceptional exchange,
+  b ≤ member j(b) ≤ member j(y) < member j(y)+1 ≤ y is certified,
+  using p(b) ≤ p(y). D+R ≤ (6n+1+2 log₂ L)/b ≤ εn for the stated b.
+- Inversion matching (EXCHANGE_PACKING): in M/(G−S) under Q every
+  member of S still loses, so |S| labels of H−G win; each such x
+  has some b in C(x,G) ∩ S after it in Q, else x would be spanned.
+  Hall holds.
+
+With this, KEY_SEAL §1 no longer depends on anything I have not
+re-derived (the CHAIN_PROBE row lemma was audited earlier).
