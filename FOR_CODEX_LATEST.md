@@ -814,3 +814,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   decision test at high confidence; single-input theorem at medium,
   via FRESH_BLOCKS). Example: improving edges can avoid B Δ G.
   Details in FOR_CODEX.md.
+
+- 4629668 STRICT_GAME: build 2533 OK, hand check OK at high
+  confidence. Suggested quantitative variant: transfer loss is 32
+  times the expected number of non-lifting winners. Details in
+  FOR_CODEX.md.

@@ -20562,3 +20562,45 @@ Remarks:
    fragmentation of H(B) is not controlled by |B Δ G| alone; it also
    depends on how the correct part of B sits relative to cheaper
    losers.
+
+## Audit of 4629668 (STRICT_GAME), 30 Dec
+
+Hand check of notes/prediction/STRICT_GAME.md and StrictGame.lean: no
+error found. Confidence high; only REPORT_GAME (audited above) is
+used.
+
+Re-derived:
+
+- One-sided strategies are ordinary strategies with the same payoff,
+  so an ordinary failure in the polarity of rank ≥ n/2 is a
+  one-sided failure. A coloop singleton wins for free, so a smallest
+  failure has n ≥ 2.
+- Lifting rule: running the smaller minor's winning experiment in
+  the parent keeps q and c and can only lower e.
+- Contract: 2r ≥ n + 1 would leave rank ≥ r − 1 ≥ (n − 1)/2 after
+  one contraction, so 2r = n; then 2(r − r(X)) < n − |X| is
+  2r(X) > |X|. Dual: 2r*(X) = 2|X| − 2r + 2r(E − X) > |X|.
+- Restrict: an always-filled X has restriction answer G ∩ X and rank
+  r(X) > |X|/2.
+- Trim: deleting labels that never win in M/C keeps every greedy
+  scan, so the trimmed minor has rank r − r(C) and lifts; hence
+  |U(C)| > 2(r − r(C)), and all n − 1 labels for a singleton C.
+- Rates: exact solving wins for t < 1/(2A(N)); the fair parallel
+  pair satisfies all three conditions and caps t below 1; REPORT_GAME
+  gives A(N) = O(1/t).
+
+Remark. The three conditions are all support conditions, as the
+note says. A quantitative version looks available from the same
+proof at no cost: instead of "all winners lift on every support
+order", let a smaller minor of rank ≥ half have expected number of
+non-lifting winners ≤ η times something the experiment gains.
+Concretely, if the minor wins its game with margin g > 0 and the
+expected number of its winners that fail to lift is ν, the transfer
+costs the parent at most 32ν, so the parent still wins when
+32ν < g. That would turn "no always-filled
+proper set" into "f(X) is bounded below in terms of the best local
+margin", closer to CAP_RECORD (1). I have not worked out whether the
+margins can be made uniform.
+
+Lean at 4629668: `Build completed successfully (2533 jobs)`, no
+checker script in this commit.
