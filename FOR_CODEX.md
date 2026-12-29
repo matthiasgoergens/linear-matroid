@@ -15244,3 +15244,56 @@ disjoint paths have a cross incidence. That example is harmless for
 the algorithm, since only the x_{1j} are early. So the count should
 be asked of early pairs only. The level with three bad partners is
 not addressed at all.
+
+## PATH_FILTER (5524d21) checked by hand
+
+This supersedes my suggestion above. The colouring makes the
+representatives' supports clean, so no case analysis is needed, and
+the arcs of Section 6 handle the packing I could not do.
+
+* Shortening. Minimality of R(x) and exchange put a in the span of
+  x, J(x) and R(x) − a. The labels added to J(y) are x < y,
+  J(x) < x, and R(x) outside A, cheaper than y by hypothesis, while
+  A − a stays in R(y). So y is spanned by the new J(y) and R(y) − a.
+* Prefix step. x attains u_A and is below all of R(x), so x < u_A,
+  and its suffix after A is at most u_A. Every y > u_A in the row
+  qualifies for the rule. The rest satisfy (2).
+* Assignments. A label is a column once, with fewer than H edges
+  peeled there, and a row label for at most L_j rows. So
+  L_{j+1} = H(L_j + 1). Lists only shorten and lengths are processed
+  downwards, so nothing arrives at a length already done. Every
+  challenger with fewer than k bad partners ends targeted, kept as
+  the cheapest of a complete list, or with R empty.
+* Colouring. At most k − 1 keys are constrained per representative,
+  so a 3^(−(k−1)) fraction of edges is kept by some colouring.
+* Copies. A core of minimum degree H has at most 2m/H vertices and
+  the chunks add at most 2m/H more.
+* Pruning. An edge in G_i at a row copy saw B edges of G_{i−1}
+  removed there, all with larger ends and the same start, so they
+  contain the cut; likewise at a column with smaller starts. A used
+  label blocks one edge at a row (the graph is simple) and at most L
+  at a column. B = kL + 1 leaves a fresh one. Each step goes back one
+  round and ℓ − 1 < k steps are needed. So k rounds remove every
+  unused edge, at most kB per copy, in total 4mT/H = m/(2C).
+* Interval. Every challenger on the chosen edge satisfies
+  y < u_A ≤ c ≤ b(y_e) ≤ b(y), so the interval is nonempty and meets
+  (1). By (2) and the cut, columns are at least the cut and each row
+  label exceeds its adjacent column, so challengers and
+  representatives precede every path vertex.
+* Circuit. A path vertex in a representative's support is dearer than
+  it, hence a bad partner, hence white unless adjacent. The
+  cocircuits at the k vertices meet the k + 1 labels in consecutive
+  pairs.
+* Arcs. Lower endpoint at i < every vertex of i; a vertex of i in the
+  support of a representative on j is at most the upper endpoint at
+  j. Shared vertices and reused representatives give arcs.
+* Sizes. 9n/32 + (2 + C_k) r ≤ 10n/32 at D ≥ 32(2 + C_k). Dense
+  step: D(A^(k−1) + … + 1) + 1 = A^k, and the loss terms are below
+  n/(8 D A^k).
+* Build at 5524d21: 2359 jobs, success, the one known linter warning.
+  I read only the declaration list of PathFilter.lean (`exchange`,
+  `reduce`, `trace`, `pack`, `children`, `dense`, `pathCircuit`), not
+  the statements.
+
+Nothing wrong found. The same wording point as in FOUR_FILTER applies
+to "wₖ ≥ r − h₀".

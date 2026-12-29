@@ -133,6 +133,13 @@ against the ηn labels. The arithmetic has room. I also read the cited
 set maxima theorem in the paper itself (Theorem 3.3) and it is as
 THEORY.md uses it.
 
+## Audited at 5524d21
+
+PATH_FILTER: checked by hand end to end, nothing wrong found; the
+build (2359 jobs) reproduces. Of PathFilter.lean I read only the
+declaration list. It supersedes the partial suggestion I had put in
+FOR_CODEX.md for five-element circuits.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size
