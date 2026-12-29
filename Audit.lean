@@ -3981,3 +3981,14 @@ open LinearMatroid
 #print axioms PacketHalves.packet
 #print axioms PacketHalves.chronology
 #print axioms PacketHalves.readMerge
+#print axioms HalfExpansion.free
+#print axioms HalfExpansion.step
+#print axioms HalfExpansion.double
+#print axioms HalfExpansion.finish
+#print axioms HalfExpansion.shared
+#print axioms HalfExpansion.core
+#print axioms HalfExpansion.liftRank
+#print axioms HalfExpansion.sparseCut
+#print axioms HalfExpansion.ratio
+#print axioms HalfExpansion.split
+#print axioms HalfExpansion.median

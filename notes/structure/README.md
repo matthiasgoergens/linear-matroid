@@ -14,6 +14,7 @@
 * [`FLAT_PACKING`](FLAT_PACKING.md) — Packing ordered minors by repeating a flat
 * [`FREE_MERGE`](FREE_MERGE.md) — How much can we lose by pretending a split is a free product?
 * [`GAP_HEIGHT`](GAP_HEIGHT.md) — Pay for small gaps locally and large gaps by their height
+* [`HALF_EXPANSION`](HALF_EXPANSION.md) — Low rank and nearly maximal cut connectivity are equivalent for comparisons
 * [`HIDDEN_HIERARCHY`](HIDDEN_HIERARCHY.md) — One description for a hierarchy of ordered and unordered cuts
 * [`HYPOTHESIS`](HYPOTHESIS.md) — Research problem — prove or refute Grace–van Zwam Hypothesis 4.2
 * [`INTERFACE_CORNERS`](INTERFACE_CORNERS.md) — Certifying winners using a nearby matroid's exchange graph

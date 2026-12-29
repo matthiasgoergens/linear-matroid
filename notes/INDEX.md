@@ -291,6 +291,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GUARDED_CUBES`](adaptive-tests/GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs
 * [`GUARD_HORIZON`](layouts/GUARD_HORIZON.md) — Stop guarding at the last useful merge
 * [`HALF_ELIMINATION`](projections/HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
+* [`HALF_EXPANSION`](structure/HALF_EXPANSION.md) — Low rank and nearly maximal cut connectivity are equivalent for comparisons
 * [`HALF_GRAPH`](prices/HALF_GRAPH.md) — Two obstructions to short directed exchange paths
 * [`HALF_GROUPS`](entropy/HALF_GROUPS.md) — Independent on half of each group is enough
 * [`HALF_RELEASE`](projections/HALF_RELEASE.md) — Predict from the excess movement of two bases

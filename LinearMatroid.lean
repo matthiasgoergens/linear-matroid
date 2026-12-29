@@ -968,3 +968,4 @@ import LinearMatroid.AnchoredForest
 import LinearMatroid.RelayForest
 import LinearMatroid.RelayPrices
 import LinearMatroid.PacketHalves
+import LinearMatroid.HalfExpansion
