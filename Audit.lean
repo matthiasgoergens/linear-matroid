@@ -4113,3 +4113,5 @@ open LinearMatroid
 #print axioms SlackCode.geometric
 #print axioms SlackCode.budget
 #print axioms SlackCode.compress
+#print axioms SlackCode.transfer
+#print axioms SlackCode.layer

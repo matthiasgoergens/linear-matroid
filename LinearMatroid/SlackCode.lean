@@ -88,4 +88,24 @@ theorem compress (n : Nat) (f : Word n → Rat) :
       | true =>
         rw [e] at le hit
         exact ⟨(d,w), Rat.le_trans (low w d) le, fun _ => rfl, hit⟩
+
+/-- A prediction on a slice transfers using only its local disagreement.
+Here d is shattered size, p the population selected by growing balls. -/
+theorem transfer (d p paid localError globalError mismatch : Rat)
+    (hd : 0 < d) (population : d ≤ 2*p) (cheap : paid ≤ p/10)
+    (accurate : localError ≤ p/128)
+    (triangle : globalError ≤ localError + mismatch)
+    (record : 1735/10000*p ≤ paid + 2001/1000*globalError) :
+    d < 256*mismatch := by
+  apply Classical.byContradiction
+  intro h
+  exact exclude p paid globalError (by grind) cheap (by grind) record
+
+/-- The two local charges on a whole level collapse to the distances
+of its two endpoints from the common reference answer. -/
+theorem layer (before after splitCost : Rat)
+    (movement : 2*splitCost ≤ before + after)
+    (nonneg : 0 ≤ after) :
+    2*(before + splitCost) ≤ 3*(before + after) := by grind
+
 end LinearMatroid.SlackCode

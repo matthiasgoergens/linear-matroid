@@ -149,3 +149,63 @@ cuts spends that allowance k times. Obtaining useful cuts with low
 **total** slack, or replacing that sum by a smaller charge for
 overlapping errors, remains open. Even identifying many cuts can
 leave large unsolved intervals.
+
+## Replacing many cut slacks by one disagreement per layer
+
+Here is a second bound when the same missing winner persists across
+many cuts. Use a fixed balanced binary tree of depth L = ceil(log₂(k+1))
+on the slots, padding on the right. For a **fixed assignment** draw
+a fresh order from the design prior. Let Y_j be greedy after stably
+grouping that draw by the depth-j nodes in left-to-right order.
+Thus Y₀ = G, the greedy answer on the fresh draw. Write
+
+    D_j = E |Y_j △ G|,       D = Σ_{j=1}^L D_j.
+
+In particular, do not condition the fresh draw on agreeing with the
+assignment. The same comparison problems as in (1) cost at most
+
+    O(n + nL b^(−γ) + D log₂(2+nL/D)),                         (3)
+
+interpreting the last term as zero at D = 0. One search can have
+the better of both bounds by mixing their proposal masses equally.
+
+At a node U of size m with earlier labels P, take N = (M/P)|U.
+Its greedy answer J on the fresh draw is exactly the part of Y_j
+in U. Let e = E |J △ (G ∩ U)|. For a proposed left half X put
+
+    g(X) = r_N(X) − E |J ∩ X|.
+
+The VC bound (2) on this node now holds with s replaced by s+e
+for the sublevel sets of g. Indeed for d shattered coordinates
+and s ≤ c d apply growing balls inside N with δ = 1/64. If all
+blocks have size ≤ b, we predict at least d/2 labels with at most
+1/128 expected error per predicted label against J. Against G the
+extra expected error is at most e. Thus d ≤ 256e would be necessary,
+since otherwise we violate the opening hypothesis. For a larger
+block the same population bound applies, reducing γ if needed.
+
+The sum of the e charges at depth j is D_j. Promoting X stably
+inside N gains exactly r_N(X) − |J ∩ X| winners in X and loses that
+many in its complement. Hence at a whole layer
+
+    2 Σ_nodes g(X) = E |Y_{j+1} △ Y_j| ≤ D_j + D_{j+1}.
+
+Both charges are computable from each local split and its ancestors.
+Compress each split by g as before. The resulting nL-bit word has
+at most O(D + nL b^(−2γ)) ones. Empty nodes cost nothing. Encode
+the number of ones and the index among words of that weight. The
+binomial bound gives (3) since log₂(nL+1) = O(n) for k ≤ n.
+No shifted tree is needed here.
+
+For a simple check on the two charges, take t parallel pairs whose
+two ends go in the first and last slots. Let the last ends win in
+the design order. Fill intermediate slots with loops. Each pair
+contributes one unit to **every** internal boundary slack, yet
+contributes just two to each D_j. Thus the raw totals are kt and
+2Lt respectively. This example illustrates the accounting only.
+The opening hardness hypothesis fails on a direct sum of pairs.
+
+[Lean](../../LinearMatroid/SlackCode.lean) checks compression, the
+geometric coefficient, and arithmetic for the prediction and layer
+bounds. The growing-ball argument, rank identities and conversion
+to comparison trees in this note are written proofs.
