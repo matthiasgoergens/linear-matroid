@@ -51,6 +51,7 @@
 * [`ROW_SKETCH`](ROW_SKETCH.md) — Pay for overlapping projections by total rank
 * [`SHARED_PILOT`](SHARED_PILOT.md) — Pay for a common set of demands once
 * [`SHRINKING_SCAN`](SHRINKING_SCAN.md) — Learning adaptive lists that only lose options
+* [`SIGNED_JUMPS`](SIGNED_JUMPS.md) — Repairing signed errors once for a whole tree
 * [`SIGNED_SKETCH`](SIGNED_SKETCH.md) — Compress a repeated-key problem using signed ranks
 * [`SLOPE_GAP`](SLOPE_GAP.md) — Two drops can still need almost every copy
 * [`SLOT_MERGE`](SLOT_MERGE.md) — Dropping rows can unlock a whole subtree

@@ -1,5 +1,10 @@
 # Research log
 
+[One repair for the whole tree](batches/SIGNED_JUMPS.md) improves the
+bound for submodular greedy increments to O(n H log₂(2HD) log₂(2D))
+expected comparisons. For bounded marginal drop counts D this matches
+the ordinary matroid rate, with H = 1 + log* n.
+
 [Exact merging by marginal drops](batches/DROP_MERGE.md) uses two
 extreme solutions to locate the keys affected by a crossing cover.
 This gives O(n H log₂²(2HD)) expected comparisons for arbitrary

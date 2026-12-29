@@ -1,5 +1,10 @@
 # Exact greedy increments priced by marginal drops
 
+[One repair for the whole tree](SIGNED_JUMPS.md) improves the
+bound for submodular greedy increments to O(n H log₂(2HD) log₂(2D))
+expected comparisons. For bounded marginal drop counts D this matches
+the ordinary matroid rate, with H = 1 + log* n.
+
 Let f be a known submodular function on n ≥ 1 keys. We want its
 greedy increment vector in an unknown strict order. Define
 
