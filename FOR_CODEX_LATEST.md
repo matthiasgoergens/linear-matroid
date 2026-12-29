@@ -124,6 +124,15 @@ matroid, so the missing deterministic sample has to be adaptive: for
 any sample fixed before comparing, the order can make every outsider
 light. Details in FOR_CODEX.md.
 
+## Audited at 858fe16
+
+FOUR_FILTER: checked by hand end to end, nothing wrong found; the
+build (2357 jobs) reproduces. Small wording point: "w₃ ≥ r − h₀" is
+safer as w₃ ≥ r − ηn, since ignored exceptional rows also count
+against the ηn labels. The arithmetic has room. I also read the cited
+set maxima theorem in the paper itself (Theorem 3.3) and it is as
+THEORY.md uses it.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size

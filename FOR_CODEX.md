@@ -15118,3 +15118,65 @@ keys and at most n requests this is O(n) for the filter, since
 k log(2 + n/k) ≤ n. This closes the last item I had taken on trust in
 the chain from FUTURE_TREES to the exact bound, other than the
 projection identity of SEAL, which I argued directly where it is used.
+
+## FOUR_FILTER (858fe16) checked by hand
+
+* Three or more bad partners. In reverse order the third dearest
+  support member is a bad partner, so any price between it and b(y)
+  satisfies (1). The private-triple contraction gives t blocks of
+  rank 3 on four labels with total rank 3t.
+* Two bad partners. The challenger attaining u is below its own
+  second partner, hence early. An early x has no other second partner
+  d of its group in its support: d ≥ u > x would be a third bad
+  partner. So the two supports in the five-label minor are {b,c} and
+  {b,d}, the cocircuits at b, c, d meet {c,d,x,y} in {x,y}, {c,x},
+  {d,y}, and the only nonempty set meeting none of them once is the
+  whole set.
+* Interval and arcs. Early challengers are below u ≤ every second
+  partner < b, so the lower endpoint at j is at most the position of
+  each member of j's triple. A member v of that triple in the support
+  of a chosen challenger of i is at most bᵢ. Each member of i's own
+  triple lies in the support of one of its chosen challengers, so
+  shared members do give arcs. In an independent set the supports
+  restrict to their own pairs, the blocks have rank 3 on five labels,
+  and deleting each b leaves the four-element circuits.
+* Probe. With pos(y) < P(y) an omitted y has a chain member c with
+  y < c ≤ P(y), and the last chain member through P(y) is certified
+  above y, so U(y) ≤ P(y) ≤ b(y). A retained y has U(y) = y.
+* Hitting. ln of the family size is at most 3(1 + ln D)/D times n,
+  about 2.0e−4 n at D = 196608, below n/128. A sample member outside
+  F is dearer than its whole support, so K_F misses the sample.
+* Trimmed queries. With (2j+1)t private triples in the trimmed graph,
+  each query points to at most j others, average undirected degree is
+  at most 2j, and an independent t-set has private triples in the
+  original graph.
+* Compression. One bad partner: the cheapest challenger and its
+  cheaper support span b before any later challenger. Late: x < u < y
+  and x's support is b, u and cheaper keys, so b is spanned before y.
+  Mixed pool: for the retained cheapest z₀ with effective partner c,
+  everything in its support except c is spanned before z₀, so c is
+  spanned by labels up to z₀; a later y then has its whole support
+  spanned before it. Nonbranching: earlier group members and y lie in
+  span(S ∪ L), the other contracted keys are independent over that
+  span, so zero gain in the projection is zero gain over L and the
+  earlier members.
+* Sizes. n/8 + r + r + 5n/32 + 3r = 9n/32 + 5r ≤ n/3 needs r ≤ n/96.
+* Dense step. hᵢ₊₁ ≤ A hᵢ + z gives h₃ ≤ A³h₀ + (A²+A+1)z and
+  w₃ ≤ D A³ h₀ + A³ z, using D(A²+A+1) + 1 = A³. With
+  w₃ ≥ n/D − ηn the loss terms are below n/(8 D A³), so
+  z ≥ n/(2 D A³) with room. Child weights n − w/4 and two thirds.
+* Lean: `capture`, `reject`, `unlock`, `effective`, `fourChildren`
+  and `fourDense` state what the note says. Build at 858fe16: 2357
+  jobs, success, the one known linter warning.
+
+Nothing wrong found. One wording point: "w₃ ≥ r − h₀" should be
+w₃ ≥ r − ηn if h₀ counts only the suspended outsiders, since the
+ignored exceptional rows are also among the ηn labels. The arithmetic
+already has room for this.
+
+This answers my remark 2 on PARKED_EXTREMA for k ≤ 3: the sample is
+chosen after the probes, and the targets are the only challengers it
+has to hit. The K_{2,m} example in the note shows why the same
+grouping stops at four. In the terms of that example the missing
+case for larger k is a group at one basis key whose early challengers
+have many distinct second partners but no long circuit through them.
