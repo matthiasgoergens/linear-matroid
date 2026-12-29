@@ -38,6 +38,7 @@
 * [`PROJECTION_HOLES`](PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
 * [`PROJECTION_WIDTH`](PROJECTION_WIDTH.md) — When can we afford all projections?
 * [`RANK_PATH`](RANK_PATH.md) — When random contractions must expose the same winners
+* [`RELEASE_ALIGNMENT`](RELEASE_ALIGNMENT.md) — Which price windows can a small release reach?
 * [`RELEASE_CUBE`](RELEASE_CUBE.md) — One sample competes with hidden choices of rows
 * [`RELEASE_FOLD`](RELEASE_FOLD.md) — Repeating a union of small projections
 * [`RELEASE_MENU`](RELEASE_MENU.md) — Test exponentially many starting pairs with one pilot

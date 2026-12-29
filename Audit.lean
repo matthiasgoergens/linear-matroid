@@ -4007,3 +4007,9 @@ open LinearMatroid
 #print axioms RankPath.packetSum
 #print axioms RankPath.interpolate
 #print axioms RankPath.align
+#print axioms ReleaseAlignment.prefixLoss
+#print axioms ReleaseAlignment.aligned
+#print axioms ReleaseAlignment.shrink
+#print axioms ReleaseAlignment.between
+#print axioms ReleaseAlignment.fill
+#print axioms ReleaseAlignment.window

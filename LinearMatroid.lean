@@ -971,3 +971,4 @@ import LinearMatroid.PacketHalves
 import LinearMatroid.HalfExpansion
 import LinearMatroid.RankList
 import LinearMatroid.RankPath
+import LinearMatroid.ReleaseAlignment
