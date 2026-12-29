@@ -12,6 +12,7 @@
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`EXCHANGE_SPAN`](EXCHANGE_SPAN.md) — Charge only outsiders that beat an exchangeable row
 * [`FACE_VOTES`](FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](FACE_WIDTH.md) — When is an approximate sample solve good enough?
 * [`FRACTIONAL_RELEASE`](FRACTIONAL_RELEASE.md) — What must a winning release hit?

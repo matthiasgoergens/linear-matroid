@@ -124,3 +124,35 @@ theorem lift (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
 
 end
 end LinearMatroid.OutsiderSpan
+
+namespace LinearMatroid.OutsiderSpan
+open Classical Freeze LocalOrder
+noncomputable section
+variable {α : Type}
+
+/-- An omitted column with an explanation in forced rows and
+rows cheaper than that column cannot invalidate a later local win. -/
+theorem skipColumn (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (D A : Mask α) (x y : α) (sub : Sub A D)
+    (spanned : M.r (add x A) = M.r A)
+    (win : M.r D < M.r (add y D)) :
+    M.r (add x D) < M.r (add y (add x D)) := by
+  have := M.diminish x A D sub
+  have := M.step x D
+  exact (RowProbes.spanTest M xs full
+    (show Sub D (add x D) from fun _ h => Or.inr h) (by omega) y).mp win
+
+/-- Add a known set of threats only after the row choice. The
+same comparison report still spans. Works for capped ranks with
+non-unit increments, using just the two set inequalities. -/
+theorem extendReport (f : Mask α → Nat)
+    (mono : ∀ A B, Sub A B → f A ≤ f B)
+    (dr : ∀ A B U, Sub A B → f (join B U) + f A ≤ f (join A U) + f B)
+    (H X K : Mask α) (sub : Sub H X) (eq : f H = f X) :
+    f (join H K) = f (join X K) := by
+  have := dr H X K sub
+  have := mono (join H K) (join X K) (fun x h => Or.imp_left (sub x) h)
+  omega
+
+end
+end LinearMatroid.OutsiderSpan

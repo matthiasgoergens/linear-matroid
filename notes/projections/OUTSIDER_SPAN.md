@@ -178,3 +178,6 @@ checks all matroids, bases and orders through four labels, all
 groups and row thresholds, all 27,187 spanning reports and 167,778
 choices of retained rows and permission sets. It also checks local
 winner lifting.
+
+[Charging only improving exchanges](EXCHANGE_SPAN.md) fixes the
+parallel-pair example and permits different exceptions per outsider.

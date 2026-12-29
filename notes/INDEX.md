@@ -219,6 +219,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`EXCHANGE_GRID`](exchanges/EXCHANGE_GRID.md) — Why a missed winner may need a partner that still wins
 * [`EXCHANGE_PACKING`](exchanges/EXCHANGE_PACKING.md) — How widely must the disagreements spread?
 * [`EXCHANGE_SATURATION`](exchanges/EXCHANGE_SATURATION.md) — A single matching covers every mistaken label
+* [`EXCHANGE_SPAN`](projections/EXCHANGE_SPAN.md) — Charge only outsiders that beat an exchangeable row
 * [`EXPIRY`](prices/EXPIRY.md) — Close a component at its first deadline
 * [`EXTERIOR`](exchanges/EXTERIOR.md) — Matching outside a smaller problem
 * [`EXTREMA_PACKING`](adaptive-tests/EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries

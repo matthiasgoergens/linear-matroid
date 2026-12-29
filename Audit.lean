@@ -4048,3 +4048,5 @@ open LinearMatroid
 #print axioms OutsiderSpan.covers
 #print axioms OutsiderSpan.moveCore
 #print axioms OutsiderSpan.lift
+#print axioms OutsiderSpan.skipColumn
+#print axioms OutsiderSpan.extendReport
