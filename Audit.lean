@@ -3956,3 +3956,9 @@ open LinearMatroid
 #print axioms ReserveCore.project
 #print axioms ReserveCore.early
 #print axioms ReserveCore.late
+#print axioms ReserveBuckets.earlyWin
+#print axioms ReserveBuckets.lateLoss
+#print axioms ReserveBuckets.predict
+#print axioms ReserveBuckets.spend
+#print axioms ReserveBuckets.slice
+#print axioms ReserveBuckets.bounds

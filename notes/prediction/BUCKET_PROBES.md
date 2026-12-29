@@ -1,5 +1,9 @@
 # Testing approximate bases with an unsorted sample
 
+[Reserve buckets](RESERVE_BUCKETS.md) turn a small gap on complementary
+bases into a prediction from disjoint local problems and characterise
+the gap by aligned minors up to a sharp factor of two.
+
 How much does it cost to leave ties in our sample? For two proposed
 bases there is a precise answer up to a factor of two. Give each
 outsider a bucket. Within each bucket, first let one proposal choose
