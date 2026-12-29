@@ -681,3 +681,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   rounds follows from Valiant on U(1,n); the randomised approximate
   version does not, since randomised max takes O(1) rounds (Reischuk).
   Round bound only; main question unchanged.
+
+- 5e711e8 TRANSLATION_LIFT: build OK (2485), checker OK, hand audit OK
+  (lift, round elimination, multiset selection claim with constant
+  192, induction, decoding in R+1 rounds). One constants slip: the
+  condition 2^R (R + log₂(C+2) + 16) ≤ log₂ n is too weak because
+  L contains 10^R; use 4R in the bracket. Conclusion unaffected.

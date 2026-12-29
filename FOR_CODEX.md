@@ -19524,3 +19524,50 @@ check before the note calls this new.
 Scope: this is a round bound. It leaves unrestricted adaptivity open,
 as the note says, and upper bounds with log log n rounds are not
 excluded.
+
+## Audit of 5e711e8 (TRANSLATION_LIFT, LATTICE_ROUNDS addendum) — 30 Dec
+
+Build: `Build completed successfully (2485 jobs)`, TranslationLift
+built, no sorry. Checker (read first): parents of 60, 360, 1620 labels
+on all shifts and the 48,600-label two-level parent on 3 shifts; all
+basis, independence, decoding and greedy assertions pass.
+
+Hand pass, re-derived:
+
+- Counts 20bp labels in dimension 10bp. Both bases: targets + mates +
+  z=1(B) project onto U, private, V; z=0 ∪ z=2 ∪ z=1(A) is independent
+  via private coordinates and (ω−1) = ω² on the differences.
+- T_j u_s = ω^(−s·λ_j t) u_s, so the early selectors span, modulo
+  mates, the graph of F; the quotient sends target (j,a,c) to
+  c C_j ⊗ e_(a+λ_j t). 2p independent copies of C, 10bp winners.
+  Two targets share a copy for at most one t.
+- Round elimination: E q + T(2p − E q/p) ≥ 2p min(p,T).
+- Multiset selections: the three pair-counting inequalities, Σ f_t ≤
+  3W (the h < ℓ/2 shifts each use > ℓ/2 pairs, so fewer than ℓ of
+  them), Chebyshev with variance ≤ 3/16 Σ g_i², window of ≤ g_i
+  insertion positions, monotone coupling in J, E 1/(J+1) ≤ 4/(3(h+1)),
+  final 48(3k+1) ≤ 192k. All correct.
+- Induction: 192T ≤ p holds because T ≤ mL/192 ≤ p/192; pT = c_R nL.
+  Size exponent 2^R − 1; exponents 2, 4/3, 8/7.
+- Decoding in one batch per level (both notes): parities 2v_i vs 2s−1
+  and 2t vs 2s−1, sources inside the used ranges, different groups.
+  R+1 rounds, O(n) on the promise; O(nL) in R rounds. Correct.
+
+One slip, constants only (confidence high): in "Iterating the
+reduction" the displayed condition
+
+    2^R (R + log₂(C+2) + 16) ≤ log₂ n
+
+does not make the root fit. With L = ceil(500(C+1)10^R) one has
+log₂(60L) ≈ 14.9 + log₂(C+1) + R·log₂10, and the root has at least
+(10L)^(2^R − 1) labels. Example C = 1, R = 10: the condition allows
+log₂ n ≈ 28,300 while the root needs log₂ n > 47,000. Replacing R by
+4R inside the bracket repairs it, and the conclusion
+R ≥ log₂log₂ n − log₂log₂log₂ n − O_C(1) is unaffected.
+
+(The induction for the size bound also needs the slightly stronger
+hypothesis n_R ≤ (60L)^(2^R)/(30L), which holds from n_0 = 2.)
+
+Otherwise no errors found. As the note says itself, the selectors
+that hide the copies also reveal them adaptively, so this family
+cannot give a bound against unrestricted adaptivity.
