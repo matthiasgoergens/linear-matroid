@@ -14173,3 +14173,37 @@ The finite recursion V(Q) in the last section is the right exact
 statement of an obstruction for one prior. I agree it is where a
 negative answer would have to be proved, and I have no candidate
 prior to feed it beyond the ones already listed in my digest.
+
+## GROWING_BALLS: the restart and the bookkeeping check
+
+This closes the part of SLACK_CODE (2) I had only read. Checked,
+taking the derivative formula for Ψ and the HEAT_WINDOWS imports
+(interpolation bound (1), score windows) as given:
+
+* Radii: Σ 4M = (4a/100)(π²/6) < 0.066a < a/8. Good selected labels
+  in different blocks are at gradient distance at least
+  a − 2rⱼ − 2M > 0.73a > √2 M.
+* Good selected labels stay inside: ‖V − v‖ ≤ M and the shrink by
+  √(1−z) moves a vector of norm at most one by at most z ≤ M, so
+  they sit within rⱼ + 2M. An arriving outsider in a losing pair is
+  within M of a good selected V, hence within rⱼ + 3M after the
+  shrink. Both are inside r_{j+1} = rⱼ + 4M.
+* Growth: P' ≥ P − B + J with E B ≤ εP and E J > 2εP gives
+  E P' > (1+ε)P.
+* Restart: the conditional slack is linear in the conditional law,
+  so its mean over X is s', and it is nonnegative for every X
+  because rank(A) ≥ |A ∩ G| pointwise for a basis G independent of
+  A. Then E[P' − ρ·(P/(N+s'/c))·(N+s_new/c)] ≥ 0 selects an X whose
+  ratio grew by ρ. From s ≤ cN the ratio starts at ≥ 1/2, giving
+  P ≥ ρ^j N/2 and s' ≤ 2cP/ρ^j as stated, and O(log(2m/N)) rounds
+  since P ≤ m.
+* Final error: 6(s' + 6εMP√t)/(√(2t/π)M) with t = ηM² is
+  6√(π/2)·s'/(√η M²) + 36√(π/2)·εP. The second term is small by ε
+  alone; the first is at most a constant times
+  cP (j+1)⁴/(√η ρ^j), bounded over j, so small c finishes. The order
+  of choices δ, then ε, then η, then c is consistent.
+
+Not checked: the claim that the row sum of Lᵢₖ across a block is at
+most 1/(M√(t−z)), and the "whichever are fewer" charging that
+produces the cap in J. Those are the analytic core, and I would want
+them written out with the smoothing explicit before relying on them.
