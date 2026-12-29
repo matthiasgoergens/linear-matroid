@@ -16843,3 +16843,29 @@ isolation; they are fine.
 Not checked: §1 (legality of the hidden split and induced graphs), the tree
 encoding and its decoder in §2, the forecast and witness argument in §3,
 and §5. Those remain on trust, as do KEY_FLOOD, PACKET_RATE and ROOT_REPAIR.
+
+## GROUP_FUTURE §1 checked
+
+Redone on paper; nothing wrong found.
+
+* Crossing criterion. A side with |B ∩ A| < r(A) has a loser whose
+  fundamental circuit leaves A; a saturated side has all its circuits
+  inside. The one-sided form (no incoming arc ⇒ saturated) is what the
+  prefixes use.
+* Hidden split. Arcs at the greedy basis go forward in key order. A removed
+  block is a whole component of the present graph and the graph is fixed,
+  so its later arcs lead only to keys after its trigger, which sit in later
+  parts. The trigger is the latest key of its block and so has no outgoing
+  arc inside it; hence the prefix ending just before the trigger also has
+  no incoming arc.
+* Induced graphs. With the prefix saturated, the fundamental circuit of a
+  loser in the prefix lies in the prefix basis, so exchange with w is
+  feasible in the slice exactly when it is in the parent.
+* Sizes. Before the trigger arrived every component had at most a keys, and
+  the slice without the trigger has the induced graph, so the children are
+  small; the closed block is one component of more than a keys.
+* Trigger winners depend only on the closure of the rest of the block, so
+  they are fixed by any child basis.
+
+Still not checked in GROUP_FUTURE: the tree encoding and decoder (§2), the
+forecast and witness argument (§3), and §5.
