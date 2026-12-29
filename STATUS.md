@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Distinct winners](notes/general/FLAT_SUPPORT.md) charge deterministic flat searches to the number of distinct keys returned across a batch. Two low-rank trims also give linear comparisons when every basis differs from a reference basis by O(n/log log n) exchanges.
+
 [Lists of approximate answers](notes/prediction/MENU_ROWS.md) allow s = ⌊n/log₂(2n)⌋ mistakes and 2^s guesses. On any known prior, even a constant probability of covering the answer with such a list in O(n) expected comparisons would imply exact linearity.
 
 [Saving one comparison](notes/prediction/LAST_BIT.md) reduces expected linearity to beating 50% success by a constant on uniform tables of 2^(Ln) orders in Ln−1 comparisons, for one fixed L. Even n/log²(2n) membership mistakes are allowed.

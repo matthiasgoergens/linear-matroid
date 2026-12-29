@@ -1,5 +1,7 @@
 # Charge split depths to rank by following the first spanning prefix
 
+[Distinct winners](FLAT_SUPPORT.md) replace the value by the number of positive greedy increments plus a separate code for the answer, allowing arbitrary real submodular functions.
+
 **Theorem (written proof).** On n labels of rank r, put s = min(r,n−r).
 There is a deterministic exact minimum basis algorithm using
 

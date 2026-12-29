@@ -4280,3 +4280,7 @@ open LinearMatroid
 #print axioms MenuRows.checkScore
 #print axioms MenuRows.menu
 #print axioms MenuRows.extractMenus
+#print axioms FlatSupport.six
+#print axioms FlatSupport.credit
+#print axioms FlatSupport.reserve
+#print axioms FlatSupport.total
