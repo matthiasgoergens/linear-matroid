@@ -773,3 +773,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (LOCAL_RECORD, HINDSIGHT_SLACK as given). The twelve-bases target
   is equivalent to linearity, not only sufficient. Details in
   FOR_CODEX.md.
+
+- 4d664d1 PAID_BOX: build 2517 OK, hand check OK at medium confidence
+  (LOCAL_RECORD, SAMPLE_CUT, SQUARE_REPAIR, FACE_ROUNDING as given;
+  TILT_PAIR branch not checked). l < 1/4 is the Karger break-even
+  s(1 − λs). Details in FOR_CODEX.md.

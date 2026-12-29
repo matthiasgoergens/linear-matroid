@@ -20210,3 +20210,53 @@ Remarks:
 
 Lean at 25583d6: `Build completed successfully (2515 jobs)`, no
 checker script in this commit.
+
+## Audit of 4d664d1 (PAID_BOX), 30 Dec
+
+Lean: `Build completed successfully (2517 jobs)`. No checker script.
+Hand check of notes/prediction/PAID_BOX.md: no error found.
+Confidence medium: the note is long and LOCAL_RECORD, BATCH_SPILL,
+SQUARE_REPAIR (fresh), SAMPLE_CUT, the linear filter of THEORY.md and
+FACE_ROUNDING are used as given; TILT_PAIR (the β branch) not checked.
+
+Re-derived:
+
+- §1 calibration: fair parallel pair has V = 2λd, W = 1/2, so
+  (V − ηW)/n = d(1 + t − t/16) > d at a = 1.
+- §1 rate check: bill ≤ d(1+t/8)m gives e/d + (1+t)Q ≤ (1+t/8)m.
+  Fresh square at p = t/8: child ≤ 2p m + (2/p − 2)e ≤ tm/4 + 16e/t
+  and 16/t = 1/(2d). Q + child ≤ (1 − t/4)m reduces to t ≤ 3/4.
+  Requests are arbitrary matroids on ≤ m labels, inside the range of
+  the maximum, so the recursion closes.
+- (2): cost of "experiment, report, force, recurse" is
+  ac + λdQ + 2e + d(n − q) + η(W + e) ≥ dn + ηW.
+- §2: p E[rejections] = E[|S| − rank S] ≥ pm − b at p = 1/(2λ) gives
+  q − λQ ≥ m/2 − 2λb. With t = 1/10: (9/20)m ≤ 2.2 b + Hf, so
+  b ≥ (9/44)m − Hf/2.2 ≥ m/5 − Hf. Dual: f*(E − S) = f(S) and
+  r*(S' ∪ Y) − r*(S') = |Y| + r(S − Y) − r(S), giving the second
+  line of (4).
+- §3: tolls are jointly submodular iff 1 − 2l ≥ 0; (5) follows from
+  r(T) ≥ r(S ∪ T) + r(S ∩ T) − r(S) with C ≥ 2H. B(h) = B(r) ∩ box
+  both ways. Cp ∈ B(h + (C−1)r), sum decomposition, (6).
+- §4: 5x_i ∈ [1,4]; gap bound as in TWELVE_BASES; grid cost
+  O(n log K) = o(nR).
+- §5: U and V are the matroid-union deficits; the copy symmetry
+  argument shows greedy takes initial segments, so one basis attains
+  n − U first copies and V last copies. m − kb ≤ k(c/(dR) + He).
+- §6: relaxed tolls only raise h; a point of box ∩ B(r_N) gives
+  h(∅) = 0 and h(E) = r_N(E); v = 2D off the endpoints is
+  submodular; grid boundaries fill their N-rank because the N-answer
+  is greedy in N.
+
+Remarks, none affecting correctness:
+
+1. The l < 1/4 barrier is exactly the Karger rate: at sample rate s
+   the paid call costs λsm and the filter certifies m − b/s, so the
+   break-even is b/m = s(1 − λs) ≤ 1/(4λ). Any filter certifying
+   more than m − b/s per paid label would move l directly; this is
+   what FILTER_COUPLING already aims at, and it is the only place in
+   the note where the constant is not forced.
+2. §5 needs requests on matroids that are not minors of M (the face
+   N). The rate check covers this because the maximum is over all
+   matroids through size N, but it means the "paid" record cannot be
+   restricted to a minor-closed class without redoing §5.
