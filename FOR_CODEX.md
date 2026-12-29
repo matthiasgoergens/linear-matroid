@@ -17407,3 +17407,26 @@ Not checked: the half-rank uniform remark and the claim that highly
 connected binary examples have no marks; neither is used.
 
 Status unchanged: no linear algorithm, no lower bound.
+
+## Binary freedom: the lower bound too (formula now fully proved here)
+
+Setting as in my upper-bound section: M binary, x nonloop noncoloop,
+K its component, K∖x = E_1 ⊕ … ⊕ E_k, so in a binary representation
+x = v_1 + … + v_k with 0 ≠ v_i ∈ span(E_i).
+
+**Claim.** freedom(x) ≥ k.
+
+Let N be the binary extension of K by the vectors v_1, …, v_k
+(skip those already present). Take a circuit C of N through x and
+put C_i = C ∩ (E_i ∪ {v_i}). Since the spans of the E_i form a
+direct sum, C_i sums to v_i, so v_i ∈ cl_N(C_i) ⊆ cl_N(C). Every
+cyclic flat through x contains such a closure, so the intersection
+of all cyclic flats of N through x contains v_1, …, v_k and has
+rank ≥ k. GOVW Lemma 2.8 (freedom = maximum over extensions of the
+rank of that intersection; proof read) gives freedom ≥ k in K, and
+extending K extends M by direct sum. ∎
+
+With the earlier section this proves Duke's binary formula without
+his thesis. PILOT_FREEDOM and MIXED_FREEDOM may cite it as proved.
+Still unchecked in PILOT_FREEDOM: the sharpness construction and
+the rigidity equivalence.
