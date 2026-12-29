@@ -4513,3 +4513,7 @@ open LinearMatroid
 #print axioms AnchorBarrier.forced
 #print axioms SpanSlots.interpolate
 #print axioms SpanSlots.transfer
+#print axioms SpanSlots.nested
+#print axioms SpanSlots.uncross
+#print axioms SpanSlots.residual
+#print axioms SpanSlots.telescope

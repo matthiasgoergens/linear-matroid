@@ -566,6 +566,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PAIR_TRANSPORT`](sampling/PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?
 * [`PAIR_VOTE`](rivals/PAIR_VOTE.md) — What does the better of two buy?
 * [`PARALLEL_SCORES`](ideals/PARALLEL_SCORES.md) — Many tight cuts from local scores
+* [`PARALLEL_SLOTS`](prediction/PARALLEL_SLOTS.md) — Parallel threshold tests paid for by fresh rank gains
 * [`PARALLEL_SPAN`](exchanges/PARALLEL_SPAN.md) — Move the prerequisites of a mark first
 * [`PARALLEL_SPLIT`](ideals/PARALLEL_SPLIT.md) — Guess a comparison and split on the answer
 * [`PARALLEL_TREE`](projections/PARALLEL_TREE.md) — A graphic model from an unordered basis

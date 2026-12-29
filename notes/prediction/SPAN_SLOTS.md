@@ -1,5 +1,7 @@
 # Putting outsiders in the wrong gaps, safely
 
+[Parallel sampling](PARALLEL_SLOTS.md) gives a round trade-off and a linear expected comparison bound for a single threshold in logarithmic rounds.
+
 The [prescribed-anchor duel](ANCHOR_BARRIER.md) needs Θ(m³) comparisons
 in one round over a field at the minimum m = 2k+1 anchors. With the
 **same anchors**, O(m log(m+1)) adaptive comparisons suffice on

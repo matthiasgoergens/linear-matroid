@@ -36,6 +36,7 @@
 * [`NOISY_PROBES`](NOISY_PROBES.md) — Can a comparison recognise an exchange?
 * [`OUTSIDE_ANSWER`](OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?
 * [`PAID_DENSITY`](PAID_DENSITY.md) — Charging exact calls inside a partial prediction
+* [`PARALLEL_SLOTS`](PARALLEL_SLOTS.md) — Parallel threshold tests paid for by fresh rank gains
 * [`PIVOT_COST`](PIVOT_COST.md) — When provisional exchanges force sorting
 * [`PIVOT_GAIN`](PIVOT_GAIN.md) — A single comparison as a test of a prior
 * [`POSTERIOR`](POSTERIOR.md) — How much do we need to learn per comparison?
