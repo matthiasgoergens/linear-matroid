@@ -19037,3 +19037,35 @@ Given (2), the steps of this note agree with my re-derivation:
 Nothing wrong found in this note itself. It tells us the cube laws are
 not candidates for an unrestricted lower bound, and gives a necessary
 property of any hard prior; it settles neither direction.
+
+## COARSE_THRESHOLD checked (223234f) — 30 Dec
+
+Build: 2457 jobs, no errors, no `sorry` in `CoarseThreshold.lean` (read
+in full). No checker in this commit. Hand re-derivation of the noisy cell theorem
+and its first two applications agrees with the note. Not re-derived
+this round: threshold persistence (LAZY_PIVOTS), the soft drain
+(DRAIN_GREEDY), and the exact-cell subsection (PREFIX_MENU, SPLIT_CODE).
+
+* Simultaneous removal: every member of S is spanned by its true
+  prefix, so by induction removing all of S keeps every prefix span
+  (`restore`).
+* Window: visible labels up to the true cut k have cell ≤ tk/n + a, and
+  visible labels with cell ≤ b have scaled position ≤ b + a, hence
+  |b − tk/n| ≤ a (`decode`). With p(x) in (k, k + n/s] this leaves
+  t/s + 4a + 1 ≤ (4a+2)t/s values, using s ≤ t.
+* (3): H(X) ≤ m log₂(en/m) + (n−m) log₂ t + m log₂ w, by concavity for
+  the mask term. Either the logarithm is below 1 or m ≤ D.
+* Solver: a remaining label is neither loop nor coloop of its minor, so
+  its transition is inside the buffer; far buffers are fewer than 2^j
+  with ≤ n/4^j labels each; the rest is (2) at s = 2^j ≤ t. Sum
+  O(n + D log₂ t), terminal R(n/t + D).
+* Displacement: balanced assignments number ≥ t^n/(n+1)^t; n/R ≤ 2n/t
+  gives a ≤ 3. Prefix errors: a changed label crosses a cut, and the
+  two prefixes at a cut have equal size, so h ≤ 2tk; with
+  k = O(n/(t² log t)), h log₂(ent/h) = O(n/t).
+* Hardness condition: 2n log₂ t = o(nR), so n − o(n) labels reach the
+  cutoff, at most n/t of them in far buffers; (3) at s = t on the
+  larger side gives D ≥ (1/2 − o(1)) n log₂ t.
+
+Sanity: for a uniform order with exact cells D ≤ t log₂(n+1) and (1) is
+linear at t ≈ R, as it should be. Nothing wrong found.

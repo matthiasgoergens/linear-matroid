@@ -618,3 +618,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 7b123ec CUBE_DICTIONARY: build OK (2455), no checker. Steps of the
   note itself check out, but only conditional on HIDDEN_TIERS (2),
   which I have not audited. No errors found in the note.
+
+- 223234f COARSE_THRESHOLD: no checker; noisy cell theorem,
+  displacement and prefix-error applications, and the D ≥ n log t / 2
+  condition hand-checked OK. Soft drain and exact-cell subsection not
+  re-derived. No errors found.
