@@ -1,5 +1,9 @@
 # Research log
 
+[A free sorted chain](batches/FREE_CHAIN.md) removes any known chain
+from both the key count and the legal drop bound, including during
+recursive repair. Only keys outside it pay for comparisons.
+
 [Only legal drops matter](batches/IDEAL_DROPS.md) extends the greedy
 increment bound to submodular functions defined only on ideals. Frozen
 keys can be removed without increasing the legal drop bound.

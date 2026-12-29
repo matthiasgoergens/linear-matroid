@@ -1,5 +1,8 @@
 # Count the drops, forget the prices
 
+[Omitting a chain from the comparison cost](FREE_CHAIN.md) extends
+the chain discount below to exact optimisation.
+
 [Exact merging by marginal drops](DROP_MERGE.md) gives expected
 O(n H log₂²(2HD)) comparisons for arbitrary submodular greedy
 increments, with H = 1 + log* n and at most D ≥ 1 strict drops

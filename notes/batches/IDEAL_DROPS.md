@@ -1,5 +1,8 @@
 # Only marginal drops on legal prefixes count
 
+[A sorted chain is free](FREE_CHAIN.md). One can exclude any single
+public chain from both n and D in the bound below.
+
 Suppose our comparisons already rule out some orders. A marginal
 might change thousands of times on subsets we can never visit. We can
 ignore all those changes, even in recursive calls.
