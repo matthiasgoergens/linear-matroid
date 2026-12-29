@@ -3799,3 +3799,8 @@ open LinearMatroid
 #print axioms DropMerge.filter
 #print axioms DropMerge.frozen
 #print axioms DropMerge.size
+#print axioms SignedJumps.onFlat
+#print axioms SignedJumps.increasing
+#print axioms SignedJumps.submodular
+#print axioms SignedJumps.isolate
+#print axioms SignedJumps.positive

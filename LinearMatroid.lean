@@ -932,3 +932,4 @@ import LinearMatroid.GroupFuture
 import LinearMatroid.PriceRounds
 import LinearMatroid.RootRepair
 import LinearMatroid.DropMerge
+import LinearMatroid.SignedJumps
