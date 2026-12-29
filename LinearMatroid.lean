@@ -973,3 +973,4 @@ import LinearMatroid.RankList
 import LinearMatroid.RankPath
 import LinearMatroid.ReleaseAlignment
 import LinearMatroid.RandomRows
+import LinearMatroid.RowProbes

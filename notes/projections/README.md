@@ -48,6 +48,7 @@
 * [`RESERVATION_PATHS`](RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
 * [`ROUND_DEFECT`](ROUND_DEFECT.md) — Losing rank once per nomination round
 * [`ROW_ERASURE`](ROW_ERASURE.md) — Replacing hidden quotients by ordinary row contractions
+* [`ROW_PROBES`](ROW_PROBES.md) — Probe a price chunk without solving the projection
 * [`ROW_SPLIT`](ROW_SPLIT.md) — What the union of two-row projections computes
 * [`ROW_STARS`](ROW_STARS.md) — Sampling one endpoint of a two-row witness
 * [`SAFE_RELEASE`](SAFE_RELEASE.md) — Deleting labels without changing the remaining prefix spans

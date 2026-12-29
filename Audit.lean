@@ -4020,3 +4020,12 @@ open LinearMatroid
 #print axioms RandomRows.distance
 #print axioms RandomRows.spread
 #print axioms RandomRows.pathBound
+#print axioms RowProbes.spanTest
+#print axioms RowProbes.splitTest
+#print axioms RowProbes.suffix
+#print axioms RowProbes.seenLoss
+#print axioms RowProbes.seenOutside
+#print axioms RowProbes.chunk
+#print axioms RowProbes.pure
+#print axioms RowProbes.boundary
+#print axioms RowProbes.rounding
