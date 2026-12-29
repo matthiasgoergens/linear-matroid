@@ -20385,3 +20385,45 @@ this argument.
 
 Lean at 1a6ef49: `Build completed successfully (2523 jobs)`, no
 checker script in this commit.
+
+## Audit of 46b6d53 (FLAG_PATHS), 30 Dec
+
+Hand check of notes/prediction/FLAG_PATHS.md and FlagPaths.lean: no
+error found. Confidence high for the path theorem and the reductions
+around it; the prediction theorem rests on the PRICE_BRIDGE chain
+join and the SPAN_FORECAST code theorem, taken as given.
+
+Re-derived:
+
+- Path theorem: an arrow bᵢ → x has x cheaper than bᵢ and not before
+  it in p, and bᵢ is cheapest in its layer, so layer(x) > i.
+  Outdegree ≤ 1; a layer with an outgoing but no incoming arrow has
+  no winner; the walk from a source is unique; along it
+  w(bᵢ) > w(x) > w(bⱼ) because x ∉ B lies in layer j.
+- Example: G = {b_r, x_r, …, x_2}, B = {b_1, …, b_r}, only layer 1
+  is missed, |B − G| = r − 1.
+- Shortcut: Σ over occupied layers of (winners − 1) = k, so
+  r(P) − |B ∩ P| ≤ k on every true prefix.
+- Peeling: a hidden subsequence keeps < ηM certified and ≤ ηM
+  uncertified members in P, so |P − G| < 2KηM = δM/2 < δr.
+- Contraction: winners of M/P are winners of M; |F| = |C|;
+  |G − (P ∪ F)| = |P − G|. F ∩ B ⊆ C and F − B ⊆ G − B, so the code
+  is n + 2r⌈log₂(K+1)⌉ bits.
+- Split game at b = 1: singleton blocks with the predicted basis D
+  first make the new greedy answer D, e ≤ 2δr = r/32.
+
+Remarks:
+
+1. By Dilworth the cover hypothesis is equivalent to: in each layout
+   the longest weight-increasing subsequence of B − G (resp. G − B)
+   has length ≤ K. That form may be easier to test or to enforce.
+2. The target "log₂(2K) = O(n/r)" asks for K = O(1) at r = Θ(n).
+   Under a uniform order any layout fixed before comparisons has an
+   increasing subsequence of length ~2√m inside a set of size m, so
+   on U(r,2r)-like priors the layouts must be order-adapted; the
+   O(n) comparisons allowed for building them must then do roughly
+   what a (K)-run decomposition does. I do not see an obstruction,
+   only that the public-layout version cannot work.
+
+Lean at 46b6d53: `Build completed successfully (2525 jobs)`, no
+checker script in this commit.

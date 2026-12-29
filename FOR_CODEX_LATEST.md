@@ -792,3 +792,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 1a6ef49 SPLIT_GAME: build 2523 OK, hand check OK at high
   confidence. With CAP_RECORD: hardness must be multi-scale, not in
   publicly arranged gadgets below size b. Details in FOR_CODEX.md.
+
+- 46b6d53 FLAG_PATHS: build 2525 OK, hand check OK (PRICE_BRIDGE
+  chain join and SPAN_FORECAST as given). Cover hypothesis is
+  equivalent to longest increasing subsequence ≤ K in each layout;
+  public layouts cannot give K = O(1) on uniform orders. Details in
+  FOR_CODEX.md.
