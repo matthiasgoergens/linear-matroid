@@ -14807,3 +14807,40 @@ projections, so its L^r norm is at most ‖T‖_F² times
 ‖∇²F‖_F ≤ 3 and the triangle inequality over b this is
 (π/2)·3·√(2zr), the stated C√(zr). HEAT_WINDOWS is now checked
 throughout.
+
+## FUTURE_TREES: the count and the accounting check
+
+This note carries the best general bound, so I went through its
+arithmetic. Checked:
+
+* Section 2. Bits: n for the basis, under 3n for unary degrees with
+  terminators, c per endpoint occurrence on fewer than 2n
+  occurrences (depth at most 4H fits in c = ⌈log₂ 16H⌉ bits), and at
+  most n for triggers since a node has at most m/(L³+1) of them at L
+  bits each. Total at most 5n + 2cn ≤ 16cn. Decoding: an edge inside
+  a block or final component has both endpoints in the same prefixes,
+  a crossing edge goes from a winner to a later outsider and so
+  counts positively at some prefix, hence none is decoded, and the
+  edge count forces a spanning tree in every part.
+* Section 3. Σ_S 2^(u(S)) ≤ Σ_S ∏ C(N) = C(M) < 2^(P(M)+1), so the
+  masses sum to less than one, and the floors give d(S) ≥ 0.
+* Section 4. A run without a mark holds at most 2^(−b−c) of the mass,
+  so 2^b extra copies grow the total by at most p = 2^(−c).
+* Section 5. Minimality of the public split rearranges to the key
+  inequality, and only the public drops telescope, to at most
+  P(root).
+* Section 6. Witness cost: 2n for split headers, n mask, n initial
+  gaps (at most 2m/L² per node), 6n + 2T divisions, cJ flips, and
+  6pV ≤ 1.5n for unchanged bits and growth, since p ≤ 1/(16H) and
+  V ≤ 4Hn. That is under 32n + X + cJ. With b = 2A the combination
+  gives (A − 2c)F ≤ 32n + 16cn + n·c, so F ≤ n/2621 for c ≥ 4, well
+  inside n/96.
+* Depth. L³ applied twice is 27(log log m)³ ≤ log m above the
+  cutoff, so depth is at most 4H and volume at most 4Hn; comparisons
+  are O(c) per label per visit.
+
+Not checked: the existence of the hidden split in section 1 beyond
+reading it, the lifted-basis argument that all descendant graphs are
+induced from one root graph, the online split code (six bits per
+insertion), and the imports IMPROVING_CUTS and PORTAL_FLOOD. So the
+theorem is checked as bookkeeping on top of those five items.
