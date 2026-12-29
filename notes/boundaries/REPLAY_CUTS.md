@@ -68,10 +68,10 @@ and total weight penalties in [cut prices](CUT_PRICES.md). One can
 also restrict the constraints to steps with k small and pay for
 uncovered victims separately, one per victim.
 
-By [changing the basis](../general/KEY_FLOOD.md), to get exact
+By [aggregating wins](../general/GROUP_FUTURE.md), to get exact
 expected linear comparisons it suffices on every minor to learn P
 in expected linear comparisons with the right side of (2) bounded
-in expectation by O(n/(H log₂²(2H))), H = 1+log* n. We do not
+in expectation by O(n/(H log₂(2H))), H = 1+log* n. We do not
 have such a preparation in general. The matching here concerns a
 batch of simultaneous moves. It does not compare two arbitrary
 possible answers or assert that querying its pairs learns membership.

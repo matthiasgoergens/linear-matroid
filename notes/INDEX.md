@@ -266,6 +266,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
 * [`GROUP_COLOURS`](projections/GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`GROUP_FORECAST`](prices/GROUP_FORECAST.md) — Passing the sibling-order obstruction with chronological reports
+* [`GROUP_FUTURE`](general/GROUP_FUTURE.md) — One count per key for a whole adaptive traversal
 * [`GROUP_LEAKAGE`](rivals/GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts
 * [`GROUP_PORTAL`](cuts/GROUP_PORTAL.md) — Deterministic prediction when one key has many copies
 * [`GROUP_PRICES`](ideals/GROUP_PRICES.md) — The exact cost of making labels interchangeable

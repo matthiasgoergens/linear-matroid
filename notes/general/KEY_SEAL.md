@@ -1,5 +1,10 @@
 # Repair repeated keys at the ordinary single-use rate
 
+[Aggregating wins across the public tree](GROUP_FUTURE.md) gives
+deterministic prediction in O(m H log₂(2HM)) comparisons for m keys of
+multiplicity at most M, H = 1 + log* m. This reduces the denominator
+in the sufficient batch-gain condition to H log₂(2H) for H = 1 + log* n.
+
 **Update.** [Changing the reference basis](KEY_FLOOD.md) improves
 the sufficient batch-gain target to O(n/(H log₂²(2H))) in expectation,
 where H = 1 + log* n.

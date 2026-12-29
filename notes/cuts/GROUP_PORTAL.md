@@ -1,5 +1,10 @@
 # Deterministic prediction when one key has many copies
 
+[Aggregating wins across the public tree](../general/GROUP_FUTURE.md) gives
+deterministic prediction in O(m H log₂(2HM)) comparisons for m keys of
+multiplicity at most M, H = 1 + log* m. This reduces the denominator
+in the sufficient batch-gain condition to H log₂(2H) for H = 1 + log* n.
+
 Suppose several matroids use overlapping lists of the same keys.
 One comparison orders two keys everywhere. Take the direct sum on
 occurrences and fix public ties within each key. For m keys with

@@ -13,6 +13,9 @@ This is a research record, not a claim to have settled the literature.
 * [Counting future splits](notes/general/FUTURE_TREES.md) gives exact optimisation in expected
   O(n H log₂(2H)) comparisons on every matroid, H = 1 + log* n.
   [Prediction and repair](notes/repair/PREDICT.md) explains how a sufficiently good guess would imply linear comparisons.
+* [One count per key](notes/general/GROUP_FUTURE.md) predicts a basis on V occurrences
+  of m keys in O(m H log₂(2HV/m)) comparisons for any fixed error fraction,
+  H = 1 + log* m. It also weakens the batch-gain target for linear comparisons.
 * [Short witnesses](notes/projections/SMOOTH_COLOURS.md) give expected O(n log₂(2H))
   comparisons when releases of any fixed size cover a fixed fraction on each
   remaining minor. A universal coverage guarantee on two-base inputs would

@@ -1,5 +1,10 @@
 # Change the basis to save the message
 
+[Aggregating wins across the public tree](GROUP_FUTURE.md) gives
+deterministic prediction in O(m H log₂(2HM)) comparisons for m keys of
+multiplicity at most M, H = 1 + log* m. This reduces the denominator
+in the sufficient batch-gain condition to H log₂(2H) for H = 1 + log* n.
+
 [Deterministic prediction for repeated keys](../cuts/GROUP_PORTAL.md)
 uses O(m H log₂(2H) log₂(2HV/m)) comparisons for any fixed
 fraction of errors on V occurrences of m keys, H = 1 + log* m.

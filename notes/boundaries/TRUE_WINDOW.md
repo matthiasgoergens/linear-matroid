@@ -57,14 +57,14 @@ of missing the weak predecessors at or above the floor.
 
 ## How to use this in a comparison algorithm
 
-Write B = ⌈H log₂²(2H)⌉ with H = 1 + log* n. It suffices on every
+Write B = ⌈H log₂(2H)⌉ with H = 1 + log* n. It suffices on every
 minor and every input to spend expected O(n) comparisons preparing
 P such that for **some fixed constant** η > 0 and k = ⌈ηB⌉,
 
     E R ≤ n/200.
 
 Take m = min(n,⌈6n/k⌉). When m = n the proxy is exact. Otherwise
-the sampling error is below n/400. Use [grouped prediction](../general/KEY_FLOOD.md#apply-to-sampled-predecessors)
+the sampling error is below n/400. Use [grouped prediction](../general/GROUP_FUTURE.md)
 on O(n/B) keys, splitting multiplicities at B and choosing its fixed
 accuracy to add at most n/200 expected wrong membership bits. The
 comparison cost including set maxima is expected O(n), with constants

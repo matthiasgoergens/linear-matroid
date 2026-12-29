@@ -1,5 +1,10 @@
 # Pay for hidden splits by counting public continuations
 
+[Aggregating wins across the public tree](GROUP_FUTURE.md) gives
+deterministic prediction in O(m H log₂(2HM)) comparisons for m keys of
+multiplicity at most M, H = 1 + log* m. This reduces the denominator
+in the sufficient batch-gain condition to H log₂(2H) for H = 1 + log* n.
+
 [Charging average visits](PACKED_FUTURE.md) gives exact expected
 O(n H log₂(2H)) comparisons for H = 1 + packing depth. The predictor
 can use the maximum average number of active visits over legal trees.

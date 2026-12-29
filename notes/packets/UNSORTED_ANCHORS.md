@@ -1,5 +1,10 @@
 # Give each element the weight of its latest sampled predecessor
 
+[Aggregating wins across the public tree](../general/GROUP_FUTURE.md) gives
+deterministic prediction in O(m H log₂(2HM)) comparisons for m keys of
+multiplicity at most M, H = 1 + log* m. This reduces the denominator
+in the sufficient batch-gain condition to H log₂(2H) for H = 1 + log* n.
+
 [True-input windows](../boundaries/TRUE_WINDOW.md) replace the worst batch guarantee
 by a radius around the actual answer, using kth latest predecessors.
 
