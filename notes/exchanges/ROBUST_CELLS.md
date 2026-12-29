@@ -150,4 +150,5 @@ G exchange can leave the row, invalidating the span bound. And an
 intersection without inversions may interleave X and Y, so the two
 coin lists can overlap. Replacing Q by an order putting H first
 can enlarge its opposite graph and can introduce spurious inversions.
-Thus the general robust matching question stays open.
+Indeed [crossing rectangles](CROSSING_PAIRS.md) show the linear
+bound fails for two arbitrary orders.

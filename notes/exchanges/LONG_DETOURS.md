@@ -1,5 +1,9 @@
 # Short paths really can lose a logarithm
 
+[Crossing rectangles](CROSSING_PAIRS.md) disprove linear robust
+matching loss. Removing k labels can destroy Ω(k log k / log log k)
+pairs even with two optimal bases and two surviving perfect matchings.
+
 The [interval example](INTERVAL_FACTOR.md) lost a logarithm but one
 of its two bases was suboptimal. Here **both bases are optimal**.
 We change just one requirement in the [robust matching problem](DOT_CELLS.md).

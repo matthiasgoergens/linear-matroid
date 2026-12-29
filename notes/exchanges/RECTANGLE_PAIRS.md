@@ -1,5 +1,9 @@
 # Two perfect matchings with no common edge
 
+[Crossing rectangles](CROSSING_PAIRS.md) disprove linear robust
+matching loss. Removing k labels can destroy Ω(k log k / log log k)
+pairs even with two optimal bases and two surviving perfect matchings.
+
 How badly can [robust disagreement matching](DOT_CELLS.md) fail
 after removing k labels? Even if each surviving graph is a perfect
 matching, we can lose arbitrarily close to **5k/2** pairs. This is
@@ -7,12 +11,8 @@ sharp for a recursive family of binary examples. The obstruction
 survives allowing paths of any length, since every surviving component
 has size two.
 
-The general question is whether the loss is O(k). Here is a smaller
-problem whose negative solution would refute that conjecture. Must a
-binary matrix supported by the rectangle rule below have rank at
-least a constant times its dimension? A proof would handle only
-this template. Neither outcome directly bounds the comparisons needed
-to find an optimal basis.
+Here we reduce the matching question to a matrix rank question.
+The last section gives a general logarithmic upper bound.
 
 ## The rectangle rule
 
@@ -162,9 +162,8 @@ since only F can apply. The two remaining sides have widths at most
 floor(w/2) and their acyclic capacities sum to at most a. Charge at
 most a vertices per level. Either axis works.
 
-This leaves a logarithmic gap. To beat the recursive example one
-needs a layout where even the best acyclic subset has fewer than
-half the vertices, and a way of realising the rank saving.
+This leaves a logarithmic gap. The crossing construction above
+comes within a log log factor of this bound.
 
 ## Checks
 

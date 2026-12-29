@@ -1,5 +1,9 @@
 # Charging broken pairs to ranks on a line
 
+[Crossing rectangles](CROSSING_PAIRS.md) disprove linear robust
+matching loss. Removing k labels can destroy Ω(k log k / log log k)
+pairs even with two optimal bases and two surviving perfect matchings.
+
 [Two perfect matchings with no common edge](RECTANGLE_PAIRS.md)
 lose nearly 5k/2 pairs after removing k labels in binary matroids.
 This is sharp for a recursive family of rectangle layouts.
@@ -56,7 +60,7 @@ the rank and connectivity argument.
 
 [A binary interval construction](INTERVAL_FACTOR.md) shows the
 logarithm is necessary if one basis is only checked on the paired
-edges. It leaves the case of two true optima open.
+edges. The crossing construction above handles two true optima.
 
 Take two arbitrary orders P,Q with greedy bases G,H. Delete k labels Z
 from both [reversed exchange graphs](DOT_CELLS.md). Suppose the graph

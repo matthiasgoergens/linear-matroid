@@ -1,5 +1,9 @@
 # One matching inside two exchange partitions
 
+[Crossing rectangles](CROSSING_PAIRS.md) disprove linear robust
+matching loss. Removing k labels can destroy Ω(k log k / log log k)
+pairs even with two optimal bases and two surviving perfect matchings.
+
 [Three modes per row](THIRD_MODE.md) give loss at most 7k after k
 exceptions under interval separation, with arbitrary group overlap.
 
@@ -19,7 +23,7 @@ the rank and connectivity argument.
 
 [A binary interval construction](INTERVAL_FACTOR.md) shows the
 logarithm is necessary if one basis is only checked on the paired
-edges. It leaves the case of two true optima open.
+edges. The crossing construction above handles two true optima.
 
 [Charging broken pairs to ranks](PAIR_BUDGET.md) bounds the loss
 after k deletions by O(k log(1+k)) for arbitrary orders when one

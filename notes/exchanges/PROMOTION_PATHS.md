@@ -1,5 +1,9 @@
 # Routing disagreement through promoted pairs
 
+[Crossing rectangles](CROSSING_PAIRS.md) disprove linear robust
+matching loss. Removing k labels can destroy Ω(k log k / log log k)
+pairs even with two optimal bases and two surviving perfect matchings.
+
 Consider two possible greedy answers after a comparison transcript.
 An exchange whose direction changes between the two orders is a
 candidate for further comparison. How much freedom is there to
