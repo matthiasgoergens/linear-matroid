@@ -14537,3 +14537,24 @@ is confined to preparing the group orders and to the filter's code
 length. For the filter alone, randomised set maxima removes it. So
 the excluded minor is now used in exactly two places: the chain
 preparation of Section 2 and the cover in the general call.
+
+## The stable-promotion cost in SCORE_WINDOWS: checked
+
+This was one of the two primitives left open under SCORE_WINDOWS (1).
+Promote S to the front keeping internal orders. An old winner in S
+stays a winner because its set of cheaper labels shrinks, and the new
+winners in S are the greedy basis of M|S, so S gains exactly
+r(S) − |S ∩ G| = L(S) and the outside loses the same number: 2L(S)
+changed bits. For the second move, the first changed the winner count
+in S ∪ F by L(S) minus the losses inside F, which is nonnegative, so
+moving F next to S gains at most r(S∪F) − |G ∩ (S∪F)| = L(S∪F) there
+and costs at most 2L(S∪F). Both as the note states.
+
+The calibration argument of SLACK_GRAPH also checks. The first two
+terms of the objective are at least the expected key sum of a basis
+drawn from the mixture, hence nonnegative; the objective at zero is
+at most n; so a minimiser exists with η‖a‖² ≤ n. Stationarity reads
+Pr[x ∈ B] − p_x = −2η a_x, of absolute value at most 2√(ηn), which
+tends to zero. So the chain under SCORE_WINDOWS (1) is now checked
+with no import left unopened, apart from the standard facts used
+(matroid union, submodularity, the orthogonal decomposition).
