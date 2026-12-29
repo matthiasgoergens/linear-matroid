@@ -16646,3 +16646,18 @@ most Σ_j |w_j|. Not read: §2 to §5 of that note.
 
 Remaining imports on trust for PILOT_THRESHOLD (1): HYBRID_PASSES at zero
 forecasts, COUNT_REPAIR symmetric copies, SQUARE_REPAIR, FUTURE_TREES.
+
+## HYBRID_PASSES as used in PILOT_THRESHOLD: only the interface checked
+
+Read HYBRID_PASSES. I checked two things and nothing else.
+
+* The way PILOT_THRESHOLD §2 calls it. With u keys, zero forecasts and count
+  error at most qu, (1) gives O(u H log₂(2H+q) log₂(2+q)). For q ≤ P this is
+  O(u H log₂²(2H)), and P = L⌈log₂(2L)⌉ = Θ(H log₂²(2H)), so "O(uP)" is right.
+* The closing arithmetic: M a R ≤ a(I + W) ≤ P + X + E + aW from (2) and (3),
+  substituted into X + MaF ≤ P + Ma(R + 2T), gives MaF ≤ 2P + E + aW + 2MaT.
+
+The body (population argument (2), replacement passes (3), public telescope)
+leans on GROUP_FUTURE, KEY_FLOOD, PACKET_RATE and ROOT_REPAIR, none of which
+I rechecked this time. So HYBRID_PASSES stays on trust for PILOT_THRESHOLD
+(1), together with COUNT_REPAIR, SQUARE_REPAIR and FUTURE_TREES.
