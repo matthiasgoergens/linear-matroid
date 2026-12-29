@@ -18117,3 +18117,44 @@ With LOCAL_CUT, TABLE_RANK and TABLE_PROBES done, what remains
 unread on my side: SHARED_PADDING's side claims (associativity,
 self-duality, connectivity, random halves, partial scores), the
 per-node properties in COUNT_REPAIR, and CORE_REPAIR §3.
+
+## CORE_REPAIR §3 re-read (was on my unread list)
+
+Bound (2) re-derived; nothing wrong.
+
+- Core losers on the restriction lose globally; C is independent.
+- Call 1 on M/(C − S): S stays independent, so the rank is at
+  least |S| and at most |D| members of S lose. Winners of a
+  contraction are winners of M.
+- Dual filter: candidates have expectation twice the sampled dual
+  winners, i.e. ≤ 2|D| ≤ 2d; non-candidates are true winners, so
+  contracting C − R and D is safe and leaves d − |D| outside
+  winners for call 2.
+- s_{i+1} ≤ s_i/2 + 2d (outside winners partition across nodes of
+  a depth), so s_t ≤ s/2^t + 4d and Σ_{i<t} s_i ≤ 2s + 4td.
+- Leaves: keys ≤ 2^t N + s_t, ranks ≤ s_t + d.
+
+Remaining unread on my side: SHARED_PADDING's side claims and the
+per-node properties in COUNT_REPAIR.
+
+## COUNT_REPAIR re-read (was on my unread list)
+
+Re-derived, nothing wrong.
+
+- Copy matroid: r(E(S)) = f(S) since f(A) + Σ_{i in S−A} f({i})
+  ≥ f(A ∪ S) ≥ f(S). Increments within a group are nonincreasing
+  bits summing to x_i, so greedy takes the initial segment.
+- Counts decode the basis: with the fictitious costs the optimum is
+  unique and, among bases with counts x, only the tie sum varies.
+- Group test: up to the first individually winning occurrence the
+  prefix span is unchanged, so the group test equals the union of
+  individual tests; a failed group stays failed on full restoration.
+- One query per absent group: "is the largest key in the union of
+  the supports above key i" decides the group, so the arrow is one
+  batched-extrema instance on N sets.
+- Fair filter: survival ignores the group's own coin; terminal
+  cost N b + N log₂(1 + k/N) ≤ N b + k.
+
+Taken as previously audited: the corner cancellation of
+SQUARE_REPAIR and the JOINT_REPAIR recurrence.
+Only SHARED_PADDING's side claims remain unread on my side.
