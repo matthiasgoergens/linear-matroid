@@ -1,5 +1,9 @@
 # Research log
 
+[Direct exchanges](exchanges/DIRECT_EXCHANGE.md) show that every changed
+winner has an oppositely changed neighbour. Membership bits on
+any exchange cover determine the entire optimal basis.
+
 [Forecast flips](exchanges/SHORE_FLIPS.md) reduce each direction after one
 projection to at most 2m adaptive maximum searches. The same total
 query bound holds across selective batches.

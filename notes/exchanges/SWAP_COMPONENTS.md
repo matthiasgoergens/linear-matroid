@@ -1,5 +1,9 @@
 # Which pairs can still change the optimum?
 
+[Direct exchanges](DIRECT_EXCHANGE.md) show that every changed
+winner has an oppositely changed neighbour. Membership bits on
+any exchange cover determine the entire optimal basis.
+
 [Sorting a separator](SWAP_SHORE.md) splits the possible-exchange
 graph without comparing across the cut. Summable separator costs
 give deterministic linear comparisons. Hitting every triple that

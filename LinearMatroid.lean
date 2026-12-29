@@ -950,3 +950,4 @@ import LinearMatroid.ShoreRounds
 import LinearMatroid.ShoreVariation
 import LinearMatroid.ShoreFlips
 import LinearMatroid.DirectExchange
+import LinearMatroid.MixedDecoder

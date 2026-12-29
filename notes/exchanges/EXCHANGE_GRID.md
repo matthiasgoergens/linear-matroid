@@ -1,5 +1,9 @@
 # Why a missed winner may need a partner that still wins
 
+[Direct exchanges](DIRECT_EXCHANGE.md) show that every changed
+winner has an oppositely changed neighbour. Membership bits on
+any exchange cover determine the entire optimal basis.
+
 [One matching covers every mistaken label](EXCHANGE_SATURATION.md)
 using reversed possible exchanges. Two maxima per outsider bound the
 mistakes on a specified subset of the predicted basis.

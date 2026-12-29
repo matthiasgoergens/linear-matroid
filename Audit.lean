@@ -3887,3 +3887,4 @@ open LinearMatroid
 #print axioms DirectExchange.opposite
 #print axioms DirectExchange.localAnti
 #print axioms DirectExchange.decode
+#print axioms MixedDecoder.criterion

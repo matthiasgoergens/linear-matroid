@@ -9,6 +9,7 @@
 * [`CONFLICT_SCAN`](CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CROSSING_PAIRS`](CROSSING_PAIRS.md) — Deleting a vanishing fraction can destroy every disagreement pair
 * [`DENSE_SPLIT`](DENSE_SPLIT.md) — A single hole defeats cheap splitting
+* [`DIRECT_EXCHANGE`](DIRECT_EXCHANGE.md) — Every changed winner has a changed neighbour
 * [`DOT_CELLS`](DOT_CELLS.md) — One matching inside two exchange partitions
 * [`DOT_LAYERS`](DOT_LAYERS.md) — What an exceptional set can disconnect
 * [`DOT_REACH`](DOT_REACH.md) — Rematching with partial orders

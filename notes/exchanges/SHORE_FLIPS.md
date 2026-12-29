@@ -1,5 +1,9 @@
 # One projection, then at most 2m maximum queries
 
+[Direct exchanges](DIRECT_EXCHANGE.md) show that every changed
+winner has an oppositely changed neighbour. Membership bits on
+any exchange cover determine the entire optimal basis.
+
 Minimise with public tie breaking. Let W of size m > 0 meet every
 [possible exchange](SWAP_COMPONENTS.md) under a known order P, and
 write C for its complement. Unweighted computation is free.
