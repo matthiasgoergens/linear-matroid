@@ -1,5 +1,8 @@
 # Pay for hidden splits by counting public continuations
 
+[Terminal dates](TERMINAL_DATES.md) isolate the depth cost in terminal
+components and show the tree count is sharp even on simple graphs.
+
 [Aggregating wins across the public tree](GROUP_FUTURE.md) gives
 deterministic prediction in O(m H log₂(2HM)) comparisons for m keys of
 multiplicity at most M, H = 1 + log* m. This reduces the denominator

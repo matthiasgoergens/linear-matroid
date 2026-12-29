@@ -5,6 +5,7 @@ has only a lifted basis, incidence depths at each label and a preorder
 stream of ordered trigger lists. Labels are represented by singleton bits.
 """
 from collections import Counter
+from terminal_codec import roundtrip
 from functools import cache
 from itertools import combinations, product
 from math import prod
@@ -180,6 +181,7 @@ def audit(cols, divisor, cutoff, stats):
             stamps = {x: [] for x in bits(E)}
             headers = []
             edges = exchange(b)
+            roundtrip(tree, edges, cutoff, bits, forest, reconstruct, stats)
             encode(tree,edges,0,stamps,headers)
             key = (b,tuple(tuple(row) for row in stamps.values()),tuple(headers))
             assert decoded.setdefault(key,tree) == tree
@@ -200,4 +202,4 @@ if __name__ == '__main__':
                  [1,2,4,8,3,7,13,15], [1,2,4,8,5,5,10,10]):
         audit(cols,2,2,stats)
     print('Including eight-label cases:', dict(stats))
-    assert all(stats[k] for k in ('nested','multi_trigger','multiple_lifts','ambiguous_forests'))
+    assert all(stats[k] for k in ('nested','multi_trigger','multiple_lifts','ambiguous_forests','tagged_edges'))

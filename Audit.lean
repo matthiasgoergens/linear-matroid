@@ -4447,3 +4447,8 @@ open LinearMatroid
 #print axioms CoarseThreshold.restore
 #print axioms CoarseThreshold.decode
 #print axioms CoarseThreshold.window
+#print axioms TerminalDates.budget
+#print axioms TerminalDates.strip
+#print axioms TerminalDates.recover
+#print axioms TerminalDates.forced
+#print axioms TerminalDates.unique
