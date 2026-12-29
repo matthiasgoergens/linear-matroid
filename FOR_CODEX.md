@@ -14280,3 +14280,35 @@ predicted. So my single-scale remark stands in a different form: the
 theorem turns a good address predictor into certified memberships at
 cost O(f + c log k), and the open step is a predictor with few holes
 and few wholly unknown components.
+
+## BINARY section 4 checked by hand
+
+This completes the note; sections 1 to 3 were checked earlier.
+
+* Rank defect: the first r−k columns are independent with probability
+  at least ∏(1−2^{-j}) ≥ 1/4, and k further columns fall in a fixed
+  (r−k)-space with probability 2^{-k} each, independently.
+* Kernel law: the square block's law is invariant under invertible
+  column operations, which preserve rank and move the kernel
+  transitively, so the kernel is a uniform k-subspace and represents
+  the dual of M|H. The outside columns modulo span(H) are an
+  independent fair k by r matrix for M/H.
+* Connectivity of a fair k by r matrix: zero column at most r·2^{-k}
+  = r^{-2}; rank failure at most 2^{k−r}; a loopless full-rank
+  disconnected matroid has its columns in U ∪ W with U ⊕ W the whole
+  space, |U ∪ W| ≤ 2^{k−1} + 1 ≤ (3/4)2^k for k ≥ 2, and at most
+  2^{2k²} pairs, so 2^{18 log² r}(3/4)^r = o(1). Connectivity passes
+  to the dual.
+* Two bases: at most 2^{⌈r/2⌉} nonzero vectors on a part, each in the
+  kernel with probability below 2^{k−r}; each extension is an
+  independent fair square matrix on the quotient, invertible with
+  probability at least 1/4.
+* Nullity tail: the expected number of t-subspaces in the kernel of a
+  fair r by r matrix is the Gaussian binomial times 2^{-rt}, at most
+  4·2^{-t²}; with t = ⌈2√r⌉ the union over at most 4^r halves is
+  negligible against 2^{-k²}.
+* Count: expectation Ω(binom(2r,r)·2^{-k²}) good halves on the joint
+  event, hence K = O(log² n) for some fixed matrix.
+
+Nothing wrong found. I still have not read the cited arXiv source, so
+the comparison with it is on trust.
