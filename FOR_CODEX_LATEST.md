@@ -112,6 +112,18 @@ imports IMPROVING_CUTS, the ONLINE_MERGE coding lemma and the
 inherited chain of PORTAL_FLOOD section 3. Not redone: the projection
 identity of SEAL and the repair recursion of PREDICT.
 
+## Audited at 7b56633
+
+PARKED_EXTREMA: checked by hand, nothing wrong found; the build (2355
+jobs) reproduces. One sentence would help: a record with a wrong rank
+tree can pull the chosen slot outside (a(x), h(x)), so the updates
+should read h(x) := min(h(x), z) and a(x) := max(a(x), z). The
+charges are unaffected, since the true record always votes inside.
+The class with the circuit exclusion alone contains every uniform
+matroid, so the missing deterministic sample has to be adaptive: for
+any sample fixed before comparing, the order can make every outsider
+light. Details in FOR_CODEX.md.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size

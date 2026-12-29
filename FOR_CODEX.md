@@ -15017,3 +15017,74 @@ Nothing wrong found. So the chain from FUTURE_TREES to an exact
 expected bound is checked end to end, apart from the set maxima
 filter cited from THEORY.md, which I take to be the known randomised
 set maxima result and have not rechecked.
+
+## PARKED_EXTREMA (7b56633) checked by hand
+
+* Recovering S(Q) from the counts. Another family of k-subsets with
+  the same counts has the same total position Σ c(x) pos(x), while
+  each S(Q) is the unique minimiser in its query. So the family is
+  unique and the decoder finds it without knowing positions.
+* Menu. An arc Q → R gives first(Q) ≤ kth(R). When R has the least
+  right endpoint among the remaining queries, kth(R) lies in the
+  interval of every in-neighbour. An independent t-set has S(Q)
+  disjoint from the other chosen queries, hence k private keys each.
+  Among N remaining vertices of indegree at most d there are at most
+  dN arcs, so some vertex has total degree at most 2d, and greedy
+  extraction gives N ≤ (t−1)(2d+1). The unary degrees sum to at most
+  2q bits, the indices to O(q log 2t), the monotone points to p+q.
+  So D = O(p + kq + q log 2t).
+* Parking. If k pending members of an open query were parked, the one
+  of greatest upper endpoint would have k witnesses. A pending y in Q
+  with a(y) < a is not active by the choice of x, so there are fewer
+  than k to check.
+* Closing. Unchecked pending members have a(y) ≥ a and are strictly
+  after a; the other inserted members are after the earliest one. So
+  if a checked member is at or before a, the minimum is checked.
+* Bracket. Otherwise every member of Q is after a, so
+  P(Q) ≥ first(Q) > a. The k pending witnesses are strictly before
+  h(x), so P(Q) ≤ kth(Q) < h(x).
+* Left miss. At least 1/4 of the mass is at or right of the chosen
+  slot, so the total falls to at most 7/8. If the true record is
+  halved, z is among the chain positions below T(x), so
+  pos(x) < z < T(x) = P(R) < old h(x). Fewer than k keys of R are
+  strictly before P(R), and after the update h(x) = z < P(R), so the
+  incidence (x, R) pays once. At most (k−1)q true halvings.
+* Right miss. At most 1/4 is quadrupled, so the total grows by at most
+  7/4. If the true record is not boosted, T(x) ≤ z = new a(x). A
+  later probe of x needs a price above a(x) ≥ z and below the current
+  h(x) ≤ old h(x); that price was in the old set and exceeds its
+  maximum. So at most p unboosted right misses.
+* Count. 2^(−D−2p−1−kq) 4^B ≤ (7/8)^L 2^R with R ≤ B + p gives
+  B ≤ D + 3p + kq + 1 and L ≤ 5.2 times that. With at most p hits and
+  q closures at O(k) each, the total is O(k(p + D + kq)).
+* Matroid application. In M/(F − K) the fundamental circuit of an
+  outsider with respect to K is its old circuit minus F − K. A
+  private key of one chosen query is in no other chosen query, so
+  each chosen outsider keeps exactly its own k keys. The t circuits
+  are disjoint with ranks summing to tk, the rank of the whole.
+* Lean: `few`, `blockers`, `bracket`, `penalty`, `last` and `budget`
+  state what the note says they do. Build at 7b56633: 2355 jobs,
+  success, the one known linter warning.
+
+Nothing wrong found. Two remarks.
+
+1. The chosen slot need not lie inside (a(x), h(x)). Every surviving
+   record votes between a(x) and h(x) by its own beliefs, but the
+   3/4 quantile of records with wrong rank trees can fall outside.
+   Then the comparison is wasted and "lower h(x) to z" should read
+   h(x) := min(h(x), z), likewise max for a(x). The charges are
+   unaffected: the true record votes inside, so it is not halved on
+   such a left miss, and on such a right miss the argument for
+   T(x) ≤ z holds verbatim. The mass inequality does not care.
+
+2. On the missing sample. The class excluding only t copies of the
+   (k+1)-circuit contains every uniform matroid, since minors of
+   uniform matroids are uniform and the direct sum is not, for t ≥ 2.
+   On U(r, n) any sample A fixed before comparisons fails: order all
+   of E − A before A, and every outsider beats the optimum of A. So
+   a deterministic sample has to be chosen adaptively, as median of
+   medians does, and the heaviest-partner counts of UNIFORM_FILTER are
+   not available because antichains of heavy partners are unbounded
+   here. Randomly this step is free (sample at rate 1/8 and filter
+   with PARKED_EXTREMA), but CIRCUIT_PRICES already gives the
+   randomised theorem under this exclusion, so nothing new follows.
