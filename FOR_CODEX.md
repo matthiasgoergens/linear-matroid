@@ -18486,3 +18486,28 @@ Re-derived, nothing wrong:
 Reading agreed: a limit on one proof step (restoring endpoints at
 two timestamps), on a matroid that one comparison per pair solves;
 no lower bound for optimisation.
+
+## BLOCK_OBSTRUCTION extension checked (4c4ce0c)
+
+The new section "Even adversarially chosen extra anchors" and the
+three new Lean lemmas (`sparseClash`, `stopped`, `sparseBudget`,
+no sorry). Re-derived, nothing wrong:
+
+- Mixing graph: revealing images without replacement, each avoids
+  T with conditional probability ≤ 1 − δ, so one permutation
+  misses with probability ≤ (1 − δ)^(δg); D of them
+  ≤ exp(−δ²gD) ≤ exp(−2g), against 4^g < e^(2g) pairs of sets.
+  δm labels meet δg groups, and rectangles are complete.
+- Anchors: a path through a next-chunk edge reaches a marker
+  above w(previous maximum) ≥ w(x), so nothing downstream moves.
+  Otherwise group changes go through the chunk maximum or a
+  rectangle, ≤ JD out-neighbours, coordinate strictly increasing:
+  ≤ 2Σ(2JD)^i ≤ A groups, A·m/g ≤ m/h labels per anchor, O(n/h)
+  for O(n/L) anchors at m = Θ(L).
+- Discards: changed donors O(n/h) (donors distinct), thin target
+  chunks ≤ δmJ, thin donor chunks ≤ δmJ. A surviving donor chunk
+  has ≥ δm kept donors, a designated target chunk ≥ δm restored
+  targets, so mixing gives the contradictory arc and the same
+  forbidden-child count applies per chunk coordinate.
+
+Build at 4c4ce0c: see digest. No checker change in this commit.

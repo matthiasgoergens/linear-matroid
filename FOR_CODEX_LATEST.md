@@ -543,3 +543,8 @@ for BLOCK_GUARD / BLOCK_FIT are clone sets.
 
 Build 2425 jobs OK, checker run (300 grid restorations), hand
 re-derivation OK, no errors.
+
+## Audited at 4c4ce0c (BLOCK_OBSTRUCTION, extra anchors)
+
+Build 2425 jobs OK, hand re-derivation of the new section OK, no
+errors. No checker change in that commit.
