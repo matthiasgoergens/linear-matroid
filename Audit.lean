@@ -3975,3 +3975,9 @@ open LinearMatroid
 #print axioms RelayForest.budget
 #print axioms RelayPrices.rounded
 #print axioms RelayPrices.mix
+#print axioms PacketHalves.margin
+#print axioms PacketHalves.deficit
+#print axioms PacketHalves.rowScore
+#print axioms PacketHalves.packet
+#print axioms PacketHalves.chronology
+#print axioms PacketHalves.readMerge

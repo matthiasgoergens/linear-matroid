@@ -1,5 +1,8 @@
 # Communicate a price only where the two extremal choices meet
 
+[The number of local lists](../lower-bounds/PRICE_LISTS.md) can be
+linear even for a partial reduction on expanding binary matroids.
+
 The [reciprocal pair construction](RECIPROCAL_PRICES.md) reduces
 the price problem to one interval per mutual first choice. Here
 is a refinement. A vertex outside those pairs can help communicate
