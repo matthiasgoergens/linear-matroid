@@ -1045,3 +1045,4 @@ import LinearMatroid.BlockRestore
 import LinearMatroid.BlockGuard
 import LinearMatroid.BlockCells
 import LinearMatroid.BlockObstruction
+import LinearMatroid.BlockCompetitors

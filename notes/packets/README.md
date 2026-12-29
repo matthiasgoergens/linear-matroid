@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`BLOCK_CELLS`](BLOCK_CELLS.md) — Tolerating misplaced winners in overlapping blocks
+* [`BLOCK_COMPETITORS`](BLOCK_COMPETITORS.md) — Move the competitors first
 * [`BLOCK_GUARD`](BLOCK_GUARD.md) — One nearby order witnesses the errors of overlapping blocks
 * [`BLOCK_OBSTRUCTION`](BLOCK_OBSTRUCTION.md) — A limit on witnessing many errors by restoring endpoints
 * [`BLOCK_RESTORE`](BLOCK_RESTORE.md) — Predict directly from overlapping blocks by restoring one key

@@ -1,5 +1,7 @@
 # A limit on witnessing many errors by restoring endpoints
 
+[Moving the competitors](BLOCK_COMPETITORS.md) bypasses this obstruction and gives a rank bound for arbitrary matroids.
+
 [Distinct donors](BLOCK_CELLS.md) charged each false winner x to a
 later false winner y in its packet. We restored x to true time and
 kept y at proxy time. Can a cleverer random choice of restored sets

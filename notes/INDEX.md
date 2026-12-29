@@ -72,6 +72,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BLOCKER_MENU`](certificates/BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong
 * [`BLOCK_ANCHORS`](entropy/BLOCK_ANCHORS.md) — Arbitrary dependence inside independent blocks
 * [`BLOCK_CELLS`](packets/BLOCK_CELLS.md) — Tolerating misplaced winners in overlapping blocks
+* [`BLOCK_COMPETITORS`](packets/BLOCK_COMPETITORS.md) — Move the competitors first
 * [`BLOCK_CONFLICTS`](boundaries/BLOCK_CONFLICTS.md) — How much of a sample must we sort?
 * [`BLOCK_CREDIT`](boundaries/BLOCK_CREDIT.md) — Paying only for outsiders
 * [`BLOCK_FIT`](rivals/BLOCK_FIT.md) — Fit overlapping cutoffs from counts alone

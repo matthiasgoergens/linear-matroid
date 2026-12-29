@@ -4386,3 +4386,11 @@ open LinearMatroid
 #print axioms BlockObstruction.sparseClash
 #print axioms BlockObstruction.stopped
 #print axioms BlockObstruction.sparseBudget
+#print axioms BlockCompetitors.lawful
+#print axioms BlockCompetitors.suffix
+#print axioms BlockCompetitors.restrictCount
+#print axioms BlockCompetitors.targets
+#print axioms BlockCompetitors.donors
+#print axioms BlockCompetitors.blocked
+#print axioms BlockCompetitors.mistake
+#print axioms BlockCompetitors.triangular
