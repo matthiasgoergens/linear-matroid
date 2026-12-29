@@ -727,6 +727,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHIFT_HEIGHT`](adaptive-tests/SHIFT_HEIGHT.md) — Even approximate prediction can require a long chain of deductions
 * [`SHIFT_LOAD`](certificates/SHIFT_LOAD.md) — Choosing the groups can take a linear number of comparisons
 * [`SHIFT_PAIRS`](adaptive-tests/SHIFT_PAIRS.md) — A quadratic cost for guessing where to compare
+* [`SHORE_ANCHORS`](exchanges/SHORE_ANCHORS.md) — Shared deadlines for a projected solve
 * [`SHORE_LAYERS`](exchanges/SHORE_LAYERS.md) — A failed projection and a way to peel layers
 * [`SHORE_MAXIMA`](exchanges/SHORE_MAXIMA.md) — At most m maximum searches above a basis
 * [`SHORT_CONFLICTS`](prediction/SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases

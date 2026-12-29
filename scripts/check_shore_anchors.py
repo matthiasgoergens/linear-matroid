@@ -1,4 +1,4 @@
-"""All full extensions and all minimum anchor covers on small seeded instances."""
+"""All extensions with endpoint and intermediate deadlines on small seeded instances."""
 from collections import Counter, defaultdict
 from itertools import permutations
 from random import Random
@@ -16,15 +16,24 @@ def check(f, w, v, orders, stats):
     for s in f:
         for x in bits(s):
             pred[x] &= s ^ x
-    links = [x | y for x in bits(losers) for y in bits(losers & pred[x])
+    links = [(y,x) for x in bits(losers) for y in bits(losers & pred[x])
              if not any(pred[z] & y for z in bits(pred[x] & (losers | w)))]
-    covers = [a for a in subsets(losers) if all(a & e for e in links)]
+    covers = [a for a in subsets(losers) if all(a & (x | y) for y,x in links)]
     size = min(map(int.bit_count, covers))
+    systems = set()
     for a in covers:
-        if a.bit_count() != size:
-            continue
+        if a.bit_count() == size:
+            systems.add(tuple((y, pred[y if y & a else x] & w) for y,x in links))
+    # Also use an internal point of each inclusion interval if possible.
+    mid = []
+    for y,x in links:
+        extra = pred[x] & w & ~pred[y]
+        mid.append((y, (pred[y] & w) | (extra & -extra)))
+        stats['strict interiors'] += extra.bit_count() > 1
+    systems.add(tuple(mid))
+    for deadlines in systems:
         stats['systems'] += 1
-        stats['anchored'] += bool(a)
+        stats['anchored'] += bool(deadlines)
         groups = defaultdict(int)
         for pi in orders:
             prefix = 0
@@ -33,15 +42,14 @@ def check(f, w, v, orders, stats):
                 if w & x:
                     prefix |= x
                     trace.append(prefix)
-            owners = tuple(next((y for y in reversed(pi) if pred[x] & w & y), 0)
-                           for x in bits(a))
-            # The only retained comparisons put each owner last in its set.
+            owners = tuple(next((z for z in reversed(pi) if subset & z), 0)
+                           for _,subset in deadlines)
             legal = {s: r for s,r in f.items() if all(
-                not (s & y) or not (pred[x] & w & ~s)
-                for x,y in zip(bits(a), owners))}
+                not (s & t) or not (subset & ~s)
+                for (_,subset),t in zip(deadlines, owners))}
             scores = {s: r - sum(v[x] for x in bits(s)) for s,r in legal.items()
-                      if all(bool(s & x) == (not y or bool(s & y))
-                             for x,y in zip(bits(a), owners))}
+                      if all((t and not s & t) or s & y
+                             for (y,_),t in zip(deadlines, owners))}
             h = {}
             for s,t in scores.items():
                 h[s & w] = min(t, h.get(s & w, t))
@@ -69,7 +77,6 @@ def check(f, w, v, orders, stats):
             for x in bits(possible):
                 if base[x]:
                     continue
-                assert not x & a
                 i = w
                 for j in lifts:
                     if not pred[x] & w & ~j:
@@ -98,7 +105,7 @@ def check(f, w, v, orders, stats):
                     raise AssertionError('no pivot')
             stats['answers'] += 1
             stats['pivots'] += len(charged)
-            stats['anchored pivots'] += len(charged) if a else 0
+            stats['anchored pivots'] += len(charged) if deadlines else 0
         stats['orders'] += len(orders)
 
 
@@ -125,6 +132,13 @@ def main():
         check(f, w, {x:v[x] for x in keys}, orders, stats)
         dual = {s ^ full: r + (s ^ full).bit_count() - f[full] for s,r in f.items()}
         check(dual, w, {x:1-v[x] for x in reversed(keys)}, [p[::-1] for p in orders], stats)
+    # A chain of outside labels with two additional prerequisites
+    # between consecutive deadlines, all outside labels predicted to lose.
+    pred = {1:0, 2:0, 4:0, 8:0, 16:0, 32:16|1|2, 64:16|32|15}
+    f = {s:min(4,s.bit_count()) for s in subsets(127)
+         if all(not pred[x] & ~s for x in bits(s))}
+    orders = [pi for pi in permutations(pred) if all(sum(pi[:j]) in f for j in range(7))]
+    check(f, 15, greedy(f, list(pred)), orders, stats)
     print(dict(stats))
 
 

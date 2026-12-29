@@ -1,5 +1,8 @@
 # A projection in place of all predecessor searches
 
+[Shared deadlines](SHORE_ANCHORS.md) extend this method to comparable
+outside labels using selected sets of prerequisites.
+
 [One gate](SHORE_LAYERS.md) breaks the 2m conclusion without the
 Hasse hypothesis. A sequence of layer solves recovers the rate for
 bounded-height outer sets with no label between two cover members.

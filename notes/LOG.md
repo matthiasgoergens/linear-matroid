@@ -1,5 +1,9 @@
 # Research log
 
+[Shared deadlines](exchanges/SHORE_ANCHORS.md) let one maximum serve
+many outside prerequisite edges. The number of required searches
+can be independent of both height and outside size.
+
 [Disjoint maximum tests](exchanges/SHORE_MAXIMA.md) replace a solve
 per outer layer by at most m nontrivial maxima on each side. The
 height cost is now additive.
