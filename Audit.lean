@@ -4311,3 +4311,9 @@ open LinearMatroid
 #print axioms LocalPrices.short
 #print axioms LocalPrices.contraction
 #print axioms LocalPrices.surcharge
+#print axioms RunPrices.pivot
+#print axioms RunPrices.right
+#print axioms RunPrices.left
+#print axioms RunPrices.cell
+#print axioms RunPrices.chunks
+#print axioms RunPrices.descent

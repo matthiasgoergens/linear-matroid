@@ -22,6 +22,7 @@
 * [`PRICE_REGIONS`](PRICE_REGIONS.md) — Compare whole price forecasts instead of individual quotas
 * [`QUOTA_FORECAST`](QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
 * [`RANDOM_SLOTS`](RANDOM_SLOTS.md) — One question just before each contraction
+* [`RUN_PRICES`](RUN_PRICES.md) — Large quota sets via runs of membership
 * [`SLOT_PRIORITY`](SLOT_PRIORITY.md) — What if we skip sorting the anchors?
 * [`SLOT_TRANSFER`](SLOT_TRANSFER.md) — One comparison per outsider transfers every prefix bound
 * [`SUMMAND_DISTANCE`](SUMMAND_DISTANCE.md) — How many whole summands survive a rank approximation?

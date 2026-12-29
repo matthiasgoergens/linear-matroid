@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Runs of quota membership](notes/ideals/RUN_PRICES.md) extend the local price bound to arbitrarily large overlapping sets when the row order has n 2^O(L) total runs across labels. Four public lists per run suffice to localise the hidden owners.
+
 [Local prices](notes/ideals/LOCAL_PRICES.md) let a hidden collection of overlapping sets protect incoming exchanges. For matroids presented by f upper quotas of size at most 2^O(L), exact optimisation takes expected O(n + f L^(1+η)) comparisons for every fixed η > 0, with L = ⌈H log₂(2H)⌉ and H = 1 + log* n.
 
 [Guarded chunks](notes/ideals/GUARD_CHUNKS.md) allow approximate grouping in the true exchange graph. Reusing retired chunks avoids exponential error growth and gives exact expected linear comparisons at O(n/(H log⁴(2H))) blocks and O(n/(H log³(2H))) exceptions for H = 1 + log* n.
