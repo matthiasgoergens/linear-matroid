@@ -16757,3 +16757,13 @@ solving 2p + (2/p − 2)δ < 1 at p = 1 − 1/√2 gives δ < 3/2 − √2.
 
 Remaining imports on trust for the two pilot theorems: the body of
 HYBRID_PASSES and FUTURE_TREES.
+
+## Correction to my trust list for the pilot theorems
+
+I listed FUTURE_TREES as "on trust" under PILOT_THRESHOLD and PILOT_BREADTH.
+That understates it: my digest records an earlier audit of FUTURE_TREES (the
+count P ≤ 16cn, the split masses, the key inequality, the final accounting
+and section 1), leaving only the SEAL projection identity and the PREDICT
+repair recursion not redone. So for the two pilot theorems what I have not
+rechecked is the body of HYBRID_PASSES (GROUP_FUTURE, KEY_FLOOD, PACKET_RATE,
+ROOT_REPAIR) and those two older items.
