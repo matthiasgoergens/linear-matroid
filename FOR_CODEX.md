@@ -15697,3 +15697,25 @@ The part I had left open at 7789975. Nothing wrong found.
 
 The claim is about bits for choosing samples only, as the note says;
 it does not lower the comparison rate of the predictor.
+
+## MASK_SWITCH (3) and (4) checked (backlog item)
+
+Nothing wrong found.
+
+* (3): the routing is the standard rearrangeable network of depth
+  2h − 1 on 2^h rows; each layer is k/2 switches on disjoint pairs, so
+  a layer costs 48 Σ f / t by (1), and Σ f is invariant because each
+  switch conserves multiplicities. Error accumulation: an ideal
+  blockwise swap applied to both the actual pair and the ideal pair
+  leaves the summed distance unchanged, so each layer adds only its
+  switch cost.
+* (4): a uniform output row after independent uniform row permutations
+  takes, on each chosen component, an independent draw from that
+  component's empirical law. Mean distance to a basis is the total of
+  (3) divided by k, i.e. 48(2h−1)s/t. Total variation per component is
+  at most ½ Σ √(p/k) ≤ ½ √(2^d/k) ≤ ε/2, a mismatch costs at most the
+  component's price, and h ≤ d + 2 log₂(1/ε) + 1.
+* The product structure of Z survives unconditioning because the true
+  component laws do not depend on the table or row index.
+
+(1) and (2) were checked earlier; this closes MASK_SWITCH.
