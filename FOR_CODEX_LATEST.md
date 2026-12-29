@@ -849,3 +849,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 6800af7 PAID_MENU: no error found; build 2547 jobs OK; no checker. Remarks: the ε < δ/10 steps rely on realised gain ≥ 0 via abstention (say so); menu must be independent of sample draws; the V_L characterisation is an equivalence, not a decision.
 
 - 2670c59 RANK_PILOT: no error found; build 2549 jobs OK; no checker. Remark: the deletion pass needs O(n/log n) hidden keys, whereas the hard case elsewhere has linearly many; existence of good plans still open.
+
+- bfc51e4 FLAT_MENU: no error found; build 2551 jobs OK; no checker. Remarks: the proof is a compression bound valid for any deletion class with O(n/log n) strict public updates; existence of such a description on every five-base instance is still open.

@@ -20946,3 +20946,41 @@ pass needs |H| = O(n/log n); FLOW_SCREEN and WIDE_CAP both locate the hard case
 at a linear number of hidden exceptional keys, so this extends the menu
 language without touching that case. Existence of good plans stays open, as
 the note says.
+
+## Audit of bfc51e4 (FLAT_MENU) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2551 jobs)`, FlatMenu
+built, no sorry. No checker in this commit.
+
+Re-derived by hand (confidence medium-high; SPARSE_MAXIMA and the PAID_MENU
+probing scheme were taken as given):
+
+- (1): the decoder knows which letters sit at each position, so it tells a
+  true failure (no letters, fails) from a repaired success (letters, then
+  passes); H₀ stays inside H because H is closed; each H₀ letter escapes the
+  closure of its predecessors, so at most m of them, and witness members are
+  surviving keys, so Y₀ letters are strict. Alphabet 1 + 2a(d+1) and the
+  multiset count binom(l+j−1, j) are right.
+- Uniform bound: ghost sample, swap, Hoeffding tail 2 exp(−η²k/8), and
+  log(1)/k ≤ log(m+u+1)/k + z log(e(2+z)(1+2a(d+1))/z) all check. The pattern
+  class on the 2k positions does not depend on their order, so swapping is
+  harmless.
+- Search: the good path keeps H₀ ⊆ H, so the level condition holds with
+  |H₀| ≤ |H|; at most 2m + dk updates at weight 1/6; three children halve
+  the marked mass. E v ≤ γk/100.
+- Read-out: after moving the v outstanding keys into Y₀ every selected
+  position has its surviving cheap keys inside its safe set, |Y₀| ≤ m + γk = u
+  is inside the range of the uniform bound, and the score is ≥ OPT − 3ηn
+  before the 2u deduction.
+- Hard-prior consequence and the b^m family count check.
+
+Remarks, mine and hedged:
+
+1. The argument never uses matroid structure of the closure: it is a
+   sample-compression bound for any deletion class reachable by at most
+   O(n/log n) strict public updates. Any other class with such a teaching
+   sequence could be substituted at the same cost.
+2. The remaining gap is unchanged in kind: FLOW_SCREEN's obstruction is a
+   linear column cover with no public low-height description. Nothing here
+   shows such a description exists on every five-base instance, as the note
+   says.
