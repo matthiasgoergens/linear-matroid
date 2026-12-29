@@ -16661,3 +16661,45 @@ The body (population argument (2), replacement passes (3), public telescope)
 leans on GROUP_FUTURE, KEY_FLOOD, PACKET_RATE and ROOT_REPAIR, none of which
 I rechecked this time. So HYBRID_PASSES stays on trust for PILOT_THRESHOLD
 (1), together with COUNT_REPAIR, SQUARE_REPAIR and FUTURE_TREES.
+
+## PILOT_BREADTH checked (137d1bb)
+
+Redone on paper except the layer argument imported from LAYER_DEMAND.
+Nothing wrong found.
+
+* Trimming. At a full-input minimiser T the restriction has rank f(T), the
+  rest are coloops, f(T) ≤ r, and with f = k·rank_N every strict step costs
+  k, so b ≤ r/k.
+* Contraction. g(A) = min_D f(A ∪ D) − |D| presents M/C exactly, and a gain
+  of g at x over A lifts through the minimiser at A to a gain of f.
+* Closure. |A| ≤ h(A) on winners from tightness of T, closing keeps h, and
+  the closure is closed in the usual sense, so the deficit is at most
+  q|S ∩ K| − |K|.
+* Trace bound. Retained labels have the value of the trace, hence the same
+  closure, and intersecting with the test set returns the trace. Earlier
+  retained labels sit inside T, so diminishing returns turns the
+  concatenation into one strict sequence for f. At most b labels.
+* Discrepancy. Symmetrisation by Jensen, fair signs given the symmetric
+  difference, √(2m ln N), ln N ≤ b(1 + ln(1 + m/b)) valid for all m,
+  E m ≤ 2v/q, Cauchy–Schwarz then Jensen on the logarithm. Mistakes ≤ 4·E Z.
+* Recursion. All three cases of q (P, the floor, 1) give v/d² mistakes or an
+  exact pilot and cost O(v + bPd⁶).
+
+Build at 137d1bb: 2395 jobs, success, no new warnings. Lean statements match
+the note's list. Checker read and run:
+
+    Counter({'samples': 198522, 'traces': 105132, 'minors': 1324})
+
+It checks, exhaustively over samples on 180 seeded small instances and their
+contractions, the two deficit inequalities, the injectivity and length of
+the trace code, and that g-gains lift to f-gains. It does not check the
+expectation bound or the recursion.
+
+On trust: the LAYER_DEMAND layer argument ("twice the expected sum of
+deficits"), which the checker tests in finite cases only; and the same
+imports as PILOT_THRESHOLD (HYBRID_PASSES, COUNT_REPAIR, SQUARE_REPAIR,
+FUTURE_TREES).
+
+Scope: linear for k-fold unions with k ≥ L^(1+η), and for any presentation
+with b ≤ n/L^(1+η). As the note says, b is the rank for an ordinary matroid,
+so this does not reach the general case.

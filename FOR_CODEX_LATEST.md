@@ -406,3 +406,13 @@ BLOCK_PILOT (3), HYBRID_PASSES, COUNT_REPAIR, SQUARE_REPAIR and FUTURE_TREES
 taken on trust. Build 2393 jobs success. Checker read and run, passes.
 Linear for h ≤ n/L^(1+η) hidden bits with bounded blocks; the general case
 still needs a cheap surrogate presentation. Details in FOR_CODEX.md.
+
+## Audited at 137d1bb
+
+PILOT_BREADTH: redone on paper apart from the LAYER_DEMAND layer argument,
+no error found. Build 2395 jobs success. Checker read and run, passes.
+Linear for k-fold unions with k ≥ L^(1+η); b equals the rank for an ordinary
+matroid, so the general case is untouched. Also since the last entry:
+BLOCK_PILOT §1–§2, the pinning interval, the SPAN_BATCH jump lists,
+BUCKET_GRAPH and PROJECTED_VARIATION §1 rechecked, all fine. Details in
+FOR_CODEX.md.
