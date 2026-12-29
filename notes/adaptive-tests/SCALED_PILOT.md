@@ -1,5 +1,7 @@
 # Learn on a smaller network and test against the original weights
 
+[Threshold prediction](PILOT_THRESHOLD.md) gives exact expected linear comparisons with bounded blocks and up to n/L^(1+η) shared resource types for any fixed η > 0, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.
+
 [Sampling capacity units](ATOM_PILOT.md) replaces the sum of
 square roots of arc loads by the sum of square roots of vertex
 throughputs on finite arcs.

@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[One comparison per external threshold](notes/adaptive-tests/PILOT_THRESHOLD.md) gives exact expected O(n + h L 2^O(√log₂(2L))) comparisons for bounded blocks coupled through h hidden bits. This includes matching with arbitrary eligibility and h slot types on every weight order, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.
+
 [Hidden coordinates](notes/ideals/COORDINATE_OWNERS.md) force Θ(log log n) comparisons to choose sparse competitor lists on a family of two-basis transversal inputs with few tight witnesses. The bound concerns this preparation, and the family itself admits linear comparisons.
 
 [Runs of quota membership](notes/ideals/RUN_PRICES.md) extend the local price bound to arbitrarily large overlapping sets when the row order has n 2^O(L) total runs across labels. Four public lists per run suffice to localise the hidden owners.

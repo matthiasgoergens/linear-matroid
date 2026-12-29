@@ -558,6 +558,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PATH_WITNESS`](projections/PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
 * [`PILOT_ORDERS`](entropy/PILOT_ORDERS.md) — Only the order seen by the pilots matters
 * [`PILOT_SQUARE`](repair/PILOT_SQUARE.md) — Predict on one minor to choose another
+* [`PILOT_THRESHOLD`](adaptive-tests/PILOT_THRESHOLD.md) — One comparison to read a large sampled count
 * [`PIVOTAL_GRAPH`](rivals/PIVOTAL_GRAPH.md) — When independent sampling fails, look for frequent threshold partners
 * [`PIVOTAL_TREE`](rivals/PIVOTAL_TREE.md) — Pay once for frequent partners throughout a recursion
 * [`PIVOTAL_WINDOW`](rivals/PIVOTAL_WINDOW.md) — One round of real comparisons with guaranteed progress

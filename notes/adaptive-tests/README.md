@@ -25,6 +25,7 @@
 * [`LOCAL_TRANSPORT`](LOCAL_TRANSPORT.md) — Routing greedy disagreements through arbitrary submodular tables
 * [`MINOR_RECTANGLE`](MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
 * [`PAIR_ORACLE`](PAIR_ORACLE.md) — What if we get every nomination from a basis?
+* [`PILOT_THRESHOLD`](PILOT_THRESHOLD.md) — One comparison to read a large sampled count
 * [`PROJECTED_VARIATION`](PROJECTED_VARIATION.md) — Local errors survive submodular minimisation without amplification
 * [`RADIUS_SCHEDULE`](RADIUS_SCHEDULE.md) — How fast should the accuracy increase?
 * [`ROUTE_TIMES`](ROUTE_TIMES.md) — Linear comparisons through sparse submodular tables

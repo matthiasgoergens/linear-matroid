@@ -4323,3 +4323,8 @@ open LinearMatroid
 #print axioms CoordinateOwners.oneBlock
 #print axioms CoordinateOwners.budget
 #print axioms CoordinateOwners.charge
+#print axioms PilotThreshold.mono
+#print axioms PilotThreshold.retained
+#print axioms PilotThreshold.threshold
+#print axioms PilotThreshold.mistake
+#print axioms PilotThreshold.rate
