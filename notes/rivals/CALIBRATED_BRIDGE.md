@@ -217,3 +217,5 @@ use a matching oracle to test the local formulas through eight bins
 and the two real scans on binary parents. They do not simulate the
 large calibrated instance. The calibration, expectation arguments
 and distributional reduction are written proofs.
+
+[Resampling one price](PRICE_SWITCH.md) analyses joint changes under Gaussian prices calibrated to the whole answer law.

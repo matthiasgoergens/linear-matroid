@@ -240,3 +240,5 @@ help that rule. Equation (4) still allows the real algorithm to
 make adaptive comparisons and exploits comparisons inferred by
 transitivity. Finding enough charge for every hard prior remains
 open. The tree and entropy arguments here are written proofs.
+
+[Resampling one price](PRICE_SWITCH.md) analyses joint changes under Gaussian prices calibrated to the whole answer law.

@@ -626,6 +626,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICE_ROUNDS`](repair/PRICE_ROUNDS.md) — Exact repair with a subpolynomial price for dense errors
 * [`PRICE_ROUTES`](prices/PRICE_ROUTES.md) — Routing exchange pairs through ordered prices
 * [`PRICE_SPAN`](trees/PRICE_SPAN.md) — Charging the enclosing interval can lose a full logarithm
+* [`PRICE_SWITCH`](rivals/PRICE_SWITCH.md) — When changing one price changes several winners
 * [`PRICE_VOLUME`](prices/PRICE_VOLUME.md) — Forecast only the digits still needed for each dual price
 * [`PRICE_WINDOW`](boundaries/PRICE_WINDOW.md) — Correlating prices to keep every switch in the matching
 * [`PRIOR`](structure/PRIOR.md) — Existing Lean work on offline priority queues

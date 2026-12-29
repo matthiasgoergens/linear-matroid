@@ -4356,3 +4356,7 @@ open LinearMatroid
 #print axioms CalibratedBridge.binomial
 #print axioms CalibratedBridge.cost
 #print axioms CalibratedBridge.spread
+#print axioms PriceSwitch.info
+#print axioms PriceSwitch.escape
+#print axioms PriceSwitch.split
+#print axioms PriceSwitch.cap

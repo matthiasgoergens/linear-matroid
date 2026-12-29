@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Resampling one synthetic price](notes/rivals/PRICE_SWITCH.md) after linear expected comparison cost gives three possibilities. The answer bits are nearly independent, the expected switch is large, or linearly many disjoint pairs frequently change together without being symmetric exchange partners.
+
 [Certain calibrated partners](notes/rivals/CALIBRATED_BRIDGE.md) can hide arbitrary matroid optimisation on one designated label per pair. Every marginal is half, yet all comparisons outside the designated labels together reveal nothing about their answer.
 
 [Partial groups](notes/rivals/PARTIAL_LEAKAGE.md) let us predict on just the small groups with few external threshold partners. The error exponent 1/d for group size d is sharp when the remaining labels are unrestricted.

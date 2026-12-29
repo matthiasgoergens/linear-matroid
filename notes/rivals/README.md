@@ -30,6 +30,7 @@
 * [`PIVOTAL_TREE`](PIVOTAL_TREE.md) — Pay once for frequent partners throughout a recursion
 * [`PIVOTAL_WINDOW`](PIVOTAL_WINDOW.md) — One round of real comparisons with guaranteed progress
 * [`PREDICTIVE_CUT`](PREDICTIVE_CUT.md) — Cutting through predictable winner bits
+* [`PRICE_SWITCH`](PRICE_SWITCH.md) — When changing one price changes several winners
 * [`PROBE_STABILITY`](PROBE_STABILITY.md) — What a cheap split must preserve under repeated greedy optimisation
 * [`PROJECTION_CHANNEL`](PROJECTION_CHANNEL.md) — Guess the projected matroid, allowing correlated exterior winners
 * [`RELEASE_GAP`](RELEASE_GAP.md) — Splitting before or after a random minor
