@@ -133,6 +133,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CLAIM_BATCHES`](lower-bounds/CLAIM_BATCHES.md) — Predicting with no additive error for short certificates
 * [`CLASS_SELECTION`](projections/CLASS_SELECTION.md) — Selection after all two-row rejections
 * [`CLASS_VARIATION`](projections/CLASS_VARIATION.md) — Exactly when the two-outsider test misses
+* [`CLEAN_POSTERIOR`](prediction/CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap
 * [`CLIQUE_PEEL`](boundaries/CLIQUE_PEEL.md) — Finding a loser by one maximum
 * [`CLONE_BATCH`](rivals/CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
 * [`CLOSURE_SPAN`](batches/CLOSURE_SPAN.md) — Learning the consequences of true comparisons

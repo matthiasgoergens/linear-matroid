@@ -995,3 +995,4 @@ import LinearMatroid.SwitchTimes
 import LinearMatroid.StopGame
 import LinearMatroid.PivotEscape
 import LinearMatroid.CellClosing
+import LinearMatroid.CleanPosterior

@@ -1,5 +1,7 @@
 # A hard prior at the scale of a single label
 
+[Cleaning up the posterior](CLEAN_POSTERIOR.md) restores a local guarantee without additive losses after comparisons and omissions.
+
 [Codes for many pivots](../pivots/SLACK_CODE.md) bound how many low-slack splits can coexist in any interval on this prior.
 
 The [batch argument](BATCH_SPILL.md) allowed an additive o(n) loss.

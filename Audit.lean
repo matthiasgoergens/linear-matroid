@@ -4147,3 +4147,9 @@ open LinearMatroid
 #print axioms CellClosing.score
 #print axioms CellClosing.deficit
 #print axioms CellClosing.cheap
+#print axioms CleanPosterior.terminal
+#print axioms CleanPosterior.cleanup
+#print axioms CleanPosterior.bracket
+#print axioms CleanPosterior.reject
+#print axioms CleanPosterior.step
+#print axioms CleanPosterior.forced

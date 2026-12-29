@@ -1,5 +1,7 @@
 # How many actual competitions can many pivots catch?
 
+[Conditional hardness](../prediction/CLEAN_POSTERIOR.md) gives a further linear-cost cleanup after which every surviving gap is hard under its induced input law.
+
 [Closing whole cells](../general/CELL_CLOSING.md) also handles dividers chosen in hindsight and counts whole easy components.
 
 Suppose the general Las Vegas comparison bound fails. Take the
