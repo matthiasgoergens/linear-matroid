@@ -4122,3 +4122,11 @@ open LinearMatroid
 #print axioms RefinementHistory.existsMatching
 #print axioms RefinementHistory.splitCost
 #print axioms RefinementHistory.runs
+#print axioms SwitchTimes.growing
+#print axioms SwitchTimes.prefixError
+#print axioms SwitchTimes.recover
+#print axioms SwitchTimes.unchanged
+#print axioms SwitchTimes.bisect
+#print axioms SwitchTimes.solveMid
+#print axioms SwitchTimes.middleRank
+#print axioms SwitchTimes.middleWin

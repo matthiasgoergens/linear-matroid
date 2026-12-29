@@ -858,7 +858,9 @@ Search for a filename from an earlier revision or a source comment.
 * [`SWING_LAYERS`](ideals/SWING_LAYERS.md) — Charging prefix deficits to simultaneous switches
 * [`SWING_PEEL`](prices/SWING_PEEL.md) — Insert some labels and peel the rest
 * [`SWING_SAMPLE`](prices/SWING_SAMPLE.md) — How much of a sorted sample can we afford to lose?
+* [`SWITCH_BARRIER`](pivots/SWITCH_BARRIER.md) — One switch per label can still cost a double logarithm
 * [`SWITCH_COVER`](prediction/SWITCH_COVER.md) — One error budget across a whole tree of changing bases
+* [`SWITCH_TIMES`](pivots/SWITCH_TIMES.md) — A soft reporting problem equivalent to matroid optimisation
 * [`SYNC`](heaps/SYNC.md) — Sync heaps without soft heaps
 * [`TABLE_PROBES`](structure/TABLE_PROBES.md) — Read the interface bits instead of listing the item types
 * [`TABLE_RANK`](structure/TABLE_RANK.md) — Linear comparisons from a tree of submodular tables

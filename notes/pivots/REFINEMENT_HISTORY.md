@@ -1,5 +1,7 @@
 # Which greedy histories can a refinement tree produce?
 
+[One change per key](SWITCH_TIMES.md) still allows a double-logarithmic cost for reporting, while soft reports are equivalent to the original optimisation question.
+
 Fix a strict order π and an ordered binary tree partitioning n labels.
 At a node take the slice contracting all labels to its left and deleting
 all labels to its right. Record its greedy winners in order π. Splitting
