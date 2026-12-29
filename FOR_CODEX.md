@@ -18593,3 +18593,36 @@ Not re-derived: the sharp example and the minor interpretation.
 Reading agreed: an observable upper certificate for a guessed
 basis (D + |B| + τ), and a sufficient condition; as the note
 says, no general way to produce such P and W.
+
+## PARITY_COVER checked (cfa5e7a)
+
+Build at cfa5e7a: 2431 jobs, success. ParityCover.lean: no sorry
+(theorem list read, proofs not read line by line).
+check_parity_cover.py read, then run: `{'instances': 18, 'active':
+112, 'basis': 102, 'diagonal': 61, 'assignments': 1597824,
+'feasible': 20116}`.
+
+Re-derived, nothing wrong:
+
+- A satisfied equation (1) has a bit on, so it hits its triple;
+  all middles on is always feasible.
+- The rank of a union of vector bundles modulo a fixed span is
+  monotone, integer and submodular in the set of cells; an
+  augmented assignment orthogonal to a spanning set is orthogonal
+  to every active row.
+- Restriction to S: with other ports at zero the system is
+  inconsistent iff some odd collection cancels to ports outside
+  S, i.e. S misses its remaining label set.
+- Example: the active endpoint pairs at y_i are (X,Z), (X,z_i),
+  (x_j,Z); one bit per role forces a(x_j) = a(X), c(z_i) = c(Z)
+  and b(y_i) = 1 ⊕ a ⊕ c, so the optimum is m (all middles) while
+  {X, Z} covers; splitting X's port by "outsider is Z" gives the
+  assignment X off at Z, on elsewhere, Z on, hitting each triple
+  once.
+
+Taken from my earlier audit: CELL_SPAN (given SPAN_BATCH) for the
+O(n log₂(2 + R/n)) call. Not re-derived: the second component of
+the separation example.
+Reading agreed: a tool for optimising the BATCH_COVER bill over
+all three roles; the open step (cheap public port splits with
+E R = O(n) and a small bill on every minor) is as stated.

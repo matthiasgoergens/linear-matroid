@@ -564,3 +564,9 @@ Build 2429 jobs OK, checker run (192 instances, 446830 mixes),
 hand re-derivation of (1), the cover bounds and the block
 corollary OK, no errors. Sharp example and minor interpretation
 not re-derived.
+
+## Audited at cfa5e7a (PARITY_COVER)
+
+Build 2431 jobs OK, checker run (18 instances, 1597824
+assignments), hand re-derivation OK, no errors. The comparison
+bound rests on CELL_SPAN as audited earlier.
