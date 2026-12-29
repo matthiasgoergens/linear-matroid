@@ -1,5 +1,7 @@
 # The maximum gain is a longest path on marked frontiers
 
+[Disjoint adjacent swaps](SWAP_PIVOTS.md) give a smaller parameter for price search, with no additive batch error.
+
 Fix a finite matroid and the known cheap-first comparisons P. An
 independent batch gives each label an old and a weakly earlier new
 position. Every mixture must be a strict linear extension of P.

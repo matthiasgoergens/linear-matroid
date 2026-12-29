@@ -903,6 +903,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SURPLUS_TEST`](exchanges/SURPLUS_TEST.md) — Vary the candidates instead of contracting the prefix
 * [`SWAP_COMPONENTS`](exchanges/SWAP_COMPONENTS.md) — Which pairs can still change the optimum?
 * [`SWAP_LINK`](exchanges/SWAP_LINK.md) — The possible partners of a label form a connected graph
+* [`SWAP_PIVOTS`](boundaries/SWAP_PIVOTS.md) — Pricing a basis by simultaneous adjacent swaps
 * [`SWAP_SHORE`](exchanges/SWAP_SHORE.md) — Sorting a separator splits the optimisation problem
 * [`SWEEP_REPLAY`](entropy/SWEEP_REPLAY.md) — Adaptive monotone probes give sublinear information on hard inputs
 * [`SWING`](lower-bounds/SWING.md) — When short proofs fail, the remaining order can be cheap to describe

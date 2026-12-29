@@ -4419,3 +4419,7 @@ open LinearMatroid
 #print axioms ReservePrices.bill
 #print axioms ReservePrices.transfer
 #print axioms ReservePrices.predict
+#print axioms SwapPivots.inside
+#print axioms SwapPivots.pack
+#print axioms SwapPivots.schedule
+#print axioms SwapPivots.frontier

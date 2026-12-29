@@ -1053,3 +1053,4 @@ import LinearMatroid.TripleSample
 import LinearMatroid.MiddlePilot
 import LinearMatroid.RankBatch
 import LinearMatroid.ReservePrices
+import LinearMatroid.SwapPivots
