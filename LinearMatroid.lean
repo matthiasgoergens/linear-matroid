@@ -941,3 +941,4 @@ import LinearMatroid.ChainBars
 import LinearMatroid.TentRepair
 import LinearMatroid.IdealDrops
 import LinearMatroid.FreeChain
+import LinearMatroid.FreeShore

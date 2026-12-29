@@ -3848,3 +3848,8 @@ open LinearMatroid
 #print axioms FreeChain.upper
 #print axioms FreeChain.propagate
 #print axioms FreeChain.shrink
+#print axioms FreeShore.witness
+#print axioms FreeShore.monotone
+#print axioms FreeShore.fixed
+#print axioms FreeShore.distance
+#print axioms FreeShore.ambiguous
