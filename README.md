@@ -10,6 +10,10 @@ This is a research record, not a claim to have settled the literature.
 ## Where to start
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
+* [Prediction threshold](notes/repair/REPLAY_LIMIT.md) shows that predicting
+  membership with any expected error fraction below (5−√13)/8 suffices
+  for exact expected linear optimisation if prediction costs expected
+  linear comparisons on every input.
 * [Recursive translations](notes/lower-bounds/TRANSLATION_LIFT.md) force
   Ω_R(n^(1+1/(2^R−1))) work for exact optimisation in R comparison
   rounds, even allowing unordered selections at their total quota.

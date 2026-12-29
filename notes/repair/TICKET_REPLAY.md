@@ -1,5 +1,9 @@
 # Ask what would have happened with a ticket
 
+[The two-rate ceiling](REPLAY_LIMIT.md) sharpens the sufficient threshold
+to any fixed error fraction below (5−√13)/8 and proves the limitation
+of this accounting method.
+
 [Mixed batches](../prediction/BATCH_SPILL.md) count which errors cancel
 before the next minor and derive a rank inequality for hard priors.
 

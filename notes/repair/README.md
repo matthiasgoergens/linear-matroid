@@ -18,6 +18,7 @@
 * [`RANK_LIST`](RANK_LIST.md) — Catch any positive fraction of the winners in a short list
 * [`REPAIR`](REPAIR.md) — Repairing a prediction on an arbitrary matroid
 * [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
+* [`REPLAY_LIMIT`](REPLAY_LIMIT.md) — The exact threshold for two-rate signed ticket accounting
 * [`ROOT_REPAIR`](ROOT_REPAIR.md) — Pay for the geometric mean of keys and errors
 * [`RUN_REPAIR`](RUN_REPAIR.md) — Changing the relaxation during median repair
 * [`SAMPLE_POTENTIAL`](SAMPLE_POTENTIAL.md) — What a sample and its survivors conserve

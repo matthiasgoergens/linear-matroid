@@ -4528,3 +4528,12 @@ open LinearMatroid
 #print axioms TranslationLift.unique
 #print axioms TranslationLift.eliminate
 #print axioms TranslationLift.quota
+#print axioms ReplayLimit.ceiling
+#print axioms ReplayLimit.endpoint
+#print axioms ReplayLimit.margins
+#print axioms ReplayLimit.Witness.rates
+#print axioms ReplayLimit.Witness.redraw
+#print axioms ReplayLimit.Witness.localBill
+#print axioms ReplayLimit.Witness.signedBill
+#print axioms ReplayLimit.Witness.step
+#print axioms ReplayLimit.Witness.margin

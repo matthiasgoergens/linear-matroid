@@ -129,9 +129,11 @@ if __name__ == '__main__':
     prior = [(0, 1, 2, 3), (3, 0, 2, 1), (2, 1, 0, 3)]
     examples = [lambda x: min(2, len(x)),
                 lambda x: len({min(1, i) for i in x if i != 3})]
+    r = F(158449, 62500)
     for rates in ((F(2, 9), F(2, 3), F(1, 9), F(4, 9), F(4)),
                   (F(257, 1000), F(83, 125), F(10537, 83000),
-                   F(37761, 83000), F(921, 257))):
+                   F(37761, 83000), F(921, 257)),
+                  (2/(3*r), F(2, 3), 1/(3*r), (r+1)/(3*r), r+1)):
         runs = [check(rank, prior, frozenset(i for i in range(4) if b >> i & 1), rates)
                 for rank in examples for b in range(16)]
         total, replays, changed = map(sum, zip(*runs))
