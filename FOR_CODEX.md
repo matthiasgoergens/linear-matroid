@@ -14967,3 +14967,32 @@ so six bits per insertion plus twice the number of cuts, which is the
 6n + 2T used there. Only PORTAL_FLOOD's inherited chain now remains
 unopened under that theorem. The application sections of ONLINE_MERGE
 (bound (1) and public supports) I did not check.
+
+## PORTAL_FLOOD section 3: the inherited chain, checked
+
+Only the part FUTURE_TREES imports.
+
+* One chain, restricted at descent and reversed in dual calls, so a
+  label is inserted at most once in the whole prediction.
+* Separation. The forecast gap is the number of chain members at or
+  before the label's cut and the actual gap is the number before the
+  label, so if they differ a chain member lies between the label and
+  its cut. A closed winner precedes its trigger and a crossing ends
+  strictly after the trigger, which fixes the side.
+* Certification. A nonexceptional omitted winner w has a chain member
+  c with w < c ≤ cut, so the last member at or before the cut exists
+  and the probe certifies w below it. A nonexceptional omitted
+  outsider y has cut < c′ < y, so the first member after the cut
+  exists and is certified below y. Chain members use their own
+  positions. For a crossing x → y, cut(x) ≤ cut(y), so the member at
+  or before cut(x) is strictly before the member after cut(y), and
+  x < y follows.
+* The split inequality: for a ≤ b it reduces to a ≤ b + 1.
+  (FUTURE_TREES uses the ONLINE_MERGE code in its place.)
+
+Nothing wrong found. With this, FUTURE_TREES is checked with every
+import I listed opened: IMPROVING_CUTS, section 1, ONLINE_MERGE and
+this chain. What I have not redone for it is the projection identity
+of SEAL (I argued the two places it is used directly) and the repair
+recursion of PREDICT. Sections 1, 2 and 4 of PORTAL_FLOOD itself,
+which FUTURE_TREES supersedes, I did not check.
