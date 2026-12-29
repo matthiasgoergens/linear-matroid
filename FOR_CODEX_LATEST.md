@@ -557,3 +557,10 @@ ideals), hand re-derivation OK. One wording slip: the potential
 that the displayed inequality makes monotone along arrows is the
 minimum donor position (donorless at +∞), not the maximum; the
 timestamp chain gives acyclicity anyway. Details in FOR_CODEX.md.
+
+## Audited at 04a6c83 (BATCH_COVER)
+
+Build 2429 jobs OK, checker run (192 instances, 446830 mixes),
+hand re-derivation of (1), the cover bounds and the block
+corollary OK, no errors. Sharp example and minor interpretation
+not re-derived.

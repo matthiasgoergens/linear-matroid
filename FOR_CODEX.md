@@ -18559,3 +18559,37 @@ Reading agreed: misses ≤ εn + z + (k−1)d·e with e over all
 extensions; no universal bound on e or the path packing. By my
 clone remark, e over unrestricted extensions is small only for
 clone-like blocks unless P is already rich.
+
+## BATCH_COVER checked (04a6c83)
+
+Build at 04a6c83: 2429 jobs, success. BatchCover.lean: no sorry
+(theorems `prepare`, `switch`, `residual`; proofs not read line
+by line). check_batch_cover.py read, then run: `{'instances': 192,
+'triples': 205, 'diagonal': 91, 'mixes': 446830, 'covers': 24480}`.
+
+Re-derived, nothing wrong:
+
+- u: g is monotone on P, equals w off A and is ≤ w, so a label
+  off A keeps every true predecessor and true losers off A lose.
+- For y off B, z off C and x P y: each d feeding g(x) is off A
+  and below y in P, so (d, y, z) is not bad and w(d) < w(z) = g(z).
+- v: a moved y sits right after a predecessor that precedes z,
+  and z is stationary; every mixture extends P.
+- With C contracted, an outsider off C is spanned by partners
+  that are in B or earlier, so all r(E) − r(C) picks are in W and
+  win without the contraction too. At most r(C) members of W
+  fail in v; the rest of (W − G) − A are gains from u to v.
+- Switching: a mixture's predecessor set of a moved label is
+  inside its v-predecessors, of an unmoved one contains its
+  u-predecessors.
+- |W − G| ≤ D + |B| + τ and F ≤ 2(|A ∩ W| + r(C)) by
+  subadditivity.
+- Blocks: arcs target → donor follow P with outdegree ≤ d, so
+  d + 1 colours; the stationary colour loses before moved winning
+  donors in every incident block, hence ≤ d·e; D ≤ pa + d(d+1)e.
+- 2c < 5/32 for c < 5/64.
+
+Not re-derived: the sharp example and the minor interpretation.
+Reading agreed: an observable upper certificate for a guessed
+basis (D + |B| + τ), and a sufficient condition; as the note
+says, no general way to produce such P and W.
