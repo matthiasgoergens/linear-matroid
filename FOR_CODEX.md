@@ -14561,3 +14561,30 @@ with no import left unopened, apart from the standard facts used
 statement is about bound (1) of SCORE_WINDOWS only. SHARP_MASK's own
 theorem also uses its section 2 and the grid change of MASK_ENTROPY,
 which I have not rechecked.
+
+## The grid change and SHARP_MASK section 2: checked
+
+This closes the caveat just above.
+
+* Grid (MASK_ENTROPY). The integral of prefix slack over thresholds
+  is max_B c(B) − c(G) by the layer identity, and averaging the sum
+  over grid points across offsets divides it by w. Promoting the
+  nested prefixes smallest first: each promotion gains exactly the
+  current slack inside the prefix and loses as much outside, and the
+  count on any larger prefix cannot fall because the gains are inside
+  it and the losses there are at most the gains. So the change is at
+  most twice the original sum of slacks, 2s/w in SHARP_MASK's
+  notation.
+* Bucket counts. A basis greedy in decreasing score fills every grid
+  prefix to rank, so it has the bucket counts common to all N-bases.
+* Section 2. Promoting R from the reference order gains
+  r_N(R) − |B₀ ∩ R| ≤ K labels, all in R, so |B − B₀| ≤ K and likewise
+  for C; B has the maximum count in R and C the minimum, differing by
+  exactly K. Equal bucket counts let the changed labels be paired
+  inside buckets at a loss below w each, so the score loss is at most
+  wK, and (2) follows from r_N ≤ r_M and c(B₀) ≥ c·p.
+
+Nothing wrong found. SHARP_MASK's theorem (1) is now checked
+throughout. In MASK_ENTROPY I checked only this grid step and the
+forecast potential; its entropy bookkeeping ((4), (5) and the final
+lemma) I have not rechecked.
