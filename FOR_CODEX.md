@@ -14675,3 +14675,64 @@ Frobenius estimate and took the rotation argument as standard. The
 facts imported from GAUSSIAN_CUT (zero row sums and nonpositive mixed
 entries of the smoothed basis score) I checked directly and did not
 read that note.
+
+## HEAVY_EXTREMA and STAR_FILTER (33c32d7) checked by hand
+
+Read at 33c32d7. Both are for restricted classes; STAR_FILTER's last
+section says why the general case does not follow.
+
+HEAVY_EXTREMA.
+
+* Scan. The minimum of a query arrives while the query is uncovered,
+  so it is the first accepted key there or an extra; a skipped key
+  has fewer than k extras, so at most (k−1)(p−d) comparisons.
+* Code. The counts determine the assignment by the unique-minimum
+  argument. In an antichain the at least k queries assigned to a
+  member contain no other member (else it would precede it), which is
+  the excluded induced configuration, so width < t.
+* Search. T(x) ≤ position(x) in both cases. Keys through the earliest
+  lower endpoint are inserted or dropped, drops are true skips by
+  induction, so replay on the chain gives the true coverage there;
+  coverage only grows, so a drop is a true skip and its recorded
+  extras contain the true ones. No drop at a visit means
+  T(x) > position(a). An unboosted right miss has T(x) at or before
+  the new lower endpoint and is dropped next visit. The mass count is
+  that of SPAN_FORECAST with f = p.
+
+STAR_FILTER.
+
+* Section 1. Light groups lose at most (k−1)r. A heavy antichain
+  with k chosen outsiders per member gives t parallel classes of size
+  k+1 after contraction. The same contraction without the order
+  constraint excludes t induced k-stars centred on keys in the
+  support graph. Sizes: 9n/32 + (k+1)r ≤ 9n/32 + n/32768 < n/3.
+* Section 2. Each round a row that does not nominate itself has one
+  of its at most k uncertified outsiders suspended, so in round k
+  every row nominates itself and wₖ is the number of rows. From
+  wᵢ ≤ Dhᵢ + z and hᵢ₊₁ ≤ Ahᵢ + z, A − 1 = D gives
+  wₖ ≤ A^k(Dh₀ + z); with A^k Dη < 1/16 and η ≤ 1/16,
+  z ≥ 3n/(8A^k).
+* Section 3. The step "genuine global winners by diminishing
+  returns" needs one more sentence than the note gives, and it is
+  true: an unsuspended label that is neither contracted nor a nominee
+  loses in the projection without H, so it is spanned by the
+  contraction together with cheaper nominees. Hence the span of the
+  contraction and the cheaper members of W ∪ H contains every cheaper
+  label, and a winner of the restricted projection is a winner of M.
+  The projection has rank w and corank h ≤ w/D ≤ (w+h)/D, so its
+  reversed dual is a low-rank call. Weights:
+  (w+h)/2 + n − w ≤ n − w/4.
+
+Not checked: the circuit price preparation of CIRCUIT_PRICES section
+2, from which Section 2 takes "all but k nonexceptional exchangeable
+outsiders are certified dearer". I have not audited that note.
+
+Reproduced: `check_heavy_extrema.py`, unchanged, prints
+`{'discard': 121500, 'expired': 45900, 'leaves': 204192,
+'cases': 9216}` with no assertion failing (3 by 3 incidence graphs
+only). Full `lake build` at 33c32d7 completes (2351 jobs).
+
+On the asymmetry section: agreed. The filter needs stars centred on
+keys bounded, the restoration needs the dual statement, and one
+exclusion gives only one of them. For the general problem neither is
+available, which is the same place UNIFORM_FILTER stopped.
