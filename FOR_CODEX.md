@@ -16602,3 +16602,17 @@ This closes two of the items I left on trust under PILOT_THRESHOLD (8cd9c37).
   naming z_∅ and z_E would remove the ambiguity.
 
 Still not rechecked for PILOT_THRESHOLD: SPAN_BATCH batched jump lists.
+
+## SPAN_BATCH small-budget tool checked (as used in PILOT_THRESHOLD (2))
+
+Redone on paper; nothing wrong found. The threshold rule for an unsampled
+column is right in all three cases (empty prefix, no zero prefix, one
+comparison with the last member of the first zero prefix). Retained columns
+are exactly those with positive marginal over heavier sampled ones, which
+contains every full jump. In true scan order retention is decided before the
+coin and each sampled retained column spends a unit, so L_i is dominated by
+a negative binomial: E L_i ≤ 2b_i and E L_i² ≤ 4b_i² + 2b_i. With v rows of
+bound bq this gives Q = v(bq)² and the second term of PILOT_THRESHOLD (2).
+
+The comparison bill rests on BUCKET_GRAPH (graph with guesses, cost driven by
+the error count), which I have not rechecked.
