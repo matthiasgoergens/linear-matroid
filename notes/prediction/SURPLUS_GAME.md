@@ -51,6 +51,23 @@ x and y lose. Four comparisons earn one before costs. See the
 [majority example](../certificates/MAJORITY_CORE.md) for the same
 configuration. The point here is the absence of a minimum batch size.
 
+There is a limit to the uncertainty about D. At most r(C)+z of its
+labels can be original winners. All r(E)−r(C) projected winners
+lift, leaving only r(C) original winners unaccounted for. See
+[the displacement lemma](../../LinearMatroid/PaidTrees.lean).
+
+For a tight example take U(7,14), five seeds C, six targets D, two
+labels a,b and one spare. Learn only that a and b are cheaper than
+every target, using twelve comparisons. All six targets lose after
+contraction. **At least one must lose originally**, yet any five
+can win together by placing them just after a,b. Even a can lose
+by placing the seeds, the spare and b first. No label has determined
+membership. The surplus gain is one before costs.
+
+[Paid trees](PAID_TREES.md) extends this test to short lists of
+unknown blockers and gives a converse using budgets on comparison
+posets.
+
 ## A more general move
 
 Write s(M) = 2r(M) − |M|, allowing negative values. Orient the

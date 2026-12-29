@@ -1101,3 +1101,4 @@ import LinearMatroid.EdgeSample
 import LinearMatroid.StrictGame
 import LinearMatroid.FlatGame
 import LinearMatroid.SurplusGame
+import LinearMatroid.PaidTrees

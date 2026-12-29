@@ -566,6 +566,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACK_THRESHOLDS`](structure/PACK_THRESHOLDS.md) — Charge only improving exchanges
 * [`PAID_BOX`](prediction/PAID_BOX.md) — Five reference bases from sampling in every contraction
 * [`PAID_DENSITY`](prediction/PAID_DENSITY.md) — Charging exact calls inside a partial prediction
+* [`PAID_TREES`](prediction/PAID_TREES.md) — A local test for linear comparisons
 * [`PAIRED_PROBE`](batches/PAIRED_PROBE.md) — Probe both keys and choose the graph afterwards
 * [`PAIR_BUDGET`](exchanges/PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
 * [`PAIR_CERT`](lower-bounds/PAIR_CERT.md) — Searching for short certificates is a hypergraph problem

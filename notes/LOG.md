@@ -1,5 +1,7 @@
 # Research log
 
+[Paid trees](prediction/PAID_TREES.md) turn overlapping span witnesses into distinct projected losses and give a comparison budget test for a negative answer.
+
 [The surplus game](prediction/SURPLUS_GAME.md) charges a contraction by twice its rank minus its size and accepts arbitrarily small positive gains.
 
 [Flat prefixes and strict balance](prediction/FLAT_GAME.md) hold simultaneously in the winner-only test by switching strategies when the promise looks doubtful.

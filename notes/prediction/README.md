@@ -43,6 +43,7 @@
 * [`OUTSIDE_ANSWER`](OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?
 * [`PAID_BOX`](PAID_BOX.md) — Five reference bases from sampling in every contraction
 * [`PAID_DENSITY`](PAID_DENSITY.md) — Charging exact calls inside a partial prediction
+* [`PAID_TREES`](PAID_TREES.md) — A local test for linear comparisons
 * [`PARALLEL_SLOTS`](PARALLEL_SLOTS.md) — Parallel threshold tests paid for by fresh rank gains
 * [`PIVOT_COST`](PIVOT_COST.md) — When provisional exchanges force sorting
 * [`PIVOT_GAIN`](PIVOT_GAIN.md) — A single comparison as a test of a prior

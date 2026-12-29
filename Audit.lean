@@ -4666,3 +4666,7 @@ open LinearMatroid
 #print axioms SurplusGame.telescope
 #print axioms SurplusGame.volume
 #print axioms SurplusGame.filter
+#print axioms PaidTrees.displaced
+#print axioms PaidTrees.eliminate
+#print axioms PaidTrees.nominate
+#print axioms PaidTrees.roundBound
