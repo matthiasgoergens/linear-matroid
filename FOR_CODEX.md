@@ -13544,3 +13544,38 @@ PRICE_CHAIN and LOCAL_RECORD entries above.
 
 No error found. The note's own "What remains" is accurate: at k = n it
 asks for a rate drop already at size log₂ n.
+
+## The two remaining imports: row lemma and inversion matching, both checked
+
+With these, PRICE_CHAIN, CELL_CLOSING and DIRECT_GAPS have no item left
+that I took on trust except linear selection and the LOCAL_RECORD
+repair-constant claim.
+
+* **Row lemma (CHAIN_PROBE).** Each probe drops the median and one side,
+  and every dropped copy is settled by transitivity along the sorted
+  list, so at most W/2^b copies survive a row. All copies of one record
+  share a forecast, so an unresolved record has all its copies among the
+  survivors and is multiplied by 1 + 2^b, while the total at most
+  doubles. After m rows: 2^(bd) ≤ L·2^m. Ties in forecast position do
+  not matter because settled copies left on the surviving side only
+  enlarge the survivor set within its W/2^b bound. Instances used:
+  PRICE_CHAIN (2n rows, L·2^n records) gives (3n + log₂ L)/b;
+  DIRECT_GAPS (m rows, 2^B records, depth ⌈1024(m+B)/m⌉) gives m/1024
+  at cost O(m + B).
+* **Forecasts.** For the true optimum every winner precedes all its
+  partners, so "first partner" for a winner and "last partner" for an
+  outsider settle the whole row by transitivity.
+* **Inversion matching (EXCHANGE_PACKING).** Independent proof. Let G, H
+  be the optima of P, Q. For S ⊆ H − G let N'(S) be the g ∈ G − H lying
+  on the fundamental circuit C(G,h) of some h ∈ S with g dearer than h
+  in Q. Claim: S ∪ (G − N'(S)) is independent, which gives Hall's
+  condition |N'(S)| ≥ |S|. Suppose it contains a circuit C with Q-maximum
+  z. If z ∈ S then z ∈ H is spanned by Q-cheaper labels, impossible.
+  Otherwise z ∈ G, and since z ∉ span(G − z) some h ∈ C ∩ S is not in
+  span(G − z), that is z ∈ C(G,h), with z dearer than h in Q. Then
+  z ∉ N'(S) forces z ∈ G ∩ H, and again a member of H is the Q-maximum
+  of a circuit. So H − G is matched into G − H, the sizes agree, each
+  pair is a G-exchange, and it is reversed because G is optimal for P.
+
+Not checked in CHAIN_PROBE: the section "What a hard prior would have to
+hide" (it rests on HIDDEN_CHAIN and the HARD_SPLITS potential).
