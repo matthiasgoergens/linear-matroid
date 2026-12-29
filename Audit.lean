@@ -3888,3 +3888,6 @@ open LinearMatroid
 #print axioms DirectExchange.localAnti
 #print axioms DirectExchange.decode
 #print axioms MixedDecoder.criterion
+#print axioms CellStars.outgoing
+#print axioms CellStars.clique
+#print axioms CellStars.uniqueOutside
