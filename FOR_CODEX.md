@@ -20748,3 +20748,47 @@ Remarks:
 
 Lean at 9c9eae9: `Build completed successfully (2539 jobs)`, no
 checker script in this commit.
+
+## Audit of 8946adc (POWER_SURPLUS), 30 Dec
+
+Lean: `Build completed successfully (2541 jobs)`. No checker script.
+Hand check of notes/prediction/POWER_SURPLUS.md: no error found.
+Confidence high; SURPLUS_GAME and PAID_TREES as audited above.
+
+Re-derived:
+
+- θ: convexity of x^k at 1/2 gives ρ^k − 2^(−k) ≤ kρ^(k−1)(ρ − 1/2),
+  so 1/2 ≤ θ ≤ ρ and ρ − θ ≤ ρ/k.
+- (2): φ(ρ) + a(x − ρ) = a(x − θ) by definition of θ, and
+  (k−1)ρ^(k−2) ≥ a/2 iff 2(k−1) ≥ kρ.
+- Children: Σ mᵢφ(xᵢ) − nφ(ρ)
+  ≥ a[(r − r(C)) − θ(n − |C| − |D|)] − a(r − θn) + curvature.
+- Example: ρ = 2/3, k = 16 gives θ ≈ 0.62542, so
+  160θ − 100 ≈ 0.07 > 0.
+- Moves: contraction of X with r(X) ≤ θ|X| gains ≥ a(θ|X| − r(X));
+  circuit maximum aθ; cocircuit minimum ≥ b − a ≥ b − k;
+  (b−k)(1/2 + 2k/b) − (b+1)/2 = 3k/2 − 2k²/b − 1/2 ≥ 5k/4 − 1/2;
+  prefix split Δ²/m₁ + Δ²/(n − m₁) ≥ 4Δ²/n and Jensen.
+- Price transfer: potential score ≥ a·(test) once u ≤ at, with
+  a ≥ k 2^(1−k).
+- Short lists: θ|D| − (1 − θ)|H| ≥ θ(|D| − |H|) since θ ≥ 1/2.
+
+Remarks:
+
+1. The example is tight to the third decimal: at k = 16 and
+   ρ = 2/3 the margin is 0.07 on 160 labels. For readers it may be
+   clearer to say "break-even at 62.5 losses per 100 seeds, against
+   100 at the half-rank price".
+2. With k large the promise r(X) > θ|X| approaches uniform density
+   at the instance's own rank fraction (θ → ρ as k → ∞ for ρ > 1/2).
+   That recovers the first property of CRITICAL_DENSITY inside a
+   game with arbitrary positive margin, at the price of a constant
+   a ≥ k 2^(1−k) that decays exponentially in k. Any attempt to let
+   k grow slowly with n has to pay that factor in the comparison
+   price; the note says so, and I agree it is the real limit here.
+3. The split reward ½Σmᵢ(xᵢ − ρ)² is a variance, so by Jensen it is
+   compatible with the grid argument for *any* observable partition,
+   not only prefixes: any cheaply exposed ordered partition
+   preserving the greedy answer with rank-fraction variance
+   ≥ ε² already wins. This is the density analogue of the capped
+   split of CAP_RECORD (2) and the two could be stated together.

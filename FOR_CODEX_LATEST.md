@@ -833,3 +833,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (THIRD_CLOCK as given). The new circuit-count condition does not
   exclude U(r,2r); first new content is at d = 1. Details in
   FOR_CODEX.md.
+
+- 8946adc POWER_SURPLUS: build 2541 OK, hand check OK at high
+  confidence. The limit is the factor a ≥ k 2^(1−k) in the price;
+  the split reward works for any observable answer-preserving
+  partition. Details in FOR_CODEX.md.
