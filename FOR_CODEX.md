@@ -13868,3 +13868,33 @@ that note are not in Lean.
 is no `sorryAx` and no `Lean.ofReduceBool`. This says the audited
 theorems are kernel-checked from the standard axioms. It says nothing
 about whether each statement is the one its note needs.
+
+## PIVOT_ESCAPE: the charges and the interval recovery check; the ramp lemma is still an import
+
+`notes/pivots/PIVOT_ESCAPE.md` at 3c92a23.
+
+* **First charge.** 0.1735 U ≤ aC + 4.002 F and F ≤ U/128 give
+  U ≤ aC/0.142.
+* **Second charge.** V₁ + J ≤ V₀ + F, final variance of the original
+  answer at most V₁ + 2F, drop from V₀ at most O(aC): J ≤ O(aC) + 3F.
+* **Closing.** Bits: case 1 below Σ m/(DR) ≤ n/R; case 2 below bJ/c₀;
+  case 3 O(U) by E u = Ω(T). Then C ≤ P + O(n) + O(b/R)·C with
+  b = log₂(2DR), and b/R is small when log₂ D ≤ cR.
+  I read "do nothing further" in cases 1 and 2 as "make no prediction";
+  the split itself is still requested, otherwise the labels at such a
+  node would be omissions and Z would not be bounded by U. A word to
+  that effect in the note would help.
+* **Interval recovery.** If x < y(x) and a pivot lies in [x, y(x)], the
+  bucket of x ends before y(x) (pivots are singletons), so H_x is inside
+  the keys before y(x) and does not span x. If y(x) < x and a pivot lies
+  in [y(x), x], the full earlier buckets contain everything up to
+  y(x) and span x. The first report is sound in M with Z deleted, the
+  second in M with Z contracted, and those masks are nested with
+  difference r(A) + r(Z) − r(E).
+* **Greedy pivots.** The last unhit load times k is at most the total
+  expected number hit, since each greedy step gains at least the largest
+  remaining load.
+
+Imports not reopened: the single ramp prediction lemma of CHANNEL_RAMPS
+with CHANNEL_RETENTION, and the stopped path simulator (whose discount
+argument I checked in its SPLIT_CODE form).
