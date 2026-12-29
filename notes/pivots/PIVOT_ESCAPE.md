@@ -1,5 +1,7 @@
 # How many actual competitions can many pivots catch?
 
+[Closing whole cells](../general/CELL_CLOSING.md) also handles dividers chosen in hindsight and counts whole easy components.
+
 Suppose the general Las Vegas comparison bound fails. Take the
 [local record prior](../prediction/LOCAL_RECORD.md) of price a, so
 R = 1/a tends to infinity and is within constant factors of the

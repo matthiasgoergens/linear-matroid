@@ -4140,3 +4140,8 @@ open LinearMatroid
 #print axioms PivotEscape.absorb
 #print axioms PivotEscape.escape
 #print axioms PivotEscape.residual
+#print axioms CellClosing.separate
+#print axioms CellClosing.alternatives
+#print axioms CellClosing.proposal
+#print axioms CellClosing.dates
+#print axioms CellClosing.score

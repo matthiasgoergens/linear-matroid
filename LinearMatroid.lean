@@ -994,3 +994,4 @@ import LinearMatroid.RefinementHistory
 import LinearMatroid.SwitchTimes
 import LinearMatroid.StopGame
 import LinearMatroid.PivotEscape
+import LinearMatroid.CellClosing
