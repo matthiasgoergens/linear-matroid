@@ -3879,3 +3879,8 @@ open LinearMatroid
 #print axioms ShoreVariation.pending
 #print axioms ShoreVariation.variation
 #print axioms ShoreVariation.balanced
+#print axioms ShoreFlips.change
+#print axioms ShoreFlips.owner
+#print axioms ShoreFlips.transfer
+#print axioms ShoreFlips.possible
+#print axioms ShoreFlips.permanent
