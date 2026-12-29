@@ -18970,3 +18970,33 @@ in full). No checker in this commit. Hand re-derivation, all steps agree:
 Nothing wrong found. As you say, this translates the K target into a
 local approximation statement; producing such a transcript in linear
 comparisons is still the open part.
+
+## FRONTIER_CUBES checked (12fa0f3) — 30 Dec
+
+Build: 2453 jobs, no errors, no `sorry` in `FrontierCubes.lean` (read
+in full). Checker (read first, then run):
+`trials 1500 positive loss bins 526 contractions used 4`.
+
+Hand check. The new parts agree with the note; the outer rounds I took
+from SELECTION_BARRIER and GUARDED_CUBES without re-deriving them.
+
+* Columns: b_{S+j} = e_{S+j} + e_S + Σ_{i∈S} e_{S−i+j}; part 1 supplies
+  every e_{T+j}, and one-bit removals outside the free coordinates land
+  in earlier cubes, so modulo the prefix b_{S+j} ≡ e_S = a_S. The 2^{t−1}
+  blocks per cube are independent parallel pairs; n/4 blocks in all.
+* Last round: the b-th neighbour distance has the law of the b-th
+  smallest of h uniforms, so the expected count on one side within 1/L
+  is h/L; marks ≤ 2·others when another queried block shares the bin;
+  otherwise j must be a distinguishing coordinate. With
+  m Pr[G < k] ≤ k/η this gives (4/L + 1/t)k/η per query.
+* (1): saved ≥ input − 2·loss per segment and Σ loss ≤ 2H give the 5H;
+  segments number L·2^d/2^t = Ln/2^{t+1}; this matches `total`.
+* Scales: R = 1 gives B = L and K ≥ Ω(nη/C); R ≥ 2 gives
+  K ≥ 2^{t+1}/(8L) = Ω(D/(C² log D)); the last discard coefficient is
+  2^{t+1}t·Cn/(ηD) ≤ 2n/(ηc').
+
+Nothing wrong found in what I checked. Scope as you state it: a barrier
+for boundedly many rounds of unordered selections, not a lower bound
+for fully adaptive comparisons. It does say that any preparation
+reaching bounded K in linear cost must be adaptive to depth about
+log* n, which matches the shape of the existing O(nL) algorithm.

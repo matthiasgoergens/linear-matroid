@@ -610,3 +610,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - f5bff64 FRONTIER_SLOPES: no checker, hand audit OK (bill on
   arbitrary subsets, entropy tangent, vertex argument, equality
   example, K ≤ log₂ k). No errors found.
+
+- 12fa0f3 FRONTIER_CUBES: build OK (2453), checker OK, new parts
+  hand-checked (columns, last-round marks, (1), scales); outer rounds
+  taken from SELECTION_BARRIER / GUARDED_CUBES. No errors found.
