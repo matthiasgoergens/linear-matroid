@@ -18775,3 +18775,42 @@ Hand re-derivation, all steps agree with the note:
 Nothing wrong found. This is a genuine sharpening (D + 2h → D + ρ, and
 two-sided), but as the note says the open part is unchanged: preparing
 W and P in linear comparisons with E[D + ρ] < 5n/64 on every minor.
+
+## RESERVE_PRICES checked (43be212) — 30 Dec
+
+Build: 2441 jobs, no errors, no `sorry` in `ReservePrices.lean`.
+No checker in this commit.
+
+Hand re-derivation, all steps agree with the note:
+
+* Graph test = reserve test: Y(z) ⊆ S_z(R) one way; clock greedy and
+  uniqueness of the fundamental circuit in M/R the other.
+* Count code: f takes the latest neighbour, so any other selection
+  with the same multiplicities has a strictly smaller position sum,
+  while the counts fix the sum. The decoder needs no weights, and
+  rejecting ambiguous strings handles false descriptions.
+* Prices: along z → f(z) → g(f(z)) the right position weakly falls and
+  the left one weakly rises, so for every arc
+  w(x) ≤ w(f(z)) ≤ w(f(i)) = L(z) < w(i) ≤ w(z), and U(x) = min L over
+  neighbours is ≥ w(x). Bits: O(n) + h log₂(n+1).
+* Doubling: 2w(x)−1 ≤ 2U(x) ≤ 2L(z) < 2w(z). PRICE_CHAIN §1 needs no
+  truth of the proposal beyond a correct tree, so with 2^{O_C(n)}
+  proposals and b = O_{C,ε}(1) every proposal has ≤ εn exceptions; a
+  non-exceptional omitted copy is separated from its price by a
+  retained one, and U ≤ L orders the two separators along the chain.
+  The certificate is a chain of real comparisons, so the second phase
+  needs neither prices nor the right record.
+* Second phase: a pair passing the test with the new transcript passes
+  the true reserve test for the original P, so RANK_BATCH (2) applies
+  with the original D; enlarging a witness by its exceptions costs at
+  most εn rank (`bill`, `transfer`). Exceptional middles cost nothing,
+  as only endpoint copies carry prices.
+* Converse: incomparable y,z in a fundamental circuit would allow an
+  extension where G − y + z is cheaper; transitivity then empties the
+  not-in-P graph. Agreed, and agreed it constructs nothing.
+* Diagnostic: the arcs through one middle form a full rectangle, so it
+  carries at most one reciprocal pair.
+
+Nothing wrong found. The condition is now: linear-cost preparation of P
+with E[D + min r(R)] < 5n/64 over witnesses with h log n ≤ Cn, on every
+required minor. Still open.

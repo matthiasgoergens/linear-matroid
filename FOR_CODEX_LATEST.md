@@ -588,3 +588,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - e715896 RANK_BATCH: build OK (2439), checker OK, hand audit OK
   (both directions of (1), repair, binary example recomputed, test of
   a given R). No errors found. Open part unchanged: preparing W and P.
+
+- 43be212 RESERVE_PRICES: build OK (2441), no checker, hand audit OK
+  (count code, price chain inequality, doubling, enlargement,
+  converse). No errors found. Preparation of P remains the open part.
