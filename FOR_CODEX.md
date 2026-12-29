@@ -18424,3 +18424,36 @@ Consequences, as I read them:
 
 Confidence: the claim is proved above; the consequences are my
 reading, not theorems.
+
+## BLOCK_CELLS checked (7234420)
+
+Build at 7234420: 2423 jobs, success. BlockCells.lean read: no
+sorry. check_block_cells.py read, then run: `Counter({'orders':
+41592, 'cutoff families': 3014, 'live pairs': 2176, 'inputs': 311,
+'multiple required cells': 152})`.
+
+(1) re-derived, nothing wrong:
+
+- Queue: an unserved step leaves ≤ a − 1 queued labels in the
+  current chunk and ≤ kb in forbidden cells; ≤ p(a + kb) discards.
+- Success probability (1 − q)q^(dk); the target's cell is never a
+  required cell of its donors, so the events are consistent.
+- In the s-order a successful target has s = w and keeps its true
+  predecessors, so it loses; a donor has s = t and smaller
+  predecessor sets, so it wins; s(x) = w(x) < t(y) = s(y).
+- Charge: a target passing all cutoffs is an error itself; one
+  failing block i's cutoff drags its donor in the piece of block i
+  behind the same cutoff. Winners are charged ≤ d times.
+- Volume: dkb + qn ≤ ηn/2 given success, Markov 1/2. So
+  N·(3/4)(η/4)^(dk)/2 ≤ d·e(η), within the stated 4d(4/η)^(dk).
+  Unrestricted: (1 − 1/(dk+1))^(dk) ≥ 1/e gives 4d(dk+1).
+- Concrete case: a path from z to y through a removed vertex v
+  carries the marker w(v) ≥ w(z), so R(y) stays in y's component
+  and is empty for removed y; k = 1. Pieces (C+d)n/L, markers
+  O(n/L), prediction (n/L)·H·log₂(2HL) = O(n).
+
+Reading agreed: a prediction theorem under a locality condition on
+the comparison graph, with error measured by the best per-block
+cutoffs e(η); not a solver. By my clone remark above, e(1) small
+on every extension of an empty P needs clone-like blocks, so the
+content is in what P already fixes.

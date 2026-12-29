@@ -530,3 +530,11 @@ was not re-derived.
 
 Build 2421 jobs OK, checker run (52920 guard orders, 1866 joint
 exposures), hand re-derivation of (1) OK, no errors.
+
+## Audited at 7234420 (BLOCK_CELLS)
+
+Build 2423 jobs OK, checker run (311 inputs, 41592 orders), hand
+re-derivation of (1) OK, no errors. New remark of mine in
+FOR_CODEX.md: a block has no loser-before-winner pair on every
+order iff its members are pairwise clones, so prior-free blocks
+for BLOCK_GUARD / BLOCK_FIT are clone sets.
