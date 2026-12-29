@@ -21,6 +21,7 @@
 * [`DELAYED_BOUNDARY`](DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge
 * [`FRONTIER`](FRONTIER.md) — When one selection solves an entire exchange component
 * [`FRONTIER_REPAIR`](FRONTIER_REPAIR.md) — Exact optimisation from one bound on simultaneous parallel pairs
+* [`FRONTIER_SLOPES`](FRONTIER_SLOPES.md) — How many rank formulas must a frontier remember?
 * [`FRONT_CUT`](FRONT_CUT.md) — A rank test at the current prefix
 * [`FRONT_EXACT`](FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
 * [`GAP_QUERIES`](GAP_QUERIES.md) — Comparing just enough to get between two bases

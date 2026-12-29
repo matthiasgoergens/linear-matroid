@@ -4433,3 +4433,7 @@ open LinearMatroid
 #print axioms FrontierRepair.keys
 #print axioms PacketSwaps.split
 #print axioms PacketSwaps.bound
+#print axioms FrontierSlopes.charge
+#print axioms FrontierSlopes.coordinate
+#print axioms FrontierSlopes.aggregate
+#print axioms FrontierSlopes.bound

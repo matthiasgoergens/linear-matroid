@@ -1,5 +1,7 @@
 # Deterministic linear comparisons for a fixed number of rank functions
 
+[Frontier slopes](FRONTIER_SLOPES.md) give a randomised reduction with doubly logarithmic dependence on the number of supplied ranks.
+
 See [advancing packets](../packets/PACKET_SHIFT.md) for a bound using just one partition.
 
 **Theorem.** Suppose the rank of M is the pointwise minimum of k matroid

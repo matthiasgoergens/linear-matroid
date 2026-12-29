@@ -292,6 +292,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FRESH_TICKETS`](repair/FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`FRONTIER`](boundaries/FRONTIER.md) — When one selection solves an entire exchange component
 * [`FRONTIER_REPAIR`](boundaries/FRONTIER_REPAIR.md) — Exact optimisation from one bound on simultaneous parallel pairs
+* [`FRONTIER_SLOPES`](boundaries/FRONTIER_SLOPES.md) — How many rank formulas must a frontier remember?
 * [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix
 * [`FRONT_EXACT`](boundaries/FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
 * [`FULL_PAIRS`](rivals/FULL_PAIRS.md) — Pair both bases completely before seeing the weights
