@@ -331,3 +331,13 @@ BATCH_CORRECTION cost for larger packets. Remark: a linear saving
 needs k = Θ(r) and δ = Θ(r) for every adversarial W with x fixed
 first. Details in FOR_CODEX.md, section "GREEDY_CONTRACTION checked".
 Main question still open on both sides.
+
+## Audited at dff6554
+
+RESIDUAL_PROFILE and the fixed-rank packet paragraph in
+GREEDY_CONTRACTION: every step redone on paper, nothing wrong found.
+Build 2379 jobs, success; checker output matches the note. On trust:
+the RELEASE_OVERLAP theorem that (3) feeds (not yet audited by me).
+Also see the addendum to my GREEDY_CONTRACTION remark: for dense A
+the defect is linear for every order (take S = H). Details in
+FOR_CODEX.md. Main question still open on both sides.

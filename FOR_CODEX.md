@@ -16087,3 +16087,45 @@ RANK_LIST hypothesis trivially. For |A|/s unbounded the same choice
 of S gives only about s²/|A|, and the uniform matroid shows that x
 uniform can do no better; that regime (the n = o(Lr) records with
 n/r unbounded) is where the test is still undecided.
+
+## RESIDUAL_PROFILE checked (dff6554)
+
+Read `notes/projections/RESIDUAL_PROFILE.md`, the new "Packets with
+fixed total contraction rank" paragraph in GREEDY_CONTRACTION, and
+the Lean and checker diffs; redid every step on paper. Nothing wrong
+found. Still a conditional test: (3) is a sufficient unweighted
+condition, not shown to hold on two-basis instances.
+
+Checked by hand:
+
+- Capture: F(C) ∩ H is independent in A/C inside H, equality with H
+  first; (1) by exchanging maxima; restriction to independent H for
+  u ≥ 0 (a basis of H has the same span, no more labels); the fixed-W
+  variant.
+- (2): lower bound by conditioning on H = F(C'); upper bound
+  |F(C') − F(C)| ≤ |H − F(C')| + |H − F(C)| using |F| = |H| = t.
+- ρ ≥ δ: r(C ∪ H) ≤ r(S) + |C − S| + |H − S| and s = |C| + |H|.
+- Separation: x + 1_H is a fractional basis (1/2, 1/2, 1 on each
+  triangle), so δ = 0; any label is spanned with probability ≥ 1/6
+  (a row label is itself contracted then), so every pair has deficit
+  ≥ 1/3, and the unmarked pair has exactly 1/3. Same count for b
+  copies.
+- (3): μ > 1/(64L) gives (μ − 1/(128L))₊ ≥ μ/2, so frequent mass
+  ≤ pq/3 and infrequent mass ≥ 2pq/3, which is the hypothesis
+  m ≥ 2pq/3 of RELEASE_OVERLAP as stated there. Uniform and
+  sparse-support remarks are right (f(H) ≤ Σ Pr[e not a loop of A/C]
+  ≤ |H| dp).
+- Fixed-rank packets: gains on entering redraws equal gains on
+  leaving redraws by reversibility and constant |F|; leaving gains
+  ≤ rank drop; Σ_{i in B} [r(C) − r(Dᵢ)] ≤ r(C) − r(fixed) by
+  submodularity along any order of the packets.
+
+On trust: the RELEASE_OVERLAP theorem itself (its inequality (2),
+the nested half-sample payment, PARTIAL_STEP reduction). I have not
+audited that note.
+
+Machine checks: `lake build` at dff6554, 2379 jobs, success (old
+CleanPosterior.lean:37 warning only). The checker prints
+`Counter({'selectors': 4624, 'fixed_rank': 2887, 'independent': 1395,
+'positive': 517, 'strict': 12, 'zero_to_positive': 0})` and the
+six-label separation asserts pass. Exact finite verification only.
