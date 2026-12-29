@@ -14312,3 +14312,36 @@ This completes the note; sections 1 to 3 were checked earlier.
 
 Nothing wrong found. I still have not read the cited arXiv source, so
 the comparison with it is on trust.
+
+## CHANNEL_RAMPS sections 1 (2) to 4: internal steps check
+
+This is the ramp lemma PIVOT_ESCAPE imports. Checked, taking as given
+the interval from CHANNEL_TIME, the drift bound (1), the two
+derivative bounds of CHANNEL_BANDS and score windows:
+
+* (2). For s in [2^J, 2^{J+1}) the ramps below J are full and sum to
+  2^J, the ramp at J is s − 2^J, so they sum to s and r_{J−1} ≥ s/4.
+  Hence s²/16 ≤ Σ r_j² ≤ s², a nonzero ramp has 2^j ≤ s giving
+  Σ 4^j r_j² ≤ s⁴, and r_j ≤ 2^j ≤ s²/2^j gives the row-difference
+  bound.
+* Ratio. Minimality of z gives price above e_ij/(4·2^16), and
+  Σ 1/z = 2 gives the pigeonhole. Discarded price: a_j ≤ a_j²/A₀ and
+  a_j² ≤ 4^j e_ij/(16 z^16) on qualifying pairs, so the note's bound
+  holds with a factor four to spare. z⁷ ≤ O(m/(hW)) and
+  θ⁵z⁵ ≤ θ^{30/7} B^{5/7} = O(1).
+* Activation at the largest scale keeps at least 3/4 of a label's
+  qualifying price. Qualifying price is at most Σ e_ij ≤ tr C at
+  threshold one and 4 tr C at threshold 1/2.
+* Ball population: x·y ≥ ‖x‖²/2 and Σ_y (x·y)² ≤ 4^j ‖x‖² give at
+  most 4·4^j/a_j = 16 z^16 labels.
+* Third marking: Markov with (1) and v ≤ Δ gives
+  O(c₀W/(d₀² z²)) + 16 η θ⁵ z⁴ W/d₀², within εW/z.
+* Section 4. ‖U_i − U_l‖ ≤ 2μ a_j in both cases; in units √a_j the
+  later rows are within μ/z⁸ = c₂/z⁴ ≤ d/2; the unmarked margin d
+  makes l qualify at j, maximality activates it there, and padding
+  puts both in one block. μ√Δ/z = c₂√c₀ √(h/B), the gap to width
+  ratio is O(√(gB/T)), and E u ≥ Ω(W/(z A₀)) = Ω(hW z⁷) ≥ Ω(T/B).
+
+Nothing wrong found in these steps. Section 5 (the global transfer)
+I have not rechecked; its bound n log(2L) is in any case superseded
+by FUTURE_TREES.
