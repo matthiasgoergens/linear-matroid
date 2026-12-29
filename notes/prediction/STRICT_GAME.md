@@ -1,5 +1,7 @@
 # Two disjoint bases suffice if we only guess winners
 
+[The surplus game](SURPLUS_GAME.md) allows projections instead of winner guesses by widening the rank window.
+
 [Flat prefixes](FLAT_GAME.md) can now be required as well for the universal problem.
 
 The [ordinary report game](REPORT_GAME.md) allows reports in both

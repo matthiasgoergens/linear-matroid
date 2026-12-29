@@ -941,6 +941,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SUMMAND_DISTANCE`](ideals/SUMMAND_DISTANCE.md) — How many whole summands survive a rank approximation?
 * [`SUPPORT_ELIMINATION`](graphic/SUPPORT_ELIMINATION.md) — Eliminating a block of rows and passing its spare candidates on
 * [`SUPPORT_SWEEP`](exchanges/SUPPORT_SWEEP.md) — Sweeping supports through a tree
+* [`SURPLUS_GAME`](prediction/SURPLUS_GAME.md) — A single extra projected loser can pay for a comparison
 * [`SURPLUS_ORDER`](exchanges/SURPLUS_ORDER.md) — Reorder a surplus test using three exchange graphs
 * [`SURPLUS_TEST`](exchanges/SURPLUS_TEST.md) — Vary the candidates instead of contracting the prefix
 * [`SWAP_COMPONENTS`](exchanges/SWAP_COMPONENTS.md) — Which pairs can still change the optimum?

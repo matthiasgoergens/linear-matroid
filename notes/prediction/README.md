@@ -72,6 +72,7 @@
 * [`STABLE_PROBES`](STABLE_PROBES.md) — Half a sorted sample gives reliable unit comparisons
 * [`STOP_GAME`](STOP_GAME.md) — One linear feasibility test for both sides of the comparison question
 * [`STRICT_GAME`](STRICT_GAME.md) — Two disjoint bases suffice if we only guess winners
+* [`SURPLUS_GAME`](SURPLUS_GAME.md) — A single extra projected loser can pay for a comparison
 * [`SWITCH_COVER`](SWITCH_COVER.md) — One error budget across a whole tree of changing bases
 * [`TABLE_CUTOFF`](TABLE_CUTOFF.md) — When predicting a basis requires almost identifying the row
 * [`THRESHOLD_LIST`](THRESHOLD_LIST.md) — One sorted sample and adaptive outsider tests

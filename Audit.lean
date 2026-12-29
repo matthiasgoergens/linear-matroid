@@ -4660,3 +4660,9 @@ open LinearMatroid
 #print axioms FlatGame.strict
 #print axioms FlatGame.width
 #print axioms FlatGame.rearrange
+#print axioms SurplusGame.carry
+#print axioms SurplusGame.projected
+#print axioms SurplusGame.deletion
+#print axioms SurplusGame.telescope
+#print axioms SurplusGame.volume
+#print axioms SurplusGame.filter

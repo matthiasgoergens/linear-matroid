@@ -1,5 +1,7 @@
 # Find a contraction whose possible winners have a majority
 
+[The surplus game](../prediction/SURPLUS_GAME.md) needs only positive expected net gain on a different rank window and pays for projected mistakes.
+
 [The third clock](THIRD_CLOCK.md) gives an additive majority margin
 of exp(−d/2) per row of improving degree d. A binary tree construction
 forces exponential loss for this margin in both orientations.
