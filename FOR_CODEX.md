@@ -18272,3 +18272,40 @@ nothing wrong.
 
 Not re-derived: inequality (4), which I read as the LOCAL_RECORD
 compression step with the entropy term added.
+
+## BLOCK_FIT checked (4ad4ad5)
+
+Build at 4ad4ad5: 2417 jobs, success. BlockFit.lean read: no
+sorry; `decoder`, `round`, `colour`, `push` match the note.
+check_block_fit.py read, then run:
+`((0, 1), (2, 3), (0, 2), (1, 3)) 20224` and
+`((0, 1, 2), (1, 2, 3), (0, 3)) 17856`. Its scaling is right:
+D there is twice the true D and Z is m times the true Z.
+
+Re-derived by hand, nothing wrong:
+
+- (2): on U(a,c) we have C ⊆ A, so the count difference is |A − C|.
+- Regions: with two strict priority orders of the 2g copies and
+  equal owner counts, the position sum under the first order is
+  equal while each position can only rise; so the owners agree.
+  Compositions of n into 2g parts give the binomial bound.
+- Fit: best classifier scores ≤ D + e; (2) on two regions gives
+  4(D + e), plus e.
+- Sampling: the comparison in (3) is between the fitted table and
+  the unrounded best one; fitted full discrepancy ≤ D + e + 2Z,
+  best full discrepancy ≤ D + e, so 4D + 4e + 4Z, plus e. Z is
+  uniform over all (b+1)^g masks, which covers the fitted table.
+  Hoeffding parameter λ²n²/(8m); cost d·m·log₂ b plus dn.
+- E D: Donsker–Varadhan with the product moment bound and
+  optimisation in λ.
+- (4): ln|F| = O_d((n/b) log 2b) makes both the D and Z terms
+  O(n log(2b)/√b) up to √(nΔ).
+- (6): Q(V) ≤ 1 − 2^(−K) ≤ K ln 2; the push map is at most k to
+  one and loses a factor (1−p)/p ≤ 1/δ; Pinsker; congestion k.
+- Parameters: P³·n/P⁴ = n/P, P³·n/P⁷ = n/P⁴, P²²·n/P²³ = n/P.
+
+Reading agreed: a prior-dependent predictor (and average-case
+exact algorithm under that prior) when losers are explained by
+intervals in d layouts and Δ ≤ n/P²³. As the note says, finding
+such blocks for arbitrary matroids, and dependent priors, stay
+open; no worst-case solver.

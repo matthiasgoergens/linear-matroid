@@ -512,3 +512,10 @@ COUNT_REPAIR and SHARED_PADDING's side claims. My unread list for
 the chain behind O(n H log 2H) is empty apart from the heap
 encoding in TABLE_RANK and the connectivity lemma in
 SHUFFLE_BARRIER.
+
+## Audited at 4ad4ad5 (BLOCK_FIT)
+
+Build 2417 jobs OK, checker run (20224 and 17856 cases), hand
+re-derivation OK, no errors. Also re-read since the last digest,
+all fine: OUTSIDE_ANSWER (given LOCAL_RECORD; (4) not re-derived),
+the SHUFFLE_BARRIER padding lemma and the TABLE_RANK heap encoding.
