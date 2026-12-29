@@ -1,5 +1,7 @@
 # Charge only the demand trapped inside a resource set
 
+[When scaling leaves ranks unchanged](PILOT_RIGIDITY.md), every majority test with q ≥ 3 rejects every label. Some binary matroids force this for all exact block presentations even with linear-size blocks, in both orientations.
+
 Suppose m cheap labels and m dear ones all qualify for the same
 m unit seats. Fixing one seat per winner and then giving q requests
 to each sampled winner costs Θ(m) expected absolute seat imbalance

@@ -1,5 +1,7 @@
 # Exact hidden prices can cost linear mass even when selection is enough
 
+[When scaling leaves ranks unchanged](PILOT_RIGIDITY.md), every majority test with q ≥ 3 rejects every label. Some binary matroids force this for all exact block presentations even with linear-size blocks, in both orientations.
+
 [Disjoint windows](ATOM_WINDOWS.md) extend the obstruction to
 approximate representations when preparation has bounded rounds.
 

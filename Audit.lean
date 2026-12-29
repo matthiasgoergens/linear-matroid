@@ -4336,3 +4336,6 @@ open LinearMatroid
 #print axioms ForcedDemand.signed
 #print axioms ForcedDemand.largest
 #print axioms ForcedDemand.bias
+#print axioms PilotRigidity.singleton
+#print axioms PilotRigidity.collect
+#print axioms PilotRigidity.rigid

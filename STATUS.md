@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[When scaling leaves ranks unchanged](notes/adaptive-tests/PILOT_RIGIDITY.md), every majority test with q ≥ 3 rejects every label. Some binary matroids force this for all exact block presentations even with linear-size blocks, in both orientations.
+
 [Forced demand](notes/adaptive-tests/FORCED_DEMAND.md) bounds sample error using only the demand trapped in each resource set. A block contributes in expectation only when its own sampling coin changes its demand at the maximiser.
 
 [Redistributing sampled demand](notes/adaptive-tests/FACE_REPAIR.md) extends the capacity bound to bounded private blocks. For example, the repeated union can include a private matroid on every block.
