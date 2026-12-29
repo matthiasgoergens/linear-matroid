@@ -222,3 +222,62 @@ remains open.
 insertion, guesses and restoration for rank-two binary instances
 with two outsiders, and the two-pass seed argument for suffix
 vectors through five stages. They do not test the mixture weights.
+
+## Two passes for one outsider win per component
+
+The suffix example has a general explanation. Work in the projection
+on T and the outsiders. Write P(y) for the rows cheaper than y.
+Suppose one label b suffices to span every outsider y together with
+P(y). In particular this holds if just one outsider wins, by greedy.
+Use **any** scan order and take its genuine path.
+
+If H is empty we are done. Otherwise let h be the cheapest charge
+in H, regardless of its position in the scan. Then
+
+    y ∈ cl({h} ∪ P(y))    for every outsider y.
+
+Indeed H is independent over P(h). Every charge escaped all earlier
+charges in scan order together with at least this row prefix. As h
+escaped P(h) and lies in cl({b} ∪ P(h)), exchange puts b in
+cl({h} ∪ P(h)). This proves the claim for y dearer than h.
+
+For cheaper y, put Q = {h} ∪ P(y) and P = {h} ∪ P(h). We know y
+lies in cl(P) by the same exchange. The first pass gives y in
+cl(Q ∪ (H−h)). Strip the extra charges one at a time. If removing
+one destroyed this last containment, exchange would span the
+removed charge by y, Q and the rest. Since Q ⊆ P and y lies in
+cl(P), this contradicts independence of H−h over P. Thus y lies
+in cl(Q) as required.
+
+Take direct sums. Retain one such h in each component with charges.
+The second genuine pass adds nothing. The learner does not have to
+know the components or compare their charges to identify h. It
+tries every subset and the good path is present. Hence (1) holds
+with the arrival condition replaced by **at most Cn/ℓ outsider wins
+in the release on X, at most one per direct summand**. Indeed after
+further contraction of X−T the same spanning statements hold, with
+the same paying outsiders. Summands with zero outsider wins incur
+no charge. The sampled release can thus use the inherited decomposition.
+
+[Lean](../../LinearMatroid/OrderedRelease.lean) proves the stripping
+lemma and the pointwise oneSeed implication from these closure and
+independence hypotheses. The application to direct sums and the
+comparison analysis are written proofs.
+
+### Two wins can hide a direction
+
+For k ≥ 3 use binary unit vectors e₁,…,eₖ. The rows are
+rᵢ = eᵢ + eᵢ₊₁ for i < k and rₖ = eₖ. The outsiders are
+z = Σ eᵢ and hᵢ = eᵢ. Price order from cheap to dear is
+
+    z, h₁, r₁, h₂, r₂, …, hₖ, rₖ.
+
+Only z and h₁ win among outsiders, since each later hᵢ is spanned
+by h₁ and earlier rows. Scan hₖ down to h₁ and then z. All hᵢ
+are charged. The parity of the first i coordinates vanishes on
+the earlier rows and already charged units but equals one on hᵢ.
+Then z is covered. **No proper subset of H covers z** at its price.
+So the second pass may need new charges even for two wins. Keeping
+h₁ suffices to charge only z on that pass. This example rules out
+extending the zero-new-charge lemma, leaving the small-score-loss
+question open.

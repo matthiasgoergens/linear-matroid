@@ -1,4 +1,5 @@
 import LinearMatroid.ReleaseScreen
+import LinearMatroid.PathFilter
 
 /-! One ordered pass over competitors. Keep both answers when a
 threshold is skipped. Prefixes of the pass need not be price prefixes. -/
@@ -70,5 +71,54 @@ theorem skipped (b unknown yes logCap logList : Nat)
     b*unknown ≤ logCap + logList + yes := by
   rw [← Nat.pow_add, ← Nat.pow_add] at mass
   exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp mass
+
+/-- Charges listed in reverse scan order, over a fixed floor. -/
+inductive Fresh (M : Rank α) (P : Mask α) : List α → Prop
+  | nil : Fresh M P []
+  | cons {x t} : Fresh M P t → ¬ spans M (fun z => P z ∨ z ∈ t) x →
+      Fresh M P (x :: t)
+
+/-- Drop extraneous charges even at an earlier price cut. -/
+theorem strip (xs : List α) (full : ∀ x, x ∈ xs) {M : Rank α}
+    {P Q : Mask α} {y : α} {t : List α} (fresh : Fresh M P t)
+    (sub : Sub Q P) (big : spans M P y)
+    (small : spans M (fun z => Q z ∨ z ∈ t) y) : spans M Q y := by
+  induction fresh with
+  | nil => simpa using small
+  | @cons x t _ gain ih =>
+    apply ih
+    apply Classical.byContradiction
+    intro bad
+    have aux : spans M (add x (fun z => Q z ∨ z ∈ t)) y := by
+      intro g
+      apply small
+      apply Rank.smaller _ g
+      simp only [Sub, add, List.mem_cons]
+      grind
+    apply gain
+    apply through xs full (PathFilter.exchange bad aux)
+    rintro z (rfl|e)
+    · exact fun g => big (Rank.smaller (fun _ h => Or.inl h) g)
+    exact TreeSpans.flat xs full (fun _ h => h) (e.imp_left (sub z)) rfl
+
+/-- h is the cheapest charge, b the unique paying outsider.
+P and Q are row prefixes at h and y. The other charges are t. -/
+theorem oneSeed (xs : List α) (full : ∀ x, x ∈ xs) {M : Rank α}
+    {P Q : Mask α} {b h y : α} {t : List α}
+    (chain : Sub P Q ∨ Sub Q P)
+    (hit : ¬ spans M P h) (paid : spans M (add b P) h)
+    (cover : spans M (add b Q) y)
+    (fresh : Fresh M (add h P) t)
+    (scan : spans M (fun z => add h Q z ∨ z ∈ t) y) :
+    spans M (add h Q) y := by
+  have aux : ∀ R, Sub P R → Sub Q R → spans M (add h R) y := by
+    intro R i j
+    apply through xs full cover
+    rintro z (rfl|e)
+    · exact fun g => PathFilter.exchange hit paid (Rank.smaller (fun z a => a.imp_right (i z)) g)
+    exact TreeSpans.flat xs full (fun _ a => a) (.inr (j z e)) rfl
+  rcases chain with i|i
+  · exact aux Q i (fun _ a => a)
+  exact strip xs full fresh (fun z a => a.imp_right (i z)) (aux P (fun _ a => a) i) scan
 
 end LinearMatroid.OrderedRelease
