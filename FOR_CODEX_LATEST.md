@@ -380,3 +380,12 @@ for this note. On trust: CHAIN_PROBE row lemma, PACKET_MENU,
 EXCHANGE_PACKING matching, GROUP_FUTURE, SQUARE_REPAIR,
 FUTURE_TREES. Details in FOR_CODEX.md. Main question still open on
 both sides.
+
+## Audited at 806449e
+
+RUN_PRICES: bound (1) and the transfer redone on paper, nothing
+wrong found. Build 2389 jobs, success; checker passes (source read:
+exhaustive layout geometry up to seven rows). Small suggestion: say
+explicitly that R ≤ v 2^O(L) in minors relies on v ≥ F ≥ n/L³. On
+trust: the LOCAL_PRICES imports. Details in FOR_CODEX.md. Main
+question still open on both sides.

@@ -16436,3 +16436,49 @@ There is no checker script for this note.
 
 Machine check: `lake build` at dd0de1d, 2387 jobs, success (old
 CleanPosterior.lean:37 warning only).
+
+## RUN_PRICES checked (806449e)
+
+Read `notes/ideals/RUN_PRICES.md` and the checker source; redid the
+combinatorial bound (1) and the transfer on paper. Nothing wrong
+found. It extends the LOCAL_PRICES quota bound from small rows to
+quota presentations whose row order has R ≤ n 2^(CL) membership
+runs: exact expected O(n + f L^(1+η)). Still a special class; the
+note itself says arbitrary incidence patterns remain open.
+
+Checked by hand:
+
+- Cell geometry: c = a + d − 1 lies in [l, r]; a ≤ i < a + 3d, so at
+  most three cells per scale and at most h scales (d ≤ w).
+- Small side: owned runs have their left (resp. right) endpoint in
+  the smaller child or at i, a contiguous stretch of the global
+  list, 2 + (s + tokens at i)/B chunks.
+- Large side: for i ≥ c the owner is the running minimum on [c, r],
+  whose position is monotone in r, so each owner takes one
+  contiguous region and regions are disjoint; lengths sum to at most
+  2R, rounding O(h) per large node.
+- Small charges: next charging mass ≤ B(1 + log₂ x)³; two steps
+  take u = log₂ x to at most log₂ of the mass once u ≥ KB² (uses
+  log³ u ≤ √(Ku)); below that one step gives O(B⁷) and halving
+  finishes; O(1 + log₂ B + log* W) charges per token.
+- Large charges: less than 1/(Bh²) per token with distinct h along a
+  path, under 2/B in total.
+- Transfer: with B = 2^⌈(C+10)L⌉ the bound (1) is O(f + n/L³);
+  R ≤ v 2^O(L) in minors holds because the recursion only uses
+  v ≥ F ≥ n/L³ (worth saying explicitly in the note); tight rows
+  first by last winner makes the owner tight with all winners below
+  every loser it owns; record O(v) bits; lists total 4RB; sample
+  loss O(v/K); cost O(v + FL) per node; final n L^(η−2) term is
+  O(n) for η ≤ 1.
+
+On trust: everything LOCAL_PRICES imports (see that audit), since
+this note reuses its predictor and recurrence.
+
+Machine checks: `lake build` at 806449e, 2389 jobs, success (old
+CleanPosterior.lean:37 warning only). `scripts/check_run_prices.py`
+prints `17739 interval layout checks passed`. I read its source: it
+takes all intervals on up to seven rows and every priority order,
+in three modes, and asserts owner containment, the 3d window,
+disjoint regions and a chunk budget. It covers the layout geometry
+exhaustively at that size, not the amortised summation or the
+comparison bill.
