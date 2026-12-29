@@ -1,5 +1,7 @@
 # Research log
 
+[The winner-only test](prediction/STRICT_GAME.md) reduces the report game to strictly balanced minors without preparatory comparisons.
+
 [Edge sampling](certificates/EDGE_SAMPLE.md) finds a sparse remainder with a vanishing deletion budget and removes partition advice under a fragmentation hypothesis.
 
 [Fresh training](layouts/FRESH_BLOCKS.md) proves a linear bound under the release range hypothesis, including the dyadic layout test without a representation.

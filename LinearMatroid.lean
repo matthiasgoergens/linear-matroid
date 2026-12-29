@@ -1098,3 +1098,4 @@ import LinearMatroid.FlagPaths
 import LinearMatroid.BlockTrails
 import LinearMatroid.FreshBlocks
 import LinearMatroid.EdgeSample
+import LinearMatroid.StrictGame

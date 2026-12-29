@@ -1,5 +1,7 @@
 # A two-way test for the general linear-comparison question
 
+[The winner-only test](STRICT_GAME.md) reduces the required family to strictly balanced instances by taking a smallest obstruction.
+
 Use strict orders, free unweighted computation and worst-input
 expected comparisons. Let A(N) be the best universal exact Las Vegas
 rate per label through size N, maximised over matroids. Take N ≥ 2.

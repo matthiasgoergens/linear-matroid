@@ -1,5 +1,7 @@
 # Four public bases suffice for the partial prediction test
 
+[Two disjoint bases](STRICT_GAME.md) now suffice for winner-only reports without the prefix promise.
+
 [Charging for splits](CAP_RECORD.md) adds a connectivity profile at every scale, including within minor-closed classes.
 
 Write A(N) for the worst optimal expected comparisons per label through

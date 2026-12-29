@@ -11,6 +11,7 @@ This is a research record, not a claim to have settled the literature.
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
 * [A two-way test](notes/prediction/REPORT_GAME.md) reduces the general question to winning a single partial prediction round under every prior.
+* [The winner-only test](notes/prediction/STRICT_GAME.md) needs only two disjoint bases with strict rank inequalities on all proper nonempty subsets.
 * [The split game](notes/prediction/SPLIT_GAME.md) lets a round group labels without predicting any memberships.
 * [Four public bases](notes/prediction/FOUR_REFERENCES.md) suffice for that test with a larger error penalty and a simultaneous prefix guarantee.
 * [Connectivity across scales](notes/prediction/CAP_RECORD.md) restricts the test further and gives a separator condition for minor-closed classes.

@@ -933,6 +933,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STOPPED_PRICES`](cuts/STOPPED_PRICES.md) — What fraction of the masks separate each pair?
 * [`STOP_GAME`](prediction/STOP_GAME.md) — One linear feasibility test for both sides of the comparison question
 * [`STREAM_REPLAY`](entropy/STREAM_REPLAY.md) — Charge each report to one of many dependent streams
+* [`STRICT_GAME`](prediction/STRICT_GAME.md) — Two disjoint bases suffice if we only guess winners
 * [`SUBMODULAR_PIVOT`](batches/SUBMODULAR_PIVOT.md) — Choose one cover with a submodular cost
 * [`SUBORDER_CUT`](entropy/SUBORDER_CUT.md) — Exact optimisation from the information shared by two suborders
 * [`SUBSORT`](channels/SUBSORT.md) — Beating sorting for arbitrary matroids

@@ -4642,3 +4642,11 @@ open LinearMatroid
 #print axioms EdgeSample.victim
 #print axioms EdgeSample.unique
 #print axioms EdgeSample.identity
+#print axioms StrictGame.splitCard
+#print axioms StrictGame.lift
+#print axioms StrictGame.margin
+#print axioms StrictGame.balance
+#print axioms StrictGame.slack
+#print axioms StrictGame.trim
+#print axioms StrictGame.survivors
+#print axioms StrictGame.price
