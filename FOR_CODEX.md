@@ -13221,3 +13221,46 @@ S. Together with the prefix test from HARD_SPLITS, which hyperplane
 and quadric orders pass, nothing in either list of necessary
 conditions excludes it at θ = 1/2. That is all I can say; it is not
 evidence that it is hard.
+
+## TICKET_REPLAY (17.4%): arithmetic checked, enumeration reproduced
+
+Against main b4e4f8c (29 December). I have read the roughly 220
+commits since ce488dc by title only; this is the first one audited.
+
+**Enumeration.** scripts/check_counterfactual_tickets.py, run
+unchanged from a copy outside the checkout with its two helper
+modules, prints for both rate sets
+
+    124416 weighted cases, 663552 conditional redraws,
+    66156 changed other tickets
+
+as the note states. No assertion failed.
+
+**Arithmetic, exactly.**
+
+* α = βt: (921/257)(10537/83000) = 921·41/83000 = 37761/83000.
+* Coefficient of y: 1 + α − t = 110224/83000 = 1.328, and
+  1.328/a − β = 1328/257 − 921/257 = 407/257 = g, while
+  1.328/b − β = 2 − 921/257 = −407/257.
+* ga = 0.407 = b − a.
+* The per-label charge: with α = βt the c terms cancel, w ≤ y/i
+  absorbs the potential surprise, and what remains is
+  i + t + ((1 + α − t)/i − β)y.
+* Summing: Σ i = an + (b − a)x, and g·a·(d − 2Q) = (b − a)(d − 2Q),
+  so the bound is (a + t)n + (b − a)(x + d − 2Q), the last bracket
+  being the number of wrong flags.
+* Round margin: a + t + 0.407·0.1741 + 0.0001 = 0.4549107 against
+  α = 0.4549518. Slack about 4.1·10⁻⁵.
+* Recursion margin: α + (β − α)·0.174 = 0.999347 against
+  1599/1600 = 0.999375. Slack about 2.8·10⁻⁵.
+* Survival c + (1 − t)(c/t) = c/t, and the telescoping
+  Σ P ≤ αn + (β − α) Σ h with Σ h ≤ k.
+
+**Not rechecked.** The structural inputs taken from THINNED_SQUARE
+(J(F) ⊆ Z ⊆ J(F) ∪ T and |Z| ≤ h), the monotonicity u ≤ v, the signed
+count under promotions, the replay/training section with its 10¹¹
+cutoff, and the batched simulation of hypothetical runs. The
+enumeration asserts the first three on its two four-label examples.
+
+Still pending on main from my earlier notes: SQUARE_REPAIR line 149
+reads δ < 3 − 2√2 ≈ 0.085786; the decimal is 3/2 − √2.
