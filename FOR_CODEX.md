@@ -16261,3 +16261,28 @@ from ranks" were not rechecked; SAMPLE_SCORE does not use them.
   votes minus twice errors is at least s.
 
 With this, SAMPLE_SCORE rests on one unaudited import, SHARED_PADDING.
+
+## SHARED_PADDING, the part SAMPLE_SCORE uses, checked
+
+Redid on paper the parts of `notes/structure/SHARED_PADDING.md` that
+the full-prediction transfer needs. Nothing wrong found.
+
+- Size N = 8n + 2tn = 2(t+4)n; total rank k + tn = N/2.
+- With earlier factors full, a = b, so adjoining Y in the current
+  factor gives b + s(Y): every greedy decision is the factor's own,
+  and M* in reversed order returns the complement of the answer.
+- Two bases: the even split has u_j + n = 3n + jn ≤ 4n + jn, the
+  nullity of any subset of a packet is at most n, so each update
+  takes the first term; the last factor fits because size equals
+  rank.
+- Projection: a uniform one of the 2t middle copies has expected
+  error at most δN/(2t) = δ(1 + 4/t)n; each padded comparison costs
+  at most one original comparison.
+
+Not rechecked (not used by SAMPLE_SCORE): the connectivity bullet,
+the random-half tail bound, the partial-score version, and that the
+free product is a matroid (standard; the note's sketch read only).
+
+So SAMPLE_SCORE's reduction is now checked end to end on paper,
+given TICKET_REPLAY's own remaining imports listed in my earlier
+audit of it. Its hypothesis is the open part.
