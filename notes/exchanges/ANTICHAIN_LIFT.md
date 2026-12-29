@@ -1,5 +1,7 @@
 # Local optima on overlapping connected antichains determine the answer
 
+[Distance under overlapping splits](OVERLAP_DISTANCE.md) charges each changed global winner to a distinct local change for interval orders.
+
 Fix a known matroid M and a partial order P of strict comparisons.
 Use the [maximal connected antichains](CONNECTED_ANTICHAIN.md) of P.
 For each such A choose any ideal I making all its members available.

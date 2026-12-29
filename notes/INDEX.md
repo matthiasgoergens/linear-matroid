@@ -479,6 +479,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ORDER_REPAIR`](repair/ORDER_REPAIR.md) — Using a solver with an unreliable order promise
 * [`OUTSIDER_SPAN`](projections/OUTSIDER_SPAN.md) — Contract an outsider or keep it in the smaller problem?
 * [`OUTSIDE_ANSWER`](prediction/OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?
+* [`OVERLAP_DISTANCE`](exchanges/OVERLAP_DISTANCE.md) — Charging global changes to distinct local changes
 * [`OVERLAP_SCOPES`](general/OVERLAP_SCOPES.md) — Overlapping groups and much wider hidden rectangles
 * [`PACKED_FUTURE`](general/PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition
 * [`PACKET_ANCHORS`](packets/PACKET_ANCHORS.md) — Predicting packet counts with a single sample

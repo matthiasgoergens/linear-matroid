@@ -4089,3 +4089,7 @@ open LinearMatroid
 #print axioms ConnectedAntichain.monochrome
 #print axioms AntichainLift.attach
 #print axioms AntichainLift.expand
+#print axioms OverlapDistance.charge
+#print axioms OverlapDistance.minorWin
+#print axioms OverlapDistance.validViews
+#print axioms OverlapDistance.separatedCuts

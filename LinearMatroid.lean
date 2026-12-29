@@ -986,3 +986,4 @@ import LinearMatroid.AssignmentRegions
 import LinearMatroid.StarGaps
 import LinearMatroid.ConnectedAntichain
 import LinearMatroid.AntichainLift
+import LinearMatroid.OverlapDistance
