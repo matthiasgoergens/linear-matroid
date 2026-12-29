@@ -1,5 +1,7 @@
 # Split changes can cancel in both bills
 
+[Packet thresholds](PACKET_ENERGY.md) show the signed budget can grow as n log log n even with almost no odd labels and fair, informative comparisons at every step.
+
 The [balanced split criterion](SPLIT_CREDIT.md) charged every change
 of a membership bit at every split. Here is a different sufficient
 condition for expected linear comparisons. It permits superlinear

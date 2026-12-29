@@ -4555,3 +4555,6 @@ open LinearMatroid
 #print axioms SignedSplits.stop
 #print axioms SignedSplits.budget
 #print axioms SignedSplits.tree
+#print axioms PacketEnergy.independent
+#print axioms PacketEnergy.walk
+#print axioms PacketEnergy.profitable
