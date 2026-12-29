@@ -943,3 +943,4 @@ import LinearMatroid.IdealDrops
 import LinearMatroid.FreeChain
 import LinearMatroid.FreeShore
 import LinearMatroid.ProjectedShore
+import LinearMatroid.ShoreLayers

@@ -3858,3 +3858,7 @@ open LinearMatroid
 #print axioms ProjectedShore.omitted
 #print axioms ProjectedShore.live
 #print axioms ProjectedShore.belongs
+#print axioms ShoreLayers.before
+#print axioms ShoreLayers.legal
+#print axioms ShoreLayers.preserved
+#print axioms ShoreLayers.lift
