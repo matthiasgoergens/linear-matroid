@@ -938,3 +938,4 @@ import LinearMatroid.PromotionPaths
 import LinearMatroid.RectanglePairs
 import LinearMatroid.CrossingPairs
 import LinearMatroid.ChainBars
+import LinearMatroid.TentRepair

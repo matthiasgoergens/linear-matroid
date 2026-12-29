@@ -3833,3 +3833,10 @@ open LinearMatroid
 #print axioms ChainBars.pierced
 #print axioms ChainBars.across
 #print axioms ChainBars.loss
+#print axioms TentRepair.descent
+#print axioms TentRepair.plateau
+#print axioms TentRepair.finish
+#print axioms TentRepair.copies
+#print axioms TentRepair.absorbs
+#print axioms TentRepair.step
+#print axioms TentRepair.volume
