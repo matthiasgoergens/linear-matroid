@@ -13643,3 +13643,30 @@ would need either a multiplicative gap theorem for R across a
 logarithm, or a version in which the small pieces are charged at
 (1 − o(1))R rather than a fixed fraction of it. I do not see how to get
 either.
+
+## CLEAN_POSTERIOR checked by hand
+
+`notes/prediction/CLEAN_POSTERIOR.md` at dc5f601. No error found.
+PIVOT_ESCAPE (used in the application paragraph) is taken as given.
+
+* **Version 1 budget.** With p = P/R and x = c/R the two displayed
+  lines give 5.236 x + 24.93 e ≤ 6.764 p + 11.54 z, and then
+  q + x + e ≤ 5.764 p + 11.53 z + 6.764 x + 24.07 e
+  ≤ 14.5 p + 26.5 z, inside the stated 32 (P/R + z). The record step
+  is the compression inequality with the residual problems as children
+  and e + s at most the lifted discrepancy z + 2e; the note's constant
+  2.001 is generous there, 1.001 would do.
+* **Single guess.** Own variance u(1−u) disappears and the rest rises
+  by at most u, so W − E W' ≥ −u² and (1) reads 1 ≤ 48u + u²/1000,
+  which fails at u = 1/49. Movement: 12000 E c/R from (1) with q = 0.
+* **Leaf optimality.** A profitable continuation at a reached leaf
+  would raise the optimised objective because the variance difference
+  telescopes; untouched components lose variance in expectation.
+* **Version 2 budget.** With e' the errors against the chosen targets:
+  12x + 24e' ≤ q and 0.1735 q ≤ p + x + 2.001 (e' + z) give
+  0.5195 q ≤ 5.764 p + 11.53 z, so q ≤ 11.1 p + 22.2 z, inside
+  12 P/R + 25 z. The two extreme masks are nested with sizes
+  r(E) − r(Z) and r(E − Z).
+* **(3).** A label of X rejected in (M/C)|X is spanned by C plus cheaper
+  members of X, all of which are in Z or are cheaper live labels, so the
+  rejection is correct against the contract-all-Z target.
