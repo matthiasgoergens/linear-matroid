@@ -20346,3 +20346,42 @@ Remarks:
    a tower-sized b. Uniform matroids and projective geometries have
    that, and both are easy for other reasons, so expansion alone is
    not a hardness certificate.
+
+## Audit of 1a6ef49 (SPLIT_GAME), 30 Dec
+
+Hand check of notes/prediction/SPLIT_GAME.md and SplitGame.lean: no
+error found. Confidence high; only the fresh-prediction section of
+SQUARE_REPAIR is used as given.
+
+Re-derived:
+
+- Binary split: the new greedy answer is opt(M|X) ∪ opt(M/X), which
+  differs from G by r(X) − |G ∩ X| on each side.
+- Solver → split: a loser's fundamental circuit consists of cheaper
+  winners, each in a weakly earlier block and before it inside a
+  shared block, so every loser stays spanned and e = 0. k ≥ 2 and
+  n < (k+1)b give b(k−1) ≥ n/3, so T ≥ 1/(3(1 + A(N))).
+- Retry: abstention has k = 1, e = 0, so the unconditional gain is
+  the gain on success times p; Wald gives cost E c / p; dividing by
+  p keeps the strict inequality.
+- Potential: Σ Φ(mᵢ) = n − kb when every mᵢ ≥ b, so the drop is
+  exactly b(k−1); 16 E wrong + t E c ≤ Φ(n) ≤ n by induction with
+  worst-order child guarantees; leaves are disjoint so cost
+  ≤ n A(2b).
+- Repair: child ≤ n/2 + 6n/16 = 7n/8; all calls are minors of size
+  ≤ N in the class; total O(n(1 + A(2b) + 1/t)).
+- Vacuous case: if the class has no member of size in (2b, N] then
+  T = ∞ and A(N) = A(2b), consistent with (2).
+
+Remark. Together with CAP_RECORD this gives a clean two-level
+picture: the hard priors must defeat every cheap ordered split at
+scale b (price ~1/A(N)) while each block of size ≤ 2b is already
+cheap (A(2b) = o(A(N))). So any lower-bound construction has to be
+genuinely multi-scale: hardness cannot live in gadgets of size below
+b joined by a publicly known direct sum or publicly ordered series
+of contractions, since grouping whole gadgets into blocks has e = 0
+at zero cost. A hidden arrangement of gadgets is not excluded by
+this argument.
+
+Lean at 1a6ef49: `Build completed successfully (2523 jobs)`, no
+checker script in this commit.

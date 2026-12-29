@@ -788,3 +788,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   confidence. The direct-sum exterior is handled correctly as two
   children. Corollary worth stating: bounded branch-width
   minor-closed classes are linear. Details in FOR_CODEX.md.
+
+- 1a6ef49 SPLIT_GAME: build 2523 OK, hand check OK at high
+  confidence. With CAP_RECORD: hardness must be multi-scale, not in
+  publicly arranged gadgets below size b. Details in FOR_CODEX.md.
