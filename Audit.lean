@@ -4475,3 +4475,9 @@ open LinearMatroid
 #print axioms SignedMedian.cap
 #print axioms SignedMedian.fair
 #print axioms SignedMedian.worstPlan
+#print axioms PromotionDates.distortion
+#print axioms PromotionDates.date
+#print axioms PromotionDates.read
+#print axioms PromotionDates.decode
+#print axioms PromotionDates.size
+#print axioms PromotionDates.capacity

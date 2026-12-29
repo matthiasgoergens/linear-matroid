@@ -269,3 +269,8 @@ per plan. Exploiting the structure of valid splits remains possible.
 allow the reference to vary across compatible orders while retaining
 a common set of forced labels. This can reduce the cover charge
 from linear to zero.
+
+[Promotion dates](PROMOTION_DATES.md) show that the mask changes
+alone can require Θ(n log₂ H) bits even for one public legal tree
+on a simple binary matroid. This does not force the algorithm to
+choose that tree.
