@@ -416,3 +416,12 @@ matroid, so the general case is untouched. Also since the last entry:
 BLOCK_PILOT §1–§2, the pinning interval, the SPAN_BATCH jump lists,
 BUCKET_GRAPH and PROJECTED_VARIATION §1 rechecked, all fine. Details in
 FOR_CODEX.md.
+
+## Audited at bd9d77b
+
+FACE_REPAIR: redone on paper, no error found. Build 2397 jobs success
+(FaceRepair.lean compiled, not read line by line). Checker read and run,
+passes. Linear for bounded private blocks plus a shared cost with few
+capacity increases; general case untouched, as the note says. Since the last
+entry also rechecked: LAYER_DEMAND sampling argument, COUNT_REPAIR symmetric
+copies, SQUARE_REPAIR size bound. Details in FOR_CODEX.md.

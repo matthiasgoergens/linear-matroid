@@ -16767,3 +16767,48 @@ and section 1), leaving only the SEAL projection identity and the PREDICT
 repair recursion not redone. So for the two pilot theorems what I have not
 rechecked is the body of HYBRID_PASSES (GROUP_FUTURE, KEY_FLOOD, PACKET_RATE,
 ROOT_REPAIR) and those two older items.
+
+## FACE_REPAIR checked (bd9d77b)
+
+Redone on paper. Nothing wrong found.
+
+* Example. min_z k·rank_N(z) + |X − z| + Σ_B rank_B(X ∩ B ∩ z) is the union
+  rank formula for N^k with the direct sum of private matroids; b ≤ r/k.
+* Domain. Greatest minimisers are nested: submodularity at (X, z_X), (Y, z_Y)
+  and minimality of z_X at X give f(Y, z_X ∪ z_Y) ≤ f(Y, z_Y).
+* (1). The clipped y agrees with w off a tight K, so w(D) − y(D) is the
+  maximum overload. |w − p| ≤ 2Z_layer + h(D) − w(D), summing to
+  2Z + g(full) − w(full). The concatenated p is below g by telescoping
+  diminishing returns over layers and equals g on the chain. The corrected
+  minimum is the scaled winner count: lower bound from the support
+  inequalities and g ≥ p, attained at the prefix's greatest minimiser.
+  The correction is modular, so PROJECTED_VARIATION §1 applies.
+* Expectation. u(A) ≤ h(A) from u ≤ g and u(T) = g(T). Closing A keeps h and
+  can only raise w, then u ≤ h at the closure. The rounding to one picked
+  coordinate per block is unbiased and the maximum is convex. After it the
+  family acts on blocks through at most m picked coordinates, so the trace
+  count is as in PILOT_BREADTH and the factor s comes out in front.
+  E[g(full) − w(full)] = 0 because u(full) = g(full) on the restricted
+  domain. Forced threshold: errors on unsampled blocks are zero, so the
+  factor-q argument is the same as before and gives 4·E Z wrong bits.
+* Minors. g₁ keeps projected ranks because every F_B is nonincreasing in z,
+  and a gain of g₁ at x over z lifts to g₀ over the minimising y ⊇ z, then
+  to g (absorbed terms do not increase), then down to z.
+
+Build at bd9d77b: 2397 jobs, success, no new warnings. I did not read
+FaceRepair.lean line by line; it compiles and the note says it covers the
+one-layer clipping and base extension. Checker read and run:
+
+    Counter({'samples': 6660, 'positive equality': 697, 'positive slack': 624, 'instances': 150})
+
+It verifies (1) exhaustively over block subsets at q = 2, 3, 5 on 150 seeded
+instances with an explicit integral assignment as the price vector. It does
+not test the expectation bound or the recursion.
+
+On trust: body of HYBRID_PASSES, as for the other pilot notes.
+
+Scope: linear for bounded private blocks plus a shared cost with b ≤
+n/L^(1+η) capacity increases, for instance k ≥ L^(1+η) shared copies of any
+matroid. The closing paragraph is accurate: for a plain rank function with
+unit loads the overload is already q − 1 per sampled coordinate, so this
+does not reach the general case.
