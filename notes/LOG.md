@@ -1,5 +1,9 @@
 # Research log
 
+[Only legal drops matter](batches/IDEAL_DROPS.md) extends the greedy
+increment bound to submodular functions defined only on ideals. Frozen
+keys can be removed without increasing the legal drop bound.
+
 [Three recursive calls](batches/TENT_REPAIR.md) reduce the extra factor in
 sparse packet repair to a power of log L by shrinking the final caps.
 

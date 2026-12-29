@@ -31,6 +31,7 @@
 * [`GROUP_REPORT`](GROUP_REPORT.md) — Report a colour once, regardless of how many edges cross
 * [`HEAVY_KEY`](HEAVY_KEY.md) — A quadratic obstruction to signed rank forecasts
 * [`HYBRID_CHARGES`](HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
+* [`IDEAL_DROPS`](IDEAL_DROPS.md) — Only marginal drops on legal prefixes count
 * [`INTERVAL_SCREEN`](INTERVAL_SCREEN.md) — Recover a narrow graph despite hidden exceptions
 * [`INTERVAL_WITNESS`](INTERVAL_WITNESS.md) — Two keys suffice to witness an unresolved submodular request
 * [`JOINT_FOREST`](JOINT_FOREST.md) — One forest for a batch of matroids

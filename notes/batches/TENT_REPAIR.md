@@ -1,5 +1,8 @@
 # Recurse on the marked keys too
 
+[Projection on ideals](IDEAL_DROPS.md#consequence-for-freezing)
+allows legal D throughout and removes the frozen keys for free.
+
 In [sparse packet repair](SPARSE_PACKETS.md) we paid full price for
 every key left by the two filters. But the forecast is still good on
 the remaining problem. We can run both filters again there, provided

@@ -1,5 +1,8 @@
 # Repairing signed errors once for a whole tree
 
+[Legal drops](IDEAL_DROPS.md) suffice for the same bound, even when
+the function is defined only on ideals of a known precedence order.
+
 [Sparse packet repair](SPARSE_PACKETS.md) gives expected linear
 comparisons for bounded marginal drops if at most n/(1+log* n)^(1+ε)
 coordinates are wrong on each compatible order, for any fixed ε > 0.

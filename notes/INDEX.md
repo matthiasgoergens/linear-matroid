@@ -315,6 +315,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`IDEAL_BLOCKS`](ideals/IDEAL_BLOCKS.md) — Solving between changes of context
 * [`IDEAL_CORE`](pivots/IDEAL_CORE.md) — A majority of winners from another matroid
 * [`IDEAL_CUTS`](ideals/IDEAL_CUTS.md) — Localising the rank defect to a cut
+* [`IDEAL_DROPS`](batches/IDEAL_DROPS.md) — Only marginal drops on legal prefixes count
 * [`IDEAL_GAP`](ideals/IDEAL_GAP.md) — Small rank errors on possible prefixes suffice
 * [`IDEAL_LIFT`](ideals/IDEAL_LIFT.md) — Fitting a relaxation on arbitrary comparison transcripts
 * [`IDEAL_MATCHING`](cuts/IDEAL_MATCHING.md) — A perfect pairing that avoids known comparisons
