@@ -1,5 +1,8 @@
 # Pooling short proofs along sorted chains
 
+**Update.** [Restarting the search](CLAIM_BATCHES.md) removes the
+additive error term for two-sided short proofs.
+
 **Update.** [Sampling both ends of paths](REACH_CLAIMS.md) extends
 the test construction to comparison graphs excluding a fixed clique
 minor, including all planar comparison graphs.

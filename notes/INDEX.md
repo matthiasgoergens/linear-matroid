@@ -123,6 +123,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CIRCUIT_FOREST`](trees/CIRCUIT_FOREST.md) — Which circuits can one laminar relaxation preserve?
 * [`CIRCUIT_PRICES`](prices/CIRCUIT_PRICES.md) — A range of prices per label excludes repeated circuits
 * [`CIRCUIT_QUOTA`](structure/CIRCUIT_QUOTA.md) — How much can one nested solve certify?
+* [`CLAIM_BATCHES`](lower-bounds/CLAIM_BATCHES.md) — Predicting with no additive error for short certificates
 * [`CLASS_SELECTION`](projections/CLASS_SELECTION.md) — Selection after all two-row rejections
 * [`CLASS_VARIATION`](projections/CLASS_VARIATION.md) — Exactly when the two-outsider test misses
 * [`CLIQUE_PEEL`](boundaries/CLIQUE_PEEL.md) — Finding a loser by one maximum

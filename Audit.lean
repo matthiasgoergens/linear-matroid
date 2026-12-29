@@ -3912,3 +3912,9 @@ open LinearMatroid
 #print axioms SwingPeel.probe
 #print axioms SwingPeel.mass
 #print axioms SwingPeel.drift
+#print axioms ClaimBatches.column
+#print axioms ClaimBatches.popular
+#print axioms ClaimBatches.active
+#print axioms ClaimBatches.failure
+#print axioms ClaimBatches.stop
+#print axioms ClaimBatches.geometric

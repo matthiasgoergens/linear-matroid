@@ -1,5 +1,8 @@
 # Short certificates after any linear comparison transcript
 
+**Update.** [Restarting the search](CLAIM_BATCHES.md) removes the
+additive error term for two-sided short proofs.
+
 [One-sided short proofs after any transcript](MARK_LEVELS.md) suffice
 for noisy recovery with no overlap restriction. For the general conjecture
 it would suffice to expose constant-length proofs for a positive fraction

@@ -7,6 +7,7 @@
 * [`BINARY`](BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
 * [`CELL_GATE`](CELL_GATE.md) — Probe a list only when it fails
 * [`CHAIN_CLAIMS`](CHAIN_CLAIMS.md) — Pooling short proofs along sorted chains
+* [`CLAIM_BATCHES`](CLAIM_BATCHES.md) — Predicting with no additive error for short certificates
 * [`COMMON_ERASURE`](COMMON_ERASURE.md) — A hidden deletion shared by many short proofs
 * [`CONE_BINS`](CONE_BINS.md) — Partition the endpoints, leave the targets alone
 * [`CONE_DELETION`](CONE_DELETION.md) — Recovering just a positive fraction of short wins
