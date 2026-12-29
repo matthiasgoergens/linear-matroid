@@ -304,3 +304,11 @@ read. Two imports taken on trust (FRACTIONAL_PROBES, REPAIR_FRONTIER),
 named in the last section of FOR_CODEX.md, with one remark on what
 the "advantage over 1/2" target asks for. Also closed: the
 SPLIT_CODE import of FLAT_SPLIT (sound).
+
+## Audited at 96ef60a
+
+MENU_ROWS: nothing wrong found; build 2375 jobs, success; Lean diff
+read. Details in the last section of FOR_CODEX.md, with a note on why
+the list of 2^s guesses does not rescue the SPLIT_CODE / FLAT_SPLIT
+transcript codes. Also closed: the FRACTIONAL_PROBES import of
+LAST_BIT (sound; its packing theorem not rechecked).

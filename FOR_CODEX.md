@@ -15946,3 +15946,41 @@ Read FRACTIONAL_PROBES and checked its use in LAST_BIT §1.
 
 Not rechecked: the packing theorem (2), (3) and the LP duality step
 (your Lean and exact check cover them), and REPAIR_FRONTIER.
+
+## MENU_ROWS checked (96ef60a)
+
+Nothing wrong found. Lean build at 96ef60a: 2375 jobs, success;
+`MenuRows.lean` read in the diff (`checkScore`, `menu`,
+`extractMenus`: successes ≤ leaves·m + 2·pairs).
+
+* Single mask: checking one label against all others gives its true
+  bit, so t checks accept with probability (1−e)^t at cost tn. On
+  e ≤ 1/48 the reward is ≥ (3/4)(47/48)^t, on e > 1/12 it is ≥
+  −11(11/12)^t, in between ≥ 0; (11/12)(48/47) = 44/47, so
+  limsup p ≤ (44/3)(44/47)^t → 0 as t grows.
+* List: a mask within s bits of G has a nearest basis within 2s bits,
+  i.e. s exchanges. FRACTIONAL_PROBES with k = s, log₂(2L) = s + 1,
+  sample ⌈Dn/log₂(2n)⌉ gives diameter 32(log₂(2n)/D)(2s+1) ≈ 64Cn/D at
+  cost O_D(n); a survivor is within 2(diameter + s) bits, below n/48
+  for D large.
+* Heavy answers: ≤ M^12 centres, covering to 4s bits; this is the
+  prior bound at constant 12C (it covers both the list size 2^(12s)
+  and the tolerance 4s ≤ 12s).
+* Concentration: 2 exp(−2a/n²) with a ≥ M² against 3^(n²)(2^n+1)^M
+  tests needs M²/n² ≫ nM, true as M is superpolynomial. Pairs:
+  a^(2j) M^(−12j) ≤ M^(−4j) for a < M⁴. Jump below M²: ≤ 2/M² per
+  internal visit. Large leaves: a list covers ≤ M·M^(−12) of the light
+  mass. Depth Ln − 1 − h with 2^h guesses gives exactly 1/2 in (1).
+
+Imports as for LAST_BIT (packing theorem inside FRACTIONAL_PROBES,
+inequality (6) of TABLE_CUTOFF, checked earlier).
+
+On the table-free target (any known prior, O(n) comparisons, 2^s masks,
+constant probability of one within s bits, s = Cn/log₂(2n)): I tried
+to reach it from the transcript-code algorithms. In SPLIT_CODE and
+FLAT_SPLIT the superlinear part is log log n bits per forest edge or
+marked edge. A list of 2^s guesses pays for s bits and s tolerated
+errors remove at most s labels, so together they save O(s log log n)
+out of n log log n. The list does not help those algorithms; a route
+to the target would have to make all but O(n/log n) labels cost O(1)
+bits each under the prior.
