@@ -816,6 +816,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TALL_TABLE`](projections/TALL_TABLE.md) — Many two-row searches on the same weights
 * [`TAPER`](boundaries/TAPER.md) — Keeping packet errors from multiplying
 * [`TARGET_PIVOTS`](projections/TARGET_PIVOTS.md) — One private pivot search per target
+* [`TENT_REPAIR`](batches/TENT_REPAIR.md) — Recurse on the marked keys too
 * [`THINNED_SQUARE`](repair/THINNED_SQUARE.md) — Keep the surprises and thin the rest
 * [`THIN_RESTRICTION`](adaptive-tests/THIN_RESTRICTION.md) — A prediction that can be contracted after deleting its exceptions
 * [`THIN_VIEW`](entropy/THIN_VIEW.md) — One hidden sample suffices if it loses information

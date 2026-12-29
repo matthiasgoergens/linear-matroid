@@ -1,5 +1,8 @@
 # Research log
 
+[Three recursive calls](batches/TENT_REPAIR.md) reduce the extra factor in
+sparse packet repair to a power of log L by shrinking the final caps.
+
 [Witnesses on several chains](exchanges/CHAIN_BARS.md) restore linear loss
 when one surviving graph is a matching and cross-component exchanges
 at the other basis are certified through a bounded number of sorted lists.

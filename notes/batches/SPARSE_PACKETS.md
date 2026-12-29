@@ -1,5 +1,8 @@
 # Repair by the number of wrong coordinates
 
+[Recursing on the marked keys](TENT_REPAIR.md) improves the factor
+16^t below to O(log₂²(2L)) under the same hypotheses.
+
 A single wrong count may stand for millions of wrong membership bits.
 What can we do if there are only a few such counts? The
 [signed tests](SIGNED_JUMPS.md) let us pass a sparse forecast down
