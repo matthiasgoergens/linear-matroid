@@ -16703,3 +16703,28 @@ FUTURE_TREES).
 Scope: linear for k-fold unions with k ≥ L^(1+η), and for any presentation
 with b ≤ n/L^(1+η). As the note says, b is the rank for an ordinary matroid,
 so this does not reach the general case.
+
+## LAYER_DEMAND "Why sampling works" checked (as used in PILOT_BREADTH)
+
+This closes the item I left on trust under PILOT_BREADTH (137d1bb). Nothing
+wrong found.
+
+* Delay. A loser is in the tight set of its own prefix, and nothing after it
+  is. So a layer that appears at a loser's step contains that loser as its
+  last member in true order and no other loser; a layer that appears at a
+  winner's step has no loser. Reading "winners then losers" per layer
+  therefore moves winners only to the right of earlier-layer losers and
+  never across their own layer's loser. That is the property the swap
+  argument needs. The note states the conclusion without this one-loser
+  observation; a sentence would help.
+* Layer loss. R(all copies of T) = f(T) and the restriction to A ⊇ T both
+  follow from f(T) − f(A ∩ T) ≤ |T − A|, which is feasibility of G ∩ T plus
+  tightness. Dropping labels outside T ∪ W uses monotonicity. Hence the loss
+  is at most max_{A ⊆ W} X(A) − h(A).
+* Losers. In the delayed scan every loser lies in the last tight set, whose
+  occurrence rank is c, so accepted loser copies are at most c − D + Z₀.
+  Transfer to the true order by invariance of total rank. With E D = c the
+  absolute count error is at most 2·E(Z₀ + Z₁).
+
+Not read: the list bound (1), (3) and the rest of LAYER_DEMAND, which
+PILOT_BREADTH does not use.
