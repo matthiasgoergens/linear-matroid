@@ -1,5 +1,8 @@
 # What a failed basis verification can separate
 
+[Repair on a cover](../repair/COVER_REPAIR.md) charges only matching endpoints
+and allows the comparison cover to be chosen in hindsight.
+
 Minimise with a public tie break. The known comparison order is P,
 and W meets every [possible exchange](SWAP_COMPONENTS.md). Write
 m = |W|. Give the verifier any basis B realised by a P-extension,

@@ -153,6 +153,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`COUNT_NOISE`](channels/COUNT_NOISE.md) — Forecast fluctuations in the number of winners
 * [`COUNT_REPAIR`](repair/COUNT_REPAIR.md) — Predict how many times each key wins
 * [`COVERS`](lower-bounds/COVERS.md) — Certifying decisions with many local computations
+* [`COVER_REPAIR`](repair/COVER_REPAIR.md) — Repair a basis at the cost of a cover chosen in hindsight
 * [`CRITICAL_COPIES`](prediction/CRITICAL_COPIES.md) — What a hard prior can hide in adjacent pairs
 * [`CRITICAL_CUT`](sampling/CRITICAL_CUT.md) — Local tests for a minimal counterexample
 * [`CRITICAL_DENSITY`](prediction/CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction

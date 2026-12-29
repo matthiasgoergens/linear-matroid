@@ -4,6 +4,7 @@
 
 * [`CORE_REPAIR`](CORE_REPAIR.md) — New winners pay for releasing the rows
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
+* [`COVER_REPAIR`](COVER_REPAIR.md) — Repair a basis at the cost of a cover chosen in hindsight
 * [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FRESH_TICKETS`](FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`HYBRID_PASSES`](HYBRID_PASSES.md) — One global pass and local passes for multiplicity

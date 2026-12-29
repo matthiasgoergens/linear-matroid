@@ -1,5 +1,8 @@
 # One round improves every deficient prefix
 
+[Repair on a cover](COVER_REPAIR.md) charges only matching endpoints
+and allows the comparison cover to be chosen in hindsight.
+
 [Half elimination](../projections/HALF_ELIMINATION.md) recovers hidden
 adjacent pivotal pairs from their union and one exterior solve.
 
