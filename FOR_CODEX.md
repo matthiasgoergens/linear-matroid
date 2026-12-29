@@ -17227,3 +17227,17 @@ argument with s_i in place of t_i.
 With this, the dependency chain of the four pilot notes is rechecked end to
 end apart from two older items inside FUTURE_TREES: the SEAL projection
 identity and the PREDICT repair recursion.
+
+## SEAL projection identity checked
+
+One of the two older items I had flagged as "not redone" under FUTURE_TREES.
+It is immediate. M_G(U) = (M/(G − U))|U has basis G ∩ U because G − U is
+independent, G ∩ U is independent over it, and every outsider in U is
+spanned by G. For b ∈ G ∩ U and y ∈ U − G, (G ∩ U) − b + y is a basis of
+M_G(U) exactly when G − b + y is a basis of M, so the fundamental graph is
+the induced one. Projecting again onto W ⊆ U contracts (G − U) ∪ (G ∩ U − W)
+= G − W, giving M_G(W).
+
+The other item, the PREDICT repair recursion, is the n/96-miss precursor of
+the SQUARE_REPAIR fresh-prediction recursion, which I have rechecked; I have
+not reread PREDICT itself.
