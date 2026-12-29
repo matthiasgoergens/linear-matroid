@@ -1,5 +1,9 @@
 # Research log
 
+[Witnesses on several chains](exchanges/CHAIN_BARS.md) restore linear loss
+when one surviving graph is a matching and cross-component exchanges
+at the other basis are certified through a bounded number of sorted lists.
+
 [Crossing rectangles](exchanges/CROSSING_PAIRS.md) disprove linear robust
 matching loss. Removing k labels can destroy Ω(k log k / log log k)
 pairs even with two optimal bases and two surviving perfect matchings.

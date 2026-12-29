@@ -1,5 +1,9 @@
 # Compare both minors at the same basis
 
+[Witnesses on several chains](CHAIN_BARS.md) restore linear loss
+when one surviving graph is a matching and cross-component exchanges
+at the other basis are certified through a bounded number of sorted lists.
+
 [Changing the common basis](MIXED_TESTS.md) reduces a logarithmic
 test-cover lower bound to three tests on a binary family. A general
 pivot criterion gives linear matching loss under a path condition.

@@ -5,6 +5,7 @@
 * [`ADJACENT_BUDGET`](ADJACENT_BUDGET.md) — What changes when two consecutive elements trade places?
 * [`BATCH_CELLS`](BATCH_CELLS.md) — Robust inversion matching by promoting batches
 * [`BATCH_SPAN`](BATCH_SPAN.md) — Pay for a mark or restart there
+* [`CHAIN_BARS`](CHAIN_BARS.md) — Repair through several sorted chains on just one side
 * [`CONFLICT_SCAN`](CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CROSSING_PAIRS`](CROSSING_PAIRS.md) — Deleting a vanishing fraction can destroy every disagreement pair
 * [`DENSE_SPLIT`](DENSE_SPLIT.md) — A single hole defeats cheap splitting

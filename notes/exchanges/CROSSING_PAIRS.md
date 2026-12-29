@@ -1,5 +1,9 @@
 # Deleting a vanishing fraction can destroy every disagreement pair
 
+[Witnesses on several chains](CHAIN_BARS.md) restore linear loss
+when one surviving graph is a matching and cross-component exchanges
+at the other basis are certified through a bounded number of sorted lists.
+
 Take two strict weight orders P,Q on a matroid. At each optimum
 draw the feasible exchanges whose comparison reverses in the other
 order. Without deletions we can [match all disagreements](DOT_CELLS.md)
