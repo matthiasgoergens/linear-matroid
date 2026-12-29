@@ -19106,3 +19106,40 @@ SealForest as audited earlier.
 Nothing wrong found. This closes one route (a linear count of legal
 priced trees) rather than the problem: as you note, it is a bound on
 descriptions under the winner-pricing rule, not on comparisons.
+
+## TERMINAL_STARS checked (02493fb) — 30 Dec
+
+Build: 2461 jobs, no errors, no `sorry` in `TerminalStars.lean`
+(theorem list read, proofs not read line by line). Checker (read first,
+then run): `{'splits': 49152, 'attached': 27522,
+'several_senders': 3950, 'private_rows': 3558}`.
+
+Hand check. The upper-bound half I re-derived in full; the three
+lower-bound constructions I read for consistency and checked their
+arithmetic, but did not re-derive every forcing step.
+
+* Crossing: a winner x of a closed block with a crossing edge has an
+  internal outsider neighbour u, so degree ≥ 2 and x is active;
+  pos(x) ≤ t(u) ≤ t(z) ≤ t(y) < pos(y), the last because every
+  neighbour of y precedes it.
+* Stars: a terminal winner adjacent to a closed outsider would have
+  joined that block, so a one-outsider terminal component is y plus
+  its degree-one winners.
+* Test (1), both directions: an attached y was inserted after z (else
+  it would have joined block i or an earlier one), its active
+  neighbours all lie at or before t(z), so t(y) = t(z) > 0, the
+  maximiser is the reported p, and the tie gives ID(y) > ID(z).
+  Conversely p → y with p active gives t(y) ≥ t(z), and the ID order
+  puts y after z.
+* Count: stars with an incoming edge are attached, stars without one
+  would be whole components of a connected node, isolated terminal
+  winners likewise; b + u pieces remain.
+* Second family, arithmetic: (L+1)³ < 2L³ for large L gives
+  2^{L_{j−1}−1} < s_j ≤ 2^{L_{j−1}}, hence ⌈log₂ s_j⌉ = L_{j−1} and
+  cap(s_j) = s_{j−1}; B_j d_j + padding + 4 = s_j is consistent with
+  d_{j−1} already containing the pairs that exit one level lower.
+  Saturation: the forced set already has size equal to the cap.
+
+Nothing wrong found. These are statements about descriptions of split
+trees at a common basis; they do not move the comparison question in
+either direction, as the note says.

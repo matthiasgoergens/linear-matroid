@@ -626,3 +626,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 
 - 49f5ba3 TERMINAL_DATES: build OK (2459), checker OK, hand audit OK
   (smaller code, forced dates on the nested graph). No errors found.
+
+- 02493fb TERMINAL_STARS: build OK (2461), checker OK; upper bound
+  (winner clocks, star test) re-derived, lower-bound families read
+  for consistency. No errors found.
