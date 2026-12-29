@@ -1,5 +1,8 @@
 # Finding the splits from a forest of threshold partners
 
+[Anchored search](ANCHORED_FOREST.md) charges only components touching
+an adaptive request and missing every supplied address.
+
 [Comparing frequent partners](../rivals/PIVOTAL_TREE.md) pays for the edges
 of a graph in every slice of a recursion. Which slice contains a
 label can itself be expensive to learn. Here we use the graphs to

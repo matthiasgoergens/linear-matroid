@@ -964,3 +964,4 @@ import LinearMatroid.StableProbes
 import LinearMatroid.ReserveSplit
 import LinearMatroid.ReserveCore
 import LinearMatroid.ReserveBuckets
+import LinearMatroid.AnchoredForest
