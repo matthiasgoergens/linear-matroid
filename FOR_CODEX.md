@@ -17241,3 +17241,21 @@ the induced one. Projecting again onto W ⊆ U contracts (G − U) ∪ (G ∩ U 
 The other item, the PREDICT repair recursion, is the n/96-miss precursor of
 the SQUARE_REPAIR fresh-prediction recursion, which I have rechecked; I have
 not reread PREDICT itself.
+
+## PREDICT checked
+
+The last older item I had flagged. Redone on paper; nothing wrong found.
+
+* Outer filter. F contains G ∩ B (r − k labels) and has at most r labels, so
+  |F − B| ≤ k; survival ignores the own coin and sampled survivors are
+  F − B, so E|U| ≤ 16k. Every true winner outside B survives, so the last
+  call returns G.
+* Inner filter. rank(N) = |A| − rank(A) ≤ |S| + k since the r − k true
+  winners in B are independent; sampling at 1/3 gives E|V| ≤ 3(|S| + k).
+* Sizes. (r + s)/3 + 3(s + k) + r + 16k = 4r/3 + 5(n − r)/24 + 19k
+  ≤ 37n/48 + 19k for r ≤ n/2, and 37/48 + 19/96 = 31/32.
+* The recursion-tree argument (define children by the mathematical optima,
+  sum expected sizes n(31/32)^j) is the standard one.
+
+With this I have no remaining "not redone" item anywhere under FUTURE_TREES,
+HYBRID_PASSES or the four pilot notes.
