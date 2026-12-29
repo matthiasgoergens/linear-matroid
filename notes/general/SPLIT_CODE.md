@@ -1,5 +1,7 @@
 # One forest for every split
 
+[Backwards reconstruction](../pivots/GAP_REPLAY.md) gives a pointwise bound charging dates only for labels removed during the search.
+
 **Update.** [Closing components](SEAL.md) gives a general
 O(n (1 + log* n)²) expected comparison bound and a transfer for
 excluded direct sums without line bounds.

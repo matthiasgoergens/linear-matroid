@@ -280,6 +280,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GAP_LOCALIZATION`](general/GAP_LOCALIZATION.md) — Locate unresolved exchanges in small public blocks
 * [`GAP_MERGE`](layouts/GAP_MERGE.md) — Merging through a few bad gaps
 * [`GAP_QUERIES`](boundaries/GAP_QUERIES.md) — Comparing just enough to get between two bases
+* [`GAP_REPLAY`](pivots/GAP_REPLAY.md) — Pay for exit times instead of all separation times
 * [`GAP_SWEEP`](layouts/GAP_SWEEP.md) — All cross-only solves for the price of sorting by average displacement
 * [`GATE_TAIL`](lower-bounds/GATE_TAIL.md) — One unrestricted set per win
 * [`GAUSSIAN_CUT`](cuts/GAUSSIAN_CUT.md) — Gaussian prices for overlapping tight-set guesses

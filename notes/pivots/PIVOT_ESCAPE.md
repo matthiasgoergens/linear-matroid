@@ -1,5 +1,7 @@
 # How many actual competitions can many pivots catch?
 
+[Reading the gaps backwards](GAP_REPLAY.md) gives another proof without Gaussian estimates and charges entropy only for the exit dates.
+
 [Conditional hardness](../prediction/CLEAN_POSTERIOR.md) gives a further linear-cost cleanup after which every surviving gap is hard under its induced input law.
 
 [Closing whole cells](../general/CELL_CLOSING.md) also handles dividers chosen in hindsight and counts whole easy components.

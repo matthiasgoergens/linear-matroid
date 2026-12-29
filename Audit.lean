@@ -4153,3 +4153,10 @@ open LinearMatroid
 #print axioms CleanPosterior.reject
 #print axioms CleanPosterior.step
 #print axioms CleanPosterior.forced
+#print axioms GapReplay.repeated
+#print axioms GapReplay.absorb
+#print axioms GapReplay.complete
+#print axioms GapReplay.anchors
+#print axioms GapReplay.address
+#print axioms GapReplay.rival
+#print axioms GapReplay.gap

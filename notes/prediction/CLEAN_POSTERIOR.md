@@ -1,5 +1,7 @@
 # A hard conditional distribution in every surviving gap
 
+[Repeated cleanup](../pivots/GAP_REPLAY.md) keeps the same constants across arbitrarily many calls, charging the total cost to outside comparisons.
+
 The [hidden interval argument](../general/CELL_CLOSING.md) bounds
 worst-order costs in slices with hindsight boundaries. For pivots
 we can get something different. After a little more work **every
