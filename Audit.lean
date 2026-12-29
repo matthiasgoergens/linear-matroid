@@ -4549,3 +4549,9 @@ open LinearMatroid
 #print axioms SplitCredit.telescope
 #print axioms SplitCredit.finish
 #print axioms SplitCredit.arbitrary
+#print axioms SignedSplits.move
+#print axioms SignedSplits.guess
+#print axioms SignedSplits.variance
+#print axioms SignedSplits.stop
+#print axioms SignedSplits.budget
+#print axioms SignedSplits.tree

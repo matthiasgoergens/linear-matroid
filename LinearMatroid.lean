@@ -1080,3 +1080,4 @@ import LinearMatroid.ProductRows
 import LinearMatroid.GroupRows
 import LinearMatroid.TraceEdges
 import LinearMatroid.SplitCredit
+import LinearMatroid.SignedSplits

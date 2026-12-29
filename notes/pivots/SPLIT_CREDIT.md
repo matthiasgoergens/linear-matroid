@@ -1,5 +1,7 @@
 # Repeat balanced splits without multiplying the loss
 
+[Signed changes](SIGNED_SPLITS.md) allow cancellations in both the comparison bill and the final prediction, even with superlinear total changes.
+
 The [single prefix estimate](TRACE_SLACK.md) can be used recursively.
 A child need not attain the same worst-case price as its parent.
 We spend part of the difference on comparisons and guesses to

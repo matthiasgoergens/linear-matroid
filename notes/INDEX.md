@@ -854,6 +854,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SIGNED_JUMPS`](batches/SIGNED_JUMPS.md) — Repairing signed errors once for a whole tree
 * [`SIGNED_MEDIAN`](prices/SIGNED_MEDIAN.md) — A signed forecast pays only for its description, even with deadlines
 * [`SIGNED_SKETCH`](batches/SIGNED_SKETCH.md) — Compress a repeated-key problem using signed ranks
+* [`SIGNED_SPLITS`](pivots/SIGNED_SPLITS.md) — Split changes can cancel in both bills
 * [`SIGNED_SQUARE`](repair/SIGNED_SQUARE.md) — Opposite charges let us edit both sides of a random minor
 * [`SIMULTANEOUS_PACKS`](trees/SIMULTANEOUS_PACKS.md) — Preparing comparisons before we know which pairs matter
 * [`SIX_PROXIES`](adaptive-tests/SIX_PROXIES.md) — One comparison buys exactly one Vámos block
