@@ -3824,3 +3824,12 @@ open LinearMatroid
 #print axioms CrossingPairs.exactSize
 #print axioms CrossingPairs.loss
 #print axioms CrossingPairs.unbounded
+#print axioms ChainBars.trans
+#print axioms ChainBars.incompatible
+#print axioms ChainBars.low
+#print axioms ChainBars.high
+#print axioms ChainBars.middle
+#print axioms ChainBars.separated
+#print axioms ChainBars.pierced
+#print axioms ChainBars.across
+#print axioms ChainBars.loss
