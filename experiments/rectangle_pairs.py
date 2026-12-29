@@ -53,10 +53,9 @@ def positions(order, r, side):
     return {z: i for i, z in enumerate(labels)}
 
 
-def check(h):
-    f, d, p, q = design(h)
-    n, r = len(f), 3**h
-    assert n == 2*r-2**h and len(factor(core(f, d))[1]) == r
+def check_matching(f, d, p, q, r):
+    n = len(f)
+    assert len(factor(core(f, d))[1]) == r
     m = 2*n
     A = [a ^ (1 << i) for i, a in enumerate(double(f))]
     B = [b ^ (1 << (i ^ 1)) for i, b in enumerate(double(d))]
@@ -78,7 +77,14 @@ def check(h):
                 if max(i, j) < m and other[b] < other[a]:
                     reversed_edges.add((i, j))
         assert reversed_edges == {(i, i ^ side) for i in range(m)}
-    print(h, n, r, m+r, 2*r, m, m)
+    return n, r, m+r, 2*r, m, m
+
+
+def check(h):
+    f, d, p, q = design(h)
+    r = 3**h
+    assert len(f) == 2*r-2**h
+    print(h, *check_matching(f, d, p, q, r))
 
 
 if __name__ == '__main__':

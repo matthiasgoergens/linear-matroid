@@ -6,7 +6,7 @@ namespace LinearMatroid.RectanglePairs
 def change (x y u : Bool) := (x ^^ u, y ^^ u)
 
 theorem invariant (x y u : Bool) :
-    (change x y u).1 ^^ (change x y u).2 = x ^^ y ∧
+    ((change x y u).1 ^^ (change x y u).2) = (x ^^ y) ∧
     change (change x y u).1 (change x y u).2 u = (x,y) := by
   cases x <;> cases y <;> cases u <;> decide
 

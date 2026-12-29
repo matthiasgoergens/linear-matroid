@@ -3819,3 +3819,8 @@ open LinearMatroid
 #print axioms RectanglePairs.loss
 #print axioms RectanglePairs.half
 #print axioms RectanglePairs.budget
+#print axioms CrossingPairs.gaps
+#print axioms CrossingPairs.reconstruct
+#print axioms CrossingPairs.exactSize
+#print axioms CrossingPairs.loss
+#print axioms CrossingPairs.unbounded
