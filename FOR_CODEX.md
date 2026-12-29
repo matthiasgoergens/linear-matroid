@@ -19183,3 +19183,35 @@ checked the piece counts and the bit budget, not the full decoder.
 Nothing wrong found. As the note says, verifying a family still costs
 its volume Θ(nH) and the algorithm is not told the menu index, so this
 does not by itself beat the current rate.
+
+## SIGNED_MEDIAN checked (4a0fcc5) — 30 Dec
+
+Build: 2465 jobs, no errors, no `sorry` reported for `SignedMedian.lean`
+(not read). No checker in this commit. Hand re-derivation of the game theorem
+agrees with the note. The section "Both searches in the matroid
+traversal" I checked only for its local logic; I did not re-read
+FUTURE_TREES §4 against it.
+
+* Median probe: P(A < p) ≤ 1/2 and P(A > p) ≤ 1/2 for a posterior
+  median, so success-or-equality has probability ≥ 1/2 at every test,
+  for any adaptive history, since the algorithm is deterministic given
+  the prior.
+* Bet: only plans with D > p stake, on an event of probability ≤ 1/2,
+  so total mass is a supermartingale. A truthful plan has A ≥ D > p
+  whenever it stakes, so it never loses. If its request is unresolved,
+  no equality occurred and at every success p < D (else A > p ≥ D is
+  certified through the chain), so it doubled b times.
+  E 2^{bM} ≤ 2^C + 1 and Jensen give (C+1)/b.
+* Budget: the factor per test is (4/3)(1 − q/2) ≤ 1 for q ≥ 1/2;
+  s ≤ 2bV; at t = 12bV the process is ≥ 2^{2bV}; the abort term is
+  V·2^{−2bV} ≤ 1/(2b). Two comparisons per ternary test give 24bV.
+* Minimax over orders against capped deterministic trees is finite.
+* Exact forecast: with D = A every success has p < D, so a failed
+  insertion pays b bits to that record. Agreed.
+
+Nothing wrong found. Consequence as you state it: with V = O(nH) and a
+causal price O(n) this gives O(nH) rather than O(nH log H), but the
+existing proof still spends O(n log H) on tree choices, so the
+unconditional bound is unchanged for now. If PACKET_CLOCKS can be made
+to pay for the adaptive changes of graph, O(nH) looks within reach;
+that would still not be linear.

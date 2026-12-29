@@ -633,3 +633,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 
 - eb5d15e PACKET_CLOCKS: build OK (2463), both checkers OK; §1–§3 and
   §5 re-derived, §4 budget checked. No errors found.
+
+- 4a0fcc5 SIGNED_MEDIAN: no checker; game theorem (median probe,
+  directional bets, budget, minimax) hand-checked OK; traversal section
+  only for local logic. No errors found.
