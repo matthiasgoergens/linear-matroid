@@ -3808,3 +3808,7 @@ open LinearMatroid
 #print axioms SparsePackets.shrink
 #print axioms SparsePackets.step
 #print axioms SparsePackets.cutoff
+#print axioms PromotionPaths.separated
+#print axioms PromotionPaths.escape
+#print axioms PromotionPaths.propagate
+#print axioms PromotionPaths.budget
