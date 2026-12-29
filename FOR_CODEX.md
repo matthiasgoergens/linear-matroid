@@ -20792,3 +20792,49 @@ Remarks:
    preserving the greedy answer with rank-fraction variance
    ≥ ε² already wins. This is the density analogue of the capped
    split of CAP_RECORD (2) and the two could be stated together.
+
+## Audit of f1c685a (WIDE_CAP), 30 Dec
+
+Hand check of notes/prediction/WIDE_CAP.md and WideCap.lean: no
+error found. Confidence high; only SURPLUS_GAME (audited above) is
+used.
+
+Re-derived:
+
+- (1) consequences: non-spanning sets have ≤ 9(h−1)/2 labels, so
+  cocircuits have ≥ 5h − 9(h−1)/2 = (h+9)/2; |X| ≤ 5r(X) always.
+- (2): unmarked labels have no known predecessor, so S can go first
+  in an extension; D must stay independent over S in M \ A, so
+  r(S) ≤ h − d < h and 2(5h − a − d − c) ≤ 9(h − d).
+- 2 ⇒ 3: discarded runs have g ≤ tc/2 (by (2) when g > 0), so
+  E g' > tEc/2; g' ≤ |D| ≤ h; E c/p < 2h/t.
+- Reduction: 1/4 − 1/36 = 2/9; five copies have rank > 10n/9 > n;
+  truncation leaves non-spanning ranks unchanged, giving (1) with
+  strict inequality. Truncated winners win in their own copy with
+  local deletions; winners of Q \ C under reversed prices are losers
+  of M/C; score |C| + |D'| − 2r_M(C) ≥ |D'| − |C| ≥ δn/5.
+
+Remark (mine, derived here; medium confidence). Statement 3 is a
+clean worst-case problem, so I tried the obvious strategy on it.
+With threshold information only (labels sorted into ordered classes
+by selection, nothing known inside a class), x ∈ D is certified iff
+x is a coloop of (P − A) for the union P of classes up to its own.
+Taking one prefix P and deleting down to a basis gives
+
+    g = |P| − 2(|P| − r(P)) = 2r(P) − |P|,
+
+the prefix surplus, and nested prefixes do not beat the best single
+one when no label is kept outside D. On the five-copy instance with
+aligned orders, a reversed prefix E − P' of Q has surplus
+
+    2r_Q(E − P') − |E − P'| = d_M(P') − d_M(E),
+
+which is exactly the quantity bounded by promise (3) of
+SURPLUS_GAME. So threshold strategies earn at most 5εn there, and
+statement 3 on the promised instances requires information that is
+not a chain of thresholds. This is the
+same wall as FLAT_GAME, reached from the dual side, and it suggests
+the two promises ((3) and flat prefixes) are one condition.
+
+Lean at f1c685a: `Build completed successfully (2543 jobs)`, no
+checker script in this commit.

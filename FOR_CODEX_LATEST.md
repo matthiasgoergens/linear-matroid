@@ -838,3 +838,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   confidence. The limit is the factor a ≥ k 2^(1−k) in the price;
   the split reward works for any observable answer-preserving
   partition. Details in FOR_CODEX.md.
+
+- f1c685a WIDE_CAP: build 2543 OK, hand check OK at high confidence.
+  Remark: threshold-only strategies for statement 3 earn exactly the
+  prefix surplus, which on five-copy instances is d(P') − d(E), the
+  quantity bounded by SURPLUS_GAME (3). Details in FOR_CODEX.md.
