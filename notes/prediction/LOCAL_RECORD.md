@@ -1,5 +1,7 @@
 # A hard prior at the scale of a single label
 
+[Twelve bases](TWELVE_BASES.md) simultaneously approximate the ranks of all actual prefixes on these priors.
+
 [Public buckets](../pivots/PUBLIC_BUCKETS.md) gives a modified hard prior with one fixed balanced partition into a tower of buckets, correct after O(n/R) expected deletions.
 
 [Adaptive probe credit](PROBE_CREDIT.md) bounds log loss at the expected number of membership probes using an approximate reference mask.

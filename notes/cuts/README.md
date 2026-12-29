@@ -6,6 +6,7 @@
 * [`CRITICAL_LAYERS`](CRITICAL_LAYERS.md) — Almost all labels must lie in repeated hard minors
 * [`CUT_DECAY`](CUT_DECAY.md) — Halving the interaction between cells
 * [`CUT_LOAD`](CUT_LOAD.md) — Pay for winners across a cut
+* [`FACE_ROUNDING`](FACE_ROUNDING.md) — Round arbitrary marginals at every slack scale at once
 * [`FLEXIBLE_BLOCK`](FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions
 * [`FOUR_MASKS`](FOUR_MASKS.md) — Four guesses in a fixed priority order
 * [`GAUSSIAN_CUT`](GAUSSIAN_CUT.md) — Gaussian prices for overlapping tight-set guesses

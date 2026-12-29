@@ -1,5 +1,7 @@
 # One public basis nearly fills every set near the density floor
 
+[Face rounding](FACE_ROUNDING.md) covers arbitrary marginals and every slack scale simultaneously.
+
 Suppose M is uniformly dense on n > 0 labels. Write ρ = r(E)/n,
 so r(S) ≥ ρ|S| for every S. Put
 

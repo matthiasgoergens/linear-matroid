@@ -1089,3 +1089,4 @@ import LinearMatroid.SharedExceptions
 import LinearMatroid.SparseClocks
 import LinearMatroid.ReportGame
 import LinearMatroid.CriticalLayers
+import LinearMatroid.FaceRounding

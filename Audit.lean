@@ -4594,3 +4594,8 @@ open LinearMatroid
 #print axioms CriticalLayers.flow
 #print axioms CriticalLayers.commonCut
 #print axioms CriticalLayers.cutApart
+#print axioms FaceRounding.Scheme.half
+#print axioms FaceRounding.Scheme.round
+#print axioms FaceRounding.Scheme.adaptive
+#print axioms FaceRounding.travelClass
+#print axioms FaceRounding.twelve

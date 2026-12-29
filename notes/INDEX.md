@@ -254,6 +254,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FACE_BUDGET`](rivals/FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FACE_COMPONENTS`](exchanges/FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
 * [`FACE_REPAIR`](adaptive-tests/FACE_REPAIR.md) — Redistribute sampled demand while keeping tight prefixes
+* [`FACE_ROUNDING`](cuts/FACE_ROUNDING.md) — Round arbitrary marginals at every slack scale at once
 * [`FACE_VOTES`](projections/FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](projections/FACE_WIDTH.md) — When is an approximate sample solve good enough?
 * [`FAR_HALVING`](prediction/FAR_HALVING.md) — Halving the number of distant pairs
@@ -1009,6 +1010,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TRIPLE_TRIM`](batches/TRIPLE_TRIM.md) — Pay for a middle or cover its two extreme lists
 * [`TRUE_WINDOW`](boundaries/TRUE_WINDOW.md) — Only the actual input needs a small radius
 * [`TURN_REPLAY`](general/TURN_REPLAY.md) — Count changes of direction across many bases
+* [`TWELVE_BASES`](prediction/TWELVE_BASES.md) — Twelve reference bases on a local hard prior
 * [`TWIN_CUTS`](batches/TWIN_CUTS.md) — Small circuits and whole-component pivots can stall together
 * [`TWOPATH`](heaps/TWOPATH.md) — Batching a double-ended meld tree
 * [`TWO_DROPS`](batches/TWO_DROPS.md) — When two drops really do mean two copies

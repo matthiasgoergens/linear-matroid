@@ -1,5 +1,7 @@
 # Bound the worst prefix after seeing the order
 
+[Twelve bases](../prediction/TWELVE_BASES.md) turn the fractional prefix bound into a simultaneous guarantee for public integral references.
+
 [Public buckets](PUBLIC_BUCKETS.md) gives a modified hard prior with one fixed balanced partition into a tower of buckets, correct after O(n/R) expected deletions.
 
 On the [local record](../prediction/LOCAL_RECORD.md) at comparison price
