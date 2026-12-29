@@ -1,5 +1,8 @@
 # Learning the consequences of true comparisons
 
+**Update.** [Keeping several options on return](CHOICE_RETURN.md)
+matches the one-sided bound for the best direction per target.
+
 [Choosing the direction per target](CHOICE_SPAN.md) gives an exact
 comparison bound using the smaller of two hidden legal lengths.
 

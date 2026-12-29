@@ -1,5 +1,8 @@
 # Choosing a comparison direction separately for every target
 
+**Update.** [Keeping several options on return](CHOICE_RETURN.md)
+matches the one-sided bound for the best direction per target.
+
 A label can be tested by looking at what is cheaper, or by looking
 at what is dearer in the dual. Which search is short can depend on
 the hidden weights. Running both to completion charges their sum.

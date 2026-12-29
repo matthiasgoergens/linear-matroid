@@ -118,6 +118,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CHANNEL_SPLIT`](channels/CHANNEL_SPLIT.md) — Looking at a prefix through Gaussian noise
 * [`CHANNEL_TIME`](channels/CHANNEL_TIME.md) — Charge the slack across all observation times
 * [`CHECKPOINT`](pivots/CHECKPOINT.md) — Split unordered components for free, even inside hidden intervals
+* [`CHOICE_RETURN`](batches/CHOICE_RETURN.md) — Choosing the better direction at no asymptotic cost
 * [`CHOICE_SPAN`](batches/CHOICE_SPAN.md) — Choosing a comparison direction separately for every target
 * [`CHOICE_TREE`](prediction/CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CIRCUIT_BIRTH`](boundaries/CIRCUIT_BIRTH.md) — Inserting an unordered batch into a solved matroid

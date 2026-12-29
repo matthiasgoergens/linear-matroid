@@ -3924,3 +3924,8 @@ open LinearMatroid
 #print axioms ChoiceSpan.escape
 #print axioms ChoiceSpan.shift
 #print axioms ChoiceSpan.probeCost
+#print axioms ChoiceReturn.flip
+#print axioms ChoiceReturn.switch
+#print axioms ChoiceReturn.reverseBound
+#print axioms ChoiceReturn.sampling
+#print axioms ChoiceReturn.gap
