@@ -965,6 +965,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TRIPLE_BOUNDARY`](graphic/TRIPLE_BOUNDARY.md) — One returning triple per block can carry the sparse binary problem
 * [`TRIPLE_PATHS`](rivals/TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths
 * [`TRIPLE_TABLE`](projections/TRIPLE_TABLE.md) — Three released rows via two kinds of table search
+* [`TRIPLE_TRIM`](batches/TRIPLE_TRIM.md) — Pay for a middle or cover its two extreme lists
 * [`TRUE_WINDOW`](boundaries/TRUE_WINDOW.md) — Only the actual input needs a small radius
 * [`TURN_REPLAY`](general/TURN_REPLAY.md) — Count changes of direction across many bases
 * [`TWIN_CUTS`](batches/TWIN_CUTS.md) — Small circuits and whole-component pivots can stall together

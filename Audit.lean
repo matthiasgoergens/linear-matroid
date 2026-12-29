@@ -4403,3 +4403,5 @@ open LinearMatroid
 #print axioms ParityCover.tripleAffine
 #print axioms ParityCover.spanAffine
 #print axioms ParityCover.alternative
+#print axioms TripleTrim.split
+#print axioms TripleTrim.overload

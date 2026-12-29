@@ -1,5 +1,7 @@
 # Research status, 30 December 2026
 
+[Trimming both endpoint lists](notes/batches/TRIPLE_TRIM.md) allows ordinary covers. The extra error requires simultaneous runs of marked extremes on both sides of a middle. Fixed trimming alone cannot handle arbitrarily many shared exceptions.
+
 [Binary equations for failed triples](notes/batches/PARITY_COVER.md) choose all three roles together in expected linear comparisons with a linear number of bits. Odd sums describe exactly the extra constraints. On a binary example one extra bit lowers the optimum from m to two.
 
 [Testing a proposed basis](notes/batches/BATCH_COVER.md) bounds its misses by the maximum independent batch gain plus a cover of failed comparisons. Marking labels to recover one-batch reachability in a minor is exactly a triple hitting problem. The efficient cover algorithm fixes the middle labels in advance.

@@ -1,5 +1,7 @@
 # How far is a proposed basis from one legal batch?
 
+[Trimming both sides](TRIPLE_TRIM.md) optimises ordinary covers with a surcharge for middles and for simultaneous runs of marked extremes.
+
 [Binary equations](PARITY_COVER.md) let us choose the middle labels too, at the cost of extra constraints from odd collections of triples.
 
 Suppose we have a basis W and a strict partial order P of learned

@@ -1048,3 +1048,4 @@ import LinearMatroid.BlockObstruction
 import LinearMatroid.BlockCompetitors
 import LinearMatroid.BatchCover
 import LinearMatroid.ParityCover
+import LinearMatroid.TripleTrim
