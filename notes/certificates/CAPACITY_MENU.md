@@ -1,5 +1,7 @@
 # Choosing a reference basis while allowing two improvements per outsider
 
+[The bounded comparison game](PAID_MENU.md) characterises both outcomes and permits hindsight choices among local certificates.
+
 [Sampling both shores](FLOW_SCREEN.md) handles linear cover budgets on both shores under a matching spread condition.
 
 [The third clock](THIRD_CLOCK.md) gives an additive majority margin

@@ -1,5 +1,7 @@
 # Research log
 
+[The bounded comparison game](certificates/PAID_MENU.md) characterises both outcomes and permits hindsight choices among local certificates.
+
 [A shared matching estimate](certificates/FLOW_SCREEN.md) tests exponentially many plans at once when large matchings can spread across competing pairs.
 
 [Five bases](prediction/WIDE_CAP.md) turn arbitrarily small positive expected gain into a linear margin on every successful run by counting expensive comparison endpoints.

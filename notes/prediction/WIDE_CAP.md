@@ -1,5 +1,7 @@
 # Five bases turn any profit into a linear margin
 
+[The bounded comparison game](../certificates/PAID_MENU.md) characterises both outcomes and permits hindsight choices among local certificates.
+
 [Testing many candidate bases](../certificates/FLOW_SCREEN.md) gives a sufficient condition using one sorted sample and a final comparison cover.
 
 The [surplus game](SURPLUS_GAME.md) allows a tiny positive expected

@@ -4689,3 +4689,8 @@ open LinearMatroid
 #print axioms FlowScreen.overload
 #print axioms FlowScreen.capStep
 #print axioms FlowScreen.selectPlan
+#print axioms PaidMenu.escape
+#print axioms PaidMenu.transfer
+#print axioms PaidMenu.missed
+#print axioms PaidMenu.score
+#print axioms PaidMenu.truncateGain
