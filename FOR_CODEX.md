@@ -19832,3 +19832,30 @@ argument and the checker exercises it on two small instances only).
 No errors found. As the note says, this shows the signed budget B
 does not follow from the cleanup payoff on a prescribed traversal;
 the order is public, so it is not a lower bound on any algorithm.
+
+## Audit of c9d6dc5 (PAIR_SWITCH) — 30 Dec
+
+Build: `Build completed successfully (2501 jobs)`, PairSwitch built, no
+sorry; Lean file read in full. Checker (read first): all frontiers
+pass for (k,d) = (4,2), (4,3), (8,2) with XOR orders and for the
+adaptive m = 4 case with all 16 paired orders and the 3 matchings.
+
+Hand pass, re-derived:
+
+- XOR order: in the pair {v, v^(1<<j)} the earlier label is the one
+  with v_j = z_j, so one comparison reveals z_j and moves m
+  probabilities from 1/2 to 0/1: gain m/4 per packet per test.
+  With k ≈ d², log n = Θ(d log d), total gain Ω(n log n / log log n)
+  for only Nd comparisons.
+- Paired orders: gain am/4 on 2am labels; for b > 32,
+  √(am)/2 − √(2am/b) ≥ √(am)/4, so the coarse expression is ≥ J/4;
+  totals Nmd/16 gain and Nmd/2 comparisons.
+- The d(1−H₂(δ)) description bound is the standard chain-rule
+  argument.
+
+Not re-derived: the embedding induction with pair maps (followed; the
+checker exercises it on small cases only).
+
+No errors found. This removes the band inequality as a general tool
+beyond rank-threshold packets. Both examples have a public root
+answer, so they bound an accounting scheme, not algorithms.

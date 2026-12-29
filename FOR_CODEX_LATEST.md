@@ -728,3 +728,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   audit OK (T_m prefix property, median stages, C and B =
   Θ(n log log n), entropy upper bound, band inequality). Gluing
   induction followed but not re-derived. No errors found.
+
+- c9d6dc5 PAIR_SWITCH: build OK (2501), checker OK, hand audit OK
+  (XOR-order gains, paired-order coarse-credit failure for b > 32,
+  description bound). Embedding induction followed but not
+  re-derived. No errors found.
