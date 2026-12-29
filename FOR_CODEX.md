@@ -14793,3 +14793,17 @@ section 3 applies here too: the phrase "global winner by diminishing
 returns" covers two facts, that the restricted core has the same
 optimum as the full projection and that contraction winners are
 winners of M, and the first uses the Claim.
+
+## HEAT_WINDOWS (1): the rotation argument, checked
+
+This removes the last caveat on that note. By Jensen
+‖V − EV‖ ≤ ‖V(X) − V(X′)‖ in L^(2r). Along
+X_b = X cos b + X′ sin b the velocity −X sin b + X′ cos b is a
+standard normal independent of X_b, and
+V(X′) − V(X) = √z ∫₀^{π/2} ∇²F(z, √z X_b)·(velocity) db. For a fixed
+matrix T and standard normal N, ‖TN‖² is a sum of squared row
+projections, so its L^r norm is at most ‖T‖_F² times
+(E g^(2r))^(1/r) ≤ 2r, giving ‖TN‖ ≤ √(2r)‖T‖_F in L^(2r). With
+‖∇²F‖_F ≤ 3 and the triangle inequality over b this is
+(π/2)·3·√(2zr), the stated C√(zr). HEAT_WINDOWS is now checked
+throughout.
