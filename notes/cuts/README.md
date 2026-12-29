@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`COLOUR_POOL`](COLOUR_POOL.md) — One shortlist per block for adaptive local releases
+* [`CRITICAL_LAYERS`](CRITICAL_LAYERS.md) — Almost all labels must lie in repeated hard minors
 * [`CUT_DECAY`](CUT_DECAY.md) — Halving the interaction between cells
 * [`CUT_LOAD`](CUT_LOAD.md) — Pay for winners across a cut
 * [`FLEXIBLE_BLOCK`](FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions

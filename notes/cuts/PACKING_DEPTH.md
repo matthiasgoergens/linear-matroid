@@ -1,5 +1,7 @@
 # Paying for the order by the size of each closed block
 
+[Critical layers](../cuts/CRITICAL_LAYERS.md) force almost all labels into repeated hard summands of nearly uniform density if linearity fails.
+
 [Charging average visits](../general/PACKED_FUTURE.md) gives exact expected
 O(n H log₂(2H)) comparisons for H = 1 + packing depth. The predictor
 can use the maximum average number of active visits over legal trees.

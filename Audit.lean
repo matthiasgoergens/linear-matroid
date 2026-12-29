@@ -4583,3 +4583,9 @@ open LinearMatroid
 #print axioms ReportGame.sound
 #print axioms ReportGame.complete
 #print axioms ReportGame.rounds
+#print axioms CriticalLayers.lift
+#print axioms CriticalLayers.layer
+#print axioms CriticalLayers.chains
+#print axioms CriticalLayers.smallLevels
+#print axioms CriticalLayers.density
+#print axioms CriticalLayers.uniform

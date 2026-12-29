@@ -1,5 +1,7 @@
 # A critical rank fraction for partial prediction
 
+[Critical layers](../cuts/CRITICAL_LAYERS.md) force almost all labels into repeated hard summands of nearly uniform density if linearity fails.
+
 [Improving paths](../rivals/IMPROVING_PATHS.md) force long increasing
 paths through changing reference bases on every critical sequence.
 

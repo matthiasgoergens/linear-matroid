@@ -1088,3 +1088,4 @@ import LinearMatroid.PublicBuckets
 import LinearMatroid.SharedExceptions
 import LinearMatroid.SparseClocks
 import LinearMatroid.ReportGame
+import LinearMatroid.CriticalLayers

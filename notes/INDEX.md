@@ -183,6 +183,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CRITICAL_COPIES`](prediction/CRITICAL_COPIES.md) — What a hard prior can hide in adjacent pairs
 * [`CRITICAL_CUT`](sampling/CRITICAL_CUT.md) — Local tests for a minimal counterexample
 * [`CRITICAL_DENSITY`](prediction/CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction
+* [`CRITICAL_LAYERS`](cuts/CRITICAL_LAYERS.md) — Almost all labels must lie in repeated hard minors
 * [`CROSSING_PAIRS`](exchanges/CROSSING_PAIRS.md) — Deleting a vanishing fraction can destroy every disagreement pair
 * [`CROSSING_PREFIX`](trees/CROSSING_PREFIX.md) — Crossing prefix bounds without a relaxation solver
 * [`CROSSING_REPORT`](prices/CROSSING_REPORT.md) — Earlier reports can replace the path to the trigger
