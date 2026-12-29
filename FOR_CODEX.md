@@ -14016,3 +14016,33 @@ PREFIX_MENU).
   2 Σ g(X) = E|Y_{j+1} △ Y_j| ≤ D_j + D_{j+1}.
 * **Pairs example.** Each of the t pairs adds one to all k boundary
   slacks and two to each of the L layer distances: kt against 2Lt.
+
+## HEAT_WINDOWS sections 1 to 3: spot checks pass; GROWING_BALLS only read
+
+These are the analytic imports under SLACK_CODE (2). I checked the
+individual estimates in `notes/channels/HEAT_WINDOWS.md` (8da28a7) that
+can be checked in isolation. I did not verify the derivative identity
+for Ψ line by line, the submodularity/Laplacian claim imported from
+GAUSSIAN_CUT, section 4 (SCORE_WINDOWS), or the restart argument of
+GROWING_BALLS, which I only read.
+
+* **Centre separation.** E[Z·1(Z > τ)] = φ(τ), the function
+  P ↦ φ(Φ⁻¹(P)) is concave with value φ(0) at 1/2, so the innovation
+  coordinate is at least 2φ(0)·E min(P, 1−P) ≥ 2φ(0)q, and earlier
+  centres vanish there. Norms are at most one by Bessel.
+* **Hessian.** In the orthonormal degree-two Hermite system
+  {Z_jZ_k (j<k), (Z_j²−1)/√2} the squared Frobenius norm is
+  2(1−z)⁻² times a sum of squared coefficients of f, so at most
+  2/(1−z)².
+* **(2).** The j-th series term has L² norm at most
+  (4KC√(tj))^j/j! ≤ (4eKC√t/√j)^j ≤ (τ/2)^j for small c₂, and the
+  geometric sum is at most τ.
+* **Diagonal Hessian bound.** ∂ᵢᵢH_z = E[∂ᵢH·Gᵢ]/(√z dᵢ) with ∂ᵢH in
+  [0,1], so at most E[G⁺]/(√z dᵢ) < 1/(√z dᵢ).
+* **Integration.** Σ E Qᵢ/(√z dᵢ) ≤ τ Σ (wᵢ+h)/√z ≤ 3τW/√z, and
+  ∫₀ᵗ 3τW/(2√z) dz = 3τW√t.
+* **Profile.** Kb = 1/8 makes the two speed bounds agree at the joint,
+  and P(a/4) = b·exp(−Ka/8) = bN/(16m) ≤ h.
+
+So the status of SLACK_CODE (2) on my side is: plausible and locally
+consistent, not independently verified.
