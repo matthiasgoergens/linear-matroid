@@ -1,5 +1,7 @@
 # Tolerating misplaced winners in overlapping blocks
 
+[A multiscale obstruction](BLOCK_OBSTRUCTION.md) shows why the same two endpoint requirements cannot witness a constant fraction of errors for arbitrary supplied clocks.
+
 [One protected winner](BLOCK_GUARD.md) can expose many losers. Here
 we charge different losers to **different** winners within each
 block. The price is a locality condition on the comparisons. It

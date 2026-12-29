@@ -4379,3 +4379,7 @@ open LinearMatroid
 #print axioms BlockCells.keep
 #print axioms BlockCells.charge
 #print axioms BlockCells.queue
+#print axioms BlockObstruction.clash
+#print axioms BlockObstruction.hole
+#print axioms BlockObstruction.tail
+#print axioms BlockObstruction.aggregate
