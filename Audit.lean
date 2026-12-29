@@ -4493,3 +4493,8 @@ open LinearMatroid
 #print axioms BlockWalk.twice
 #print axioms BlockWalk.transition
 #print axioms BlockWalk.arms
+#print axioms ReferenceChanges.persist
+#print axioms ReferenceChanges.bill
+#print axioms ReferenceChanges.capacity
+#print axioms ReferenceChanges.sandwich
+#print axioms ReferenceChanges.uniform

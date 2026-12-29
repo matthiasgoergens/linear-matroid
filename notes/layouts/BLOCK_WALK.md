@@ -1,5 +1,8 @@
 # Interpolate whole splits and merges by sorting the uncertain labels
 
+[Changing references](../cuts/REFERENCE_CHANGES.md) permits different
+outside decisions at each atom and recovers whole trees without anchors.
+
 The [minor walk](MINOR_WALK.md) charges one step per label whose
 status changes. Here a step can split a million labels into blocks,
 or join them back, for a cost controlled by the interaction across

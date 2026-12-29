@@ -721,6 +721,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RECTANGLE_SPAN`](batches/RECTANGLE_SPAN.md) — Matching reports that survive later contractions
 * [`REDIRECT`](lower-bounds/REDIRECT.md) — Finding every available one-comparison certificate
 * [`REFERENCE_BALL`](pivots/REFERENCE_BALL.md) — A whole neighbourhood of poor reference bases
+* [`REFERENCE_CHANGES`](cuts/REFERENCE_CHANGES.md) — Changing reference bases without losing the intermediate answers
 * [`REFINEMENT_HISTORY`](pivots/REFINEMENT_HISTORY.md) — Which greedy histories can a refinement tree produce?
 * [`REFIT`](exchanges/REFIT.md) — Recomputing the optima after deleting exceptions
 * [`REFRESH_SCREEN`](batches/REFRESH_SCREEN.md) — Round the same two pointers again in each minor

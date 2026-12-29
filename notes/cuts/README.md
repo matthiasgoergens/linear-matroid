@@ -23,6 +23,7 @@
 * [`PACKING_LAMINAR`](PACKING_LAMINAR.md) — A tree of quotas can have arbitrarily deep packings
 * [`PAIR_OVERLAP`](PAIR_OVERLAP.md) — Large overlap can coexist with perfectly balanced uncertainty
 * [`PATCH_COVER`](PATCH_COVER.md) — Exact optimisation from overlapping local rank bounds
+* [`REFERENCE_CHANGES`](REFERENCE_CHANGES.md) — Changing reference bases without losing the intermediate answers
 * [`RELEASE_CONTEXT`](RELEASE_CONTEXT.md) — One cut predicts every release
 * [`STOPPED_PRICES`](STOPPED_PRICES.md) — What fraction of the masks separate each pair?
 * [`WINDOW_GAP`](WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
