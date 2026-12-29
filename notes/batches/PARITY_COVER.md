@@ -1,5 +1,7 @@
 # Choosing all three roles by binary equations
 
+[The reserve bound](RANK_BATCH.md) lets us minimise the rank of the union of the three roles directly and pay it just once.
+
 The [batch test](BATCH_COVER.md) proposes triples (x,y,z). The
 active ones satisfy w(x) ≥ w(z). We want to hit them cheaply.
 Removing a middle y can dispose of a large rectangle of violations.

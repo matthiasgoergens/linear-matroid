@@ -1051,3 +1051,4 @@ import LinearMatroid.ParityCover
 import LinearMatroid.TripleTrim
 import LinearMatroid.TripleSample
 import LinearMatroid.MiddlePilot
+import LinearMatroid.RankBatch

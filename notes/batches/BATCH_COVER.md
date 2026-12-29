@@ -1,5 +1,7 @@
 # How far is a proposed basis from one legal batch?
 
+[One contraction](RANK_BATCH.md) charges all roles together at the rank of their union and permits new fundamental supports. This can save a linear term.
+
 [Reserving two assignments](MIDDLE_PILOT.md) charges the extra error to marked pairs enclosing an unmarked gap.
 
 [Sampling the endpoints](TRIPLE_SAMPLE.md) removes the trimming error and charges a growing multiplier only to the middle labels.
@@ -131,10 +133,10 @@ therefore exactly the original ones avoiding R. Apply the
 [fixed starting order test](BATCH_GRAPH.md).
 
 Thus the minimum number of labels to remove is the transversal
-number h of the bad triples on the original labels. Taking A = R,
-B = R ∩ W and K = R − W in (1) gives
+number h of the bad triples on the original labels. The stronger
+[reserve proof](RANK_BATCH.md) gives, for a minimum-cardinality R,
 
-    |W − G| ≤ D + |R ∩ W| + r(R) ≤ D + 2h.
+    |W − G| ≤ D + r(R) ≤ D + h.
 
 Here D is measured on the original instance. There is no assumption
 that D decreases under minors. The efficient two-shore test above

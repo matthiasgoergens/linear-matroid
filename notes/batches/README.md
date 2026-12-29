@@ -55,6 +55,7 @@
 * [`PARKED_EXTREMA`](PARKED_EXTREMA.md) — Parking the few keys that can beat a forecast
 * [`POSET_CUT`](POSET_CUT.md) — Reusing a public partial order in adaptive searches
 * [`PREFIX_PROBE`](PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
+* [`RANK_BATCH`](RANK_BATCH.md) — One contraction measures prediction error up to the batch gain
 * [`RARE_PROBE`](RARE_PROBE.md) — Failed probes pay for themselves
 * [`RECTANGLE_SPAN`](RECTANGLE_SPAN.md) — Matching reports that survive later contractions
 * [`REFRESH_SCREEN`](REFRESH_SCREEN.md) — Round the same two pointers again in each minor

@@ -1,5 +1,7 @@
 # Research status, 30 December 2026
 
+[One contraction](notes/batches/RANK_BATCH.md) estimates missed winners within the maximum batch gain for any proposed set. It charges the rank of a triple cover once. On a binary family a different support after contracting one label replaces a linear-rank triple cover.
+
 [A shared sample of middles](notes/batches/MIDDLE_PILOT.md) pays a constant per benchmark mark plus a surcharge on disjoint marked pairs enclosing unmarked gaps. It handles large complete products alongside shared extremes.
 
 [Sampling both endpoint roles](notes/batches/TRIPLE_SAMPLE.md) gives a linear-comparison cover for failed triples with expected cost at most (2+ε) times the endpoint bill plus O(H log(2H)) times the middle bill. Re-pairing through a shared middle saves one sampling factor.

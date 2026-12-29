@@ -4412,3 +4412,7 @@ open LinearMatroid
 #print axioms MiddlePilot.occupied
 #print axioms MiddlePilot.force
 #print axioms MiddlePilot.transfer
+#print axioms RankBatch.bound
+#print axioms RankBatch.ofHits
+#print axioms RankBatch.escape
+#print axioms RankBatch.actual
