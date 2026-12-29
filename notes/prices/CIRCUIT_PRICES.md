@@ -1,5 +1,7 @@
 # A range of prices per label excludes repeated circuits
 
+[Star gaps](../general/STAR_GAPS.md) improves the dependence on the number of excluded copies.
+
 **Update.** [Closing components](../general/SEAL.md) gives a general
 O(n (1 + log* n)²) expected comparison bound and a transfer for
 excluded direct sums without line bounds.

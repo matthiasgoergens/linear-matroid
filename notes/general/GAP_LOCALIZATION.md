@@ -1,5 +1,7 @@
 # Locate unresolved exchanges in small public blocks
 
+[Star gaps](STAR_GAPS.md) extends the parameter bound to repeated circuits of any fixed size.
+
 [Combining gap blocks with adaptive balls](../adaptive-tests/ASSIGNMENT_REGIONS.md)
 gives exact linear comparisons for trees of dense assignment regions.
 

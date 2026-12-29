@@ -4073,3 +4073,7 @@ open LinearMatroid
 #print axioms AssignmentRegions.cleanWalk
 #print axioms AssignmentRegions.localize
 #print axioms AssignmentRegions.keep
+#print axioms StarGaps.restore
+#print axioms StarGaps.nominate
+#print axioms StarGaps.volume
+#print axioms StarGaps.progress

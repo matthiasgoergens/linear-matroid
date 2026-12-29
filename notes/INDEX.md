@@ -823,6 +823,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STAIRCASE_RATE`](structure/STAIRCASE_RATE.md) — A fixed staircase is enough to capture the general comparison problem
 * [`STAR_DELETION`](certificates/STAR_DELETION.md) — Leave two improving exchanges per outsider
 * [`STAR_ENTROPY`](entropy/STAR_ENTROPY.md) — Learning any graph of comparisons in O(n + H)
+* [`STAR_GAPS`](general/STAR_GAPS.md) — Localising exchanges while leaving a few competitors per row
 * [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect
 * [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time
 * [`STOPPED_PRICES`](cuts/STOPPED_PRICES.md) — What fraction of the masks separate each pair?

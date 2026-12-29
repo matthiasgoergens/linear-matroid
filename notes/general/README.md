@@ -30,5 +30,6 @@
 * [`SEAL`](SEAL.md) — Closing a component when it grows too large
 * [`SPARSE_SCOPES`](SPARSE_SCOPES.md) — Linear comparisons for fractional covers by local exchange graphs
 * [`SPLIT_CODE`](SPLIT_CODE.md) — One forest for every split
+* [`STAR_GAPS`](STAR_GAPS.md) — Localising exchanges while leaving a few competitors per row
 * [`TURN_REPLAY`](TURN_REPLAY.md) — Count changes of direction across many bases
 * [`UNSEEN_FLOOD`](UNSEEN_FLOOD.md) — Count the winners an outsider will bring in
