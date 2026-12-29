@@ -17835,3 +17835,20 @@ solver, and the LOCAL_CUT choice with D(M,J) ≤ 2K).
 
 With this, every item I had listed as unchecked in the chain under
 HYBRID_PASSES / FUTURE_TREES has been read.
+
+## SPLIT_WIDTH checked (one-bit cut, tree cutting)
+
+Read at 7a9f5e3 through "Exact solution on a tree of bounded
+cost"; fine, with the PORT_TREE table solver still not re-read.
+
+- low − r(P) = λ(M|P); high − r(P) = r(A ∪ Y) + r(B ∪ X) − r(P)
+  − r(E) = λ(M/P). The first rises and the second falls with P by
+  minor monotonicity of λ.
+- min(a,b) is zero at both ends and unimodal on every chain, with
+  unit steps, so its positive and negative variation both equal
+  the peak; a maximising P placed first shows sharpness. Hence
+  d_e = 2w_e as PROJECTED_VARIATION uses.
+- U − R increasing: f(P,x∧y) + f(Q,x∨y) ≤ f(P,x) + f(Q,y) and
+  u(P,x∧y) ≤ u(Q,y).
+- Cutting: two residual children below t give < 2t; ≤ n/t first
+  cuts; degree repair adds ≤ Σ h = 2n/t; 3k/(128(k+1)) < 1/24.
