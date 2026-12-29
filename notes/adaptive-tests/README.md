@@ -19,6 +19,7 @@
 * [`DENSE_ASSIGNMENT`](DENSE_ASSIGNMENT.md) — Exact selection with dense eligibility and sparse exceptions
 * [`EXTREMA_PACKING`](EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries
 * [`EXTREMA_SHADOW`](EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
+* [`FACE_REPAIR`](FACE_REPAIR.md) — Redistribute sampled demand while keeping tight prefixes
 * [`GUARDED_CUBES`](GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs
 * [`HIDDEN_EXTREMA`](HIDDEN_EXTREMA.md) — Hiding a linear basis change from adaptive set extrema
 * [`LAYER_DEMAND`](LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list

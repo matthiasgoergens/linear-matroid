@@ -4332,3 +4332,4 @@ open LinearMatroid
 #print axioms PilotBreadth.throughMinor
 #print axioms PilotBreadth.stitch
 #print axioms PilotBreadth.generate
+#print axioms FaceRepair.repair

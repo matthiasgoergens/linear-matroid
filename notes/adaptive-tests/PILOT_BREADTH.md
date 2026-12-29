@@ -1,5 +1,7 @@
 # Count capacity increases instead of resource types
 
+[Redistributing sampled demand](FACE_REPAIR.md) extends the capacity bound to bounded private blocks. For example, the repeated union can include a private matroid on every block.
+
 Let N be **any** matroid. Select a cheapest maximum-size set that
 can be partitioned into k independent sets of N. For example we can
 pack k forests, with the individual forests determined for free

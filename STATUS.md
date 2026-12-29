@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Redistributing sampled demand](notes/adaptive-tests/FACE_REPAIR.md) extends the capacity bound to bounded private blocks. For example, the repeated union can include a private matroid on every block.
+
 [Counting capacity increases](notes/adaptive-tests/PILOT_BREADTH.md) gives expected linear comparisons for the union of k copies of any matroid when k ≥ L^(1+η) for any fixed η > 0, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.
 
 [One comparison per external threshold](notes/adaptive-tests/PILOT_THRESHOLD.md) gives exact expected O(n + h L 2^O(√log₂(2L))) comparisons for bounded blocks coupled through h hidden bits. This includes matching with arbitrary eligibility and h slot types on every weight order, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.

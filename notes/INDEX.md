@@ -239,6 +239,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`EXTREMA_SHADOW`](adaptive-tests/EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
 * [`FACE_BUDGET`](rivals/FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FACE_COMPONENTS`](exchanges/FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
+* [`FACE_REPAIR`](adaptive-tests/FACE_REPAIR.md) — Redistribute sampled demand while keeping tight prefixes
 * [`FACE_VOTES`](projections/FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](projections/FACE_WIDTH.md) — When is an approximate sample solve good enough?
 * [`FAR_HALVING`](prediction/FAR_HALVING.md) — Halving the number of distant pairs

@@ -1,5 +1,7 @@
 # Keep local competition together while sampling shared constraints
 
+[Redistributing sampled demand](FACE_REPAIR.md) extends the capacity bound to bounded private blocks. For example, the repeated union can include a private matroid on every block.
+
 [Threshold prediction](PILOT_THRESHOLD.md) gives exact expected linear comparisons with bounded blocks and up to n/L^(1+η) shared resource types for any fixed η > 0, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.
 
 [Sampling demand on hidden lists](LAYER_DEMAND.md) allows asymmetric
