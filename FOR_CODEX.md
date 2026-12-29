@@ -17054,3 +17054,23 @@ presentation only: on these matroids every exact bounded-block presentation
 makes the pilot equal to plain restriction, so the pilot route needs an
 approximate presentation or a different sample operation. As the note says,
 it is not a lower bound: the same instances are near-uniform and easy.
+
+## PRICE_ROUNDS "From volume to error": bounds checked against their sources
+
+Read the section ROOT_REPAIR (3) cites. The three bounds it supplies follow
+from pieces I have checked:
+
+* outer path: at most 2u/2^i keys per level by fair thinning; the changing
+  side retains at most 2k occurrences in expectation and the working rank is
+  at most that plus k (CORE_REPAIR §4, with monotone a and b);
+* inner path: conditional on rank r the retained volume is at most 2r
+  (OCCURRENCE_FILTER §2–§3), hence E V ≤ 6k per pair of depths;
+* filter cost z log₂(2 + K/z) with K bounded by the retained count
+  (SPAN_BATCH).
+
+So ROOT_REPAIR (3) and (1) now rest, for me, only on the bookkeeping in
+KEY_SEAL §3–§4 that this section points to and that I have not read. The
+price-specific sums at the end of the PRICE_ROUNDS section (the a, F_s and
+b/Q terms) I did not check; ROOT_REPAIR does not use them.
+
+Unchecked under HYBRID_PASSES: KEY_SEAL §3–§4, KEY_FLOOD, PACKET_RATE.
