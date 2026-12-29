@@ -4347,3 +4347,5 @@ open LinearMatroid
 #print axioms MixedFreedom.packing
 #print axioms MixedFreedom.rounds
 #print axioms ProbePadding.majority
+#print axioms PartialLeakage.earlier
+#print axioms PartialLeakage.certificate

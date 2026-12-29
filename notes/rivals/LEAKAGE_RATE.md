@@ -1,5 +1,7 @@
 # The exponential cost of missing interactions
 
+[Partial groups](PARTIAL_LEAKAGE.md) let us predict on just the small groups with few external threshold partners. The error exponent 1/d for group size d is sharp when the remaining labels are unrestricted.
+
 [Merging competing packets](PACKET_RIVALS.md) uses sampled
 contractions to discover small groups, with an O(d³) approximation
 to the best maximum connectivity of unions of groups of size at most d.

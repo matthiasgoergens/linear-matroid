@@ -1,5 +1,7 @@
 # When independent sampling fails, look for frequent threshold partners
 
+[Partial groups](PARTIAL_LEAKAGE.md) let us predict on just the small groups with few external threshold partners. The error exponent 1/d for group size d is sharp when the remaining labels are unrestricted.
+
 [Competition under random contractions](RIVALS.md) recovers the
 bins of a nested quota system and their order up to reversal.
 Relative partner scores suffice even when absolute scores are small.

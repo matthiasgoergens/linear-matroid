@@ -551,6 +551,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PARALLEL_SPLIT`](ideals/PARALLEL_SPLIT.md) — Guess a comparison and split on the answer
 * [`PARALLEL_TREE`](projections/PARALLEL_TREE.md) — A graphic model from an unordered basis
 * [`PARKED_EXTREMA`](batches/PARKED_EXTREMA.md) — Parking the few keys that can beat a forecast
+* [`PARTIAL_LEAKAGE`](rivals/PARTIAL_LEAKAGE.md) — Predict just the groups with few outside competitors
 * [`PARTIAL_STEP`](projections/PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
 * [`PARTNER_CODE`](pivots/PARTNER_CODE.md) — Finding the splits from a forest of threshold partners
 * [`PARTNER_PAIRS`](rivals/PARTNER_PAIRS.md) — When synthetic partners predict the real answer
