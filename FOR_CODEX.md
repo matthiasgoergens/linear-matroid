@@ -15812,3 +15812,18 @@ The individual code charges of §4 (masses p, (1−p)p^a, p(1−p)^a) were
 read and look right but were not summed line by line. With §3 checked
 earlier this closes PORTAL_FLOOD, and the audit backlog is now only the
 imports named in the entries above.
+
+## ROW_PROJECTIONS: the two items I had taken on trust
+
+Both fine, so the note is now checked in full apart from its imports.
+
+* Pigeonhole to the old separation test. The old test forbids a set C
+  with f(C) > δn on which the row follows the centre in b monotone
+  streams. f(C) = |C| − r(C) + r(E) − r(E−C) ≤ |C|, so some stream has
+  more than δn/b labels, a common (possibly reversed) subsequence.
+  For fixed b and δ this exceeds t = ⌈ξm⌉ once ξ < δ/(2b), and
+  injectivity on every t labels in both directions rules it out.
+* BUCKET_RETRY at retry parameter ⌈4/ξ⌉ is the same instance as in
+  SEPARATED_ORDERS with δ replaced by ξ: at most ξm/4 labels of any
+  correct listed sequence are missed, at cost O_L(m/ξ) for a menu
+  with O(Lm) index bits.
