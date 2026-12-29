@@ -4317,3 +4317,9 @@ open LinearMatroid
 #print axioms RunPrices.cell
 #print axioms RunPrices.chunks
 #print axioms RunPrices.descent
+#print axioms CoordinateOwners.uniqueFree
+#print axioms CoordinateOwners.inactive
+#print axioms CoordinateOwners.collision
+#print axioms CoordinateOwners.oneBlock
+#print axioms CoordinateOwners.budget
+#print axioms CoordinateOwners.charge

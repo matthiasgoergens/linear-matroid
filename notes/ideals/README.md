@@ -4,6 +4,7 @@
 
 * [`AREA_GAIN`](AREA_GAIN.md) — Pricing comparisons by the area they save
 * [`CONTRACTION_COST`](CONTRACTION_COST.md) — Knowing where the mistakes are can cost a logarithm
+* [`COORDINATE_OWNERS`](COORDINATE_OWNERS.md) — Few tight sets can still hide the competitors
 * [`ESSENTIAL_IDEALS`](ESSENTIAL_IDEALS.md) — Which quota implications can we add for free?
 * [`GROUP_PRICES`](GROUP_PRICES.md) — The exact cost of making labels interchangeable
 * [`GUARD_CHUNKS`](GUARD_CHUNKS.md) — Keep retired chunks in the next comparison problem

@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Hidden coordinates](notes/ideals/COORDINATE_OWNERS.md) force Θ(log log n) comparisons to choose sparse competitor lists on a family of two-basis transversal inputs with few tight witnesses. The bound concerns this preparation, and the family itself admits linear comparisons.
+
 [Runs of quota membership](notes/ideals/RUN_PRICES.md) extend the local price bound to arbitrarily large overlapping sets when the row order has n 2^O(L) total runs across labels. Four public lists per run suffice to localise the hidden owners.
 
 [Local prices](notes/ideals/LOCAL_PRICES.md) let a hidden collection of overlapping sets protect incoming exchanges. For matroids presented by f upper quotas of size at most 2^O(L), exact optimisation takes expected O(n + f L^(1+η)) comparisons for every fixed η > 0, with L = ⌈H log₂(2H)⌉ and H = 1 + log* n.

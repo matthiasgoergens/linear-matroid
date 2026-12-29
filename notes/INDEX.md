@@ -160,6 +160,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CONTEXT_TRANSFER`](rivals/CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
 * [`CONTINUATIONS`](boundaries/CONTINUATIONS.md) — Exactly what can a continuation ask?
 * [`CONTRACTION_COST`](ideals/CONTRACTION_COST.md) — Knowing where the mistakes are can cost a logarithm
+* [`COORDINATE_OWNERS`](ideals/COORDINATE_OWNERS.md) — Few tight sets can still hide the competitors
 * [`CORE_PRODUCT`](structure/CORE_PRODUCT.md) — How much difficulty survives connecting the pieces?
 * [`CORE_REPAIR`](repair/CORE_REPAIR.md) — New winners pay for releasing the rows
 * [`COUNT_COVER`](batches/COUNT_COVER.md) — Distinguish changes of greedy counts without fitting their values
