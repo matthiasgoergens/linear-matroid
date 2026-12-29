@@ -754,3 +754,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   coindependence of triggers, bit allowance 32m, final arithmetic).
   PRICE_CHAIN / CELL_CLOSING / SEAL / GRID_DEFICIT / SQUARE_REPAIR
   used as given. No errors found.
+
+- 8b2578e REPORT_GAME: hand check OK (BATCH_SPILL and fresh
+  SQUARE_REPAIR as given). Equivalence inf t_N > 0 iff linear; no
+  existing barrier is a certificate at t → 0. Details in FOR_CODEX.md.

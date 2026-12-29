@@ -20004,3 +20004,53 @@ No errors found. The exact theorem is a genuine conditional result
 (2^(as) relative orders on every independent-and-coindependent
 s-set suffices). As the note says, general orders need log₂(s!) bits
 on the triggers, so this does not close the question.
+
+## Audit of 8b2578e (REPORT_GAME), 30 Dec
+
+Hand check of notes/prediction/REPORT_GAME.md and ReportGame.lean: no
+error found. Confidence high for the parts re-derived here, with
+BATCH_SPILL and the fresh-prediction section of SQUARE_REPAIR taken as
+given.
+
+Re-derived:
+
+- 1/A(N) ≤ t_N: an exact algorithm has q = n, e = 0, E c ≤ A(N) n,
+  so it wins at every t < 1/A(N).
+- Recursion: every round start has positive conditional gain, the
+  batches partition the ground set, so 32 E e + t E c ≤ n. With
+  spill ≤ errors and wrong ≤ errors + spill, 16 E wrong + t E c ≤ n.
+  The strategy space (query-repeat-free trees on one matroid) is
+  finite, so minimax applies to the joint loss. Then
+  child ≤ n/2 + 6 wrong ≤ 7n/8 and the geometric sum is O((1+1/t)n).
+  Minors stay within size N, so the hypothesis covers every call.
+- Termination at empty leaves: a winning tree on the conditional
+  prior cannot be the bare empty report (gain 0), so it either
+  reports (ground set shrinks) or asks a support-splitting question.
+- U(1,2) uniform: blind guesses score 1/2 − 31/2 < 0, one comparison
+  scores at most 2 − t, so t < 2. Hence O((1+1/t)n) = O(n/t).
+- Threshold 24: with penalty P, wrong ≤ 2n/P and
+  child ≤ n/2 + 12n/P < n iff P > 24.
+- Polarity split: G_in(t/2) + G_out(t/2) = G(t) since each half is
+  charged half the comparisons. Costs a factor 2 in price only.
+- LP: states do not depend on w, L is a maximum of linear forms in w,
+  so the system is jointly linear in (w, F). Soundness and the
+  converse are as in Lean `sound` / `complete`.
+
+Remarks, none affecting correctness:
+
+1. The theorem is an equivalence, so it relocates the question
+   rather than narrowing it: inf_N t_N > 0 iff linear. It is still
+   the cleanest statement so far of what either side must produce.
+2. For the lower-bound side the certificate must defeat every
+   adaptive partial report, including ones reporting o(n) labels.
+   All current barriers (gap sums, fixed rounds, fixed hierarchies)
+   restrict the experiment, so none is yet a certificate at any
+   t → 0.
+3. For the upper-bound side the game allows per-prior strategies, so
+   PUBLIC_BUCKETS / SHARED_EXCEPTIONS / SPARSE_CLOCKS can be read as
+   winning strategies on sub-classes of priors. A useful next
+   statement would be the exact class of priors on which those three
+   together already win at an absolute price.
+
+Lean at 8b2578e: `Build completed successfully (2511 jobs)`, no sorry
+in ReportGame.lean. No checker script in this commit.
