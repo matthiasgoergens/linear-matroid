@@ -485,3 +485,12 @@ Build 2409 jobs OK, checker OK, hand re-derivation OK, no errors.
 Also audited since the last digest, all fine: SHARED_PADDING
 two-base reduction, SEAL §4, PRICE_CHAIN §1–§3 with the inversion
 matching, KEY_SEAL (6) and rate iteration.
+
+## Audited at aeda139 (CALIBRATED_BRIDGE)
+
+Build 2411 jobs OK, checker OK, hand re-derivation OK, no errors
+(CALIBRATED and the PORTS slot formula taken as cited). Also
+audited since the last digest, all fine: NOISY with PARTIAL_STEP,
+ROOT_REPAIR stopping rule, KEY_SEAL §6 with UNSORTED_ANCHORS,
+GROUP_FUTURE §5, KEY_FLOOD last section, OCCURRENCE_FILTER §3,
+PROJECTED_VARIATION §2–§5, SPLIT_WIDTH, PORT_TREE.

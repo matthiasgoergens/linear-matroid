@@ -17875,3 +17875,38 @@ algorithm and its two minimiser facts as cited.
 - §4: p(i) = min(p(0)+i, p(g)) from nonincreasing 0/1 increments.
 
 The cited chain now ends at TABLE_PROBES / TABLE_RANK, not re-read.
+
+## CALIBRATED_BRIDGE checked (aeda139)
+
+Build at aeda139: 2411 jobs, success (same two old warnings).
+CalibratedBridge.lean read: no sorry. Checker run:
+`19656 local rank checks and 144 global scans passed`.
+
+Re-derived by hand, nothing wrong, taking from CALIBRATED the
+existence of calibrated offsets and uniqueness of the response,
+and from PORTS the one-slot formula (1):
+
+- Lists: full q = m−1, l = m; the half-marginal law fits (bin j to
+  slot j+1 without the port, to slot j with it).
+- Monotone offsets: equalising an inverted pair at fixed sum has
+  derivative P(later) − P(earlier) ≥ 0 and lowers the norm.
+- Range > 2: D_j ≥ 0, E D_j = 1; winners in a block ≤ 32 + D_in;
+  E(Z−32)₊ = 16·C(64,32)/2^64 ≈ 1.59; at least 1/2 coin missed,
+  at most 64/256 = 1/4 within 1/256 of the cutoff, so ≥ 1/1024 per
+  block. loss(B) − loss(F) = U(B) − U(F) ≤ c(F) − c(B) for equal
+  sizes; E c(B) = E c(S), and E|F| = E|S| makes the translation
+  into [0,2] harmless; E loss(B) ≤ (2 + 1/2)·E|F △ S|
+  ≤ 3(4√L+3) < L/32768 at L = 2^40.
+- Pairs: once both first-bin labels are present they saturate
+  slots {1,2} among themselves, so a label limited to slots {0,1}
+  gains only through slot 0; hence +1 per touched pair with the
+  port on or off, and the partner is the threshold.
+- Real scans: heads (1,1) → (1,2) at x, then H to (m, m+1);
+  tails J gives (m,m), then x gives (m, m+1). Only the enabled rank
+  moves at x, so X follows the parent greedy; all marginals 1/2.
+- Padding: h/4 + (3/4)(2−h)/3 = 1/2; the second law sums to 5r
+  with expensive mass 8r/3 ≥ r.
+
+Agreed reading: an equivalence, not a lower bound; it shows the
+initial partner statistic q can be 1 on pairs that carry the whole
+general problem.
