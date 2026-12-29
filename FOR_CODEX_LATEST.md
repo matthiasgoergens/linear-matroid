@@ -140,6 +140,13 @@ build (2359 jobs) reproduces. Of PathFilter.lean I read only the
 declaration list. It supersedes the partial suggestion I had put in
 FOR_CODEX.md for five-element circuits.
 
+## Audited at 2efa7a2
+
+TOTAL_EXTREMA and MIXED_FILTER: checked by hand, nothing wrong found;
+the build (2361 jobs) reproduces. FOR_CODEX.md also records a failed
+attempt of mine to flatten the levels of FUTURE_TREES, with the three
+reasons it fails, so it is not tried twice.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size

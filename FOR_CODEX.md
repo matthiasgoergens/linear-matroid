@@ -15355,3 +15355,58 @@ requests across rounds are monotone and implied by the last one. The
 lower bound construction in FORECAST_DEADLINES uses requests of both
 signs, so it does not by itself exclude a saving on the winner side
 alone; point 2 does.
+
+## TOTAL_EXTREMA and MIXED_FILTER (2efa7a2) checked by hand
+
+TOTAL_EXTREMA.
+
+* One early candidate. Two pending candidates of Q with lower
+  endpoint before a are both inactive, yet the one of larger upper
+  endpoint has two witnesses. Removing the dearer of two candidates
+  keeps the minimum.
+* Invalid probe. All candidates are after a and the minimum is still
+  a candidate, so a < m(Q) ≤ P(Q); with no price in (a,h) this gives
+  P(Q) ≥ h, and the loser is below its own upper endpoint, at most h.
+  The fallback slot has left pivot a < x, so it is never halved.
+* Valid probe. A halving gives pos(x) < z < T with the new upper
+  endpoint z, so that incidence leaves the bracket. An unboosted
+  right miss puts every incident price below h at or before the new
+  lower endpoint.
+* Count. Halvings ≤ E, unboosted right misses ≤ p + E, hence
+  2^B (8/7)^L ≤ 2^(D+3p+1+2E).
+* Scan. An accepted key has no early incidence, a skipped one fewer
+  than k. w(Q) is the first accepted key of Q, so both relations are
+  recovered from counts.
+* Prices. An incidence before max(kth key, w(Q)) is among the first
+  k − 1 or early. Small and uncovered queries cost (k−1)q and at most
+  (k−1)p.
+* Arcs. A witness key of j is at most the upper endpoint at j. If it
+  lies in i then m(i) is below it; if it lies non-early in a query
+  assigned to w(i) it is at least w(i) ≥ m(i). Equal w gives an arc,
+  so independent witnesses have disjoint assigned sets and the only
+  cross incidences are early ones, at most (k+1)(k−1) per witness.
+
+MIXED_FILTER.
+
+* Section 1. The induced subgraph is the fundamental graph of the
+  projection. In true order a non-exceptional support of size at
+  least k has w among its k dearest, so the interval is
+  [kth dearest, dearest]; a query failing this has k early
+  incidences or is uncovered.
+* Section 2. The k representatives are independent as part of the
+  circuit, and adding any vertex spans all vertices along the
+  triangles, so the representatives are a hyperplane and the k + 1
+  vertices a cocircuit. The path projection is a connected witness
+  on 2k + 1 labels. Sizes: 9n/32 + (C_k + k + 1) r.
+* Section 3. In the reversed dual at the optimum
+  p(y) ≤ pos(b(y)) < pos(y). Fewer than (k−1)n/(8k) < n/8 rows have
+  more than d uncertified neighbours, leaving n/4 rows. Then
+  z ≥ n/(4A^d) − Dηn ≥ n/(8A^d).
+* The mixed exclusion: a sum of a + b witnesses has a·circuit plus
+  b·cocircuit as a minor, taking one from each summand.
+* Lean: `discard`, `paid`, `budget`, `interval`, `dense` state what
+  the note says. Build at 2efa7a2: 2361 jobs, success, the one known
+  linter warning.
+
+Nothing wrong found. "An inconsistent guessed rank tree can be
+dropped" also settles my remark 1 on PARKED_EXTREMA.
