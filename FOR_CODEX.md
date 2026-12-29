@@ -20104,3 +20104,51 @@ Remarks, none affecting correctness:
    REPORT_GAME is per prior, the missing link is exactly a posterior
    version: the induced law on a typical block given the cheap
    transcript should itself be a losing prior at price ~1/j.
+
+## Audit of 8d621be (PUBLIC_DENSITY), 30 Dec
+
+Hand check of notes/cuts/PUBLIC_DENSITY.md and the new Lean lemmas
+(cover, strip, flow, commonCut, cutApart): no error found.
+Confidence high; the statement is self-contained apart from matroid
+partition and Dilworth.
+
+Re-derived:
+
+- Rounding: two of the K+1 fractional parts share a bin, so some
+  1 ≤ k ≤ K has frac(kρ) ≤ 1/K or frac(k(1−ρ)) ≤ 1/K.
+- Partition: a set of copies with support A has size
+  ≤ p|A| ≤ kρ|A| ≤ k r(A). Parallel copies never share an
+  independent set, so projections stay independent.
+  Σ_i gap(B_i,S) ≤ k r(S) − p|S| = k slack(S) + f|S|.
+- Dual identities slack*(E−S) = slack(S) and
+  gap*(E−B,E−S) = gap(B,S) both check out from
+  r*(X) = |X| − r(E) + r(E−X).
+- Constant: K = ceil(√(n/Δ)) gives ≤ 2√(nΔ) + Δ ≤ 3√(nΔ) as Δ ≤ n.
+- Example: density check t(m−1)/m ≤ min(t, m−1); slack b/m, gap b,
+  n = 2mb, so gap = √(nΔ/2).
+- Ideals: r(I) = |G ∩ I|, slack(I) ≤ ηn + M₀; D ∪ (any part of L)
+  is an ideal since L is an antichain of the full order.
+- Strip edit: removals ≤ gap(B,D), additions ≤ gap(B,D ∪ L).
+- Matching: Hall, leaving = gap(B,I), none entering; the edge order
+  is a strict partial order; antichains ⇔ single-ideal crossings.
+
+Remark (mine, derived here only, medium confidence). Weight prefixes
+are ideals in the sense used: r(P) = |G ∩ P| and a matched outsider
+in P has its winner in P. CRITICAL_DENSITY gives
+E max_P slack(P) = o(n) over all prefixes. So on the critical priors
+the same public B has, with probability → 1,
+
+    0 ≤ |G ∩ P| − |B ∩ P| = o(n)   for every prefix P at once.
+
+Ordering matched edges by weight ((a,b) before (c,d) if b < c), the
+same Dilworth argument splits all of G−B → B−G into o(n) chains that
+are increasing in weight, and Σ over matched edges of the number of
+positions spanned is o(n²). So a basis chosen with no comparisons is
+already near-optimal in weight profile on every hard prior. I do not
+claim more than that: the chains are weight-ordered sequences of
+matched pairs, not exchange paths. This uses no blocks, so it is not weakened by the "error is
+relative to n" caveat for single layers, but it also does not bound
+|B − G|.
+
+Lean at 8d621be: `Build completed successfully (2513 jobs)`, no
+checker script in this commit.

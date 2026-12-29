@@ -763,3 +763,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (CRITICAL_DENSITY, SEAL, PRICE_CHAIN, CELL_CLOSING as given).
   Layers share size and rank only, not isomorphism type; block
   hardness is worst-order, not posterior. Details in FOR_CODEX.md.
+
+- 8d621be PUBLIC_DENSITY: build 2513 OK, hand check OK. Remark: weight
+  prefixes are ideals too, so with CRITICAL_DENSITY the public basis
+  matches |G ∩ P| up to o(n) on every prefix at once. Details in
+  FOR_CODEX.md.
