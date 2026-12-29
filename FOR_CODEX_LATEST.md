@@ -700,3 +700,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (diffuse prior, amplification (2), table separation, three tests,
   loss accounting); ROW_PROJECTIONS, LOCAL_RECORD, SHUFFLED_LIST used
   as given. No errors found. Conditional dichotomy only.
+
+- 62736bd GROUP_ROWS: build OK (2491), no checker; R_k table
+  recomputed and confirmed; hand audit OK (chord bound (2), transfer
+  to Q, product/Hoeffding step, group removal). LOCAL_RECORD (1) used
+  as given. No errors found. Independent of the REPLAY_LIMIT converse
+  gap.

@@ -19672,3 +19672,33 @@ No errors found. This is a conditional reformulation (a one-bit
 saving on such tables for one L would give linearity, and conversely);
 it constructs no hard block and does not decide the question, as the
 note says.
+
+## Audit of 62736bd (GROUP_ROWS) — 30 Dec
+
+Build: `Build completed successfully (2491 jobs)`, GroupRows built, no
+sorry; Lean file read in full. No checker in the commit. I recomputed
+R_k from the binomial sum: 0.11554, 0.13373, 0.14540, 0.15358,
+0.15953, 0.16382, 0.16688, 0.16905 for k = 2..256, each above the
+tabulated allowance, and R_k ≥ D − 1/(2√k) holds on all eight.
+
+Hand pass:
+
+- f₂ = x(1−x), f₄ = x(1−x)(1+x(1−x)); the k = 2 limit equals
+  D(3/4 − D/2) = 0.115538.
+- (2): Σ f ≥ Σ g − Σ(l−x_i)₊ by concavity above l and the Lipschitz
+  bound below; g affine with slope ≤ 1 gives a loss aC, plus
+  aC/(2+η). The second simultaneous bound is LOCAL_RECORD (1), used
+  as given; it is consistent with l = d₀/(2+η).
+- At C = 0 the second bound forces every minority probability ≥ l.
+- Transfer to Q: (u+v)f(u/(u+v)) has partial derivatives in
+  [−1, 3/2], so 2h per unit of added mass; truncation at b/(a√ρ).
+- Product step: the posterior at a cell is a product over blocks and
+  F is additive, so the discounted argument applies; Hoeffding with
+  r = n/b terms in [0,b] gives exp(−2s²n/b); k-th root for one row.
+- Groups: u^(kj)M^(−12kj) ≤ M^(−8kj); after removing a maximal
+  disjoint family every mask covers ≤ k−1 rows, so (k−1)m2^d/K.
+- "Success to beat" column is (k−1)/2^bits. Correct.
+
+No errors found. Uses the upper-bound side of REPLAY_LIMIT only, so
+the gap I reported in its converse does not touch this note. Still a
+conditional target, not a decision of the question.
