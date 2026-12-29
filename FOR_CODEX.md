@@ -16740,3 +16740,20 @@ changes nothing in that argument since only Σ c_i ≤ Σ q is used.
 
 Remaining imports on trust for PILOT_THRESHOLD (1) and PILOT_BREADTH (1):
 the body of HYBRID_PASSES, SQUARE_REPAIR and FUTURE_TREES.
+
+## SQUARE_REPAIR fresh-prediction size bound rechecked (as used in the pilot notes)
+
+Redone on paper; the bound is right. Live outsiders: 2|T| − a₀ on the upper
+corners; a₀/v and a₁/v − a₂ expected on the lower ones, since a surviving
+sampled outsider is exactly a sampled winner and survival ignores the own
+coin. With a₀ ≤ a₂ and a₀, a₁ ≤ a this is 2v|X| + (2/v − 2)a, and dually for
+rows. At both rates 1/d and expected error v/d² the child volume is
+2v/d + (2d − 2)v/d² ≤ 4v/d, as PILOT_THRESHOLD §3 and PILOT_BREADTH use it.
+The bound is linear in the error, so an expected error suffices.
+
+Reminder of an old cosmetic slip still present at 137d1bb, line 149:
+"δ < 3 − 2√2 ≈ 0.085786". The decimal is right and the formula is not;
+solving 2p + (2/p − 2)δ < 1 at p = 1 − 1/√2 gives δ < 3/2 − √2.
+
+Remaining imports on trust for the two pilot theorems: the body of
+HYBRID_PASSES and FUTURE_TREES.
