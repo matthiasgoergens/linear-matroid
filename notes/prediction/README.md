@@ -16,6 +16,7 @@
 * [`CROSS_CONTEXT`](CROSS_CONTEXT.md) — Learning how blocks interact from a random cut
 * [`CROSS_TESTS`](CROSS_TESTS.md) — Comparing many potential exchanges together
 * [`CUT_ENTROPY`](CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
+* [`DECISION_TEST`](DECISION_TEST.md) — What would decide the linear comparison question?
 * [`DUEL_BATCH`](DUEL_BATCH.md) — Linear lists of approximate bases
 * [`DUEL_RACE`](DUEL_RACE.md) — A randomised test of two approximate bases
 * [`DUEL_SAMPLE`](DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?

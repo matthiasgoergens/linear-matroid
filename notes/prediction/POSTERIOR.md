@@ -1,5 +1,7 @@
 # How much do we need to learn per comparison?
 
+[A two-sided test](DECISION_TEST.md) gives local inequalities for a counterexample and a way to rule one out using cheap exits.
+
 [Noisy majorities](../sampling/NOISY_CORE.md) allow mistakes in a recursive
 auxiliary problem. For restrictions the best expected score is
 a distance to a transformed basis polytope at balanced rank.

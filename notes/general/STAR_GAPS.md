@@ -1,5 +1,7 @@
 # Localising exchanges while leaving a few competitors per row
 
+[Chunk prices](CHUNK_PRICES.md) extend the iterated-logarithm dependence on packing size to arbitrary excluded direct sums.
+
 Fix k ≥ 1. Write t ≥ 1 for an upper bound on the number of copies
 of the (k+1)-element circuit that can occur **together as a direct
 sum in a minor**. Put H(t) = 1 + log* t. We can find a minimum basis

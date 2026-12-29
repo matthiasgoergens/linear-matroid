@@ -124,6 +124,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CHOICE_RETURN`](batches/CHOICE_RETURN.md) — Choosing the better direction at no asymptotic cost
 * [`CHOICE_SPAN`](batches/CHOICE_SPAN.md) — Choosing a comparison direction separately for every target
 * [`CHOICE_TREE`](prediction/CHOICE_TREE.md) — Choosing among exponentially many candidate bases
+* [`CHUNK_PRICES`](general/CHUNK_PRICES.md) — One extra group of competitors per outsider
 * [`CIRCUIT_BIRTH`](boundaries/CIRCUIT_BIRTH.md) — Inserting an unordered batch into a solved matroid
 * [`CIRCUIT_FOREST`](trees/CIRCUIT_FOREST.md) — Which circuits can one laminar relaxation preserve?
 * [`CIRCUIT_PRICES`](prices/CIRCUIT_PRICES.md) — A range of prices per label excludes repeated circuits
@@ -186,6 +187,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DATE_FRONTIER`](prices/DATE_FRONTIER.md) — Encode dates by inserting into a live list
 * [`DEADLINE`](prices/DEADLINE.md) — Which late replies are really needed?
 * [`DECISION_PRICE`](entropy/DECISION_PRICE.md) — A price per certified decision on the hardest priors
+* [`DECISION_TEST`](prediction/DECISION_TEST.md) — What would decide the linear comparison question?
 * [`DEFECT_ROUTES`](adaptive-tests/DEFECT_ROUTES.md) — Pairing every prediction error through a distinct local rank loss
 * [`DEFERRED`](boundaries/DEFERRED.md) — How much order does a reusable summary need?
 * [`DELAYED_BOUNDARY`](boundaries/DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge

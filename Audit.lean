@@ -4103,3 +4103,9 @@ open LinearMatroid
 #print axioms WindowDecoder.strict
 #print axioms WindowDecoder.step
 #print axioms WindowDecoder.budget
+#print axioms ChunkPrices.separators
+#print axioms ChunkPrices.before
+#print axioms ChunkPrices.crossing
+#print axioms ChunkPrices.twoGroups
+#print axioms ChunkPrices.roundBound
+#print axioms ChunkPrices.accumulate

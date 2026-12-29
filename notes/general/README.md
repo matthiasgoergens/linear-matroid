@@ -4,6 +4,7 @@
 
 * [`AMBIGUOUS_FLOOD`](AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
 * [`CHANNEL_RAMPS`](CHANNEL_RAMPS.md) — One spectral ramp per active label
+* [`CHUNK_PRICES`](CHUNK_PRICES.md) — One extra group of competitors per outsider
 * [`CUT_REPLAY`](CUT_REPLAY.md) — A distribution of competing blocks that tests every completion
 * [`DENSE_SEAL`](DENSE_SEAL.md) — Nominate or describe a smaller forest
 * [`DISAGREEMENT_CLOCK`](DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt

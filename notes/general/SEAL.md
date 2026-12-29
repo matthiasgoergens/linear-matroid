@@ -1,5 +1,7 @@
 # Closing a component when it grows too large
 
+[Chunk prices](CHUNK_PRICES.md) extend the iterated-logarithm dependence on packing size to arbitrary excluded direct sums.
+
 **[Counting future splits](FUTURE_TREES.md)** gives deterministic
 prediction and exact expected O(n H log₂(2H)) comparisons on every
 matroid, H = 1 + log* n. A single pass prices each split by how

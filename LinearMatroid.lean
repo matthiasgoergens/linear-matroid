@@ -988,3 +988,4 @@ import LinearMatroid.ConnectedAntichain
 import LinearMatroid.AntichainLift
 import LinearMatroid.OverlapDistance
 import LinearMatroid.WindowDecoder
+import LinearMatroid.ChunkPrices
