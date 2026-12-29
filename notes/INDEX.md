@@ -932,6 +932,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TICKET_COVER`](certificates/TICKET_COVER.md) — Biasing a comparison cover without paying for the bias
 * [`TICKET_REPLAY`](repair/TICKET_REPLAY.md) — Ask what would have happened with a ticket
 * [`TIGHT_LIFT`](ideals/TIGHT_LIFT.md) — One worst order and two disjoint repair problems
+* [`TIGHT_QUOTA`](rivals/TIGHT_QUOTA.md) — Near independence makes tight interval endpoints rare
 * [`TILE_PIVOT`](layouts/TILE_PIVOT.md) — Turning local optimum bases into a low-rank representation
 * [`TILT_PAIR`](sampling/TILT_PAIR.md) — Converting weak predictions into certified progress
 * [`TIMED_PATHS`](exchanges/TIMED_PATHS.md) — Reserve one vertex of each path

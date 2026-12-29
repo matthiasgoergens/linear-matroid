@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Near independence and interval quotas](notes/rivals/TIGHT_QUOTA.md) rule out a linear number of uncertain rejections explained by intervals in any cheaply chosen layout on hard priors with sublinear total correlation. For several interval layouts, sorting small blocks leaves arbitrarily little answer entropy per label under near independence.
+
 [Resampling one synthetic price](notes/rivals/PRICE_SWITCH.md) after linear expected comparison cost gives three possibilities. The answer bits are nearly independent, the expected switch is large, or linearly many disjoint pairs frequently change together without being symmetric exchange partners.
 
 [Certain calibrated partners](notes/rivals/CALIBRATED_BRIDGE.md) can hide arbitrary matroid optimisation on one designated label per pair. Every marginal is half, yet all comparisons outside the designated labels together reveal nothing about their answer.

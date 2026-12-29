@@ -267,3 +267,5 @@ slowly by diagonalisation, keeping the information sublinear.
 Every row shares the partition, so no edge across intervals can
 reverse. This argument offers no prescribed growth rate and does
 not let the experiment see Y in advance.
+
+[Tight interval endpoints](TIGHT_QUOTA.md) give a projection bound under near independence for several layouts and a counterexample with certain labels.

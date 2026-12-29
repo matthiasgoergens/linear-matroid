@@ -4360,3 +4360,8 @@ open LinearMatroid
 #print axioms PriceSwitch.escape
 #print axioms PriceSwitch.split
 #print axioms PriceSwitch.cap
+#print axioms TightQuota.step
+#print axioms TightQuota.congestion
+#print axioms TightQuota.excess
+#print axioms TightQuota.copies
+#print axioms TightQuota.recover

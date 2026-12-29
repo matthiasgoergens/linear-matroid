@@ -41,6 +41,7 @@
 * [`SCALE_BARRIER`](SCALE_BARRIER.md) — Why one set of Gaussian mask prices pays for every scale
 * [`SHORT_WITNESS`](SHORT_WITNESS.md) — Count all labels in short circuits, including after projection
 * [`SLACK_GRAPH`](SLACK_GRAPH.md) — Pairing labels before seeing any weights
+* [`TIGHT_QUOTA`](TIGHT_QUOTA.md) — Near independence makes tight interval endpoints rare
 * [`TRIPLE_PATHS`](TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths
 * [`UNIFORM_WINDOW`](UNIFORM_WINDOW.md) — A random order can hide the whole optimisation problem
 * [`UNIVERSAL_PAIRS`](UNIVERSAL_PAIRS.md) — Pair almost two entire bases before seeing prices

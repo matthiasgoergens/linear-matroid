@@ -226,3 +226,5 @@ the asserted Gaussian bound.
 [Lean](../../LinearMatroid/PriceSwitch.lean) checks rational versions
 of the finite information, shortlist and matching accounting steps.
 The coupling, entropy and Gaussian arguments are written proofs.
+
+[Tight interval endpoints](TIGHT_QUOTA.md) give a projection bound under near independence for several layouts and a counterexample with certain labels.

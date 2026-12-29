@@ -1039,3 +1039,4 @@ import LinearMatroid.ProbePadding
 import LinearMatroid.PartialLeakage
 import LinearMatroid.CalibratedBridge
 import LinearMatroid.PriceSwitch
+import LinearMatroid.TightQuota
