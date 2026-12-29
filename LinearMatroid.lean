@@ -1018,3 +1018,4 @@ import LinearMatroid.FilterPortfolio
 import LinearMatroid.TableCutoff
 import LinearMatroid.RowCode
 import LinearMatroid.FlatSplit
+import LinearMatroid.LastBit

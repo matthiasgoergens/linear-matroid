@@ -25,6 +25,7 @@
 * [`FRACTIONAL_PROBES`](FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
 * [`GROWING_CONFLICTS`](GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
 * [`HIDDEN_PIVOT`](HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
+* [`LAST_BIT`](LAST_BIT.md) — Can a basis save one bit over identifying the order?
 * [`LOCAL_LIST`](LOCAL_LIST.md) — Testing a list of approximate bases
 * [`LOCAL_RECORD`](LOCAL_RECORD.md) — A hard prior at the scale of a single label
 * [`LOCAL_SIGNAL`](LOCAL_SIGNAL.md) — Localising a pivot comparison by contracting the outside winners

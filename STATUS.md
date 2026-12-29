@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Saving one comparison](notes/prediction/LAST_BIT.md) reduces expected linearity to beating 50% success by a constant on uniform tables of 2^(Ln) orders in Ln−1 comparisons, for one fixed L. Even n/log²(2n) membership mistakes are allowed.
+
 [Splitting at flats](notes/general/FLAT_SPLIT.md) gives deterministic O(n + r log₂(2+log₂(r+1))) comparisons at rank or corank r. The same bound holds for r set minima on n keys when r ≤ n.
 
 [Small projections](notes/prediction/ROW_PROJECTIONS.md) sharpen the conditional table lower bound. Every sufficiently large suborder would identify the row, and an exact linear-cost basis solver on the table would reveal all but o(n) bits of its identity.

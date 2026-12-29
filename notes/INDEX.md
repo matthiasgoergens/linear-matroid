@@ -386,6 +386,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LAMINAR_OBSTRUCTIONS`](prices/LAMINAR_OBSTRUCTIONS.md) — Three unavoidable families for recursive packing
 * [`LAMINAR_SCREEN`](heaps/LAMINAR_SCREEN.md) — Using a laminar relaxation on an arbitrary matroid
 * [`LANDMARKS`](trees/LANDMARKS.md) — Comparing through hidden landmarks at every scale
+* [`LAST_BIT`](prediction/LAST_BIT.md) — Can a basis save one bit over identifying the order?
 * [`LATE_FLOOD`](general/LATE_FLOOD.md) — When an early failure needs later answers
 * [`LATE_SUPPORT`](exchanges/LATE_SUPPORT.md) — Making the last competitor lose
 * [`LAYER_DEMAND`](adaptive-tests/LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list

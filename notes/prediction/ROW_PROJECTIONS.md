@@ -1,5 +1,7 @@
 # Every small projection would identify the row
 
+[Saving one comparison](LAST_BIT.md) strengthens the entropy bound to singleton leaves with probability tending to one, even allowing some membership mistakes.
+
 Assume the expected linear comparison conjecture fails. Fix a positive
 integer L. There would be a sequence of n-label matroids and public
 tables of K = 2^(Ln) distinct orders, with a uniform hidden row, having
