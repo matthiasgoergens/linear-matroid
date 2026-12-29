@@ -14588,3 +14588,24 @@ Nothing wrong found. SHARP_MASK's theorem (1) is now checked
 throughout. In MASK_ENTROPY I checked only this grid step and the
 forecast potential; its entropy bookkeeping ((4), (5) and the final
 lemma) I have not rechecked.
+
+## MASK_ENTROPY: the entropy bookkeeping checks too
+
+* Importance. Σ h_D ≥ zm − mH₂(t), unimportant components carry less
+  than zm/4, and h_D ≤ 1 gives |D| ≤ 4/z; so at least zm/2 bits sit
+  on important components, hence at least zm/2 of them.
+* (5). Terminal minus initial potential is at most
+  (E r(A) − u·c) + (r(E) − E r(Z)) + mismatches
+  ≤ s + 2s/t + 4mt/z, using u(E) = r(E) and a path of at most 4/z
+  edges of disagreement probability below t. With s ≈ z¹³m and t = z⁷
+  each term is O(z⁶)m, and a mistake costs at least 1/8.
+* (4). The mistake bits replay the J bits, so
+  Σ_{D∈J} h_D ≤ H(J bits) ≤ m H₂(O(z⁶)); importance converts this to
+  Σ|D| ≤ O(z⁵ log(1/z))m, and a component with differing counts is in
+  J for half of a.
+* Lemma. The connectivity of a union of important blocks is the sum
+  of count differences between a maximising and a minimising basis,
+  at most the total size in (4); 3K plus the grid change gives (2).
+
+Nothing wrong found. MASK_ENTROPY is checked throughout except its
+closing paragraph on hard sequences, which I only read.
