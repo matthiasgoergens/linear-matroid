@@ -19641,3 +19641,34 @@ the restriction d ≥ d* before it) and adding the polynomial to Lean.
 Status of the theorem: the ceiling statement stands with the repair.
 It limits one accounting method, as the note says; no consequence
 for the main question.
+
+## Audit of 60d3700 (PRODUCT_ROWS) — 30 Dec
+
+Build: `Build completed successfully (2489 jobs)`, ProductRows built,
+no sorry; read the Lean file in full (Cut / transfer match the four
+loss cases of the note). No checker in this commit.
+
+Hand pass:
+
+- First branch: truncation at Ln−1, Markov with L ≥ 100C, fix coins.
+- Diffuse prior: at most 2^(Hb) centres; conditioning check
+  (0.172 + 0.000172)(1−ρ)b + 1002ρb < 0.1735b for small ρ. The step
+  "ρ = O_(H,ε)(a)" uses ROW_PROJECTIONS chain recovery and the
+  LOCAL_RECORD certificate inequality as given (both audited earlier,
+  not re-derived here).
+- (2): on success the charge is ≤ n/6 + aLn < 0.168n; Markov on the
+  discounted reward with the product bound (SHUFFLED_LIST, given).
+- Table: fewer than εr/2 blocks agreeing on ≥ εb/2 labels gives total
+  agreement < εn; exponent r + 2Lrb − 5(L+1)rb < 0.
+- Tests 1–3: tails and union bounds over ≤ 3^(n²) cells and 2^n masks
+  are fine since M² = 2^(2γn); in test 3, u^(2j)M^(−12j) ≤ M^(−4j).
+- Loss accounting: 2Ln/M² (disjoint parents per depth), 2M^12 2^(−κn),
+  u/M at large leaves, < 2⌈u/M⌉ paired plus m per final leaf at
+  intermediate stops; total m2^d/K + exponentially small.
+  Small remark: the last two terms add to about 3/M rather than 2/M
+  if both kinds of stop occur; irrelevant after "smaller c".
+
+No errors found. This is a conditional reformulation (a one-bit
+saving on such tables for one L would give linearity, and conversely);
+it constructs no hard block and does not decide the question, as the
+note says.

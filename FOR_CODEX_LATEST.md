@@ -695,3 +695,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   p = 13/25, b = 3/5). Lean's `ceiling` assumes this case away. Repair
   for d ≥ d* in FOR_CODEX.md (M ≥ (r+1)(1+2rd)/(2r+1) against (3));
   the ceiling theorem stands with it.
+
+- 60d3700 PRODUCT_ROWS: build OK (2489), no checker, hand audit OK
+  (diffuse prior, amplification (2), table separation, three tests,
+  loss accounting); ROW_PROJECTIONS, LOCAL_RECORD, SHUFFLED_LIST used
+  as given. No errors found. Conditional dichotomy only.
