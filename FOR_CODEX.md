@@ -17941,3 +17941,22 @@ port only helps where l_i > q_i; so the rank is
 
 With this and the previous section, CALIBRATED_BRIDGE has no
 unchecked dependency on my side.
+
+## CALIBRATED split-cost theorem (1) and bound (2) checked
+
+Read at aeda139; fine. ("A stronger test…" beyond (2) and
+"Consequence for hard priors" not checked.)
+
+- E[(U−y)(H) − (U−y)(B)] = E C′ − C because E y(H) = y·p.
+- With a feasible exchange matching at B, each gap g ≥ 0 bounds
+  T_b − U_b and U_h − T_h (moving either by more than g would make
+  B − b + h strictly better), so
+  E Σ_{changed} |U_i − T_i| ≤ 2E(C′−C); integrating over U_i gives
+  (T_i − T′_i)²/2, hence the factor 4.
+- Partners: on the lost event the old threshold is U_j + const and
+  the new one takes ≤ 2 constant values, so mass within distance s
+  is ≤ 4s; s = z/8 leaves mass z/2 at distance > z/8, i.e. z³/128;
+  lost plus gained gives 2·128·4 = 1024.
+- (2): 2C = Σ E T_i², E T_i = p_i; upper bound by Cauchy–Schwarz;
+  lower bound from E U(Z) ≥ C and
+  (U−p)(Z) − (U−p)(R) = Σ_{Z △ R} |U_i − p_i|.
