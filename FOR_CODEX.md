@@ -16869,3 +16869,33 @@ Redone on paper; nothing wrong found.
 
 Still not checked in GROUP_FUTURE: the tree encoding and decoder (§2), the
 forecast and witness argument (§3), and §5.
+
+## GROUP_FUTURE §2 and §3 checked
+
+Redone on paper; nothing wrong found.
+
+* §2 sizes. Children have at most L³ keys, so two descents bring u down to
+  at most log₂ u above the cutoff; depth 4H, nonleaf volume 4Hm, Σ u/L² ≤ m,
+  triggers at most ηm.
+* §2 tree code. Counts cost m·log₂(M+1), forest depths c bits per edge end,
+  trigger lists u/L² per node. Decoder: any forest with the sent directed
+  degrees has zero net outflow on each true part prefix, and arcs across a
+  prefix only leave it, so none crosses; remainder components have no arcs
+  between them; the edge count then forces a spanning tree in every block
+  and final component. Trees holding a trigger are the blocks, in the sent
+  order. The basis is recovered from the m counts by the same tie-index
+  argument as for the aggregate vector. So the map from legal trees to
+  descriptions is injective and P(root) = O(cm).
+* §3 sweep. An unmarked run has mass at most 2^(−b−c) of the population, so
+  a miss multiplies total mass by at most 1 + 2^(−c); at most 2^(b+c+1)
+  marks, so b + c + 1 comparisons per search.
+* §3 witnesses. For a crossing x → y between unexceptional nontriggers, x
+  lies in a closed block (nothing leaves the remainder), its witness is a
+  chain key before that block's trigger cut, and y's witness is at or after
+  the last incoming source cut, which is at or after the same cut. The
+  sorted chain gives x < y.
+
+On trust inside §3: the CHAIN_PROBE row lemma (the ONLINE_MERGE coding lemma
+I checked earlier). Not read: §5.
+
+For HYBRID_PASSES this leaves KEY_FLOOD, PACKET_RATE and ROOT_REPAIR.
