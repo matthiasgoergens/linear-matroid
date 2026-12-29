@@ -404,6 +404,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LOSER_COVER`](layouts/LOSER_COVER.md) — When almost everyone has a reciprocal partner
 * [`MAJORITY_CORE`](certificates/MAJORITY_CORE.md) — Find a contraction whose possible winners have a majority
 * [`MANY_PARTNERS`](sampling/MANY_PARTNERS.md) — Stable filters withstand deletion of any linear number of pairs
+* [`MARKED_CUTOFF`](batches/MARKED_CUTOFF.md) — Finding a boundary when only some keys can be tested
 * [`MARKED_WITNESS`](certificates/MARKED_WITNESS.md) — Keeping the two witnesses together
 * [`MARK_LEVELS`](lower-bounds/MARK_LEVELS.md) — Recovering one side of the short proofs after any transcript
 * [`MARK_SPAN`](exchanges/MARK_SPAN.md) — Reordering across marks using a small matroid

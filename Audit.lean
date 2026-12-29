@@ -4033,3 +4033,5 @@ open LinearMatroid
 #print axioms ReleaseQueues.sumBalance
 #print axioms ReleaseQueues.rankIffSelection
 #print axioms ReleaseQueues.forceFull
+#print axioms ReleaseQueues.bracket
+#print axioms ReleaseQueues.tailSum

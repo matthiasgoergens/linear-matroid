@@ -144,3 +144,7 @@ checks 58,628 release cases over all matroids through four labels,
 testing the equivalence for every basis, order and partition. For
 the 8,195 passing partitions it also tests every individual cover
 superset for the bottleneck rule.
+
+[Marked cutoffs](../batches/MARKED_CUTOFF.md) extend the sparse-list
+algorithm to prefix tests without uniformity, with a logarithmic
+penalty for overlapping lists of superlinear total size.
