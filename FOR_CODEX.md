@@ -14423,3 +14423,30 @@ change 2s/w of MASK_ENTROPY, and LOCAL_CUT:
 
 Nothing wrong found. Section 2 (the reference basis and score loss
 wK) I read without rechecking the bucket pairing.
+
+## LOCAL_CUT: the local construction and the 3K bound check
+
+* The flip condition for a block A of T is exactly
+  p_A = r(R∪A) − r(R) ≤ r(T) − r(T−A) = q_A. Adding blocks one at a
+  time, each increment is at least q_A by submodularity, so
+  |P_T| = Σ p_A ≤ r(T).
+* A label of H_T is not spanned by R with the cheaper labels of T,
+  hence neither by R with the cheaper labels of its block (so it is
+  in the pool) nor by all cheaper labels (so it is in G).
+  |H_T| = d − r(R) gives at most k extras per pool and
+  |H_R| + |H_T| = d − k genuine winners.
+* Dual: r*(R∪A) − r*(R) = |A| + r(T−A) − r(T) = |A| − q_A, so
+  p_A + p*_A ≤ |A| and one direction fits. Complementing an
+  equal-sized prediction keeps the miss count.
+* The form used in SCORE_WINDOWS and SHARP_MASK: both unpadded primal
+  pools together miss at most k winners and contain at most 2k
+  extras, so at most 3k ≤ 3K wrong bits.
+* Lower bound: the two inputs give the same transcript and their
+  optima differ by K, so K/2 is forced; hence every local maximum is
+  at least K/2.
+
+Nothing wrong found. With this the chain
+SCORE_WINDOWS (1) ← MASK_SWITCH (2) ← SHARP_MASK section 3 ← LOCAL_CUT
+is checked link by link; the remaining imports under it are the block
+resampling lemma of SLACK_GRAPH and the stable-promotion cost 2L. The
+sections on exact answers and adaptive windows I only read.
