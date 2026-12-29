@@ -13993,3 +13993,26 @@ rebuilds at this commit in my audit worktree (2343 jobs, including
 The note's own caveat is the right one: the route through "leave
 2^(−εn) prior mass within εn edits" fails on concentrated priors, so it
 needs a separate argument there.
+
+## SLACK_CODE: partial check (the growing-balls step is an import)
+
+`notes/pivots/SLACK_CODE.md` at 8da28a7. What I checked holds; the
+VC-type bound (2) rests on GROWING_BALLS, which I have not read, and I
+did not check the conversion to comparison trees (FORECAST_CODE,
+PREFIX_MENU).
+
+* **Hypothesis on the record.** With a R(b) ≤ 1/10 the charge would need
+  0.1735 P ≤ 0.1 P + 2.001 P/64 = 0.1313 P.
+* **Compression.** In the dear branch both lifts of a tail are within
+  budget, so the first coordinate joins the shattered set; in the cheap
+  branch a pattern lifts by taking the cheaper lift. The map is a
+  bijection because each level only records which element of a pair.
+* **Shifted tree.** A cut sits at height h+j+1 with probability
+  2^(−h−j−1) (twice that at the root), so its expected coefficient is
+  2^(−h) Σ (j+1)/2^(j+1) = 2·2^(−h). Zeros cost O(z) each and nodes of a
+  level are disjoint, giving O(n) plus O(n b^(−γ)) per level.
+* **Layer identity.** Promoting X inside N gains r_N(X) − |J ∩ X|
+  winners in X and loses as many outside, so
+  2 Σ g(X) = E|Y_{j+1} △ Y_j| ≤ D_j + D_{j+1}.
+* **Pairs example.** Each of the t pairs adds one to all k boundary
+  slacks and two to each of the L layer distances: kt against 2Lt.
