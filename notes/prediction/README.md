@@ -4,6 +4,7 @@
 
 * [`AFFINE_ORDER`](AFFINE_ORDER.md) — Why a useful batch can need log log n comparisons
 * [`AFFINE_ROUNDS`](AFFINE_ROUNDS.md) — How many rounds does affine basis recovery need?
+* [`ANCHOR_BARRIER`](ANCHOR_BARRIER.md) — Exactly how many labels must a duel inspect with prescribed anchors?
 * [`AUXILIARY_PAIRS`](AUXILIARY_PAIRS.md) — How much can auxiliary problems cancel?
 * [`BATCH_SPILL`](BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
 * [`BATCH_WINDOWS`](BATCH_WINDOWS.md) — Which wrong guesses can cancel together?

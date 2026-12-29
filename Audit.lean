@@ -4503,3 +4503,11 @@ open LinearMatroid
 #print axioms ProbePool.replaceAll
 #print axioms ProbePool.pool
 #print axioms ProbePool.duel
+#print axioms AnchorBarrier.complete
+#print axioms AnchorBarrier.escape
+#print axioms AnchorBarrier.noDouble
+#print axioms AnchorBarrier.overlap
+#print axioms AnchorBarrier.balance
+#print axioms AnchorBarrier.factor
+#print axioms AnchorBarrier.middle
+#print axioms AnchorBarrier.forced

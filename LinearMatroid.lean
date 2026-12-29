@@ -1070,3 +1070,4 @@ import LinearMatroid.MinorWalk
 import LinearMatroid.BlockWalk
 import LinearMatroid.ReferenceChanges
 import LinearMatroid.ProbePool
+import LinearMatroid.AnchorBarrier

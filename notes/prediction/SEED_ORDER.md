@@ -1,5 +1,8 @@
 # When can two approximate bases explain the same local order?
 
+[Prescribed anchors](ANCHOR_BARRIER.md) give a sharp quadratic pool bound
+and cubic one-round bound over a field at the minimum anchor count.
+
 The [local list criterion](LOCAL_LIST.md) involves minimising over
 orders of a test set A. Here is an equivalent test using subsets and
 matroid closure. It also supplies an alternative to sorting A, via

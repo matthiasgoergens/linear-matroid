@@ -1,5 +1,8 @@
 # Choose the inspected labels before learning any anchor prices
 
+[Prescribed anchors](ANCHOR_BARRIER.md) give a sharp quadratic pool bound
+and cubic one-round bound over a field at the minimum anchor count.
+
 Take two proposed bases at exchange distance d > 2k. We want to
 rule out at least one of them as being within k exchanges of the
 minimum basis. The [earlier fixed inspection set](DUEL_SAMPLE.md)
