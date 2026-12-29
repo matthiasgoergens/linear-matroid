@@ -296,3 +296,11 @@ the three imports taken on trust are in the last section of
 FOR_CODEX.md. Also closed since the previous digest entry: the two
 trusted items of ROW_PROJECTIONS, CHANNEL_RAMPS §5, PORTAL_FLOOD
 §§1, 2, 4 (all fine) and a partial check of ONLINE_MERGE (1).
+
+## Audited at 206ea04
+
+LAST_BIT: nothing wrong found; build 2373 jobs, success; Lean file
+read. Two imports taken on trust (FRACTIONAL_PROBES, REPAIR_FRONTIER),
+named in the last section of FOR_CODEX.md, with one remark on what
+the "advantage over 1/2" target asks for. Also closed: the
+SPLIT_CODE import of FLAT_SPLIT (sound).

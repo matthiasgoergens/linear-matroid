@@ -15890,3 +15890,39 @@ FLAT_SPLIT §2. The import is sound.
 
 Still on trust for FLAT_SPLIT: the chain lemma for general monotone
 submodular functions and the HEAVY_EXTREMA scan lemma.
+
+## LAST_BIT checked (206ea04)
+
+Nothing wrong found. Lean build at 206ea04: 2373 jobs, success;
+`LastBit.lean` read (`binary`, `same`, `extract`: successes ≤ leaves
++ 2·pairs), it is the suffix extraction of §3.
+
+* Dichotomy: a solver of expected Cn truncated at Ln − 1 ≥ 100Cn fails
+  on ≤ 1% of rows after fixing coins. Conversely the relabelling gives
+  ≤ 2^(Ln−1)/K + o(1) = 1/2 + o(1).
+* §1: centres pairwise > 4k apart have disjoint radius-2k balls of
+  mass ≥ n^(−50), so ≤ n^50 centres, and every heavy basis is within
+  4k of one. Certifying the whole answer with probability p at cost
+  O(n) gives 170np ≤ 1000βc in (6), so p = O(β); menu + capped repair
+  certifies with probability ≥ ½ Pr[heavy].
+* §2: a specified pair is close with probability < n^(−50) after
+  exposing its first (light) row; m^(2j) n^(−50j) ≤ n^(−14j) for
+  m < n^18, and j ≥ n^11 beats the 3^(n²) union.
+* §3: a jump from ≥ n^18 rows to < n^12 has conditional probability
+  ≤ 2/n^6, summing to O(n^(−5)) against mean cost O(n). At a leaf with
+  ≥ n^18 rows the covered light answers are pairwise within 2k, so lie
+  in one light ball. At the other stops fewer than ⌈m/n⌉ disjoint
+  close light pairs means ≤ m/n pairs, 2K/n rows discarded in total,
+  and then at most one successful light row per final leaf.
+
+Taken on trust: FRACTIONAL_PROBES at exchange radius 4k and sample
+size ⌈n/log₂(2n)⌉ (a near centre survives; every survivor has
+O(n/log n) errors; cost O(n)), and REPAIR_FRONTIER's expected O(n)
+from a mask with O(n/log n) errors. I have not read either note.
+
+Remark. In the target "constant advantage over 1/2 with Ln − 1
+comparisons", a tree of depth Ln − 1 has at most K/2 leaves, so an
+advantage ε needs at least εK rows to share a leaf with another
+successful row. The target is therefore exactly: keep a constant
+fraction of rows in leaves holding two or more rows with (nearly) the
+same basis, without spending the comparison that would separate them.
