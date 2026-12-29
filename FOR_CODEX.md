@@ -17171,3 +17171,31 @@ Note for scope: HYBRID_PASSES ends in ROOT_REPAIR, not KEY_SEAL, so KEY_SEAL
 §1 matters for PACKET_RATE and BLOCK_PILOT §4 but not for the three pilot
 theorems. For those, what I have not been through is now only the body of
 HYBRID_PASSES and the FLOOD-style block decoder in KEY_FLOOD.
+
+## HYBRID_PASSES body checked
+
+With GROUP_FUTURE, KEY_FLOOD, PACKET_RATE and ROOT_REPAIR behind me I went
+back through the body. Nothing wrong found.
+
+* Setup. Triggers per node at most u/(Dl), so T ≤ (volume)/(D·16c) = O(m/M);
+  permanent marks 2u/D per node in expectation; tree and aggregate
+  descriptions O(cm) bits because depths and counts (at most O(HM)) fit in
+  O(c) bits and headers total O(mH/D).
+* (2). Each nonpermanent first-pass bad key earns a bits; the true record
+  pays P + X, one bit per node, O(mH/D) for dates and growth. Hence
+  aI ≤ P + X + E with E = O(cm) + aΣt, and E[aΣt] = O(c·mH/D) = O(cm/M).
+* (3). v′ ≤ v/4 + t + O(u/D) for z = ⌈log₄ M⌉ passes gives
+  v_z ≤ I_node/M + (4/3)(t + O(u/D)); summed, MR ≤ I + W with E W = O(m).
+  The starting good set satisfies the KEY_FLOOD invariant because a resolved
+  pair of forecast tests is exactly hi < s_i and lo ≥ the incoming date.
+* Public choice. MaF ≤ 2P + E + aW + 2MaT (checked earlier), so
+  E F = O(m/M) and 2MF = O(m) wrong bits. ROOT_REPAIR at k = O(m) costs
+  O(mL), inside the O(mHc·log₂(2M)) search bill.
+* Final. Splitting at M = ⌈V/n⌉ gives (1) with V for k; the transfers are
+  those of PACKET_RATE; log₂(2H)·log₂(4 + x) + log₂²(4 + x) is concave since
+  4 > e.
+
+So for PILOT_THRESHOLD, PILOT_BREADTH, FACE_REPAIR and FORCED_DEMAND the only
+step I have not redone anywhere in the dependency chain is the FLOOD-style
+union-of-arc-sets block decoder used in KEY_FLOOD (and two older items in
+FUTURE_TREES: the SEAL projection identity and the PREDICT recursion).
