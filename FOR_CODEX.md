@@ -15867,3 +15867,26 @@ Relation to the main question: this makes the unbalanced regime
 s = O(n/log log n) deterministic and linear, and it is the first place
 where the per-label log log n of GAP_FORECAST is charged to rank
 instead. The balanced case is untouched, as the note says.
+
+## FLAT_SPLIT: the SPLIT_CODE import checked
+
+Reread SPLIT_CODE's "Counting transcripts" against its use in
+FLAT_SPLIT §2. The import is sound.
+
+* The prefix-forest lemma needs only equal-length words that are
+  nondecreasing along arcs and positions strictly increasing along
+  arcs. FLAT_SPLIT supplies both: arcs go weakly forward in t and
+  strictly forward in true order. Gap separation (internal ≤ A + n − 1
+  against crossing ≥ n·4^t − A + 1 with A = n(4^t − 1)/3) does not
+  care what the words mean.
+* A binary interval of dates is a slice between two tight t-prefixes,
+  and §1 shows the arc graph restricts to the induced graph there, so
+  "the forest spans every component of every prefix slice" is the
+  same statement as in SPLIT_CODE.
+* Replacing "send every edge's split time" by "mark the j − i edges
+  cut by executed splits and send only their depths" is decodable:
+  whether a component is split depends only on its value and depth,
+  both known to the decoder from g and the earlier marks.
+
+Still on trust for FLAT_SPLIT: the chain lemma for general monotone
+submodular functions and the HEAVY_EXTREMA scan lemma.
