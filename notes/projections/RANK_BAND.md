@@ -183,3 +183,7 @@ tests every basis, order, nonempty group and outsider list through
 four labels. There are 47,417 lists, 101,842 safe truncations and
 47,417 advanced searches. It checks the general statements including
 nonzero shortfalls and hidden winners.
+
+[Keeping outsiders](OUTSIDER_SPAN.md) permits scattered rows in arbitrary
+matroids and preserves the choice between contracting a competitor
+and including it in a smaller optimisation problem.

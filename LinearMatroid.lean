@@ -976,3 +976,4 @@ import LinearMatroid.RandomRows
 import LinearMatroid.RowProbes
 import LinearMatroid.ReleaseQueues
 import LinearMatroid.RankBand
+import LinearMatroid.OutsiderSpan

@@ -4043,3 +4043,8 @@ open LinearMatroid
 #print axioms RankBand.band
 #print axioms RankBand.reuse
 #print axioms RankBand.probeBill
+#print axioms OutsiderSpan.fewer
+#print axioms OutsiderSpan.restrictMin
+#print axioms OutsiderSpan.covers
+#print axioms OutsiderSpan.moveCore
+#print axioms OutsiderSpan.lift
