@@ -20873,3 +20873,43 @@ Remarks, mine and hedged:
    linear matching carried by O(n log n) wrong proposals. So this relocates
    the WIDE_CAP statement 3 obstacle to (a) producing the menu and (b) sparse
    matchings, and does not by itself settle either direction.
+
+## Audit of 6800af7 (PAID_MENU) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2547 jobs)`, PaidMenu
+built, no sorry. No checker in this commit.
+
+Re-derived by hand (confidence medium-high; MASK_COVER, SPARSE_MAXIMA and the
+CAPACITY_MENU update were taken as given, as was the WIDE_CAP reduction):
+
+- f(P): the non-successors of x other than x form a down-set containing all
+  predecessors of x, so they can all precede x in one extension; the rank
+  test is therefore exact.
+- Yes/No characterisation: Markov gives gain ≥ δh/2 with probability ≥ δ/2;
+  a truncated exact solver certifies all h winners with A empty. Both sides
+  check.
+- Transfer: a minimal rejected set has at most d+1 keys, bundles use at most
+  a(d+1)k ≤ ρn keys and are disjoint, free probability ≤ bᵢ/n, and
+  exp((B/Q − 2η²)k) is the right union bound. The escape step gives
+  selected ≤ free + m + v for every state.
+- Search: initial weight ≥ exp(−Bn/ℓ − k ln(a+1)), at most m+dk quartering
+  updates on the good path, ΣR ≤ 2P, comparisons ≤ T + 2P/τ = O(n), and
+  E v ≤ n(2P/T + τ) = ηk/100 with the stated T and τ. Hence
+  bᵢ − |Aᵢ| ≥ OPT − 5ηn.
+- Recovery: 4(d+1)(j+1)ρn ≤ ηn/200 and 2an/j ≤ ηn/200.
+- Information bound: the binary KL step s ln(1/q) − ln 2 is right, and the
+  menu of floor(exp(Bn/ℓ)) conditional draws succeeds with probability
+  ≥ 1 − exp(−1/2) for large n.
+
+Remarks, mine and hedged:
+
+1. The step "take ε < δ/10" in the information section (and in "retry for
+   gain at least δh/4") uses that the realised gain is never negative because
+   abstention is allowed, so E gain ≥ Pr[OPT ≥ δh]·(δh − εn). Without that
+   one would need ε small relative to the success probability as well. Worth
+   saying explicitly.
+2. As in FLOW_SCREEN, the menu must be independent of the k sample draws and
+   of the fresh keys y.
+3. The characterisation is again an equivalence: it restates the conjecture as
+   inf_M V_L(M) > 0 and does not decide it. The information bound ω(n/ℓ) nats
+   is far below the linear entropy of a plan, as the note itself says.
