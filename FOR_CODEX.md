@@ -15297,3 +15297,21 @@ the arcs of Section 6 handle the packing I could not do.
 
 Nothing wrong found. The same wording point as in FOUR_FILTER applies
 to "wₖ ≥ r − h₀".
+
+## PathFilter.lean statements read
+
+`exchange` and `reduce` are the closure exchange and the substitution
+of the shortening rule. `trace` builds the alternating path from an
+`Extend` hypothesis, which is the pruning claim of Section 4 and is
+assumed, as the note says. `pack` is m ≤ 2C·ℓ·paths from the four
+inequalities of that section. `children` and `dense` are the Section
+7 arithmetic. `pathCircuit` gives rank k for the k + 1 labels and for
+each single deletion from the adjacent hyperplanes and the rank cap,
+which is the circuit claim of Section 5. All as described.
+
+A remark on scope. Every matroid of circumference c excludes one
+circuit of size c + 1, so the theorem with t = 1 covers all matroids
+at a cost f(c)·n. With L_{j+1} = H(L_j + 1) and H of order 3^k k² L_j
+the constant is doubly exponential in k, so this says nothing for
+general matroids; FUTURE_TREES already gives f(c) ≤ H log 2H with
+H = 1 + log* n uniformly.
