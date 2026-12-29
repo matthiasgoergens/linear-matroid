@@ -25,7 +25,8 @@ optimal can have an improving path travelling arbitrarily far.
 
 The main idea is to divide the charge for a comparison. A linear
 amount of **weight** on probes works for arbitrarily sparse sorted
-samples. We do not settle whether the same holds for unit probes.
+samples. The later [fixed point](STABLE_PROBES.md) gives the same
+guarantee with unit probes.
 
 ## Fixed comparison weights for two bases
 
@@ -156,8 +157,7 @@ a menu meeting the displayed size and ordinary radius budgets with
 a guaranteed near centre. Use the theorem for exchange error at most
 n/24, then [square repair](../repair/SQUARE_REPAIR.md#fresh-predictions-allow-more-errors)
 with fresh predictions at every node. Constructing such menus remains
-open. The theorem also does not settle the unweighted version of the
-[probe packing question](PROBE_PACKING.md).
+open.
 
 ## Verification
 

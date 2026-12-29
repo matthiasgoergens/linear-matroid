@@ -3935,3 +3935,12 @@ open LinearMatroid
 #print axioms MenuReturn.discard
 #print axioms MenuReturn.propagate
 #print axioms MenuReturn.cutoff
+#print axioms StableProbes.rankPersists
+#print axioms StableProbes.monotone
+#print axioms StableProbes.capped
+#print axioms StableProbes.spend
+#print axioms StableProbes.least
+#print axioms StableProbes.stable
+#print axioms StableProbes.count
+#print axioms StableProbes.pack
+#print axioms StableProbes.uniformBound

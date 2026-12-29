@@ -1,7 +1,8 @@
 # Comparisons that charge genuine mistakes at either end
 
-[Fractional probes](FRACTIONAL_PROBES.md) give weight at least m/2
-for every sample size and prove the approximate menu theorem.
+[Stable probes](STABLE_PROBES.md) now give at least ⌈m/2⌉ unit probes
+for every sample size, sharply. Below is the earlier reserve argument
+and the menu application.
 
 Two candidate bases A,B differ by d exchanges. Suppose we know the
 order of **one side** A−B. Can we name many comparisons such that
@@ -25,9 +26,8 @@ For 1 ≤ m ≤ d we can guarantee at least
 
     m² / (100 d ln(ed/m))                                     (2)
 
-probes, all anchored on those m labels. An Ω(m) bound
-would give the menu result below with unit probes. The quadratic loss
-is in our counting argument. We have no example forcing it.
+probes by the reserve argument. The fixed point removes the
+quadratic loss and gives the menu result below with unit probes.
 
 ## Two local tests
 

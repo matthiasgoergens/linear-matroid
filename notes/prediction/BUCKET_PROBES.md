@@ -7,6 +7,8 @@ the order most favourable to it, then let the other do the same.
 Minimise the **sum of their errors** over bucket assignments. Call
 the result δ. We can pack between δ/2 and δ units of reliable
 comparison weight against the bucket boundaries.
+The [fixed point](STABLE_PROBES.md#buckets-and-menus) gives the
+lower bound with unit probes, one per chosen outsider.
 
 Small δ gives a structural certificate **at both ends**. There are
 bases close to the two proposals with long triangular patterns in
