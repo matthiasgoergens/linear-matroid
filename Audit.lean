@@ -4130,3 +4130,6 @@ open LinearMatroid
 #print axioms SwitchTimes.solveMid
 #print axioms SwitchTimes.middleRank
 #print axioms SwitchTimes.middleWin
+
+#print axioms StopGame.test
+#print axioms StopGame.liftBound

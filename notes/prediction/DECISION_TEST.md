@@ -1,5 +1,8 @@
 # What would decide the linear comparison question?
 
+[One linear feasibility test](STOP_GAME.md) searches jointly for a hard
+prior and credits, using only partial guesses and linear depth.
+
 We mean exact Las Vegas optimisation with an absolute expected
 comparison bound on each order. Here is a two-sided test, using
 [posterior prediction](POSTERIOR.md). The negative direction can
