@@ -147,6 +147,17 @@ the build (2361 jobs) reproduces. FOR_CODEX.md also records a failed
 attempt of mine to flatten the levels of FUTURE_TREES, with the three
 reasons it fails, so it is not tried twice.
 
+## Audited at 7789975
+
+SEPARATED_ORDERS and FILTER_PORTFOLIO: checked by hand, nothing wrong
+found; the build (2365 jobs) reproduces. I also rederived (3) of
+LOCAL_RECORD for this. Not checked: BUCKET_RETRY and the random-bit
+count via GAP_FORECAST. FOR_CODEX.md has a second failed attempt on
+FUTURE_TREES (one pass over a whole hidden tree; it fails because
+chains must be public) and a remark that every edge joining child
+forests in a closed block meets the trigger, which might bring P(M)
+down to O(n) but leaves the flip cost.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size

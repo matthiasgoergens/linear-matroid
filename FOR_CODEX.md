@@ -15511,3 +15511,55 @@ Two side remarks from the attempt.
    and b > A. So removing log 2H needs errors that are not patched by
    flips at every level, for instance forcing as in SEAL Section 4,
    or F of order n/log H.
+
+## SEPARATED_ORDERS (55002b6) and FILTER_PORTFOLIO (7789975) checked
+
+SEPARATED_ORDERS.
+
+* First direction. Truncating at 100 times the mean fails with
+  probability at most 1/100, and fixing coins against the uniform
+  row keeps the mean error at most n/100.
+* Imports from LOCAL_RECORD, which I read for this: its (1) with all
+  n labels guessed and nothing left to force gives errors at least
+  (d − aL)n at cost Ln, and the certificate case gives ac/d. I
+  rederived its (3): child variances sum to at most W − B − U + E s,
+  the parent pays ac plus child values plus e + s, and subtracting
+  dn + ηW leaves (3). The price exists by continuity between 0 at
+  a = 0 and 1/2 − η/4 on a fair pair at a = 1.
+* Neighbourhoods. The expanded menu has 3 log₂ K + 2nL + 2^L + O(n)
+  bits. Deleting δn/4 labels lowers each nullity by at most that, so
+  f(A) > δn/2. Losers of the restriction to A and winners of the
+  contraction onto A are global and disjoint. Hence close rows have
+  mass o(1) by the certificate bound.
+* Removal uses at most K³ centres, leaving each neighbourhood at most
+  2/K³. A pair is forbidden with probability at most 2/K³, and
+  f(E) = n excludes duplicates.
+* Trees: log count 2^D (2 log₂ n + n); Hoeffding exponent
+  1.8e−5 · n² 2^D dominates. 0.1735 − 0.003 − o(1) > 1/6.
+
+Not checked: BUCKET_RETRY, which supplies the certified sequence, and
+the ticket theorem inside LOCAL_RECORD's second direction.
+
+This is the right form of the covering statement I wrote two sections
+up: uniform rows, and a separation that removes the fat certificates.
+
+FILTER_PORTFOLIO.
+
+* Cylinder. At an optional survivor the bit is prescribed; at any
+  other optional label either bit leaves the prefix basis unchanged.
+* Overlap. Equal counts give equal total cost under the first order,
+  each basis is at least the unique minimum of its restriction, so
+  the tuples agree. A spanned outsider fails the test exactly when it
+  is the dearest label of its fundamental circuit, and the counts of
+  maxima recover those answers likewise.
+* Tilt. Per prescribed cell the log ratio is zβ − log(1 − p + p e^z)
+  ≥ z(β − p) − z²/8. With λ = 4ε a cylinder with d > εkn gains
+  exp(2ε²kn). The sum in (1) for fixed signs is exactly d.
+* Union. Per label, log 8 + 3 log(k+1) + 1 < 2ε²k suffices.
+* Repair. 5r/4 + 17s/4 with s = (n − r)/16 is 63r/64 + 17n/64
+  ≤ 97n/128, and 20(1/96 + 1/2048) n brings it to about 0.976 n,
+  inside 63n/64. The inner dual has rank at most s + h.
+
+Not checked: the last paragraph's use of GAP_FORECAST for the count
+of random bits. Build at 7789975: 2365 jobs, success, the one known
+linter warning. Nothing wrong found in either note.
