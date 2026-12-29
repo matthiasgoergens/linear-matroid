@@ -434,3 +434,13 @@ checker read and run, passes. A sharper pilot error bound and a sensitivity
 criterion; the general case is untouched, as the note says. Since the last
 entry also checked: FaceRepair.lean, GROUP_FUTURE §1–§4 (not §5, and the
 CHAIN_PROBE row lemma on trust). Details in FOR_CODEX.md.
+
+## Audited at ab422d1
+
+PILOT_RIGIDITY: redone on paper, no error found. Build 2401 jobs success;
+PilotRigidity.lean read. Checker read and run, passes (one eight-element
+example). It closes the exact block-pilot route on robust binary matroids
+and is explicitly not a lower bound. Since the last entry also checked:
+CHAIN_PROBE row lemma, ROOT_REPAIR constants and iteration, OCCURRENCE_FILTER
+§1–§2. Still unchecked under HYBRID_PASSES: PRICE_ROUNDS thinning paths,
+KEY_FLOOD, PACKET_RATE. Details in FOR_CODEX.md.

@@ -17012,3 +17012,45 @@ expectation in the working polarity, as ROOT_REPAIR states.
 
 Remaining unchecked import of ROOT_REPAIR (3): the two thinning paths of
 PRICE_ROUNDS. For HYBRID_PASSES beyond that: KEY_FLOOD and PACKET_RATE.
+
+## PILOT_RIGIDITY checked (ab422d1)
+
+Redone on paper. Nothing wrong found.
+
+* Certificate ⇒ (1). On a selected circuit C with minimiser z, removing x
+  keeps the rank and lowers the cost by exactly F_B({x}, z), so that term is
+  0. Circuits are tight for p(X) = |I ∩ X|, the slack c − p is nonnegative
+  and submodular, and zeros of f({x}, ·) are closed under intersection, so
+  the meet ({x}, z_x) is a minimiser with f = 0 and g(z_x) = 1.
+* All ranks. Uncrossing ({x}, z_x) with (X, z_X) and greatestness give
+  z_x ⊆ z_X; f is nonincreasing in z and subadditive, so f(X, z_X) = 0.
+  Raising multipliers from one cannot lower the minimum and z_X still
+  attains it; omitted blocks have empty input. So every scaled pilot rank on
+  a subset of the sample is the ordinary rank, forced counts are 0 or 1, and
+  the ⌈q/2⌉ rule returns nothing for q ≥ 3.
+* Saturation. At z = T ∪ ⋃_{x ∈ K} z_x, g rises by at most |K| and every
+  sampled block's demand rises by its whole layer increment, so the
+  overload is at least (q−1)|K|; the upper bound is (2) of FORCED_DEMAND.
+  Total exactly (q−1)|G ∩ S|.
+* Random matrices. Choices: 2m·Σ_{j ≤ m/100} binom(2m, j)2^j, exponent
+  (ln(200e) + ln 2)/100 ≈ 0.0699 ≤ 0.071. Failure exponents: 0.686 (x
+  vanishes), 0.34 (pool of 1.49m − 1 columns fails to span), 0.1438 (reserve
+  fails to separate x from some basis member). All beat 0.071. The reserve
+  is unread when the basis is chosen, so its coordinates are fair. Dual by
+  uniformity of the orthogonal complement; conditioning on both halves
+  being bases costs a constant factor.
+
+Build at ab422d1: 2401 jobs, success, no new warnings. PilotRigidity.lean
+read: `circuit`, `intersect`, `singleton`, `collect`, `rigid` are the steps
+above. Checker read and run:
+
+    Verified all 112 marked pair choices across both orientations.
+
+It checks the certificate for the eight-element example at block size two
+(8 × 7 × 2 choices), nothing asymptotic.
+
+This is the general form of what I noted two rounds ago for the naive
+presentation only: on these matroids every exact bounded-block presentation
+makes the pilot equal to plain restriction, so the pilot route needs an
+approximate presentation or a different sample operation. As the note says,
+it is not a lower bound: the same instances are near-uniform and easy.
