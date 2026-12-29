@@ -4291,3 +4291,8 @@ open LinearMatroid
 #print axioms GreedyContraction.overload
 #print axioms GreedyContraction.profile
 #print axioms GreedyContraction.prefixProfile
+#print axioms LinearMatroid.SampleScore.flip
+#print axioms LinearMatroid.SampleScore.robust
+#print axioms LinearMatroid.SampleScore.clip
+#print axioms LinearMatroid.SampleScore.step
+#print axioms LinearMatroid.SampleScore.layer

@@ -1,5 +1,7 @@
 # One unit of prediction advantage per released label
 
+[Sample-only predictions](SAMPLE_SCORE.md) tolerate approximate counts even if the solver succeeds only occasionally.
+
 [Recovering the split votes](FACE_VOTES.md) improves the guaranteed
 score to s plus the number of sampled splits, with a definite vote
 on every label. An optimisation over closed sets works for any rank.
