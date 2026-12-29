@@ -13861,3 +13861,10 @@ credit, total) are what GAP_FORECAST says they are: the common
 insertion slot, the m/8 bound from the ledger, the credit conversion
 (2) and the amortised total. The algorithm and message constructions of
 that note are not in Lean.
+
+**Axiom audit, same tree.** `lake env lean Audit.lean` at 3c92a23 prints
+`#print axioms` results for 4180 theorems. Every one lists a subset of
+`propext`, `Classical.choice`, `Quot.sound` or no axioms at all; there
+is no `sorryAx` and no `Lean.ofReduceBool`. This says the audited
+theorems are kernel-checked from the standard axioms. It says nothing
+about whether each statement is the one its note needs.
