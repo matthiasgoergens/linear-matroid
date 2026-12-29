@@ -1,5 +1,9 @@
 # A linear total prediction error across projected solves
 
+[Forecast flips](SHORE_FLIPS.md) reduce each direction after one
+projection to at most 2m adaptive maximum searches. The same total
+query bound holds across selective batches.
+
 Let W be an m-label cover of the possible exchanges under P, m > 0.
 Use the notation and comparison model of [adaptive deadlines](SHORE_ROUNDS.md).
 Keep one forecast v from a public P-extension and write U(x) for the

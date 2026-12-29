@@ -23,6 +23,7 @@ def check(f, keys, w, stats, *, selective=False):
     for s in f:
         biggest[s & w] = biggest.get(s & w, 0) | s
     early = {}
+    cover_losers = {}
     for pi in permutations(bits(w)):
         path = tuple(sum(pi[:j]) for j in range(m+1))
         if not all(i in biggest for i in path):
@@ -31,6 +32,7 @@ def check(f, keys, w, stats, *, selective=False):
             next(j for j,i in enumerate(path) if biggest[i] & x), bool(c & x)))
         b = greedy(f, order)
         early[path] = sum(x for x in bits(c) if b[x])
+        cover_losers[path] = sum(x for x in bits(w) if not b[x])
 
     for path, answer in early.items():
         # Only charge non-principal prerequisite sets.
@@ -40,6 +42,7 @@ def check(f, keys, w, stats, *, selective=False):
         history = []
         variation = 0
         previous = None
+        used = pending = searches = 0
         traces = set(biggest)
         while True:
             h, lift = {}, {}
@@ -67,6 +70,9 @@ def check(f, keys, w, stats, *, selective=False):
                 assert variation <= 2*m
                 stats['absolute change'] += error
             traces = {i for i in traces if h[i] == h[0] + sum(g[x] for x in bits(i))}
+            if selective and pending:
+                assert all(not (pending & last) for q,last in cover_losers.items()
+                           if set(q) <= traces)
             exposed = set()
             for i in traces:
                 s = lift[i]
@@ -123,6 +129,27 @@ def check(f, keys, w, stats, *, selective=False):
                 assert new <= {u[x] for x in exposed}
                 previous = g, {x for x in scheduled if x & answer and not v[x]}
                 fixed |= scheduled
+                searches += len(new)
+                assert searches <= 2*m
+                pending = 0
+                for d in new:
+                    x = next(x for x in keys if x in scheduled and u[x] == d
+                             and all(not pred[x] & ~lift[i] for i in traces if not d & ~i))
+                    if answer & x:
+                        continue
+                    need, least = w, w
+                    for i in traces:
+                        if lift[i] & x:
+                            need &= i
+                        if not d & ~i:
+                            least &= i
+                    z = next(z for z in reversed([a ^ b for a,b in zip(path,path[1:])])
+                             if z & (need & ~least))
+                    assert not (used | pending) & z
+                    assert any(last & z for q,last in cover_losers.items() if set(q) <= traces)
+                    pending |= z
+                    stats['charged searches'] += 1
+                used |= pending
             else:
                 new = {u[x] for x in exposed}
                 assert not new & anchored

@@ -1,5 +1,9 @@
 # Research log
 
+[Forecast flips](exchanges/SHORE_FLIPS.md) reduce each direction after one
+projection to at most 2m adaptive maximum searches. The same total
+query bound holds across selective batches.
+
 [Selective deadlines](exchanges/SHORE_VARIATION.md) give total prediction error
 at most 2m across all updates in one direction. Forcing all labels
 with the same prerequisite set can instead cost Ω(m^{3/2}) in error.

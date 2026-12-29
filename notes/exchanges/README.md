@@ -57,6 +57,7 @@
 * [`SEED_COMPONENTS`](SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions
 * [`SHIFTED_PAIRS`](SHIFTED_PAIRS.md) — Shifting a matching bounds the height of a triangular support
 * [`SHORE_ANCHORS`](SHORE_ANCHORS.md) — Shared deadlines for a projected solve
+* [`SHORE_FLIPS`](SHORE_FLIPS.md) — One projection, then at most 2m maximum queries
 * [`SHORE_LAYERS`](SHORE_LAYERS.md) — A failed projection and a way to peel layers
 * [`SHORE_MAXIMA`](SHORE_MAXIMA.md) — At most m maximum searches above a basis
 * [`SHORE_ROUNDS`](SHORE_ROUNDS.md) — Find the deadlines that matter
