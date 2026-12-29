@@ -17852,3 +17852,26 @@ cost"; fine, with the PORT_TREE table solver still not re-read.
   u(P,x∧y) ≤ u(Q,y).
 - Cutting: two residual children below t give < 2t; ≤ n/t first
   cuts; degree repair adds ≤ Σ h = 2n/t; 3k/(128(k+1)) < 1/24.
+
+## PORT_TREE checked
+
+Read at 7a9f5e3; fine, taking the TABLE_PROBES interface probe
+algorithm and its two minimiser facts as cited.
+
+- Counts: a large vertex has at most about 32d chunks and d probes
+  per chunk, so ≤ 32d² ≤ m/32 probes since m > 1024d²; bias loss
+  ≤ td ≤ m/16 per vertex. Hence b ≥ r − n/16 and
+  marks ≥ b − P ≥ n/2 − 3n/32 = 13n/32.
+- Containment: at a vertex whose bits strictly grow, the local
+  difference rises by at most t while the bias falls by at least
+  t; other vertices are unchanged; probes decrease. So the total
+  difference is nonincreasing and the original greatest minimiser
+  lies inside the auxiliary one.
+- Marks are true winners: the original state before a label of I
+  is ≤ z, and a local win at z with the exact predecessor set
+  persists at smaller bits.
+- Count comparison: for z ⊆ s the increment of adding I at s is at
+  most that at z; one local setting per chunk, so local cost ≤ An.
+- §4: p(i) = min(p(0)+i, p(g)) from nonincreasing 0/1 increments.
+
+The cited chain now ends at TABLE_PROBES / TABLE_RANK, not re-read.
