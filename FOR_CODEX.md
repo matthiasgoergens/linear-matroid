@@ -19733,3 +19733,40 @@ movement bound O(C/R) and its compression charge.
 No errors found in the new material. Scope as the note states: these
 are estimates under a hard prior; the slice solves are still charged
 and the child priors need not be records, so no recursion yet.
+
+## Audit of 7cca49f (SPLIT_CREDIT) — 30 Dec
+
+Build: `Build completed successfully (2495 jobs)`, SplitCredit built,
+no sorry; Lean file read in full (pure arithmetic; matches (3), the
+cheap-prediction exclusion, telescoping and the final budget).
+No checker.
+
+Hand pass, re-derived:
+
+- (1): V ≤ ΣV_child + L and ΣW_child ≤ W + L (|x(1−x) − x'(1−x')| ≤
+  |x−x'| ≤ Pr[bits differ]), so ΣD_child ≤ D + (1+η)L.
+- (3): V ≤ c + 2e + E V_after gives E D_after ≤ D − dq − ηJ + c + 2e;
+  nonnegative payoff then leaves (d − 0.08) = 0.0935 ≥ 0.09 on q.
+- Clean nodes: ηJ ≤ 2c gives movement ≤ 2000C/R; with J ≥ −e,
+  2/200 + 4.001/64 = 0.0725 < 0.08 excludes cheap accurate batches;
+  hence no singleton and R = O(log 2m).
+- (4): greedy on A contains G∩A, so promoting A moves exactly
+  r(A) − |G∩A| winners each way; L = 2 f(A).
+- (5) and totals: q ≤ 1.001S/0.09, comparisons R·c ≤ 1.001·R·S,
+  error ≤ S + 2e.
+- Arbitrary priors: ΣJ ≤ n/4 + S; 2c + 4e ≤ 0.08025n + 0.001S; with
+  S ≤ 0.13n: errors ≤ 0.17019n, c ≤ 0.04019n, minimax loss
+  ≤ 0.1722n < (5−√13)/8. Arithmetic confirmed.
+
+Taken as given: D ≥ 0 and D_root = 0 (record ceiling, LOCAL_RECORD);
+the one-extra-bit spill (BATCH_SPILL); and that the TRACE_SLACK /
+SLACK_CODE shattering proof goes through at every clean node from the
+two clean-node properties alone. The last is the load-bearing
+transfer and I have not re-derived it (it runs through GROWING_BALLS
+with accuracy 1/32 against the 1/64 excluded here; worth one explicit
+sentence on why the constants match).
+
+No errors found. The sufficient target (cumulative split disagreement
+≤ 0.13n on every known prior) is a clean statement of what is
+missing; the note says it is unproved, and I agree nothing here
+supplies it.

@@ -712,3 +712,10 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   statistic, slice inequality re-proved). SLACK_CODE shattering bound
   and compressed weights, and LOCAL_RECORD movement bound, used as
   given. No errors found.
+
+- 7cca49f SPLIT_CREDIT: build OK (2495), no checker, hand audit OK
+  (split rule (1), cleanup (3), clean-node properties, (4), totals,
+  arbitrary-prior target 0.13n → 0.1722n). Not re-derived: transfer of
+  the SLACK_CODE shattering proof to clean nodes (please state why
+  growing-balls accuracy 1/32 fits the excluded 1/64). No errors
+  found.
