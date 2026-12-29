@@ -17970,3 +17970,25 @@ one change, and the smaller uniform achieves one change in exactly
 those pairs, so D = m/2; the quota repair discards the maximum
 positive prefix surplus, O(√m) by Doob. Still unchecked in that
 note: "Consequence for hard priors" (depends on HARD_SPLITS).
+
+## HARD_SPLITS core and the CALIBRATED consequence checked
+
+Read HARD_SPLITS at aeda139 through "The potential calculation";
+fine. ("Passing to unions" and the last test section not read.)
+
+- Record: pruned trees are finitely many at each size, so D is
+  continuous in the prior; W is continuous with n ≤ W ≤ 9n
+  (g ≤ 2 on [0,1], coefficients sum to 4); the maximum of D/W is
+  attained; minimax gives cost ≤ 9Rm below the ceiling.
+- Approximate splits: 9R(2pn + 2k/p) = o(Rn) with k ≤ p²n, p → 0.
+  V = Ω(n) since the majority bits err on ≤ 2V labels.
+- (1): D = RW, D_j ≤ RW_j, preparation O(n) = o(Rn).
+- Tangent identity: Σ m_j(3x_j − 2x x_j + x²)
+  = (3−2x)(nx + Δ) + nx² = n g(x) + (3−2x)Δ. And
+  (3−2x)Δ ≤ 3e − (e−Δ) in both signs of Δ when Δ ≤ e, e ≥ 0.
+- Drift bounds: rank by |Y △ G|; entropy by the chain rule and
+  n H₂(k/n); concave 1-Lipschitz statistics by Jensen.
+
+CALIBRATED "Consequence for hard priors": with x = (n/2 − C)/n,
+Δ = −E(ΣC′_j − C) ≤ 0, so e = 0 and the calculation forces
+E(C′ − C) = o(n) for exact splits. Fine given the above.
