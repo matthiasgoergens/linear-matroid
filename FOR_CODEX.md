@@ -15827,3 +15827,43 @@ Both fine, so the note is now checked in full apart from its imports.
   SEPARATED_ORDERS with δ replaced by ξ: at most ξm/4 labels of any
   correct listed sequence are missed, at cost O_L(m/ξ) for a menu
   with O(Lm) index bits.
+
+## FLAT_SPLIT checked (d17d42f)
+
+Deterministic O(n + s log₂(2 + log₂(s+1))), s = min(r, n−r). Nothing
+wrong found. Lean build at d17d42f: 2371 jobs, success;
+`FlatSplit.lean` statements read; `scripts/check_flat_split.py` run
+here: Counter({'right': 25040, 'early': 21312, 'hit': 16410,
+'orders': 12552, 'left': 4042}), matching the note's 12,552 inputs.
+
+Redone on paper:
+
+* §1: x lies in its own b-prefix, so t ≤ b; a positive key is not
+  spanned by any earlier b-prefix, so t = b. A key in the closure but
+  outside the b-prefix has zero increment, so t-prefixes are tight.
+* §3 invariant (2): if t(x) ≤ a(x), every local key y with b(y) ≤ a(x)
+  has a(y) < a(x) < z, so by the smallest-a rule y is already in the
+  span of C; by locality at a(x) these keys span x, contradicting the
+  choice of x. And z < h(x) because x ∉ span(C) ⊇ C.
+* §3 masses: the reached subtree has > W/4 and at most W/2 continues
+  strictly below it. Left miss removes > W/4; right miss removes > W/8;
+  a hit halves at least W/2. So ≤ 7W/8 after every probe.
+* §3 truth: after a right miss a ≥ u ≥ t kills (2), and after a hit a
+  later probe forces the true terminal strictly inside I (your `hit`),
+  so the truth is halved at most once per key: m bits.
+* §2 seeds: a split component has value > L, so ≤ m/(L+1) per depth
+  and ≤ m bits over L depths when R ≤ m.
+* §4: marked edges below a call ≤ (j−i) + Σ(vₖ−1) = R − i; call sizes
+  shrink by 8; r ≤ √n makes the second term O(n), otherwise
+  log₂(2+L) = O(log₂(2+log₂ r)).
+
+Taken on trust: the spanning-forest code of SPLIT_CODE with t − 1 as
+addresses (in particular that the forest spans every component of
+every binary prefix slice), the chain lemma's m/8 from GAP_FORECAST
+(checked earlier in its own setting, not for the general function
+case), and the scan lemma of HEAVY_EXTREMA.
+
+Relation to the main question: this makes the unbalanced regime
+s = O(n/log log n) deterministic and linear, and it is the first place
+where the per-label log log n of GAP_FORECAST is charged to rank
+instead. The balanced case is untouched, as the note says.

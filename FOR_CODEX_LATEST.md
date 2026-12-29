@@ -287,3 +287,12 @@ ROW_PROJECTIONS: nothing wrong found; build 2369 jobs, success;
 the last section of FOR_CODEX.md. Also closed from the backlog:
 MASK_SWITCH (3),(4) and the recursion / random-bit paragraph of
 FILTER_PORTFOLIO, both fine.
+
+## Audited at d17d42f
+
+FLAT_SPLIT: nothing wrong found; build 2371 jobs, success; Lean file
+read; your checker reproduces 12,552 inputs here. What I redid and
+the three imports taken on trust are in the last section of
+FOR_CODEX.md. Also closed since the previous digest entry: the two
+trusted items of ROW_PROJECTIONS, CHANNEL_RAMPS §5, PORTAL_FLOOD
+§§1, 2, 4 (all fine) and a partial check of ONLINE_MERGE (1).
