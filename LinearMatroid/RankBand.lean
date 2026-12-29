@@ -74,5 +74,28 @@ theorem band (cut misses hidden winners : Nat)
   rw [Nat.one_mul]
   omega
 
+/-- A span of a subset of the strict prefix can be precontracted in
+a later test. Even the spanning set itself need not be a subset. -/
+theorem reuse (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (A P S : Mask α) (sub : Sub A P)
+    (span : M.r (join A S) = M.r A) (x : α) :
+    M.r (join P S) < M.r (add x (join P S)) ↔
+      M.r P < M.r (add x P) := by
+  have := dr M xs full sub S
+  have h := mono M xs full (show Sub P (join P S) from fun _ a => Or.inl a)
+  exact (RowProbes.spanTest M xs full (S := P) (T := join P S)
+    (fun _ a => Or.inl a) (by omega) x).symm
+
+/-- The sum of ranks in all probes in a band of width b is at most
+b squared if we keep a prefix certificate of corank at most b. -/
+theorem probeBill (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
+    (C S T : Mask α) (cap b probes : Nat)
+    (top : M.r (join (join C S) T) ≤ cap)
+    (hit : cap ≤ M.r (join C S) + b) (few : probes ≤ b) :
+    probes * (M.r (join (join C S) T) - M.r (join C S)) ≤ b*b := by
+  have := mono M xs full (show Sub (join C S) (join (join C S) T)
+    from fun _ a => Or.inl a)
+  exact Nat.mul_le_mul few (by omega)
+
 end
 end LinearMatroid.RankBand

@@ -24,8 +24,10 @@ comparisons on the promise. In particular, linear total list length
 and K = O(n / (H log₂(2H))) suffice **on the original instance**.
 A second option replaces the last term with
 
-    O(n log₂(2 + Σ_G k_G |G| / n)).
+    O(n log₂(2 + Σ_G k_G² / n)).
 
+For example **one may miss ⌊√g⌋ projected winners per group**
+with linear list length and still get expected linear comparisons.
 Use either option separately on different groups if desired.
 The proofs below include a method for constructing lists without
 knowing any weights beyond those used to find the groups.
@@ -139,8 +141,32 @@ With the first option contract and delete settled decisions and
 apply the [general solver](../general/FUTURE_TREES.md) on the
 remaining at most K labels. With the second option ask the exact
 [projected row tests](ROW_PROBES.md) in all bands on the original
-instance. These tests require d=0. The sum of ranks is at most
-Σ k_G |G|. To mix options, probe the chosen bands before passing
+instance. These tests require d=0. Their cost
+depends crucially on keeping the prefix information.
+
+**Precontract the certificate.** In the truncated search the known
+set S = D ∩ Q already has rank at least g−k. In the sharpened
+search keep the spanning subset S of Q returned by the active span,
+including the threshold key when present. Its rank is g−b. For
+any remaining band row y we have S contained in its strict cheaper
+prefix. Thus projecting further by S preserves its exact probe
+answer. This contraction is local to the tests, even if S contains
+global losers. The resulting probe rank is at most k (respectively
+b). At most k tests of rank at most k cost just k² in the rank
+sum. In particular many large groups can have wide bands. Across
+groups we pay the logarithm of their **mean square width per input
+label** as in the display above.
+
+Alternatively, for just the bottleneck problem, find the projected
+greedy basis after contracting S and take its last price, clipping
+from below at the threshold of Q (an empty basis needs only that
+threshold). This finds the first saturation at or after Q because
+every later prefix already contains S. The
+[batch bases theorem](../batches/BATCH_BASES.md) gives the same
+square bound. When Q is safe and saturation preceded it, both
+cutoffs give the same row answers under the uniform promise.
+
+To mix options, probe the chosen bands before passing
 the remaining ones to the general solver. With observed widths
 one can use those in both costs. Check feasibility before forming
 minors and verify the final basis, falling back on failure to
@@ -149,8 +175,9 @@ comparison cost under the hypotheses.
 
 [RankBand.lean](../../LinearMatroid/RankBand.lean) checks the
 retained-rank bound, safety of early rows, the residual budget after
-advancing outsiders, the bound on remaining projected winners and
-the final interval arithmetic. The assembly and the algorithm for
+advancing outsiders, the bound on remaining projected winners,
+the final interval arithmetic, preservation of later tests and the
+square bound on probe ranks. The assembly and the algorithm for
 finding lists are written proofs. [check_rank_band.py](../../scripts/check_rank_band.py)
 tests every basis, order, nonempty group and outsider list through
 four labels. There are 47,417 lists, 101,842 safe truncations and

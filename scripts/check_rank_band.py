@@ -12,6 +12,14 @@ def check(r, b, order):
     def greedy(c):
         return sum(x for p, x in zip(cuts, order) if r[c | p | x] > r[c | p])
 
+    def verify_band(c, g, p, certificate, width, answer):
+        assert not certificate & ~p
+        remaining_rank = r[b] - r[c | certificate]
+        assert remaining_rank <= width
+        band = [x for x in order if x & g & ~p][:width]
+        assert len(band)*remaining_rank <= width**2
+        assert greedy(c | certificate) & sum(band) == answer & sum(band)
+
     w = greedy(0)
     cases = probes = advanced = improved = 0
     for g in subsets(b):
@@ -37,12 +45,14 @@ def check(r, b, order):
                 probes += 1
                 p = next(p for p in cuts if r[c | (p & d)] + t >= top)
                 assert not (p & g & ~w)
+                verify_band(c, g, p, p & d, t, full)
                 assert 0 <= actual - (g & p).bit_count() <= t + hidden
             p = next(p for p in cuts if r[c | p | u] + slack >= top)
             gap = top - r[c | p]
             assert not (p & g & ~w)
             assert actual - (g & p).bit_count() <= gap + hidden
             assert gap <= slack + rank
+            verify_band(c, g, p, p & full, gap, full)
             advanced += 1
             improved += gap < min(g.bit_count(), rank + slack)
     return cases, probes, advanced, improved

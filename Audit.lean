@@ -4041,3 +4041,5 @@ open LinearMatroid
 #print axioms RankBand.advance
 #print axioms RankBand.remaining
 #print axioms RankBand.band
+#print axioms RankBand.reuse
+#print axioms RankBand.probeBill
