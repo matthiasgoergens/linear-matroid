@@ -14252,8 +14252,22 @@ nonloops 328, runs 320, discard 291, right 68, expired 35, boosted
 33`. `check_grid_anchors.py` prints `cases 91776, anchor 16476,
 different completion 7896, multiple dates 1878`. No assertion fails.
 Neither script tests the degree decoding itself; that step is covered
-only by the argument above and by `SealForest.lean`, which I have not
-compared with the note. Full `lake build` at b631a2d completes (2347
+only by the argument above and by `SealForest.lean`.
+
+Later addition: I have now read `SealForest.lean`. Its final theorem
+`blocks_recovered` takes one function `block` and asks both that
+decoded edges are ordered by it and that the true forest connects all
+vertices of equal block. In SPAN_GRID the two roles differ: edges are
+ordered by bucket, while the true forest connects only a hole
+component, and one bucket can hold several hole components. So the
+theorem does not apply in one step. It does apply in two:
+`Seal.noCross` with block = bucket shows every decoded edge is inside
+a bucket, hence it is an edge of the same-bucket hole graph and stays
+inside one hole component; then `blocks_recovered` with block = hole
+component number has its `ordered` hypothesis met with equality. The
+note's sentence "This is the forest certificate" is therefore right,
+but a reader checking it against Lean needs that second
+instantiation spelt out. Full `lake build` at b631a2d completes (2347
 jobs).
 
 On section 3: the inequality for E q has no rate at size log k in it,
