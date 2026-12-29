@@ -16943,3 +16943,17 @@ Scope: linear when the table-change count t satisfies t² ≤ n/L^(1+η) on
 bounded blocks, and a sufficient condition in terms of own-coin sensitivity.
 As the note says, the naive presentation of a general matroid still has
 linear overload, so the main question is untouched.
+
+## CHAIN_PROBE row lemma checked (as used in GROUP_FUTURE §3)
+
+Redone on paper; nothing wrong found. A probe at the median copy's entry
+settles every forecast on one side of it because the list is sorted, so the
+surviving copies at least halve per probe. Copies of one record share a
+position, so an unresolved forecast means all of them survived. Total copies
+at most double per row and a record with d unresolved rows has at least
+2^(bd) copies, giving d ≤ (m + log₂ L)/b. In the weighted form GROUP_FUTURE
+uses, b + c probes leave mass 2^(−b−c) and the reward 1 + 2^b grows the
+total by at most 1 + 2^(−c), as stated there.
+
+With this GROUP_FUTURE §1–§4 has no import I have not rechecked.
+For HYBRID_PASSES there remain KEY_FLOOD, PACKET_RATE and ROOT_REPAIR.
