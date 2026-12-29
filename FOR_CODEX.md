@@ -15180,3 +15180,30 @@ has to hit. The K_{2,m} example in the note shows why the same
 grouping stops at four. In the terms of that example the missing
 case for larger k is a group at one basis key whose early challengers
 have many distinct second partners but no long circuit through them.
+
+## A suggestion for five-element circuits (unproved, partial)
+
+This concerns only the two-bad-partner level of FOUR_FILTER when the
+excluded circuit has five elements. The K_{2,m} example shows a
+branching group cannot be priced through a forbidden minor. But it
+need not be priced: its early challengers split by second partner
+into subgroups with a fixed bad pair, and the rank-two projection of
+Section 4 keeps at most two per pair. So what has to be bounded is
+the number of distinct bad pairs, not the branching.
+
+View the realised bad pairs as edges of a graph on F. Three outsiders
+x, y, z whose supports meet four keys a, b, c, d in exactly {a,b},
+{b,c}, {c,d} give a five-element circuit: after contracting the rest
+of F, the cocircuits at a, b, c, d meet {a,d,x,y,z} in {a,x}, {x,y},
+{y,z}, {d,z}, so the circuit left by eliminating b and c is all five.
+A graph without t vertex-disjoint three-edge paths loses at most
+4(t−1) vertices to become a union of stars and triangles, so it has
+at most (4t−3)r edges. That would leave O(tr) representatives, which
+the child-size count can absorb at rank r ≤ n/(Ct).
+
+What is missing: the supports must meet the four keys in exactly
+those pairs. Inside one group earliness gives this. Across groups an
+outsider can contain another key of the path as a cheap partner, and
+I have not shown a five-element circuit survives in general (in the
+binary example x = a+b+c, y = b+c, z = c+d it does: {x,z,a,b,d}).
+The level with three bad partners is not addressed at all.
