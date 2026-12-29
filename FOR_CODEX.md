@@ -14640,3 +14640,38 @@ distances), both steps check.
 
 Nothing wrong found. GROWING_BALLS is therefore checked given
 HEAT_WINDOWS sections 2 to 4, and with it bound (2) of SLACK_CODE.
+
+## HEAT_WINDOWS: the derivative identity and section 4 check
+
+These were the parts my earlier spot check left out.
+
+* Derivative. The added noise has covariance
+  z·diag(d²) + (t−z)UUᵀ, giving (diag(d²) − UUᵀ):∇²H/2. For the
+  first argument, d/dz E Φ(F(z,√z X)) is
+  E ∇Φ·(∂_z F + ΔF/2) + (1/2) E Σ ∂ᵢⱼΦ ⟨Vᵢ,Vⱼ⟩, and the first term
+  vanishes by the backward heat equation. Zero row sums turn
+  Σᵢⱼ Hᵢⱼ⟨aᵢ,aⱼ⟩ into Σ_{i<j}(−Hᵢⱼ)‖aᵢ−aⱼ‖² and Σᵢ Hᵢᵢdᵢ² into
+  Σ_{i<j}(−Hᵢⱼ)(dᵢ²+dⱼ²). This is the displayed formula.
+* Row bound. The jitter in coordinate i has scale √z·dᵢ, so
+  ∂ᵢᵢH_z ≤ E|G|/(√z dᵢ) pointwise.
+* Charging. If l > 4Rᵢ with Rᵢ ≥ Rⱼ then ‖Vᵢ−Vⱼ‖ > l/2 ≥ l/8, no
+  loss by (A); otherwise the deficit is at most ‖uᵢ−uⱼ‖² ≤ Qᵢ by the
+  second part of (A). The row bound is pointwise, so
+  2Ψ' ≥ −Σ E Qᵢ/(√z dᵢ) ≥ −τ Σ(wᵢ+h)/√z, integrating to 3τW√t; the
+  endpoint adds √t Σ dᵢ ≤ 3τW√t and Jensen gives E rank(A).
+* Section 4. E[Y | sign] = ±√(2/π) and convexity give the sign
+  version with bᵢ = √(2t/π)wᵢ; the signs have mean zero, so the gap is
+  E H(c+σb) − c·p ≤ s + 6τW√t. The active-set bound gives
+  ∫E ≤ 12 × gap, and a private grid of spacing 2bᵢ turns it into
+  Σ bᵢ Pr[wrong i] ≤ 6 × gap.
+* Constants. √t = Θ(τ/D) and W = Ω(N); 36τW√t is below
+  (δ/8)√(2/π)W√t for τ ≤ δ√(2/π)/288, and 6s ≤ 6c₀N/D is below the
+  same for small c₀. Markov leaves three quarters of the width at
+  error at most δ/2, at least 3N/8 labels.
+
+Nothing wrong found. HEAT_WINDOWS is now checked throughout, except
+that the moment bound (1) I verified only through its Hessian
+Frobenius estimate and took the rotation argument as standard. The
+facts imported from GAUSSIAN_CUT (zero row sums and nonpositive mixed
+entries of the smoothed basis score) I checked directly and did not
+read that note.
