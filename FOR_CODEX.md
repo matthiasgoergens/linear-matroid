@@ -14917,3 +14917,36 @@ forcing equal the forced block minors (the note's commuting
 contractions sentence). Four FUTURE_TREES items remain: its hidden
 split, the one-root-graph argument, the online split code and
 PORTAL_FLOOD.
+
+## FUTURE_TREES section 1: hidden split and one root graph, checked
+
+* Hidden split. A winner stays available until its block closes, so
+  an adjacent outsider inserted before that joins its component and
+  closes with it; one inserted later lies in a later block or the
+  remainder. Hence crossings go forward and end after the trigger. A
+  closed winner has a neighbour in its component no dearer than the
+  trigger and is cheaper than that neighbour, so it precedes the
+  trigger. Every outsider's fundamental circuit lies in blocks no
+  later than its own, so G fills each block prefix to rank and
+  G ∩ block is a basis of the slice. The slice's fundamental graph is
+  the component that closed, so it is connected; before the trigger
+  arrived every component had at most a labels, and so has every
+  remaining one at the end. Blocks are disjoint with more than a
+  labels, so at most m/(a+1) close.
+* Lifted basis. If B fills every block prefix to rank, an exchange
+  bringing in an earlier outsider for a later basis label would put
+  rank + 1 independent labels in a prefix, so all exchanges go weakly
+  forward.
+* One root graph. For S inside block i, the later basis labels are
+  independent over the span of the prefix through i, which contains
+  S and the earlier blocks, and the earlier basis labels span the
+  earlier blocks. So r(S ∪ (B − block)) − |B − block| equals
+  r(S ∪ earlier) − r(earlier): contracting the external basis labels
+  gives the slice, and its fundamental graph is the root graph
+  induced on the block. Deleting a nonbasis trigger removes a vertex,
+  and a component is a direct summand, so the statement passes to
+  children by induction.
+
+Nothing wrong found. Two items remain under FUTURE_TREES: the online
+split code (six bits per insertion) and the inherited chain of
+PORTAL_FLOOD.
