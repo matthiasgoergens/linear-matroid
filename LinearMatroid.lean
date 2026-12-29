@@ -979,3 +979,4 @@ import LinearMatroid.RankBand
 import LinearMatroid.OutsiderSpan
 import LinearMatroid.SparseCover
 import LinearMatroid.ThinCover
+import LinearMatroid.OrderedBlocks

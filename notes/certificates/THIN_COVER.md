@@ -1,5 +1,8 @@
 # Sort a few endpoints and expose the remaining errors
 
+[Ordered matchings](ORDERED_BLOCKS.md) avoid sorting on dense proposal
+graphs with no large empty rectangle, even at full matching size.
+
 Consider the hidden active bipartite graph of [sparse cover](SPARSE_COVER.md).
 Let n ≥ 1 and ℓ = ⌈log₂(2n)⌉. Suppose some k vertices meet all but
 w active edges. Neither the vertices nor k nor w need be known.

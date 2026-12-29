@@ -4056,3 +4056,8 @@ open LinearMatroid
 #print axioms SparseCover.comparisons
 #print axioms SparseCover.extend
 #print axioms ThinCover.charge
+#print axioms OrderedBlocks.firstOnly
+#print axioms OrderedBlocks.extract
+#print axioms OrderedBlocks.loss
+#print axioms OrderedBlocks.accept
+#print axioms OrderedBlocks.relative

@@ -26,6 +26,7 @@
 * [`MUTUAL_RELEASE`](MUTUAL_RELEASE.md) — Counting unresolved exchanges exactly by undoing swaps
 * [`NOISY`](NOISY.md) — Noisy partial answers suffice
 * [`NOMINATION`](NOMINATION.md) — Repairing collisions in Borůvka nominations
+* [`ORDERED_BLOCKS`](ORDERED_BLOCKS.md) — Dense exchange graphs without sorting the cover
 * [`ORDERED_MATCHING`](ORDERED_MATCHING.md) — Choose the exchanges in advance
 * [`PIVOT_COVER`](PIVOT_COVER.md) — A linear comparison algorithm for covering improving exchanges
 * [`PIVOT_DESCENT`](PIVOT_DESCENT.md) — Nearly minimum covers without learning the offending pairs

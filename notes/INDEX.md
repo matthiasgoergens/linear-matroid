@@ -465,6 +465,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ONE_BIT_RANK`](boundaries/ONE_BIT_RANK.md) — How much helper rank does one bit cost?
 * [`ONE_CAP`](structure/ONE_CAP.md) — One extra quota can encode every matroid
 * [`ONLINE_MERGE`](prices/ONLINE_MERGE.md) — Merging hidden prices with thresholds that arrive online
+* [`ORDERED_BLOCKS`](certificates/ORDERED_BLOCKS.md) — Dense exchange graphs without sorting the cover
 * [`ORDERED_MATCHING`](certificates/ORDERED_MATCHING.md) — Choose the exchanges in advance
 * [`ORDERED_MATRIX`](layouts/ORDERED_MATRIX.md) — The part of a representation that matters in one order
 * [`ORDERED_MAXIMA`](boundaries/ORDERED_MAXIMA.md) — Sorted set maxima with few private witnesses
