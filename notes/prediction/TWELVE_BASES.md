@@ -1,5 +1,7 @@
 # Twelve reference bases on a local hard prior
 
+[Five references](../prediction/PAID_BOX.md) use paid samples in arbitrary contractions and allow exact agreement on every common tight set after comparisons.
+
 Fix any constant ε > 0. Supply a list of twelve bases of a matroid.
 Require each label to belong to at least one and be missing from
 at least one. Promise that in the hidden strict weight order

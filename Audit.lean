@@ -4599,3 +4599,13 @@ open LinearMatroid
 #print axioms FaceRounding.Scheme.adaptive
 #print axioms FaceRounding.travelClass
 #print axioms FaceRounding.twelve
+#print axioms PaidBox.budget
+#print axioms PaidBox.filter
+#print axioms PaidBox.envelope
+#print axioms PaidBox.uncross
+#print axioms PaidBox.component
+#print axioms PaidBox.five
+#print axioms PaidBox.four
+#print axioms PaidBox.adaptive
+#print axioms PaidBox.coverage
+#print axioms PaidBox.grid

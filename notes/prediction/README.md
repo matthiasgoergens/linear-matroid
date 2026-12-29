@@ -36,6 +36,7 @@
 * [`MOVING_MENU`](MOVING_MENU.md) — Let candidates correct themselves during the comparisons
 * [`NOISY_PROBES`](NOISY_PROBES.md) — Can a comparison recognise an exchange?
 * [`OUTSIDE_ANSWER`](OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?
+* [`PAID_BOX`](PAID_BOX.md) — Five reference bases from sampling in every contraction
 * [`PAID_DENSITY`](PAID_DENSITY.md) — Charging exact calls inside a partial prediction
 * [`PARALLEL_SLOTS`](PARALLEL_SLOTS.md) — Parallel threshold tests paid for by fresh rank gains
 * [`PIVOT_COST`](PIVOT_COST.md) — When provisional exchanges force sorting

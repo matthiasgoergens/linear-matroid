@@ -1,5 +1,7 @@
 # A hard prior at the scale of a single label
 
+[Five references](../prediction/PAID_BOX.md) use paid samples in arbitrary contractions and allow exact agreement on every common tight set after comparisons.
+
 [Twelve bases](TWELVE_BASES.md) simultaneously approximate the ranks of all actual prefixes on these priors.
 
 [Public buckets](../pivots/PUBLIC_BUCKETS.md) gives a modified hard prior with one fixed balanced partition into a tower of buckets, correct after O(n/R) expected deletions.

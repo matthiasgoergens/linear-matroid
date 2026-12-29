@@ -1,5 +1,7 @@
 # Finding all exact ordered splits without guessing the reference
 
+[Five references](../prediction/PAID_BOX.md) use paid samples in arbitrary contractions and allow exact agreement on every common tight set after comparisons.
+
 [Choosing one listed pair](../lower-bounds/PLANTED_SPLIT.md) can have
 sorting cost even with a short menu. Here is what we gain by letting
 the reference depend on the unknown completion of the comparisons.

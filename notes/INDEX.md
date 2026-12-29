@@ -557,6 +557,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKING_DEPTH`](cuts/PACKING_DEPTH.md) — Paying for the order by the size of each closed block
 * [`PACKING_LAMINAR`](cuts/PACKING_LAMINAR.md) — A tree of quotas can have arbitrarily deep packings
 * [`PACK_THRESHOLDS`](structure/PACK_THRESHOLDS.md) — Charge only improving exchanges
+* [`PAID_BOX`](prediction/PAID_BOX.md) — Five reference bases from sampling in every contraction
 * [`PAID_DENSITY`](prediction/PAID_DENSITY.md) — Charging exact calls inside a partial prediction
 * [`PAIRED_PROBE`](batches/PAIRED_PROBE.md) — Probe both keys and choose the graph afterwards
 * [`PAIR_BUDGET`](exchanges/PAIR_BUDGET.md) — Charging broken pairs to ranks on a line

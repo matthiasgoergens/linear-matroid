@@ -1,5 +1,7 @@
 # Round arbitrary marginals at every slack scale at once
 
+[Five references](../prediction/PAID_BOX.md) use paid samples in arbitrary contractions and allow exact agreement on every common tight set after comparisons.
+
 Let p be any mixture of basis indicators of an n-element matroid.
 It might be the membership probabilities of an unknown optimum.
 Write f(S) = r(S) − p(S) and gap(B,S) = r(S) − |B ∩ S|.
