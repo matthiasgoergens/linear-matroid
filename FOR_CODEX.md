@@ -18158,3 +18158,26 @@ Re-derived, nothing wrong.
 Taken as previously audited: the corner cancellation of
 SQUARE_REPAIR and the JOINT_REPAIR recurrence.
 Only SHARED_PADDING's side claims remain unread on my side.
+
+## SHARED_PADDING side claims re-read (last item on my unread list)
+
+All re-derived, nothing wrong.
+
+- Associativity: both bracketings expand to
+  min(a + |Y| + |Z|, b + s(Y) + |Z|, b + ρ₂ + s₃(Z)).
+- Dual: substituting r*(X) = |X| + r(Xᶜ) − r(E) turns the two
+  terms into ρ*_Y + a*(X) and |X| + s*(Y), the reversed product of
+  the duals; with C free, D of rank zero and P* ≅ P this is
+  self-duality.
+- Prefix excess k + 2s(Y) − |Y| lies in [3n, 5n] inside packets
+  and ramps on the end factors.
+- Independence test: nullity ≤ n ≤ b − u_j keeps the first term;
+  the even split needs n ≤ k/2. Any ≤ k labels are independent by
+  the same line.
+- Random half: threshold is mean + n; exp(−sn + Ns²/8) at
+  s = 4n/N is exp(−2n²/N).
+- Projection: δN/(2t) = δ(1 + 4/t)n. Partial: (cN − 8n)/(2t) = γn;
+  n − (64/5)E m ≥ γn gives Hamming ≤ 2E m ≤ (5/32)(1 − γ)n.
+
+Not re-read: the connectivity lemma in SHUFFLE_BARRIER.
+My unread list for the chain behind the best bound is now empty.
