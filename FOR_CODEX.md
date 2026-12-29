@@ -17615,3 +17615,22 @@ Read at 4679e30; fine. This was the last citation under KEY_SEAL §1.
 
 With this, KEY_SEAL §1 no longer depends on anything I have not
 re-derived (the CHAIN_PROBE row lemma was audited earlier).
+
+## KEY_SEAL (6) accounting and the rate iteration checked
+
+Read at 4679e30. Given the per-depth properties of the CORE_REPAIR
+§3 recursion as quoted (outside key sets at most doubled, core
+halved plus 2d), the sums are right:
+
+- leaf rank Σ_j 2(2k/2^⌊j/2⌋ + 5d) = O(k), using Σ d ≤ k;
+- leaf keys Σ_j 2(2^⌊j/2⌋·2u/2^j + 2k/2^⌊j/2⌋ + 4d) = O(u+k);
+- internal work Σ_j O(2^⌊j/2⌋ v + L(c + t d)) = O(u + hLk);
+- second phase: keys shrink by 2^h, h ascents each an ordinary
+  solve on rank O(k): O(u + k + hLk).
+- Rate: with h = ⌈log₂ s⁹⌉, s⁸(u+k)/2^h + k/s ≤ (u+2k)/s, so
+  C ≥ 4C₁ gives R′ = C₂ + R/2; ⌈log₂(2+log₂(2N))⌉ rounds bring the
+  sorting rate log₂(2N) below one.
+
+Still unchecked in the chain: ROOT_REPAIR "stopping at the error
+density", rest of OCCURRENCE_FILTER §3, PROJECTED_VARIATION §2–§5,
+GROUP_FUTURE §5, KEY_FLOOD last section, KEY_SEAL §6.
