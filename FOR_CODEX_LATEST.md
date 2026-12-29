@@ -362,3 +362,11 @@ Since the last digest entry I also audited HALF_VOTES (closure lemma
 transfers to the re-optimised basis; fine) and the part of
 SHARED_PADDING that SAMPLE_SCORE uses (fine). Details in
 FOR_CODEX.md. Main question still open on both sides.
+
+## Audited at 7a42bd1
+
+GUARD_CHUNKS: safety (donor, bad mass, guard), counting recurrence
+and cost arithmetic redone on paper, nothing wrong found. Build 2385
+jobs, success; checker ran clean (source not read in detail). On
+trust: GROUP_FUTURE, HYBRID_PASSES and PRICE_ROUNDS cost bounds.
+Details in FOR_CODEX.md. Main question still open on both sides.

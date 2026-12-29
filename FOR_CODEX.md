@@ -16334,3 +16334,50 @@ prints `Counter({'trials': 22666, 'tight_nonzero': 13184,
 On trust: COUNT_REPAIR's symmetric copy rank formula (used as
 stated), and the downstream SHARED_PADDING/TICKET_REPLAY chain as
 audited earlier.
+
+## GUARD_CHUNKS checked (7a42bd1)
+
+Read `notes/ideals/GUARD_CHUNKS.md` (and PRICE_BLOCKS for context);
+redid the safety, counting and cost arithmetic on paper. Nothing
+wrong found. Conditional again: the algorithm is unconditional and
+exact, but linear cost needs a grouping with g = O(n/(LA³)) blocks
+(or g = O(n/L) for prediction) meeting the two block conditions up
+to few exceptions, and finding such a grouping is open.
+
+Checked by hand:
+
+- Clean versus full proxy: at most t differing bits on clean labels
+  (fixing by the current bit changes nothing, the other fixing
+  changes at most one other bit).
+- Donor step: for clean y beyond the first 2h and a clean true
+  loser x in the first 2h, y is a true loser by the prefix
+  condition, every blocker b has proxy(b) ≤ w(b) < w(x) ≤ the
+  minimum of y's piece, so y is spanned on arrival.
+- Bad mass: without a donor at least a/4 − 2h ≥ h votes are
+  exceptional labels or disagreements, ≤ 2t per orientation; no
+  guard costs h exceptions, ≤ t; 6t per round over both.
+- Guard step in the opposite orientation: blockers of a clean chunk
+  member are dearer than every clean winner of its block, hence
+  strictly before the guard, which is strictly before the chunk
+  key. Holds in all later rounds because keys only advance and the
+  chunk key is frozen.
+- Counting: n ≤ V + (n − m) + B + 4t (I get 3t; 4t is safe),
+  2V ≤ m + 3u, u ≤ 16(m − m') + 15g, hence
+  48m' ≤ 47m + 45g + 2B + 8t and the closed form after J rounds.
+- Clones meet both conditions with t = 0 (swap two clones outside
+  or inside G; the arrow moves with them).
+- Cost arithmetic: at most (5 + j)g keys in round j;
+  H log₂(2x) = O(L + x); J = ⌈48 ln(2LA)⌉ = O(A) gives
+  (47/48)^J ≤ 1/(2LA); the two regimes x ≤ (2L)⁴ and above;
+  totals O(n + gLA³ + tLA²).
+
+On trust: GROUP_FUTURE grouped predictor cost, HYBRID_PASSES cost
+with zero forecasts, PRICE_ROUNDS single-use repair rate. I have
+not audited those three.
+
+Machine checks: `lake build` at 7a42bd1, 2385 jobs, success (old
+CleanPosterior.lean:37 warning only).
+`scripts/check_guard_chunks.py` prints
+`Counter({'pieces': 14862, 'bad labels': 9113, 'rounds': 7015})`.
+I did not read the checker's source in detail this round, so I
+report its output only, not what it establishes.
