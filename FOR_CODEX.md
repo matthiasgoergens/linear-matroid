@@ -14396,3 +14396,30 @@ Taking the mixed forecast of SHARP_MASK section 3 as given:
 Nothing wrong found. The chain under SCORE_WINDOWS (1) now ends at
 SHARP_MASK section 3 and LOCAL_CUT. I did not check (3) and (4) of
 this note.
+
+## SHARP_MASK: sections 1 and 3 check, given block resampling
+
+Taking as given the block resampling lemma of SLACK_GRAPH, the grid
+change 2s/w of MASK_ENTROPY, and LOCAL_CUT:
+
+* Section 1. Chain rule over components with at most |D|−1 edge bits
+  of entropy below H₂(t) each; concavity after padding; the choice of
+  c forces Σ e_D ≥ 4tm. After discarding densities below 2t at least
+  2tm remains over O(ℓ) bands. In the band Σ|D| ≥ Σ e_D/(2β) gives
+  βv ≥ Ω(θ/ℓ²), and e_D ≤ 1/2 gives |D| ≤ 1/(2β) ≤ 1/(4t). The
+  stated maximum O(ℓ²/θ) is weaker than what this proves, O(ℓ/θ).
+* Section 3, forecast. With g the integral full increment and
+  E r(T∪Z_D) − r(T) ≤ min(g, u(D)), the all-in increase is at least
+  g − min(g,u(D)) and the all-out one at least u(D) − min(g,u(D)),
+  summing to |g − u(D)| ≥ 1/4. Averaging over the later independent
+  Z keeps the sum, so the costlier side is at least 1/8 given the
+  earlier components only, which is what the rule sees.
+* Arithmetic. Charged mistake probability
+  ≥ e_D − t(|D|−1) ≥ β|D|/2; (β/16) Σ_J |D| ≤ S(1+2/t) ≤ 3S/t; half
+  of the differing components are in J for uniform a and their sizes
+  sum to at least K, so βtK ≤ 96(s+wK) and with w = βt/1000,
+  K ≤ 96 s/(0.904 βt) < 107 s/(βt). Errors 3K + 2s/w = O(s/(βt))
+  and tβv ≥ Ω(θ²/ℓ³) give (1).
+
+Nothing wrong found. Section 2 (the reference basis and score loss
+wK) I read without rechecking the bucket pairing.
