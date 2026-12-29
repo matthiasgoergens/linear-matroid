@@ -1046,3 +1046,4 @@ import LinearMatroid.BlockGuard
 import LinearMatroid.BlockCells
 import LinearMatroid.BlockObstruction
 import LinearMatroid.BlockCompetitors
+import LinearMatroid.BatchCover

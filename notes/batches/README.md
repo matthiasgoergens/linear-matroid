@@ -11,6 +11,7 @@
 * [`BANDWIDTH`](BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
 * [`BATCH_BASES`](BATCH_BASES.md) — Many matroids on one set of keys
 * [`BATCH_CORRECTION`](BATCH_CORRECTION.md) — Correct many predicted bases on the same keys
+* [`BATCH_COVER`](BATCH_COVER.md) — How far is a proposed basis from one legal batch?
 * [`BATCH_DISTANCE`](BATCH_DISTANCE.md) — How many independent batches separate two orders?
 * [`BATCH_GRAPH`](BATCH_GRAPH.md) — Which pairs of bases fit in one independent batch?
 * [`BATCH_INTERVALS`](BATCH_INTERVALS.md) — Which comparisons work before we know their answers?

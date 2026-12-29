@@ -1,5 +1,7 @@
 # Which pairs of bases fit in one independent batch?
 
+[A robust version](BATCH_COVER.md) allows violations, with a rank charge for covered exchanges. It also characterises the smallest removal making a proposed endpoint reachable.
+
 [Unanswered queries](BATCH_INTERVALS.md) have a separate interval
 test that works without guessing the directions.
 

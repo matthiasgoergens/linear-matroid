@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Testing a proposed basis](notes/batches/BATCH_COVER.md) bounds its misses by the maximum independent batch gain plus a cover of failed comparisons. Marking labels to recover one-batch reachability in a minor is exactly a triple hitting problem. The efficient cover algorithm fixes the middle labels in advance.
+
 [Moving competitors first](notes/packets/BLOCK_COMPETITORS.md) recovers a linear number of distinct witnesses on the multiscale examples. On general matroids two rank increments control the cost. Large prediction error together with small cutoff error forces many disjoint directed paths of exchanges.
 
 [A limit on simultaneous restoration](notes/packets/BLOCK_OBSTRUCTION.md) shows that choosing a better subset alone cannot remove the locality assumption from the distinct donor proof. Multiscale parallel pairs force a vanishing fraction of target labels with the two prescribed timestamps. For distinct donors this persists after any O(n/L) additional individual anchors propagated along the existing order.

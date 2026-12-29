@@ -4394,3 +4394,6 @@ open LinearMatroid
 #print axioms BlockCompetitors.blocked
 #print axioms BlockCompetitors.mistake
 #print axioms BlockCompetitors.triangular
+#print axioms BatchCover.prepare
+#print axioms BatchCover.switch
+#print axioms BatchCover.residual

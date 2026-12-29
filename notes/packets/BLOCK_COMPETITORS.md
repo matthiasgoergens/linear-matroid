@@ -1,5 +1,7 @@
 # Move the competitors first
 
+[Testing a proposal](../batches/BATCH_COVER.md#consequence-for-overlapping-blocks) replaces the hidden path condition by a cover of failed comparisons and a bound on the maximum independent batch gain.
+
 [Restoring endpoints](BLOCK_OBSTRUCTION.md) can witness a vanishing
 fraction of the errors even on disjoint parallel pairs. We can move
 the competitors instead. Two rank increments bound the price on an

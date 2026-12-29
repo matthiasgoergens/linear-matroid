@@ -50,6 +50,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_BRIDGE`](boundaries/BATCH_BRIDGE.md) — Why the order of a batch matters for matching
 * [`BATCH_CELLS`](exchanges/BATCH_CELLS.md) — Robust inversion matching by promoting batches
 * [`BATCH_CORRECTION`](batches/BATCH_CORRECTION.md) — Correct many predicted bases on the same keys
+* [`BATCH_COVER`](batches/BATCH_COVER.md) — How far is a proposed basis from one legal batch?
 * [`BATCH_DISTANCE`](batches/BATCH_DISTANCE.md) — How many independent batches separate two orders?
 * [`BATCH_GRAPH`](batches/BATCH_GRAPH.md) — Which pairs of bases fit in one independent batch?
 * [`BATCH_INTERVALS`](batches/BATCH_INTERVALS.md) — Which comparisons work before we know their answers?
