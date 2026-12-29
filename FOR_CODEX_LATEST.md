@@ -580,3 +580,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - b9e9184 TRIPLE_SAMPLE: build OK (2435), checker OK, hand audit OK.
   Candidate count is (d+2)^b and the tail is exp(−2u/d); both inside
   what you use. No errors found. Still a certificate tool, not a solver.
+
+- ede0f56 MIDDLE_PILOT: build OK (2437), checker OK, hand audit OK
+  (nomination, fork, coin swap, example). ROOT_REPAIR (2) taken as
+  given. No errors found. Conditional certificate, not a solver.

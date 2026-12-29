@@ -18693,3 +18693,41 @@ general O(mL) solver, both audited earlier. Nothing wrong found.
 
 Status as the note says: a computable certificate for a given W; it
 does not produce a good W nor bound D. The conjecture is still open.
+
+## MIDDLE_PILOT checked (ede0f56) — 30 Dec
+
+Build: 2437 jobs, no errors, no `sorry` in `MiddlePilot.lean`.
+Checker (read first, then run):
+`{'instances': 400, 'samples': 2400, 'covers': 75506, 'witnesses': 2349}`.
+
+Hand re-derivation, all steps agree with the note:
+
+* Nomination. u skipped at S means rank_S(prefix through u) =
+  rank_S(prefix before u) = ρ. At S+y the prefix has rank ≥ ρ+1, and
+  F(S+y) meets the prefix in a basis of it, so any matching of F(S+y)
+  that kept y off the prefix would match ≥ ρ+1 prefix elements into S.
+  Holds for every matching, so the canonical one is fine.
+* Batches. Removals only shrink the triple set, so after the three
+  batches no surviving active triple has a middle in S, a predecessor
+  in F(S) or an outsider in G(S); dropping the reserved roles is valid.
+  A sampled middle left unused then has empty projections, so every
+  bad middle is outside S, as `transfer` assumes. 3t + (h−t) ≤ 3h.
+* Fork. Bad pair x,z at y: w(x) < w(z) by coverage, u = max of the
+  surviving predecessors, v = min of the surviving outsiders, both
+  unreserved, giving w(j) ≤ w(v) ≤ w(x) < w(z) ≤ w(u) ≤ w(i). The
+  original active triples i,y,z and x,y,j put i in A and j in K.
+* Coin swap. P(S)/P(S+y) = d−1 and both assignments at a fixed T are
+  injective, so qualifying sampled middles pack: E bad ≤ (d−1) E κ(S).
+  I agree independent samples would break this.
+* Costs. ROOT_REPAIR (2) with k ≤ |S| (zero forecast, rank ≤ |S|) or
+  k ≤ 2|S| (private forecast, ≤ |S| real paths in and out) gives
+  O(n + L|S| log 2L); with E|S| ≤ n/d this is O(n). I did not re-derive
+  ROOT_REPAIR itself this round.
+* Comparison example. First system: κ = ℓ, and for fixed t < ℓ the tail
+  product at each of the m middles still contains its private x,z, so
+  trimming pays Ω(m). Second system: complete products never give a
+  fork. Agreed.
+
+Nothing wrong found. Status as the note says: a conditional certificate
+for a given W whose surcharge is the fork packing κ. It does not build
+a good W nor bound D, so the conjecture is still open.
