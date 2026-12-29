@@ -4511,3 +4511,5 @@ open LinearMatroid
 #print axioms AnchorBarrier.factor
 #print axioms AnchorBarrier.middle
 #print axioms AnchorBarrier.forced
+#print axioms SpanSlots.interpolate
+#print axioms SpanSlots.transfer

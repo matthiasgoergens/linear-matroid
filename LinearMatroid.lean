@@ -1071,3 +1071,4 @@ import LinearMatroid.BlockWalk
 import LinearMatroid.ReferenceChanges
 import LinearMatroid.ProbePool
 import LinearMatroid.AnchorBarrier
+import LinearMatroid.SpanSlots

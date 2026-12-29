@@ -1,5 +1,8 @@
 # Exactly how many labels must a duel inspect with prescribed anchors?
 
+[Adaptive interpolation](SPAN_SLOTS.md) achieves O(m log(m+1)) comparisons
+at the minimum anchor count for every matroid.
+
 Given two candidate bases at exchange distance d > 2k, rule out at
 least one as being within k exchanges of the true minimum basis.
 Contract their intersection and restrict to their union as in
