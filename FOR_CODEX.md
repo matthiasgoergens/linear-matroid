@@ -17129,3 +17129,25 @@ Not checked: steps 2–3 of "Describe only bad keys" (the union-of-arc-sets
 decoder inherited from FLOOD), and the last section on sampled predecessors.
 
 Unchecked under HYBRID_PASSES: its own body and PACKET_RATE.
+
+## PACKET_RATE checked, modulo the KEY_SEAL theorem it calls
+
+Redone on paper; nothing wrong found.
+
+* Length first. Permanent marks (1 + l)u/(a + 1) ≤ 2u/D at a = Dl; header
+  l·u/(Dl) = u/D bits. Uniform depth: a splitting child has h > 15c, and
+  then 2^c(c + h) ≤ 2^(h/15)·(16h/15) ≤ 2^(h−1) < l for h ≥ 16, so two
+  splits take u to at most log₂ u and there are O(H) splits on a path.
+  Bit error O(mHM/D) ≤ m/(2P) since D ≥ 2MHP. Cost O(mHc²) with
+  c = O(log₂(2H + V/m)) because P is polynomial in H.
+* Transfers. Same thinning and path as KEY_SEAL §3–§4 with the length result
+  as terminal solver. ln² is concave above e and the argument is at least 4,
+  so the perspective u log₂²(2H + v/u) is concave; Σ 2^(−j)(a + j)² is
+  2a² + 4a + 6.
+
+The one thing this leans on that I have not been through is the KEY_SEAL
+theorem itself (O(n + Pk) count repair, its §1, §2 and §5), used once at the
+end of "Length first" on error O(m/P).
+
+Unchecked under HYBRID_PASSES: its own body, KEY_SEAL §1/§2/§5, and the
+FLOOD-style block decoder in KEY_FLOOD.
