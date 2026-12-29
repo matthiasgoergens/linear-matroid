@@ -18007,3 +18007,42 @@ Read at aeda139; fine.
   and submodular, so s(A ∩ B) ≤ s(A) + s(B). Averaging the
   two-block histogram estimate over the draws gives
   n·Cov_I(ψ(p_I), monomial) = o(n); Weierstrass finishes.
+
+## PRICE_SWITCH checked (3793e2d)
+
+Build at 3793e2d: 2413 jobs, success (same two old warnings).
+PriceSwitch.lean read: no sorry; `info`, `escape`, `split`, `cap`
+match the accounting. No checker script in this commit.
+
+Re-derived by hand, nothing wrong:
+
+- Comparisons: the two events are functions of G and force
+  opposite outcomes, so the information is at least
+  ε(log₂(1/q) + log₂(1/(1−q))) ≥ 2ε; total ≤ H(G) ≤ n.
+  (1): a partner event lies inside both the u_ij and the u_ji
+  event; symmetric exchange gives a partner whenever i changes.
+- Coupling: the dual objective is concave and coercive after
+  normalising max y = 0; its gradient is μ(H) − Pr[B = H]; B is
+  cost-optimal among couplings.
+- (2): Σ E|f_i − p_i| ≤ √(nV) and the mask entropy give the first
+  bound. For the second, −E Z_i B_i = E φ(t_i); I″ = −1/I ≤ −2
+  since I ≤ φ(0) < 1/2; t²p ≤ E[Z²; Z<t] ≤ 1/2 on the smaller
+  tail; ∫dp/√(p(1−p)) is twice the angle; Jensen and
+  cos x ≤ e^(−x²/2); Σ E KL(q_i‖p_i) = (ln 2)Δ.
+- Switch counts: M = Σ E w_i(2d−1) = Σ E w_i + X.
+- (3): φ(t)² ≤ w by covariance, φ(t) ≤ 3^(1/4)(2w)^(3/4) by
+  Hölder, so ‖∂_j f_i‖²_{4/3} ≤ √24·a^(3/2); degrees above k cost
+  ≤ M/(k+1); rows ≤ k/4. Columns: for α_i = 0,
+  ⟨∂_j f_i, H_α⟩ = ⟨B_j, H_{α+e_i}⟩ by commuting the two adjoints
+  on the Lipschitz minimum score, and each β is hit at most k
+  times; so each matched vertex is charged ≤ k/2, total km.
+  Alternative bound: designated parts ≤ ε on ≤ M/θ large edges,
+  undesignated parts sum to X.
+- Third alternative: m ≥ δn/(2k); at most δn/(4k) heavy sources;
+  2θ − θ/2 − θ/2 = θ; a non-partner j plus a partner plus parity
+  gives ≥ 4 changes.
+- Bonami step: E(A+σB)⁴ ≤ (‖A‖₄² + 3‖B‖₄²)².
+
+Not checked: the remark about hard priors (OUTSIDE_ANSWER) and
+BASIS_PRICE itself beyond what is re-proved here.
+Agreed reading: a trichotomy at each posterior, no solver.

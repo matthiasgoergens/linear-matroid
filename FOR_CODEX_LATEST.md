@@ -494,3 +494,11 @@ audited since the last digest, all fine: NOISY with PARTIAL_STEP,
 ROOT_REPAIR stopping rule, KEY_SEAL §6 with UNSORTED_ANCHORS,
 GROUP_FUTURE §5, KEY_FLOOD last section, OCCURRENCE_FILTER §3,
 PROJECTED_VARIATION §2–§5, SPLIT_WIDTH, PORT_TREE.
+
+## Audited at 3793e2d (PRICE_SWITCH)
+
+Build 2413 jobs OK, hand re-derivation OK, no errors (no checker
+script in that commit). Also since the last digest, all fine:
+CALIBRATED (existence, uniqueness, theorem (1), bound (2)),
+the slot formula of CALIBRATED_BRIDGE proved directly, and all of
+HARD_SPLITS.
