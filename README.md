@@ -10,6 +10,9 @@ This is a research record, not a claim to have settled the literature.
 ## Where to start
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
+* [Hidden lattice blocks](notes/lower-bounds/LATTICE_ROUNDS.md) show that
+  linear work requires Ω(log log n) comparison rounds even to predict
+  membership with any fixed advantage over guessing on binary matroids.
 * [Thresholded filters](notes/sampling/STAR_FILTER.md) give deterministic
   linear comparisons when both a fixed direct sum of equal-size
   circuits and its dual are excluded as minors.

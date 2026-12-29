@@ -1,5 +1,7 @@
 # Why a bounded number of comparison rounds cannot suffice
 
+[Lattice blocks](LATTICE_ROUNDS.md) strengthen the pair-comparison lower bound to polynomial overhead for fixed rounds and Ω(log log n) rounds at linear work.
+
 [A cube mixture](CUBE_ENTROPY.md) defeats every fixed graph with
 linear orientation entropy even conditional on the answer, while
 adaptive optimisation costs linear comparisons on average.

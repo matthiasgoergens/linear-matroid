@@ -1,5 +1,7 @@
 # Parallel threshold tests paid for by fresh rank gains
 
+[A limitation](../lower-bounds/LATTICE_ROUNDS.md#a-limit-on-universal-rank-based-skipping) rules out a single fixed system of linear total rank for general prediction if every complete transcript must work.
+
 The [span interpolation algorithm](SPAN_SLOTS.md) can use few rounds
 with the same asymptotic expected comparison count. The sampling
 argument applies more generally to queries with hidden outcomes.

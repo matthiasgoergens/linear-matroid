@@ -22,6 +22,7 @@
 * [`HALVING_STALL`](HALVING_STALL.md) — A long pause in halving over bases
 * [`HIDDEN_CHAIN`](HIDDEN_CHAIN.md) — Sorting almost all of an unknown subsequence
 * [`HIDDEN_PEEL`](HIDDEN_PEEL.md) — Even a losing label can count towards the short-proof target
+* [`LATTICE_ROUNDS`](LATTICE_ROUNDS.md) — Linear comparisons require at least doubly logarithmic rounds
 * [`LEVEL_PARTITION`](LEVEL_PARTITION.md) — Why a hidden level cannot be encoded as a basis
 * [`LEVEL_REPLAY`](LEVEL_REPLAY.md) — Learning a random level can cost the whole tower
 * [`LOCAL`](LOCAL.md) — A superlinear lower bound for algorithms combining local optima

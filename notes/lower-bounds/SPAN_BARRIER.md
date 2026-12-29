@@ -1,5 +1,7 @@
 # How much rank must a single comparison span have?
 
+[Lattice blocks](LATTICE_ROUNDS.md#a-limit-on-universal-rank-based-skipping) give a nearly quadratic prediction barrier when either answer can cover an unasked comparison.
+
 [Cell spanning](../batches/CELL_SPAN.md) suggests a shortcut to linear
 comparisons. Assign an integer submodular rank to directed comparisons
 so that a spanning set of true comparisons determines the optimum.

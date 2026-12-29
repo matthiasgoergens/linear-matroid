@@ -1073,3 +1073,4 @@ import LinearMatroid.ProbePool
 import LinearMatroid.AnchorBarrier
 import LinearMatroid.SpanSlots
 import LinearMatroid.ParallelSlots
+import LinearMatroid.LatticeRounds

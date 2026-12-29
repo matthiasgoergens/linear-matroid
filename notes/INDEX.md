@@ -412,6 +412,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LAST_BIT`](prediction/LAST_BIT.md) — Can a basis save one bit over identifying the order?
 * [`LATE_FLOOD`](general/LATE_FLOOD.md) — When an early failure needs later answers
 * [`LATE_SUPPORT`](exchanges/LATE_SUPPORT.md) — Making the last competitor lose
+* [`LATTICE_ROUNDS`](lower-bounds/LATTICE_ROUNDS.md) — Linear comparisons require at least doubly logarithmic rounds
 * [`LAYER_DEMAND`](adaptive-tests/LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list
 * [`LAYOUT_SLACK`](layouts/LAYOUT_SLACK.md) — How far does the optimum travel in a public order?
 * [`LAZY_PIVOTS`](pivots/LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?

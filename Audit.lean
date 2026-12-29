@@ -4517,3 +4517,10 @@ open LinearMatroid
 #print axioms SpanSlots.uncross
 #print axioms SpanSlots.residual
 #print axioms SpanSlots.telescope
+#print axioms LatticeRounds.strict
+#print axioms LatticeRounds.same
+#print axioms LatticeRounds.cross
+#print axioms LatticeRounds.within
+#print axioms LatticeRounds.supporting
+#print axioms LatticeRounds.collision
+#print axioms LatticeRounds.exposure
