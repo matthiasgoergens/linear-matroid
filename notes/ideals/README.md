@@ -15,6 +15,7 @@
 * [`IDEAL_PAIRS`](IDEAL_PAIRS.md) — How much paired width remains after comparisons?
 * [`IDEAL_POLAR`](IDEAL_POLAR.md) — How much do two possible prefixes tell us?
 * [`IDEAL_SANDWICH`](IDEAL_SANDWICH.md) — Signed rank predictions on possible prefixes
+* [`LOCAL_PRICES`](LOCAL_PRICES.md) — One-sided prices from a hidden collection of overlapping sets
 * [`PARALLEL_SCORES`](PARALLEL_SCORES.md) — Many tight cuts from local scores
 * [`PARALLEL_SPLIT`](PARALLEL_SPLIT.md) — Guess a comparison and split on the answer
 * [`PRICE_BLOCKS`](PRICE_BLOCKS.md) — Optimising with hidden prices at block boundaries

@@ -4305,3 +4305,9 @@ open LinearMatroid
 #print axioms GuardChunks.donor
 #print axioms GuardChunks.progress
 #print axioms GuardChunks.epoch
+#print axioms LocalPrices.owners
+#print axioms LocalPrices.witness
+#print axioms LocalPrices.protect
+#print axioms LocalPrices.short
+#print axioms LocalPrices.contraction
+#print axioms LocalPrices.surcharge
