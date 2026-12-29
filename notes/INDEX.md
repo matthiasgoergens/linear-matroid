@@ -479,6 +479,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MIDDLE_PILOT`](batches/MIDDLE_PILOT.md) — Sample the middles and reserve both endpoint assignments
 * [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
 * [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
+* [`MINOR_WALK`](layouts/MINOR_WALK.md) — Sparse predictions along a branching tree of minor updates
 * [`MIXED_FIBRES`](sampling/MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?
 * [`MIXED_FILTER`](sampling/MIXED_FILTER.md) — Packing connected minors with a long circuit and a long cocircuit
 * [`MIXED_FREEDOM`](adaptive-tests/MIXED_FREEDOM.md) — When different blocks can straddle both bases

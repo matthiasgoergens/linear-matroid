@@ -1066,3 +1066,4 @@ import LinearMatroid.TerminalStars
 import LinearMatroid.PacketClocks
 import LinearMatroid.SignedMedian
 import LinearMatroid.PromotionDates
+import LinearMatroid.MinorWalk

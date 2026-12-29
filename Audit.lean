@@ -4481,3 +4481,9 @@ open LinearMatroid
 #print axioms PromotionDates.decode
 #print axioms PromotionDates.size
 #print axioms PromotionDates.capacity
+#print axioms MinorWalk.trap
+#print axioms MinorWalk.errors
+#print axioms MinorWalk.balance
+#print axioms MinorWalk.volume
+#print axioms MinorWalk.tickets
+#print axioms MinorWalk.mass

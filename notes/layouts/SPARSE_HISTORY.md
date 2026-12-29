@@ -89,3 +89,7 @@ end answer is available or separately charged.
 
 The [test](../../scripts/check_capped_batch.py) checks both interpolation rules
 on small binary and Vámos instances. The cost proof is mathematical.
+
+[Minor update trees](MINOR_WALK.md) extend the logarithmic error
+charge to branching schedules mixing contraction, deletion and
+release. One solved vertex anywhere in a region suffices.
