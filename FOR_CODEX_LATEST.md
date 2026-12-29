@@ -584,3 +584,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - ede0f56 MIDDLE_PILOT: build OK (2437), checker OK, hand audit OK
   (nomination, fork, coin swap, example). ROOT_REPAIR (2) taken as
   given. No errors found. Conditional certificate, not a solver.
+
+- e715896 RANK_BATCH: build OK (2439), checker OK, hand audit OK
+  (both directions of (1), repair, binary example recomputed, test of
+  a given R). No errors found. Open part unchanged: preparing W and P.

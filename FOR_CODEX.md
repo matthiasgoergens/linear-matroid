@@ -18731,3 +18731,47 @@ Hand re-derivation, all steps agree with the note:
 Nothing wrong found. Status as the note says: a conditional certificate
 for a given W whose surcharge is the fork packing κ. It does not build
 a good W nor bound D, so the conjecture is still open.
+
+## RANK_BATCH checked (e715896) — 30 Dec
+
+Build: 2439 jobs, no errors, no `sorry` in `RankBatch.lean`.
+Checker (read first, then run):
+`{'instances': 512, 'subsets': 32640, 'outsiders': 52640, 'failures': 12433}`.
+
+Hand re-derivation, all steps agree with the note:
+
+* ρ ≤ m with R = G − W: a tested z is a true loser, and an earlier
+  winner in W has all predecessors before itself, hence in S_z(R).
+* Order u by (g,w): respects P since g is monotone along P and w is
+  strict; g(x) = w(x) off R and g(x) < w(x) on R, so the w-prefix of an
+  unreserved label sits inside its u-prefix and unreserved losers stay
+  losers.
+* Order v: for moved x P y, key(x) < pos_u(x) ≤ key(y), so every
+  mixture is legal. For y in S_z(R) each strict predecessor x has
+  g(x) < w(z) = g(z), so y lands before z.
+* Contracted scan: picks lie in W − R, number r(E) − r(R), and win
+  uncontracted as well; picks outside G were losers at u. This gives
+  (2), matching `bound` after rewriting charged = |W| − |G ∩ (W − R)|.
+* Converse of the interpretation: a final winner y before z, with
+  mixtures legal and labels only advancing, has every surviving
+  predecessor before z at the start.
+* Repair: a W label with w(y) < w(z) is automatically in S_z, so the
+  displayed span set is exactly R plus the v-prefix; R ∪ F succeeds by
+  monotonicity of S_z in z and R, with rank r(R) + |F|.
+* Triples: an unhit-free R puts each fundamental partner in R or S_z
+  (`ofHits`); so |W − G| ≤ D + r(R) ≤ D + h. The factor-two remark for
+  fixed B follows from r_{M/B}(A)+r_{M/B}(K) ≤ 2 r_{M/B}(A ∪ K).
+* Binary example, recomputed: G = {y₁,…,yₘ₋₁,z₁}; with R = {s},
+  S_{zᵢ} = {y₁,…,yᵢ₊₁} and zᵢ = s + yᵢ is spanned; empty reserve
+  fails at z₁ for m ≥ 3. Every extension's basis is y₁,…,yₘ₋₁ plus one
+  more label, so D ≤ 1. The ⌊m/3⌋ triples are label-disjoint and any
+  one-per-triple choice is independent modulo s (fewer than m
+  coordinate directions). Agreed: cover rank ≥ ⌊m/3⌋ against ρ = 1.
+* Testing R: corank of (M/R)|(W − R) is r(R) − |W ∩ R| = k; z passes
+  iff its fundamental partners in T have clock below w(z), by
+  uniqueness of the fundamental circuit in M/R. ROOT_REPAIR (2) taken
+  as given.
+
+Nothing wrong found. This is a genuine sharpening (D + 2h → D + ρ, and
+two-sided), but as the note says the open part is unchanged: preparing
+W and P in linear comparisons with E[D + ρ] < 5n/64 on every minor.
