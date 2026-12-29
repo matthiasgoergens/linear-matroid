@@ -16632,3 +16632,17 @@ which I take as the standard Goddard–Kenyon–King–Schulman result.
 With this the whole chain behind PILOT_THRESHOLD (2) is rechecked.
 Still on trust for the theorem (1): PROJECTED_VARIATION, HYBRID_PASSES at zero
 forecasts, COUNT_REPAIR symmetric copies, SQUARE_REPAIR, FUTURE_TREES.
+
+## PROJECTED_VARIATION §1 checked (as used in BLOCK_PILOT (4))
+
+Redone on paper; nothing wrong found. p and p − h are increasing by extending
+a chain one step; 0 ≤ p ≤ V(h). The exchange inequality for T − F uses
+submodularity of f at the pair (X,x), (Y,y) and monotonicity of p from
+(X, x∩y) to (Y,y); the same with g and p − h gives T − G. Then T − F is a
+potential for G − F with range [0, V(h)], which is (1). For BLOCK_PILOT the
+difference is the modular w(z), whose positive and negative variations are
+the sums of positive and negative coefficients, so the count change is at
+most Σ_j |w_j|. Not read: §2 to §5 of that note.
+
+Remaining imports on trust for PILOT_THRESHOLD (1): HYBRID_PASSES at zero
+forecasts, COUNT_REPAIR symmetric copies, SQUARE_REPAIR, FUTURE_TREES.
