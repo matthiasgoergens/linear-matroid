@@ -3891,3 +3891,7 @@ open LinearMatroid
 #print axioms CellStars.outgoing
 #print axioms CellStars.clique
 #print axioms CellStars.uniqueOutside
+#print axioms ConeSplit.compress
+#print axioms ConeSplit.anchor
+#print axioms ConeSplit.localize
+#print axioms ConeSplit.lift

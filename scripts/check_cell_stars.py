@@ -8,6 +8,58 @@ from check_future_trees import rank
 from check_shore_layers import square_cover
 
 
+def check_split(pred, z, core, b, orders, f, stats):
+    """Reveal only the partition of inverted core pairs."""
+    keys = list(pred)
+    pairs = [(s,t) for t in bits(core & ~b) for s in bits(z[t] & b & core)]
+    cones = {}
+    for a in bits(core):
+        if a & b:
+            cones[a] = a | (pred[a] & b & ~core)
+        else:
+            cones[a] = a | sum(x for x in keys if not x & (b | core) and pred[x] & a)
+
+    def merge(part, mask):
+        touched = {part[x] for x in bits(mask)}
+        for x in keys:
+            if part[x] in touched:
+                part[x] = min(touched)
+
+    records = {}
+    for pi,ans in orders.items():
+        pos = {x:i for i,x in enumerate(pi)}
+        part = {x:x for x in keys}
+        for s,t in pairs:
+            if pos[t] < pos[s]:
+                merge(part, s | t)
+        signature = tuple(part.values())
+        blocks = part.copy()
+        for a in bits(core):
+            if signature.count(part[a]) > 1:
+                merge(blocks, cones[a])
+        records[pi] = signature,blocks
+        stats['cone joins'] += any(blocks[x] != part[x] for x in keys if not x & core)
+        stats['active components'] += len({p for p in signature if signature.count(p)>1})
+        for y in bits(sum(keys) ^ b):
+            for x in bits(b):
+                if pos[y] < pos[x] and f[(b ^ x) | y] == f[b]:
+                    assert blocks[x] == blocks[y]
+        for d in set(blocks.values()):
+            block = tuple(x for x in pi if blocks[x] == d)
+            frozen = b & ~sum(block)
+            for x in block:
+                assert (f[frozen | x] > f[frozen]) == bool(ans & x)
+                frozen |= x
+        stats['split tests'] += 1
+    for pi,(sig,part) in records.items():
+        for i in range(len(pi)-1):
+            x,y = pi[i:i+2]
+            other = pi[:i]+(y,x)+pi[i+2:]
+            if other in records and records[other][0] == sig and orders[pi] != orders[other]:
+                assert part[x] == part[y]
+                stats['residual swaps'] += 1
+
+
 def check(rng, n, binary, stats):
     full = (1 << n)-1
     keys = list(bits(full))
@@ -71,6 +123,8 @@ def check(rng, n, binary, stats):
         for x,nb in adj.items():
             assert all(a | d in edges for a,d in combinations(nb,2))
             assert sum(not (a & w) for a in nb) <= 1
+        core = w | sum(x for x in keys if adj[x] and not x & w)
+        check_split(pred, z, core, b, orders, f, stats)
         for pi,ans in orders.items():
             ok = all(pi.index(x) < pi.index(y) for x,y in arcs)
             assert ok == (ans == b)
