@@ -1000,3 +1000,4 @@ import LinearMatroid.GapReplay
 import LinearMatroid.DirectGaps
 import LinearMatroid.GridDeficit
 import LinearMatroid.ConditionalIntervals
+import LinearMatroid.PrefixOracle

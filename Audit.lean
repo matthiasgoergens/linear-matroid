@@ -4179,3 +4179,8 @@ open LinearMatroid
 #print axioms ConditionalIntervals.packing
 #print axioms ConditionalIntervals.stopped
 #print axioms ConditionalIntervals.eliminate
+#print axioms PrefixOracle.erase
+#print axioms PrefixOracle.localise
+#print axioms PrefixOracle.pathCost
+#print axioms PrefixOracle.copies
+#print axioms PrefixOracle.padded

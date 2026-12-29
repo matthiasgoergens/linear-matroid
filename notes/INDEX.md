@@ -580,6 +580,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PREFIX_MEDIANS`](heaps/PREFIX_MEDIANS.md) — Prefix medians from lazy insertion buffers
 * [`PREFIX_MENU`](pivots/PREFIX_MENU.md) — How far short prefix lists take us
 * [`PREFIX_NET`](lower-bounds/PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
+* [`PREFIX_ORACLE`](pivots/PREFIX_ORACLE.md) — Trading adaptive prefix queries for small matroid solves
 * [`PREFIX_PIVOT`](exchanges/PREFIX_PIVOT.md) — Match the prefix and keep its surplus
 * [`PREFIX_PROBE`](batches/PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
 * [`PREFIX_REPAIR`](repair/PREFIX_REPAIR.md) — One round improves every deficient prefix

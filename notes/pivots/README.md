@@ -23,6 +23,7 @@
 * [`PIVOT_TAGS`](PIVOT_TAGS.md) — Random pivots can split components independently
 * [`PREFIX_FORECAST`](PREFIX_FORECAST.md) — Predicting positions among many pivots by rank alone
 * [`PREFIX_MENU`](PREFIX_MENU.md) — How far short prefix lists take us
+* [`PREFIX_ORACLE`](PREFIX_ORACLE.md) — Trading adaptive prefix queries for small matroid solves
 * [`PRUNED_FORECAST`](PRUNED_FORECAST.md) — Stop forecasting a block as soon as it finishes
 * [`PURE_VOLUME`](PURE_VOLUME.md) — Hidden intervals without a stopping test
 * [`REFERENCE_BALL`](REFERENCE_BALL.md) — A whole neighbourhood of poor reference bases

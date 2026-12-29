@@ -1,5 +1,7 @@
 # Free adaptive selection and hardness under the actual posterior
 
+[Deleting the omissions](PREFIX_ORACLE.md) extends the worst-rate reduction to a tower of adaptive monotone prefix queries and gives a converse using independent copies.
+
 Suppose we can ask for the median of any subset and get back the
 pivot **and the partition of the entire ground set around it**.
 We can even choose the next subset using earlier answers. How much
