@@ -1,5 +1,7 @@
 # Research log
 
+[Two-pass obstruction](projections/RELEASE_WINDOW.md) shows how two losses can cost arbitrarily many charges and uniform scans can waste nearly the entire sample.
+
 [Ordered release tests](projections/ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.
 
 [Screening projected ranks](projections/RELEASE_SCREEN.md) chooses among many reference bases and hidden row sets before solving one release.

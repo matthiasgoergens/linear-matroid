@@ -52,6 +52,7 @@
 * [`RELEASE_OVERLAP`](RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
 * [`RELEASE_QUEUES`](RELEASE_QUEUES.md) — One selection rule for every release of rows
 * [`RELEASE_SCREEN`](RELEASE_SCREEN.md) — Let the sampled rows choose the auxiliary matroid
+* [`RELEASE_WINDOW`](RELEASE_WINDOW.md) — Two passes can spend nearly the whole sample
 * [`RELEASE_WITNESS`](RELEASE_WITNESS.md) — How many winners need a large row release?
 * [`RESERVATION_PATHS`](RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
 * [`RESIDUAL_PROFILE`](RESIDUAL_PROFILE.md) — Measure competition by expected rank after contraction

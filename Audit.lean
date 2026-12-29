@@ -4717,3 +4717,5 @@ open LinearMatroid
 #print axioms OrderedRelease.skipped
 #print axioms OrderedRelease.strip
 #print axioms OrderedRelease.oneSeed
+#print axioms ReleaseWindow.bill
+#print axioms ReleaseWindow.combine

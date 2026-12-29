@@ -280,4 +280,5 @@ Then z is covered. **No proper subset of H covers z** at its price.
 So the second pass may need new charges even for two wins. Keeping
 h₁ suffices to charge only z on that pass. This example rules out
 extending the zero-new-charge lemma, leaving the small-score-loss
-question open.
+question for this example. [Window demands](RELEASE_WINDOW.md)
+rule out small loss in general for two uniform scans.
