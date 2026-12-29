@@ -4416,3 +4416,6 @@ open LinearMatroid
 #print axioms RankBatch.ofHits
 #print axioms RankBatch.escape
 #print axioms RankBatch.actual
+#print axioms ReservePrices.bill
+#print axioms ReservePrices.transfer
+#print axioms ReservePrices.predict

@@ -59,6 +59,7 @@
 * [`RARE_PROBE`](RARE_PROBE.md) — Failed probes pay for themselves
 * [`RECTANGLE_SPAN`](RECTANGLE_SPAN.md) — Matching reports that survive later contractions
 * [`REFRESH_SCREEN`](REFRESH_SCREEN.md) — Round the same two pointers again in each minor
+* [`RESERVE_PRICES`](RESERVE_PRICES.md) — Searching for a prediction and a reserve together
 * [`ROW_ANCHOR`](ROW_ANCHOR.md) — One sample gives every extension of a cover
 * [`ROW_SKETCH`](ROW_SKETCH.md) — Pay for overlapping projections by total rank
 * [`SHARED_PILOT`](SHARED_PILOT.md) — Pay for a common set of demands once

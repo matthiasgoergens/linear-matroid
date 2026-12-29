@@ -1,5 +1,7 @@
 # One contraction measures prediction error up to the batch gain
 
+[Searching with prices](RESERVE_PRICES.md) chooses both the prediction and the reserve when the remaining two-step comparisons admit a short description.
+
 Let P be the transitive order of comparisons already learned, w the
 true strict cheap-first order extending P, G its greedy basis and D
 the [maximum independent batch gain](../boundaries/FRONT_EXACT.md).
