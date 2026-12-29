@@ -17724,3 +17724,23 @@ child errors ≤ 2e) as quoted.
 Still unchecked in the chain: rest of OCCURRENCE_FILTER §3,
 PROJECTED_VARIATION §2–§5, GROUP_FUTURE §5, KEY_FLOOD last
 section, KEY_SEAL §6.
+
+## KEY_SEAL §6 arithmetic checked; UNSORTED_ANCHORS partly
+
+Read at 7a9f5e3.
+
+- KEY_SEAL §6: m+1 keys on n occurrences split into at most
+  (m+1) + n/M ≤ 2n/M + 1 groups; (1) then costs
+  O((n/M)·H²·q·log₂(2M)) = O(nq) and leaves O(n/q) wrong bits;
+  with j = cM the proxy misses ≤ cM·D + n e^(−c), so
+  D = O(n/(H² log₂(2H))) suffices. Fine.
+- UNSORTED_ANCHORS: missing k+1 fixed labels in a sample of m
+  without replacement has probability ≤ (1−m/n)^(k+1)
+  ≤ exp(−m(k+1)/n); kD ≤ n/50 and 1/50 + e^(−4) < 1/24. Fine.
+  Inverse images of disjoint groups commute with ∪ and ∩, so f is
+  submodular. Fine.
+
+Not checked: the two lemmas the rounding argument cites (the
+simultaneous advance recurrence in BATCH_DISTANCE and the endpoint
+lemma in WITNESS_ANCHORS). So the miss bound
+k D + n exp(−m(k+1)/n) itself is still on trust.
