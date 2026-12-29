@@ -157,5 +157,6 @@ windows, or about finding π with few comparisons.
 
 [RankPath.lean](../../LinearMatroid/RankPath.lean) proves persistence,
 redraw containment, the exact fresh-winner count and the packet sum
-from the rank axioms. The probability, comparison and path arguments
-above are written proofs.
+from the rank axioms. It also checks the interpolation inequality
+and the factor two for matching prefix lengths. The probability
+arguments, choice of grid and algorithmic assembly are written proofs.

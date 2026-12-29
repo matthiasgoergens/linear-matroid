@@ -80,5 +80,52 @@ theorem packetSum (M : Rank α) (xs : List α) (full : ∀ x, x ∈ xs)
     rw [e,f] at z
     simp only [List.map_cons,List.sum_cons]
     omega
+/-- Uniform interpolation between two public grid points. The left
+chain is the realised path and the right chain the majority path. -/
+def gap (P Q : Mask α) (xs : List α) :=
+  tally (fun x _ => ¬ (P x ↔ Q x)) xs
+
+theorem interpolate (U T V P Q R : Mask α) (xs : List α)
+    (ut : Sub U T) (tv : Sub T V) (pq : Sub P Q) (qr : Sub Q R) :
+    gap T Q xs + tally (fun x _ => P x) xs ≤
+      gap U P xs + gap V R xs + tally (fun x _ => R x) xs := by
+  unfold gap
+  induction xs with
+  | nil => simp [tally]
+  | cons x t ih =>
+    have step : (@ite Nat (¬ (T x ↔ Q x)) (propDecidable _) 1 0) + (if P x then 1 else 0) ≤
+        (@ite Nat (¬ (U x ↔ P x)) (propDecidable _) 1 0) + (@ite Nat (¬ (V x ↔ R x)) (propDecidable _) 1 0) +
+        (if R x then 1 else 0) := by
+      have := ut x
+      have h := tv x
+      have i := pq x
+      have j := qr x
+      grind
+    simp only [tally]
+    simpa only [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using Nat.add_le_add step ih
+
+/-- Changing the length of a reference prefix to match the actual
+cardinality costs at most one extra copy of the mismatch. -/
+theorem align (F P Q : Mask α) (xs : List α) (nested : Sub P Q ∨ Sub Q P)
+    (eq : tally (fun x _ => F x) xs = tally (fun x _ => Q x) xs) :
+    gap F Q xs ≤ 2 * gap F P xs := by
+  have aux (S T : Mask α) (st : Sub S T) :
+      gap F T xs + tally (fun x _ => S x) xs ≤ gap F S xs + tally (fun x _ => T x) xs ∧
+      gap F S xs + tally (fun x _ => S x) xs ≤ gap F T xs + tally (fun x _ => T x) xs ∧
+      tally (fun x _ => F x) xs ≤ tally (fun x _ => S x) xs + gap F S xs ∧
+      tally (fun x _ => T x) xs ≤ tally (fun x _ => F x) xs + gap F T xs := by
+    clear eq
+    unfold gap
+    induction xs with
+    | nil => simp [tally]
+    | cons x t ih =>
+      have h := st x
+      by_cases f : F x <;> by_cases s : S x <;> by_cases u : T x <;>
+        simp [tally,f,s,u] <;> first | omega | grind
+  rcases nested with h | h
+  · have := aux P Q h
+    omega
+  · have := aux Q P h
+    omega
 end
 end LinearMatroid.RankPath

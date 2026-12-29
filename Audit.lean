@@ -4005,3 +4005,5 @@ open LinearMatroid
 #print axioms RankPath.count
 #print axioms RankPath.payout
 #print axioms RankPath.packetSum
+#print axioms RankPath.interpolate
+#print axioms RankPath.align
