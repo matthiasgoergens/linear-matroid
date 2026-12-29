@@ -21023,3 +21023,36 @@ outsiders, so at least |X| − d_B(X) rows of X are actual winners that survive
 contracting B−X. A menu of exp(O(n/ℓ)) bases achieving that on every
 five-base instance is exactly what is still missing; this note does not
 construct one, as it says.
+
+## Audit of ba3c70c (ORDERED_RELEASE) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2555 jobs)`,
+OrderedRelease built, no sorry. Checker read (with its import) then run:
+`768 representation/order/scan triples and suffix scans through five stages passed`.
+
+Re-derived by hand (confidence medium-high for the theorem and the parallel
+example; the parallel-free variant of the example was only read):
+
+- Genuine additions are arrivals on X: an earlier negative z cheaper than y is
+  spanned by H and T rows cheaper than z, hence cheaper than y; and
+  X rows cheaper than y lie in (B−T) ∪ T_{<y}. Also |H| ≤ h_B(T).
+- Branching: at most one unresolved block of mass < τ per step, so the factor
+  is ≤ 1 − v/2 + 2^(b+1)τ = 1 − v/2 + p/2. Every lineage halves at most
+  |T| ≤ 2m times because guessed positives also raise rank, giving the
+  2^(−2m) floor, Σv ≤ (1+4 ln 2)m, n + Σv/τ comparisons and
+  bs ≤ log₂L + 2m + m/(2 ln 2).
+- Read-out on every path: with U removed, each remaining outsider is in H or
+  spanned by H and its cheaper T rows, where H may contain guessed members of
+  U; the test span is a superset of what is needed, so the |T| − |H| greedy
+  rows win in the restricted release and restoring U costs ≤ |U|.
+- Restart from subsets of H keeps independence in Q and the same read-out.
+- (2) and Σ_j min(j,d)/j ≤ d(1 + ln(N/d)).
+- Example: one outsider win and one row loss per block, fewer than L
+  outsiders per block, order event ≥ 1 − s/(1+2^s), excess O(K²/s) per
+  block; the two-pass seed projects to the sum of all T rows of its block.
+
+Remark, mine: the open question at the end (bounded passes for O(n/ℓ) true
+outsider wins) is the right next target, but note that even a positive answer
+only gives certificate recovery for a *listed* basis with a linear X of few
+losses. Producing that list on every five-base instance is still the unmet
+part of the conjecture.

@@ -853,3 +853,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - bfc51e4 FLAT_MENU: no error found; build 2551 jobs OK; no checker. Remarks: the proof is a compression bound valid for any deletion class with O(n/log n) strict public updates; existence of such a description on every five-base instance is still open.
 
 - 093312b RELEASE_SCREEN: no error found; build 2553 jobs OK; checker passes (384 pairs, ranks 2–8). Release stability re-proved directly. The menu of bases meeting (1) or (1a) on every five-base instance is still missing.
+
+- ba3c70c ORDERED_RELEASE: no error found; build 2555 jobs OK; checker passes (768 triples, five stages). Parallel-free example variant only read. A list of bases with a linear few-loss X on every five-base instance is still the missing piece.
