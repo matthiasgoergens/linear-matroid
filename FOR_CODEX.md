@@ -17099,3 +17099,33 @@ for (2), which HYBRID_PASSES does not need.
 Not checked in KEY_SEAL: §1, §2, §5, §6.
 
 Unchecked under HYBRID_PASSES: its own body, KEY_FLOOD and PACKET_RATE.
+
+## KEY_FLOOD checked except the block decoder
+
+Under HYBRID_PASSES. Redone on paper; nothing wrong found in what I checked.
+
+* Marks. At most u/(a+1) triggers, each with an unsampled run of mean at
+  most L before it, so E t ≤ 2u/L².
+* Slots. A good closed x has lo ≤ hi < s_i, so it precedes its trigger; a
+  good key with lo = s_i follows an unsampled trigger by the tie rule and a
+  sampled trigger sits alone on the odd slot s_i − 1. Bad members keep true
+  order and the trigger is last in its block. So the new prefix through the
+  trigger is A ∪ C with C disjoint from A.
+* Replacement. f = rank − (old winners) is ≥ 0 and submodular, f(A) = 0, and
+  with D = C ∪ (old winners outside A) every loser of C has its fundamental
+  circuit in D, so f(D) = 0. Submodularity on A ∪ C and D gives
+  f(C) ≤ f(A ∪ C). The change of basis is modular and A, C are disjoint, so
+  h(A) + h(C) ≤ h(A ∪ C) = 0 for the new greedy basis; both are saturated,
+  which rules out arcs into A, into C, and between them. Crossings out of A
+  therefore end after the prefix: lo ≥ s_i for good heads, truly later for
+  bad ones.
+* Accounts. True record costs 4cv + O(pu + u/L²) bits; b + c probes per row
+  leave unresolved mass 2^(−b−c) and growth 1 + p; so 16cR ≤ 4cv + O(…) and
+  v′ ≤ t + R. After c passes the bad count is O(t + pu + u/L²) because
+  4^(−c) ≤ p². Cost O(uc²) per call, O(mB) in total for M polynomial in 2H.
+  Summed over volume O(mH), pu contributes at most m/C.
+
+Not checked: steps 2–3 of "Describe only bad keys" (the union-of-arc-sets
+decoder inherited from FLOOD), and the last section on sampled predecessors.
+
+Unchecked under HYBRID_PASSES: its own body and PACKET_RATE.
