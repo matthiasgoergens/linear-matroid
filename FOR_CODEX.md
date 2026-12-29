@@ -18046,3 +18046,51 @@ Re-derived by hand, nothing wrong:
 Not checked: the remark about hard priors (OUTSIDE_ANSWER) and
 BASIS_PRICE itself beyond what is re-proved here.
 Agreed reading: a trichotomy at each posterior, no solver.
+
+## LOCAL_CUT re-read (was on my unread list)
+
+All re-derived, nothing wrong.
+
+- Lower bound: with R first the optimum takes r(R) from R, with
+  T first d − r(T); the R-winners are nested, so the distance is
+  exactly λ(R); same transcripts, so K/2.
+- Flip condition λ(R ∪ A) ≤ λ(R) is p_A ≤ q_A; Σ q_A ≤ r(T) by
+  submodularity along any insertion order; H_T ⊆ P_T and
+  H_T ⊆ G from decreasing increments; extras ≤ k; H_R ∪ H_T has
+  d − k labels.
+- Dual: r*(R ∪ A) − r*(R) = |A| − q_A, so primal plus dual pools
+  total at most n and one direction fits. Local maximum ≥ K/2
+  follows. At most n/2 strict flips, in fact.
+- One partition: (M/R)|P_T has rank d − r(R), optimum exactly
+  H_T, corank ≤ k.
+- Examples: (e_i, e_i + v) pairs give cut value 1; uniform
+  half-rank gives K ≥ n/2 − b.
+- Window bound: I get it as hits₁ + hits₂ ≤ d + Σ(a₂ + b₁) with
+  a₂ = r(CAB) − r(CB), b₁ = r(CAB) − r(CA), using that winners in
+  A (resp. B) are nested across the two inputs; this equals
+  2d − W. Same result as the note's "two disjoint demands".
+- a_i < b_j example: two winning b's give the 4-cycle, as stated.
+
+Not re-run: check_local_cut.py; LocalCut.lean and WindowLoss.lean
+only via the full build.
+
+## TABLE_RANK re-read (was on my unread list)
+
+Compression, rounding, safety and recursion re-derived; all fine.
+
+- (2): the floor loses < 1 and each of ≤ T types loses < 1.
+- −L|s|² has slack exactly 2L·|s−t|·|t−s|; the sampled increments
+  alone need not be submodular, so (2) with four errors ≤ T+1 and
+  L = 4(T+1) is the right argument. Integer sample costs hold.
+- F′ − F strictly decreases under proper inclusion: −L|s|² drops
+  by ≥ L per changed piece, e moves by ≤ 2(T+1) < L. Containment
+  of an old minimiser in every new one follows.
+- Earlier labels of the same type: F_later = F_earlier + g with
+  g nonincreasing, so a ∪ b is a later optimum and a ⊆ greatest b.
+- r ≤ 8b₀ + 16Hm, 8b₀ ≤ a₀ + 7Tm (windows are the previous group's
+  non-representatives plus the representative, hence disjoint).
+- Piece count: I get m ≤ 5n/B − 2, within the stated 6n/B.
+  (8T + 16H)·6/(1024H) ≤ 0.141 ≤ 7/40, so 4n/5 holds.
+
+Not re-derived line by line: the heap encoding by bits [i < j]
+and the dual/minor identities on non-prefix subsets.
