@@ -13612,3 +13612,34 @@ does not say so explicitly, and with U ⊆ A the projection would be free.
 
 The stated limit is accurate: hypothesis (2) at logarithmic size is the
 same demand as in DIRECT_GAPS, now with δ instead of a rate drop.
+
+## BATCH_SPILL identity (1) checked; the import s ≤ e in LOCAL_RECORD is closed
+
+`notes/prediction/BATCH_SPILL.md`, section "Force one batch". With
+K = opt(M/C) ⊆ G, K − D ⊆ H, |K| = r(E) − r(C) and
+|H| = r(E−D) − r(C):
+
+    |(G∩A) − H| = r(C) − |G∩C| − q − u,
+    |H − G|     = |G∩D| − (r(E) − r(E−D)) − q − u,
+
+using |G∩D| = |K∩D| + q and |G∩H| = |K−D| + u. Their sum is
+e − (|C| − r(C)) − (r(E) − r(E−D)) − 2(q+u), which is (1) after adding
+e. In particular s ≤ e with no independence assumption on C, which is
+what LOCAL_RECORD (1) uses. The four-label uniform example gives
+{1,2} → {1} → {2} as stated.
+
+Not checked: the asymptotic prior and inequalities (2), (3) of that
+note, which LOCAL_RECORD supersedes.
+
+**A remark on hypothesis (2) of GRID_DEFICIT / (1) of DIRECT_GAPS (no
+new result).** For |N| ≤ a an exact solver gives V ≤ |N|·A(a)/R, so
+δ ≥ d − A(a)/R. The hypotheses therefore amount to
+A(⌈log₂ k⌉) ≤ (d − δ)R with R the reciprocal record price, and since
+d·R ≤ R(N) ≤ O(R) this is a constant-factor drop of the exact rate
+between size log k and size N. A rate growing like the iterated
+logarithm has ratio tending to one across one logarithm, so the
+hypothesis can fail for k near n, as both notes say. To use these theorems unconditionally one
+would need either a multiplicative gap theorem for R across a
+logarithm, or a version in which the small pieces are charged at
+(1 − o(1))R rather than a fixed fraction of it. I do not see how to get
+either.
