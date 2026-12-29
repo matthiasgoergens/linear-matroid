@@ -17486,3 +17486,26 @@ Still unchecked in the chain: KEY_SEAL (6) leaf accounting,
 ROOT_REPAIR "stopping at the error density", rest of
 OCCURRENCE_FILTER §3, PROJECTED_VARIATION §2–§5, GROUP_FUTURE §5,
 KEY_FLOOD last section, and the three citations above.
+
+## IMPROVING_CUTS checked (was a citation on trust under KEY_SEAL §1)
+
+Read at 67ac8d6; all of it re-derived, nothing wrong.
+
+- One-sided lifting: for an external outsider y cheaper than z,
+  each b in C(y,B) inside A is cheaper than y (else b → y is a
+  crossing improving edge), so y ∈ cl(U); local winners win
+  globally; sizes Σ|B ∩ A| = |B| force equality.
+- Forcing a cover C: the exchange graph of the minor at B−C is the
+  induced graph, so no crossing improving edge remains and the two
+  forced answers agree (F).
+- |Z △ F| ≤ 2|C ∩ (Z △ F)|: deletion gives |Z_1 − Z| ≤ |Z ∩ D|,
+  contraction gives Z_2 ⊆ Z_1, so
+  |F − Z| ≤ |K − Z| + |Z ∩ D| with both sets disjoint inside
+  C ∩ (Z △ F); |F| = |Z| because B avoids D.
+- Cancellation: each c in C is charged at most two in total, so
+  |G △ H| ≤ 2|C| and |H − G| ≤ c.
+- (1): E 2^(−s) ≤ (1 − p²/2)^d ≤ exp(−p²d/2), sum over L options,
+  Jensen on the selected one, E s_sel ≤ p c₀.
+
+Remaining citations under KEY_SEAL §1: the PRICE_CHAIN edge
+guarantee and SEAL's forward block argument.
