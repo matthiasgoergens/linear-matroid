@@ -623,3 +623,6 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   displacement and prefix-error applications, and the D ≥ n log t / 2
   condition hand-checked OK. Soft drain and exact-cell subsection not
   re-derived. No errors found.
+
+- 49f5ba3 TERMINAL_DATES: build OK (2459), checker OK, hand audit OK
+  (smaller code, forced dates on the nested graph). No errors found.

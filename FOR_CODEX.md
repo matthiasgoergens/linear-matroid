@@ -19069,3 +19069,40 @@ this round: threshold persistence (LAZY_PIVOTS), the soft drain
 
 Sanity: for a uniform order with exact cells D ≤ t log₂(n+1) and (1) is
 linear at t ≈ R, as it should be. Nothing wrong found.
+
+## TERMINAL_DATES checked (49f5ba3) — 30 Dec
+
+Build: 2459 jobs, no errors, no `sorry` in `TerminalDates.lean` (read
+in full). Checker (codec read first, then run), second line:
+`{'inputs': 516, 'multi_trigger': 4338, 'nested': 14530,
+'multiple_lifts': 76, 'ambiguous_forests': 16, 'codes': 17781,
+'trees': 17697, 'tagged_edges': 1056}`.
+
+Hand re-derivation, both halves agree with the note. I took the depth
+bound behind ⌈log₂(4H+1)⌉ and the degree lemma from FUTURE_TREES and
+SealForest as audited earlier.
+
+* Code. A nonleaf child needs b+t−1 completing edges, of which at most
+  t are dated (t−1 when b = 0). Every child of a closed block is
+  adjacent to the trigger, since the block is connected and the
+  children are the components after deleting it. The parent forest
+  restricted to v is F_v plus completing edges (two ends in v) plus at
+  most one attachment (one end in v), so subtracting local and dated
+  occurrences gives the degrees of F_v; nodes at one depth are
+  label-disjoint, so the dates are unambiguous. Local cost
+  O((1+b)L) = O(m/L²) and Σ 1/L² along a path converges because child
+  sizes are at most L³.
+* Graph. Supports of the chords are path edges only and all precede
+  them; s_{j−1} ≤ ⌈log₂ m⌉³ < path length − 1 for large q. The first
+  closed block contains exactly one current chord, which is its
+  trigger, and contains the clock, so the cutoff lies in
+  [clock, external chord), whichever chord is external.
+* Pairs. vw before the clock is internal by the crossing rule at uv,
+  and uw follows by forward orientation; uw after both chords is
+  external by the winner rule and takes vw with it. Hence the tree
+  reads off, for each pair and each level, whether its date is
+  strictly below: h^N distinct trees, Ω(n log₂ H) bits.
+
+Nothing wrong found. This closes one route (a linear count of legal
+priced trees) rather than the problem: as you note, it is a bound on
+descriptions under the winner-pricing rule, not on comparisons.
