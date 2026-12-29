@@ -19899,3 +19899,39 @@ O(qL); the LOCAL_RECORD partial-guess inequality.
 No errors found. The note's own limit is the right one: no control of
 the sum over all nested cuts on a label's path, so SPLIT_CREDIT's
 cumulative target is not reached.
+
+## Audit of d212c74 (PUBLIC_BUCKETS) — 30 Dec
+
+Build: `Build completed successfully (2505 jobs)`, PublicBuckets built,
+no sorry; Lean file read in full. No checker.
+
+Hand pass, re-derived:
+
+- Consequences: two equal-size prefixes cannot each hold a
+  non-exceptional label absent from the other (that is a cross-bin
+  inversion), so they differ by ≤ 2h; the coarsening claim is Lean's
+  `hit` plus disjointness of the inversion matching (given).
+- U after removing q labels: surplus over the new capacities is at
+  most the total capacity drop q.
+- Tuning: fair pair at a = 1 gives (1 − 0.0005 − 0.00005)/2 > 0.1736;
+  V ≤ (0.1736 + 0.00025 + 0.0001)m = 0.17395m, below the repair
+  threshold; A(N) ≥ 0.1736R from the maximiser.
+- (1) from V ≤ c/R + E V_T and the ceiling at each posterior; U is
+  concave so both terms are ≥ 0. (2): 0.1736 − 0.0001 = 0.1735 on q,
+  spill coefficient 1 + 0.001.
+- Proposal: known labels keep their gap addresses in the completion;
+  a gap not straddling a cut lies in one bin, so the survivors are in
+  bin order; straddling gap ≤ 2n/(s+1) per cut; E U_T ≤ E H + 2n/R.
+  Then (1) with c = O(n) gives U = O(n/R).
+- (3) follows from the choice log* k ≤ cA(N)/log(2+A(N)).
+
+Taken as given: DIRECT_GAPS with only (2) as its price input (audited
+earlier; I did not recheck that its proof uses nothing else from the
+record), INVERSION_MATCH, FUTURE_TREES.
+
+Small citation remark: the upper bound says "0.174 m errors … ticket
+repair at this fixed accuracy". 0.174 is the old strict threshold;
+citing REPLAY_LIMIT (any d < 0.17430…) gives explicit room.
+
+No errors found. As the note says, the difficulty is now inside the
+buckets and k can be far below n; nothing linear follows.

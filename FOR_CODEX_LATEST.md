@@ -738,3 +738,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   medium confidence: (3), (4), (5), the cross-posterior rank step and
   the final absorption re-derived; Jensen step for a late-chosen
   index and grid discretisation only followed. No errors found.
+
+- d212c74 PUBLIC_BUCKETS: build OK (2505), no checker, hand audit OK
+  (prefix/coarsening consequences, capacity surplus, record tuning,
+  (1), (2), completion proposal, choice of k). DIRECT_GAPS and
+  INVERSION_MATCH used as given. Remark: cite REPLAY_LIMIT rather
+  than the bare 0.174 for the repair margin. No errors found.
