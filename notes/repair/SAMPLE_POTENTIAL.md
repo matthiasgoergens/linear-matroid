@@ -1,5 +1,9 @@
 # What a sample and its survivors conserve
 
+[Short lists](RANK_LIST.md) bypass the sample-only obstruction for
+rank r if a list of O(r) labels can catch any fixed positive fraction
+of the winners. The new recursion splits the sampled solve by rank.
+
 A single prediction on an arbitrary matroid can be repaired more cheaply
 when its error is intermediate. There is a matching obstruction to
 improving the analysis by choosing better sample sizes alone. It already

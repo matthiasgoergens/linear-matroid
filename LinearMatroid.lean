@@ -969,3 +969,4 @@ import LinearMatroid.RelayForest
 import LinearMatroid.RelayPrices
 import LinearMatroid.PacketHalves
 import LinearMatroid.HalfExpansion
+import LinearMatroid.RankList

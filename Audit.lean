@@ -3992,3 +3992,11 @@ open LinearMatroid
 #print axioms HalfExpansion.ratio
 #print axioms HalfExpansion.split
 #print axioms HalfExpansion.median
+#print axioms RankList.own
+#print axioms RankList.lift
+#print axioms RankList.disjoint
+#print axioms RankList.poolCount
+#print axioms RankList.savingLaw
+#print axioms RankList.rankBudget
+#print axioms RankList.generations
+#print axioms RankList.sampledBudget

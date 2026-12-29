@@ -626,6 +626,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RANGE_UNION`](boundaries/RANGE_UNION.md) — Crossing cuts can cost a factor of the comparison height
 * [`RANK_COLOURS`](interleavings/RANK_COLOURS.md) — When does getting the ranks right suffice?
 * [`RANK_CUBE`](interleavings/RANK_CUBE.md) — Hidden interleavings survive true rank quotas
+* [`RANK_LIST`](repair/RANK_LIST.md) — Catch any positive fraction of the winners in a short list
 * [`RANK_PROFILE`](exchanges/RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
 * [`RANK_SLACK`](trees/RANK_SLACK.md) — One tree can tolerate extra rank
 * [`RANK_SPLIT`](exchanges/RANK_SPLIT.md) — Splitting a strong component at a rank cost

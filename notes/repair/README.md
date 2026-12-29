@@ -15,6 +15,7 @@
 * [`PREFIX_REPAIR`](PREFIX_REPAIR.md) — One round improves every deficient prefix
 * [`PRICE_ROUNDS`](PRICE_ROUNDS.md) — Exact repair with a subpolynomial price for dense errors
 * [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
+* [`RANK_LIST`](RANK_LIST.md) — Catch any positive fraction of the winners in a short list
 * [`REPAIR`](REPAIR.md) — Repairing a prediction on an arbitrary matroid
 * [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
 * [`ROOT_REPAIR`](ROOT_REPAIR.md) — Pay for the geometric mean of keys and errors
