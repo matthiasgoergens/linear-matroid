@@ -1,5 +1,7 @@
 # Close whole cells to exploit a hidden interval partition
 
+[Sparse trigger orders](../prices/SPARSE_CLOCKS.md) allow separate price lists per label and exact optimisation from bounds on small order projections.
+
 [Searching the final gaps](../pivots/DIRECT_GAPS.md) improves the exceptional count for hindsight partitions to O(n/r) in a tower range.
 
 Imagine an assistant who knows the weights and can put k−1 dividers

@@ -1,5 +1,7 @@
 # The comparison rate can depend on the number of sorted lists
 
+[Sparse trigger orders](SPARSE_CLOCKS.md) allow separate price lists per label and exact optimisation from bounds on small order projections.
+
 Consider exact minimum basis optimisation on **any matroid**. Suppose
 the n labels are already in w nonempty sorted lists, with unknown
 interleaving. All bounds count additional weight comparisons on each

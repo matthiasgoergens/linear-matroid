@@ -4575,3 +4575,8 @@ open LinearMatroid
 #print axioms SharedExceptions.telescope
 #print axioms SharedExceptions.bound
 #print axioms SharedExceptions.cleanup
+#print axioms SparseClocks.crossing
+#print axioms SparseClocks.avoid
+#print axioms SparseClocks.indices
+#print axioms SparseClocks.squareVolume
+#print axioms SparseClocks.hit

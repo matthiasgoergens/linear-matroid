@@ -1,5 +1,7 @@
 # Pay for the whole refinement with one set of exceptions
 
+[Sparse trigger orders](../prices/SPARSE_CLOCKS.md) allow separate price lists per label and exact optimisation from bounds on small order projections.
+
 Take any order and ordered buckets. Suppose deleting h exceptional
 labels would leave the bucket indices nondecreasing. Call the others
 ordinary. Start with the original greedy answer. Repeatedly split

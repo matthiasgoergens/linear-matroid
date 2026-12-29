@@ -888,6 +888,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPAN_GAP`](certificates/SPAN_GAP.md) — Counting false span predictions without a representation
 * [`SPAN_GRID`](pivots/SPAN_GRID.md) — Exact bucket slices without locating the losers
 * [`SPAN_SLOTS`](prediction/SPAN_SLOTS.md) — Putting outsiders in the wrong gaps, safely
+* [`SPARSE_CLOCKS`](prices/SPARSE_CLOCKS.md) — Only the order on the triggers needs a forecast
 * [`SPARSE_COVER`](certificates/SPARSE_COVER.md) — One comparison transcript protects every small cover
 * [`SPARSE_DELETION`](certificates/SPARSE_DELETION.md) — Removing vertices to leave a tractable graph
 * [`SPARSE_HISTORY`](layouts/SPARSE_HISTORY.md) — A logarithmic charge at each gap
