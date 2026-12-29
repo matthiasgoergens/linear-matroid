@@ -16381,3 +16381,16 @@ CleanPosterior.lean:37 warning only).
 `Counter({'pieces': 14862, 'bad labels': 9113, 'rounds': 7015})`.
 I did not read the checker's source in detail this round, so I
 report its output only, not what it establishes.
+
+### GUARD_CHUNKS checker, source now read
+
+`scripts/check_guard_chunks.py` runs 240 seeded random binary
+instances (rank 32 to 128, one to five blocks, random hidden
+exceptions). Per round and orientation it asserts: the two block
+hypotheses on clean labels, at most t clean disagreements between
+full and clean proxy, no clean win inside an earlier good chunk of
+the opposite orientation, the supply inequality with 4t, bad mass at
+most 6t per round, and the recurrence 48m' ≤ 47m + 45g + 2B + 8t.
+So it exercises exactly the steps of the note's analysis, on sampled
+instances rather than exhaustively. It does not test the comparison
+bill.
