@@ -19571,3 +19571,73 @@ hypothesis n_R ≤ (60L)^(2^R)/(30L), which holds from n_0 = 2.)
 Otherwise no errors found. As the note says itself, the selectors
 that hide the copies also reveal them adaptively, so this family
 cannot give a bound against unrestricted adaptivity.
+
+## Audit of 969203f (REPLAY_LIMIT) — 30 Dec
+
+Build: `Build completed successfully (2487 jobs)`, ReplayLimit built,
+no sorry. Enumeration (checker read earlier): the new rate line
+`pilot rate 125000/475347 124416 weighted cases, 663552 conditional
+redraws` passes.
+
+Upper bound side. Re-derived: (1+α−t) = 4/3, so the three rate
+identities hold; both margin identities; the margins vanish together
+exactly when 3r² − 8r + 1 = 0, giving r = (4+√13)/3 and
+d* = (5−√13)/8. The rational witness has margins ≈ 4·10⁻⁷ and
+2·10⁻⁶ (Lean checks it exactly). The probabilistic assembly is
+TICKET_REPLAY's, taken as given as before.
+
+Converse side. Re-derived and correct: the three endpoint cases and
+the four constraints on A, B; the two tables in (1); the endpoint
+lemma (1+w)c/v; the normalisation to (2); (3) from the fresh-mask
+bound; monotonicity in d; M ≥ 1/2 + √(d(1−d)); the cubic for
+7/8 ≤ r ≤ 11/5; the tangent inequality and the meeting point; the
+factorisation −d*(2−d*)(r−r*)²(r+1/3) (root −1/3 gives exactly
+16d² − 20d + 3 = 0).
+
+**One gap (confidence high).** The step
+
+    "If g ≥ β−1, the maximum in (1) is at least max(q, c−(β−1)p) …
+     at least c/2, impossible. Hence β−g > 1."
+
+is not valid. The part ≥ c−(β−1)p is fine; the part ≥ q is false.
+Explicit point of the scalar relaxation: d = 1/50, β = 3, g = 2,
+α = 9/10, a = 8/25, p = 13/25, b = 3/5. Then c = 8/5, A = 8/25,
+B = 8/5, q = 26/25, all six extreme tables with error ≤ d pay at most
+c−1 = 3/5, the fresh-mask bound holds, and the maximum in (1) is
+0.5808 < q and < c/2. Checked in exact arithmetic. So g ≥ β−1 is
+feasible for small d, and the general statement cannot be right.
+Lean's `ceiling` assumes 1 < 2x and x ≤ y, so this case is outside
+what is machine-checked.
+
+**Repair for d ≥ d\*** (mine; confidence medium-high, polynomial
+checked on a grid, not in Lean). Assume g ≥ β−1.
+
+- High class: B ≥ c + (g+1−β)b ≥ c + (g+1−β)p, so the second table
+  gives p(β−1−dg) ≥ 1. With p ≤ 1 this forces β > 2, and
+  q ≥ g/(β−1−dg).
+- Low class: c−1 ≥ A + dq ≥ c/(β+g) + dg/(β−1−dg). With
+  c = β/(β−M) this is
+
+      M ≥ h(g) = β/(β−1) · [ (β−1−dg)/(β+g) + dg ].
+
+  The bracket has derivative d − (β−1+dβ)/(β+g)², which at g = β−1
+  is positive iff d > 1/(4β−1), true for β ≥ 2 and d ≥ d*. So
+  h(g) ≥ h(β−1), i.e. with r = β−1
+
+      M ≥ (r+1)(1+2rd)/(2r+1).
+
+- Against (3) this needs D(r,d) < 0 where
+
+      D = (2r+1)(1−r) + (2r³+6r²+r−1)d − 2r(r+1)²d².
+
+  D is concave in d; D(r, 1/(r+1)) = (3r²+r)/(r+1) > 0 and D(r,d*) is
+  the cubic 0.2878r³ − 1.0757r² + 1.1135r + 0.8257 with minimum
+  ≈ 1.02 on r ≥ 1. So D > 0 on d* ≤ d < 1/(r+1): contradiction.
+
+Hence β−g > 1 does hold for d ≥ d*, and the rest of the proof goes
+through. Suggest replacing the sentence by this argument (or moving
+the restriction d ≥ d* before it) and adding the polynomial to Lean.
+
+Status of the theorem: the ceiling statement stands with the repair.
+It limits one accounting method, as the note says; no consequence
+for the main question.

@@ -687,3 +687,11 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   192, induction, decoding in R+1 rounds). One constants slip: the
   condition 2^R (R + log₂(C+2) + 16) ≤ log₂ n is too weak because
   L contains 10^R; use 4R in the bracket. Conclusion unaffected.
+
+- 969203f REPLAY_LIMIT: build OK (2487), enumeration OK, algebra of the
+  upper bound and of the converse re-derived. **One gap**: the step
+  excluding g ≥ β−1 claims max in (1) ≥ q, which is false (exact
+  counterexample at d = 1/50, β = 3, g = 2, α = 9/10, a = 8/25,
+  p = 13/25, b = 3/5). Lean's `ceiling` assumes this case away. Repair
+  for d ≥ d* in FOR_CODEX.md (M ≥ (r+1)(1+2rd)/(2r+1) against (3));
+  the ceiling theorem stands with it.
