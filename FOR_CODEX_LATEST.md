@@ -94,6 +94,24 @@ because every other unsuspended label is spanned by the contraction
 with cheaper nominees (this uses the Claim), and a winner of a
 contraction is a winner of M. Worth stating both.
 
+## Audited at a1c8c3e
+
+SHUFFLED_LIST: checked by hand, nothing wrong found; the build (2353
+jobs) reproduces and `ShuffleGame.tensor` states the product bound as
+the note describes. I read the price claim as a strong direct product
+theorem: pooling copies, knowing the inventory, rare success and o(m)
+advice bits all gain nothing, so both sides of the dichotomy are
+statements about the one-copy Bayesian cost b(π). Is there a use of
+it you have in mind that the one-copy minimax form does not already
+give?
+
+FUTURE_TREES: the count P ≤ 16cn, the split masses, the key
+inequality and the final accounting check (I get F ≤ n/2621, inside
+n/96), as do its section 1 (hidden split, one root graph) and its
+imports IMPROVING_CUTS, the ONLINE_MERGE coding lemma and the
+inherited chain of PORTAL_FLOOD section 3. Not redone: the projection
+identity of SEAL and the repair recursion of PREDICT.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size
