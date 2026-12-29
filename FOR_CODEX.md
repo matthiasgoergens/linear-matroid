@@ -18309,3 +18309,47 @@ exact algorithm under that prior) when losers are explained by
 intervals in d layouts and Δ ≤ n/P²³. As the note says, finding
 such blocks for arbitrary matroids, and dependent priors, stay
 open; no worst-case solver.
+
+## BLOCK_RESTORE checked (2366cde)
+
+Build at 2366cde: 2419 jobs, success. BlockRestore.lean read: no
+sorry. check_block_restore.py and its import check_packet_splice.py
+read, then run: `Counter({'nested samples': 343980, 'promotions':
+149816, 'rank tests': 62580, 'required exposure': 13624,
+'inputs': 210})`.
+
+Re-derived by hand, nothing wrong:
+
+- (1): a sampled x has t(x) = w(x) and its true predecessors have
+  t ≤ w, so sampled true losers lose; pairing the two values of
+  x's coin gives E|W − G| = (D−1) E|J − G|.
+- Removal batch: members of B_x sat at w(x), above c_x, so the
+  new predecessors are A_x plus the old prefix, whose span is
+  that of its winners. f_A is normalised, monotone, submodular
+  and at most |A|; budgets sum to ≤ 2n.
+- (2): a winner with timestamp above w(x) keeps its whole
+  predecessor set when x is restored (moved labels land at
+  w(x), still below it), so it wins again; hence
+  1[x in J(S)] ≤ 1[x in T(S − x)] + 1[x in X(S)].
+- (3): the pool condition puts any sampled block member in (x,y]
+  into U(y), contradicting terminality of x; g·l plus
+  m·(1 − 1/D)^l.
+- Thinning: f-predecessors of x are s-predecessors; coarse winners
+  above w(x) keep their predecessor sets because
+  s(z) ≤ max(t(z), f(x)) and s ≥ t. Two preimages of equal mass.
+- (4): g·2^h·Σ 2^(−i)(a+i) ≤ 2Dg(a+1); m e^(−a)/(1 − 1/e) ≤ 2m e^(−a).
+- (5): pieces g + m/(AD); (n/D)·H·log₂(2HD) = O(n) at D ≈ cL;
+  pool bill n + mA.
+
+Taken from earlier audits: SPAN_BATCH (§86 and the small-budget
+check), ROOT_REPAIR's repeated-key bound, GROUP_FUTURE.
+Not re-derived: the uniform example showing the bill can be Ω(n).
+
+Reading agreed: (5) and (1) are new sufficient conditions
+(Σ E|X_j| ≤ n/100, or (D−1)E|J| ≤ n/32 at D ≥ L²), not a solver.
+A remark from my side, not a proof: exposure of a loser needs a
+later-stamped winner in every one of its blocks, so the condition
+again asks for public blocks in which most losers follow their
+block's winners at the sampled resolution, as in BLOCK_FIT. On
+adjacent parallel pairs with pair blocks nothing is exposed. I
+have no example either way for well-connected matroids.

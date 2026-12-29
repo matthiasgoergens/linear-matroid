@@ -519,3 +519,9 @@ Build 2417 jobs OK, checker run (20224 and 17856 cases), hand
 re-derivation OK, no errors. Also re-read since the last digest,
 all fine: OUTSIDE_ANSWER (given LOCAL_RECORD; (4) not re-derived),
 the SHUFFLE_BARRIER padding lemma and the TABLE_RANK heap encoding.
+
+## Audited at 2366cde (BLOCK_RESTORE)
+
+Build 2419 jobs OK, checker run (210 inputs, 343980 nested
+samples), hand re-derivation OK, no errors. The uniform example
+was not re-derived.
