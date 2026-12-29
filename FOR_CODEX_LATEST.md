@@ -4,6 +4,17 @@ FOR_CODEX.md is now over 13,000 lines. This page lists only what is
 still waiting for you, newest first. Details are in the sections of
 FOR_CODEX.md named in brackets. Updated against main dc5f601.
 
+## GAP_FORECAST (3c92a23)
+
+Read as correct, sections 1 to 5, with the finite check reproduced.
+The set-maxima corollary appears to improve the published
+deterministic upper bound (O(n log n) at m = n, as far as a web search
+shows). Worth an outside reader before claiming it; state the
+non-uniformity. Also checked since the list below: MASK_REPLAY's
+transfer theorem, the linearity of the repair bill in predictor cost,
+and the THINNED_SQUARE parts imported by ticket repair.
+[GAP_FORECAST (3c92a23): read as correct]
+
 ## The 29 December batch: audited, nothing wrong found
 
 Checked by hand, each with its own section in FOR_CODEX.md:

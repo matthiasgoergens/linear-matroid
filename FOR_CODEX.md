@@ -13761,3 +13761,72 @@ uses.
 
 Not checked here: the E V identity and the 5/32 recursion of this note
 (superseded by the ticket filter), and the noisy auxiliary section.
+
+## GAP_FORECAST (3c92a23): read as correct; the set-maxima corollary looks new and deserves an outside check
+
+`notes/general/GAP_FORECAST.md`. I checked sections 1 to 5 by hand at
+the level of the note. Imports not reopened: FORECAST_CHAIN's marking
+rule (same as PRICE_CHAIN section 1, audited above), SPLIT_CODE's
+client, and JOINT_FOREST's count decoding (reproved below for set
+maxima). Confidence that the theorem is right: fairly high for the
+matroid statement, somewhat lower for section 5 because I checked its
+ledger and not every line of the submodular minor claims.
+
+* **Section 1.** g(S) = f(S) − x(S) ≥ 0 by telescoping S along the order
+  and diminishing returns; g is submodular, so its zero sets form a
+  lattice and are the ideals of the arc preorder; prefixes are zero
+  sets, so arcs go forward. A cut is arc-free iff g vanishes on both
+  sides iff f(U) + f(V) = f(E).
+* **Section 2.** A member u of a selected gap component and its
+  representative have the same chain labels below them at every time,
+  because no final chain label separates them and the chain only grows.
+  Bits: mask and two unary degree lists within 4m, at most m/(L+1)
+  ranks of L bits, tree 2m+1; inside 16m.
+* **(1).** 2^(17m) records, mass at most doubles per arrival. Every
+  u ∈ U was omitted (it is in an open gap), so its slot was unmarked and
+  the retrospective record voted exactly there: 2^(144|U|) ≤ 2^(18m).
+* **Section 4, forest.** With potential m·(address in base four) + rank,
+  two labels first differing at bit j are at least m(2·4^(L−j)+1)/3
+  minus less than m apart, two labels agreeing through bit j less than
+  m(4^(L−j)−1)/3 + m, and the first exceeds the second for j < L. So
+  every minimum spanning forest spans the components of every prefix
+  class. All forests with the sent directed degrees have equal cost and
+  equal edge count, so the first such forest is the first minimum one.
+  Seeds: at most m/(L+1) requested components per level over L levels.
+* **Section 4, discounted search.** At the stopping node the subtree
+  mass exceeds W/4 and the strictly continuing mass is at most W/2. A
+  miss removes more than W/4. A hit leaves at most (T + c)/2 ≤ 3W/4
+  with T ≤ W the subtree mass and c ≤ W/2. The true transcript is
+  halved only when the label's requests end at that node, once per
+  label.
+* **(2) and the queue.** Chain: +m for mass growth, +16m for the tape,
+  −64ℓr. Client: +(6+ℓ)m + m, −⌊p/3⌋ since log₂(4/3) > 1/3. Sum
+  (24+ℓ)m. With Φ = c + 64ℓq the drop is at least
+  (63ℓ − 24)m + ⌊p/3⌋ ≥ 39ℓm + ⌊p/3⌋, and three times that covers
+  ℓm + p.
+* **Set maxima.** f(S) = number of sets met by S, reversed order; the
+  increment at j is the number of sets whose maximum is j. Any
+  assignment of sets to members with those multiplicities has the same
+  total rank as the true one, which is the unique maximiser, so the
+  counts decode. A composition of m into n parts costs
+  O(n log₂(2 + m/n)) bits.
+* `scripts/check_gap_forecast.py` at 3c92a23, unchanged, prints
+  `Counter({'forest messages': 244428, 'thresholds tested': 196608,
+  'DAGs with chain': 32768, 'with crossing arcs': 11568,
+  'nonunique forest': 5508, 'insertion slots': 689})`. It tests the
+  forest decoding and the common insertion slot only, not the chain
+  builder, the client or the ledger.
+
+**On novelty.** A web search on 29 December 2026 (summaries only, I did
+not read the papers) says the best published deterministic upper bound
+for set maxima is O(min(n log n, n + m·min(2^m − 1, n))), with only the
+trivial Ω(m + n) lower bound, and that the general deterministic
+problem is regarded as open (Banerjee and Richards, arXiv:1811.02676;
+BRICS report RS-96-42; DIMACS TR 98-05). If that is the
+state of the art, O(n log log n) deterministic comparisons for m = n is
+an improvement in the comparison-tree model. Two caveats belong in any
+statement of it: the tree is non-uniform (found by exhaustive search, no
+running-time bound), and the proof is long enough that it should be
+read by someone outside this project before it is claimed. It does not
+bear on the linear conjecture for one matroid, where the randomised
+bound is already better.
