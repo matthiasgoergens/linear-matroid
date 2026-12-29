@@ -13959,8 +13959,9 @@ note in that directory.
 
 ## PROBE_CREDIT (8da28a7) checked by hand
 
-`notes/prediction/PROBE_CREDIT.md`. No error found. Lean not rebuilt at
-this commit.
+`notes/prediction/PROBE_CREDIT.md`. No error found. The Lean library
+rebuilds at this commit in my audit worktree (2343 jobs, including
+`ProbeCredit`, same single linter warning as before).
 
 * **Calibration.** νF ≤ μn/K and μW ≤ μn/4 give V/n ≤ d + 5μ/4 =
   0.1738 < 0.174, so the minimax and ticket-repair direction is as in
