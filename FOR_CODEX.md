@@ -19000,3 +19000,40 @@ for boundedly many rounds of unordered selections, not a lower bound
 for fully adaptive comparisons. It does say that any preparation
 reaching bounded K in linear cost must be adaptive to depth about
 log* n, which matches the shape of the existing O(nL) algorithm.
+
+## CUBE_DICTIONARY checked (7b123ec), conditional on HIDDEN_TIERS — 30 Dec
+
+Build: 2455 jobs, no errors, no `sorry` in `CubeDictionary.lean` (read
+in full). No checker in this commit.
+
+Caveat first: this note rests on HIDDEN_TIERS equation (2), which I
+have never audited (it in turn uses GROUP_REPLAY, STREAM_REPLAY, EXPIRY,
+CHAIN_SANDWICH, ROW_BLOCKS and FLOOD). I read HIDDEN_TIERS once for
+the statement and for the tier-price change only. Everything below is
+conditional on (2).
+
+Given (2), the steps of this note agree with my re-derivation:
+
+* Capped price: a minimax solver costs ≤ R per label on any minor, and
+  Σ_k min(2^k,R)·#{x : L(dₓ) > 2^{k−1}} is still geometric, so
+  min(L(D),R) can replace L(D) in the stopping-line sum.
+* Reduction: a = 1/4 and sharing 4 give threshold 64;
+  E_M KL(P(·|M) || Q) = KL(P || Q) + I(σ;M) ≤ KL + n, then restriction
+  by data processing; I(Π;Z) ≤ E ℓ_z + n.
+* Minimax: mixtures at fixed z are handled by convexity of KL, the
+  payoff is linear in the solver. Tilting P ∝ Q_z·2^F gives
+  KL = E_P F − log₂ E_Q 2^F, and the payoff bound collapses to (1).
+* Four labels: guard coins are per index and the split is fixed by z,
+  so each key is a public band position or (leaf, part, clock);
+  groups {a_S, b_S, a_{S+j}, b_{S+j}} are independent.
+* (2) of this note: uniform allocation is the product rule conditioned
+  on its count; the mode of Bin(m,e/m) has mass ≥ 1/(m+1); the late
+  step has conditional probability l/(m−e). Then
+  E log(P_z/Q_z) ≤ E log loss + H(z).
+* Bit budget matches `fields`, `balance`, `linear`: 96·2^D = 48n.
+* Hard prior: Markov off B gives P(Bᶜ) ≤ 4b (`escape`); within
+  distance bn/(2C) of B, F ≥ bnR/C − bnR/(2C).
+
+Nothing wrong found in this note itself. It tells us the cube laws are
+not candidates for an unrestricted lower bound, and gives a necessary
+property of any hard prior; it settles neither direction.

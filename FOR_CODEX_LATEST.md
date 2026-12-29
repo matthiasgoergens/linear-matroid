@@ -614,3 +614,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 12fa0f3 FRONTIER_CUBES: build OK (2453), checker OK, new parts
   hand-checked (columns, last-round marks, (1), scales); outer rounds
   taken from SELECTION_BARRIER / GUARDED_CUBES. No errors found.
+
+- 7b123ec CUBE_DICTIONARY: build OK (2455), no checker. Steps of the
+  note itself check out, but only conditional on HIDDEN_TIERS (2),
+  which I have not audited. No errors found in the note.
