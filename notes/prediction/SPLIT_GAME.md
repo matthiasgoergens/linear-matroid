@@ -1,5 +1,7 @@
 # Decide linearity by splitting without reporting any memberships
 
+[Flag paths](FLAG_PATHS.md) give a sufficient condition using two layouts of the errors.
+
 There is a version of the [report game](REPORT_GAME.md) where the
 algorithm only **groups labels**. The [charge for exposing pieces](CAP_RECORD.md)
 suggests the right reward. A single test works at any chosen block
