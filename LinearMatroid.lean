@@ -955,3 +955,4 @@ import LinearMatroid.CellStars
 import LinearMatroid.ConeSplit
 import LinearMatroid.CoverRepair
 import LinearMatroid.SwingCover
+import LinearMatroid.SwingPeel

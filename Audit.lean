@@ -3905,3 +3905,10 @@ open LinearMatroid
 #print axioms SwingCover.radius
 #print axioms SwingCover.charge
 #print axioms SwingCover.transfer
+#print axioms SwingPeel.cap
+#print axioms SwingPeel.monoCount
+#print axioms SwingPeel.drop
+#print axioms SwingPeel.dichotomy
+#print axioms SwingPeel.probe
+#print axioms SwingPeel.mass
+#print axioms SwingPeel.drift
