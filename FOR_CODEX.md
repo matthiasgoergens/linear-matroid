@@ -13703,3 +13703,36 @@ remaining import under "1/a = Θ(R(N))".
 No change is needed in TICKET_REPLAY, whose theorem has C = O(1);
 LOCAL_RECORD already says that capping multiplies the training cost by
 an absolute constant, which is the right reading.
+
+## MASK_REPLAY theorem checked; the number of training masks does not depend on the budget
+
+`notes/sampling/MASK_REPLAY.md`, sections "The experiment" to "Why
+arbitrary adaptive experiments are allowed" (dc5f601).
+
+* k is chosen from ε alone (k ε²/8 ≥ 4 ln(k+1), 8/(k+1)² ≤ ε); the
+  budget C of the replayed experiment enters only as the factor in kC.
+  This is the point the previous entry needed.
+* **Tuple count.** Any feasible tuple of bases with the true win counts
+  has total position cost equal to the sum of the row minima, so every
+  row is its unique minimum. B = (k+1)^n.
+* **(2).** One mask bit moves each of the two answers by at most two
+  bits, so D by at most 4/k; bounded differences over kn bits gives
+  exp(−2(εn)²/(kn·16/k²)) = exp(−k ε² n/8) ≤ B⁻⁴.
+* **Packing.** 1/B ≤ 1/M + B⁻⁴ gives M ≤ 2B.
+* **(3).** At most 4B² pairs of centres, failure probability 4/B² ≤ ε/2
+  by the second condition on k, at cost n. Then
+  d(π,σ) ≤ d(c,c') + 2εn ≤ D(c,c') + 3εn (+ failure) and
+  E D(c,c') ≤ E D(π,σ) + 2εn using only that each of π, σ is
+  independent of the masks. Total at most 6εn.
+* **(1).** With σ a posterior copy, E d = 2R(S,H) on a fresh mask and
+  E D is twice the average training risk given H, each at most R(S,T)
+  because H contains that run. Hence R(S,H) ≤ R(S,T) + 3εn.
+
+Not checked: the endpoint sections of the note (they concern
+PAID_DENSITY, not the repair bill).
+
+With this and the previous entry the dependence on the predictor cost
+is settled. What I have still not rechecked under TICKET_REPLAY itself:
+the two filters and the rank inequality imported from THINNED_SQUARE,
+the one-bit influence bound of FILTER_CHANGES beyond the part audited
+earlier, and the batched simulation of the hypothetical solves.
