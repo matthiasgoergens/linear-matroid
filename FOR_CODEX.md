@@ -19859,3 +19859,43 @@ checker exercises it on small cases only).
 No errors found. This removes the band inequality as a general tool
 beyond rank-threshold packets. Both examples have a public root
 answer, so they bound an accounting scheme, not algorithms.
+
+## Audit of 4e74018 (HINDSIGHT_SLACK) — 30 Dec
+
+Build: `Build completed successfully (2503 jobs)`, HindsightSlack
+built, no sorry; Lean file read in full (scalar step, fork identity,
+triangular sum, absorption). No checker.
+
+Hand pass. Overall confidence medium: the chain is long and only its
+arithmetic skeleton is machine-checked.
+
+Re-derived and correct:
+
+- (3): VCdim F_t(u) ≤ max(v_t, n/R², u/c); and
+  0.1735 Eq ≤ (P + O(L)Eq)/R + 2.001(Eq/64 + e) gives
+  Eq = O(P/R + e) because 2.001/64 ≈ 0.031 < 0.1735.
+- (4): Sauer with d ≥ n/R² gives exp(O(L)d) members; the agreeing
+  pair bound is a statement about the sample alone at fixed t, so it
+  applies to the actual and the resampled set; variance ≤ expected
+  distance between the two completions.
+- Movement: E‖p_a − p‖² = O(aL/R) once a ≥ max(n/R, P);
+  ‖y_a − p_a‖₁ ≤ e.
+- (5): tightness at Y, swap to G at cost 2e, then the martingale
+  telescoping with D stages of size B.
+- The key pointwise step: h_a ≥ ⟨y_b, q_{a,j}⟩ because y_b is a
+  convex combination of bases of N and every candidate set obeys the
+  rank inequality; hence
+  M_b − M_a ≤ [h_b − ⟨y_b,q_b⟩] + ⟨y_b − y, q_b − q_a⟩. Correct.
+- Final absorption: L³√(nS/R) by Young; the P and e parts of E z_T
+  give L³√(nP)/R ≤ √(nPL/R) once R ≥ L⁵, and L³√(ne/R) ≤ nL⁶/R + e.
+- "Exchanges to fill a prefix" equals r(A) − |G'∩A| in expectation.
+
+Followed but not fully re-derived: the Jensen step for the expected
+maximum squared jump with an index chosen at the later stage; the
+grid discretisation (gap lengths O(nL/R²)); small-block omission.
+Taken as given: GROWING_BALLS predictions at accuracy 1/64 and cost
+O(qL); the LOCAL_RECORD partial-guess inequality.
+
+No errors found. The note's own limit is the right one: no control of
+the sum over all nested cuts on a label's path, so SPLIT_CREDIT's
+cumulative target is not reached.

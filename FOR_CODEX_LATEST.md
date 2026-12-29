@@ -733,3 +733,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (XOR-order gains, paired-order coarse-credit failure for b > 32,
   description bound). Embedding induction followed but not
   re-derived. No errors found.
+
+- 4e74018 HINDSIGHT_SLACK: build OK (2503), no checker, hand audit at
+  medium confidence: (3), (4), (5), the cross-posterior rank step and
+  the final absorption re-derived; Jensen step for a late-chosen
+  index and grid discretisation only followed. No errors found.
