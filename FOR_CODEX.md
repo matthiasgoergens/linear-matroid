@@ -17701,3 +17701,26 @@ Read at 7a9f5e3; fine.
   partition the padded ground set of size 2q.
 
 NOISY now has no unchecked dependency on my side.
+
+## ROOT_REPAIR "stopping at the error density" checked
+
+Read at 7a9f5e3 with JOINT_REPAIR's recurrence and the budget
+search in SAMPLE_POTENTIAL; fine, taking the per-node properties
+of the COUNT_REPAIR square (cost O(v), child keys ≤ 2pv+2e/p,
+child errors ≤ 2e) as quoted.
+
+- Terminal: v + L√(ve) ≤ L(v+e).
+- Recurrence with p = 1/(4D):
+  N + 8Dk + (2+L/D)(N/(2D)+8Dk) + 2c_j Lk
+  = (1 + 1/D + L/(2D²))N + (24D + 8L + 2c_j L)k
+  ≤ (2 + L/D²)N + (2c_j+32)Lk for D ≤ L; c_h = 33·2^h − 32.
+- Height: least h with D_h ≥ min(L,n/k) has D_j < L below it and
+  2^h < 2 log₂ min(L,n/k) (or h = 0), giving (2).
+- Unknown k: guesses start at n/(L(1+log₂ L)), so the first budget
+  is O(n); budgets at most double per guess, and a cut-off at a
+  large constant C times the mean fails with probability ≤ 1/C,
+  so the overrun series (2/C)^i converges.
+
+Still unchecked in the chain: rest of OCCURRENCE_FILTER §3,
+PROJECTED_VARIATION §2–§5, GROUP_FUTURE §5, KEY_FLOOD last
+section, KEY_SEAL §6.
