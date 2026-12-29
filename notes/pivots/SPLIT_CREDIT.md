@@ -1,5 +1,7 @@
 # Repeat balanced splits without multiplying the loss
 
+[Shared exceptions](SHARED_EXCEPTIONS.md) bounds all ordinary flips together and restores local prediction hardness throughout a public refinement.
+
 [Signed changes](SIGNED_SPLITS.md) allow cancellations in both the comparison bill and the final prediction, even with superlinear total changes.
 
 The [single prefix estimate](TRACE_SLACK.md) can be used recursively.

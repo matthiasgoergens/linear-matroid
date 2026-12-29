@@ -35,6 +35,7 @@
 * [`RELAY_FOREST`](RELAY_FOREST.md) — Passing long searches through labels that stopped early
 * [`RETIRED_ANCHOR`](RETIRED_ANCHOR.md) — Keeping unreliable anchors as boundaries
 * [`REVERSE_FORECAST`](REVERSE_FORECAST.md) — Predict a whole bucket address by hiding one label
+* [`SHARED_EXCEPTIONS`](SHARED_EXCEPTIONS.md) — Pay for the whole refinement with one set of exceptions
 * [`SIGNED_SPLITS`](SIGNED_SPLITS.md) — Split changes can cancel in both bills
 * [`SLACK_CODE`](SLACK_CODE.md) — Locate many pivots using the slack of the cuts alone
 * [`SLICE_MASKS`](SLICE_MASKS.md) — Independent tests inside an approximate split

@@ -1,5 +1,7 @@
 # One fixed balanced partition for a hard prior
 
+[Shared exceptions](SHARED_EXCEPTIONS.md) bounds all ordinary flips together and restores local prediction hardness throughout a public refinement.
+
 If linear expected comparisons fail, there are hard priors on which
 **before making a comparison** we can publish a balanced ordered
 partition into a tower of buckets. On each actual order remove one

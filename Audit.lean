@@ -4570,3 +4570,8 @@ open LinearMatroid
 #print axioms PublicBuckets.charge
 #print axioms PublicBuckets.learn
 #print axioms PublicBuckets.hit
+#print axioms SharedExceptions.transfer
+#print axioms SharedExceptions.debit
+#print axioms SharedExceptions.telescope
+#print axioms SharedExceptions.bound
+#print axioms SharedExceptions.cleanup

@@ -1,5 +1,7 @@
 # Split changes can cancel in both bills
 
+[Shared exceptions](SHARED_EXCEPTIONS.md) bounds all ordinary flips together and restores local prediction hardness throughout a public refinement.
+
 [Packet thresholds](PACKET_ENERGY.md) show the signed budget can grow as n log log n even with almost no odd labels and fair, informative comparisons at every step.
 
 The [balanced split criterion](SPLIT_CREDIT.md) charged every change
