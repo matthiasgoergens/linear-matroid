@@ -570,3 +570,9 @@ not re-derived.
 Build 2431 jobs OK, checker run (18 instances, 1597824
 assignments), hand re-derivation OK, no errors. The comparison
 bound rests on CELL_SPAN as audited earlier.
+
+## Audited at 5c35eac (TRIPLE_TRIM)
+
+Build 2433 jobs OK, hand re-derivation OK, no errors; no checker
+in that commit. WITNESS_CUT and PIVOT_DESCENT are taken from my
+earlier audits (§109 and the WITNESS_CUT entry), not redone.

@@ -18626,3 +18626,32 @@ the separation example.
 Reading agreed: a tool for optimising the BATCH_COVER bill over
 all three roles; the open step (cheap public port splits with
 E R = O(n) and a small bill on every minor) is as stated.
+
+## TRIPLE_TRIM checked (5c35eac)
+
+TripleTrim.lean read in full (39 lines, `split` and `overload`, no
+sorry). No checker script in this commit. Build: see digest.
+
+Re-derived, nothing wrong:
+
+- Coverage: a true pair with x off H and z off L has
+  w(v) ≤ w(z) ≤ w(x) ≤ w(u), so it lies in the tail rectangle;
+  kinds 1 and 2 are exact.
+- Overload: an uncovered rectangle pair at an unpaid middle has z
+  unmarked below u and all of H, so H + u is in A; and x unmarked
+  above v and all of L, so L + v is in K. These are the t + 1
+  extreme members on each side.
+- Graph: a product with a whole shore bought needs one centre,
+  otherwise two; so OPT ≤ q + |A| + |K| + (2t+1)|B| + b.
+  Conversely a product with one centre has the opposite shore
+  fully selected, and doubly paid products are charged to their
+  middle once; cost ≤ cover − q.
+- Tolerance: OPT ≤ 2q ≤ (4t+2)n, so relative error
+  min(1, ε/(4t+2)) gives the additive εn.
+- t = 0 on the binary example: u = X, v = Z, and the rectangle
+  contains the artificial pairs (x_i, z_i).
+
+Taken as cited: WITNESS_CUT and PIVOT_DESCENT for the linear
+comparison call with threshold edges.
+Reading agreed: an alternative cover routine for BATCH_COVER with
+benchmark |A| + |K| + (2t+1)|B| + b; no universal preparation.
