@@ -1019,3 +1019,4 @@ import LinearMatroid.TableCutoff
 import LinearMatroid.RowCode
 import LinearMatroid.FlatSplit
 import LinearMatroid.LastBit
+import LinearMatroid.MenuRows

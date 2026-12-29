@@ -30,6 +30,7 @@
 * [`LOCAL_RECORD`](LOCAL_RECORD.md) — A hard prior at the scale of a single label
 * [`LOCAL_SIGNAL`](LOCAL_SIGNAL.md) — Localising a pivot comparison by contracting the outside winners
 * [`MENU_FILTER`](MENU_FILTER.md) — Read a menu of bases through its first disagreements
+* [`MENU_ROWS`](MENU_ROWS.md) — How many approximate answers can we afford to guess?
 * [`MOVING_MENU`](MOVING_MENU.md) — Let candidates correct themselves during the comparisons
 * [`NOISY_PROBES`](NOISY_PROBES.md) — Can a comparison recognise an exchange?
 * [`OUTSIDE_ANSWER`](OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?

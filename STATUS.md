@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Lists of approximate answers](notes/prediction/MENU_ROWS.md) allow s = ⌊n/log₂(2n)⌋ mistakes and 2^s guesses. On any known prior, even a constant probability of covering the answer with such a list in O(n) expected comparisons would imply exact linearity.
+
 [Saving one comparison](notes/prediction/LAST_BIT.md) reduces expected linearity to beating 50% success by a constant on uniform tables of 2^(Ln) orders in Ln−1 comparisons, for one fixed L. Even n/log²(2n) membership mistakes are allowed.
 
 [Splitting at flats](notes/general/FLAT_SPLIT.md) gives deterministic O(n + r log₂(2+log₂(r+1))) comparisons at rank or corank r. The same bound holds for r set minima on n keys when r ≤ n.

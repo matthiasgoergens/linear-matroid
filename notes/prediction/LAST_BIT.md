@@ -1,5 +1,7 @@
 # Can a basis save one bit over identifying the order?
 
+[Lists of approximate answers](MENU_ROWS.md) extend the game to s = ⌊n/log₂(2n)⌋ mistakes, trading up to s comparisons for twice as many guesses per comparison.
+
 Fix a positive integer L. On n labels give the solver the entire
 unweighted matroid and a public table of K = 2^(Ln) distinct orders.
 Hide a uniform row. The solver can compare any pair of labels.

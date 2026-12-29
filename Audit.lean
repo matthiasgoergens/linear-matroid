@@ -4277,3 +4277,6 @@ open LinearMatroid
 #print axioms FlatSplit.branches
 #print axioms LastBit.binary
 #print axioms LastBit.extract
+#print axioms MenuRows.checkScore
+#print axioms MenuRows.menu
+#print axioms MenuRows.extractMenus
