@@ -586,6 +586,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PROJECTION_SPLIT`](interleavings/PROJECTION_SPLIT.md) — Replacing a batch of overlapping projections by one solve
 * [`PROJECTION_TREE`](certificates/PROJECTION_TREE.md) — A limit on collecting winners from small row projections
 * [`PROJECTION_WIDTH`](projections/PROJECTION_WIDTH.md) — When can we afford all projections?
+* [`PROMOTION_PATHS`](exchanges/PROMOTION_PATHS.md) — Routing disagreement through promoted pairs
 * [`PROXY_BUDGET`](prices/PROXY_BUDGET.md) — How many exchange partners can fit in a private bracket?
 * [`PROXY_GAPS`](entropy/PROXY_GAPS.md) — How much order do the exchange witnesses need?
 * [`PROXY_LOAD`](certificates/PROXY_LOAD.md) — Change the matroid before counting the exchanges

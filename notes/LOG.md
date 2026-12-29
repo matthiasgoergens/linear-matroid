@@ -1,5 +1,9 @@
 # Research log
 
+[Routing through promoted pairs](exchanges/PROMOTION_PATHS.md) forces
+path covers on every subset where two surviving matchings disagree,
+with simultaneous disjoint routes at each price threshold.
+
 [Sparse packet repair](batches/SPARSE_PACKETS.md) gives expected linear
 comparisons for bounded marginal drops if at most n/(1+log* n)^(1+ε)
 coordinates are wrong on each compatible order, for any fixed ε > 0.

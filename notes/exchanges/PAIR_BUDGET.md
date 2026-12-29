@@ -1,5 +1,9 @@
 # Charging broken pairs to ranks on a line
 
+[Routing through promoted pairs](PROMOTION_PATHS.md) forces
+path covers on every subset where two surviving matchings disagree,
+with simultaneous disjoint routes at each price threshold.
+
 [Short paths can lose a logarithm](LONG_DETOURS.md). With two true
 optima on a binary matroid, imposing any fixed path length loses
 Ω(k log k) extra pairs after k exceptions, even for a matching
