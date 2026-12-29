@@ -1,5 +1,7 @@
 # Research status, 30 December 2026
 
+[A shared sample of middles](notes/batches/MIDDLE_PILOT.md) pays a constant per benchmark mark plus a surcharge on disjoint marked pairs enclosing unmarked gaps. It handles large complete products alongside shared extremes.
+
 [Sampling both endpoint roles](notes/batches/TRIPLE_SAMPLE.md) gives a linear-comparison cover for failed triples with expected cost at most (2+ε) times the endpoint bill plus O(H log(2H)) times the middle bill. Re-pairing through a shared middle saves one sampling factor.
 
 [Trimming both endpoint lists](notes/batches/TRIPLE_TRIM.md) allows ordinary covers. The extra error requires simultaneous runs of marked extremes on both sides of a middle. Fixed trimming alone cannot handle arbitrarily many shared exceptions.

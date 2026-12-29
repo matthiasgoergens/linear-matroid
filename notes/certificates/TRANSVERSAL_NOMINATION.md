@@ -1,5 +1,7 @@
 # Finding many distinct minima behind unknown blockers
 
+[Reserving both extremes](../batches/MIDDLE_PILOT.md) uses one shared row sample for two opposing assignments.
+
 [Hidden blockers on coordinate lines](../adaptive-tests/AXIS_COVER.md) separate
 adaptive suspension from choosing the suspension using one fixed
 batch of extrema. On a binary family the costs are O(n) and

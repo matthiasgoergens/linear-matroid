@@ -1,5 +1,7 @@
 # How far is a proposed basis from one legal batch?
 
+[Reserving two assignments](MIDDLE_PILOT.md) charges the extra error to marked pairs enclosing an unmarked gap.
+
 [Sampling the endpoints](TRIPLE_SAMPLE.md) removes the trimming error and charges a growing multiplier only to the middle labels.
 
 [Trimming both sides](TRIPLE_TRIM.md) optimises ordinary covers with a surcharge for middles and for simultaneous runs of marked extremes.

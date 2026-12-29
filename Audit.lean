@@ -4409,3 +4409,6 @@ open LinearMatroid
 #print axioms TripleSample.cut
 #print axioms TripleSample.grid
 #print axioms TripleSample.bill
+#print axioms MiddlePilot.occupied
+#print axioms MiddlePilot.force
+#print axioms MiddlePilot.transfer

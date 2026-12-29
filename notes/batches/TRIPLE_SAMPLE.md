@@ -1,5 +1,7 @@
 # Sample the endpoints and keep every middle
 
+[Sampling the middles instead](MIDDLE_PILOT.md) moves the growing factor to a packing requiring marked endpoints on both sides.
+
 A large number of [failed triples](BATCH_COVER.md) can share a few
 exceptional predecessors or outsiders. [Trimming](TRIPLE_TRIM.md)
 a fixed number from each list can then cost a linear number of
