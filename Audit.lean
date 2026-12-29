@@ -4676,3 +4676,10 @@ open LinearMatroid
 #print axioms PowerSurplus.project
 #print axioms PowerSurplus.branch
 #print axioms PowerSurplus.sample
+#print axioms WideCap.value
+#print axioms WideCap.liftWinner
+#print axioms WideCap.endpoints
+#print axioms WideCap.scan
+#print axioms WideCap.scanLabels
+#print axioms WideCap.prune
+#print axioms WideCap.retry

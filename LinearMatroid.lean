@@ -1103,3 +1103,4 @@ import LinearMatroid.FlatGame
 import LinearMatroid.SurplusGame
 import LinearMatroid.PaidTrees
 import LinearMatroid.PowerSurplus
+import LinearMatroid.WideCap

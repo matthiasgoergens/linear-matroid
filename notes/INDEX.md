@@ -1060,6 +1060,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`VIRTUAL_SORTING`](packets/VIRTUAL_SORTING.md) — A sharp range obstruction for conditional membership
 * [`VIRTUAL_SPLIT`](packets/VIRTUAL_SPLIT.md) — Pretend the separator is sorted
 * [`VOLUME_FORECAST`](pivots/VOLUME_FORECAST.md) — Reuse a mask and pay for the volume of good samples
+* [`WIDE_CAP`](prediction/WIDE_CAP.md) — Five bases turn any profit into a linear margin
 * [`WIDTH_THREE`](exchanges/WIDTH_THREE.md) — Delete at most 19m/100 vertices to leave treewidth three
 * [`WINDOW_DECODER`](exchanges/WINDOW_DECODER.md) — Pay once for a label across a sequence of overlapping windows
 * [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty

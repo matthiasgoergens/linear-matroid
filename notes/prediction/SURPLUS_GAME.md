@@ -1,5 +1,7 @@
 # A single extra projected loser can pay for a comparison
 
+[Five bases](WIDE_CAP.md) suffice for the reversed test with arbitrary deletions and a linear margin on every successful run.
+
 [A changing price](POWER_SURPLUS.md) lowers the cost of contracting above half rank and allows several simultaneous children.
 
 The [majority criterion](../certificates/MAJORITY_CORE.md) looks for
