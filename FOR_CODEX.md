@@ -17810,3 +17810,28 @@ Read at 7a9f5e3; fine.
   n ≤ (2+r)² and r ≤ √n; bottom sort on n/log₂(2+n) labels.
 
 Still unchecked in the chain: PROJECTED_VARIATION §2–§5 only.
+
+## PROJECTED_VARIATION §2–§5 checked
+
+Read at 7a9f5e3; fine, with three citations not re-read here (the
+one-bit cut result d = 2w in SPLIT_WIDTH, the PORT_TREE table
+solver, and the LOCAL_CUT choice with D(M,J) ≤ 2K).
+
+- §2: the union formula may range over S ⊆ E by monotonicity;
+  x(1−s) is jointly submodular; each changed term is r_i of the
+  hidden set itself, so (1) and the triangle inequality give
+  D(⋁M_i, ⋁N_i) ≤ Σ D(M_i,N_i).
+- §3: every visible label enters exactly one rank term, so
+  increments are 0/1. On inserting e, the far side of each old
+  edge at the split vertex lies on one side of the new cut, so the
+  argument splits and (1) pays V(R_e − r) and V(r − R_e).
+  (5): M → J costs D; with J a direct sum the minimum splits into
+  one-bit problems; two substitutions back cost 2D.
+- §4: 3m/t cuts at cost ≤ k each with t = 128(k+1) gives fewer
+  than m/24 wrong bits; components have < 2t live labels.
+- §5: a shared state gives cross sum ≤ diagonal sum, so
+  t|S △ T| ≤ 4e; a radius-h/4 ball has at most
+  3^(h/4)(4/3)^h ≈ 1.755^h < 2^h points.
+
+With this, every item I had listed as unchecked in the chain under
+HYBRID_PASSES / FUTURE_TREES has been read.
