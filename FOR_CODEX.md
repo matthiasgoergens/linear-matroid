@@ -14768,3 +14768,28 @@ Nothing wrong found. I did not recheck the closing section on how
 little structure is needed, nor reread NOMINATION beyond the form I
 verified under STAR_GAPS. With this, the only import of STAR_FILTER
 I have not reopened is NOMINATION itself.
+
+## NOMINATION sections 1 to 3 checked
+
+* Section 1. A row with at most d cheaper outsiders loses one to
+  suspension each round until it nominates itself, so w_d ≥ g. With
+  h₀ = 0, hᵢ ≤ (4ⁱ − 1)z/3 and wᵢ ≤ 3hᵢ + z ≤ 4ⁱ z.
+* Section 2. For a retained row b with nominee x, the span of B − b
+  contains C, every outsider not in D(b), and every other basis
+  label; the members of D(b) − H cheaper than x do not exist, and b
+  itself is never suspended. So x is outside a hyperplane containing
+  C and all cheaper unsuspended labels. Taking nominees in increasing
+  order, each raises rank over C and the earlier ones, so W is
+  independent in N and is the greedy optimum of N with H deleted.
+  Restoring H keeps earlier rejections. A winner of M/C is not
+  spanned by C with its cheaper labels, hence not by its cheaper
+  labels alone, so it wins in M.
+* Section 3. Mean sizes (w+h)/2 and n − (w+h) + 2h sum to
+  n − (w − 3h)/2.
+
+Nothing wrong found. STAR_FILTER and CIRCUIT_PRICES are now checked
+with their imports opened. The remark I made under STAR_FILTER
+section 3 applies here too: the phrase "global winner by diminishing
+returns" covers two facts, that the restricted core has the same
+optimum as the full projection and that contraction winners are
+winners of M, and the first uses the Claim.
