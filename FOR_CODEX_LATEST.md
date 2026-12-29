@@ -851,3 +851,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 2670c59 RANK_PILOT: no error found; build 2549 jobs OK; no checker. Remark: the deletion pass needs O(n/log n) hidden keys, whereas the hard case elsewhere has linearly many; existence of good plans still open.
 
 - bfc51e4 FLAT_MENU: no error found; build 2551 jobs OK; no checker. Remarks: the proof is a compression bound valid for any deletion class with O(n/log n) strict public updates; existence of such a description on every five-base instance is still open.
+
+- 093312b RELEASE_SCREEN: no error found; build 2553 jobs OK; checker passes (384 pairs, ranks 2–8). Release stability re-proved directly. The menu of bases meeting (1) or (1a) on every five-base instance is still missing.

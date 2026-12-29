@@ -20984,3 +20984,42 @@ Remarks, mine and hedged:
    linear column cover with no public low-height description. Nothing here
    shows such a description exists on every five-base instance, as the note
    says.
+
+## Audit of 093312b (RELEASE_SCREEN) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2553 jobs)`,
+ReleaseScreen built, no sorry. Checker read then run:
+`384 binary representation/order pairs and ranks 2 through 8 passed`.
+
+Re-derived by hand (confidence medium-high; RELEASE_OVERLAP's cocircuit batch,
+the RANK_PILOT primitive and the PAID_MENU probes were taken as given):
+
+- Release stability, re-proved directly rather than cited: if x wins in
+  N = M/(B−R−x) then minbasis(N/x) = minbasis(N) − x, and for y ≠ x the win of
+  x in N lifts to M/(B−R−x−y), so the membership of every y in W_B is
+  unchanged by x's coin. Hence {W_B = W} is a union of full cubes over the
+  coins on W and those coins are i.i.d. Bernoulli p given W_B.
+- (2): Bernstein with variance ≤ m gives exp(−η²m/(2(1+η/3))) ≤ exp(−η²m/3);
+  the union over exp(Dm/K) bases needs K ≫ D/η² and bases fixed before the
+  sample, both stated.
+- Simple test: a non-positive outsider is spanned by B−T and T-rows cheaper
+  than itself, so a greedy row of T after contracting N_B(T) wins in
+  M/(B−T) and hence in the release. h_B(X∩S) ≤ h_B(X), and the loss
+  Cn/(ℓp) = (C/K)n.
+- Learner: each hit raises r_Q(H_Q) by one with H_Q ⊆ N_Q, so the benchmark
+  plan stays within its budget; E v ≤ n(2P/T₀ + τ) = η²m.
+- Single restoration charge: after removing the v outstanding keys every
+  remaining non-T label is spanned by H_Q or by cheaper T labels, the
+  optimistic winners lift through the quotient, and restoring v keys displaces
+  at most v winners.
+- (1a): log of the number of J is O(s log(2n/s)) = O(m); winners of
+  M/(B−T) persist to M/(B−X); score |T| − |J|.
+- Limit example checked by hand for the greedy outcome; the rest by the
+  checker.
+
+Remark, mine and hedged: conditions (1) and (1a) both ask for a listed basis
+B and a linear X ⊆ B whose release has few (in rank, or in number) winning
+outsiders, so at least |X| − d_B(X) rows of X are actual winners that survive
+contracting B−X. A menu of exp(O(n/ℓ)) bases achieving that on every
+five-base instance is exactly what is still missing; this note does not
+construct one, as it says.
