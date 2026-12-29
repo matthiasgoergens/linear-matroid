@@ -1,5 +1,9 @@
 # Deterministic optimisation beyond independent pairs
 
+[Parking early keys](../batches/PARKED_EXTREMA.md) gives deterministic linear filtering
+for a supplied basis under the circuit exclusion alone at fixed k,t.
+The choice of sample is a separate step.
+
 Let P be the rank-one matroid on k+1 parallel elements, Q its dual
 (the single circuit on k+1 elements), k ≥ 1. Suppose the matroid
 excludes **both** of these minors:

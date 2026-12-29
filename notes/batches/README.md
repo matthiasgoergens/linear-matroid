@@ -49,6 +49,7 @@
 * [`MOVING_CUT`](MOVING_CUT.md) — One visible obstruction per round
 * [`OCCURRENCE_FILTER`](OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
 * [`PAIRED_PROBE`](PAIRED_PROBE.md) — Probe both keys and choose the graph afterwards
+* [`PARKED_EXTREMA`](PARKED_EXTREMA.md) — Parking the few keys that can beat a forecast
 * [`POSET_CUT`](POSET_CUT.md) — Reusing a public partial order in adaptive searches
 * [`PREFIX_PROBE`](PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
 * [`RARE_PROBE`](RARE_PROBE.md) — Failed probes pay for themselves

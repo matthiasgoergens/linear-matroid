@@ -1,5 +1,9 @@
 # Research status, 29 December 2026
 
+[Parking early keys](notes/batches/PARKED_EXTREMA.md) gives deterministic linear filtering
+for a supplied basis under the circuit exclusion alone at fixed k,t.
+The choice of sample is a separate step.
+
 [Shuffling a public list](notes/prediction/SHUFFLED_LIST.md) reduces expected linearity to
 predicting five sixths of the bits with subexponentially small or better
 success probability on many copies with known order counts.

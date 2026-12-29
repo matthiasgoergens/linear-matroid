@@ -1,5 +1,9 @@
 # Sort only the keys answering many new queries
 
+[Parking early keys](PARKED_EXTREMA.md) gives deterministic linear filtering
+for a supplied basis under the circuit exclusion alone at fixed k,t.
+The choice of sample is a separate step.
+
 Take p keys and q nonempty subsets, called queries. We want the
 minimum of every query in a hidden strict order. In the incidence
 graph suppose it is impossible to choose t distinct keys and give

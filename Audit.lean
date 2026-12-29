@@ -4227,3 +4227,9 @@ open LinearMatroid
 #print axioms HeavyExtrema.rounds
 #print axioms HeavyExtrema.shrink
 #print axioms ShuffleGame.tensor
+#print axioms ParkedExtrema.few
+#print axioms ParkedExtrema.blockers
+#print axioms ParkedExtrema.bracket
+#print axioms ParkedExtrema.penalty
+#print axioms ParkedExtrema.last
+#print axioms ParkedExtrema.budget
