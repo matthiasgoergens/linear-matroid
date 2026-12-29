@@ -268,3 +268,14 @@ By hand unless noted. "Not checked" lists are in the named sections.
   SIAM J. Comput. 2010) is the unlabelled analogue of our problem.
 * Generalised Hamming weights of Reed-Muller codes (Wei, IEEE Trans.
   Inform. Theory 1991) give the extremal nullity for question 1.
+
+## Audited at c8f8273
+
+TABLE_CUTOFF (near row identification on hard tables): nothing wrong
+found. The committed note is the draft I read in the working tree;
+details of what I redid and what I took on trust are in the last two
+sections of FOR_CODEX.md. Lean build at c8f8273: 2367 jobs, success;
+`TableCutoff.lean` statements read, they are the arithmetic the note
+says they are. TICKET_REPLAY (the last unchecked import of
+SEPARATED_ORDERS) also rechecked; both numerical margins hold but
+are below 5·10⁻⁵.
