@@ -1,5 +1,8 @@
 # Choosing the cheaper certificate separately for every label
 
+[Interleaving insertion and peeling](../prices/SWING_PEEL.md) lets a hidden set of
+cheap insertions be omitted from both circuit width counts.
+
 Minimise in a strict order extending the comparisons P already learned.
 All computation on the unweighted matroid and transcript is free.
 For a label x define

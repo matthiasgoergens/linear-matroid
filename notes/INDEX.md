@@ -820,6 +820,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SWING_CUT`](ideals/SWING_CUT.md) — Long sorted chains and small simultaneous switches
 * [`SWING_INSERT`](prices/SWING_INSERT.md) — Insert only when the two tests fail
 * [`SWING_LAYERS`](ideals/SWING_LAYERS.md) — Charging prefix deficits to simultaneous switches
+* [`SWING_PEEL`](prices/SWING_PEEL.md) — Insert some labels and peel the rest
 * [`SWING_SAMPLE`](prices/SWING_SAMPLE.md) — How much of a sorted sample can we afford to lose?
 * [`SWITCH_COVER`](prediction/SWITCH_COVER.md) — One error budget across a whole tree of changing bases
 * [`SYNC`](heaps/SYNC.md) — Sync heaps without soft heaps

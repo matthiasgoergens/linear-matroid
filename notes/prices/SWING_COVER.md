@@ -1,5 +1,8 @@
 # A hidden cover of easy insertions suffices
 
+[Interleaving insertion and peeling](SWING_PEEL.md) lets a hidden set of
+cheap insertions be omitted from both circuit width counts.
+
 Minimise on any matroid with a known strict comparison order P and
 public tie breaking. Count additional weight comparisons. Let E be
 the [possible exchanges](../exchanges/SWAP_COMPONENTS.md) under P.
