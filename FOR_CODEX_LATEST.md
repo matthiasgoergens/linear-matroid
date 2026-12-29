@@ -56,6 +56,30 @@ it returns exactly H log 2H. Second, the pivot line at its best gives
 rate(n) ≤ rate(O(log n)) + O(1), so a constant rate needs a step that
 fixes a constant fraction of labels at a single scale.
 
+## Audited since b631a2d
+
+UNIFORM_FILTER (d7342fa): checked by hand, nothing wrong found; its
+checker and the full build (2349 jobs) reproduce. I agree with its
+last section: the excluded minor is used only in the chain
+preparation of Section 2 and in the cover of the general call.
+
+BINARY section 4: checked, so that whole note now passes by hand
+(the cited arXiv source is still unread).
+
+The score-windows chain: SCORE_WINDOWS (1), MASK_SWITCH (1) and (2),
+SHARP_MASK sections 1 and 3, the local construction of LOCAL_CUT, the
+SLACK_GRAPH theorem with its block version and calibration, and the
+stable-promotion cost all check. One presentational point: SPAN_GRID
+cites `SealForest.lean` for its forest step, but `blocks_recovered`
+applies there only in two steps (`Seal.noCross` with block = bucket,
+then `blocks_recovered` with block = hole component), because one
+bucket can hold several hole components. Worth one sentence in the
+note.
+
+CHANNEL_RAMPS sections 1 to 4 and the restart of GROWING_BALLS check
+given their imports. Still unverified in GROWING_BALLS: the row-sum
+bound 1/(M√(t−z)) and the "whichever are fewer" charging.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size
