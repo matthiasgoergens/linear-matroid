@@ -15650,3 +15650,31 @@ Remark. The statement is the cleanest target so far: superlinearity
 is equivalent to tables where no experiment moves the membership
 marginals at positive rate before the list is polynomially small.
 The matroid enters only through the separation test and (5).
+
+## Two remarks on TABLE_CUTOFF (c8f8273)
+
+1. Corollary worth stating explicitly, since it is a weaker-looking
+   target than a profitable experiment. Linearity holds if and only if
+   there are one L and one ε > 0 such that every sufficiently large
+   table with the stated public restrictions has an exact solver of
+   mean cost (1−ε)Ln. "If" is the contrapositive of the note's
+   (1−o(1))Ln bound; "only if" is trivial for L above the linear
+   constant. So it would suffice to beat row identification by a
+   constant factor in the leading term, for a single L.
+
+2. The obstruction is reachability, not size. For a basis G the rows
+   with answer G are exactly table ∩ {f > e for all e in C(G,f) − f},
+   a conjunction of pair outcomes. There are at most 2ⁿ bases, so the
+   average class has at least 2^((L−1)n) rows, far above n¹² once
+   L ≥ 2. Large certifying conjunctions therefore exist on every
+   table; (1) says that no cheap adaptive tree lands in one. Guessing
+   G and verifying in O(n) lands in one only with the prior
+   probability of G, which is why the classes must all be light:
+   on a hard table max_G Pr[G] = o(1) once L exceeds the verification
+   constant C (take c = Cn, q = n; successful leaves with fewer than
+   n¹² rows have total mass at most 2^(Cn) n¹²/K).
+
+I tried to get the saving in 1 by inserting all but t labels and
+treating the last t cheaply. No saving follows: the order on the
+first n − t labels can already carry all Ln bits, and the last labels
+still need their positions relative to the circuits they close.
