@@ -3952,3 +3952,7 @@ open LinearMatroid
 #print axioms ReserveSplit.half
 #print axioms ReserveSplit.transfer
 #print axioms ReserveSplit.probe
+#print axioms ReserveCore.bases
+#print axioms ReserveCore.project
+#print axioms ReserveCore.early
+#print axioms ReserveCore.late

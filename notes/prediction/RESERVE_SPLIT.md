@@ -1,5 +1,8 @@
 # Half the anchors by moving one outsider at a time
 
+[Embedded cores](RESERVE_CORE.md) show that the auxiliary solve can
+contain an arbitrary matroid even when the probes need no preparation.
+
 We can obtain the sharp [unit probe bound](STABLE_PROBES.md)
 by a local search. This gives two additional properties.
 
