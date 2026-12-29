@@ -1,5 +1,7 @@
 # Sorting almost all of an unknown subsequence
 
+[Deterministic retries](../entropy/BUCKET_RETRY.md) recover ordered buckets with unknown deletions and simultaneous guarantees for every correct partial proposal.
+
 [Deterministic chain joins](../trees/CHAIN_JOIN.md) certify almost all of
 every monotone subsequence simultaneously in linear comparisons.
 The local version limits disagreements on disjoint intervals even

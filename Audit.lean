@@ -4184,3 +4184,7 @@ open LinearMatroid
 #print axioms PrefixOracle.pathCost
 #print axioms PrefixOracle.copies
 #print axioms PrefixOracle.padded
+#print axioms BucketRetry.separated
+#print axioms BucketRetry.boost
+#print axioms BucketRetry.bill
+#print axioms BucketRetry.rounds

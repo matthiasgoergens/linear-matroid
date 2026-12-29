@@ -1,5 +1,7 @@
 # Learning ordered buckets from unreliable advice
 
+[Deterministic retries](../entropy/BUCKET_RETRY.md) recover ordered buckets with unknown deletions and simultaneous guarantees for every correct partial proposal.
+
 [Deterministic multiselection](../pivots/PREFIX_MENU.md) turns short prefix
 lists into exact smaller problems. With 2^d options per cut the
 worst comparison rate is within constant factors of 1 + the

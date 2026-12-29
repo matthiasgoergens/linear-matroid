@@ -8,6 +8,7 @@
 * [`BLIND_REPLAY`](BLIND_REPLAY.md) — Replaying adaptive probes without knowing the answer
 * [`BLOCK_ANCHORS`](BLOCK_ANCHORS.md) — Arbitrary dependence inside independent blocks
 * [`BUCKET_ADVICE`](BUCKET_ADVICE.md) — Learning ordered buckets from unreliable advice
+* [`BUCKET_RETRY`](BUCKET_RETRY.md) — Deterministic bucket recovery with unknown deletions
 * [`CHAIN_SANDWICH`](CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
 * [`COARSE_REPLAY`](COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
 * [`CONTACT_FOREST`](CONTACT_FOREST.md) — A short forest certificate removes pair coverage

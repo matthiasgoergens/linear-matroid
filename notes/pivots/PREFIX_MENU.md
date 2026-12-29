@@ -1,5 +1,7 @@
 # How far short prefix lists take us
 
+[Deterministic retries](../entropy/BUCKET_RETRY.md) recover ordered buckets with unknown deletions and simultaneous guarantees for every correct partial proposal.
+
 What can we buy with the [short descriptions of local prefixes](SLICE_MASKS.md)?
 For every cut position j suppose a public list offers several guesses
 for the set of the j cheapest labels. Even the lists for different j
