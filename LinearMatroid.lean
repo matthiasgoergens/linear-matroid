@@ -957,3 +957,4 @@ import LinearMatroid.CoverRepair
 import LinearMatroid.SwingCover
 import LinearMatroid.SwingPeel
 import LinearMatroid.ClaimBatches
+import LinearMatroid.ChoiceSpan

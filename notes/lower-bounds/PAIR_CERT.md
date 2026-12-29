@@ -1,5 +1,8 @@
 # Searching for short certificates is a hypergraph problem
 
+[Choosing the direction per target](../batches/CHOICE_SPAN.md) gives an exact
+comparison bound using the smaller of two hidden legal lengths.
+
 [Four released rows](../projections/PROJECTION_HOLES.md) suffice to encode arbitrary
 pair thresholds, even on two bases with an easy ordinary optimum.
 

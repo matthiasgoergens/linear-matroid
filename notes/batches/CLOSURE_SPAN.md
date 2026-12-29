@@ -1,5 +1,8 @@
 # Learning the consequences of true comparisons
 
+[Choosing the direction per target](CHOICE_SPAN.md) gives an exact
+comparison bound using the smaller of two hidden legal lengths.
+
 We can replace the integer submodular function in
 [cell spanning](CELL_SPAN.md) by **any closure operator**. This lets
 the user specify arbitrary implications between comparisons, even

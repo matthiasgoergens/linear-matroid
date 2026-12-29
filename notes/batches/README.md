@@ -19,6 +19,7 @@
 * [`BUCKET_GRAPH`](BUCKET_GRAPH.md) — Correcting guessed comparisons using only set extrema
 * [`CAPPED_BATCH`](CAPPED_BATCH.md) — Recover only the predictions that are close enough
 * [`CELL_SPAN`](CELL_SPAN.md) — Spanning true comparisons by alternating half samples
+* [`CHOICE_SPAN`](CHOICE_SPAN.md) — Choosing a comparison direction separately for every target
 * [`CLOSURE_SPAN`](CLOSURE_SPAN.md) — Learning the consequences of true comparisons
 * [`COCIRCUIT_PROBE`](COCIRCUIT_PROBE.md) — Adaptive selection of arbitrary ranks and bounded-circuit requests
 * [`CONTEXT_HEIGHT`](CONTEXT_HEIGHT.md) — Prepaying a few demands to merge pilot choices

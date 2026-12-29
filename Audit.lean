@@ -3918,3 +3918,9 @@ open LinearMatroid
 #print axioms ClaimBatches.failure
 #print axioms ClaimBatches.stop
 #print axioms ClaimBatches.geometric
+#print axioms ChoiceSpan.mono
+#print axioms ChoiceSpan.repair
+#print axioms ChoiceSpan.extendsScan
+#print axioms ChoiceSpan.escape
+#print axioms ChoiceSpan.shift
+#print axioms ChoiceSpan.probeCost
