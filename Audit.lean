@@ -3929,3 +3929,9 @@ open LinearMatroid
 #print axioms ChoiceReturn.reverseBound
 #print axioms ChoiceReturn.sampling
 #print axioms ChoiceReturn.gap
+#print axioms MenuReturn.shift
+#print axioms MenuReturn.oneStep
+#print axioms MenuReturn.inverse
+#print axioms MenuReturn.discard
+#print axioms MenuReturn.propagate
+#print axioms MenuReturn.cutoff

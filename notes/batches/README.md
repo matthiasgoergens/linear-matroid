@@ -43,6 +43,7 @@
 * [`LABEL_SQUARE`](LABEL_SQUARE.md) — Predicting a basis when many elements share a weight
 * [`LOCAL_ANCHOR`](LOCAL_ANCHOR.md) — Choosing a different sample in every block
 * [`LOCAL_CORE_BILL`](LOCAL_CORE_BILL.md) — Pay for each prediction at its own scale
+* [`MENU_RETURN`](MENU_RETURN.md) — Find the best forecast in each of many menus
 * [`MOVING_CUT`](MOVING_CUT.md) — One visible obstruction per round
 * [`OCCURRENCE_FILTER`](OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
 * [`PAIRED_PROBE`](PAIRED_PROBE.md) — Probe both keys and choose the graph afterwards

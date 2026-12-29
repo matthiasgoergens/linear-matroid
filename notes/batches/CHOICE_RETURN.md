@@ -1,5 +1,8 @@
 # Choosing the better direction at no asymptotic cost
 
+[Choosing forecasts on nested samples](MENU_RETURN.md) recovers
+every minimum-error option in each of many menus.
+
 Suppose we could see the weights and choose, for each element separately,
 whether to test it in the matroid or in the reversed dual. We can match
 the [one-sided closure bound](CLOSURE_SPAN.md#first-solve-the-one-sided-problem)

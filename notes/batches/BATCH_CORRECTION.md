@@ -1,5 +1,8 @@
 # Correct many predicted bases on the same keys
 
+[Choosing forecasts on nested samples](MENU_RETURN.md) recovers
+every minimum-error option in each of many menus.
+
 [Local core accounting](LOCAL_CORE_BILL.md) reduces the cubed double
 logarithm in the uneven bound to b(x) L(x), where b is the double
 logarithm and L is the general optimisation rate at size x.

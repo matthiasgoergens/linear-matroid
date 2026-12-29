@@ -1,5 +1,8 @@
 # Certifying one block after arbitrary earlier decisions
 
+[Choosing forecasts on nested samples](../batches/MENU_RETURN.md) recovers
+every minimum-error option in each of many menus.
+
 The [cut load algorithm](CUT_LOAD.md) uses one reference basis for
 the whole tree. We can change the reference at **every node**, and
 even use unrelated references for the primal and dual calculations.

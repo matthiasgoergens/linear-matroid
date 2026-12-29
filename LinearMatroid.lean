@@ -959,3 +959,4 @@ import LinearMatroid.SwingPeel
 import LinearMatroid.ClaimBatches
 import LinearMatroid.ChoiceSpan
 import LinearMatroid.ChoiceReturn
+import LinearMatroid.MenuReturn
