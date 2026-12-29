@@ -168,6 +168,36 @@ suspected set of rivals. One may choose q after linear expected
 preparation with fresh sampling coins. The exceptional labels need
 not be the same for different choices.
 
+## One observable exception set for all sampling laws
+
+There is a stronger simultaneous form. Allow a preliminary transcript
+T costing O(n) in expectation. Under the same restrictions on k ≥ 1,
+another O(n) expected comparisons identify a set Z* with
+
+    E |Z*| = O(n/R),
+    E max_y E[ #{x outside Z* : y in I(x)} | T ] = O(n/(kR)).
+
+The inner expectation includes the unseen order and the new algorithm's
+coins. Thus a rival can be chosen after T, before the new comparisons.
+For every distribution q chosen from T, the **unclipped** expected sum
+of q(I(x)) over x outside Z* is O(n/(kR)), with the same Z*.
+This includes q uniform on any suspected group of rivals.
+
+To see this, conditional on T greedily choose k pivots. At each step
+maximise the expected number of *new* intervals hit, integrating over
+orders given T. This requires zero weight queries. Keep the same
+conditional law throughout. Every step gains at least the largest
+expected load of any one label on intervals still unhit at the end,
+since the uncovered families only shrink. Hence that largest load
+times k is bounded by the conditional expected number hit in total.
+
+Sort the chosen pivots and run the gap search. Mark all omissions
+and all labels getting either optimistic report as Z*. The proof of
+(1) bounds their expected number by O(n/R), and they include every
+interval hit. This proves both estimates. The simultaneous inequality
+does not condition on the resulting Z* or gap addresses. A rival
+chosen using these extra data could concentrate more load.
+
 This leaves a specific obstacle. The hard prior would hide almost
 every competition **inside** the gaps even though we can learn almost
 all gap addresses cheaply. Nothing here bounds the cost of resolving

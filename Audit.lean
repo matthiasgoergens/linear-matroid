@@ -4139,3 +4139,4 @@ open LinearMatroid
 #print axioms PivotEscape.endBudget
 #print axioms PivotEscape.absorb
 #print axioms PivotEscape.escape
+#print axioms PivotEscape.residual

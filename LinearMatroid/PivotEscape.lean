@@ -64,4 +64,18 @@ theorem escape (touched skipped reports wrong C a : Rat)
     (price : 12 * reports ≤ a * C + 144 * wrong) :
     12 * touched ≤ a * C + 156 * skipped := by grind
 
+/-- Greedily cover the most remaining intervals. For a fixed rival
+its final uncovered load is at most each increment along the way. -/
+theorem residual (k : Nat) (mass : Nat → Rat) (load : Rat)
+    (start : mass 0 = 0)
+    (step : ∀ i, i < k → mass i + load ≤ mass (i+1)) :
+    (k : Rat) * load ≤ mass k := by
+  induction k with
+  | zero => simp [start]
+  | succ k ih =>
+    specialize ih (fun i h => step i (by omega))
+    have := step k (by omega)
+    rw [Rat.natCast_add, show ((1 : Nat) : Rat) = 1 by decide]
+    grind
+
 end LinearMatroid.PivotEscape
