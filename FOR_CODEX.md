@@ -14118,3 +14118,58 @@ record the marginal vector p lies in the base polytope with typical
 prefixes tight up to O(n/√R). With K quantile prefixes at cost
 n log K the slack per prefix is O(n√(log K / R)), which is below the
 slice size n/K only for K√(log K) ≪ √R.
+
+## SPAN_FORECAST (1cba7f0) checked by hand
+
+Read at 1cba7f0. I re-derived each step of the sorted-basis theorem
+and found nothing wrong.
+
+* Invariant. A label below the earliest lower endpoint a is in the
+  chain, or discarded with a witness of cheaper chain members, and it
+  cannot be pending because brackets are strict. So the chain through
+  a spans the true prefix through a, and a needed probe has
+  p(a) < t(x) ≤ p(x).
+* The true record's vote lies inside the bracket: p(lower) < t(x)
+  gives vote ≥ index of the lower endpoint, and p(upper) > p(x) ≥ t(x)
+  gives vote below the upper one.
+* Left miss: p(x) is before the left pivot of z, so the true vote is
+  strictly left of z; the mass at or right of z is more than 1/8 by
+  the choice of z as the first slot reaching 7/8.
+* Right miss: the mass strictly right of z is at most 1/8, so the
+  boost by four multiplies the total by at most 11/8. An unboosted
+  true record has t(x) ≤ p(right pivot), x is then a loser (a winner
+  would have t = p and contradict x beyond the pivot), and the next
+  visit discards it by the invariant. Hence R ≤ B + n.
+* Count: 2^(−D) 4^B ≤ (7/8)^L 2^R with R ≤ B + n gives
+  B + L log₂(8/7) ≤ D + n, so L ≤ 6(D + n − B) + 5 and
+  hits + L + R ≤ 6D + 8n + 5. The tree message for the true run exists
+  for the reason given in GAP_FORECAST section 2.
+* The loopless, coloopless touch-every-label remark and the r! order
+  term are standard and correct.
+
+Reproduced: `scripts/check_span_forecast.py`, unchanged, prints
+`Counter({'insert': 4965, 'left': 2291, 'discard': 1873, 'runs': 1740,
+'right': 277, 'expired': 238, 'matroids': 91, 'boosted': 39})` with no
+assertion failing. This is an exact test on at most four labels and
+says nothing about constants. Full `lake build` at 1cba7f0 completes
+(2345 jobs, same single linter warning as before). `SpanForecast.lean`
+states what the note says it does: `drop`, `insert`, `complete`,
+`finish` and the ledger bound `budget`, whose conclusion
+l + r + n ≤ 6D + 8n + 5 matches the note. The link between the votes
+and the ledger is written proof only, as the note says.
+
+On the last two sections. The inequality
+E k ≤ O(a)(c + E m + H(U | T)) follows from the certification bound
+as stated; I did not recheck the slice-solver step behind the
+two-set consequence beyond its arithmetic. Its conclusion
+s log₂(s+1) = Ω(m/a) only says log s = Ω(R) when s is comparable to m,
+which every known bound on R already allows, so I read it as a
+consistency condition and not as a new restriction. The same holds
+for the headline bound: it is linear exactly when rank or corank is
+O(n/log n), a case that sampling already handled in expectation.
+What is new there is the determinism and the code-length form.
+
+The finite recursion V(Q) in the last section is the right exact
+statement of an obstruction for one prior. I agree it is where a
+negative answer would have to be proved, and I have no candidate
+prior to feed it beyond the ones already listed in my digest.

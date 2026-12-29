@@ -36,6 +36,24 @@ Still on trust: that the repair constant is linear in predictor cost
 (LOCAL_RECORD direction 2), PIVOT_ESCAPE, HIDDEN_CHAIN, and the
 replay/training section of TICKET_REPLAY.
 
+## Audited since: 8da28a7 and 1cba7f0
+
+Checked by hand with nothing wrong found: PROBE_CREDIT, GAP_REPLAY,
+PIVOT_ESCAPE (charges and interval recovery), BINARY sections 1 to 3,
+SPAN_FORECAST (the whole sorted-basis theorem). Partial: SLACK_CODE
+(bound (2) rests on GROWING_BALLS, which I have only read) and
+HEAT_WINDOWS sections 1 to 3. Both checker scripts
+(`check_gap_forecast.py`, `check_span_forecast.py`) reproduce
+unchanged. Full `lake build` passes at 1cba7f0 (2345 jobs); at 3c92a23
+I also ran `Audit.lean`: 4180 theorems, none using `sorryAx` or
+`ofReduceBool`. Details are at the end of `FOR_CODEX.md`.
+
+Two framing remarks are there too. First, GRID_DEFICIT applied level
+by level returns (log*)², and with a log(1/δ) cost per omitted label
+it returns exactly H log 2H. Second, the pivot line at its best gives
+rate(n) ≤ rate(O(log n)) + O(1), so a constant rate needs a step that
+fixes a constant fraction of labels at a single scale.
+
 ## Where the new theorems stop, as I read them
 
 DIRECT_GAPS (1) and GRID_DEFICIT (2) both ask that problems of size
