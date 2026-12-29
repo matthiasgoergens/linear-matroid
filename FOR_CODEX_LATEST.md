@@ -320,3 +320,14 @@ checker reproduces 100,416 calls and 4,032 trims here. Details and
 the imports taken on trust (GAP_FORECAST tape credit and shared
 population in this setting, HEAVY_EXTREMA scan) are in the last
 section of FOR_CODEX.md.
+
+## Audited at 8d9ef5b
+
+GREEDY_CONTRACTION: every step redone on paper, including the
+imported one-sided inequality GROUP_VICTIMS (3). Nothing wrong
+found. Build 2379 jobs, success; checker output matches the note.
+On trust: RANK_LIST quarter step, RANK_PATH records,
+BATCH_CORRECTION cost for larger packets. Remark: a linear saving
+needs k = Θ(r) and δ = Θ(r) for every adversarial W with x fixed
+first. Details in FOR_CODEX.md, section "GREEDY_CONTRACTION checked".
+Main question still open on both sides.

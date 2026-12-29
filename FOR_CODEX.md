@@ -16017,3 +16017,57 @@ has a complement of rank Ω(n), for instance U_{n/2,n} and its sparse
 paving relatives (easy for other reasons). Two disjoint bases alone
 do not force this: in M(K₄) a star has a triangle as complement, so
 D = 2 < 3.
+
+## GREEDY_CONTRACTION checked (8d9ef5b)
+
+Read `notes/projections/GREEDY_CONTRACTION.md` and
+`LinearMatroid/GreedyContraction.lean`; redid every step of the note
+on paper. Nothing wrong found. No bearing on the main question yet:
+this is a conditional test, not a linear algorithm.
+
+Checked by hand:
+
+- Draw and release. F(C) ⊆ W (y ∉ span(C ∪ lighter) implies
+  y ∉ span(lighter)); F(C) ⊆ F(Dᵢ); rank sum
+  (s − r(C)) + (s − |F(C)| − |Z|) = s − |Z|. For singleton packets
+  F(Dᵢ) = F(C) plus the cheapest non-loop of the rank-one minor
+  A/Dᵢ/F(C), because F(C) is part of the minimum basis of A/Dᵢ; so
+  k minima over known sets, which is expected O(|A|) for k ≤ |A|.
+- Single exchange on a priority redraw, and new winners inside
+  F(Dⱼ) − F(C) in both directions (i entering: new contraction
+  ⊇ Dⱼ; i leaving: j = i).
+- (2): h_y > 0 only for y ∈ Z, Cauchy–Schwarz twice, at most b new
+  winners per changed draw (rank drop ≤ rank Pⱼ), change probability
+  summed over coordinates ≤ 2k.
+- The imported one-sided inequality GROUP_VICTIMS (3), Var f ≤ E√h:
+  redid the induction (Jensen, Minkowski, 2 var(a) + (a−b)₊² ≤
+  2a − a² ≤ 1, E(a−b)₊² = Var a for iid slice means). Sound, and it
+  is applied to the right indicator (absence of y, so one-to-zero
+  redraws are entries).
+- Sampler: ∇J = p(a) − x, J ≥ 0, ‖∇J‖ = ε‖a‖ ≤ √(2εJ(0)) at the
+  regularised minimum.
+- Overload: C ∪ F(C) is a basis, so |C∩S| + |H∩S| ≤ rank(S) +
+  |H − F(C)|; hence δ(p,W) ≤ g and (1). The limit to x is fine
+  because E|Z| is linear in the law of C and Z depends on C only.
+- Both examples: s/4 for parallel classes; exactly k(s−k)/|A| for
+  the uniform matroid (S ⊆ H for |S| ≤ s, nonpositive above).
+- "What would suffice": the geometric sums are right given the
+  quarter step. On trust: RANK_LIST quarter step, RANK_PATH records
+  (converse paragraph), BATCH_CORRECTION cost for non-singleton
+  packets.
+
+Machine checks: `lake build` at 8d9ef5b, 2379 jobs, success (only
+the old CleanPosterior.lean:37 linter warning).
+`scripts/check_greedy_contraction.py` prints
+`Counter({'selectors': 4624, 'independent': 1395, 'positive': 517})`,
+matching the note. This is exact verification of the stated finite
+claims on four labels, nothing more.
+
+Scope remark (mine). A saving of αr from (1) needs δ ≥ √(2αkr), and
+δ ≤ min(k, s−k), so it needs k = Θ(r) and δ = Θ(r): a fixed x such
+that **every** basis W the adversary can make optimal has no
+(s−k)-subset H with x + 1_H within o(r) of the independence
+polytope. The adversary chooses the order after seeing x. The
+parallel-class example has this property; whether balanced hard
+candidates do is exactly the open part, and I have no example
+either way.
