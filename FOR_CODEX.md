@@ -16482,3 +16482,47 @@ in three modes, and asserts owner containment, the 3d window,
 disjoint regions and a chunk budget. It covers the layout geometry
 exhaustively at that size, not the amortised summation or the
 comparison bill.
+
+## COORDINATE_OWNERS checked (6f8197f)
+
+Redone on paper; nothing wrong found.
+
+* Counting. Rows/ordinary ratio binom(d,2a−1)/binom(d,2a) = 2a/(d−2a+1) = 2
+  at d = 3a−1, so slots = 2·binom(d,2a)·m^(2a−1)·k = N. Degrees 2ak on both
+  sides, so Hall applies. In world i: frozen slots k·m^(2a−1)·binom(d−1,2a−2),
+  stage-2 winners k·m^(2a−1)·binom(d−1,2a−1), sum N by Pascal, so the basis
+  is full after stage 2. D = na/(2d) = n·a/(6a−2) > n/6.
+* Order. A private label is eligible for its own slot only, so frozen slots
+  cannot be vacated and an active label really has just its free row.
+* Tight sets. Neighbours of (group at v) ∪ (frozen privates) lie in frozen
+  slots ∪ slots of v; D/k + 1 sets, which is O(n/log log n) at k = ⌈log₂ d⌉.
+* Collision, transitive closure (a chain between two members of a contiguous
+  group has all its edges inside the group, so the group is touched), the
+  no-shared-clique step and the disjoint-interval step: all fine, and the
+  interval step is symmetric so the reversed dual gives the same count.
+* (2), the 2^h(b+h) union over leaves, and the Markov step for expected depth.
+* Upper bound: any a-subset is some row's zero set; padding needs a−|query|
+  known misses and at least 2a−1 are available after the two splitting tests.
+  For active losers the fundamental circuit lies inside the tight set, so the
+  cutoff after the group's winners dominates every source.
+* Run remark: two distinct rows share at most one ordinary label, so the
+  count 2aN − (N/k − 1) holds.
+
+Build at 6f8197f: 2391 jobs, success. New warning besides the old
+CleanPosterior one: CoordinateOwners.lean:42 unused `[DecidableEq ι]` in
+`budget` (cosmetic; an `omit` before the theorem would silence it — the
+existing `omit` at line 36 attaches to `def hits`). The Lean statements match
+what the note says they check. Checker read and run:
+
+    a=2 k=1 n=160 worlds=5 distinct pairs=160
+    a=2 k=2 n=2560 worlds=5 distinct pairs=7680
+    a=3 k=1 n=3584 worlds=8 distinct pairs=5376
+
+It asserts both bases, world-wise winners, tight witnesses, every in-group
+exchange and pair non-repetition for those three parameter pairs. It does not
+touch (1), (2) or the adaptive bound, as the note says.
+
+Scope, as I read it: this closes the "fixed or obliviously random peer lists"
+route to the LOCAL_PRICES preparation target, and nothing more. The instance
+itself is linear after Θ(log log n) comparisons, so it is not evidence for a
+lower bound on the main question.

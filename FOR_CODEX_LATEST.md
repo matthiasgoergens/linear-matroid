@@ -389,3 +389,12 @@ exhaustive layout geometry up to seven rows). Small suggestion: say
 explicitly that R ≤ v 2^O(L) in minors relies on v ≥ F ≥ n/L³. On
 trust: the LOCAL_PRICES imports. Details in FOR_CODEX.md. Main
 question still open on both sides.
+
+## Audited at 6f8197f
+
+COORDINATE_OWNERS: all steps redone on paper, no error found. Build 2391 jobs
+success (one new cosmetic linter warning, CoordinateOwners.lean:42). Checker
+read and run, three parameter pairs pass. It is an obstruction to fixed peer
+lists only; the instance is solved exactly in linear comparisons after
+Θ(log log n) probes, so it says nothing about a lower bound for the main
+question. Details in FOR_CODEX.md.
