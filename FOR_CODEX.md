@@ -16394,3 +16394,45 @@ most 6t per round, and the recurrence 48m' ≤ 47m + 45g + 2B + 8t.
 So it exercises exactly the steps of the note's analysis, on sampled
 instances rather than exhaustively. It does not test the comparison
 bill.
+
+## LOCAL_PRICES checked (dd0de1d)
+
+Read `notes/ideals/LOCAL_PRICES.md` and
+`LinearMatroid/LocalPrices.lean`; redid the note's own steps on
+paper. Nothing wrong found in them. Two results: a conditional
+prediction theorem (general linearity would follow from a linear
+preparation with E(t + u) ≤ 0.08n on two-basis inputs, which is
+open), and an unconditional exact bound O(n + f L^(1+η)) for
+matroids given by f quotas on sets of size at most 2^(CL). The
+second is a genuine new special class, not the general case.
+
+Checked by hand:
+
+- Owner = incident chosen set of least cutoff; w(b) ≤ cutoff(owner)
+  < w(z) for every z with the same owner.
+- Record count: g log₂(eF/g) = O(C²n) for F ≤ n2^(CL), g ≤ Cn/L;
+  n bits for the mask; n + g for the histogram. A histogram fixes
+  the assignment because every eligible alternative has strictly
+  larger priority.
+- Discards ≤ n 2^((3C−D)L); pair batch O(DKn); first-sample loss
+  g(n+1)/(m+1) ≤ C(n+1)/K; keys never exceed true weights and
+  respect P; an arrow in P or into a resolved target is not
+  reversed; four losses of εn/5.
+- 2(0.08 + 0.003) = 0.166 < 0.174.
+- Quotas: a violated row on a fundamental circuit contains the whole
+  circuit with cap |C| − 1, is tight at G, and its winners are
+  exactly C − y, all cheaper than y; a source outside a tight row
+  would overfill it. So t = u = 0 with all tight rows chosen.
+- Recursion: (2p + (2/p − 2)·2ε)v ≤ 4pv for ε ≤ p²/2; frontier
+  ρ^d n ≤ n/L at O(L) per label; at most 4^d = O(L^η) nodes by
+  4 ≤ ρ^(−η); the intermediate range f ≤ v < fL with sample ⌈Kf⌉
+  costs O(v + fL) per node.
+
+On trust, and this note leans on more imports than recent ones:
+CHAIN_PROBE row lemma (simultaneously for 2^O(n) records),
+PACKET_MENU key propagation, EXCHANGE_PACKING inversion matching,
+GROUP_FUTURE cost, SQUARE_REPAIR four-child bound, FUTURE_TREES.
+There is no checker script for this note.
+
+Machine check: `lake build` at dd0de1d, 2387 jobs, success (old
+CleanPosterior.lean:37 warning only).

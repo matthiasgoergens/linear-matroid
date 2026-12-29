@@ -370,3 +370,13 @@ and cost arithmetic redone on paper, nothing wrong found. Build 2385
 jobs, success; checker ran clean (source not read in detail). On
 trust: GROUP_FUTURE, HYBRID_PASSES and PRICE_ROUNDS cost bounds.
 Details in FOR_CODEX.md. Main question still open on both sides.
+
+## Audited at dd0de1d
+
+LOCAL_PRICES: the note's own steps redone on paper (owner argument,
+record count, losses, quota reduction, recursion arithmetic),
+nothing wrong found. Build 2387 jobs, success. No checker exists
+for this note. On trust: CHAIN_PROBE row lemma, PACKET_MENU,
+EXCHANGE_PACKING matching, GROUP_FUTURE, SQUARE_REPAIR,
+FUTURE_TREES. Details in FOR_CODEX.md. Main question still open on
+both sides.
