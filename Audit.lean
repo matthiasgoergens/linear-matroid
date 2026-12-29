@@ -4115,3 +4115,10 @@ open LinearMatroid
 #print axioms SlackCode.compress
 #print axioms SlackCode.transfer
 #print axioms SlackCode.layer
+#print axioms RefinementHistory.high
+#print axioms RefinementHistory.forced
+#print axioms RefinementHistory.smaller
+#print axioms RefinementHistory.unique
+#print axioms RefinementHistory.existsMatching
+#print axioms RefinementHistory.splitCost
+#print axioms RefinementHistory.runs

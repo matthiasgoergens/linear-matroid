@@ -1,5 +1,7 @@
 # Locate many pivots using the slack of the cuts alone
 
+[Refinement histories](REFINEMENT_HISTORY.md) show that adjacent greedy answers can change n(L+1)/2 bits in total on a balanced tree of depth L, even for binary matroids.
+
 The [rank forecast](PREFIX_FORECAST.md) pays the independent rounding
 deficit once per pivot. We can dispense with it on the hypothetical
 hard priors of [local records](../prediction/LOCAL_RECORD.md), up to a

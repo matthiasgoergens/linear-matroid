@@ -21,6 +21,7 @@
 * [`PRUNED_FORECAST`](PRUNED_FORECAST.md) — Stop forecasting a block as soon as it finishes
 * [`PURE_VOLUME`](PURE_VOLUME.md) — Hidden intervals without a stopping test
 * [`REFERENCE_BALL`](REFERENCE_BALL.md) — A whole neighbourhood of poor reference bases
+* [`REFINEMENT_HISTORY`](REFINEMENT_HISTORY.md) — Which greedy histories can a refinement tree produce?
 * [`RELAY_FOREST`](RELAY_FOREST.md) — Passing long searches through labels that stopped early
 * [`RETIRED_ANCHOR`](RETIRED_ANCHOR.md) — Keeping unreliable anchors as boundaries
 * [`REVERSE_FORECAST`](REVERSE_FORECAST.md) — Predict a whole bucket address by hiding one label
