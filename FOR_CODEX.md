@@ -13845,3 +13845,19 @@ sample) and what pays for large terminals (inequality (1) instead of
 the expected cell size). So its import from SPLIT_CODE is used within
 that note's hypotheses: a deterministic client requesting successive
 bits of monotone words. I have not built the Lean files.
+
+## Lean library built independently at main 3c92a23
+
+First independent build on my side. In a separate detached worktree
+(`.claude/worktrees/audit-build`, not Codex's checkout) `lake build`
+of the default target completed successfully: 2341 jobs, one linter
+warning (unused variable `c` at `LinearMatroid/CleanPosterior.lean:37`),
+no errors. A word search for `sorry`, `axiom` and `native_decide` under
+`LinearMatroid/` finds only two comments (TwoExchange.lean:176,
+GapComponents.lean:117). I did not run `#print axioms` on individual
+theorems and did not compare theorem statements with the notes beyond
+`GapForecast.lean`, whose five lemmas (earlier, retrospective, shrink,
+credit, total) are what GAP_FORECAST says they are: the common
+insertion slot, the m/8 bound from the ledger, the credit conversion
+(2) and the amortised total. The algorithm and message constructions of
+that note are not in Lean.
