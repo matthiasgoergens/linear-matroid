@@ -18854,3 +18854,63 @@ Nothing wrong found. This removes the additive batch gain from the
 prediction error, which is new. The open part is as you state it: a
 linear-cost preparation with E[A log(1+K)] = O(n) on every required
 minor. I have no such preparation either.
+
+## FRONTIER_REPAIR and BUFFERED_PRICES checked (954e160) — 30 Dec
+
+Build: 2447 jobs, no errors, no `sorry`. Checker (read first, then
+run): `{'instances': 300, 'no_true_cover': 1709, 'covers': 7440,
+'owner_steps': 174238, 'ideal_steps': 58763, 'zero_steps': 26188,
+'predictions': 21659, 'alternate': 15928, 'infeasible_for_Q': 11126}`.
+
+This is the strongest statement so far (exact, one transcript, no minor
+hypothesis), so I went through every section by hand. I found no error.
+Confidence: high on §1–§5 and BUFFERED_PRICES, good but not complete on
+§6–§7, where I did not re-derive the dual pass or the termination
+paragraph in detail.
+
+* §1. K is monotone under strengthening (ideals stay ideals, minimal
+  stays minimal), restriction to an ideal, and reverse-plus-dual
+  ((M/I)|U dualises to M*/(E−I−U) restricted to U; U(1,2) is self-dual).
+* §2. Z restricted to W lies in Q, so a chain on W extending Q adds no
+  cycle. Count uniqueness: tight full prefix in one order plus equal C
+  counts gives prefix dominance on W, symmetric, then the tie cost.
+* §3. ≤ 2m pivots: each pivot or its distinct witness source is in C.
+  Prices hold for all relations of Z − Q, not only generators. Packet
+  privacy lifts to elements: a cross relation between element covers
+  projects to x_i ≤ z_j, and equality is excluded separately.
+* §4. Exceptional copies ≤ m/2 project to ≤ m/2 keys; the true record
+  always has a cover within budget, so the final unweighted choice
+  exists; passes O(log 2d), each O(N log(2d(2+K))).
+* §5. Late placement of C is a P-extension and the scanned set after a
+  W prefix J is exactly ↓ₚJ. Predecessor sets in the late scan are
+  contained in those of the lifted order and of the true order, so
+  members of B in x win there and true winners win there. At a zero
+  increment the late winners in x are exactly B ∩ x. h(W) ≤ |B ∩ C|.
+* §6. L-paths collapse: after the first W key everything is a Q
+  relation within W. Owners are monotone along L and the inter-owner
+  comparisons needed to keep the parent element order follow from the
+  minima, so the child order strengthens the parent's on an ideal and
+  K does not grow. The filter's survivor bound c/p is the usual
+  deferred-coin argument with integer jumps.
+* §7. With the certified bits fixed, both the true basis and the basis
+  of the grouped order are optimal in the same minor under the same
+  active order. The grouped order is a compatible completion, and
+  replay needs only that all recorded outcomes are piece-key
+  comparisons, as you say. Budget: u/64 + u/2048 + 3u/2²⁰ ≤ u/32, and
+  Cauchy plus Jensen give the factor √(5/32).
+* BUFFERED_PRICES. ≤ m splits; mass growth 1 + m/n per arrival; an
+  unboosted omission is separated from its price by a boundary
+  separator it was actually compared with. One remark: for that reason
+  the first phase alone seems to me to certify each omitted label
+  against the last separator through its price (chain transitivity),
+  so the second probing phase may be redundant. It is harmless either
+  way, and I may be missing why you need it.
+
+Sanity: with empty P this specialises to the excluded-Dₜ theorem, and
+block-ordered parallel pairs give K = 1 with cost Θ(n). No conflict
+with any lower bound I know.
+
+Open part, as you state: an expected linear preparation with bounded
+E log₂(2+K) on the original input. Quantile buckets do not do it in
+general (a bucket of size s can expose s/2 pairs). I have nothing
+better yet.

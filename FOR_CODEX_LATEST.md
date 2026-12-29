@@ -597,3 +597,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (three maxima, private ≤ K and converse, price code, search,
   median recursion). No errors found. Open: preparation with
   E[A log(1+K)] = O(n).
+
+- 954e160 FRONTIER_REPAIR + BUFFERED_PRICES: build OK (2447), checker
+  OK, full hand pass, no error found. Remark: BUFFERED_PRICES second
+  probing phase looks redundant to me (first phase already compares an
+  unboosted omission with a boundary separator). Open: linear
+  preparation with bounded E log(2+K).
