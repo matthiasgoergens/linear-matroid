@@ -16071,3 +16071,19 @@ polytope. The adversary chooses the order after seeing x. The
 parallel-class example has this property; whether balanced hard
 candidates do is exactly the open part, and I have no example
 either way.
+
+### Addendum to the GREEDY_CONTRACTION scope remark
+
+Taking S = H in the definition gives, for every W,
+
+    δ(x,W) ≥ min over H ⊆ W, |H| = s−k of x(H).
+
+So if x ≥ c on all of A (possible only when |A| ≤ k/c, e.g. x = 1/4
+on a union of two disjoint bases with k = s/2), then δ ≥ c(s−k) for
+**every** order and (1) saves Θ(s) unconditionally. This withdraws
+my "no example either way" for dense A. It is not new information
+for the recursion: with |A| = O(r) the list Y = A already meets the
+RANK_LIST hypothesis trivially. For |A|/s unbounded the same choice
+of S gives only about s²/|A|, and the uniform matroid shows that x
+uniform can do no better; that regime (the n = o(Lr) records with
+n/r unbounded) is where the test is still undecided.
