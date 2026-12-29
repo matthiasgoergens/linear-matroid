@@ -556,6 +556,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PATH_HALVING`](lower-bounds/PATH_HALVING.md) — Short certificates after any linear comparison transcript
 * [`PATH_TOLL`](prices/PATH_TOLL.md) — Which labels can afford their own path through interval minors?
 * [`PATH_WITNESS`](projections/PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
+* [`PILOT_BREADTH`](adaptive-tests/PILOT_BREADTH.md) — Count capacity increases instead of resource types
 * [`PILOT_ORDERS`](entropy/PILOT_ORDERS.md) — Only the order seen by the pilots matters
 * [`PILOT_SQUARE`](repair/PILOT_SQUARE.md) — Predict on one minor to choose another
 * [`PILOT_THRESHOLD`](adaptive-tests/PILOT_THRESHOLD.md) — One comparison to read a large sampled count

@@ -1,5 +1,7 @@
 # One comparison to read a large sampled count
 
+[Counting capacity increases](PILOT_BREADTH.md) gives expected linear comparisons for the union of k copies of any matroid when k ≥ L^(1+η) for any fixed η > 0, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.
+
 How many hidden groups of competitors can we afford? In the
 [coordinate example](../ideals/COORDINATE_OWNERS.md) the right groups
 can be inferred from a few specially placed prices. Here is an

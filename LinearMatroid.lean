@@ -1029,3 +1029,4 @@ import LinearMatroid.LocalPrices
 import LinearMatroid.RunPrices
 import LinearMatroid.CoordinateOwners
 import LinearMatroid.PilotThreshold
+import LinearMatroid.PilotBreadth

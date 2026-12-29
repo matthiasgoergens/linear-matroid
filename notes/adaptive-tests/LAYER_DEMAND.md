@@ -1,5 +1,7 @@
 # A sampled winner can use earlier places on a hidden list
 
+[Counting capacity increases](PILOT_BREADTH.md) gives expected linear comparisons for the union of k copies of any matroid when k ≥ L^(1+η) for any fixed η > 0, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.
+
 Suppose one winner can use the first place, another can use either
 of the first two, and so on. The list describing these permissions
 can be completely unrelated to weight order. Retain each winner with

@@ -4328,3 +4328,7 @@ open LinearMatroid
 #print axioms PilotThreshold.threshold
 #print axioms PilotThreshold.mistake
 #print axioms PilotThreshold.rate
+#print axioms PilotBreadth.liftGain
+#print axioms PilotBreadth.throughMinor
+#print axioms PilotBreadth.stitch
+#print axioms PilotBreadth.generate

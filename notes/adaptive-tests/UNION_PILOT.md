@@ -1,5 +1,7 @@
 # Scale the number of copies of an arbitrary matroid
 
+[Counting capacity increases](PILOT_BREADTH.md) gives expected linear comparisons for the union of k copies of any matroid when k ≥ L^(1+η) for any fixed η > 0, with L = ⌈(1+log* n) log₂(2+2 log* n)⌉.
+
 [Linear comparisons through sparse submodular tables](ROUTE_TIMES.md)
 gives exact expected linear comparisons for O(n) bounded-arity,
 bounded-width tables with unrestricted variable degrees. This includes
