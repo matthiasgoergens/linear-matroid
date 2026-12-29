@@ -3844,3 +3844,7 @@ open LinearMatroid
 #print axioms IdealDrops.nested
 #print axioms IdealDrops.split
 #print axioms IdealDrops.replace
+#print axioms FreeChain.lower
+#print axioms FreeChain.upper
+#print axioms FreeChain.propagate
+#print axioms FreeChain.shrink
