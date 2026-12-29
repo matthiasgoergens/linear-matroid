@@ -1,5 +1,7 @@
 # Pricing a basis by simultaneous adjacent swaps
 
+[Frontier repair](FRONTIER_REPAIR.md) gives exact expected O(n log₂(2+K)) comparisons from a single transcript.
+
 Suppose we know a transitive order P of comparisons on an n-element
 matroid. We minimise in a strict cheap-first order extending P.
 Consider two quantities computable without further comparisons.

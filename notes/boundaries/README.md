@@ -9,6 +9,7 @@
 * [`BLOCK_CREDIT`](BLOCK_CREDIT.md) — Paying only for outsiders
 * [`BLOCK_SANDWICH`](BLOCK_SANDWICH.md) — Local problems shared by every possible optimum
 * [`BOUNDARY`](BOUNDARY.md) — Live elements across a matroid cut
+* [`BUFFERED_PRICES`](BUFFERED_PRICES.md) — Buffered price search for a small exceptional set
 * [`CHAIN_PIVOTS`](CHAIN_PIVOTS.md) — Deterministic linear comparisons for a fixed number of rank functions
 * [`CHAIN_RANGE`](CHAIN_RANGE.md) — How many winners can a region gain or lose?
 * [`CIRCUIT_BIRTH`](CIRCUIT_BIRTH.md) — Inserting an unordered batch into a solved matroid
@@ -19,6 +20,7 @@
 * [`DEFERRED`](DEFERRED.md) — How much order does a reusable summary need?
 * [`DELAYED_BOUNDARY`](DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge
 * [`FRONTIER`](FRONTIER.md) — When one selection solves an entire exchange component
+* [`FRONTIER_REPAIR`](FRONTIER_REPAIR.md) — Exact optimisation from one bound on simultaneous parallel pairs
 * [`FRONT_CUT`](FRONT_CUT.md) — A rank test at the current prefix
 * [`FRONT_EXACT`](FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
 * [`GAP_QUERIES`](GAP_QUERIES.md) — Comparing just enough to get between two bases

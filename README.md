@@ -26,6 +26,9 @@ This is a research record, not a claim to have settled the literature.
 * [Counting future splits](notes/general/FUTURE_TREES.md) gives exact optimisation in expected
   O(n H log₂(2H)) comparisons on every matroid, H = 1 + log* n.
   [Prediction and repair](notes/repair/PREDICT.md) explains how a sufficiently good guess would imply linear comparisons.
+* [Frontier repair](notes/boundaries/FRONTIER_REPAIR.md) gives exact expected
+  O(n log₂(2+K)) further comparisons after any transcript. K counts the
+  most independent parallel pairs available together at one prefix.
 * [One count per key](notes/general/GROUP_FUTURE.md) predicts a basis on V occurrences
   of m keys in O(m H log₂(2HV/m)) comparisons for any fixed error fraction,
   H = 1 + log* m. It also weakens the batch-gain target for linear comparisons.

@@ -95,6 +95,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BUCKET_PROBES`](prediction/BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`BUCKET_RETENTION`](adaptive-tests/BUCKET_RETENTION.md) — How much of a prediction can we contract?
 * [`BUCKET_RETRY`](entropy/BUCKET_RETRY.md) — Deterministic bucket recovery with unknown deletions
+* [`BUFFERED_PRICES`](boundaries/BUFFERED_PRICES.md) — Buffered price search for a small exceptional set
 * [`BUTTERFLY`](adaptive-tests/BUTTERFLY.md) — Exponential comparison graphs are sometimes necessary
 * [`CALIBRATED`](rivals/CALIBRATED.md) — A random reference basis with exactly the right marginals
 * [`CALIBRATED_BRIDGE`](rivals/CALIBRATED_BRIDGE.md) — Certain synthetic partners can hide an arbitrary optimum
@@ -290,6 +291,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FREE_SHORE`](exchanges/FREE_SHORE.md) — Two extreme orders outside a vertex cover
 * [`FRESH_TICKETS`](repair/FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`FRONTIER`](boundaries/FRONTIER.md) — When one selection solves an entire exchange component
+* [`FRONTIER_REPAIR`](boundaries/FRONTIER_REPAIR.md) — Exact optimisation from one bound on simultaneous parallel pairs
 * [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix
 * [`FRONT_EXACT`](boundaries/FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
 * [`FULL_PAIRS`](rivals/FULL_PAIRS.md) — Pair both bases completely before seeing the weights

@@ -1054,3 +1054,5 @@ import LinearMatroid.MiddlePilot
 import LinearMatroid.RankBatch
 import LinearMatroid.ReservePrices
 import LinearMatroid.SwapPivots
+import LinearMatroid.BufferedPrices
+import LinearMatroid.FrontierRepair

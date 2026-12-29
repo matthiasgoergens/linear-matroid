@@ -4423,3 +4423,11 @@ open LinearMatroid
 #print axioms SwapPivots.pack
 #print axioms SwapPivots.schedule
 #print axioms SwapPivots.frontier
+#print axioms BufferedPrices.buffers
+#print axioms BufferedPrices.boost
+#print axioms BufferedPrices.witness
+#print axioms FrontierRepair.step
+#print axioms FrontierRepair.increments
+#print axioms FrontierRepair.counts
+#print axioms FrontierRepair.assign
+#print axioms FrontierRepair.keys
