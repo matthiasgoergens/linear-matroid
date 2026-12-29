@@ -1,5 +1,7 @@
 # Two disjoint bases suffice if we only guess winners
 
+[Flat prefixes](FLAT_GAME.md) can now be required as well for the universal problem.
+
 The [ordinary report game](REPORT_GAME.md) allows reports in both
 directions. Here is a smaller family for a **one-sided** game.
 All reductions to this family are by minors and possibly one initial

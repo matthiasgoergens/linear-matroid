@@ -272,6 +272,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FIVE_PATHS`](rivals/FIVE_PATHS.md) — Five disjoint covers and a treewidth finish
 * [`FLAG_LOADS`](layouts/FLAG_LOADS.md) — A public scan from the sizes of hidden groups
 * [`FLAG_PATHS`](prediction/FLAG_PATHS.md) — A flag can miss almost every winner in an orderly way
+* [`FLAT_GAME`](prediction/FLAT_GAME.md) — Strict balance and flat prefixes together, even for one report
 * [`FLAT_NOMINATION`](certificates/FLAT_NOMINATION.md) — Suspend the whole flat
 * [`FLAT_PACKING`](structure/FLAT_PACKING.md) — Packing ordered minors by repeating a flat
 * [`FLAT_PREFIX`](pivots/FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks

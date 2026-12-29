@@ -1099,3 +1099,4 @@ import LinearMatroid.BlockTrails
 import LinearMatroid.FreshBlocks
 import LinearMatroid.EdgeSample
 import LinearMatroid.StrictGame
+import LinearMatroid.FlatGame

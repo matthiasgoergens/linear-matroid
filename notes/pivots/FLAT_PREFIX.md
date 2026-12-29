@@ -1,5 +1,7 @@
 # Reduction to two bases with nearly equal prefix ranks
 
+[The flat winner game](../prediction/FLAT_GAME.md) combines this promise with strict balance and arbitrarily small positive expected payoff.
+
 [Random pair votes](../rivals/PAIR_VOTE.md) measure the area under the
 prefix-rank excess. Projection converts any weak vote into a
 random feasible basis. Greedy completion can slip below half.

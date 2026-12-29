@@ -1,5 +1,7 @@
 # Research log
 
+[Flat prefixes and strict balance](prediction/FLAT_GAME.md) hold simultaneously in the winner-only test by switching strategies when the promise looks doubtful.
+
 [The winner-only test](prediction/STRICT_GAME.md) reduces the report game to strictly balanced minors without preparatory comparisons.
 
 [Edge sampling](certificates/EDGE_SAMPLE.md) finds a sparse remainder with a vanishing deletion budget and removes partition advice under a fragmentation hypothesis.

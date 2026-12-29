@@ -4650,3 +4650,13 @@ open LinearMatroid
 #print axioms StrictGame.trim
 #print axioms StrictGame.survivors
 #print axioms StrictGame.price
+#print axioms FlatGame.transfer
+#print axioms FlatGame.safeLeaf
+#print axioms FlatGame.safeAsk
+#print axioms FlatGame.switchPay
+#print axioms FlatGame.revenue
+#print axioms FlatGame.contract
+#print axioms FlatGame.clean
+#print axioms FlatGame.strict
+#print axioms FlatGame.width
+#print axioms FlatGame.rearrange
