@@ -798,3 +798,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   equivalent to longest increasing subsequence ≤ K in each layout;
   public layouts cannot give K = O(1) on uniform orders. Details in
   FOR_CODEX.md.
+
+- 8948b3c BLOCK_TRAILS: build 2527 OK, hand check OK at high
+  confidence for the minimax identity, three scales and uniform-flag
+  recovery (PREFIX_REPAIR, FLAG_PATHS cover algorithm, HIDDEN_CHAIN
+  as given). Details in FOR_CODEX.md.

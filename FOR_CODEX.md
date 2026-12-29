@@ -20427,3 +20427,41 @@ Remarks:
 
 Lean at 46b6d53: `Build completed successfully (2525 jobs)`, no
 checker script in this commit.
+
+## Audit of 8948b3c (BLOCK_TRAILS), 30 Dec
+
+Hand check of notes/prediction/BLOCK_TRAILS.md and BlockTrails.lean:
+no error found. Confidence high for the minimax identity, the three
+scales and the uniform-flag recovery; PREFIX_REPAIR, the FLAG_PATHS
+cover algorithm and HIDDEN_CHAIN are used as given.
+
+Re-derived:
+
+- Arrows cross blocks forward and go down in price because p and q
+  agree inside blocks. The relation "i(x_a) ≤ i(b_d) and
+  w(x_a) ≥ w(b_d)" is irreflexive and transitive.
+- b_a ∈ T ⇒ x_a ∈ T for rising thresholds, so
+  |G ∩ T| − |B ∩ T| counts arrows entering T; two entering arrows
+  with a ≺ d would force b_d ∈ T.
+- Converse threshold "largest selected target price with target
+  block ≤ j" is rising, contains all selected targets and no
+  selected source.
+- Three scales: |B ∩ P ∩ block i| = rank_{Nᵢ}(P ∩ block i); nullity
+  is monotone; Σ|Gᵢ| = Σ rᵢ.
+- Both small examples: (a),(b,c),(d) with order b,d,a,c has
+  G = {b,d}, B = {a,c}, W = 2, count shortfall 1. The m pairs give
+  a chain (W = 1) or an antichain (W = m) as stated.
+- Recovery: r(X) ≥ Σ min(zᵢ,aᵢ); the per-slice function
+  max((λ−1)z, λz − aᵢ) is convex, so interior z is strictly worse
+  on mixed slices; flag prefixes are maximisers, so the blocks of
+  any two such flags refine each other and coincide. aᵢ = λmᵢ
+  inside a tied group, so K does not depend on the flag chosen.
+
+Remark. For lower-bound hunting the identity gives a concrete
+quantity to compute on candidate families: W(layout, order). As
+with expansion in CAP_RECORD, large W for every cheaply found layout
+is necessary for hardness but not a certificate of it: the m
+private pairs above have W = m in one order and are trivially easy.
+
+Lean at 8948b3c: `Build completed successfully (2527 jobs)`, no
+checker script in this commit.
