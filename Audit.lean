@@ -3784,3 +3784,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PriceWindow.curvature
 #print axioms LinearMatroid.PriceWindow.restore
 #print axioms LinearMatroid.PriceWindow.precision
+#print axioms GroupFuture.recover
+#print axioms GroupFuture.accuracy
