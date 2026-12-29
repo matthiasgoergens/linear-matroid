@@ -163,6 +163,48 @@ solve the remaining minor on at most 5m labels by the
 maxima and the three solves give the claimed bound. No general
 linear bound on the cost of finding useful deadlines is assumed.
 
+## A sorting obstruction even with a freely chosen forecast
+
+Fix the cover and the original comparison order in the theorem.
+Requiring the maxima for all its indicated intervals can cost
+Ω(m log m) comparisons, even if we choose v after seeing the input.
+This lower bound concerns that requirement alone.
+
+Use a uniform rank-m matroid with m = 2p, p ≥ 4. The cover consists
+of p data labels aᵢ and p helpers bᵢ, indexed modulo p. Put a chain
+of m−5 gates outside the cover. For each unordered pair i,j of
+distinct indices form
+
+    Sᵢⱼ = {aᵢ, aⱼ, bᵢ₊ⱼ}.
+
+Add two outside labels yᵢⱼ < xᵢⱼ after all gates and all of Sᵢⱼ.
+There are no other requirements. Two distinct triples meet in at
+most one label, since one shared data label and the sum determine
+the pair. Thus the joint prerequisites of any two labels from
+different pairs already have rank at least (m−5)+5 = m. Within
+a pair and along the gates the labels are ordered. This verifies
+the exchange cover. Either label of each pair can win by taking
+its prerequisites first, or lose by putting the cover first.
+
+At most m pairs contain a forecast winner. In every untouched pair
+the edge yᵢⱼ < xᵢⱼ survives in the forward induced Hasse diagram
+and its interval is the singleton {Sᵢⱼ}. Take inputs with helpers
+first, then the data in arbitrary order, then all outside labels in
+a fixed legal order. Each requested maximum gives the exact relative
+order of its data pair. At a leaf giving the forecast and requested
+answers, only m pair orientations can be unspecified. Hence at most
+2^m of the p! inputs can reach that leaf. The comparison bound is
+at least log₂(p!) − m on average under the uniform distribution,
+by the binary tree entropy bound, also for always-correct randomised
+algorithms by fixing their coins.
+
+All these inputs have the same optimal basis W. Even certifying it
+only requires comparing the last cover label to the first gate
+after finding that maximum. The argument leaves room to add useful
+comparisons first, discard certified bits, change the cover or avoid
+identifying the maxima altogether. In particular it gives no
+superlinear lower bound in the full ground-set size.
+
 ## Verification boundary
 
 [Lean](../../LinearMatroid/ShoreAnchors.lean) checks propagation of
