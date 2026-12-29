@@ -1,5 +1,7 @@
 # How long a list of exchange partners is necessary?
 
+[Adaptive probe credit](PROBE_CREDIT.md) bounds log loss at the expected number of membership probes using an approximate reference mask.
+
 There is a choice of hard distribution on which competition must
 spread. In [Noisy probes](NOISY_PROBES.md) a frequently competing
 pair could survive if detecting the exchange needed many membership

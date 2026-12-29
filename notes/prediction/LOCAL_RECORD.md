@@ -1,5 +1,7 @@
 # A hard prior at the scale of a single label
 
+[Adaptive probe credit](PROBE_CREDIT.md) bounds log loss at the expected number of membership probes using an approximate reference mask.
+
 [Prediction across grids](../pivots/GRID_DEFICIT.md) constrains the prediction values on all long intervals around a typical label at once.
 
 [Cleaning up the posterior](CLEAN_POSTERIOR.md) restores a local guarantee without additive losses after comparisons and omissions.

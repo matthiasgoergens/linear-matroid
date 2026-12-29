@@ -605,6 +605,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICE_WINDOW`](boundaries/PRICE_WINDOW.md) — Correlating prices to keep every switch in the matching
 * [`PRIOR`](structure/PRIOR.md) — Existing Lean work on offline priority queues
 * [`PRIORITY_RADIUS`](prices/PRIORITY_RADIUS.md) — Shrink in a measure chosen after the comparisons
+* [`PROBE_CREDIT`](prediction/PROBE_CREDIT.md) — What can a verification test learn per comparison?
 * [`PROBE_PACKING`](prediction/PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
 * [`PROBE_REPLAY`](entropy/PROBE_REPLAY.md) — A small random suborder must predict a long adaptive transcript
 * [`PROBE_STABILITY`](rivals/PROBE_STABILITY.md) — What a cheap split must preserve under repeated greedy optimisation

@@ -4194,3 +4194,10 @@ open LinearMatroid
 #print axioms GapForecast.halve
 #print axioms GapForecast.total
 #print axioms GapForecast.credit
+#print axioms ProbeCredit.available
+#print axioms ProbeCredit.replay
+#print axioms ProbeCredit.saved
+#print axioms ProbeCredit.budget
+#print axioms ProbeCredit.adaptive
+#print axioms ProbeCredit.resample
+#print axioms ProbeCredit.near

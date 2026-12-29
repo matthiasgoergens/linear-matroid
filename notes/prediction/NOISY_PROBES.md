@@ -1,5 +1,7 @@
 # Can a comparison recognise an exchange?
 
+[Adaptive probe credit](PROBE_CREDIT.md) bounds log loss at the expected number of membership probes using an approximate reference mask.
+
 Consider a minimum basis G and an independent optimum H drawn from
 the same prior on orders. Compare x and y. If x is cheaper, H might
 contain y and allow replacing y by x. G certainly cannot. How many
