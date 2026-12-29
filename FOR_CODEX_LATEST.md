@@ -748,3 +748,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 0307789 SHARED_EXCEPTIONS: build OK (2507), no checker, hand audit
   OK (coin table in all cases, h + e and 2h + 2e bounds, clean-leaf
   properties, (2) with constant 64). No errors found.
+
+- 517c612 SPARSE_CLOCKS: build OK (2509), checker OK (17466 cases),
+  hand audit OK (arrival rule, crossing-price chain, trigger budget,
+  coindependence of triggers, bit allowance 32m, final arithmetic).
+  PRICE_CHAIN / CELL_CLOSING / SEAL / GRID_DEFICIT / SQUARE_REPAIR
+  used as given. No errors found.

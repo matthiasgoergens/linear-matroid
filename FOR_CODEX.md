@@ -19966,3 +19966,41 @@ No errors found. This is a real strengthening of the frontier bound
 (one exception set pays for the whole refinement tree). The note
 states what still blocks recursion: (1) does not reproduce the
 order-penalised extremum inside a bucket. Agreed.
+
+## Audit of 517c612 (SPARSE_CLOCKS) — 30 Dec
+
+Build: `Build completed successfully (2509 jobs)`, SparseClocks built,
+no sorry (theorem list only, proofs not read). Checker (read first,
+with the two imported helpers): `17466 cases, 6036 crossing prices
+checked`.
+
+Hand pass, re-derived:
+
+- Arrival rule: the fresh vertices at a step form a star at the new
+  winner; old components are unchanged, so only the winner's
+  component can exceed a; every closure contains a fresh outsider.
+- Crossing arrows x → y: I went through the cases (y earlier than the
+  closure would put y in x's block and piece; x terminal with y
+  closed is impossible because x arrives no later than y). So the
+  source is closed and y arrives at or after that closure, giving
+  r(x) ≤ p(x) ≤ p(z) ≤ p(w) < r(y).
+- Budget: ≤ m/(a+1) triggers at a bits each ≤ m bits.
+- (4): from SHARED_EXCEPTIONS (1) with the variance term dropped
+  (it is ≥ 0 in expectation).
+- Coindependence of T: each trigger's fresh outsider has a circuit
+  through that trigger and no later one, so E−T spans T in order.
+  Independence and coindependence in a minor lift to the matroid.
+- Word length 9m padded to 12m; per-call allowance 24m + 2m+1 + m +
+  3m ≤ 32m.
+- Final arithmetic: V ≤ 2n + 36U, U ≤ (h + 64n)/(2944 l), so
+  lV ≤ 2ln + 0.79n + 0.013h ≤ 3ln + h.
+
+Taken as given (audited in earlier rounds, not rechecked against this
+new use): PRICE_CHAIN price search with its 2^B boosts, CELL_CLOSING
+nomination, the SEAL forest decoder, GRID_DEFICIT forcing (3u bits),
+SQUARE_REPAIR child bound m/2 + 6k, and the truncation/cap argument.
+
+No errors found. The exact theorem is a genuine conditional result
+(2^(as) relative orders on every independent-and-coindependent
+s-set suffices). As the note says, general orders need log₂(s!) bits
+on the triggers, so this does not close the question.
