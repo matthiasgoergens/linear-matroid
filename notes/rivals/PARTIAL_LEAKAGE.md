@@ -1,5 +1,7 @@
 # Predict just the groups with few outside competitors
 
+[Certain calibrated partners](CALIBRATED_BRIDGE.md) can hide arbitrary matroid optimisation on one designated label per pair. Every marginal is half, yet all comparisons outside the designated labels together reveal nothing about their answer.
+
 Use independent uniform priorities on [0,1] to choose comparisons,
 even though the real order is arbitrary. For i ≠ j write qᵢⱼ for
 the probability that j is the label that first spans i in a scan

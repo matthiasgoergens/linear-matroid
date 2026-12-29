@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Certain calibrated partners](notes/rivals/CALIBRATED_BRIDGE.md) can hide arbitrary matroid optimisation on one designated label per pair. Every marginal is half, yet all comparisons outside the designated labels together reveal nothing about their answer.
+
 [Partial groups](notes/rivals/PARTIAL_LEAKAGE.md) let us predict on just the small groups with few external threshold partners. The error exponent 1/d for group size d is sharp when the remaining labels are unrestricted.
 
 [Probe padding](notes/adaptive-tests/PILOT_PADDING.md) embeds arbitrary two-basis problems with growing freedom in both orientations, yet every bounded-block forced majority test with q ≥ 3 predicts only a vanishing fraction of labels in expectation.

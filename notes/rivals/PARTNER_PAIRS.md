@@ -1,5 +1,7 @@
 # When synthetic partners predict the real answer
 
+[Certain calibrated partners](CALIBRATED_BRIDGE.md) can hide arbitrary matroid optimisation on one designated label per pair. Every marginal is half, yet all comparisons outside the designated labels together reveal nothing about their answer.
+
 Take **any matroid and any prior** on strict input orders. Let G be the
 real minimum basis. Give each label an independent synthetic priority
 Sᵢ = Uᵢ − yᵢ with Uᵢ uniform on [0,1]. Choose offsets so the synthetic

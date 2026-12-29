@@ -1,5 +1,7 @@
 # A random reference basis with exactly the right marginals
 
+[Certain calibrated partners](CALIBRATED_BRIDGE.md) can hide arbitrary matroid optimisation on one designated label per pair. Every marginal is half, yet all comparisons outside the designated labels together reveal nothing about their answer.
+
 [The cutoff sweep](WINDOW_SWEEP.md) charges every known comparison
 simultaneously, with arbitrary offsets. It gives a lower bound on
 information learned about the real basis using the cost of coupling

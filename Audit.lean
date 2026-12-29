@@ -4349,3 +4349,10 @@ open LinearMatroid
 #print axioms ProbePadding.majority
 #print axioms PartialLeakage.earlier
 #print axioms PartialLeakage.certificate
+#print axioms CalibratedBridge.persist
+#print axioms CalibratedBridge.synthetic
+#print axioms CalibratedBridge.branches
+#print axioms CalibratedBridge.competitor
+#print axioms CalibratedBridge.binomial
+#print axioms CalibratedBridge.cost
+#print axioms CalibratedBridge.spread

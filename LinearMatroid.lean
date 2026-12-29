@@ -1037,3 +1037,4 @@ import LinearMatroid.PilotFreedom
 import LinearMatroid.MixedFreedom
 import LinearMatroid.ProbePadding
 import LinearMatroid.PartialLeakage
+import LinearMatroid.CalibratedBridge

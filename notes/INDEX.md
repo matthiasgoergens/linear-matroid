@@ -90,6 +90,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BUCKET_RETRY`](entropy/BUCKET_RETRY.md) — Deterministic bucket recovery with unknown deletions
 * [`BUTTERFLY`](adaptive-tests/BUTTERFLY.md) — Exponential comparison graphs are sometimes necessary
 * [`CALIBRATED`](rivals/CALIBRATED.md) — A random reference basis with exactly the right marginals
+* [`CALIBRATED_BRIDGE`](rivals/CALIBRATED_BRIDGE.md) — Certain synthetic partners can hide an arbitrary optimum
 * [`CAPACITY_MENU`](certificates/CAPACITY_MENU.md) — Choosing a reference basis while allowing two improvements per outsider
 * [`CAPPED_BATCH`](batches/CAPPED_BATCH.md) — Recover only the predictions that are close enough
 * [`CAPPED_MERGE`](structure/CAPPED_MERGE.md) — Allow dense interaction at a merge
