@@ -16821,3 +16821,25 @@ z(top) = h(top), w(top) − y(top) = w(T) − h(T) at some T, and
 w(A) − h(A) ≤ w(top) − y(top) for every A. `fill` terminates on
 h(top) − a(top) and the two tight unions cover the ground set. No `sorry`,
 no extra axioms beyond `Classical`.
+
+## GROUP_FUTURE: partial check (accounting and aggregate decoding only)
+
+GROUP_FUTURE sits under HYBRID_PASSES and so under all three pilot theorems.
+I had never checked it. This round I did the parts that can be checked in
+isolation; they are fine.
+
+* §2 local optima. With cost = (key position)·(large) + (distinct public
+  index), the primary sum of any tuple of bases is Σ_keys position·total, so
+  it is fixed by the totals, and the true tuple is the unique minimiser of
+  the tie indices among tuples with the true totals.
+* §4 telescope. Σ v(U) over visited nodes is Σ P(N) − P(root), and
+  Σ v(S) = Σ P(N) − X, so minimality of U gives X + AF ≤ P + A(R + 2T).
+* §4 mass. The true record has log mass at least 2A·R − P − X − E with
+  E = O(cm), against total growth of O(Hm·2^(−c)) = O(m) bits. Hence
+  2AR ≤ P + E + X, then A(F + R) ≤ 2P + E + 2AT, then 2qF ≤ m under the
+  stated choices of η and K, and 2MF ≤ δMm wrong bits.
+* Cost: O(Kc) comparisons per key visit over at most 4Hm visits.
+
+Not checked: §1 (legality of the hidden split and induced graphs), the tree
+encoding and its decoder in §2, the forecast and witness argument in §3,
+and §5. Those remain on trust, as do KEY_FLOOD, PACKET_RATE and ROOT_REPAIR.
