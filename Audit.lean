@@ -3897,3 +3897,7 @@ open LinearMatroid
 #print axioms ConeSplit.lift
 #print axioms ConeSplit.cross
 #print axioms ConeSplit.minimum
+#print axioms CoverRepair.coreGain
+#print axioms CoverRepair.diagonal
+#print axioms CoverRepair.account
+#print axioms CoverRepair.visits

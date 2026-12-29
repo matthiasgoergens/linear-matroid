@@ -953,3 +953,4 @@ import LinearMatroid.DirectExchange
 import LinearMatroid.MixedDecoder
 import LinearMatroid.CellStars
 import LinearMatroid.ConeSplit
+import LinearMatroid.CoverRepair
