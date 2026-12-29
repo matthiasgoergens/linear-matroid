@@ -3872,3 +3872,6 @@ open LinearMatroid
 #print axioms ShoreAnchors.propagate
 #print axioms ShoreAnchors.pivot
 #print axioms ShoreAnchors.ready
+#print axioms ShoreRounds.grows
+#print axioms ShoreRounds.first
+#print axioms ShoreRounds.chain
