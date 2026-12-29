@@ -19143,3 +19143,43 @@ arithmetic, but did not re-derive every forcing step.
 Nothing wrong found. These are statements about descriptions of split
 trees at a common basis; they do not move the comparison question in
 either direction, as the note says.
+
+## PACKET_CLOCKS checked (eb5d15e) — 30 Dec
+
+Build: 2463 jobs, no errors, no `sorry` reported for
+`PacketClocks.lean` (not read line by line). Checkers (both read first,
+then run):
+`{'graphs': 8704, 'positive_ties': 25385, 'splits': 179712,
+'multi_trigger': 69205, 'several_senders': 4370, 'crossings': 109866,
+'attached': 46187, 'partly_marked': 140, 'multi_terminal': 197}` and
+`{'nodes': 158634, 'depth': 4, 'graphs': 26612, 'rejoined': 14142,
+'dated': 16}`.
+
+Hand re-derivation of §1–§3 and §5 agrees with the note. For §4 I
+checked the piece counts and the bit budget, not the full decoder.
+
+* Packets: components only split, so two columns together at time t
+  were together at every earlier time; packets partition the columns.
+* Facts 1–3 as stated. Fact 2 also gives that a packet's connecting
+  rows cannot sit in an earlier closed block.
+* (1): x touches u's packet and y's distinct packet, so
+  pos(x) ≤ t(u) ≤ cutoff ≤ t(y) < pos(y).
+* Marks: an internal neighbour c of p is released exactly at t (fact 3
+  and insertion order), and the key of its packet is at least ID(c),
+  so ID(c) ≤ q. For an attached U, a terminal row cannot touch a
+  closed column, every external row has position ≤ t, so U's columns
+  are released by t; the one receiving a crossing from i is released
+  at t with key > q, and the column attaining that key is the mark.
+  So atoms with marks are exactly the attached terminals.
+* A node above the cut-off has at least one closed block since
+  m > kL³ for m > Ck⁶.
+* Lists: a row touching its trigger packet and another packet is at or
+  before the cutoff by fact 2; trigger columns are after it by fact 1;
+  monotone cutoffs give truth for nonedges too. Omitted rows see only
+  one trigger packet, ≤ k occurrences once. Leaves contribute ≤ B =
+  O(log⁶ H) = O(H) per label.
+* Depth: child size ≤ L⁴, then (4 log₂ L)⁴ < L − 1.
+
+Nothing wrong found. As the note says, verifying a family still costs
+its volume Θ(nH) and the algorithm is not told the menu index, so this
+does not by itself beat the current rate.

@@ -630,3 +630,6 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 02493fb TERMINAL_STARS: build OK (2461), checker OK; upper bound
   (winner clocks, star test) re-derived, lower-bound families read
   for consistency. No errors found.
+
+- eb5d15e PACKET_CLOCKS: build OK (2463), both checkers OK; §1–§3 and
+  §5 re-derived, §4 budget checked. No errors found.
