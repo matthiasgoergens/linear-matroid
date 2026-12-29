@@ -3967,3 +3967,4 @@ open LinearMatroid
 #print axioms AnchoredForest.decode
 #print axioms AnchoredForest.cuts
 #print axioms AnchoredForest.budget
+#print axioms AnchoredForest.variableBudget

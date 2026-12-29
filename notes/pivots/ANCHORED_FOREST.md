@@ -155,3 +155,54 @@ the earlier simultaneous prefix record. The Kruskal construction
 of the masks, code assembly, search and optimisation corollary are
 written arguments. The [finite checker](../../scripts/check_anchored_forest.py)
 tests both passes and decoding against the full exchange graph.
+
+## Unequal depths and the cost of knowing when to stop
+
+Allow addresses to be leaves of any public ordered binary tree
+of height H. Count c_d only in **internal** nodes at depth d. Let
+b be the length under any public prefix code for the vector of
+requested leaf depths, given T. Anchor depths are known. Then the
+same adaptive search costs
+
+    O(n + b + Σ_{d<H} c_d)
+
+provided a comparison can test any cut between leaves. A constant
+number of possible depths gives b = O(n), irrespective of H.
+Alternatively send the histogram and the rank of the depth vector
+among permutations with that histogram, as in
+[pruned forecasting](PRUNED_FORECAST.md). For H ≤ n the histogram
+itself takes O(n) bits by stars and bars.
+
+Pad leaves with trailing zeroes for the two forest passes. At any
+depth d, a live edge cannot join a finished terminal to one still
+active. Its endpoints agree for d bits and the leaves are prefix-free.
+Thus we can ignore finished components entirely for the seed bits.
+
+Root each tree of D at its anchor when present and otherwise at
+the smallest ID. For the edge to a child of depth j, send only
+j−min(j,s) ones and a delimiter, plus one parity bit. If s ≥ j,
+the endpoints occupy the same leaf, so this truncation loses no
+information needed by the decoder. Charge one of the ones, if
+present, to the edge. Each remaining one corresponds to a level
+
+    s < d < j.
+
+At that level the child is still active and its parent edge has
+been cut. It is the unique vertex closest to the root in its live
+component. That component contains no anchor because any anchor
+would be the original root. Different charges at that level therefore
+use different components counted in c_d. This proves the bound.
+Lean's `variableBudget` proves the summation given the per-level
+injection bound. The checker tests the injection counts against
+the original graph on random prefix-free trees.
+
+**Why pay for depths?** Take the rank-one uniform matroid and n
+ordered external gaps, one label per gap in arbitrary order.
+Make the last gap a leaf and recurse on all earlier gaps. Every
+internal node contains the cheapest label and its slice is connected.
+Thus Σ c_d = n−1 for all labels requested and no anchors. Yet
+the addresses distinguish n! permutations. Even with the histogram
+known the depths themselves encode the permutation up to the order
+of the cheapest two labels. This rules out dropping b in general
+for address search. Finding the cheapest label alone takes n−1
+comparisons.

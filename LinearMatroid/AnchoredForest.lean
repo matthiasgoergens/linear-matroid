@@ -128,4 +128,46 @@ theorem budget (H : Nat) (ss : List Nat) (c : Nat → Nat)
         simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
         omega
   omega
+
+/-- Each oriented edge records (child depth, separation depth).
+A charge occurs only when the child is still active after the edge dies. -/
+def bill (k : Nat) (es : List (Nat × Nat)) : Nat :=
+  (es.map (fun e => min k e.1 - (e.2 + 1))).sum
+
+theorem advance (k : Nat) (es : List (Nat × Nat)) :
+    bill (k+1) es = bill k es +
+      es.countP (fun e => decide (e.2 < k ∧ k < e.1)) := by
+  unfold bill
+  induction es with
+  | nil => rfl
+  | cons e es ih =>
+    simp only [List.map_cons,List.sum_cons,List.countP_cons,decide_eq_true_eq]
+    split <;> omega
+
+theorem variableBudget (H : Nat) (es : List (Nat × Nat)) (c : Nat → Nat)
+    (bounded : ∀ e ∈ es, e.1 ≤ H)
+    (pay : ∀ d < H, es.countP (fun e => decide (e.2 < d ∧ d < e.1)) ≤ c d) :
+    (es.map (fun e => e.1 - min e.1 e.2)).sum ≤
+      es.length + ((List.range H).map c).sum := by
+  have cost : bill H es ≤ ((List.range H).map c).sum := by
+    clear bounded
+    induction H with
+    | zero => simp [bill,List.map_const']
+    | succ k ih =>
+      have prev := ih (fun d hd => pay d (by omega))
+      have last := pay k (by omega)
+      rw [advance,List.range_succ,List.map_append,List.sum_append]
+      simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
+      omega
+  apply Nat.le_trans _ (Nat.add_le_add_left cost es.length)
+  clear cost pay
+  unfold bill
+  induction es with
+  | nil => simp
+  | cons e es ih =>
+    have := bounded e (by simp)
+    have prev := ih (fun a ha => bounded a (by simp [ha]))
+    simp only [List.map_cons,List.sum_cons,List.length_cons]
+    omega
+
 end LinearMatroid.AnchoredForest

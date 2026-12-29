@@ -56,7 +56,29 @@ def decode(adj, anchors, h, flips, seeds):
     return result
 
 
-def check(rank, words, h, masks, stats):
+def unequal(adj, a, t, depths, full_counts):
+    # Root at the anchor if present. Only the child's depth is charged.
+    todo = sorted(adj, key=lambda x: x not in a, reverse=True)
+    seen, parents = set(), {}
+    while todo:
+        x = todo.pop()
+        if x in seen:
+            continue
+        seen.add(x)
+        for y, s in adj[x].items():
+            if y not in seen:
+                parents[y] = s
+                todo.append(y)
+    assert not a.intersection(parents)
+    for d, c in enumerate(full_counts):
+        roots = {x for x in t if parents.get(x, -1) < d < depths[x]}
+        assert len(roots) == c
+    assert sum(max(0, depths[x]-s) for x, s in parents.items()) <= len(parents)+sum(full_counts)
+
+
+def check(rank, words, h, masks, stats, depths=None):
+    if depths is None:
+        depths = [h]*len(words)
     n = len(words)
     ids = set(range(n))
     order = sorted(range(n), key=words.__getitem__)
@@ -74,7 +96,7 @@ def check(rank, words, h, masks, stats):
         adj = compress(n, tree, a, a | t, depth)
         flips = {(x, y): (words[x] ^ words[y]) >> (h-1-s) & 1
                  for x in adj for y, s in adj[x].items() if s < h}
-        seeds, counts = [], []
+        seeds, counts, active = [], [], []
         for d in range(h+1):
             full, merge = dsu(n)
             short, link = dsu(n)
@@ -94,8 +116,10 @@ def check(rank, words, h, masks, stats):
                     roots.setdefault(short(x), x)
             assert len(roots) == c
             counts.append(c)
+            active.append(len({full(x) for x in t if depths[x] > d} - set(map(full, a))))
             if d < h:
                 seeds.extend(words[x] >> (h-1-d) & 1 for x in roots.values())
+        unequal(adj, a, t, depths, active)
         cost = sum(h-s for x in adj for y, s in adj[x].items() if x < y)
         assert cost == sum(counts) - (h+1)*counts[0]
         assert cost + len(seeds) <= n + 2*sum(counts[:-1])
@@ -114,8 +138,14 @@ if __name__ == '__main__':
         for _ in range(500):
             cols = rng.choices(range(1 << (n//2)), k=n)
             h = rng.randrange(9)
-            words = rng.choices(range(1 << h), k=n)
+            # Random prefix-free leaves padded on the right with zeros.
+            leaves = [(0, 0)]
+            for d in range(h):
+                leaves = [z for w, j in leaves for z in
+                          ([(w, d+1), (w+(1 << (h-1-d)), d+1)]
+                           if j == d and rng.randrange(5) else [(w, j)])]
+            words, depths = zip(*rng.choices(leaves, k=n))
             rank = vamos if n == 8 else lambda s: len(greedy(cols, (), s))
-            check(rank, words, h, [rng.choices(range(3), k=n) for _ in range(4)], stats)
+            check(rank, words, h, [rng.choices(range(3), k=n) for _ in range(4)], stats, depths)
     assert stats['even parity']
     print(dict(stats))
