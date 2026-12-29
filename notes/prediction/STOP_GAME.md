@@ -1,5 +1,9 @@
 # One linear feasibility test for both sides of the comparison question
 
+[Shuffling a public list](SHUFFLED_LIST.md) reduces expected linearity to
+predicting five sixths of the bits with subexponentially small or better
+success probability on many copies with known order counts.
+
 Fix an integer L ≥ 1. Think of a comparison as costing 1/L of a
 correct guess. Can we make a profit, even a tiny one, by naming
 some winners and losers? We can choose how many to name after

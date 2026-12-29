@@ -786,6 +786,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHORT_RELEASE`](projections/SHORT_RELEASE.md) — One short explanation per winner can pay for a recursive sample
 * [`SHORT_WITNESS`](rivals/SHORT_WITNESS.md) — Count all labels in short circuits, including after projection
 * [`SHRINKING_SCAN`](batches/SHRINKING_SCAN.md) — Learning adaptive lists that only lose options
+* [`SHUFFLED_LIST`](prediction/SHUFFLED_LIST.md) — A public list of orders suffices to decide linearity
 * [`SHUFFLE_BARRIER`](lower-bounds/SHUFFLE_BARRIER.md) — A sorting bill for the hidden-interval bound
 * [`SHUFFLE_COUNTS`](packets/SHUFFLE_COUNTS.md) — Optimise across arbitrary sibling shuffles without learning them
 * [`SHUFFLE_CUT`](exchanges/SHUFFLE_CUT.md) — One shuffle splits every other shuffle

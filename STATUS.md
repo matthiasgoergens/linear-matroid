@@ -1,5 +1,9 @@
 # Research status, 29 December 2026
 
+[Shuffling a public list](notes/prediction/SHUFFLED_LIST.md) reduces expected linearity to
+predicting five sixths of the bits with subexponentially small or better
+success probability on many copies with known order counts.
+
 [Forecasting the remaining gaps](notes/general/GAP_FORECAST.md) gives exact
 deterministic O(n log₂(2+log₂(n+1)) + h) comparisons for submodular
 greedy with answer code length h. A single matroid needs just n answer bits.

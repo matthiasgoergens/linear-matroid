@@ -4226,3 +4226,4 @@ open LinearMatroid
 #print axioms HeavyExtrema.low
 #print axioms HeavyExtrema.rounds
 #print axioms HeavyExtrema.shrink
+#print axioms ShuffleGame.tensor

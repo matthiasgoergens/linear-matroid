@@ -50,6 +50,7 @@
 * [`RESERVE_SPLIT`](RESERVE_SPLIT.md) — Half the anchors by moving one outsider at a time
 * [`SEED_ORDER`](SEED_ORDER.md) — When can two approximate bases explain the same local order?
 * [`SHORT_CONFLICTS`](SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
+* [`SHUFFLED_LIST`](SHUFFLED_LIST.md) — A public list of orders suffices to decide linearity
 * [`STABLE_PROBES`](STABLE_PROBES.md) — Half a sorted sample gives reliable unit comparisons
 * [`STOP_GAME`](STOP_GAME.md) — One linear feasibility test for both sides of the comparison question
 * [`SWITCH_COVER`](SWITCH_COVER.md) — One error budget across a whole tree of changing bases
