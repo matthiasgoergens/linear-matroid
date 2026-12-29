@@ -4705,3 +4705,8 @@ open LinearMatroid
 #print axioms FlatMenu.localStep
 #print axioms FlatMenu.witness
 #print axioms FlatMenu.penalty
+#print axioms ReleaseScreen.liftRow
+#print axioms ReleaseScreen.shrink
+#print axioms ReleaseScreen.restore
+#print axioms ReleaseScreen.force
+#print axioms ReleaseScreen.select

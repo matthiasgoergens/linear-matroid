@@ -1,5 +1,7 @@
 # Research log
 
+[Screening projected ranks](projections/RELEASE_SCREEN.md) chooses among many reference bases and hidden row sets before solving one release.
+
 [Learning a hidden flat](certificates/FLAT_MENU.md) allows a linear number of paid deletions generated in O(n/log n) steps in a public closure system.
 
 [A short adaptive sequence](certificates/RANK_PILOT.md) of O(n/log n) set extrema costs expected linear comparisons and lets menu tests bound rank instead of counting competitors.

@@ -1,5 +1,7 @@
 # Test exponentially many starting pairs with one pilot
 
+[Screening projected ranks](RELEASE_SCREEN.md) chooses among many reference bases and hidden row sets before solving one release.
+
 The [excess movement reduction](HALF_RELEASE.md) starts from two
 bases B,C. Do we have to choose them before seeing any sample?
 

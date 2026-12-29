@@ -1,5 +1,7 @@
 # One sample competes with hidden choices of rows
 
+[Screening projected ranks](RELEASE_SCREEN.md) chooses among many reference bases and hidden row sets before solving one release.
+
 [Short explanations](SHORT_RELEASE.md) pay for constant-rate sampling inside a hidden contraction using only the shortest price per winner.
 
 Fix a reference basis B on n labels, with strict cheap-first order.

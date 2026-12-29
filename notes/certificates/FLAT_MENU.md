@@ -1,5 +1,7 @@
 # Discovering a large deletion by learning its generators
 
+[Screening projected ranks](../projections/RELEASE_SCREEN.md) chooses among many reference bases and hidden row sets before solving one release.
+
 In the [five-base game](../prediction/WIDE_CAP.md), a useful plan can
 require a linear number of deletions. Previously the [menu selector](PAID_MENU.md)
 could guess these deletions from a public list and tolerate another
