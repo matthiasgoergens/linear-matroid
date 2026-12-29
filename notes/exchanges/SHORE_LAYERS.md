@@ -1,5 +1,8 @@
 # A failed projection and a way to peel layers
 
+[Disjoint frontier maxima](SHORE_MAXIMA.md) improve the product
+below to O(m (L(m) + h)) with the same middle term.
+
 Let W be an m-label vertex cover of the [possible-exchange graph](SWAP_COMPONENTS.md)
 under a strict comparison order P. Put C = E−W. Here m ≥ 1 and
 L(m) = (1+log* m) log₂(2+2 log* m). Only comparisons are charged.

@@ -1,5 +1,9 @@
 # Research log
 
+[Disjoint maximum tests](exchanges/SHORE_MAXIMA.md) replace a solve
+per outer layer by at most m nontrivial maxima on each side. The
+height cost is now additive.
+
 [Peeling layers](exchanges/SHORE_LAYERS.md) handles bounded-height
 outer sets when no outer label sits between core labels. One gate can
 hide quadratically many decisions from a single slack projection.

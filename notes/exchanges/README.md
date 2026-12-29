@@ -57,6 +57,7 @@
 * [`SEED_COMPONENTS`](SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions
 * [`SHIFTED_PAIRS`](SHIFTED_PAIRS.md) — Shifting a matching bounds the height of a triangular support
 * [`SHORE_LAYERS`](SHORE_LAYERS.md) — A failed projection and a way to peel layers
+* [`SHORE_MAXIMA`](SHORE_MAXIMA.md) — At most m maximum searches above a basis
 * [`SHUFFLE_CUT`](SHUFFLE_CUT.md) — One shuffle splits every other shuffle
 * [`SLOT_BARRIER`](SLOT_BARRIER.md) — Eight exceptions can force linearly many false pairs
 * [`STABLE_PIVOTS`](STABLE_PIVOTS.md) — Pivot a set without sorting its pairs
