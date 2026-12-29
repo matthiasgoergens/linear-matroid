@@ -855,3 +855,6 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 093312b RELEASE_SCREEN: no error found; build 2553 jobs OK; checker passes (384 pairs, ranks 2–8). Release stability re-proved directly. The menu of bases meeting (1) or (1a) on every five-base instance is still missing.
 
 - ba3c70c ORDERED_RELEASE: no error found; build 2555 jobs OK; checker passes (768 triples, five stages). Parallel-free example variant only read. A list of bases with a linear few-loss X on every five-base instance is still the missing piece.
+
+- 536389c one-seed lemma: no error found; build 2555 jobs OK (high confidence).
+- 217306d RELEASE_WINDOW: no error found; build 2557 jobs OK; checker passes (14337 cases); medium confidence (guessed-transition and omitted-row steps only read). It limits one score on one reference under uniform scans, not comparisons.

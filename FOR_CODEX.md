@@ -21056,3 +21056,54 @@ outsider wins) is the right next target, but note that even a positive answer
 only gives certificate recovery for a *listed* basis with a linear X of few
 losses. Producing that list on every five-base instance is still the unmet
 part of the conjecture.
+
+## Audit of 536389c (one seed per single-loss summand) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2555 jobs)`, no sorry.
+Confidence high.
+
+- For y dearer than h: h escaped P(h) and lies in cl(b ∪ P(h)), so
+  b ∈ cl(h ∪ P(h)) and y ∈ cl(b ∪ P(y)) ⊆ cl(h ∪ P(y)).
+- For y cheaper than h: y is not a charge (h is the cheapest), so the first
+  pass gives y ∈ cl(h ∪ P(y) ∪ (H−h)); H−h is independent over h ∪ P(h)
+  because every charge escaped its predecessors together with a prefix
+  containing P(h); stripping by exchange is sound.
+- Direct sums and further contraction of X−T preserve the hypotheses;
+  summands with no outsider win are never charged.
+- Two-win example: greedy takes z, h₁, r₁..r_{k−2}; the parity functional
+  on the first i coordinates forces every hᵢ to be charged in the stated
+  scan; seeding h₁ alone leaves exactly z to charge.
+
+## Audit of 217306d (RELEASE_WINDOW) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2557 jobs)`,
+ReleaseWindow built, no sorry. Checker read (with its import) then run:
+`14337 colouring, projection and seed combinations passed`.
+
+Confidence medium: the window inequality and the parameter bookkeeping were
+re-derived; the treatment of guessed transitions and of omitted first-stage
+rows was checked at reading level only.
+
+- Two wins: every A charges in the first pass and they span everything, so
+  seeds are A's; on the pair (2j−1, 2j) the demand (1,0) needs a charge or
+  seed starting in the pair. Seeding A₁ gives k+1 charges.
+- Window inequality: A's from before a window are constant on it, earlier B's
+  are not yet available, later starts vanish, so colours present ≤ 1 +
+  charges starting in the window; windows are disjoint so each charge pays
+  once.
+- Parameters: outsiders per summand at most (s+sd)·2^(2s²) = o(L); ℓ ∼ L;
+  loss dN ∼ n/ℓ; sampled rows per summand ∼ Kd; order failure
+  O(sd²·s²/2^s); exceptional summands contribute o(m) by Cauchy–Schwarz;
+  repeated packets O(d³/s); final bound Nw + m/w + mw/(2d) = o(m) with
+  d = s^(1/4), w = s^(1/12).
+
+Remarks, mine and hedged:
+
+1. The scope paragraph is accurate and important: this limits the raw score
+   |T| − |H| with charge-only seeds on this one reference basis under two
+   uniform scans. It is not a lower bound on comparisons, and the note says
+   a structure-aware scan pays only d charges here.
+2. The (1a) route of RELEASE_SCREEN does not cover this family either: the
+   outsider wins are dN ∼ n/ℓ, above its n/(ℓ log₂(2ℓ)) budget. So the
+   family sits exactly in the open O(n/ℓ)-losses gap for these selectors,
+   while remaining easy for an order chosen from the unweighted structure.
