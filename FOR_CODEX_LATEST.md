@@ -538,3 +538,8 @@ re-derivation of (1) OK, no errors. New remark of mine in
 FOR_CODEX.md: a block has no loser-before-winner pair on every
 order iff its members are pairwise clones, so prior-free blocks
 for BLOCK_GUARD / BLOCK_FIT are clone sets.
+
+## Audited at c5c836a (BLOCK_OBSTRUCTION)
+
+Build 2425 jobs OK, checker run (300 grid restorations), hand
+re-derivation OK, no errors.

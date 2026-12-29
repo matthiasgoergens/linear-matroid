@@ -18457,3 +18457,32 @@ the comparison graph, with error measured by the best per-block
 cutoffs e(η); not a solver. By my clone remark above, e(1) small
 on every extension of an empty P needs clone-like blocks, so the
 content is in what P already fixes.
+
+## BLOCK_OBSTRUCTION checked (c5c836a)
+
+Build at c5c836a: 2425 jobs, success. BlockObstruction.lean read:
+no sorry. check_block_obstruction.py read, then run:
+`300 grid restorations`.
+
+Re-derived, nothing wrong:
+
+- Geometry: at level i each coordinate lies in one packet; a
+  nonfirst chunk has time r − l + 1/4, above every weight of the
+  chunk at r − l. Arcs (2) respect t because the step at level
+  j ≤ i is at least l, so u − l_j + 1/4 < r − l + 1/4.
+- A paying pair forces the target into a strictly earlier chunk;
+  a restored target at u in (r − l, r) and level j ≤ i would have
+  s = w > t(Y) = s(Y) against the arc. The first multiple of l/2
+  after r − l gives a child inside the gap and inside the region
+  (r − l ≥ a for a nonfirst chunk).
+- A coordinate first used at level b is used at level b ≤ i, so
+  it avoids the forbidden child of every active region below.
+- Count: h·N·((d−1)/d)^k ≤ h·N·e^(−k/d) ≤ N/h at k = ceil(2d ln h);
+  uses ≤ N(1 + k); divide by hN.
+- X is a proxy winner and a true loser: the mate's marker lies in
+  (r − 1/4, r − 1/8), above r − l + 1/4 as l ≥ 2, and below X's
+  true weight.
+
+Reading agreed: a limit on one proof step (restoring endpoints at
+two timestamps), on a matroid that one comparison per pair solves;
+no lower bound for optimisation.
