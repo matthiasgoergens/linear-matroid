@@ -16975,3 +16975,27 @@ PRICE_ROUNDS, the residual rank 3k from the CORE_REPAIR path argument, the
 occurrence filter), and the "stopping at the error density" section. So
 ROOT_REPAIR (1) rests for me on GROUP_FUTURE (now checked) plus those three
 unchecked imports.
+
+## OCCURRENCE_FILTER §1–§2 and the first paragraph of §3 checked
+
+One of the three imports behind ROOT_REPAIR (3). Redone on paper; nothing
+wrong found.
+
+* §1. An erroneous request y at level j is outside U_{j+1} and has positive
+  marginal over A_x, which spans U_{j+1}; so it is positive over
+  A_x ∪ U_{j+1} and, by diminishing returns, over U_{j+1}. Flipping y's coin
+  turns misses into essential members of U_{j+1}. Removing essentials costs
+  a unit each (diminishing returns plus integrality), half of them go at the
+  next thinning, and the drops telescope to 2f(P_x). Active centres are at
+  most |X| + K because each descent adds a pivot of positive marginal.
+* §2. g_x is monotone and submodular in the removed set. F − F_{P_x} spans
+  the cheaper sampled prefix, so g_x(P_x) counts the winners of X on
+  restoring x. The pessimistic prefix contains the true one, its winners
+  also win in truth, and the counts agree, so the occurrence sets agree.
+* §3, first paragraph. Jumps of a label over the cheaper sampled prefix do
+  not depend on its own coin, so the unsampled total has the mean of the
+  sampled total, the sampled rank. Hence E K ≤ r.
+
+Not checked: the from-scratch consequence in the rest of §3 (not used by
+ROOT_REPAIR). Remaining unchecked imports of ROOT_REPAIR (3): the thinning
+paths of PRICE_ROUNDS and the CORE_REPAIR path argument.
