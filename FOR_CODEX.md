@@ -17667,3 +17667,20 @@ Not re-checked: the NOISY reduction (used as before) and the
 "uniform half-rank has no small low-leakage groups" remark.
 Agreed reading: another sufficient condition for special classes;
 the note itself says the condition alone is weak.
+
+## NOISY checked (reused by MIXED_FREEDOM, PARTIAL_LEAKAGE)
+
+Read at 7a9f5e3; I had not audited it before. Fine, conditional on
+the PARTIAL_STEP density cut and padding, which I did not re-read.
+
+- Mistakes add: G(M/I) ⊆ G − I, so the false positives of I ∪ H′
+  lie in (I − G) ∪ (H′ − G(M/I)); bases have FP = FN, so polarity
+  can change freely.
+- E Σ(active size) ≤ n/c; Σ|I| ≤ n; hence 95·E(mistakes) ≤ n.
+- 37/48 + 19/95 = 185/240 + 48/240 = 233/240.
+- Trimming: correct guesses are real and independent, so a maximal
+  independent subset of the real guesses has ≥ |W| − e members and
+  ≤ e wrong ones: score ≥ |W| − 96e; c = δ/4 from q ≥ m/4.
+- Rounds: h′ = 97h + z_i ≤ 97h + z, so 96h ≤ (97^(d+1) − 1)z;
+  each round nominates the current minimum of every nonempty
+  support, so d+1 rounds cover the first d+1 positions.
