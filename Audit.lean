@@ -3804,3 +3804,7 @@ open LinearMatroid
 #print axioms SignedJumps.submodular
 #print axioms SignedJumps.isolate
 #print axioms SignedJumps.positive
+#print axioms SparsePackets.inheritBound
+#print axioms SparsePackets.shrink
+#print axioms SparsePackets.step
+#print axioms SparsePackets.cutoff
