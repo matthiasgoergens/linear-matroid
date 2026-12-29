@@ -1,5 +1,7 @@
 # Pay the log-log factor only on matched pairs
 
+[Paths with a shared middle](../batches/TRIPLE_SAMPLE.md) extend the private fallback construction to three roles using only the endpoint copies as matroid elements.
+
 [Prescribed greedy matching](ORDERED_MATCHING.md) recovers disjoint
 exchanges in any public priority order. Decreasing prices give a
 factor-two approximation at every cardinality budget. The required

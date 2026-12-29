@@ -1,5 +1,7 @@
 # Pay for a middle or cover its two extreme lists
 
+[Sampling both shores](TRIPLE_SAMPLE.md) removes the overload term at a slowly growing multiplier on middle labels.
+
 Here is a second approach to the [failed triples](BATCH_COVER.md).
 It accepts ordinary covers, including double hits. The loss comes
 from charging a middle more than once and from an explicit condition

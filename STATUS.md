@@ -1,5 +1,7 @@
 # Research status, 30 December 2026
 
+[Sampling both endpoint roles](notes/batches/TRIPLE_SAMPLE.md) gives a linear-comparison cover for failed triples with expected cost at most (2+ε) times the endpoint bill plus O(H log(2H)) times the middle bill. Re-pairing through a shared middle saves one sampling factor.
+
 [Trimming both endpoint lists](notes/batches/TRIPLE_TRIM.md) allows ordinary covers. The extra error requires simultaneous runs of marked extremes on both sides of a middle. Fixed trimming alone cannot handle arbitrarily many shared exceptions.
 
 [Binary equations for failed triples](notes/batches/PARITY_COVER.md) choose all three roles together in expected linear comparisons with a linear number of bits. Odd sums describe exactly the extra constraints. On a binary example one extra bit lowers the optimum from m to two.

@@ -4405,3 +4405,7 @@ open LinearMatroid
 #print axioms ParityCover.alternative
 #print axioms TripleTrim.split
 #print axioms TripleTrim.overload
+#print axioms TripleSample.cross
+#print axioms TripleSample.cut
+#print axioms TripleSample.grid
+#print axioms TripleSample.bill

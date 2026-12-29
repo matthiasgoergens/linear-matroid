@@ -964,6 +964,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TRIM_PACKET`](packets/TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels
 * [`TRIPLE_BOUNDARY`](graphic/TRIPLE_BOUNDARY.md) — One returning triple per block can carry the sparse binary problem
 * [`TRIPLE_PATHS`](rivals/TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths
+* [`TRIPLE_SAMPLE`](batches/TRIPLE_SAMPLE.md) — Sample the endpoints and keep every middle
 * [`TRIPLE_TABLE`](projections/TRIPLE_TABLE.md) — Three released rows via two kinds of table search
 * [`TRIPLE_TRIM`](batches/TRIPLE_TRIM.md) — Pay for a middle or cover its two extreme lists
 * [`TRUE_WINDOW`](boundaries/TRUE_WINDOW.md) — Only the actual input needs a small radius
