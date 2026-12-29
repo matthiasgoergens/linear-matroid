@@ -3875,3 +3875,7 @@ open LinearMatroid
 #print axioms ShoreRounds.grows
 #print axioms ShoreRounds.first
 #print axioms ShoreRounds.chain
+#print axioms ShoreVariation.step
+#print axioms ShoreVariation.pending
+#print axioms ShoreVariation.variation
+#print axioms ShoreVariation.balanced

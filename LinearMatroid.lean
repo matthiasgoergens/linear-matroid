@@ -947,3 +947,4 @@ import LinearMatroid.ShoreLayers
 import LinearMatroid.ShoreMaxima
 import LinearMatroid.ShoreAnchors
 import LinearMatroid.ShoreRounds
+import LinearMatroid.ShoreVariation

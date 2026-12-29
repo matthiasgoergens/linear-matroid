@@ -8,7 +8,7 @@ from check_future_trees import rank
 from check_shore_layers import square_cover
 
 
-def check(f, keys, w, stats):
+def check(f, keys, w, stats, *, selective=False):
     full = sum(keys)
     m = w.bit_count()
     c = full ^ w
@@ -36,7 +36,10 @@ def check(f, keys, w, stats):
         # Only charge non-principal prerequisite sets.
         anchored = {s for s in u.values() if not s or any(
             not s & ~(pred[y] | y) for y in bits(s))}
+        fixed = {x for x in bits(c) if u[x] in anchored}
         history = []
+        variation = 0
+        previous = None
         traces = set(biggest)
         while True:
             h, lift = {}, {}
@@ -44,7 +47,7 @@ def check(f, keys, w, stats):
                 i = s & w
                 if i not in traces:
                     continue
-                if any(u[x] in anchored and not u[x] & ~i for x in bits(c & ~s)):
+                if any(x in fixed and not u[x] & ~i for x in bits(c & ~s)):
                     continue
                 if i not in h or val < h[i]:
                     h[i], lift[i] = val, s
@@ -53,6 +56,16 @@ def check(f, keys, w, stats):
             assert h.keys() == traces
             g = {j ^ i:h[j]-h[i] for i,j in zip(path,path[1:])}
             assert sum(map(abs,g.values())) <= 2*m
+            if selective and previous is not None:
+                old, charged = previous
+                for i,j in zip(path,path[1:]):
+                    budget = sum(1 for x in charged if not u[x] & ~j and u[x] & ~i)
+                    assert g[i ^ j] - old[i ^ j] <= budget
+                error = sum(abs(g[z]-old[z]) for z in g)
+                assert error <= 2*len(charged)
+                variation += error
+                assert variation <= 2*m
+                stats['absolute change'] += error
             traces = {i for i in traces if h[i] == h[0] + sum(g[x] for x in bits(i))}
             exposed = set()
             for i in traces:
@@ -64,15 +77,24 @@ def check(f, keys, w, stats):
                         continue
                     assert not v[x] and f[s | x] > f[s]
                     exposed.add(x)
-                    # Recover a strict chain backwards at this same trace.
+                    # The selective rule can move to a smaller trace.
+                    # Follow a strict chain of exposed predecessors.
+                    current = i
                     z = x
                     for old in reversed(history):
-                        t = old[i]
-                        y = next(y for y in keys if pred[z] & y and not t & y)
+                        if selective:
+                            current = w
+                            for j in old:
+                                if not u[z] & ~j:
+                                    current &= j
+                            assert not current & ~i
+                        t = old[current]
+                        y = next(y for y in keys if pred[z] & y and not t & y
+                                 and u[y] != u[z])
                         assert not pred[y] & ~t and not v[y] and f[t | y] > f[t]
                         assert u[y] != u[z] and not u[y] & ~u[z]
                         z = y
-                    assert len(history)+1 <= m-i.bit_count()
+                    assert selective or len(history)+1 <= m-i.bit_count()
                     assert len(history)+2 <= u[x].bit_count()
             assert len(exposed) <= 2*m
             if not exposed:
@@ -87,20 +109,36 @@ def check(f, keys, w, stats):
                     assert s & w == j
                     assert (f[s | x] > f[s]) == bool(answer & x)
                 break
-            new = {u[x] for x in exposed}
-            assert not new & anchored
+            if selective:
+                scheduled = set()
+                for x in bits(c):
+                    j = w
+                    for i in traces:
+                        if not u[x] & ~i:
+                            j &= i
+                    if not lift[j] & x and all(u[y] == u[x] for y in bits(pred[x] & ~lift[j])):
+                        scheduled.add(x)
+                assert scheduled and not scheduled & fixed
+                new = {u[x] for x in scheduled}
+                assert new <= {u[x] for x in exposed}
+                previous = g, {x for x in scheduled if x & answer and not v[x]}
+                fixed |= scheduled
+            else:
+                new = {u[x] for x in exposed}
+                assert not new & anchored
+                fixed |= {x for x in bits(c) if u[x] in new}
             anchored |= new
             for d in new:
                 j = next(j for j in range(1,m+1) if not d & ~path[j])
                 owner = path[j] ^ path[j-1]
                 traces = {i for i in traces if not owner & i or not d & ~i}
-            history.append(lift)
+            history.append({i:lift[i] for i in lift if h[i] == h[0] + sum(g[x] for x in bits(i))})
             stats['exposures'] += len(exposed)
         stats['orders'] += 1
         stats['updates ' + str(len(history))] += 1
 
 
-def main():
+def run(selective):
     rng = Random(351)
     stats = Counter()
     n = 6
@@ -118,10 +156,10 @@ def main():
              for s in subsets(sum(keys)) if all(not pred[x] & ~s for x in bits(s))}
         w = min((s for s in subsets(sum(keys)) if square_cover(f, sum(keys) ^ s)),
                 key=int.bit_count)
-        check(f, keys, w, stats)
+        check(f, keys, w, stats, selective=selective)
         dual = {s ^ sum(keys):r + (s ^ sum(keys)).bit_count() - f[sum(keys)]
                 for s,r in f.items()}
-        check(dual, keys[::-1], w, stats)
+        check(dual, keys[::-1], w, stats, selective=selective)
     # Multiple successive exposures with strictly increasing prerequisites.
     for m in (5,6):
         w = (1 << m)-1
@@ -130,9 +168,10 @@ def main():
             pred[1 << (m+i)] = (((1 << i)-1) << m) | ((1 << (i+2))-1)
         f = {s:min(m, s.bit_count()) for s in subsets(sum(pred))
              if all(not pred[x] & ~s for x in bits(s))}
-        check(f, list(pred), w, stats)
+        check(f, list(pred), w, stats, selective=selective)
     print(dict(stats))
 
 
 if __name__ == '__main__':
-    main()
+    run(False)
+    run(True)
