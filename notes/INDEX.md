@@ -649,6 +649,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`REFIT`](exchanges/REFIT.md) — Recomputing the optima after deleting exceptions
 * [`REFRESH_SCREEN`](batches/REFRESH_SCREEN.md) — Round the same two pointers again in each minor
 * [`RELAY_FOREST`](pivots/RELAY_FOREST.md) — Passing long searches through labels that stopped early
+* [`RELAY_PRICES`](prices/RELAY_PRICES.md) — Communicate a price only where the two extremal choices meet
 * [`RELEASE`](layouts/RELEASE.md) — Random release, sorting and LP prices
 * [`RELEASE_AREA`](layouts/RELEASE_AREA.md) — Can one release witness all the bad gaps?
 * [`RELEASE_BATCH`](layouts/RELEASE_BATCH.md) — How large should release batches be?

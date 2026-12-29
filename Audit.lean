@@ -3973,3 +3973,5 @@ open LinearMatroid
 #print axioms RelayForest.layer
 #print axioms RelayForest.size
 #print axioms RelayForest.budget
+#print axioms RelayPrices.rounded
+#print axioms RelayPrices.mix

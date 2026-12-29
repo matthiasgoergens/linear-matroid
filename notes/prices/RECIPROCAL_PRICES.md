@@ -1,5 +1,8 @@
 # One price per reciprocal pair
 
+[Relaying prices](RELAY_PRICES.md) uses nonreciprocal vertices to
+describe the gaps, even when the root poset is an antichain.
+
 [Covering losers](../layouts/LOSER_COVER.md) handles the opposite extreme
 where nearly every label belongs to a reciprocal pair.
 

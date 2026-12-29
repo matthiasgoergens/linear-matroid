@@ -36,6 +36,7 @@
 * [`PROXY_BUDGET`](PROXY_BUDGET.md) — How many exchange partners can fit in a private bracket?
 * [`RECIPROCAL_PRICES`](RECIPROCAL_PRICES.md) — One price per reciprocal pair
 * [`RECORD_CAPS`](RECORD_CAPS.md) — Forecast from the smallest earlier upper bound
+* [`RELAY_PRICES`](RELAY_PRICES.md) — Communicate a price only where the two extremal choices meet
 * [`REVERSE_PRICES`](REVERSE_PRICES.md) — When exchange prices run backwards
 * [`ROLLBACK`](ROLLBACK.md) — A jump can pay back an earlier miss
 * [`ROUTE_BARRIER`](ROUTE_BARRIER.md) — How far can repeated price completion reach?
