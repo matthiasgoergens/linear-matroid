@@ -18383,3 +18383,44 @@ Reading agreed: a sufficient condition (X(ηn) ≤ n/50 after linear
 preparation on every minor) with a constant coefficient, replacing
 the sum over thinning levels in BLOCK_RESTORE (5); no universal
 construction, as the note says.
+
+## Remark on BLOCK_GUARD / BLOCK_FIT: prior-free blocks are clone sets
+
+Call a pair x < y in one block an inversion if x loses and y wins.
+A loser is unexposed through a block exactly when it has no
+inversion partner there.
+
+**Claim.** For a set S in a matroid N, no order of N has an
+inversion inside S if and only if the members of S are pairwise
+clones in N.
+
+*Proof.* If x, y are not clones, some cyclic flat F contains
+exactly one of them, say x. Put F − x first, then x, then y. Then
+x is in cl(F − x) and loses, while y is outside F = cl(F) and
+wins. Conversely let τ be the clone transposition of x and y, an
+automorphism. If x < y, x loses and y wins, then x is in cl(P)
+for the prefix P before x, which contains neither; applying τ
+gives y in cl(P), inside the closure of y's own prefix. ∎
+
+Consequences, as I read them:
+
+- Blocks that work for every order of a minor are exactly sets of
+  clones of that minor. So a prior-free preparation for
+  X(ηn) ≤ n/50 with g ≤ Cn/L blocks needs clone classes of size
+  about L covering most losers in the minors reached, which is
+  the high-freedom regime of MIXED_FREEDOM / PILOT_FREEDOM and
+  nothing beyond it.
+- With the winner bits known, 2^q dyadic blocks (winners of the
+  left half of an interval with losers of its right half) leave
+  only n/2^q losers exposed with q incidences per label. So the
+  whole difficulty is that blocks must be public: a block built
+  from a prediction is spoiled by one late false loser, as the
+  note says.
+- Hence any use of BLOCK_GUARD on a matroid without large clone
+  classes has to take the blocks from the prior (Yao side) or
+  from comparisons already made; the quantile part of a
+  preparation gives only "no later winner in my bucket", which
+  covers few losers.
+
+Confidence: the claim is proved above; the consequences are my
+reading, not theorems.
