@@ -3840,3 +3840,7 @@ open LinearMatroid
 #print axioms TentRepair.absorbs
 #print axioms TentRepair.step
 #print axioms TentRepair.volume
+#print axioms IdealDrops.uncross
+#print axioms IdealDrops.nested
+#print axioms IdealDrops.split
+#print axioms IdealDrops.replace
