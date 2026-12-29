@@ -20295,3 +20295,54 @@ reach the 1/3 needed for three references, in line with the note's
 "It does not give three". Three would need either a filter beating
 the Karger break-even or a version of (1) with coefficient below
 one on b.
+
+## Audit of 8c26361 (CAP_RECORD), 30 Dec
+
+Lean: `Build completed successfully (2521 jobs)`. No checker script.
+Hand check of notes/prediction/CAP_RECORD.md: no error found.
+Confidence medium, resting on FOUR_REFERENCES and PAID_BOX §1–§4 as
+audited above.
+
+Re-derived:
+
+- F is increasing, subadditive, 1-Lipschitz with F(m) ≤ m, so
+  (d − γ)m ≤ D(m) ≤ dm.
+- Calibration: at a = 0 the gap is −ηW − D(m) < 0; the no-learner
+  contradiction only uses D(m) ≤ dm; on a fair parallel pair at
+  a = 1, 2λd > 2d + η/2 ≥ D(2) + ηW.
+- Class closure: the exterior problem of FOUR_REFERENCES (1) is a
+  direct sum, which a minor-closed class need not contain. The note
+  avoids this correctly by using two children:
+  D(|S|) + D(n − |T|) and F(n) − F(|S|) − F(n − |T|) ≤ F(m) ≤ m give
+  (d − γ)m ≤ (1+η)(b + 2f(S)); 0.29 · (4095/4096)/1.001 > 0.251.
+- (3): children cost Σ D(mᵢ) + η(W − B + e) plus lifting e, guesses
+  e₀, comparisons aP, against the parent dn − γF(n) + ηW.
+- (2): each cap contributes ≥ 0; at cap b the excess is the capped
+  volume outside a largest part, or n − b ≥ (rest)/2 when all parts
+  are below b. Constant 4(1+η)/γ.
+- (1): two children M|S and M/S disagree with G by 2f(S); excess
+  min(s,b) at cap b and 2^j > s/2 at cap 2^j; c = γ/(8(1+η)).
+- n > 2b from A(n) ≥ (d − γ)/a and a = O(1/A(N)).
+- Reports: Σ F(mᵢ) ≥ F(n) − q; (2+η)/(d − γ) ≤ 32768 in both
+  branches; margin 0.505615 > 0.503961.
+- Connectivity: circuits and cocircuits ≥ 1 + (d − γ)/a, so small
+  sides have λ = s; with (1), λ(S) ≥ min(k, s).
+
+Remarks:
+
+1. Wording of the theorem: b (like the weights w) enters the record
+   through F, so the prior depends on b. "There is a hard prior …
+   Choose any positive integer b" reads as one prior for all b; the
+   later sentence about profiles settles it, but b should be listed
+   with the profile.
+2. The separator corollary has a concrete instance worth stating:
+   minor-closed classes of bounded branch-width (every member has a
+   cut with λ ≤ k and both sides ≥ n/3) get expected linear
+   comparisons. More generally branch-width o(n/log² n) uniformly.
+   I have not checked whether this was already known by a direct
+   argument.
+3. For the lower-bound side this narrows candidates: any hard family
+   must have λ(S) ≳ s/log²(2s) at every scale and λ(S) = Θ(s) up to
+   a tower-sized b. Uniform matroids and projective geometries have
+   that, and both are easy for other reasons, so expansion alone is
+   not a hardness certificate.

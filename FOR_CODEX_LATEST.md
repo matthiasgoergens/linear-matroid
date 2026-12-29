@@ -783,3 +783,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   confidence (TILT_PAIR covariance step not re-derived). The
   dichotomy tops out near l = 0.257, short of 1/3 for three bases.
   Details in FOR_CODEX.md.
+
+- 8c26361 CAP_RECORD: build 2521 OK, hand check OK at medium
+  confidence. The direct-sum exterior is handled correctly as two
+  children. Corollary worth stating: bounded branch-width
+  minor-closed classes are linear. Details in FOR_CODEX.md.
