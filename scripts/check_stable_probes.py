@@ -73,6 +73,12 @@ def check_tables(m, low, high, stats, d=3):
         raise AssertionError('iteration exceeded its budget')
     assert terminal == [u]
     assert all(all(a <= b for a, b in zip(u, terminal[0])) for u in reached)
+    # Check even the fixed points unreachable by increasing from zero.
+    for z, (w, _) in scenarios.items():
+        if scenarios[lift(z)][1] == w:
+            assert len(w) == len(scenarios[u][0])
+            assert all(a <= b for a, b in zip(u, z))
+            stats['fixed points'] += 1
     stats['tables'] += 1
     stats['states'] += len(reached)
     stats['scenarios'] += len(scenarios)

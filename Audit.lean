@@ -3944,3 +3944,6 @@ open LinearMatroid
 #print axioms StableProbes.count
 #print axioms StableProbes.pack
 #print axioms StableProbes.uniformBound
+#print axioms StableProbes.advance
+#print axioms StableProbes.schedule
+#print axioms StableProbes.sameSize

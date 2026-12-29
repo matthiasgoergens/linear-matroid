@@ -88,7 +88,16 @@ g(v) ≥ g(u) by the second inequality, so
 One can also increment any single x in W(u) outside H(v). Indeed
 u ≤ F(u) is invariant since u ≤ u' ≤ F(u) ≤ F(u'). Both schedules
 stay below every z with F(z) ≤ z by induction. They therefore end at
-the same least fixed point.
+the same least fixed point. The same proof allows any nonempty
+subset of the eligible increments in each round.
+
+Even fixed points unreachable from zero give the **same batch size**.
+Let u be the least fixed point and z any other one. Since u ≤ z,
+the first counting inequality gives f(z) ≤ f(u). But push(u) ≤ push(z)
+by monotonicity, so the second gives g(push(u)) ≤ g(push(z)).
+At a fixed point the pushed loss count equals the original win count.
+This gives the reverse inequality. Changing the starting point alone
+cannot improve the size guarantee.
 
 ## Sharpness
 
@@ -129,14 +138,16 @@ matroids remains open.
 
 [Lean](../../LinearMatroid/StableProbes.lean) proves persistence from
 shrinking predecessor sets, the monotone iteration with its budget,
-the least fixed point, both charge bounds and the packing size given
+the least fixed point, partial update schedules, invariance of batch
+size, both charge bounds and the packing size given
 the scan hypotheses. It also checks the final sharpness arithmetic.
 [Earlier Lean lemmas](../../LinearMatroid/FractionalProbes.lean) cover
 the rank arguments for joint independence and width. The concrete
-minor, dual and order instantiations, single-coordinate schedule and
+minor, dual and order instantiations and
 uniform adversarial orders are written arguments.
 
 [Finite tests](../../scripts/check_stable_probes.py) compare the
 simultaneous iteration with every reachable single-coordinate schedule
 on 797 scan table pairs from binary matroids and Vámos. They check both
 charges on all 339,338 slot scenarios across these tables.
+They also check size invariance across 3,896 fixed points.

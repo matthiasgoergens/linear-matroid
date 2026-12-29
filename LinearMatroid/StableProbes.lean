@@ -118,6 +118,74 @@ theorem count {S T : Mask α} (xs : List α) (le : Sub S T) :
     simp only [tally]
     grind
 
+/-- An update may take any nonempty subset of the currently available
+increments. The invariant also bounds every subsequent update. -/
+theorem advance {F : Slots α → Slots α}
+    (mono : ∀ u v, Up u v → Up (F u) (F v))
+    {u v : Slots α} (lo : Up u v) (hi : Up v (F u))
+    (bound : ∀ z, Up (F z) z → Up u z) :
+    Up v (F v) ∧ ∀ z, Up (F z) z → Up v z :=
+  ⟨fun x => Nat.le_trans (hi x) (mono u v lo x),
+   fun z hz x => Nat.le_trans (hi x)
+     (Nat.le_trans (mono u z (bound z hz) x) (hz x))⟩
+
+/-- Any schedule of strict partial updates from zero can run for at
+most the initial budget. Every terminal state is the least fixed point. -/
+inductive Run (F : Slots α → Slots α) : Nat → Slots α → Prop
+  | start : Run F 0 (fun _ => 0)
+  | step {k u v} : Run F k u → Up u v → Up v (F u) →
+      (∃ x, u x < v x) → Run F (k+1) v
+
+theorem schedule (xs : List α) (full : ∀ x, x ∈ xs) (m : Nat) {F : Slots α → Slots α}
+    (mono : ∀ u v, Up u v → Up (F u) (F v))
+    (cap : ∀ u, Bounded m u → Bounded m (F u))
+    {k : Nat} {u : Slots α} (run : Run F k u) :
+    Bounded m u ∧ Up u (F u) ∧ (∀ z, Up (F z) z → Up u z) ∧
+      budget m xs u + k ≤ budget m xs (fun _ => 0) := by
+  induction run with
+  | start => exact ⟨fun _ => Nat.zero_le _,fun _ => Nat.zero_le _,
+      fun _ _ _ => Nat.zero_le _,Nat.le_refl _⟩
+  | @step k u v _ lo hi inc ih =>
+    obtain ⟨ok,_,below,cost⟩ := ih
+    obtain ⟨up,low⟩ := advance mono lo hi below
+    have ok' : Bounded m v := fun x => Nat.le_trans (hi x) (cap u ok x)
+    refine ⟨ok',up,low,?_⟩
+    obtain ⟨x,hx⟩ := inc
+    have h := spend xs ok' lo x hx
+    simp only [full x,ite_true] at h
+    omega
+
+theorem sameSize (xs : List α) (full : ∀ x, x ∈ xs) (m : Nat) (W H : Scan α)
+    (p : Persists W) (q : Persists (fun v y => ¬H v y))
+    (early : ∀ u, Bounded m u → ∀ x, W u x → u x < m)
+    (late : ∀ u, Bounded m u → ∀ x, H u x → 0 < u x)
+    (left : ∀ u s, Bounded m u → Bounded m s →
+      sizeOfMask (fun x => W u x ∧ s x ≤ u x) xs ≤ sizeOfMask (W s) xs)
+    (right : ∀ u s, Bounded m u → Bounded m s →
+      sizeOfMask (fun x => H u x ∧ u x ≤ s x) xs ≤ sizeOfMask (H s) xs) :
+    ∃ t, ∀ v, Bounded m v → H (push W v) = W v → sizeOfMask (W v) xs = t := by
+  obtain ⟨u,ok,fixed,low⟩ := stable xs full m W H p q early late
+  refine ⟨sizeOfMask (W u) xs,?_⟩
+  intro v hv eq
+  have uv : Up u v := by
+    apply low
+    intro x
+    unfold pull
+    rw [eq]
+    unfold push
+    split <;> grind
+  apply Nat.le_antisymm
+  · exact Nat.le_trans (count xs (fun x h => ⟨h,uv x⟩)) (left v u hv ok)
+  · have h := right _ _ (capped early ok) (capped early hv)
+    rw [fixed,eq] at h
+    refine Nat.le_trans (count xs ?_) h
+    intro x hx
+    refine ⟨hx,?_⟩
+    have := uv x
+    have := p u v uv x
+    unfold push
+    split <;> split <;> grind
+
 theorem pack (xs : List α) (full : ∀ x, x ∈ xs) (m gap : Nat) (W H : Scan α)
     (p : Persists W) (q : Persists (fun v y => ¬H v y))
     (early : ∀ u, Bounded m u → ∀ x, W u x → u x < m)
