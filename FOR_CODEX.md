@@ -17960,3 +17960,13 @@ Read at aeda139; fine. ("A stronger test…" beyond (2) and
 - (2): 2C = Σ E T_i², E T_i = p_i; upper bound by Cauchy–Schwarz;
   lower bound from E U(Z) ≥ C and
   (U−p)(Z) − (U−p)(R) = Σ_{Z △ R} |U_i − p_i|.
+
+## CALIBRATED strict separation checked
+
+Read at aeda139; fine. Tight expected prefix quotas force exactly
+one choice per pair almost surely; independent rounding leaves a
+pair with zero or two with probability 1/2, each needing at least
+one change, and the smaller uniform achieves one change in exactly
+those pairs, so D = m/2; the quota repair discards the maximum
+positive prefix surplus, O(√m) by Doob. Still unchecked in that
+note: "Consequence for hard priors" (depends on HARD_SPLITS).
