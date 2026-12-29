@@ -4093,3 +4093,13 @@ open LinearMatroid
 #print axioms OverlapDistance.minorWin
 #print axioms OverlapDistance.validViews
 #print axioms OverlapDistance.separatedCuts
+#print axioms WindowDecoder.earlier
+#print axioms WindowDecoder.existsSlot
+#print axioms WindowDecoder.threshold
+#print axioms WindowDecoder.bounds
+#print axioms WindowDecoder.bracket
+#print axioms WindowDecoder.errors
+#print axioms WindowDecoder.history
+#print axioms WindowDecoder.strict
+#print axioms WindowDecoder.step
+#print axioms WindowDecoder.budget

@@ -987,3 +987,4 @@ import LinearMatroid.StarGaps
 import LinearMatroid.ConnectedAntichain
 import LinearMatroid.AntichainLift
 import LinearMatroid.OverlapDistance
+import LinearMatroid.WindowDecoder

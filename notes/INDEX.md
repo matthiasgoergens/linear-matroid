@@ -939,6 +939,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`VIRTUAL_SPLIT`](packets/VIRTUAL_SPLIT.md) — Pretend the separator is sorted
 * [`VOLUME_FORECAST`](pivots/VOLUME_FORECAST.md) — Reuse a mask and pay for the volume of good samples
 * [`WIDTH_THREE`](exchanges/WIDTH_THREE.md) — Delete at most 19m/100 vertices to leave treewidth three
+* [`WINDOW_DECODER`](exchanges/WINDOW_DECODER.md) — Pay once for a label across a sequence of overlapping windows
 * [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
 * [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?
 * [`WINDOW_SAMPLE`](exchanges/WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too

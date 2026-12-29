@@ -85,4 +85,5 @@
 * [`TWO_HOP`](TWO_HOP.md) — Where new exchanges can appear
 * [`TWO_SLOTS`](TWO_SLOTS.md) — Two positions per label
 * [`WIDTH_THREE`](WIDTH_THREE.md) — Delete at most 19m/100 vertices to leave treewidth three
+* [`WINDOW_DECODER`](WINDOW_DECODER.md) — Pay once for a label across a sequence of overlapping windows
 * [`WINDOW_SAMPLE`](WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too

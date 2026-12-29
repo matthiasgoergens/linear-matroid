@@ -1,5 +1,7 @@
 # Charging global changes to distinct local changes
 
+[A suffix-minimum scan](WINDOW_DECODER.md) pays once per wrong count or exceptional label. A quotient-chain bound solves every window component of bounded rank or corank in linear total comparisons.
+
 [Exact decoding on overlapping antichains](ANTICHAIN_LIFT.md) leaves a
 quantitative question. Can many global memberships change while only
 a few local memberships change? Here is a distance bound for interval
