@@ -15751,3 +15751,19 @@ the pigeonhole remark about the earlier separation test.
 The closing target supersedes my remark 1 above: the constant of the
 exact strategy no longer matters, only that it leaves Ω(n) bits of
 row entropy at termination.
+
+## CHANNEL_RAMPS §5 checked (backlog item; result superseded by FUTURE_TREES)
+
+Nothing wrong found in the accounting of §5, taking the client, its
+two budgets and the path lemma of STOPPED_PATHS as given.
+
+* Below θ = 1/L: T = θm ≤ m/L and Σ E m = O(nL) give O(n) bits.
+* Above: B = log₂(2/θ) ≤ log₂(2L) = b. If g > cT/B then T = O(bg) and
+  Σ E g ≤ n/4 + δn/2 gives O(nb). Otherwise T = O(B·E u) from §4, the
+  retained labels are disjoint across splits, and sorting costs
+  O(u log₂(2z)) with log₂(2z) = O(B).
+* Errors 1/128 per retained label is δu/2 at δ = 1/64.
+* Game: each prior has loss ≤ n + n; the minimax mixture has ≤ 2δn =
+  n/32 expected errors and ≤ 2Knb comparisons on each order; children
+  n/2 + 8n/32 = 3n/4 (the factor 8 is from BATCH_VARIANCE §5, not
+  redone here).
