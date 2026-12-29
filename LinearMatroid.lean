@@ -1059,3 +1059,4 @@ import LinearMatroid.FrontierRepair
 import LinearMatroid.PacketSwaps
 import LinearMatroid.FrontierSlopes
 import LinearMatroid.FrontierCubes
+import LinearMatroid.CubeDictionary

@@ -187,6 +187,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CROSS_RELEASE`](projections/CROSS_RELEASE.md) — One projection predicts many smaller ones
 * [`CROSS_TESTS`](prediction/CROSS_TESTS.md) — Comparing many potential exchanges together
 * [`CUBE_DECODE`](adaptive-tests/CUBE_DECODE.md) — Reading the hidden splits with comparisons
+* [`CUBE_DICTIONARY`](entropy/CUBE_DICTIONARY.md) — The cube lower bounds disappear with unrestricted adaptation
 * [`CUBE_ENTROPY`](lower-bounds/CUBE_ENTROPY.md) — Selecting the comparison graph adaptively matters even at entropy cost
 * [`CUT_BARRIER`](lower-bounds/CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm
 * [`CUT_COVER`](entropy/CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut

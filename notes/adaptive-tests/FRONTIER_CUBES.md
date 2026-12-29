@@ -6,6 +6,11 @@ Here K is the largest direct sum of parallel pairs that can occur
 on labels simultaneously available after one ideal of the transcript.
 Even a **single** preparation of this kind needs unbounded adaptivity.
 
+[With unrestricted adaptation](../entropy/CUBE_DICTIONARY.md),
+one exact randomised solver per matroid uses O(n) comparisons
+on average on these distributions, even with hidden adaptive
+guard counts. The lower bound depends on limiting rounds.
+
 Allow batches of [unordered selections](../lower-bounds/SELECTION_BARRIER.md).
 One query returns the k cheapest or dearest occurrences of any
 specified multiset, at cost k. Ties within a label are public.

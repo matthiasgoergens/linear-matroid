@@ -12,6 +12,7 @@
 * [`CHAIN_SANDWICH`](CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
 * [`COARSE_REPLAY`](COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
 * [`CONTACT_FOREST`](CONTACT_FOREST.md) — A short forest certificate removes pair coverage
+* [`CUBE_DICTIONARY`](CUBE_DICTIONARY.md) — The cube lower bounds disappear with unrestricted adaptation
 * [`CUT_COVER`](CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut
 * [`DECISION_PRICE`](DECISION_PRICE.md) — A price per certified decision on the hardest priors
 * [`FRACTIONAL_REPLAY`](FRACTIONAL_REPLAY.md) — A sample can predict just half the information

@@ -4439,3 +4439,8 @@ open LinearMatroid
 #print axioms FrontierSlopes.bound
 #print axioms FrontierCubes.rescue
 #print axioms FrontierCubes.total
+#print axioms CubeDictionary.balance
+#print axioms CubeDictionary.leaf
+#print axioms CubeDictionary.linear
+#print axioms CubeDictionary.fields
+#print axioms CubeDictionary.escape
