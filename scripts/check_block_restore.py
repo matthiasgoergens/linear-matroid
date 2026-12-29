@@ -34,6 +34,32 @@ def check(rng, n):
     G = data[samples[-1]][1]
     drops = {}
     for C, (t, W, X, T) in data.items():
+        for stride in (1, 2, 4):
+            recent = [{a for a in pred[y] if a > t[y]} for y in E]
+            good = {y for y in E if len(recent[y]) < stride}
+            guards = {max(W & good & set(row), key=t.__getitem__)
+                      for row in rows if W & good & set(row)}
+            paid = set().union(*(recent[y] for y in guards))
+            assert len(paid) <= len(rows)*(stride-1)
+            s = [max([t[y], *(pred[y] - paid)]) for y in E]
+            assert all(s[x] == x for x in set(E) - paid)
+            assert all(s[y] == t[y] for y in guards)
+            assert all(s[x] <= s[y] for y in E for x in pred[y])
+            V = greedy(cols, sorted(E, key=lambda x: (s[x], ids[x])))
+            assert guards <= V
+            missing = W - G - paid
+            for row in rows:
+                last = max((t[y] for y in W & good & set(row)), default=-1)
+                stretch = [x for x in row if x in W & good and last <= x]
+                if stretch:
+                    assert not any(stretch[0] < a <= stretch[-1] for a in C if a in row)
+                missing.difference_update(stretch)
+            for x in missing & good:
+                assert x not in V
+                assert all(any(y in guards and s[y] > x for y in rows[j])
+                           for j in incident[x])
+                stats['joint exposures'] += 1
+            stats['guard orders'] += 1
         drops[C] = set()
         assert W & C <= G
         for x in C:

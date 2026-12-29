@@ -1042,3 +1042,4 @@ import LinearMatroid.PriceSwitch
 import LinearMatroid.TightQuota
 import LinearMatroid.BlockFit
 import LinearMatroid.BlockRestore
+import LinearMatroid.BlockGuard

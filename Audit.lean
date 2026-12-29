@@ -4374,3 +4374,5 @@ open LinearMatroid
 #print axioms BlockRestore.price
 #print axioms BlockRestore.marginal
 #print axioms BlockRestore.probe
+#print axioms BlockGuard.splice
+#print axioms BlockGuard.window

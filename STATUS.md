@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[One nearby order](notes/packets/BLOCK_GUARD.md) replaces the sum over thinning scales by exposure in a single extension advancing at most ηn labels for arbitrarily small fixed η. The missing step is constructing suitable blocks.
+
 [Restoring one sampled key](notes/packets/BLOCK_RESTORE.md) gives a computable upper bound in expectation for prediction errors on arbitrary matroids. All single-key removal tests together cost linear expected additional comparisons. The overlapping block criterion uses no prior.
 
 [Fitting local cutoffs](notes/rivals/BLOCK_FIT.md) decodes overlapping blocks using no labelled examples. For a fixed number of interval layouts this gives exact expected linear comparisons under a quantitative near-independence condition, averaging over a known prior and algorithm coins.

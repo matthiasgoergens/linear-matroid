@@ -1,5 +1,7 @@
 # Predict directly from overlapping blocks by restoring one key
 
+[Protecting one good winner per piece](BLOCK_GUARD.md) gives a different criterion using a single nearby extension instead of a sum over sampling scales.
+
 [Block fitting](../rivals/BLOCK_FIT.md) estimated regional winner
 counts from a prior. We can bypass the counts if the local cutoff
 property persists on sampled orders. Blocks may overlap and the
