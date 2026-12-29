@@ -17570,3 +17570,22 @@ Read at 4679e30. Checked and fine:
 Taken on trust (not needed for the two-base reduction itself):
 associativity of the product, self-duality, the connectivity
 bullet, the random-half tail bound, and the partial-score version.
+
+## SEAL §4 and the forward block argument checked
+
+Read at 4679e30; fine.
+
+- No exchange from A ∩ V to U − A means C(x,A) ⊆ U for x in U − A,
+  so A ∩ U spans U and M_A(V) = M/U restricted to V.
+- A basis L of the left projection is independent in M with
+  |L| = r(U), so M/L = M/U on V and L ∪ R is a basis.
+- Left projection = restriction: A ∩ V raises the rank of U by
+  |A ∩ V|, hence of every subset of U.
+- Minors at A carry the induced exchange graph, so peeling repeats.
+- Trigger deletion: rank is kept, surviving winners stay winners,
+  so at most one extra miss; (1) follows.
+- Cut guarantee: H ∩ U is a basis of M|U, so
+  r(U) − |G ∩ U| ≤ |H − G|.
+
+Of the three citations under KEY_SEAL §1 only the PRICE_CHAIN edge
+guarantee is still unchecked by me.
