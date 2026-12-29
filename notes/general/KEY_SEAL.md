@@ -1,5 +1,9 @@
 # Repair repeated keys at the ordinary single-use rate
 
+[Iterating count repair](../repair/PRICE_ROUNDS.md) gives exact expected
+O(n + k H log₂²(2H)) comparisons and a separate bound of n H^(1+o(1))
+for k ≤ n H^c with any fixed c ≥ 0, H = 1 + log* n.
+
 [Aggregating wins across the public tree](GROUP_FUTURE.md) gives
 deterministic prediction in O(m H log₂(2HM)) comparisons for m keys of
 multiplicity at most M, H = 1 + log* m. This reduces the denominator

@@ -1,5 +1,9 @@
 # Predict how many times each key wins
 
+[Iterating count repair](PRICE_ROUNDS.md) gives exact expected
+O(n + k H log₂²(2H)) comparisons and a separate bound of n H^(1+o(1))
+for k ≤ n H^c with any fixed c ≥ 0, H = 1 + log* n.
+
 [Releasing a small core](CORE_REPAIR.md) improves repeated-key
 count repair to O(n + k H log₂²(2H) (1 + log₂ b)) expected
 comparisons, where k is the total absolute count error,

@@ -1,5 +1,9 @@
 # One count per key for a whole adaptive traversal
 
+[Iterating count repair](../repair/PRICE_ROUNDS.md) gives exact expected
+O(n + k H log₂²(2H)) comparisons and a separate bound of n H^(1+o(1))
+for k ≤ n H^c with any fixed c ≥ 0, H = 1 + log* n.
+
 A key can occur in several matroids. Take their direct sum, tagging the
 copies. Compare keys in a hidden strict order and break ties within a
 key publicly. Let m ≥ 1 count keys, M bound occurrences per key and

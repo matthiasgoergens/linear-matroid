@@ -16,6 +16,9 @@ This is a research record, not a claim to have settled the literature.
 * [One count per key](notes/general/GROUP_FUTURE.md) predicts a basis on V occurrences
   of m keys in O(m H log₂(2HV/m)) comparisons for any fixed error fraction,
   H = 1 + log* m. It also weakens the batch-gain target for linear comparisons.
+* [Exact batch repair](notes/repair/PRICE_ROUNDS.md) solves up to H^c matroids
+  on the same n keys in expected n H^(1+o(1)) comparisons for any fixed c ≥ 0,
+  H = 1 + log* n.
 * [Short witnesses](notes/projections/SMOOTH_COLOURS.md) give expected O(n log₂(2H))
   comparisons when releases of any fixed size cover a fixed fraction on each
   remaining minor. A universal coverage guarantee on two-base inputs would

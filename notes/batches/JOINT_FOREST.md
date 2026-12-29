@@ -1,5 +1,9 @@
 # One forest for a batch of matroids
 
+[Iterating count repair](../repair/PRICE_ROUNDS.md) gives exact expected
+O(n + k H log₂²(2H)) comparisons and a separate bound of n H^(1+o(1))
+for k ≤ n H^c with any fixed c ≥ 0, H = 1 + log* n.
+
 [Joint repair](../repair/JOINT_REPAIR.md) charges the linear term once across
 all rows, plus a double times a triple logarithm per erroneous bit.
 

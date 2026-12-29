@@ -1,5 +1,9 @@
 # New winners pay for releasing the rows
 
+[Iterating count repair](PRICE_ROUNDS.md) gives exact expected
+O(n + k H log₂²(2H)) comparisons and a separate bound of n H^(1+o(1))
+for k ≤ n H^c with any fixed c ≥ 0, H = 1 + log* n.
+
 [Closing components on keys](../general/KEY_SEAL.md) now gives the ordinary
 single-use rate O(n + k H log₂³(2H)) even for repeated keys. It
 uses the accounting below with both bottom solves replaced.

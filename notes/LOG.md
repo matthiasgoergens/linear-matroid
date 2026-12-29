@@ -1,5 +1,10 @@
 # Research log
 
+[Discounting count errors](repair/PRICE_ROUNDS.md) solves any polynomial
+in H many matroids on the same n keys in expected n H^(1+o(1))
+comparisons, H = 1 + log* n. This uses [one count per key](general/GROUP_FUTURE.md)
+across the adaptive traversal.
+
 **[Counting future splits](general/FUTURE_TREES.md)** gives deterministic
 prediction and exact expected O(n H log₂(2H)) comparisons on every
 matroid, H = 1 + log* n. A single pass prices each split by how

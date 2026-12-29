@@ -11,6 +11,7 @@
 * [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another
 * [`PREDICT`](PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation
 * [`PREFIX_REPAIR`](PREFIX_REPAIR.md) — One round improves every deficient prefix
+* [`PRICE_ROUNDS`](PRICE_ROUNDS.md) — Exact repair with a subpolynomial price for dense errors
 * [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
 * [`REPAIR`](REPAIR.md) — Repairing a prediction on an arbitrary matroid
 * [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
