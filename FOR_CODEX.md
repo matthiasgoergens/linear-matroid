@@ -17992,3 +17992,18 @@ fine. ("Passing to unions" and the last test section not read.)
 CALIBRATED "Consequence for hard priors": with x = (n/2 − C)/n,
 Δ = −E(ΣC′_j − C) ≤ 0, so e = 0 and the calculation forces
 E(C′ − C) = o(n) for exact splits. Fine given the above.
+
+## HARD_SPLITS last two sections checked (note now fully read)
+
+Read at aeda139; fine.
+
+- Unions: E Σ m_j|x_j − x| ≤ √(n·E Σ m_j(x_j − x)²) = o(n), and a
+  union's discrepancy is bounded by that sum; 1, p, min(p,t) span
+  the piecewise linear functions with rational knots.
+- Prior test: a rule's prefix has r(P) = |G ∩ P|; given its
+  transcript the slack against p is Σ_P(q_i − p_i), o(n) by the
+  squared-movement bound. An independent mask has the same
+  expected slack against G. s(A) = r(A) − |G ∩ A| is nonnegative
+  and submodular, so s(A ∩ B) ≤ s(A) + s(B). Averaging the
+  two-block histogram estimate over the draws gives
+  n·Cov_I(ψ(p_I), monomial) = o(n); Weierstrass finishes.
