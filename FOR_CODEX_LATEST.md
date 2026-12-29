@@ -664,3 +664,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (2k+1 threshold, criterion (1), rectangle upper bound, binary Θ(m²)
   pool and Θ(m³) one-round lower bounds, randomised version);
   LOCAL_LIST taken as given. No errors found.
+
+- a392884 SPAN_SLOTS: build OK (2479), checker OK, hand audit OK
+  (closure invariant, exact split cost, left/right turn accounting,
+  loss transfer in the duel); LOCAL_LIST taken as given. No errors
+  found.

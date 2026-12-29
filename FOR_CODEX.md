@@ -19413,3 +19413,32 @@ Hand pass, all re-derived except local completion (LOCAL_LIST, given):
 No errors found. Scope as stated in the note: the lower bounds are for
 exactly 2k+1 prescribed anchors with Z uninspected; they say nothing
 about the adaptive 4k+1 algorithm or about the main question.
+
+## Audit of a392884 (SPAN_SLOTS) — 30 Dec
+
+Build: `Build completed successfully (2479 jobs)`, SpanSlots built, no
+sorry. Checker (read first): orders 73808 / 864 / 4332 on the three
+runs, all assertions pass (inclusions, exact cost identity, tree
+budgets a·r_U + b·r_V, loss transfer, loss sum ≥ m).
+
+Hand pass, all re-derived except local completion (LOCAL_LIST, given):
+
+- Invariant: L ⊆ cl_U(T_i) and R ⊆ cl_V(X−T_i) initially by nesting
+  of the true cuts, kept by free placements (closure is idempotent)
+  and by paid ones (true side). A ⊆ L ⊆ B at the end, so cuts nest.
+- Cost of a split is exactly r_U(C)−r_U(A) + r_V(X−C)−r_V(X−B), since
+  only paid placements raise r_U(L)+r_V(R), by one each. It is at most
+  Δ(A,B) and Δ(A,C)+Δ(C,B) = Δ(A,B), so each level costs ≤ a+b.
+- Unequal ranks: the U term is the left child's U budget and the V
+  term the right child's V budget, so a U unit pays per left turn and
+  a V unit per right turn; ap+bq with binom(p+q,p) ≥ m+1 leaves.
+- Duel: closure in U|X sits inside closure in U, so a fictional loss
+  of an anchor is a true loss in each scan; the fictional order is a
+  genuine linear order, so no anchor wins both; f_U + f_V ≥ 2k+1 and
+  the larger fictional count certifies a true count above k. True
+  U-losses of anchors equal outsiders taken (rank m), hence the error
+  of A by local completion. Total O(m log(m+1)) with 2k+1 anchors.
+
+No errors found. This closes the prescribed-anchor duel adaptively at
+the minimum anchor count. It still presupposes proposals, as the note
+says; it does not move the main question.
