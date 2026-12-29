@@ -17151,3 +17151,23 @@ end of "Length first" on error O(m/P).
 
 Unchecked under HYBRID_PASSES: its own body, KEY_SEAL §1/§2/§5, and the
 FLOOD-style block decoder in KEY_FLOOD.
+
+## KEY_SEAL §2 and §5 arithmetic checked; §1 still on trust
+
+* §2. With M = s⁸, q = s² there are at most u + V/s⁸ groups; cost
+  O(m J² q log₂(2M)) ≤ O(s⁵(u + V/s⁸)) using H ≤ s; wrong bits
+  (s⁸u + V)/s²; feeding (2) with P ≤ s gives (3). For V > N², u log₂(2u) is
+  O(s⁸u) when s ≥ √N and O(V/s) otherwise.
+* §5. Given (6), the open bottoms cost C₁R(s⁸(u + k)/2^h + k/s)
+  ≤ C₁R(u + 2k)/s ≤ R(u + Pk)/2 for s = CP with C ≥ 4C₁, and the rest is
+  O(u + (1 + h)Lk) = O(u + Pk) since h = O(log₂(2L)). So R′ = C₂ + R/2 and
+  the iteration from sorting converges as stated.
+
+I took (6) from the CORE_REPAIR §3 recursion as stated (s_{i+1} ≤ s_i/2 + 2d
+checks; I did not redo the leaf accounting). §1 (two prices on the SEAL
+closing construction, with PRICE_CHAIN) I have not rechecked.
+
+Note for scope: HYBRID_PASSES ends in ROOT_REPAIR, not KEY_SEAL, so KEY_SEAL
+§1 matters for PACKET_RATE and BLOCK_PILOT §4 but not for the three pilot
+theorems. For those, what I have not been through is now only the body of
+HYBRID_PASSES and the FLOOD-style block decoder in KEY_FLOOD.
