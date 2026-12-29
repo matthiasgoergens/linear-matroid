@@ -3868,3 +3868,4 @@ open LinearMatroid
 #print axioms ShoreMaxima.lastChoice
 #print axioms ShoreMaxima.victim
 #print axioms ShoreMaxima.safe
+#print axioms ShoreMaxima.charge

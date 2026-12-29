@@ -74,7 +74,7 @@ theorem lastChoice (ok : valid P u) {D : Mask α} (dw : D w)
     (last : ∀ y, D y → u y ≤ u w) (dear : u x < u w) :
     choices P D x w :=
   ⟨dw,fun h => Nat.lt_asymm dear (ok.2 _ _ h),
-   fun y dy h => Nat.not_lt_of_ge (last _ dy) (ok.2 _ _ h)⟩
+   fun y dy h => Nat.not_lt_of_ge (last y dy) (ok.2 _ _ h)⟩
 
 /-- When x wins, the maximum of the filtered support is a circuit loser. -/
 theorem victim (ok : valid P u) {D : Mask α} (c : choices P D x w)
@@ -119,5 +119,48 @@ theorem safe (xs : List α) (ord : order P xs) (full : ∀ z, z ∈ xs)
   apply Rank.smaller (B := T) (fun _ h => Or.inr h)
   have e : M.r (add x (add w S)) = M.r (add w S) := dx.2
   omega
+
+/-- A nontrivial test either retires one victim or its whole group.
+The first field counts comparisons, excluding the outside label. -/
+structure Query where
+  size : Nat
+  positive : 0 < size
+  outsideLast : Bool
+
+def Query.retired (q : Query) := if q.outsideLast then q.size else 1
+def Query.lossCost (q : Query) := if q.outsideLast then q.size else 0
+
+theorem roundCharge (qs : List Query) :
+    qs.length ≤ (qs.map Query.retired).sum ∧
+    (qs.map Query.lossCost).sum ≤ (qs.map Query.retired).sum := by
+  induction qs with
+  | nil => simp
+  | cons q qs ih =>
+    have := q.positive
+    simp only [List.length_cons, List.map_cons, List.sum_cons]
+    unfold Query.retired Query.lossCost at *
+    split <;> omega
+
+/-- Numerical trace of the nonempty rounds. Disjointness gives the
+size bound. A round removes exactly the sum of its retirement counts. -/
+inductive Schedule : Nat → List (List Query) → Prop where
+  | done (m) : Schedule m []
+  | next {m n qs rest} (active : 0 < List.length qs)
+      (fit : (qs.map Query.size).sum ≤ m)
+      (balance : n + (qs.map Query.retired).sum = m)
+      (tail : Schedule n rest) : Schedule m (qs :: rest)
+
+theorem charge {m : Nat} {rs : List (List Query)} (s : Schedule m rs) :
+    rs.flatten.length ≤ m ∧ (rs.flatten.map Query.lossCost).sum ≤ m ∧
+    (rs.flatten.map Query.size).sum + (List.range rs.length).sum ≤ m * rs.length := by
+  induction s with
+  | done => simp
+  | @next m n qs rest active fit balance tail ih =>
+    obtain ⟨a,b⟩ := roundCharge qs
+    have h := Nat.mul_le_mul_right rest.length (show n+1 ≤ m by omega)
+    rw [Nat.add_mul, Nat.one_mul] at h
+    simp only [List.flatten_cons, List.length_append, List.map_append, List.sum_append,
+      List.length_cons, List.range_succ, List.sum_cons, List.sum_nil, Nat.mul_succ]
+    omega
 
 end LinearMatroid.ShoreMaxima

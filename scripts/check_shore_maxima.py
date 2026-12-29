@@ -39,7 +39,7 @@ def simulate(f, req, w, pi, stats):
                 p[x] |= p[y]
 
     close()
-    rounds = tests = cost = 0
+    rounds = active = tests = cost = lost = 0
     while True:
         assert f[b | fixed] == f[b | fixed | c] == (b | fixed).bit_count()
         assert all(not p[x] & c for x in bits(b))
@@ -62,6 +62,7 @@ def simulate(f, req, w, pi, stats):
             cost += k.bit_count()
             tests += bool(k)
             if top == x:
+                lost += k.bit_count()
                 accept |= k
                 retire |= k
             else:
@@ -73,12 +74,15 @@ def simulate(f, req, w, pi, stats):
         b ^= retire
         c ^= front
         rounds += 1
+        active += bool(seen)
+        assert lost <= m and cost <= m*active - active*(active-1)//2
         assert rounds <= h and tests <= m and cost <= m*h
     assert all(truth[x] == bool(x & (b | fixed)) for x in pi)
     stats['orders'] += 1
     stats['multiple rounds'] += rounds > 1
     stats['maxima'] += tests
     stats['repeated participation'] += cost > m
+    return cost
 
 
 def main():
@@ -110,7 +114,7 @@ def main():
     req = {x: (x-1) & ~w for x in bits((1 << (2*m))-1)}
     f = {s: min(m, s.bit_count()) for s in subsets(sum(req))}
     for pi in permutations(bits(w)):
-        simulate(f, req, w, tuple(bits(w << m)) + pi, stats)
+        assert simulate(f, req, w, tuple(bits(w << m)) + pi, stats) == m*(m+1)//2
 
 
 if __name__ == '__main__':

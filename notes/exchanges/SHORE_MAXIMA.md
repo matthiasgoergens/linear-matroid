@@ -101,7 +101,14 @@ empty. Return the contracted winners and the residual basis.
 
 Each nonempty K retires at least one distinct basis label forever.
 Thus there are at most m such queries. Each round costs at most m
-comparisons by disjointness. Queries where x is largest together
+comparisons by disjointness. More precisely, if t rounds contain
+nontrivial tests, the total cost after normalisation is at most
+
+    mt − t(t−1)/2,
+
+since each such round permanently reduces the next budget by at
+least one. The uniform example below attains equality for direct
+scans. Queries where x is largest together
 cost at most m over **all** rounds.
 
 ## Both sides and the general bound
@@ -150,8 +157,10 @@ The distinction matters for efforts to skip repeated searches.
 [Lean](../../LinearMatroid/ShoreMaxima.lean) checks the common pivot,
 disjointness, the rank test, filtering the maximum and permanent
 winners, assuming the stated fundamental support property. The
-iteration, simultaneous basis exchange and cost bounds are written
-proofs. The [checker](../../scripts/check_shore_maxima.py) tested all
+numerical schedule theorem `charge` checks the query count, the cost
+of losing outside tests and the sharper triangular bound given the
+per-round size and retirement equations. Connecting the iteration
+and simultaneous basis exchange to that schedule is a written proof. The [checker](../../scripts/check_shore_maxima.py) tested all
 20,213 extensions of 180 seeded six-label binary and uniform examples,
 including 3,161 multiround runs, plus all 120 basis orders of the
 five-element sorting example. It checks every reduced cover, the
