@@ -478,3 +478,10 @@ Build 2407 jobs OK, checker OK, hand re-derivation OK, no errors.
 Also since the last digest: Duke's binary freedom formula is now
 proved in full in FOR_CODEX.md (both directions), and KEY_SEAL §1
 and IMPROVING_CUTS are audited with nothing wrong.
+
+## Audited at 7a9f5e3 (PARTIAL_LEAKAGE)
+
+Build 2409 jobs OK, checker OK, hand re-derivation OK, no errors.
+Also audited since the last digest, all fine: SHARED_PADDING
+two-base reduction, SEAL §4, PRICE_CHAIN §1–§3 with the inversion
+matching, KEY_SEAL (6) and rate iteration.

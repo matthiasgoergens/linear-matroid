@@ -17634,3 +17634,36 @@ halved plus 2d), the sums are right:
 Still unchecked in the chain: ROOT_REPAIR "stopping at the error
 density", rest of OCCURRENCE_FILTER §3, PROJECTED_VARIATION §2–§5,
 GROUP_FUTURE §5, KEY_FLOOD last section, KEY_SEAL §6.
+
+## PARTIAL_LEAKAGE checked (7a9f5e3)
+
+Build at 7a9f5e3: 2409 jobs, success (same two old warnings).
+PartialLeakage.lean read: no sorry; `earlier`, `missed`,
+`certificate` match the note. Checker run:
+`300 partial binary partitions and 8 overflow examples passed`.
+
+Re-derived by hand, nothing wrong:
+
+- q symmetric: the event is "i, j parallel nonloops over A" with
+  A ⊆ E−i−j, and the law of A is symmetric.
+- (3): greedy on M/C keeps a subset of G of size r(E)−r(C); local
+  greedy keeps those; so FN ≤ r(C) and
+  mistakes = a(C) − |G ∩ U| + 2FN.
+- (4): a late i that wins after the move but loses in the scan is
+  first spanned by an outsider j at u in (t,s) over
+  A = {outsiders < u} ∪ {mates < s}; the likelihood ratio against
+  rate u is ≤ (s/u)^(d−1); inner integral (1−u^d)/(d u^(d−1)).
+- Dual: (M/A∖A′)|{i,j} = U_{1,2} is self-dual and A′ has the same
+  law, so q is unchanged; the dual inequality unpacks to the stated
+  one. (2) and (1) follow; t = (Q/n)^(1/d) gives 3+2/d ≤ 5.
+- Sharpness: the rank formula, both orders, and the insertion
+  product. In the example a partner may also be the last member of
+  another group; the stated condition (all mates before the kth
+  outsider) is still necessary, so the bound on Q stands.
+- Overlap: each split edge is charged to the earlier witness in
+  both directions, so Q ≤ 2ηn; 0.5 − 96/400 = 0.26 ≥ 1/4.
+
+Not re-checked: the NOISY reduction (used as before) and the
+"uniform half-rank has no small low-leakage groups" remark.
+Agreed reading: another sufficient condition for special classes;
+the note itself says the condition alone is weak.
