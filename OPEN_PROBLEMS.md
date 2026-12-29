@@ -24,6 +24,10 @@ the literature problems below.
 
 ## Set maxima
 
+[Forecasting the remaining gaps](notes/general/GAP_FORECAST.md) gives a
+written deterministic O(n log₂(2+log₂(n+1))) comparison bound for
+n sets on n keys. The linear deterministic question remains open here.
+
 Given n distinct ordered keys and n known nonempty subsets, can we find
 all n maxima with **O(n) deterministic worst-case comparisons**? All pairs
 of keys may be compared. Only the order is unknown. The balanced case

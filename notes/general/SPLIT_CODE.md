@@ -1,5 +1,9 @@
 # One forest for every split
 
+[Forecasting the remaining gaps](GAP_FORECAST.md) gives exact
+deterministic O(n log₂(2+log₂(n+1)) + h) comparisons for submodular
+greedy with answer code length h. A single matroid needs just n answer bits.
+
 [Backwards reconstruction](../pivots/GAP_REPLAY.md) gives a pointwise bound charging dates only for labels removed during the search.
 
 **Update.** [Closing components](SEAL.md) gives a general

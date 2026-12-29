@@ -1002,3 +1002,4 @@ import LinearMatroid.GridDeficit
 import LinearMatroid.ConditionalIntervals
 import LinearMatroid.PrefixOracle
 import LinearMatroid.BucketRetry
+import LinearMatroid.GapForecast

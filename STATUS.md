@@ -1,4 +1,8 @@
-# Research status, 28 December 2026
+# Research status, 29 December 2026
+
+[Forecasting the remaining gaps](notes/general/GAP_FORECAST.md) gives exact
+deterministic O(n log₂(2+log₂(n+1)) + h) comparisons for submodular
+greedy with answer code length h. A single matroid needs just n answer bits.
 
 [Charging average visits](notes/general/PACKED_FUTURE.md) gives exact expected
 O(n H log₂(2H)) comparisons for H = 1 + packing depth. The predictor

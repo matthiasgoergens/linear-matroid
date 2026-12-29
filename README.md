@@ -10,6 +10,9 @@ This is a research record, not a claim to have settled the literature.
 ## Where to start
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
+* [Forecasting the remaining gaps](notes/general/GAP_FORECAST.md) gives exact
+  deterministic O(n log₂(2+log₂(n+1))) comparisons on every matroid and
+  the same bound for n set maxima on n keys.
 * [Counting future splits](notes/general/FUTURE_TREES.md) gives exact optimisation in expected
   O(n H log₂(2H)) comparisons on every matroid, H = 1 + log* n.
   [Prediction and repair](notes/repair/PREDICT.md) explains how a sufficiently good guess would imply linear comparisons.

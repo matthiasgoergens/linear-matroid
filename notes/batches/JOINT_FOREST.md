@@ -1,5 +1,9 @@
 # One forest for a batch of matroids
 
+[Forecasting the remaining gaps](../general/GAP_FORECAST.md) gives exact
+deterministic O(n log₂(2+log₂(n+1)) + h) comparisons for submodular
+greedy with answer code length h. A single matroid needs just n answer bits.
+
 [Exact merging by marginal drops](DROP_MERGE.md) gives expected
 O(n H log₂²(2HD)) comparisons for arbitrary submodular greedy
 increments, with H = 1 + log* n and at most D ≥ 1 strict drops

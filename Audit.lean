@@ -4188,3 +4188,9 @@ open LinearMatroid
 #print axioms BucketRetry.boost
 #print axioms BucketRetry.bill
 #print axioms BucketRetry.rounds
+#print axioms GapForecast.earlier
+#print axioms GapForecast.retrospective
+#print axioms GapForecast.shrink
+#print axioms GapForecast.halve
+#print axioms GapForecast.total
+#print axioms GapForecast.credit
