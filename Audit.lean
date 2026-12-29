@@ -4397,3 +4397,9 @@ open LinearMatroid
 #print axioms BatchCover.prepare
 #print axioms BatchCover.switch
 #print axioms BatchCover.residual
+#print axioms ParityCover.hit
+#print axioms ParityCover.preserve
+#print axioms ParityCover.compress
+#print axioms ParityCover.tripleAffine
+#print axioms ParityCover.spanAffine
+#print axioms ParityCover.alternative

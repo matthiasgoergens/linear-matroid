@@ -1,5 +1,7 @@
 # How far is a proposed basis from one legal batch?
 
+[Binary equations](PARITY_COVER.md) let us choose the middle labels too, at the cost of extra constraints from odd collections of triples.
+
 Suppose we have a basis W and a strict partial order P of learned
 comparisons, closed transitively. The true cheap-first order w extends
 P and gives minimum basis G. **We need neither G nor a witness order

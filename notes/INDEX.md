@@ -558,6 +558,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PARALLEL_SPAN`](exchanges/PARALLEL_SPAN.md) — Move the prerequisites of a mark first
 * [`PARALLEL_SPLIT`](ideals/PARALLEL_SPLIT.md) — Guess a comparison and split on the answer
 * [`PARALLEL_TREE`](projections/PARALLEL_TREE.md) — A graphic model from an unordered basis
+* [`PARITY_COVER`](batches/PARITY_COVER.md) — Choosing all three roles by binary equations
 * [`PARKED_EXTREMA`](batches/PARKED_EXTREMA.md) — Parking the few keys that can beat a forecast
 * [`PARTIAL_LEAKAGE`](rivals/PARTIAL_LEAKAGE.md) — Predict just the groups with few outside competitors
 * [`PARTIAL_STEP`](projections/PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
