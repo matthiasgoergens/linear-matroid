@@ -4,6 +4,7 @@
 
 * [`BASIS_PRICE`](BASIS_PRICE.md) — Pricing whole bases and conditioning on hidden groups
 * [`BATCH_SEEDS`](BATCH_SEEDS.md) — How many random bits buy the one-batch speedup?
+* [`BLOCK_FIT`](BLOCK_FIT.md) — Fit overlapping cutoffs from counts alone
 * [`CALIBRATED`](CALIBRATED.md) — A random reference basis with exactly the right marginals
 * [`CALIBRATED_BRIDGE`](CALIBRATED_BRIDGE.md) — Certain synthetic partners can hide an arbitrary optimum
 * [`CLONE_BATCH`](CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root

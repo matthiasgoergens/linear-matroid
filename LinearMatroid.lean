@@ -1040,3 +1040,4 @@ import LinearMatroid.PartialLeakage
 import LinearMatroid.CalibratedBridge
 import LinearMatroid.PriceSwitch
 import LinearMatroid.TightQuota
+import LinearMatroid.BlockFit

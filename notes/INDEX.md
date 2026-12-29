@@ -73,6 +73,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BLOCK_ANCHORS`](entropy/BLOCK_ANCHORS.md) — Arbitrary dependence inside independent blocks
 * [`BLOCK_CONFLICTS`](boundaries/BLOCK_CONFLICTS.md) — How much of a sample must we sort?
 * [`BLOCK_CREDIT`](boundaries/BLOCK_CREDIT.md) — Paying only for outsiders
+* [`BLOCK_FIT`](rivals/BLOCK_FIT.md) — Fit overlapping cutoffs from counts alone
 * [`BLOCK_ORDER`](interleavings/BLOCK_ORDER.md) — How much can a random order of whole blocks reveal?
 * [`BLOCK_PILOT`](adaptive-tests/BLOCK_PILOT.md) — Keep local competition together while sampling shared constraints
 * [`BLOCK_SANDWICH`](boundaries/BLOCK_SANDWICH.md) — Local problems shared by every possible optimum

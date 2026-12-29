@@ -4365,3 +4365,7 @@ open LinearMatroid
 #print axioms TightQuota.excess
 #print axioms TightQuota.copies
 #print axioms TightQuota.recover
+#print axioms BlockFit.decoder
+#print axioms BlockFit.round
+#print axioms BlockFit.colour
+#print axioms BlockFit.push

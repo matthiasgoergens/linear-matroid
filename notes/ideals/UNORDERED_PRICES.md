@@ -1,5 +1,7 @@
 # One cutoff per set, without paying for their order
 
+[Fitting local cutoffs](../rivals/BLOCK_FIT.md) uses the owner histogram to fit many overlapping blocks without sorting a global sample, given estimates of regional counts.
+
 [Sampling demand on hidden lists](../adaptive-tests/LAYER_DEMAND.md) allows asymmetric
 eligibility among winners inside tight layers. It applies to
 overlapping quota sets even when the lists are unknown.

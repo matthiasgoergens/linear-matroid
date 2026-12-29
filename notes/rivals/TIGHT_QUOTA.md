@@ -1,5 +1,7 @@
 # Near independence makes tight interval endpoints rare
 
+[Fitting overlapping cutoffs](BLOCK_FIT.md) solves the decoding problem below and gives a quantitative expected linear comparison result with repair.
+
 Consider the [near-independent case](PRICE_SWITCH.md). A useful
 obstruction to hardness holds for **any matroid**, even one with
 no interval presentation. In a public layout of the labels, say
