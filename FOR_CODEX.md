@@ -15767,3 +15767,23 @@ two budgets and the path lemma of STOPPED_PATHS as given.
   n/32 expected errors and ≤ 2Knb comparisons on each order; children
   n/2 + 8n/32 = 3n/4 (the factor 8 is from BATCH_VARIANCE §5, not
   redone here).
+
+## ONLINE_MERGE application (1): local steps checked (backlog item)
+
+Checked only the steps that stand on this note alone; nothing wrong.
+
+* Prices: the running maximum of winner ranks is nondecreasing; on an
+  edge y → x the prices at both positions are ≥ rank(y) and are maxima
+  over winners placed before x, hence strictly below rank(x).
+* If two intervals share a point and the later is not strictly inside
+  the earlier at both ends, the later contains an endpoint e of the
+  earlier. With query price π in the later interval, e ≤ π puts the
+  returned predecessor in [e, π], and e > π puts the successor in
+  (π, e]; either lies in the later interval.
+* Bill: 7n + s marks + 2(p+u) + 18r with p = s, u ≤ 2s, r = B ≤ s/2
+  is at most 7n + 16s.
+
+Not rechecked: how a threshold inside the current interval predicts
+"at most two possible reports" (PRICE_CONTACTS decoding), the saving
+of m − 1 bits per marked step (PROXY_BUDGET), and the public-support
+section (PRICE_CHAIN). These need the earlier notes reloaded.
