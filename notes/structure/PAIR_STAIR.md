@@ -1,5 +1,7 @@
 # Two unavoidable minors in a long sequence of pairs
 
+[One sample for every surviving order](../sampling/UNIFORM_FILTER.md) gives deterministic O(n log₂(2t)) comparisons when Dₜ, the direct sum of t parallel pairs, is excluded as a minor.
+
 **Update.** [Hidden prices](../prices/PRICE_CHAIN.md) give expected linear
 comparisons with just the Dₜ exclusion.
 

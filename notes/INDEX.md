@@ -937,6 +937,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`UNCROSS`](trees/UNCROSS.md) — Which matroids let us draw the exchanges without crossings?
 * [`UNEQUAL_RELEASE`](certificates/UNEQUAL_RELEASE.md) — A surviving fraction of a tiny row sample suffices
 * [`UNIFORM_BLOCKER`](certificates/UNIFORM_BLOCKER.md) — Uniform first blockers cost a double logarithm
+* [`UNIFORM_FILTER`](sampling/UNIFORM_FILTER.md) — One deterministic sample for every surviving order
 * [`UNIFORM_FLAGS`](layouts/UNIFORM_FLAGS.md) — Combining ordinary selection with a scan across blocks
 * [`UNIFORM_WINDOW`](rivals/UNIFORM_WINDOW.md) — A random order can hide the whole optimisation problem
 * [`UNION_BARRIER`](projections/UNION_BARRIER.md) — Even the union can force sorting

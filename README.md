@@ -10,6 +10,9 @@ This is a research record, not a claim to have settled the literature.
 ## Where to start
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
+* [A sample for every surviving order](notes/sampling/UNIFORM_FILTER.md)
+  gives deterministic O(n log₂(2t)) comparisons when the direct sum
+  of t parallel pairs is excluded as a minor.
 * [First spanning times](notes/general/SPAN_FORECAST.md) give deterministic
   O(n + r log₂(r+1)) comparisons for a sorted rank-r optimum and
   [an exact adversary test](notes/general/SPAN_FORECAST.md#an-exact-lower-bound-target)

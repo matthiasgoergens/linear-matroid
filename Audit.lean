@@ -4212,3 +4212,9 @@ open LinearMatroid
 #print axioms SpanGrid.active
 #print axioms SpanGrid.expires
 #print axioms SpanGrid.anchor
+#print axioms UniformFilter.core
+#print axioms UniformFilter.captured
+#print axioms UniformFilter.decode
+#print axioms UniformFilter.hit
+#print axioms UniformFilter.low
+#print axioms UniformFilter.general

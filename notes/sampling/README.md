@@ -28,3 +28,4 @@
 * [`SAMPLE_CUT`](SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut
 * [`SHARED_SAMPLE`](SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
 * [`TILT_PAIR`](TILT_PAIR.md) — Converting weak predictions into certified progress
+* [`UNIFORM_FILTER`](UNIFORM_FILTER.md) — One deterministic sample for every surviving order

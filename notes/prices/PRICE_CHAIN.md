@@ -1,5 +1,7 @@
 # Learning a short list of possible dual prices
 
+[One sample for every surviving order](../sampling/UNIFORM_FILTER.md) gives deterministic O(n log₂(2t)) comparisons when Dₜ, the direct sum of t parallel pairs, is excluded as a minor.
+
 **Update.** [Closing components](../general/SEAL.md) gives a general
 O(n (1 + log* n)²) expected comparison bound and a transfer for
 excluded direct sums without line bounds.
