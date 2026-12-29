@@ -4257,3 +4257,5 @@ open LinearMatroid
 #print axioms SeparatedOrders.sound
 #print axioms SeparatedOrders.count
 #print axioms SeparatedOrders.length_bound
+#print axioms FilterPortfolio.transfer
+#print axioms FilterPortfolio.shrink

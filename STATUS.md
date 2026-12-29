@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Universal samples](notes/sampling/FILTER_PORTFOLIO.md) reduce the randomness for recursive sample selection to O(1 + log log log n) bits. Filtering still uses additional coins.
+
 [Separated tables](notes/prediction/SEPARATED_ORDERS.md) reduce the general question to predicting five sixths of the answer on one uniform hidden row of a public table of n² 2^(Ln) distinct orders.
 
 [Connected witnesses](notes/sampling/MIXED_FILTER.md) give deterministic O_k(n log₂(2t))

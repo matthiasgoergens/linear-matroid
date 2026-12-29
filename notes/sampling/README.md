@@ -9,6 +9,7 @@
 * [`FILTER_COUPLING`](FILTER_COUPLING.md) — One paid sample, a different extension for each label
 * [`FILTER_LAW`](FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
 * [`FILTER_PADDING`](FILTER_PADDING.md) — How much do near-independent sample answers reveal?
+* [`FILTER_PORTFOLIO`](FILTER_PORTFOLIO.md) — A constant list of Karger samples for every weight order
 * [`FILTER_RESIDUAL`](FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
 * [`FOUR_FILTER`](FOUR_FILTER.md) — Deterministic optimisation excluding a sum of four-element circuits
 * [`FOUR_PARTNERS`](FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters

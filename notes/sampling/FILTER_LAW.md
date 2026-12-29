@@ -1,5 +1,7 @@
 # Karger filtering has an exact order-independent distribution
 
+[A constant list of samples](FILTER_PORTFOLIO.md) works for every order and minor with additive error in the original ground size.
+
 [Mixed sampling](MIXED_FIBRES.md) replaces the Boolean interval below
 by independent sets of a bipartite graph.
 

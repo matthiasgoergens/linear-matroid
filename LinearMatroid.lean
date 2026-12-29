@@ -1014,3 +1014,4 @@ import LinearMatroid.TriangleFilter
 import LinearMatroid.PathFilter
 import LinearMatroid.TotalExtrema
 import LinearMatroid.SeparatedOrders
+import LinearMatroid.FilterPortfolio

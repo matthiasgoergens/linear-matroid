@@ -1,5 +1,7 @@
 # Constant-error prediction suffices for exact matroid optimisation
 
+[A constant list of masks](../sampling/FILTER_PORTFOLIO.md) suffices for both sampling steps with a small change of rates.
+
 [Joint seeds](../exchanges/JOINT_SEEDS.md) give an exact test for the worst
 disagreement of two greedy answers after any comparison transcript.
 Lean verifies the hitting set and parallel closure characterisations.
