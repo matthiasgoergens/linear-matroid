@@ -1,5 +1,9 @@
 # A projection in place of all predecessor searches
 
+[One gate](SHORE_LAYERS.md) breaks the 2m conclusion without the
+Hasse hypothesis. A sequence of layer solves recovers the rate for
+bounded-height outer sets with no label between two cover members.
+
 Let P be the strict comparison order so far in a minimum-basis
 problem. Assume W meets every [possible exchange](SWAP_COMPONENTS.md)
 and every edge of the Hasse diagram of P. Write m = |W| and

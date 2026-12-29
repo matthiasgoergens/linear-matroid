@@ -1,5 +1,9 @@
 # Research log
 
+[Peeling layers](exchanges/SHORE_LAYERS.md) handles bounded-height
+outer sets when no outer label sits between core labels. One gate can
+hide quadratically many decisions from a single slack projection.
+
 [One slack projection](exchanges/PROJECTED_SHORE.md) removes the set
 extrema term when the cover also meets every Hasse edge. It leaves
 at most 2m uncertain labels outside the m-key cover.

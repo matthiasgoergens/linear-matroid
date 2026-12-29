@@ -727,6 +727,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHIFT_HEIGHT`](adaptive-tests/SHIFT_HEIGHT.md) — Even approximate prediction can require a long chain of deductions
 * [`SHIFT_LOAD`](certificates/SHIFT_LOAD.md) — Choosing the groups can take a linear number of comparisons
 * [`SHIFT_PAIRS`](adaptive-tests/SHIFT_PAIRS.md) — A quadratic cost for guessing where to compare
+* [`SHORE_LAYERS`](exchanges/SHORE_LAYERS.md) — A failed projection and a way to peel layers
 * [`SHORT_CONFLICTS`](prediction/SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
 * [`SHORT_COVER`](lower-bounds/SHORT_COVER.md) — Predicting from short proofs without finding them
 * [`SHORT_RELEASE`](projections/SHORT_RELEASE.md) — One short explanation per winner can pay for a recursive sample
