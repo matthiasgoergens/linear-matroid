@@ -935,3 +935,4 @@ import LinearMatroid.DropMerge
 import LinearMatroid.SignedJumps
 import LinearMatroid.SparsePackets
 import LinearMatroid.PromotionPaths
+import LinearMatroid.RectanglePairs

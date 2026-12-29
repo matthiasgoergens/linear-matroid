@@ -3812,3 +3812,10 @@ open LinearMatroid
 #print axioms PromotionPaths.escape
 #print axioms PromotionPaths.propagate
 #print axioms PromotionPaths.budget
+#print axioms RectanglePairs.invariant
+#print axioms RectanglePairs.difference
+#print axioms RectanglePairs.kernel
+#print axioms RectanglePairs.ring
+#print axioms RectanglePairs.loss
+#print axioms RectanglePairs.half
+#print axioms RectanglePairs.budget
