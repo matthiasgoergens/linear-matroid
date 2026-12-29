@@ -17430,3 +17430,20 @@ With the earlier section this proves Duke's binary formula without
 his thesis. PILOT_FREEDOM and MIXED_FREEDOM may cite it as proved.
 Still unchecked in PILOT_FREEDOM: the sharpness construction and
 the rigidity equivalence.
+
+## PILOT_FREEDOM: sharpness and rigidity test checked (closes the audit of b145008)
+
+- Sharpness for singleton blocks. With g(z) = r_{N′}(z expanded at
+  x), g ≥ r gives projected rank ≥ r_N(X); z = X works unless
+  expansion raises the rank, in which case x ∉ cl(X−x) (otherwise
+  every clone lies in cl(X−x) by the swap), and z = X−x costs
+  r(X−x)+1 = r(X). At the singleton with q replicas the options are
+  q (x ∉ z) or ≥ k with equality at z = {x}; so min(q,k). g is the
+  rank of a union map, hence submodular. Fine.
+- Rigidity test. Freedom ≤ 1 makes each replica set rank ≤ 1 in R,
+  so scaled rank = rank; freedom ≥ 2 (coloops included: two coloops
+  are independent clones) changes a singleton rank by the
+  construction above. The connected binary corollary follows from
+  the formula, now proved in the two sections above. Fine.
+
+Nothing in PILOT_FREEDOM remains unchecked on my side.
