@@ -157,5 +157,7 @@ shortest-cycle argument, choice of tests and weighted matching
 analysis are written proofs. The [finite checker](../../scripts/check_cover_repair.py)
 enumerates all compatible orders for 160 seeded five-label rank
 tables, checks normalisation for every basis, and simulates the
-matching algorithm and its hindsight cover bound. It records only
-the inequalities needed to certify the extrema.
+matching algorithm with both price bounds. It records only the
+inequalities needed to certify the extrema. The checker also exercises
+cycles of lengths two, three and four on parallel pairs with public
+comparisons running from each outsider to the next basis label.
