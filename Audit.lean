@@ -3862,3 +3862,9 @@ open LinearMatroid
 #print axioms ShoreLayers.legal
 #print axioms ShoreLayers.preserved
 #print axioms ShoreLayers.lift
+#print axioms ShoreMaxima.pivot
+#print axioms ShoreMaxima.disjoint
+#print axioms ShoreMaxima.test
+#print axioms ShoreMaxima.lastChoice
+#print axioms ShoreMaxima.victim
+#print axioms ShoreMaxima.safe
