@@ -1004,3 +1004,4 @@ import LinearMatroid.PrefixOracle
 import LinearMatroid.BucketRetry
 import LinearMatroid.GapForecast
 import LinearMatroid.ProbeCredit
+import LinearMatroid.SpanForecast

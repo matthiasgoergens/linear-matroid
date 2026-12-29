@@ -4201,3 +4201,9 @@ open LinearMatroid
 #print axioms ProbeCredit.adaptive
 #print axioms ProbeCredit.resample
 #print axioms ProbeCredit.near
+#print axioms SpanForecast.drop
+#print axioms SpanForecast.insert
+#print axioms SpanForecast.complete
+#print axioms SpanForecast.finish
+#print axioms SpanForecast.mass
+#print axioms SpanForecast.budget

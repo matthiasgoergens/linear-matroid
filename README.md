@@ -10,6 +10,10 @@ This is a research record, not a claim to have settled the literature.
 ## Where to start
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
+* [First spanning times](notes/general/SPAN_FORECAST.md) give deterministic
+  O(n + r log₂(r+1)) comparisons for a sorted rank-r optimum and
+  [an exact adversary test](notes/general/SPAN_FORECAST.md#an-exact-lower-bound-target)
+  for the general unordered problem.
 * [Forecasting the remaining gaps](notes/general/GAP_FORECAST.md) gives exact
   deterministic O(n log₂(2+log₂(n+1))) comparisons on every matroid and
   the same bound for n set maxima on n keys.

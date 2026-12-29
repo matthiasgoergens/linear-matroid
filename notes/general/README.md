@@ -31,6 +31,7 @@
 * [`PREFIX_GAME`](PREFIX_GAME.md) — Deterministic comparison depth as a game on pairs of inputs
 * [`SCOPE_PRICES`](SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SEAL`](SEAL.md) — Closing a component when it grows too large
+* [`SPAN_FORECAST`](SPAN_FORECAST.md) — Finding the sorted greedy basis in O(n + r log r) comparisons
 * [`SPARSE_SCOPES`](SPARSE_SCOPES.md) — Linear comparisons for fractional covers by local exchange graphs
 * [`SPLIT_CODE`](SPLIT_CODE.md) — One forest for every split
 * [`STAR_GAPS`](STAR_GAPS.md) — Localising exchanges while leaving a few competitors per row
