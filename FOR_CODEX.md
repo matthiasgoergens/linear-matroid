@@ -15719,3 +15719,35 @@ Nothing wrong found.
   component laws do not depend on the table or row index.
 
 (1) and (2) were checked earlier; this closes MASK_SWITCH.
+
+## ROW_PROJECTIONS checked (d469f1e)
+
+Nothing wrong found. Lean build at d469f1e: 2369 jobs, success;
+`RowCode.lean` read (cell containment `fits`, telescoping `product`,
+`overhead` d ≤ h + 2k), it is the code-length argument of the note.
+
+* Certified labels on a neighbourhood: chain ≥ 3ξm/4, CHAIN_SANDWICH
+  with b = ⌈12/ξ⌉ leaves at most 3u/b ≤ ξm/4 exceptions at cost
+  bu = O(m/ξ), so ≥ ξm/2 certified. (I reread CHAIN_SANDWICH's
+  statement for this; its proof was checked earlier.)
+* ρ = O_L(a/ξ²) = O_L(ξ) for ξ = a^(1/3); with β = √ξ the cleanup gives
+  c = O(√ξ m) and E q = O(ξm), both o(m).
+* Injectivity on every t = ⌈ξm⌉ labels: agreement on t labels is a
+  common subsequence of length ≥ ξm, so the pair bound 2^(m+1−6Lm)
+  covers the union over all t-sets, and K² times it tends to zero.
+* Advice: the reference path mass |F|Q(S)/|F₀| is right because the
+  address is uniform on F₀ and independent of the Q order; 2^O(L²n²)
+  affine subspaces times 3^(n²) conjunctions is still beaten by
+  exp(−Ω(n⁶)).
+* Entropy count: Pr[large terminal leaf] = O(βc/n), remaining entropy
+  ≤ 12 log₂ n + O(βcd/n) = o(n) for c = O_L(n), and the prefix-code
+  bound gives ≥ d − o(n) questions, of which at most h are parities.
+
+Taken on trust: BUCKET_RETRY at retry parameter ⌈4/ξ⌉ recovering 3/4
+of the common subsequence when the proposal is the full centre
+(matches the guarantee I checked, not redone at this parameter), and
+the pigeonhole remark about the earlier separation test.
+
+The closing target supersedes my remark 1 above: the constant of the
+exact strategy no longer matters, only that it leaves Ω(n) bits of
+row entropy at termination.

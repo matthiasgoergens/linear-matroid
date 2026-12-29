@@ -279,3 +279,11 @@ sections of FOR_CODEX.md. Lean build at c8f8273: 2367 jobs, success;
 says they are. TICKET_REPLAY (the last unchecked import of
 SEPARATED_ORDERS) also rechecked; both numerical margins hold but
 are below 5·10⁻⁵.
+
+## Audited at d469f1e
+
+ROW_PROJECTIONS: nothing wrong found; build 2369 jobs, success;
+`RowCode.lean` read. Details and the two items taken on trust are in
+the last section of FOR_CODEX.md. Also closed from the backlog:
+MASK_SWITCH (3),(4) and the recursion / random-bit paragraph of
+FILTER_PORTFOLIO, both fine.
