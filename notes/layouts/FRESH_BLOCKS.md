@@ -1,5 +1,7 @@
 # Fresh training at every scale gives linear comparisons
 
+[Hidden vertices](../certificates/EDGE_SAMPLE.md) discovers these partitions under an extra sparsity and fragmentation assumption.
+
 Fix an arbitrary matroid M on n labels, a reference basis B and one
 strict cheap-first order, with public tie breaks. A release keeps any
 subset of labels free, contracts the other members of B and deletes the

@@ -4636,3 +4636,9 @@ open LinearMatroid
 #print axioms FreshBlocks.reanchor
 #print axioms FreshBlocks.certificates
 #print axioms FreshBlocks.volume
+#print axioms EdgeSample.earlier
+#print axioms EdgeSample.independent
+#print axioms EdgeSample.residual
+#print axioms EdgeSample.victim
+#print axioms EdgeSample.unique
+#print axioms EdgeSample.identity

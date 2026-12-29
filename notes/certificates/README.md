@@ -10,6 +10,7 @@
 * [`CAPPED_PIVOT`](CAPPED_PIVOT.md) — Stop expensive comparison covers early
 * [`CONTEXT_SUSPEND`](CONTEXT_SUSPEND.md) — How many suspended labels could win together?
 * [`DENSE_RANK_COVER`](DENSE_RANK_COVER.md) — Finding a hidden contraction by its private neighbours
+* [`EDGE_SAMPLE`](EDGE_SAMPLE.md) — Finding a sparse remainder behind hidden vertices
 * [`FLAT_NOMINATION`](FLAT_NOMINATION.md) — Suspend the whole flat
 * [`FREE_ROWS`](FREE_ROWS.md) — When a random minor changes few decisions
 * [`HIDDEN_SAMPLE`](HIDDEN_SAMPLE.md) — Sampling hidden short explanations

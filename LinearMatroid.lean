@@ -1097,3 +1097,4 @@ import LinearMatroid.SplitGame
 import LinearMatroid.FlagPaths
 import LinearMatroid.BlockTrails
 import LinearMatroid.FreshBlocks
+import LinearMatroid.EdgeSample
