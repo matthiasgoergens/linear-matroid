@@ -4109,3 +4109,7 @@ open LinearMatroid
 #print axioms ChunkPrices.twoGroups
 #print axioms ChunkPrices.roundBound
 #print axioms ChunkPrices.accumulate
+#print axioms SlackCode.exclude
+#print axioms SlackCode.geometric
+#print axioms SlackCode.budget
+#print axioms SlackCode.compress

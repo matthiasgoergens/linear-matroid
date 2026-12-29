@@ -1,5 +1,7 @@
 # Predicting positions among many pivots by rank alone
 
+[Slack codes](SLACK_CODE.md) remove the independent rounding charge on local record priors, with a small overhead per binary level.
+
 **[Encoding the whole recursion](FORECAST_CODE.md)** improves the
 conditional O(n log log n) bound below to deterministic O(n)
 comparisons under the same hypothesis.

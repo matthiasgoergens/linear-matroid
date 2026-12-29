@@ -1,5 +1,7 @@
 # A hard prior at the scale of a single label
 
+[Codes for many pivots](../pivots/SLACK_CODE.md) bound how many low-slack splits can coexist in any interval on this prior.
+
 The [batch argument](BATCH_SPILL.md) allowed an additive o(n) loss.
 That can swallow the whole gain from one pair or one small set.
 There is a different choice of prior with **no additive loss**. Its

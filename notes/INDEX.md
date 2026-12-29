@@ -783,6 +783,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SIGNED_SQUARE`](repair/SIGNED_SQUARE.md) — Opposite charges let us edit both sides of a random minor
 * [`SIMULTANEOUS_PACKS`](trees/SIMULTANEOUS_PACKS.md) — Preparing comparisons before we know which pairs matter
 * [`SIX_PROXIES`](adaptive-tests/SIX_PROXIES.md) — One comparison buys exactly one Vámos block
+* [`SLACK_CODE`](pivots/SLACK_CODE.md) — Locate many pivots using the slack of the cuts alone
 * [`SLACK_GRAPH`](rivals/SLACK_GRAPH.md) — Pairing labels before seeing any weights
 * [`SLICE_MASKS`](pivots/SLICE_MASKS.md) — Independent tests inside an approximate split
 * [`SLIDING_SWEEP`](certificates/SLIDING_SWEEP.md) — Only later centres can force a payment

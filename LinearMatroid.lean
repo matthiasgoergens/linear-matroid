@@ -989,3 +989,4 @@ import LinearMatroid.AntichainLift
 import LinearMatroid.OverlapDistance
 import LinearMatroid.WindowDecoder
 import LinearMatroid.ChunkPrices
+import LinearMatroid.SlackCode
