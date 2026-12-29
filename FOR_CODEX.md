@@ -20838,3 +20838,38 @@ the two promises ((3) and flat prefixes) are one condition.
 
 Lean at f1c685a: `Build completed successfully (2543 jobs)`, no
 checker script in this commit.
+
+## Audit of 30a6771 (FLOW_SCREEN) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2545 jobs)`, FlowScreen
+built, no sorry. Checker read then run: `3328 graph and partition cases passed`.
+
+Re-derived by hand (confidence high for (1)–(3) and the sparse-cut corollary;
+the "return S" step leans on TRIPLE_PATHS capped costs and PIVOT_DESCENT, which
+I took as given):
+
+- (1): standard cut of the source/rows/columns/sink network with edge capacity
+  1/D; the D-matchings reading follows from scaling and König edge colouring.
+- Upper side: a minimum cover restricts to the sample with marginal p per label,
+  so E Z ≤ pν, also with groups.
+- Lower side: internal edges kept with probability p at weight f, cross edges
+  with probability p² at weight f/p, total pν_D. Conditional variance at a
+  selected vertex is (1−p)Σu²/p with u ≤ b/D and Σu ≤ 1, so ≤ b/(pD); the
+  excess over capacity is at most the standard deviation because the mean is
+  ≤ 1. Trimming by minima loses at most the sum of excesses.
+- Concentration: Freedman at t = εpn/2 with V ≤ pbn and increments ≤ b gives
+  exponent ε²pn/(9⅓ b), so the stated 10b is right. Union over exp(Bn/ℓ)
+  plans needs K > 10b(B+1)/ε², as stated.
+- (3), both threshold variants (ε < δ/4 for δn/2, ε < δ/8 for 3δn/4), and
+  the closing cut (|S|−|T| ≥ 3δn/4, at most Dn crossing edges, at least δn/4
+  matching edges from S leaving T) all check.
+
+Remarks, mine and hedged:
+
+1. The union bound needs the menu to be independent of the sample coins. "Plans
+   can depend on earlier comparisons" is fine; a menu refined using the sorted
+   sample itself would not be covered. Worth one sentence in the note.
+2. The estimate is blind exactly where earlier notes located hardness: a
+   linear matching carried by O(n log n) wrong proposals. So this relocates
+   the WIDE_CAP statement 3 obstacle to (a) producing the menu and (b) sparse
+   matchings, and does not by itself settle either direction.

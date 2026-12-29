@@ -843,3 +843,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   Remark: threshold-only strategies for statement 3 earn exactly the
   prefix surplus, which on five-copy instances is d(P') − d(E), the
   quantity bounded by SURPLUS_GAME (3). Details in FOR_CODEX.md.
+
+- 30a6771 FLOW_SCREEN: no error found; build 2545 jobs OK; checker passes (3328 cases). Remarks: menu must be independent of the sample coins; the remaining obstacle (menu construction, sparse linear matchings) is relocated, not removed.
