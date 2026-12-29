@@ -1,5 +1,7 @@
 # What would decide linear comparisons?
 
+[Learning a hidden flat](FLAT_MENU.md) allows a linear number of paid deletions generated in O(n/log n) steps in a public closure system.
+
 [A short adaptive sequence](RANK_PILOT.md) of O(n/log n) set extrema costs expected linear comparisons and lets menu tests bound rank instead of counting competitors.
 
 For the Las Vegas question one can use a finite game at each size.

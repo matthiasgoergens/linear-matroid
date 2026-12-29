@@ -1,5 +1,7 @@
 # Testing many sets of competing pairs with one sample
 
+[Learning a hidden flat](FLAT_MENU.md) allows a linear number of paid deletions generated in O(n/log n) steps in a public closure system.
+
 Suppose a menu offers many possible reference bases. A useful basis
 can have many improving exchanges per row if most of those exchanges
 go through a small common set. Can we find such a basis cheaply?

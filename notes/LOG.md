@@ -1,5 +1,7 @@
 # Research log
 
+[Learning a hidden flat](certificates/FLAT_MENU.md) allows a linear number of paid deletions generated in O(n/log n) steps in a public closure system.
+
 [A short adaptive sequence](certificates/RANK_PILOT.md) of O(n/log n) set extrema costs expected linear comparisons and lets menu tests bound rank instead of counting competitors.
 
 [The bounded comparison game](certificates/PAID_MENU.md) characterises both outcomes and permits hindsight choices among local certificates.

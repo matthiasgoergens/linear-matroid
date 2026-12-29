@@ -11,6 +11,7 @@
 * [`CONTEXT_SUSPEND`](CONTEXT_SUSPEND.md) — How many suspended labels could win together?
 * [`DENSE_RANK_COVER`](DENSE_RANK_COVER.md) — Finding a hidden contraction by its private neighbours
 * [`EDGE_SAMPLE`](EDGE_SAMPLE.md) — Finding a sparse remainder behind hidden vertices
+* [`FLAT_MENU`](FLAT_MENU.md) — Discovering a large deletion by learning its generators
 * [`FLAT_NOMINATION`](FLAT_NOMINATION.md) — Suspend the whole flat
 * [`FLOW_SCREEN`](FLOW_SCREEN.md) — Testing many sets of competing pairs with one sample
 * [`FREE_ROWS`](FREE_ROWS.md) — When a random minor changes few decisions

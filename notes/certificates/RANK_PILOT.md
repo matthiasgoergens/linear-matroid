@@ -1,5 +1,7 @@
 # Paying for rank instead of the number of cheaper keys
 
+[Learning a hidden flat](FLAT_MENU.md) allows a linear number of paid deletions generated in O(n/log n) steps in a public closure system.
+
 The [paid menu theorem](PAID_MENU.md) can now use a **bounded
 codimension flat** at each target. Given the public deletion A
 work in N = M ∖ A. An option at x names any flat F avoiding x

@@ -4700,3 +4700,8 @@ open LinearMatroid
 #print axioms RankPilot.chargeStep
 #print axioms RankPilot.traceBound
 #print axioms RankPilot.rankRule
+#print axioms FlatMenu.settle
+#print axioms FlatMenu.trace
+#print axioms FlatMenu.localStep
+#print axioms FlatMenu.witness
+#print axioms FlatMenu.penalty
