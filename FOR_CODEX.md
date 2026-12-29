@@ -19797,3 +19797,38 @@ No errors found. It is a weaker sufficient target than SPLIT_CREDIT's
 (cancellation allowed in both bills), still unproved on general
 priors, as the note states. The example is an accounting separation
 on a public order, not evidence about what an optimiser would face.
+
+## Audit of a6f7e80 + ddeb0a8 (PACKET_ENERGY) — 30 Dec
+
+Build at ddeb0a8: `Build completed successfully (2499 jobs)`,
+PacketEnergy built, no sorry (theorem list read, not the proofs).
+Checker (read first): prefix ranks for all 2 / 16 / 4096 paired
+orders; variance per surviving packet 1/2, 2, 6 (= m·log₂m/4);
+quota frontiers pass for (k,m) = (4,4) and (8,2).
+
+Hand pass, re-derived:
+
+- T_2m: for r ≤ m the low list gives columns of T_m in a paired order
+  on the top rows; for r > m, column + mate = (0,v), induction on the
+  high list. Count of paired orders 2^(m/2)·N(m/2)² gives 4096.
+- Median stage: after the even boundaries, even digits hold quota r
+  and odd digits 2m−r; both expose the set of the first r labels.
+- Each routing comparison moves two probabilities from 1/2 to 0/1:
+  variance drop 1/2. C = (k−2)^h (m/2) log₂ m, J ≥ C/2, and
+  2C/R ≤ 0.001·C/2 exactly when R ≥ 4000. Odd labels and final
+  errors ≤ n[1 − (1−2/k)^h] = o(n) since h/k < 1/m.
+- B: endpoints agree and f = 0 on surviving labels, so A = −M and
+  E A² = Σ E u² = C/2. log₂ n = Θ(m log m), so C, B = Θ(n log log n).
+- Upper bound: ≤ D+2 histories; H(p) − E H(q) ≥ 2E(q−p)² from
+  H'' ≤ −4; V_x ≤ ln(D+2)/2; square ≤ 2 + 2V_x.
+- Bands (ddeb0a8): at most ⌊s/b⌋ labels per packet between the
+  rounded and the true quota; √J_Y ≤ √J_A + √(n/b); 2J_A is paid by
+  band entropy, which telescopes across adaptive steps. The corollary
+  "J ≥ 4n/b experiments earn ≤ 2n ln b in total" follows.
+
+Not re-derived in detail: the packet gluing induction (I followed the
+argument and the checker exercises it on two small instances only).
+
+No errors found. As the note says, this shows the signed budget B
+does not follow from the cleanup payoff on a prescribed traversal;
+the order is public, so it is not a lower bound on any algorithm.

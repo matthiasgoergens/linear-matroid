@@ -723,3 +723,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - f560e81 SIGNED_SPLITS: build OK (2497), checker OK, hand audit OK
   (segment martingale identity, (3), parity forecast, 0.171n margin,
   cancellation example counts). No errors found.
+
+- a6f7e80 + ddeb0a8 PACKET_ENERGY: build OK (2499), checker OK, hand
+  audit OK (T_m prefix property, median stages, C and B =
+  Θ(n log log n), entropy upper bound, band inequality). Gluing
+  induction followed but not re-derived. No errors found.
