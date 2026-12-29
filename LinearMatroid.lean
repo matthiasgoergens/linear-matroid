@@ -1056,3 +1056,4 @@ import LinearMatroid.ReservePrices
 import LinearMatroid.SwapPivots
 import LinearMatroid.BufferedPrices
 import LinearMatroid.FrontierRepair
+import LinearMatroid.PacketSwaps

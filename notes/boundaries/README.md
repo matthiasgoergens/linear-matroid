@@ -43,6 +43,7 @@
 * [`SPAN_DELAY`](SPAN_DELAY.md) — How much rank does it cost to suppress external winners?
 * [`SPOKES`](SPOKES.md) — How much order does a star need?
 * [`SWAP_PIVOTS`](SWAP_PIVOTS.md) — Pricing a basis by simultaneous adjacent swaps
+* [`SWAP_REPAIR`](SWAP_REPAIR.md) — Exact recovery from few disjoint sensitive swaps
 * [`TAPER`](TAPER.md) — Keeping packet errors from multiplying
 * [`TRUE_WINDOW`](TRUE_WINDOW.md) — Only the actual input needs a small radius
 * [`TWO_RANKS`](TWO_RANKS.md) — Combining two rank functions without sorting

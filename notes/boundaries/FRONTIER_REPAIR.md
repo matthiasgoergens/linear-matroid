@@ -1,5 +1,7 @@
 # Exact optimisation from one bound on simultaneous parallel pairs
 
+[Swap repair](SWAP_REPAIR.md) also uses the number of sensitive adjacent swaps to reduce the cost when K is large.
+
 Let P be a known partial order of cheap-first comparisons on n elements.
 Let K be the largest number of parallel pairs in direct sum that can
 be exposed **at one frontier**. Contract a P-ideal and restrict to any

@@ -4431,3 +4431,5 @@ open LinearMatroid
 #print axioms FrontierRepair.counts
 #print axioms FrontierRepair.assign
 #print axioms FrontierRepair.keys
+#print axioms PacketSwaps.split
+#print axioms PacketSwaps.bound
