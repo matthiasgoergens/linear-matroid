@@ -14450,3 +14450,34 @@ SCORE_WINDOWS (1) ← MASK_SWITCH (2) ← SHARP_MASK section 3 ← LOCAL_CUT
 is checked link by link; the remaining imports under it are the block
 resampling lemma of SLACK_GRAPH and the stable-promotion cost 2L. The
 sections on exact answers and adaptive windows I only read.
+
+## SLACK_GRAPH: the theorem and the block version check
+
+Taking the calibration (existence of offsets with marginals p, in the
+limit) as given:
+
+* h_x(S) = E Var(b_x | keys outside S) is the probability of a 0 to 1
+  change on redrawing S, and by the orthogonal decomposition it is a
+  coverage function, so routing increments along any order sends at
+  most h_x(T) into any T.
+* Cuts. Redrawing outside A: old and new winners in A both lie in the
+  greedy answer of M|A, so gains are at most r(A) − p(A) in
+  expectation. Redrawing A: winners outside always contain the greedy
+  answer of M/A, so losses outside are at most
+  p(E−A) − r(E) + r(A) = f(A), and gains equal losses in expectation.
+* Degrees. Out-mass is at most h_x(E−x) ≤ p_x(1−p_x). Redrawing U_x
+  alone makes at most one exchange through x, so in-mass is at most
+  h_x({x}) ≤ p_x(1−p_x).
+* Total. With T the length of the upper interval on which greedy
+  takes x, the disagreement with R at x is E|T − p_x| ≤ E|T − T'|
+  = 2 h_x(E−x); then D ≤ E|B − R| = E|B △ R|/2 ≤ Σ w.
+* Blocks. With private redraws outside each block the pieces B^D ∩ D
+  are independent, r(Z) ≥ |B ∩ Z|, and the expected number of labels
+  of B lost is Σ_x h_x(E − block(x)), the routed mass.
+* Use in SHARP_MASK: every edge joins two components, so it is
+  separated by the mask with probability at least t, and summing both
+  cut directions over the mask gives mass ≤ 2S/t.
+
+Nothing wrong found. The chain under SCORE_WINDOWS (1) is now checked
+down to two primitives I have not reopened: the calibration argument
+here and the 2L cost of a stable promotion.
