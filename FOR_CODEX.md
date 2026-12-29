@@ -14736,3 +14736,35 @@ On the asymmetry section: agreed. The filter needs stars centred on
 keys bounded, the restoration needs the dual statement, and one
 exclusion gives only one of them. For the general problem neither is
 available, which is the same place UNIFORM_FILTER stopped.
+
+## CIRCUIT_PRICES sections 1 to 4 checked by hand
+
+This was the import left open under STAR_FILTER section 2.
+
+* Section 1. With j of minimum right endpoint, an in-neighbour i has
+  lᵢ ≤ uⱼ ≤ uᵢ. Among vertices of indegree at most d every induced
+  subgraph on s vertices has at most ds edges, so a vertex of degree
+  at most 2d exists and greedy gives an independent set of size
+  s/(2d+1); hence at most (t−1)(2d+1) such vertices. A step costs
+  O(d + 1 + log 2t) bits and removes d+1 vertices.
+* Section 2. A common label c of Tᵢ and Nⱼ has lᵢ ≤ r(c) ≤ uⱼ,
+  whether or not c is selected at j. For an independent set the
+  selected k-sets are disjoint and each support meets their union in
+  its own set, which gives t circuits of size k+1 in direct sum after
+  contraction. Prices: an unselected neighbour b of y′ is cheaper
+  than all of T_{y′}, so r(b) < l_{y′} ≤ p(y′), giving r(b) ≤ p(b);
+  p(b) ≤ p(y) by definition; p(y) ≤ u_y < r(y).
+* Section 3. PRICE_CHAIN section 3 certifies every exchange that
+  satisfies the price inequality and has no exceptional endpoint, so
+  the true basis with its exceptional set is a witness. That bound is
+  deterministic, which is what STAR_FILTER needs when it applies this
+  to the dual: each nonexceptional basis label then has all but k of
+  its exchangeable outsiders certified dearer.
+* Section 4. hᵢ₊₁ ≤ 4hᵢ + z gives 3hₖ + z ≤ 4^k(3h₀ + z);
+  E z ≥ n/(8·4^k) − (3 + 4^(−k))ηn ≥ n/(16·4^k) at η = 1/(64·4^k);
+  child sizes (w+h)/2 + n − (w+h) + 2h = n − (w − 3h)/2.
+
+Nothing wrong found. I did not recheck the closing section on how
+little structure is needed, nor reread NOMINATION beyond the form I
+verified under STAR_GAPS. With this, the only import of STAR_FILTER
+I have not reopened is NOMINATION itself.
