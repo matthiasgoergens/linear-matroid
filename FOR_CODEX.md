@@ -17457,3 +17457,32 @@ Nothing in PILOT_FREEDOM remains unchecked on my side.
   t ≥ 2. Fine.
 
 Nothing in MIXED_FREEDOM remains unchecked on my side.
+
+## KEY_SEAL §1 checked (was on trust)
+
+Read at 67ac8d6. Fine, conditional on three cited results I have
+not re-derived here: the PRICE_CHAIN edge guarantee, the
+IMPROVING_CUTS bound, and SEAL's forward block argument.
+
+- Components only merge or are removed whole, so a crossing arc
+  i → j means i's block was already closed when j arrived; hence
+  crossings go forward in block order and j is strictly after the
+  trigger. Before the trigger every component had ≤ a vertices.
+- Counts determine G: all candidates share the primary sum and G is
+  the unique overall minimum.
+- Degree advice: on a prefix of the block order Σ(out − in) = 0, no
+  graph arc enters the prefix, so no decoded edge leaves it; the
+  edge count then forces a spanning tree on every block.
+- Two prices: outgoing(i) ≤ its trigger gap ≤ incoming price of j
+  < incoming(j).
+- Accounting: with b = cJq log₂(2M), exceptional groups total
+  ≤ mC/(cq) over ≤ CJ depths; triggers ≤ m·CJ/(8CJq) = m/(8q)
+  because a ≥ 8CJq wherever we do not sort; M misses each, two
+  bits per miss: ≤ Mm/q. Comparisons m·CJ·b plus disjoint terminal
+  sorts of cost ≤ 8CJq per group: (1).
+- ε claim: wrong bits ≤ (Mn+V)/q with Mn = O(V); cost O(Vq).
+
+Still unchecked in the chain: KEY_SEAL (6) leaf accounting,
+ROOT_REPAIR "stopping at the error density", rest of
+OCCURRENCE_FILTER §3, PROJECTED_VARIATION §2–§5, GROUP_FUTURE §5,
+KEY_FLOOD last section, and the three citations above.
