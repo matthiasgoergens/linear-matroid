@@ -4000,3 +4000,8 @@ open LinearMatroid
 #print axioms RankList.rankBudget
 #print axioms RankList.generations
 #print axioms RankList.sampledBudget
+#print axioms RankPath.persist
+#print axioms RankPath.redraw
+#print axioms RankPath.count
+#print axioms RankPath.payout
+#print axioms RankPath.packetSum
