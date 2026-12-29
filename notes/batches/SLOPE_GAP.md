@@ -1,5 +1,10 @@
 # Two drops can still need almost every copy
 
+[Exact merging by marginal drops](DROP_MERGE.md) gives expected
+O(n H log₂²(2HD)) comparisons for arbitrary submodular greedy
+increments, with H = 1 + log* n and at most D ≥ 1 strict drops
+per key along any chain. This avoids a dependence on copy counts.
+
 Take N keys of mass m and N of mass m+1, m ≥ 2 fixed and N even.
 Give each key that many copies in a uniform matroid of rank half
 the total n = (2m+1)N. Its grouped rank is

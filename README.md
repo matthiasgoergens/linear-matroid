@@ -20,6 +20,9 @@ This is a research record, not a claim to have settled the literature.
   expected O(n H log₂(2H)) comparisons for total rank or count error O(n),
   even with unbounded copies. [Combined passes](notes/repair/HYBRID_PASSES.md)
   give the density-dependent bound for larger batches.
+* [Exact greedy increments by marginal drops](notes/batches/DROP_MERGE.md)
+  handles real-valued submodular functions in expected O(n H log₂²(2HD))
+  comparisons, with at most D strict marginal drops per key along a chain.
 * [Short witnesses](notes/projections/SMOOTH_COLOURS.md) give expected O(n log₂(2H))
   comparisons when releases of any fixed size cover a fixed fraction on each
   remaining minor. A universal coverage guarantee on two-base inputs would

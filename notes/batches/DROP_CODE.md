@@ -1,5 +1,10 @@
 # Count the drops, forget the prices
 
+[Exact merging by marginal drops](DROP_MERGE.md) gives expected
+O(n H log₂²(2HD)) comparisons for arbitrary submodular greedy
+increments, with H = 1 + log* n and at most D ≥ 1 strict drops
+per key along any chain. This avoids a dependence on copy counts.
+
 A marginal can take exponentially many values and yet need only two
 bits in a joint description. The trick is to count changes along a
 **reconstructed** order. Counting along the hidden order would leave

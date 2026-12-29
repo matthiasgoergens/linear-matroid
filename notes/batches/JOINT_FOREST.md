@@ -1,5 +1,10 @@
 # One forest for a batch of matroids
 
+[Exact merging by marginal drops](DROP_MERGE.md) gives expected
+O(n H log₂²(2HD)) comparisons for arbitrary submodular greedy
+increments, with H = 1 + log* n and at most D ≥ 1 strict drops
+per key along any chain. This avoids a dependence on copy counts.
+
 [Iterating count repair](../repair/PRICE_ROUNDS.md) gives exact expected
 O(n + k H log₂²(2H)) comparisons and a separate bound of n H^(1+o(1))
 for k ≤ n H^c with any fixed c ≥ 0, H = 1 + log* n.

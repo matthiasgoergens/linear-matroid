@@ -26,6 +26,7 @@
 * [`DELETION_SPAN`](DELETION_SPAN.md) — One report survives every allowed deletion
 * [`DENSE_PROBE`](DENSE_PROBE.md) — Adaptive minimum bases with bounded rank defect
 * [`DROP_CODE`](DROP_CODE.md) — Count the drops, forget the prices
+* [`DROP_MERGE`](DROP_MERGE.md) — Exact greedy increments priced by marginal drops
 * [`GROUPED_PIVOT`](GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
 * [`GROUP_REPORT`](GROUP_REPORT.md) — Report a colour once, regardless of how many edges cross
 * [`HEAVY_KEY`](HEAVY_KEY.md) — A quadratic obstruction to signed rank forecasts

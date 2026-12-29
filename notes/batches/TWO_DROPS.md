@@ -1,5 +1,10 @@
 # When two drops really do mean two copies
 
+[Exact merging by marginal drops](DROP_MERGE.md) gives expected
+O(n H log₂²(2HD)) comparisons for arbitrary submodular greedy
+increments, with H = 1 + log* n and at most D ≥ 1 strict drops
+per key along any chain. This avoids a dependence on copy counts.
+
 Let f be a grouped rank on u keys. Use any known comparison order P.
 A legal context for x is a prefix ideal at which x is available.
 Suppose f_x decreases strictly at most twice along any nested chain

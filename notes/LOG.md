@@ -1,5 +1,11 @@
 # Research log
 
+[Exact merging by marginal drops](batches/DROP_MERGE.md) uses two
+extreme solutions to locate the keys affected by a crossing cover.
+This gives O(n H log₂²(2HD)) expected comparisons for arbitrary
+submodular greedy increments, H = 1 + log* n, D the maximum drop
+count along a chain, rounded up to at least one.
+
 [Square-root repair](repair/ROOT_REPAIR.md) gives the ordinary rate
 for batches of total rank O(n) on n keys. [Combined passes](repair/HYBRID_PASSES.md)
 improve the second logarithm of [packet rates](packets/PACKET_RATE.md)

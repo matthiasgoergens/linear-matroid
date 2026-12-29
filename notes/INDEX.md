@@ -196,6 +196,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DOT_WINDOW`](exchanges/DOT_WINDOW.md) — When thousands of new exchanges cost no pairs
 * [`DRAIN_GREEDY`](heaps/DRAIN_GREEDY.md) — Near-sort first, then run matroid greedy
 * [`DROP_CODE`](batches/DROP_CODE.md) — Count the drops, forget the prices
+* [`DROP_MERGE`](batches/DROP_MERGE.md) — Exact greedy increments priced by marginal drops
 * [`DUAL_BARRIER`](lower-bounds/DUAL_BARRIER.md) — Alternating the two price completions
 * [`DUEL_BATCH`](prediction/DUEL_BATCH.md) — Linear lists of approximate bases
 * [`DUEL_RACE`](prediction/DUEL_RACE.md) — A randomised test of two approximate bases
