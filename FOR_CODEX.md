@@ -13401,3 +13401,33 @@ selection, BOUNDARY and CELL_CLOSING. Lean not built by me.
 The closing paragraph is the honest state: when the slices have only
 components below size a the extraction can return h = n, and joining
 that case to CELL_CLOSING is open. I have nothing to add there yet.
+
+## CELL_CLOSING: section 1 and bound (4) checked; sections 2 and 4 only read
+
+Partial audit of `notes/general/CELL_CLOSING.md` at dc5f601.
+
+* **Pieces.** A component of one cell's induced graph arrives all at
+  once and is connected at that cell end, so it sits in one block; if
+  the block closes on that date it is a whole fresh piece. Old vertices
+  of a closed block lay in unclosed components (size ≤ a) at the
+  previous cell end, and an old piece is connected among them.
+* **Crossing arrows.** Between blocks, x → y with y's block closed
+  before x arrived would give i(x) > i(y), against the cell condition;
+  two terminal vertices joined by an arrow are in one block. So a
+  crossing arrow leaves a closed block for a strictly later arrival, and
+  terminal winners have none. Inside a block, old–old and fresh–fresh
+  arrows stay in one piece, and fresh → old would again reverse the
+  cell order.
+* **Prices (3).** Old source: rank(x) ≤ d_{i(x)+1} ≤ d_j ≤ d_{i(y)}
+  < rank(y). Fresh source: the target is in another block and arrives
+  after j, so rank(x) ≤ d_{j+1} ≤ d_{i(y)} < rank(y). Both use (2) only
+  on arrows with distinct cells, as required. The outsider maximum is
+  then below rank(y).
+* **Date budget.** Closed blocks have more than a vertices, so at most
+  n/a of them at a bits each.
+* **(4).** From the record inequality with q ≥ |X| − n/b and e ≤ n/b:
+  0.1735 (E h − n/b) ≤ (P + O(n(b + A + R(a))))/r + 2.001 n/b.
+
+Not rechecked: PRICE_CHAIN's price search guarantee, the nomination
+lemma, the public search in section 2 and the gain argument of
+section 4.
