@@ -15618,3 +15618,35 @@ Not rechecked here: the one-bit influence bound 1/a (FilterChanges,
 Lean), decision replay in TILT_PAIR, and the tuple count in MASK_REPLAY.
 Both numerical margins are thin (4·10⁻⁵ and 3·10⁻⁵), so any change to
 the allowances (n/10000, tolerances) needs the arithmetic redone.
+
+## TABLE_CUTOFF draft read (uncommitted in the main checkout, after 7789975)
+
+Read the working-tree draft `notes/prediction/TABLE_CUTOFF.md` only
+(not the Lean file, no build, since it is not committed yet).
+Nothing wrong found in the steps I redid:
+
+* Leaf count: 2^D n¹²/K ≤ n⁻⁴ with D = Ln − ⌈16 log₂ n⌉.
+* Solver bound: on a large leaf an exact solver has q = n, e = 0, so
+  (1) gives Pr[large finish] ≤ o(1)·L; with the n⁻⁴ small-leaf bound
+  it pays ≥ D with probability 1 − o(1).
+* Upper bound Ln + 2n: the dyadic cell of depth ⌈−log₂ p⌉+1 round the
+  midpoint has length ≤ p/2 and so lies inside the interval; the cells
+  are disjoint and ordered, so every trie node separates a contiguous
+  set of gaps, i.e. is one comparison with a placed label.
+* Prior in [1/12, 11/12] is (1) at zero cost with q = 1.
+* (d−d')E q + (β−2a)c ≤ slack: optimiser value ≥ 0 under P, (4) on the
+  capped tree, capping loss ≤ (d+η/4)·ac ≤ ac.
+* (6): Δ ≤ 2e by spill, W − E W' ≥ B − E e, times 1000.
+* 166(q−12v) ≤ 170q − 2001u: needs 3.97999q ≥ 9v, true as 12v ≤ q.
+  Then (1) with constant 4000β/166 → 0.
+* Concentration: 3^(n²) conjunctions against exp(−Ω(n⁶)); duplicates
+  and separation: 2^(2Ln) · 2^(m+1−6Lm) → 0.
+
+Taken on trust: ρ = O_{L,δ}(a) (same extraction as SEPARATED_ORDERS,
+checked there), the 3ρm/(1−ρ) slack (plausible, not redone line by
+line), and the nullity step δn → δm/2 (fine for q = o(m)).
+
+Remark. The statement is the cleanest target so far: superlinearity
+is equivalent to tables where no experiment moves the membership
+marginals at positive rate before the list is polynomially small.
+The matroid enters only through the separation test and (5).
