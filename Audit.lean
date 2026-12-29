@@ -4580,3 +4580,6 @@ open LinearMatroid
 #print axioms SparseClocks.indices
 #print axioms SparseClocks.squareVolume
 #print axioms SparseClocks.hit
+#print axioms ReportGame.sound
+#print axioms ReportGame.complete
+#print axioms ReportGame.rounds

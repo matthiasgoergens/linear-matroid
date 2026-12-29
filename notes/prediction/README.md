@@ -52,6 +52,7 @@
 * [`REBASE`](REBASE.md) — Which part of a random minor should we keep?
 * [`RECORD_RATE`](RECORD_RATE.md) — What would the hardest priors have to look like?
 * [`RELEASE_TAIL`](RELEASE_TAIL.md) — How likely is a random contraction to miss a set of winners?
+* [`REPORT_GAME`](REPORT_GAME.md) — A two-way test for the general linear-comparison question
 * [`RESERVE_BUCKETS`](RESERVE_BUCKETS.md) — Small probe batches give small optimisation problems
 * [`RESERVE_CORE`](RESERVE_CORE.md) — Easy probes can hide an arbitrary auxiliary optimum
 * [`RESERVE_SPLIT`](RESERVE_SPLIT.md) — Half the anchors by moving one outsider at a time

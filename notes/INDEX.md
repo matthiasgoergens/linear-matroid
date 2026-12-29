@@ -756,6 +756,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`REPAIR_FRONTIER`](repair/REPAIR_FRONTIER.md) — One prediction on the original instance
 * [`REPLAY_CUTS`](boundaries/REPLAY_CUTS.md) — A random displacement matching pays for local competition
 * [`REPLAY_LIMIT`](repair/REPLAY_LIMIT.md) — The exact threshold for two-rate signed ticket accounting
+* [`REPORT_GAME`](prediction/REPORT_GAME.md) — A two-way test for the general linear-comparison question
 * [`REQUEST_SLACK`](boundaries/REQUEST_SLACK.md) — Pair requests with extra rank
 * [`RESERVATION_PATHS`](projections/RESERVATION_PATHS.md) — When can we hide a batch by changing its prices?
 * [`RESERVE_BUCKETS`](prediction/RESERVE_BUCKETS.md) — Small probe batches give small optimisation problems
