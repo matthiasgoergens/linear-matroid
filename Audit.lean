@@ -3793,3 +3793,9 @@ open LinearMatroid
 #print axioms RootRepair.grid
 #print axioms RootRepair.discount
 #print axioms RootRepair.hybrid
+#print axioms DropMerge.boundary
+#print axioms DropMerge.packet
+#print axioms DropMerge.zeroMeet
+#print axioms DropMerge.filter
+#print axioms DropMerge.frozen
+#print axioms DropMerge.size
