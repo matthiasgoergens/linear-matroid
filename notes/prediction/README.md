@@ -9,6 +9,7 @@
 * [`BATCH_SPILL`](BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
 * [`BATCH_WINDOWS`](BATCH_WINDOWS.md) — Which wrong guesses can cancel together?
 * [`BUCKET_PROBES`](BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
+* [`CAP_RECORD`](CAP_RECORD.md) — Hard priors must resist splitting at every scale
 * [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CLEAN_POSTERIOR`](CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap

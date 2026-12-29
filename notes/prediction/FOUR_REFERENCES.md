@@ -1,5 +1,7 @@
 # Four public bases suffice for the partial prediction test
 
+[Charging for splits](CAP_RECORD.md) adds a connectivity profile at every scale, including within minor-closed classes.
+
 Write A(N) for the worst optimal expected comparisons per label through
 size N, with exact answers on every strict order. All structural work
 is free. Here is a narrower version of the [report game](REPORT_GAME.md).

@@ -4613,3 +4613,10 @@ open LinearMatroid
 #print axioms FourReferences.cancel
 #print axioms FourReferences.hard
 #print axioms FourReferences.easy
+#print axioms CapRecord.cut
+#print axioms CapRecord.scale
+#print axioms CapRecord.partition
+#print axioms CapRecord.charge
+#print axioms CapRecord.reports
+#print axioms CapRecord.sample
+#print axioms CapRecord.fragments

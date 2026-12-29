@@ -107,6 +107,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CAPPED_PIVOT`](certificates/CAPPED_PIVOT.md) — Stop expensive comparison covers early
 * [`CAP_BARRIER`](adaptive-tests/CAP_BARRIER.md) — One batch of capped matroid answers can miss the decisive pairs
 * [`CAP_PACKING`](prices/CAP_PACKING.md) — Group overlapping offers before forecasting a rank
+* [`CAP_RECORD`](prediction/CAP_RECORD.md) — Hard priors must resist splitting at every scale
 * [`CAP_REPLAY`](adaptive-tests/CAP_REPLAY.md) — The sampled overflow witnesses still need adaptation across requests
 * [`CAP_RETURNS`](prices/CAP_RETURNS.md) — One bill for a whole run of falling caps
 * [`CAP_WINDOWS`](prices/CAP_WINDOWS.md) — Read the changes from either end
