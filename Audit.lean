@@ -4055,3 +4055,4 @@ open LinearMatroid
 #print axioms SparseCover.errors
 #print axioms SparseCover.comparisons
 #print axioms SparseCover.extend
+#print axioms ThinCover.charge

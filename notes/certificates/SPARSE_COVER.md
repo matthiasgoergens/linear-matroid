@@ -1,5 +1,8 @@
 # One comparison transcript protects every small cover
 
+[Thinning the pilot](THIN_COVER.md) allows another O(n) arbitrary
+hidden active edges in the linear case, even a perfect matching.
+
 Fix a public bipartite graph on n labels. A column beats a row
 when it is cheaper, breaking ties by ID. Keep only edges where this
 happens. We may also include any public edges known to be active.

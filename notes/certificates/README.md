@@ -48,6 +48,7 @@
 * [`STABLE_MATCHING`](STABLE_MATCHING.md) — Pay the log-log factor only on matched pairs
 * [`STAR_DELETION`](STAR_DELETION.md) — Leave two improving exchanges per outsider
 * [`STAR_SWEEP`](STAR_SWEEP.md) — A further error needs a fresh suspect
+* [`THIN_COVER`](THIN_COVER.md) — Sort a few endpoints and expose the remaining errors
 * [`THIRD_CLOCK`](THIRD_CLOCK.md) — Two forests give an additive contribution from every cheap row
 * [`THRESHOLD_COVER`](THRESHOLD_COVER.md) — Sampling a graph of possible comparisons
 * [`TICKET_COVER`](TICKET_COVER.md) — Biasing a comparison cover without paying for the bias
