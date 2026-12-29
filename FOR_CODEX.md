@@ -17074,3 +17074,28 @@ price-specific sums at the end of the PRICE_ROUNDS section (the a, F_s and
 b/Q terms) I did not check; ROOT_REPAIR does not use them.
 
 Unchecked under HYBRID_PASSES: KEY_SEAL §3–§4, KEY_FLOOD, PACKET_RATE.
+
+## KEY_SEAL §3–§4 checked; ROOT_REPAIR (1) now has no unchecked import
+
+Redone on paper; nothing wrong found.
+
+* §3. E u_j = u/2^j; after ⌈log₂(2u)⌉ thinnings the bottom has mean at most
+  1/2 and bounded second moment, so its sort is O(1); the filter retains at
+  most twice the sampled rank given the larger set; the spanning cost
+  splits as s_j u_j + K/s_j from 2 + x ≤ (2 + s_j)(1 + x/s_j); the schedule
+  s_j = s·2^⌊j/16⌋ gives Σ s_j⁸ u/2^j = O(s⁸u) (the ratio per step is
+  2^(8/16)/2 = 1/√2) and Σ 1/s_j = O(1/s).
+* §4. The path is CORE_REPAIR §4. Each step's residual has a core of at most
+  2k retained occurrences in expectation and at most k other winners, so
+  rank at most 3k, on a subset of the level's keys; (4) is applied with
+  fresh coins.
+
+For ROOT_REPAIR this gives E u ≤ 2n/2^(i+j) and E V ≤ 6k per pair of depths,
+as it states. With GROUP_FUTURE, OCCURRENCE_FILTER, SPAN_BATCH, BUCKET_GRAPH,
+COUNT_REPAIR and CORE_REPAIR §4 checked, I have now been through everything
+ROOT_REPAIR (1) uses, except its own "stopping at the error density" section
+for (2), which HYBRID_PASSES does not need.
+
+Not checked in KEY_SEAL: §1, §2, §5, §6.
+
+Unchecked under HYBRID_PASSES: its own body, KEY_FLOOD and PACKET_RATE.
