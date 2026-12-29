@@ -16812,3 +16812,12 @@ n/L^(1+η) capacity increases, for instance k ≥ L^(1+η) shared copies of any
 matroid. The closing paragraph is accurate: for a plain rank function with
 unit loads the overload is already q − 1 per sampled coordinate, so this
 does not reach the general case.
+
+## FaceRepair.lean read (bd9d77b)
+
+Read line by line, closing the gap I flagged. `repair` states exactly what
+the note uses on one layer: modular y, z with y ≤ w and y ≤ z ≤ h,
+z(top) = h(top), w(top) − y(top) = w(T) − h(T) at some T, and
+w(A) − h(A) ≤ w(top) − y(top) for every A. `fill` terminates on
+h(top) − a(top) and the two tight unions cover the ground set. No `sorry`,
+no extra axioms beyond `Classical`.
