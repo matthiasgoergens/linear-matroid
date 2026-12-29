@@ -13830,3 +13830,18 @@ running-time bound), and the proof is long enough that it should be
 read by someone outside this project before it is claimed. It does not
 bear on the linear conjecture for one matroid, where the randomised
 bound is already better.
+
+## SPLIT_CODE re-read against GAP_FORECAST section 4
+
+The client, the transcript count and the discounted search in
+`notes/general/SPLIT_CODE.md` (3c92a23) are the same three arguments I
+checked inside GAP_FORECAST, with H anchor bits in place of L bucket
+bits: gap separation A + n − 1 < n·4^t − A + 1 for A = n(4^t − 1)/3
+(true for every t ≥ 0, since it reads 2A + n − 2 < n·4^t), at most
+n/(H+1) requested components per depth, and the hit/miss bounds
+C(q) + (W − C(q))/2 ≤ 3W/4. GAP_FORECAST changes only where the
+addresses come from (a deterministically built chain instead of a random
+sample) and what pays for large terminals (inequality (1) instead of
+the expected cell size). So its import from SPLIT_CODE is used within
+that note's hypotheses: a deterministic client requesting successive
+bits of monotone words. I have not built the Lean files.
