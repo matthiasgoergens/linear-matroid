@@ -16230,3 +16230,34 @@ projection whose rank is |S|, so "solve the sample approximately in
 O(n)" is a prediction problem of the same shape as the original at
 a comparable error rate. I do not see that the new target is easier
 than PREDICT; it is a cleaner statement of it.
+
+## HALF_VOTES core checked (closes the item trusted in SAMPLE_SCORE)
+
+No new Codex commit after d6a5d4c, so I redid the proof of the
+HALF_VOTES theorem (score ≥ s on every run) on paper. Nothing wrong
+found. Sections "Enlarging a solved sample" and "Finding a sample
+from ranks" were not rechecked; SAMPLE_SCORE does not use them.
+
+- Transfer i → j feasible iff every tight set containing j contains
+  i, including the two boundary cases ({j} at count two, E − i at
+  count zero). Transitivity, no arrows inside S, no frozen label
+  both receiving from and sending to S.
+- Vote = count when released alone: the un-deleted twin enters iff
+  some sampled copy in its circuit is dearer (an arrow from S), and
+  the un-contracted copy leaves iff a cheaper sampled non-member is
+  in its cocircuit (an arrow to S).
+- Closure lemma 2|G ∩ A| ≥ c(A). The note cites one-sided lifting;
+  the point that needs care is that closure is assumed for the
+  current basis B but used for B' = (B − A) ∪ L with L the local
+  optimum inside A. It does transfer: for outside y with cheaper-
+  than-y part "cheap" of A, y ∈ span((B − A) ∪ (B ∩ cheap)), and
+  L ∩ cheap spans cheap in the minor because a minimum basis
+  restricted to a cost prefix is a basis of the prefix. Then a local
+  winner outside the global optimum would have a cheaper label in
+  its cocircuit, inside A (contradicting L) or outside (contradicting
+  the transferred closure). The incoming version follows by
+  complements and 2|G| = n.
+- Counting: A = D ∪ P gives 2u + l + p ≤ |P| − p, dually for N;
+  votes minus twice errors is at least s.
+
+With this, SAMPLE_SCORE rests on one unaudited import, SHARED_PADDING.
