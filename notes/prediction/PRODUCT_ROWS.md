@@ -1,5 +1,7 @@
 # One comparison short, with a linear allowance for mistakes
 
+[Larger groups](GROUP_ROWS.md) raise the one-bit error allowance to 11.55% and approach the full repair threshold with a constant number of bits saved.
+
 Suppose someone hands you a table of possible weight orders.
 You can always spend comparisons trying to identify the row. Can you
 save even **one bit** by asking only for an approximate optimum?

@@ -24,6 +24,7 @@
 * [`DUEL_SAMPLE`](DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
 * [`FAR_HALVING`](FAR_HALVING.md) — Halving the number of distant pairs
 * [`FRACTIONAL_PROBES`](FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
+* [`GROUP_ROWS`](GROUP_ROWS.md) — How many bits can approximate optimisation save?
 * [`GROWING_CONFLICTS`](GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
 * [`HIDDEN_PIVOT`](HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
 * [`LAST_BIT`](LAST_BIT.md) — Can a basis save one bit over identifying the order?

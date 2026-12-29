@@ -22,7 +22,7 @@ inductive Cut (ok : α → β → Bool) (D : Nat) :
       Cut ok D r (xs.filter (fun x => !q x)) j →
       Cut ok D (.ask q l r) xs (i+j)
 
-private theorem splitHits (ok : α → β → Bool) (q : α → Bool) (l r : Tree α (List β)) (xs : List α) : hits ok (.ask q l r) xs =
+theorem splitHits (ok : α → β → Bool) (q : α → Bool) (l r : Tree α (List β)) (xs : List α) : hits ok (.ask q l r) xs =
         hits ok l (xs.filter q) + hits ok r (xs.filter (fun x => !q x)) := by
       unfold hits
       induction xs with

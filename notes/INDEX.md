@@ -326,6 +326,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GROUP_PRICES`](ideals/GROUP_PRICES.md) — The exact cost of making labels interchangeable
 * [`GROUP_REPLAY`](entropy/GROUP_REPLAY.md) — Replay a whole group from its latest sampled member
 * [`GROUP_REPORT`](batches/GROUP_REPORT.md) — Report a colour once, regardless of how many edges cross
+* [`GROUP_ROWS`](prediction/GROUP_ROWS.md) — How many bits can approximate optimisation save?
 * [`GROUP_VICTIMS`](sampling/GROUP_VICTIMS.md) — Certifying extra losers with correlated samples
 * [`GROWING_BALLS`](channels/GROWING_BALLS.md) — Grow blocks when Gaussian comparison fails
 * [`GROWING_CONFLICTS`](prediction/GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus

@@ -4538,3 +4538,6 @@ open LinearMatroid
 #print axioms ReplayLimit.Witness.step
 #print axioms ReplayLimit.Witness.margin
 #print axioms ProductRows.transfer
+#print axioms GroupRows.chord
+#print axioms GroupRows.pairPrice
+#print axioms GroupRows.suffix

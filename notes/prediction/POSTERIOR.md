@@ -1,5 +1,7 @@
 # How much do we need to learn per comparison?
 
+[A stronger variance cutoff](GROUP_ROWS.md#the-posterior-on-a-hard-block) allows 0.1155 n in place of n/192 and a lower bound of 0.087 on every minority probability.
+
 [A two-sided test](DECISION_TEST.md) gives local inequalities for a counterexample and a way to rule one out using cheap exits.
 
 [Noisy majorities](../sampling/NOISY_CORE.md) allow mistakes in a recursive
