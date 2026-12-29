@@ -13670,3 +13670,36 @@ PIVOT_ESCAPE (used in the application paragraph) is taken as given.
 * **(3).** A label of X rejected in (M/C)|X is spanned by C plus cheaper
   members of X, all of which are in Z or are cheaper live labels, so the
   rejection is correct against the contract-all-Z target.
+
+## Is the repair constant linear in the predictor cost? Traced; yes, down to one import
+
+LOCAL_RECORD direction 2 (R(N) = O(1/a)) needs the ticket-repair bill to
+be O((1 + C) n) when the predictor costs C comparisons per label, with
+the implied constant independent of C. I traced where C enters
+TICKET_REPLAY at dc5f601.
+
+* **Fresh predictions.** One per requested solve; total requested volume
+  at most 1600 n by generations, so 1600 C n.
+* **Training.** TILT_PAIR section 2: at most 1 + 1/(2η²) blocks (initial
+  uncertainty n/4, each block lowers it by η²n/2), each costing k C with
+  k the number of training masks from mask replay at accuracy η²/6. With
+  η = a/50000 fixed this is K·C per label of the current problem. The
+  Markov cap must be read as a large constant times C n, not times n,
+  when C is not bounded. Training recurs each round on the current residual, and the
+  sum of current sizes over rounds is at most
+  (αn + (β−α)k)/a because every round pays for a rate-a pilot. So the
+  training total is O(K C n).
+* **Hypothetical solves, filters, scans.** Batched set extrema and the
+  skip rule: O(n) per round with constants that do not involve C.
+* **Minimax.** The game is finite for each matroid and mask because the
+  training tree is capped; the cap scales with C but the argument does
+  not otherwise use its size.
+
+So the bill is linear in C provided the number k of training masks in
+MASK_REPLAY depends only on the accuracy and not on the budget of the
+replayed experiment. I have not rechecked MASK_REPLAY; that is the one
+remaining import under "1/a = Θ(R(N))".
+
+No change is needed in TICKET_REPLAY, whose theorem has C = O(1);
+LOCAL_RECORD already says that capping multiplies the training cost by
+an absolute constant, which is the right reading.
