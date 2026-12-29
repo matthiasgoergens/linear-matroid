@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Predicting before identifying the row](notes/prediction/TABLE_CUTOFF.md) gives a sharper dichotomy. If linearity fails, on some uniform tables every strategy abstaining below n¹² remaining rows earns at most a vanishing reward per comparison.
+
 [Universal samples](notes/sampling/FILTER_PORTFOLIO.md) reduce the randomness for recursive sample selection to O(1 + log log log n) bits. Filtering still uses additional coins.
 
 [Separated tables](notes/prediction/SEPARATED_ORDERS.md) reduce the general question to predicting five sixths of the answer on one uniform hidden row of a public table of n² 2^(Ln) distinct orders.

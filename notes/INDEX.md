@@ -885,6 +885,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SWITCH_COVER`](prediction/SWITCH_COVER.md) — One error budget across a whole tree of changing bases
 * [`SWITCH_TIMES`](pivots/SWITCH_TIMES.md) — A soft reporting problem equivalent to matroid optimisation
 * [`SYNC`](heaps/SYNC.md) — Sync heaps without soft heaps
+* [`TABLE_CUTOFF`](prediction/TABLE_CUTOFF.md) — When predicting a basis requires almost identifying the row
 * [`TABLE_PROBES`](structure/TABLE_PROBES.md) — Read the interface bits instead of listing the item types
 * [`TABLE_RANK`](structure/TABLE_RANK.md) — Linear comparisons from a tree of submodular tables
 * [`TABLE_ROUNDS`](projections/TABLE_ROUNDS.md) — Finding the splitting columns by nominating disagreements

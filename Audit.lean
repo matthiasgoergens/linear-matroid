@@ -4259,3 +4259,9 @@ open LinearMatroid
 #print axioms SeparatedOrders.length_bound
 #print axioms FilterPortfolio.transfer
 #print axioms FilterPortfolio.shrink
+#print axioms TableCutoff.cleanup
+#print axioms TableCutoff.stop
+#print axioms TableCutoff.robust
+#print axioms TableCutoff.transfer
+#print axioms TableCutoff.expected
+#print axioms TableCutoff.timeout

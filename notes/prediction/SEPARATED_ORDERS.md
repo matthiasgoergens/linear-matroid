@@ -1,5 +1,7 @@
 # One hidden row of a separated table
 
+[The row identification bound](TABLE_CUTOFF.md) strengthens this to arbitrary partial guesses and a lower bound approaching the information needed to identify the entire row.
+
 Here is a finite game that would decide the general expected comparison
 question if we could settle it uniformly. There is no unknown probability
 distribution to construct, no repeated orders and no need to return a

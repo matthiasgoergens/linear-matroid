@@ -1015,3 +1015,4 @@ import LinearMatroid.PathFilter
 import LinearMatroid.TotalExtrema
 import LinearMatroid.SeparatedOrders
 import LinearMatroid.FilterPortfolio
+import LinearMatroid.TableCutoff
