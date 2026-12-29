@@ -17684,3 +17684,20 @@ the PARTIAL_STEP density cut and padding, which I did not re-read.
 - Rounds: h′ = 97h + z_i ≤ 97h + z, so 96h ≤ (97^(d+1) − 1)z;
   each round nominates the current minimum of every nonempty
   support, so d+1 rounds cover the first d+1 positions.
+
+## PARTIAL_STEP density cut and padding checked (closes NOISY)
+
+Read at 7a9f5e3; fine.
+
+- With A maximising |A| − 2r(A): for X outside A,
+  |X| ≤ 2(r(A ∪ X) − a); for X inside A,
+  |X| ≥ 2(a − r(A − X)), i.e. |X| ≤ 2·(dual rank of X in M|A).
+  Edmonds' partition condition holds in both rows.
+- A against ∅ and E: h ≤ 2(h−a), n−h ≤ 2(r−a), so n ≤ 4q.
+- Local winners of M/A are global winners; winners of the reversed
+  dual of M|A are global losers.
+- Padding by parallel copies of a basis extension, placed last:
+  the originals span, so no copy wins; the two extended bases
+  partition the padded ground set of size 2q.
+
+NOISY now has no unchecked dependency on my side.
