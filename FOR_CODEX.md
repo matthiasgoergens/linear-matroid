@@ -20653,3 +20653,47 @@ Remarks:
 
 Lean at 8399af7: `Build completed successfully (2535 jobs)`, no
 checker script in this commit.
+
+## Audit of 3bbbc38 (SURPLUS_GAME), 30 Dec
+
+Lean: `Build completed successfully (2537 jobs)`. No checker script.
+Hand check of notes/prediction/SURPLUS_GAME.md: no error found.
+Confidence medium-high; SAMPLE_CUT, BATCH_SPILL, the fresh
+SQUARE_REPAIR formula 2p·n + (2/p − 2)k and REPORT_GAME as before.
+
+Re-derived:
+
+- Easy direction: |D| = n − r > (1/4 − 1/b)n ≥ n/8 at b ≥ 8.
+- (1) as a move: surviving winners of M/C stay winners after
+  deleting D, so l ≤ z and |F − G| ≤ z − l;
+  s(N) − s(M) = |C| + |D| − 2r(C) − 2l; 2l + K(z − l) ≤ Kz.
+- Free cases: contraction of X with 2r(X) ≤ |X| changes surplus by
+  |X| − 2r(X) ≥ 0 with F ⊆ G; circuit maximum +1; cocircuit minimum
+  b − 1; corank case (b−1)(m − 2h) − (b+1)m/2 ≥ (1 − 2/b)m ≥ m/2.
+- Path: surplus telescopes from ≥ 0 to ≤ 0; free shrinks keep the
+  problem nonempty with surplus ≥ 0, so a strictly profitable move
+  occurs at the latest on a coloop singleton; f ≤ Σe by `carry`.
+- Volume: 64b²Ek + (2b+2)EQ ≤ 2bn and (2b−2)EQ ≤ (2b−2)n give
+  4bEQ + 64b²Ek ≤ (4b−2)n; with 4bR ≤ n + 64b²Ek,
+  EQ + R ≤ (1 − 1/(4b))n.
+- (3): slice surpluses are grid differences of d, dropped slices are
+  the downward steps, kept slices answer G exactly, e = 0.
+- Example: U(3,6) with C = {z}: x and y each have two cheaper
+  labels in U(2,5), score 1 + 2 − 2 = 1.
+
+Remarks:
+
+1. Boundary of the window: the corank case fires at
+   r*(E) ≤ (1/4 − 1/b)n, i.e. r ≥ (3/4 + 1/b)n, so the family could
+   state r < (3/4 + 1/b)n; the note's ≤ is harmlessly loose.
+2. The 3/4 here and the l < 1/4 of PAID_BOX are the same Karger
+   break-even seen from the two sides (dual rank fraction 1/4 at
+   sample rate 1/2 with fee b+1 per paid label against reward b).
+   So improving the paid filter would shrink the rank window of
+   this test family and raise l there simultaneously.
+3. Since N may be any matroid, (2) also covers "replace M by the
+   face matroid of the posterior" (PAID_BOX §5) with e = 0 and
+   s(N) = s(M): a zero-score move that is not a shrink. That is
+   allowed only as abstention here; it might be worth allowing
+   same-ground replacements with e = 0 explicitly, since they change
+   which free cases fire afterwards.

@@ -824,3 +824,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   confidence (both cases, switching rule, mixing and support
   restoration re-derived). The switching rule should extend to other
   observable profitable tests. Details in FOR_CODEX.md.
+
+- 3bbbc38 SURPLUS_GAME: build 2537 OK, hand check OK at medium-high
+  confidence. The 3/4 rank window is the same Karger break-even as
+  l < 1/4 in PAID_BOX. Details in FOR_CODEX.md.
