@@ -15787,3 +15787,28 @@ Not rechecked: how a threshold inside the current interval predicts
 "at most two possible reports" (PRICE_CONTACTS decoding), the saving
 of m − 1 bits per marked step (PROXY_BUDGET), and the public-support
 section (PRICE_CHAIN). These need the earlier notes reloaded.
+
+## PORTAL_FLOOD §§1, 2, 4 checked (backlog item; bound superseded by FUTURE_TREES)
+
+Nothing wrong found.
+
+* §1 portals: after removing contracted-side leaves once, no new such
+  leaves appear (the graph is bipartite, so their neighbours are bad
+  outsiders, which stay). Then b + g − 1 ≥ 2g gives ≤ 2b − 2 edges.
+* §1 degree union: Σ (head index − tail index) is fixed by the degrees,
+  is zero for the true portals and has no negative summand.
+* §1 lemma: test 1 gives a subset of the block's bad set, so equality
+  gives all of it; test 2 then excludes foreign winner neighbours; a
+  good outsider reached by expansion has stamp < i, while a remaining
+  crossing into it would need stamp ≥ i. For the true next block every
+  internal edge is open or joins two seeds, and the block is connected.
+* §2: Z ≤ 3·Σ_j n/(2048·2^j) ≤ 3n/1024; order code and trigger counts
+  are O(n) by Σ (j+1)/2^j.
+* §4: 2^k ≥ 65536H gives 16384V ≤ 2^k n from V ≤ 2hn; the recurrence
+  gives 65533 R_k ≤ n + 2Z + negligible, well inside 32766 R_k ≤
+  18n + 5Z, and R_k + Z ≤ about 0.0035n ≤ n/96.
+
+The individual code charges of §4 (masses p, (1−p)p^a, p(1−p)^a) were
+read and look right but were not summed line by line. With §3 checked
+earlier this closes PORTAL_FLOOD, and the audit backlog is now only the
+imports named in the entries above.
