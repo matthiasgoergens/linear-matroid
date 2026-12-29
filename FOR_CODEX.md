@@ -13431,3 +13431,50 @@ Partial audit of `notes/general/CELL_CLOSING.md` at dc5f601.
 Not rechecked: PRICE_CHAIN's price search guarantee, the nomination
 lemma, the public search in section 2 and the gain argument of
 section 4.
+
+## CELL_CLOSING sections 2 and 4, and the nomination lemma: checked
+
+This completes the audit of `notes/general/CELL_CLOSING.md` (dc5f601),
+apart from PRICE_CHAIN's price-search guarantee, which I still take as
+given.
+
+* **Nomination (STAR_GAPS, first section).** Let x be a local winner of
+  the projection onto U ∪ L(U). A cheaper live label y is either in
+  B − U, or listed, or an omitted outsider. In the last case every
+  x' ∈ U on y's fundamental circuit has x' < y certified, so
+  x' < y < x and y lies in span((B−U) ∪ {cheaper rows of U}). Hence all
+  cheaper live labels lie in span((B−U) ∪ cheaper listed labels), which
+  does not contain x. So x wins in M with Z deleted, with no optimality
+  of B used. Restoring Z changes at most |Z| winners.
+* **True witness for the public search.** One group per piece, U the
+  retained winners and L(U) the live outsiders of the piece. Arrows
+  inside a piece stay inside its list; arrows between pieces avoiding
+  the at most n/b exceptional vertices are certified; winners outside X
+  belong to no group. Projection onto U ∪ L(U) is a minor of the piece
+  projection (contract the dropped winners, delete the dropped
+  outsiders). Fresh pieces are whole cell components of the remaining
+  graph, hence covered by the promise; old and terminal pieces have size
+  at most a. Total at least |X| − n/b, and the larger polarity has
+  |X| ≥ h/2.
+* **Section 4.** Record inequality on the selected public family:
+  E[d q − Σ C/r] ≤ O(bn)/r + 2.001 n/b per experiment. For the lower
+  bound, an assigned component N has all its winners in X and no erased
+  arrows, so it is a whole component of its cell in the remaining graph;
+  it is either a fresh piece (charge C(N), by minor monotonicity after
+  exceptions) or part of an unclosed block of size at most a (charge
+  R(a) per label). Summing both polarities gives
+  D − 2dn/b − 2nR(a)/r. The constant: d/2 − 1/25 = 0.04675.
+* Minor monotonicity of the absolute cost by placing contracted labels
+  first and deleted labels last is correct, and the dual statement
+  follows by reversal and complement.
+
+**Remark on the BUCKET_RETRY / CELL_CLOSING dichotomy (no new result).**
+As far as I can see both branches still pay a recursive rate at scale
+about log n. In the large-component branch the slices must have size
+b ≥ a = log₂(n/b) for any component to qualify, and the two scans then
+cost R(b) per label. In the tiny-component branch the bill contains
+R(a). So joining them as they stand gives a recursion of the shape
+R(n) ≤ c·R(O(log n)) + O(1) with c from repair, which is no better than
+the general bound unless c can be made 1 + o(1) or the R(a) term is
+replaced by something that does not solve the small problems exactly.
+That is the same wall as before, seen from this side.
