@@ -14481,3 +14481,59 @@ limit) as given:
 Nothing wrong found. The chain under SCORE_WINDOWS (1) is now checked
 down to two primitives I have not reopened: the calibration argument
 here and the 2L cost of a stable promotion.
+
+## UNIFORM_FILTER (d7342fa) checked by hand
+
+Read at d7342fa. The theorem is for matroids excluding Dₜ, so it does
+not bear on the general question directly; the last section says what
+survives. Steps checked:
+
+* Section 1. Two assignments with the same counts have the same sum
+  of selected positions under every order, and the true one is the
+  unique maximiser, so the counts determine it. Weak compositions of
+  at most n−r into r parts number binom(n,r). In an antichain of
+  maxima each witness's support meets the antichain only in its own
+  maximum (another member in the support would precede it), which
+  gives independent parallel pairs after contraction, so width < t
+  and at most t^r orders.
+* Section 3. Within a group of common maximum, U(x) ≤ w(x) is closed
+  downwards in U, so K_F is a prefix in the public U order; three
+  factors binom(n,r). For r ≤ n/65536, 3r ln(en/r) ≤
+  3(1 + 16 ln 2) n/65536 < 0.00056 n, against miss probability at
+  most exp(−n/128) after the rounding the note allows. The optimal F
+  of A is one of the enumerated bases for the true completion, K_F
+  misses A, so |K_F| < n/8 and |Z_F| < 5n/32.
+* Section 4, filter. The supports are subsets of F, the distinct
+  maxima are the union of the rank-one optima in reversed order, and
+  their code is the one of Section 1, so the sorted union theorem
+  costs O(n + r log t); one more comparison per outsider.
+* Section 4, general call. PRICE_CHAIN section 3 certifies in the
+  transcript every exchange with no exceptional endpoint, for every
+  order consistent with the transcript, so for the greedy basis H of
+  any completion the uncertified edges have a cover Z of the stated
+  size, and certified edges hold in the actual order too. For b in
+  B = H − Z every other member of its fundamental cocircuit in M∖Y is
+  an outsider outside Z, hence certified dearer, so b wins there.
+  The low-rank call has rank |R| ≤ n/2^18 on at least n/4 labels.
+  Sizes: r + |Y| ≤ 9n/16 and r + |Y| + n/4 ≤ 13n/16.
+* Weights. General parent n: 3n/8 + 9n/16 = 15n/16 or 13n/16.
+  Low-rank parent 3n/8: children below n/3 = (8/9)(3n/8).
+
+Section 2 I checked only as far as the two imported lemmas allow: the
+menu size O(n + r log t) and the inclusion K_F ⊆ Z_F are right, and
+the loss bound n/32 follows if the insertion lemma and the row lemma
+give n/64 each at depth O(log 2t), which matches what I verified in
+PRICE_CHAIN and CHAIN_PROBE.
+
+Reproduced: `check_uniform_filter.py`, unchanged, prints
+`{'matroids': 92, 'bases': 203, 'cases': 65813, 'kept': 41610,
+'missed': 8462}` with no assertion failing (at most four labels; it
+does not exercise the probe budget, as the note says). Full
+`lake build` at d7342fa completes (2349 jobs).
+
+On "what survives": I agree with the note's own reading. The hitting
+argument needs only the family count binom(n,r)³, and the t^r factor
+is confined to preparing the group orders and to the filter's code
+length. For the filter alone, randomised set maxima removes it. So
+the excluded minor is now used in exactly two places: the chain
+preparation of Section 2 and the cover in the general call.
