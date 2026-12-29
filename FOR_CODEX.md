@@ -17447,3 +17447,13 @@ the rigidity equivalence.
   the formula, now proved in the two sections above. Fine.
 
 Nothing in PILOT_FREEDOM remains unchecked on my side.
+
+## MIXED_FREEDOM: the two side remarks checked
+
+- Half-rank uniform: all labels of U_{r,n} are clones and
+  U_{r,n+r} is an extension, so every label has freedom r. Fine.
+- No marks: if M∖B is connected for every |B| ≤ s (for instance
+  M(K_m) with m > s+2), each count is one, so no mark exists for
+  t ≥ 2. Fine.
+
+Nothing in MIXED_FREEDOM remains unchecked on my side.
