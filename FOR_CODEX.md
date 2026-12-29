@@ -14046,3 +14046,36 @@ GROWING_BALLS, which I only read.
 
 So the status of SLACK_CODE (2) on my side is: plausible and locally
 consistent, not independently verified.
+
+## GAP_REPLAY checked by hand (sections 1, 2, 3 and 5; section 4 uses the stopped path simulator)
+
+`notes/pivots/GAP_REPLAY.md` at 8da28a7. No error found.
+
+* **(1).** A basis of minimum total bucket index has all exchanges weakly
+  forward. After collapsing the known labels of each bucket to an
+  anchor, a component of internal arcs holds at most one anchor, so the
+  spanning trees have at most f edges and the degree lists cost
+  O(f + k). The index sum over realised arcs equals that of the true
+  forest, zero, and each arc contributes a nonnegative amount, so the
+  realisation is internal; its edge count makes it spanning. A component
+  with no anchor is a whole slice component made of holes, hence larger
+  than b: at most f/b fixed-width indices.
+* **(2).** Going from level j to j−1 the holes are exactly the labels
+  removed at j, each label is a hole once, bucket counts sum below
+  2^(D+1), and the fixed-width term is at most (f_j/b)·D per level.
+  The hypothesis on component sizes is used for the matroid after level
+  j−1, as stated.
+* **(3).** This is the CLEAN_POSTERIOR Version 1 budget with z = 0; the
+  same arithmetic gives q + c/R + e ≤ 14.5 P/R, inside 32 P/R.
+* **(5).** In the A history every predecessor of x ∈ X lies in X ∪ C, so
+  winners of N = (M/C)|X win globally: R·rank(N) ≤ 12 s₁. In the B
+  history all of C precedes X, so losers of N lose globally:
+  R(|X| − rank(N)) ≤ 12 s₂. With differing masks the two minors differ
+  in rank by at most |Y|.
+
+Section 4's conclusion (4) combines (2), (3) and the stopped path
+simulator; I checked the first two and the simulator's discount step
+only in its SPLIT_CODE form. The observation at the end of section 4
+is a clean statement of what is left on this line: with D ≤ b and
+linear preparation, many removals force Ω(Rq) bits of entropy in their
+exit dates.
