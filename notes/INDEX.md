@@ -453,6 +453,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
 * [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
 * [`MIXED_FIBRES`](sampling/MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?
+* [`MIXED_FILTER`](sampling/MIXED_FILTER.md) — Packing connected minors with a long circuit and a long cocircuit
 * [`MIXED_PEEL`](boundaries/MIXED_PEEL.md) — Choosing the cheaper certificate separately for every label
 * [`MIXED_TABLE`](projections/MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`MIXED_TESTS`](exchanges/MIXED_TESTS.md) — Change the common basis before testing
@@ -907,6 +908,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TILE_PIVOT`](layouts/TILE_PIVOT.md) — Turning local optimum bases into a low-rank representation
 * [`TILT_PAIR`](sampling/TILT_PAIR.md) — Converting weak predictions into certified progress
 * [`TIMED_PATHS`](exchanges/TIMED_PATHS.md) — Reserve one vertex of each path
+* [`TOTAL_EXTREMA`](batches/TOTAL_EXTREMA.md) — Two candidates suffice when the total price error is small
 * [`TOWER_REPLAY`](entropy/TOWER_REPLAY.md) — Sparse samples still agree after adversarial erasure
 * [`TRACE_ERASURE`](lower-bounds/TRACE_ERASURE.md) — Charge just the failed tests
 * [`TRANSPOSE_FOREST`](graphic/TRANSPOSE_FOREST.md) — Turning predecessor supports around

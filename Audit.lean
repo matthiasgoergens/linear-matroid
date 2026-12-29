@@ -4249,3 +4249,8 @@ open LinearMatroid
 #print axioms PathFilter.children
 #print axioms PathFilter.dense
 #print axioms PathFilter.pathCircuit
+#print axioms TotalExtrema.discard
+#print axioms TotalExtrema.paid
+#print axioms TotalExtrema.budget
+#print axioms TotalExtrema.interval
+#print axioms TotalExtrema.dense

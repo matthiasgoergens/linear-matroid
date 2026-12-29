@@ -68,6 +68,7 @@
 * [`SPARSE_PACKETS`](SPARSE_PACKETS.md) — Repair by the number of wrong coordinates
 * [`SUBMODULAR_PIVOT`](SUBMODULAR_PIVOT.md) — Choose one cover with a submodular cost
 * [`TENT_REPAIR`](TENT_REPAIR.md) — Recurse on the marked keys too
+* [`TOTAL_EXTREMA`](TOTAL_EXTREMA.md) — Two candidates suffice when the total price error is small
 * [`TREE_CHARGES`](TREE_CHARGES.md) — A tree of charges for arbitrary suspect lists
 * [`TWIN_CUTS`](TWIN_CUTS.md) — Small circuits and whole-component pivots can stall together
 * [`TWO_DROPS`](TWO_DROPS.md) — When two drops really do mean two copies

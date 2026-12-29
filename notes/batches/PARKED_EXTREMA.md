@@ -1,5 +1,9 @@
 # Parking the few keys that can beat a forecast
 
+[Connected witnesses](../sampling/MIXED_FILTER.md) give deterministic O_k(n log₂(2t))
+comparisons when no direct-sum minor has t small connected components
+each containing both a long circuit and a long cocircuit.
+
 [Paths with a common cut](../sampling/PATH_FILTER.md) give deterministic O_k(n log₂(2t))
 comparisons when a direct sum of t circuits of size k+1 is excluded
 as a minor, for every fixed k. The dual exclusion alone also suffices.

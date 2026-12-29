@@ -1,5 +1,9 @@
 # One excluded sum of circuits suffices for deterministic filtering and optimisation
 
+[Connected witnesses](MIXED_FILTER.md) give deterministic O_k(n log₂(2t))
+comparisons when no direct-sum minor has t small connected components
+each containing both a long circuit and a long cocircuit.
+
 **Theorem (written proof).** Fix k ≥ 2. Let t ≥ 1 and suppose a matroid
 on n elements has no minor equal to the direct sum of t circuits of
 size k+1. An exact minimum basis takes deterministic worst-case
