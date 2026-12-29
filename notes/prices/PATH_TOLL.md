@@ -1,5 +1,8 @@
 # Which labels can afford their own path through interval minors?
 
+[Selecting a union of paths](../pivots/RELAY_FOREST.md#picking-blocks-from-unrelated-branches)
+lets us abandon siblings without sending their depths.
+
 [Keeping selected rows](../certificates/ROW_BLOCKS.md) lets us abandon
 expensive parts of an unknown decomposition. Here is a path test for
 **individual labels**. Its cost takes no average over the paths we

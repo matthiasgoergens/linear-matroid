@@ -1,5 +1,8 @@
 # Pay only for components that still need an address
 
+[Arbitrary stopping depths](RELAY_FOREST.md) allow an early stop at
+one label while deeper requests still use paths through it.
+
 Think of searching for prices among sorted pivots. Some prices are
 already located. Others we may never need. Can a label of the second
 kind help us search for another price without paying for its own

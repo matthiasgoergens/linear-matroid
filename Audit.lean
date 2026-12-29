@@ -3968,3 +3968,8 @@ open LinearMatroid
 #print axioms AnchoredForest.cuts
 #print axioms AnchoredForest.budget
 #print axioms AnchoredForest.variableBudget
+#print axioms RelayForest.decode
+#print axioms RelayForest.reaches
+#print axioms RelayForest.layer
+#print axioms RelayForest.size
+#print axioms RelayForest.budget
