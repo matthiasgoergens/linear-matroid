@@ -17199,3 +17199,31 @@ So for PILOT_THRESHOLD, PILOT_BREADTH, FACE_REPAIR and FORCED_DEMAND the only
 step I have not redone anywhere in the dependency chain is the FLOOD-style
 union-of-arc-sets block decoder used in KEY_FLOOD (and two older items in
 FUTURE_TREES: the SEAL projection identity and the PREDICT recursion).
+
+## FLOOD §2 stamp test and §3 block decoder checked
+
+This is the decoder KEY_FLOOD inherits. Redone on paper; nothing wrong found.
+
+* Stamp test. A good internal outsider is not a geometric exception, so it
+  is at or before anchor t_i and its stamp is below t_i. A good external
+  head of a crossing from i has a resolved forecast f ≥ t_i, and that anchor
+  is at or before the trigger, hence strictly cheaper, so its stamp is at
+  least t_i. With t_i = 0 every vertex of the block is an exception and so
+  bad, which is consistent.
+* Degree argument. For any edge set with the sent degrees, winner degree
+  minus outsider degree over a block prefix counts edges leaving the prefix,
+  since nothing in the graph enters it; the true value is zero. So the
+  union of all such sets stays inside blocks and contains the recorded
+  tree edges.
+* Traversal. From an outsider every adjacent winner is in the same or an
+  earlier (already removed) block. From a winner, good outsiders pass the
+  stamp test exactly when internal, and union edges are internal. Every
+  root-to-vertex tree path is available because a step into a bad outsider
+  is a recorded edge. So exactly block i is recovered.
+
+KEY_FLOOD's version with two roles per group and slots lo/hi is the same
+argument with s_i in place of t_i.
+
+With this, the dependency chain of the four pilot notes is rechecked end to
+end apart from two older items inside FUTURE_TREES: the SEAL projection
+identity and the PREDICT repair recursion.
