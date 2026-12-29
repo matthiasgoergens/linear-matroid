@@ -15563,3 +15563,32 @@ FILTER_PORTFOLIO.
 Not checked: the last paragraph's use of GAP_FORECAST for the count
 of random bits. Build at 7789975: 2365 jobs, success, the one known
 linter warning. Nothing wrong found in either note.
+
+## BUCKET_RETRY guarantee checked
+
+The import of SEPARATED_ORDERS (b = 1, S the listed sequence,
+k ≥ 4/δ).
+
+* Menu. Mask and rank set cost 2n bits; a bucket of s survivors
+  spanning g holes meets at most 2 + g/b grid buckets, and the spans
+  are disjoint, so addresses cost at most 2n + n. Total B + 5n.
+* Votes. Pivots are at least b + 1 apart in rank, so an address
+  contains at most one pivot and a record votes for one gap or two
+  adjacent ones. Vote mass is at most 2W.
+* Two medians. Each miss at a weighted median halves the remaining
+  vote mass, so after two misses at most W/2 is left, and doubling
+  the records that still have a vote does not raise the total. On S
+  the true gap is always among the true branch's votes, so it
+  survives and gains a bit per failure: at most B + 13n failures on
+  S in the whole run.
+* Stopping. A label of S still pending failed once per pass, so
+  t|S ∩ U| ≤ D, and attempts on S are at most D. With
+  (k+1)D ≤ A ≤ min(tn, G + th) this gives t ≥ kD/h and
+  t ≥ (k+1)D/n, hence (1).
+* Cost. At most (k+1)D + n attempts of four comparisons, plus linear
+  selection for the pivots.
+
+Nothing wrong found. I did not recheck the last section (the
+reduction on arbitrary matroids). With this, the only import of
+SEPARATED_ORDERS I have not rechecked in this session is the ticket
+theorem behind R(N) = O(1/a) in LOCAL_RECORD.
