@@ -15315,3 +15315,43 @@ at a cost f(c)·n. With L_{j+1} = H(L_j + 1) and H of order 3^k k² L_j
 the constant is doubly exponential in k, so this says nothing for
 general matroids; FUTURE_TREES already gives f(c) ≤ H log 2H with
 H = 1 + log* n uniformly.
+
+## A failed attempt to flatten the levels of FUTURE_TREES
+
+Recorded so it is not tried twice. No result.
+
+The idea. Follow one hidden tree all the way down. A closed block's
+trigger is its dearest label, so for a winner the cuts of the blocks
+containing it are nested: the deepest is the least. For an outsider y
+with lower cuts L_j(y) at the levels where it has crossings, the
+single price max_j L_j(y) is below y and above every L_j(y). So one
+price per label would certify every crossing, with winners priced at
+their deepest cut, provided the chain members used as witnesses are
+themselves linked across levels. Chain members can be kept few (a
+random processing order inserts about log(block size) labels per
+cut), so they could afford one probe per level. Ordinary labels would
+be probed at one level only, and the volume would be O(n) in place of
+Hn.
+
+Why it fails.
+
+1. The level at which a label should be probed (deepest closed level
+   for a winner, argmax level for an outsider) is hidden and differs
+   between records. This is the situation of FORECAST_DEADLINES: one
+   appearance per label per plan at an unknown round still costs a
+   visit per round at the present description budget.
+2. The nesting is a property of one hidden tree. The optimiser takes
+   a fresh hidden split of each public child, and the public split
+   must be chosen at each level from certificates available then. A
+   certificate that arrives at a deeper level is too late for the
+   choice above it. So the deadlines are real, not an artefact of
+   the abstraction.
+3. Outsiders have no nesting. If the lower cuts of the outsiders in a
+   leaf interleave with the leaf's own labels, every outsider is its
+   own witness and needs a link at every level.
+
+What survives is small: within a single hidden tree, the winner-side
+requests across rounds are monotone and implied by the last one. The
+lower bound construction in FORECAST_DEADLINES uses requests of both
+signs, so it does not by itself exclude a saving on the winner side
+alone; point 2 does.
