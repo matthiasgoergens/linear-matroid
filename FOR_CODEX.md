@@ -13307,3 +13307,55 @@ quickselect, threshold location): they are exactly the gifts shown
 here to be worthless on the record. It also means a hard instance
 cannot be detected by global order statistics; the hardness, if any,
 sits inside intervals of size about N/k.
+
+## LOCAL_RECORD checked by hand (main b4e4f8c)
+
+Everything in `notes/prediction/LOCAL_RECORD.md` that is argued in the
+note itself checks. Lean was not built by me. Imports taken as given:
+the linearity of the repair constant in the predictor cost (TILT_PAIR,
+capped training, batched updates) and the BATCH_SPILL identity s ≤ e.
+
+* **Choice of price.** At a = 0 the record is 0 (sort for free, and a
+  point-mass prior has W = 0). At a = 1 the rank-one pair with a fair
+  order has V = 1 (guessing costs one expected error whatever the mask,
+  comparing costs one) and W = 1/2, so the record is at least
+  (1 − η/2)/2 = 1/2 − η/4 > d. V is a minimum of finitely many functions
+  linear in (π, a), the prior simplex is compact and there are finitely
+  many instances, so the record is continuous and the intermediate value
+  exists. Monotonicity in a is not needed.
+* **Both directions of the price.** Exact solver: V ≤ a n R(N) and
+  V = dn + ηW ≥ dn at the maximiser, so d ≤ a R(N). Conversely
+  V ≤ dm + ηW ≤ (d + η/4) m = 0.17375 m on every instance, the tree set
+  is finite (depth at most C(m,2)), so minimax is exact and the mixed
+  predictor makes at most 0.174 m expected errors at 0.174 m / a
+  comparisons on each order. Minors are smaller, so the ceiling N is
+  enough for the repair recursion.
+* **(3).** Composite predictor: V ≤ ac + E Σ V_j + E[e + s], with
+  V_j = d·size_j + η W_j − g_j. Total variance gives
+  kept posterior variance = W − B − U, and replacing a kept bit by its
+  auxiliary bit moves t(1−t) by at most the disagreement probability, so
+  E Σ W_j ≤ W − B − U + E s. Substituting and subtracting dn + ηW gives
+  (3) exactly, including the coefficient (1+η) on s.
+* **Consequences.** Sole child: ηB ≤ ac. Certificates: e = s = 0.
+  Majority guess: d ≤ (2+η) min(p,1−p), and 0.1735/2.001 = 0.086707.
+  No tight set: with f(S) = 0, G ∩ S is the optimum of the restriction
+  and G − S the optimum of the contraction (contract the elements of
+  G ∩ S one at a time, the rest of S becomes loops), so k = e = s = c = 0
+  and g = 0 forces both children to attain the record.
+* **(4).** H ⊆ opt(M|Q) because a label not spanned by P plus the lighter
+  part of X is not spanned by the lighter part of Q. Both sizes then
+  follow as written. (2) uses X = S △ T exactly and submodularity of f.
+  (5): k = |X| − r(Q) + r(P), errors at most the lower slack. Dual
+  nullity: r(E) − r(E−X) winners reported with no error. Girth:
+  k = 1, c = t − 1, e = 0.
+* The maximiser has n ≥ 1 + d/a: a single label has record 0, the
+  matroid is connected, so it has a circuit.
+
+**Consistency remark on the Reed-Muller candidate (not evidence either
+way).** In RM(r, 2r+1) an affine subspace of dimension j = r + c√r has
+m = n^{1/2+o(1)} points and nullity a constant fraction of m (the
+binomial tail). The nullity bound a m R(m)/d then demands
+R(n^{1/2+o(1)}) = Ω(R(N)). Any R of polylogarithmic growth or slower satisfies that, and the general
+bound already forces R to be far slower. Girth √(2n) and self-duality
+are likewise compatible. So LOCAL_RECORD does not exclude the candidate
+and does not single it out.
