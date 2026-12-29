@@ -15410,3 +15410,26 @@ MIXED_FILTER.
 
 Nothing wrong found. "An inconsistent guessed rank tree can be
 dropped" also settles my remark 1 on PARKED_EXTREMA.
+
+## SEAL projection identity checked
+
+The last item I had only argued where it was used.
+
+* Section 1. G − U is independent and G ∩ U spans U in the
+  contraction, so G ∩ U is a basis of M_G(U). For b in G ∩ U and y
+  in U − G, (G ∩ U) − b + y is a basis there exactly when G − b + y
+  is independent in M, so the fundamental graph is the induced one.
+  Contraction and restriction on disjoint sets commute, which gives
+  the statement about projecting again inside U.
+* Section 4, slices. With no arc from a winner of the suffix V to an
+  outsider of the prefix U, A ∩ U spans U. A ∩ V raises the rank of U
+  by its full size, hence of every subset of U by submodularity, so
+  contracting it does nothing on U. Applying both to a block B with
+  prefix U' and suffix V gives M_A(B) = (M / U') restricted to B.
+* The three bullets of Section 1 (connected blocks whose trigger
+  deletion leaves components of size at most a, forward crossings,
+  winners below their trigger) follow from the insertion order as
+  stated.
+
+With this and the set maxima citation, every step from FUTURE_TREES
+to the exact expected bound has been checked by me.
