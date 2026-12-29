@@ -3853,3 +3853,8 @@ open LinearMatroid
 #print axioms FreeShore.fixed
 #print axioms FreeShore.distance
 #print axioms FreeShore.ambiguous
+#print axioms ProjectedShore.collision
+#print axioms ProjectedShore.unique
+#print axioms ProjectedShore.omitted
+#print axioms ProjectedShore.live
+#print axioms ProjectedShore.belongs
