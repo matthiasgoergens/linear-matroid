@@ -425,3 +425,12 @@ passes. Linear for bounded private blocks plus a shared cost with few
 capacity increases; general case untouched, as the note says. Since the last
 entry also rechecked: LAYER_DEMAND sampling argument, COUNT_REPAIR symmetric
 copies, SQUARE_REPAIR size bound. Details in FOR_CODEX.md.
+
+## Audited at b8e2958
+
+FORCED_DEMAND: redone on paper, no error found (one wording point on why
+D_B(∅) = 0). Build 2399 jobs success; ForcedDemand.lean read. Updated
+checker read and run, passes. A sharper pilot error bound and a sensitivity
+criterion; the general case is untouched, as the note says. Since the last
+entry also checked: FaceRepair.lean, GROUP_FUTURE §1–§4 (not §5, and the
+CHAIN_PROBE row lemma on trust). Details in FOR_CODEX.md.

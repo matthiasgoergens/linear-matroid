@@ -16899,3 +16899,47 @@ On trust inside §3: the CHAIN_PROBE row lemma (the ONLINE_MERGE coding lemma
 I checked earlier). Not read: §5.
 
 For HYBRID_PASSES this leaves KEY_FLOOD, PACKET_RATE and ROOT_REPAIR.
+
+## FORCED_DEMAND checked (b8e2958)
+
+Redone on paper. Nothing wrong found.
+
+* D_B. The shortfall is maximised at Y = G_B because visible increments are
+  0 or 1. Σ D_B ≤ g is f(G, z) ≥ |G|. Each D_B(∅) is ≥ 0 and their sum is
+  ≤ g(∅) = 0. Sandwiching r(X) = |G ∩ X| at z_X gives both equalities.
+* (1). H is submodular with H(∅) = 0. On a layer the Lean `signed` statement
+  gives a signed modular p ≤ h, tight at the top, of norm h(top) − 2·min h;
+  I re-derived the norm from `repair` (the clipped mass is the overload of w
+  over h + w, which is −min h). Layers sum to H(full) + 2Z. Concatenation
+  needs only submodularity of H. The corrected objective is bounded below by
+  Σ a_B|G_B ∩ X| + (H − p)(z) with equality at z_X.
+* Sharper than FACE_REPAIR because D_B ≤ u_B with equality on the chain.
+* Monotone maximisers: matches `largest`. (2) from Σ D_B(A) ≤ g(A) and
+  equality at T; 0 ≤ R_B ≤ D_B(full) ≤ s. (3) is the two-point expectation.
+* (4). R_B(A⁺) − R_B(A⁻) ≤ s(J⁺ − J⁻), then (3) for J, then covariance with
+  Σ(a_B − 1), whose variance is m(q − 1).
+* Range of J ≤ t. Distinct sensitive flips give distinct steps (layer, time)
+  of the monotone layer walks, and the concatenation in layer order is one
+  increasing hidden chain, each such step changing the table of the flipped
+  block at G_B.
+* Recursion. Mistakes ≤ 2·E e ≤ 2st√(v(q−1)) ≤ v/d² for the stated q; pilot
+  cost vP/q ≤ 4s²t²d⁴P when q < P.
+
+Build at b8e2958: 2399 jobs, success, no new warnings. ForcedDemand.lean
+read: `signed`, `largest`, `bias` say what the note uses. Updated checker
+read and run:
+
+    Counter({'samples': 6660, 'positive equality': 697, 'positive slack': 624, 'instances': 150, 'strict improvement': 25})
+
+It now also asserts cost ≤ new bound ≤ old bound, nested maximisers under
+every single coin flip, and E Z ≤ E bias ≤ s·Cov on the same 150 seeded
+instances. It does not test the range bound t or the recursion.
+
+One wording point: "every D_B vanishes at empty since F_B(∅,z) = 0 and its
+visible increments are at most one" gives only D_B(∅) ≥ 0; the vanishing
+needs Σ D_B(∅) ≤ g(∅) = 0 from the line above.
+
+Scope: linear when the table-change count t satisfies t² ≤ n/L^(1+η) on
+bounded blocks, and a sufficient condition in terms of own-coin sensitivity.
+As the note says, the naive presentation of a general matroid still has
+linear overload, so the main question is untouched.
