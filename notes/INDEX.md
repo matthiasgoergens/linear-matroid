@@ -685,6 +685,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PROXY_GAPS`](entropy/PROXY_GAPS.md) — How much order do the exchange witnesses need?
 * [`PROXY_LOAD`](certificates/PROXY_LOAD.md) — Change the matroid before counting the exchanges
 * [`PRUNED_FORECAST`](pivots/PRUNED_FORECAST.md) — Stop forecasting a block as soon as it finishes
+* [`PUBLIC_BUCKETS`](pivots/PUBLIC_BUCKETS.md) — One fixed balanced partition for a hard prior
 * [`PURE_VOLUME`](pivots/PURE_VOLUME.md) — Hidden intervals without a stopping test
 * [`QUOTA_FORECAST`](ideals/QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
 * [`QUOTA_FOREST`](heaps/QUOTA_FOREST.md) — Scheduling jobs on a tree of quotas

@@ -1,5 +1,7 @@
 # Bound the worst prefix after seeing the order
 
+[Public buckets](PUBLIC_BUCKETS.md) gives a modified hard prior with one fixed balanced partition into a tower of buckets, correct after O(n/R) expected deletions.
+
 On the [local record](../prediction/LOCAL_RECORD.md) at comparison price
 1/R, write G for the true minimum basis, p for its membership probabilities
 and f(A) = r(A) − p(A). Let Xⱼ be the first j labels in the actual order.

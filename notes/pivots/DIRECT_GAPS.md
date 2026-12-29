@@ -1,5 +1,7 @@
 # Go straight to the final gaps
 
+[Public buckets](PUBLIC_BUCKETS.md) gives a modified hard prior with one fixed balanced partition into a tower of buckets, correct after O(n/R) expected deletions.
+
 [Transferring the full prediction budget](GRID_DEFICIT.md) replaces exact solves with noisy predictions and gives simultaneous hardness on long intervals around most labels.
 
 On the hypothetical [hard priors](../prediction/LOCAL_RECORD.md)

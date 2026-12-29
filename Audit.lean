@@ -4566,3 +4566,7 @@ open LinearMatroid
 #print axioms HindsightSlack.fork
 #print axioms HindsightSlack.triangle
 #print axioms HindsightSlack.close
+#print axioms PublicBuckets.overflow
+#print axioms PublicBuckets.charge
+#print axioms PublicBuckets.learn
+#print axioms PublicBuckets.hit
