@@ -16,6 +16,7 @@
 * [`FACE_VOTES`](FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](FACE_WIDTH.md) — When is an approximate sample solve good enough?
 * [`FRACTIONAL_RELEASE`](FRACTIONAL_RELEASE.md) — What must a winning release hit?
+* [`GREEDY_CONTRACTION`](GREEDY_CONTRACTION.md) — Choose fractional contractions by running greedy on another matroid
 * [`GROUP_COLOURS`](GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`HALF_RELEASE`](HALF_RELEASE.md) — Predict from the excess movement of two bases

@@ -1,5 +1,7 @@
 # When random contractions must expose the same winners
 
+[Choosing a basis of packets](GREEDY_CONTRACTION.md) allows a matroid constraint on which packets are contracted and gives a rank test with prescribed fractional marginals.
+
 Take a basis B, shuffle it and release its elements one at a time
 from contraction. Each release exposes one more member of the true
 optimum W. How much can this permutation of W depend on the shuffle?

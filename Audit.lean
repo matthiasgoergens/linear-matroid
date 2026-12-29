@@ -4284,3 +4284,8 @@ open LinearMatroid
 #print axioms FlatSupport.credit
 #print axioms FlatSupport.reserve
 #print axioms FlatSupport.total
+#print axioms GreedyContraction.earlier
+#print axioms GreedyContraction.redraw
+#print axioms GreedyContraction.release
+#print axioms GreedyContraction.charge
+#print axioms GreedyContraction.overload
