@@ -1,5 +1,8 @@
 # Learning where two possible answers can disagree
 
+[Dense eligibility plus sparse exceptions](DENSE_ASSIGNMENT.md) allows
+a bounded-induced-matching graph on top of a sparse assignment system.
+
 [Unions with large, overlapping operands](UNION_ROUTES.md) admit
 expected linear comparisons for arbitrary mixtures of paving, dual
 paving and bounded-size matroids with linear total incidence. The

@@ -1,5 +1,8 @@
 # Dense exchange graphs without sorting the cover
 
+[Private fallback assignments](../adaptive-tests/DENSE_ASSIGNMENT.md#an-application-to-comparison-covers)
+give a relative result for actual covers even on long staircases.
+
 Consider a public bipartite graph of proposals on n labels. An edge
 is active when its column beats its row (strictly cheaper, with public
 tie breaking). For example these may be the improving exchanges at

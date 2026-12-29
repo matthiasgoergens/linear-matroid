@@ -188,6 +188,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DELAYED_BOUNDARY`](boundaries/DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge
 * [`DELAY_PACKS`](structure/DELAY_PACKS.md) — Deterministic linear comparisons by delaying packs and replaying the exchanges
 * [`DELETION_SPAN`](batches/DELETION_SPAN.md) — One report survives every allowed deletion
+* [`DENSE_ASSIGNMENT`](adaptive-tests/DENSE_ASSIGNMENT.md) — Exact selection with dense eligibility and sparse exceptions
 * [`DENSE_PROBE`](batches/DENSE_PROBE.md) — Adaptive minimum bases with bounded rank defect
 * [`DENSE_RANK_COVER`](certificates/DENSE_RANK_COVER.md) — Finding a hidden contraction by its private neighbours
 * [`DENSE_SEAL`](general/DENSE_SEAL.md) — Nominate or describe a smaller forest

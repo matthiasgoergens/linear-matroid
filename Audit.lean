@@ -4061,3 +4061,7 @@ open LinearMatroid
 #print axioms OrderedBlocks.loss
 #print axioms OrderedBlocks.accept
 #print axioms OrderedBlocks.relative
+#print axioms DenseAssignment.product
+#print axioms DenseAssignment.narrow
+#print axioms DenseAssignment.sound
+#print axioms DenseAssignment.split
