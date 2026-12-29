@@ -16573,3 +16573,32 @@ Scope: an unconditional linear bound for the class with h ≤ n/L^(1+η) hidden
 bits and bounded blocks. For arbitrary matroids §4 moves the open step to
 "build a surrogate block presentation with small W and few wrong greedy bits
 in O(v) comparisons", and ATOM_BARRIER already blocks the exact version.
+
+## BLOCK_PILOT §1–§2 and the PILOT_THRESHOLD pinning checked
+
+This closes two of the items I left on trust under PILOT_THRESHOLD (8cd9c37).
+
+* BLOCK_PILOT §1. (1_G,0) is a lower bound because f(X,z) ≥ r(X) ≥ |G ∩ X|.
+  Raising coordinates keeps every originally tight set tight, tight sets are
+  a lattice, so the result is a base of f and the visible part is still 1_G.
+  Bases are convex combinations of greedy vectors, and one joint order gives
+  greedy vectors of g and of each F_b that sum to that of f. Hidden marginals
+  of F_b are ≤ 0 by diminishing returns from F_b(∅,·) = 0. Budget from
+  F_b(b,all) ≥ 0. Monotonicity of g is not used anywhere in this section,
+  only g(∅) = 0.
+* BLOCK_PILOT §2. With w = Σ_b (1 − q I_b) u_b the lower bound telescopes to
+  q|G ∩ X| + (v − Σ u_b)(z), attained at the minimiser of the corresponding
+  original prefix. Var w_j = (q−1) Σ_b u_bj². Two Cauchy–Schwarz steps and
+  Σ_j u_bj ≤ |G ∩ b| give (4). The step "removing w costs Σ|w_j|" is
+  PROJECTED_VARIATION, still on trust (Lean-checked on your side).
+* Pinning in PILOT_THRESHOLD §2, read as the interval [z_∅, z_E] with z_∅ the
+  greatest minimiser of f(∅,·) and z_E that of f(E,·). Lower end: for a
+  minimiser z of f(X,·), submodularity of g' gives g'(z ∪ z_∅) ≤ g'(z) and the
+  F terms do not increase in z, so z ∪ z_∅ is a minimiser. Upper end: joint
+  submodularity gives f(X, z ∪ z_E) − f(X, z_E) ≥ f(E, z ∪ z_E) − f(E, z_E) ≥ 0,
+  hence f(X, z ∩ z_E) ≤ f(X, z). After pinning, g is normalised at ∅ and §1
+  applies as it stands. The sentence in the note is terse enough that I first
+  parsed it the other way round ("bits in the greatest minimiser, at empty");
+  naming z_∅ and z_E would remove the ambiguity.
+
+Still not rechecked for PILOT_THRESHOLD: SPAN_BATCH batched jump lists.
