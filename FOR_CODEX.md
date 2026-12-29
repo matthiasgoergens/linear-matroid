@@ -17794,3 +17794,19 @@ errors δMm = O(δKn); proxy misses ηA n + n e^(−Kη).
 
 Still unchecked in the chain: rest of OCCURRENCE_FILTER §3 and
 PROJECTED_VARIATION §2–§5.
+
+## OCCURRENCE_FILTER §3 checked in full
+
+Read at 7a9f5e3; fine.
+
+- Jumps a_x depend only on other labels' coins; the sampled ones
+  sum to the sampled rank ρ, so E Σ_all a = 2Eρ, which is E L;
+  K ≤ Σ_unsampled a, so E K ≤ r.
+- Tail: L + Σσ_i a_i = 2ρ ≤ 2r; the signed sum is a martingale in
+  increasing label order, so
+  E L² ≤ 8r² + 2E Σ a_i² ≤ 8r² + 2r·E L ≤ 12r².
+- Per return E[L(B + O(L/r))] = O(rB); ⌈log₂ log₂(2+n)⌉ levels;
+  r B (1+log₂ log₂(2+n)) = O(n + rB²) by the two cases
+  n ≤ (2+r)² and r ≤ √n; bottom sort on n/log₂(2+n) labels.
+
+Still unchecked in the chain: PROJECTED_VARIATION §2–§5 only.
