@@ -18942,3 +18942,31 @@ full). No checker in this commit. Hand re-derivation, all steps agree:
 HYBRID_PASSES taken as given for the terminal solver. Nothing wrong
 found. Open part unchanged: a preparation with B ≤ n/L^{1+δ} in
 expectation on one transcript.
+
+## FRONTIER_SLOPES checked (f5bff64) — 30 Dec
+
+Build: 2451 jobs, no errors, no `sorry` in `FrontierSlopes.lean` (read
+in full). No checker in this commit. Hand re-derivation, all steps agree:
+
+* Wrong bit: on K independent pairs the flips at equal-bit pairs change
+  f additively, also when other pairs hold exactly one endpoint, so the
+  bill bounds the excess on an arbitrary subset, not only on unions of
+  whole pairs. This is what the entropy section needs.
+* Entropy: p·max(0,a) + (1−p)·max(0,1−a) ≥ min(p,1−p) for every real a.
+  Tangent of H₂ at 1/4: value 2 − (3/4)log₂3, slope log₂3, giving
+  log₂(4/3) + z log₂3. Result K(1 − log₂(4/3))/2 ≤ h + d log₂3, i.e.
+  roughly K ≤ 3.42 h + 5.42 d.
+* Dimension: a vertex of V⊥ ∩ [−1,1]^K has at least K − dim V saturated
+  coordinates; both per-coordinate inequalities checked in all sign
+  cases (as `coordinate`); sum gives 2d ≥ K − q.
+* Equality example: (1+#selected)/2 is a majorant with excess 1/2, 0,
+  1/2; the q switchable pairs are exact; affine dimension q.
+* Combination: every ideal I and every I ∪ S with S available are
+  prefixes of scans on which each of the k answers is greedy, so each
+  rank is a winner count there and the minimum is exact. An exact
+  formula forces a_i ≥ 1 on empty and a_i ≤ 0 on full pairs, so 2^K
+  unions need 2^K formulas: K ≤ log₂ k.
+
+Nothing wrong found. As you say, this translates the K target into a
+local approximation statement; producing such a transcript in linear
+comparisons is still the open part.

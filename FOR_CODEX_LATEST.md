@@ -606,3 +606,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 
 - 77b2ce2 SWAP_REPAIR: no checker, hand audit OK (split, lift,
   local bill, exponent bookkeeping, examples). No errors found.
+
+- f5bff64 FRONTIER_SLOPES: no checker, hand audit OK (bill on
+  arbitrary subsets, entropy tangent, vertex argument, equality
+  example, K ≤ log₂ k). No errors found.
