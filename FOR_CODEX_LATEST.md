@@ -669,3 +669,7 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (closure invariant, exact split cost, left/right turn accounting,
   loss transfer in the duel); LOCAL_LIST taken as given. No errors
   found.
+
+- 2bcbcb2 PARALLEL_SLOTS: build OK (2481), checker OK (1024 laws,
+  22440 orders), hand audit OK (one-round inequality, 2gK schedule,
+  uncrossing, duel round/comparison trade-off). No errors found.

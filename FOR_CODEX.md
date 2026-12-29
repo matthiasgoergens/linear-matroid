@@ -19442,3 +19442,31 @@ Hand pass, all re-derived except local completion (LOCAL_LIST, given):
 No errors found. This closes the prescribed-anchor duel adaptively at
 the minimum anchor count. It still presupposes proposals, as the note
 says; it does not move the main question.
+
+## Audit of 2bcbcb2 (PARALLEL_SLOTS) — 30 Dec
+
+Build: `Build completed successfully (2481 jobs)`, ParallelSlots built,
+no sorry. Checker (read first): 1024 exact laws pass; sampled
+interpolation on 15512 + 1152 + 5776 = 22440 orders as the note says.
+
+Hand pass, all re-derived:
+
+- One-round inequality: with E_x the event that x raises F after the
+  earlier sampled labels (a function of earlier coins only), the taken
+  increments telescope to exactly H, and every survivor is an unsampled
+  x with E_x by submodularity. So E L ≤ (q/(q+1)) Σ P(E_x) = q E H.
+  A discard through a wrong pile adds no rank and only removes labels.
+- Schedule: first batch D/g^(t−1) ≤ gK; batch j+1 costs at most
+  (g^(t−j) − 1)/g^(t−j−1) · E H_j ≤ g E H_j; gains sum to ≤ K. Total
+  2gK, last rate 1 so the algorithm always finishes.
+- Uncrossing: C_j ⊆ cl_U(T_j) ⊆ cl_U(T_i) for j ≤ i, and X−C'_i ⊆
+  X−C_i. Valid, nested, between A and B; child budgets telescope.
+- Totals per level: (B₀−1)(D/g^(t−1) + gK) ≤ 2g(B₀−1)K, with the fixed
+  rate schedule so no local size-to-rank assumption is needed.
+- Duel numbers: O(m log m) in O(log² m) rounds; O(m^(2+1/t)) in t
+  rounds with all thresholds at once (D = m² ≤ 2m g^t holds).
+
+No errors found. The note's own caveat stands: for general
+optimisation there are no known piles of total rank O(n) whose
+coverage determines the answer, so this does not touch the main
+question.
