@@ -14950,3 +14950,20 @@ PORTAL_FLOOD.
 Nothing wrong found. Two items remain under FUTURE_TREES: the online
 split code (six bits per insertion) and the inherited chain of
 PORTAL_FLOOD.
+
+## ONLINE_MERGE: the coding lemma checks
+
+With z the smaller side and w the larger: the message has
+2k + 2 bits; 2k ≤ Φ(z) + 2 since floor(log₂(z+1)) ≥ k − 1 (and
+directly at z = 0); and z + w + 1 < 2(w + 1) gives
+Φ(z+w) ≤ Φ(w) + 2. So 2k + 2 + Φ(x+y) ≤ Φ(x) + Φ(y) + 6. A request
+makes one list split and two index splits, 18 bits beyond the
+potential change; insertions do not lower the potential; the peel
+uses Φ(a) ≤ Φ(a−1) + Φ(1); and Φ(s) ≤ 2s bounds the final potential
+by twice the number of items. Hence 2(p+u) + 18r.
+
+In FUTURE_TREES each insertion makes one split of the cuts in a gap,
+so six bits per insertion plus twice the number of cuts, which is the
+6n + 2T used there. Only PORTAL_FLOOD's inherited chain now remains
+unopened under that theorem. The application sections of ONLINE_MERGE
+(bound (1) and public supports) I did not check.
