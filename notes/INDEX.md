@@ -731,6 +731,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHORE_LAYERS`](exchanges/SHORE_LAYERS.md) — A failed projection and a way to peel layers
 * [`SHORE_MAXIMA`](exchanges/SHORE_MAXIMA.md) — At most m maximum searches above a basis
 * [`SHORE_ROUNDS`](exchanges/SHORE_ROUNDS.md) — Find the deadlines that matter
+* [`SHORE_VARIATION`](exchanges/SHORE_VARIATION.md) — A linear total prediction error across projected solves
 * [`SHORT_CONFLICTS`](prediction/SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
 * [`SHORT_COVER`](lower-bounds/SHORT_COVER.md) — Predicting from short proofs without finding them
 * [`SHORT_RELEASE`](projections/SHORT_RELEASE.md) — One short explanation per winner can pay for a recursive sample

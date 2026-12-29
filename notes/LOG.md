@@ -1,5 +1,9 @@
 # Research log
 
+[Selective deadlines](exchanges/SHORE_VARIATION.md) give total prediction error
+at most 2m across all updates in one direction. Forcing all labels
+with the same prerequisite set can instead cost Ω(m^{3/2}) in error.
+
 [Adaptive deadlines](exchanges/SHORE_ROUNDS.md) target at most 2m labels per pass.
 A long run requires a chain of simultaneous winners with strictly
 increasing prerequisite sets.

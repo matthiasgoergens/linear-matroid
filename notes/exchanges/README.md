@@ -60,6 +60,7 @@
 * [`SHORE_LAYERS`](SHORE_LAYERS.md) — A failed projection and a way to peel layers
 * [`SHORE_MAXIMA`](SHORE_MAXIMA.md) — At most m maximum searches above a basis
 * [`SHORE_ROUNDS`](SHORE_ROUNDS.md) — Find the deadlines that matter
+* [`SHORE_VARIATION`](SHORE_VARIATION.md) — A linear total prediction error across projected solves
 * [`SHUFFLE_CUT`](SHUFFLE_CUT.md) — One shuffle splits every other shuffle
 * [`SLOT_BARRIER`](SLOT_BARRIER.md) — Eight exceptions can force linearly many false pairs
 * [`STABLE_PIVOTS`](STABLE_PIVOTS.md) — Pivot a set without sorting its pairs

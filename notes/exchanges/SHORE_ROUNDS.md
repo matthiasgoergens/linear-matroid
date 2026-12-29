@@ -1,5 +1,9 @@
 # Find the deadlines that matter
 
+[Selective deadlines](SHORE_VARIATION.md) give total prediction error
+at most 2m across all updates in one direction. Forcing all labels
+with the same prerequisite set can instead cost Ω(m^{3/2}) in error.
+
 Let W of size m > 0 cover all possible exchanges under a public
 comparison order P, with C its complement. Minimise with public tie
 breaking. Write U(x) for the strict W predecessors of x and v for
