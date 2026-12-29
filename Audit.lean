@@ -4627,3 +4627,6 @@ open LinearMatroid
 #print axioms SplitGame.stable
 #print axioms SplitGame.blocks
 #print axioms FlagPaths.colour
+#print axioms BlockTrails.balance
+#print axioms BlockTrails.cut
+#print axioms BlockTrails.cover

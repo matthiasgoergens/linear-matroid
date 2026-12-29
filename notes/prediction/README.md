@@ -8,6 +8,7 @@
 * [`AUXILIARY_PAIRS`](AUXILIARY_PAIRS.md) — How much can auxiliary problems cancel?
 * [`BATCH_SPILL`](BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
 * [`BATCH_WINDOWS`](BATCH_WINDOWS.md) — Which wrong guesses can cancel together?
+* [`BLOCK_TRAILS`](BLOCK_TRAILS.md) — Counting disagreement paths with a moving price threshold
 * [`BUCKET_PROBES`](BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`CAP_RECORD`](CAP_RECORD.md) — Hard priors must resist splitting at every scale
 * [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it

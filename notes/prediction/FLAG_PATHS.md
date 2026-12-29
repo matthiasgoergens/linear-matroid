@@ -1,5 +1,7 @@
 # A flag can miss almost every winner in an orderly way
 
+[Moving thresholds](BLOCK_TRAILS.md) extend the path argument to arbitrary blocks.
+
 Fix a loopless rank r matroid, r positive, with n labels. Minimise
 with public tie breaking. Take a maximal chain of flats from the
 empty set to the ground set. Call the r successive differences

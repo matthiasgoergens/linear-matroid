@@ -1,5 +1,7 @@
 # Combining ordinary selection with a scan across blocks
 
+[Moving thresholds](../prediction/BLOCK_TRAILS.md#recovering-hidden-uniform-blocks-for-free) recover the monotone-density blocks and improve the exponential cost to O(n(1+K)) in that case.
+
 A balanced uniform matroid defeats the [group-size bound](FLAG_LOADS.md)
 even though a single selection solves it. We can now use whole uniform
 blocks of **arbitrary rank** instead of activating one winner at a time.

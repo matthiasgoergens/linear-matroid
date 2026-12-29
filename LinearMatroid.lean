@@ -1095,3 +1095,4 @@ import LinearMatroid.FourReferences
 import LinearMatroid.CapRecord
 import LinearMatroid.SplitGame
 import LinearMatroid.FlagPaths
+import LinearMatroid.BlockTrails
