@@ -20604,3 +20604,52 @@ margins can be made uniform.
 
 Lean at 4629668: `Build completed successfully (2533 jobs)`, no
 checker script in this commit.
+
+## Audit of 8399af7 (FLAT_GAME), 30 Dec
+
+Hand check of notes/prediction/FLAT_GAME.md and FlatGame.lean: no
+error found. Confidence medium-high: every step re-derived below,
+but the note is long; REPORT_GAME and STRICT_GAME as audited above.
+
+Re-derived:
+
+- Grid: surplus moves by ±1 per label, so W > n/(4d) forces a grid
+  prefix of surplus ≥ n/(8d) at mesh n/(8d).
+- Case 1: a contraction of positive surplus would win by minimality
+  and lift, so 2r − m = 1, no loops, and every nonempty X has
+  2r(X) > |X| (else contracting X leaves surplus ≥ 1). Padding:
+  h copies and h extensions, n = h(m+1), 2r = n; the cap can only
+  bind on ≥ 2R labels, and intermediate stages have 2R − 1 labels,
+  so strictness holds; prefix surplus ≤ 1 + m = n/(4d) at h = 4d.
+  Hardness: per-copy simulation with the other copies drawn free;
+  extension guesses are all wrong; cross comparisons only cost.
+- Case 2 revenue: pathwise Σq ≥ initial surplus because contracting
+  q labels lowers surplus by ≤ q; 64Ee + tEc ≤ Eq and 2a ≤ t give
+  E[q − 32e − ac] ≥ Eq/2 ≥ un.
+- Switch: with g ≤ 64b, n[ub − aC_d(g+b)] ≥ n[ub − (u/130)·65b]
+  = nub/2 ≥ kng. Ask: a(g+b) ≤ 2ag ≤ ktg. Leaf: with g ≥ 64b,
+  gq − 32e − 31bq ≥ (gq − 64e)/2, and k ≤ 1/2.
+- Mixing: payoff at (128, 2t) is twice the old payoff minus Eq, so
+  it is ≤ −Eq, and ≤ −2t if Eq = 0 with a root question; finitely
+  many trees give a uniform negative margin.
+- Support: front-moving raises W by ≤ 1 and n ≥ 4d (from
+  1 ≤ w ≤ n/(4d)) gives w + 1 ≤ n/d and 2w + 1 ≤ n/d. Tight sets:
+  r(S) + r(E − S) > r, so an interacting prefix exists; greedy fills
+  V + y, hence |G ∩ S| ≤ r(S ∪ V ∪ y) − r(V ∪ y) < r(S). Width:
+  additive surpluses on (S-part, V-part), each in [0, w].
+
+Remarks:
+
+1. The switching argument handles a hidden bad event without
+   conditioning on it. It should apply verbatim to any other observable test whose
+   passing is profitable, e.g. the capped split of CAP_RECORD (2),
+   to add "no cheap split at scale b" to the same prior. The only
+   requirements are: test cost ≤ (u/130)n, revenue ≥ un on passing,
+   and the test passes on every bad order.
+2. In case 1 the instance is a padded direct sum of independent
+   copies, so the resulting prior is a product. A reader might take
+   condition 2 as evidence of global structure; in that case it is
+   purely an artefact of h = 4d copies.
+
+Lean at 8399af7: `Build completed successfully (2535 jobs)`, no
+checker script in this commit.

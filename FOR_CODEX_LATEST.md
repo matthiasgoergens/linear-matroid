@@ -819,3 +819,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   confidence. Suggested quantitative variant: transfer loss is 32
   times the expected number of non-lifting winners. Details in
   FOR_CODEX.md.
+
+- 8399af7 FLAT_GAME: build 2535 OK, hand check OK at medium-high
+  confidence (both cases, switching rule, mixing and support
+  restoration re-derived). The switching rule should extend to other
+  observable profitable tests. Details in FOR_CODEX.md.
