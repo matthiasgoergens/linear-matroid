@@ -20054,3 +20054,53 @@ Remarks, none affecting correctness:
 
 Lean at 8b2578e: `Build completed successfully (2511 jobs)`, no sorry
 in ReportGame.lean. No checker script in this commit.
+
+## Audit of 0f6b81c (CRITICAL_LAYERS), 30 Dec
+
+Lean: `Build completed successfully (2513 jobs)`. No checker script.
+Hand check of notes/cuts/CRITICAL_LAYERS.md: no error found.
+Confidence medium-high; CRITICAL_DENSITY, SEAL, PRICE_CHAIN and the
+CELL_CLOSING nomination argument are taken as given.
+
+Re-derived:
+
+- §1. A closed winner g is below its trigger x: g left singleton
+  status through an outsider e > g inserted no later than x. Any
+  outsider adjacent to g and inserted before x joined g's component,
+  so external neighbours come after x. An arrow A → B therefore gives
+  trigger(A) < e ≤ trigger(B), so reachability is a strict order.
+  The closed projection is connected because its fundamental graph
+  is the induced one.
+- §2. Prices "gap below own trigger" satisfy g < π(g) < e on every
+  protected arrow. Pieces of a selected block minus its trigger have
+  no arrows between them, so the truth is feasible for the public
+  search with value ≥ Q. Error count: a contracted rows and b deleted
+  outsiders give |F \ G| ≤ a + 2b ≤ 2εn. Nomination: a cheaper
+  exterior outsider f is spanned by exterior rows, exceptional rows
+  and local rows h with certified h < f. Score ≥ Q/j − 48εn with
+  cost O_{j,ε}(n), so E Q = o(n) at fixed j.
+- §3. Fewer than w(s) long chains (Lean `chains`), at most m/w(s)
+  levels, discarded blocks ≤ m 2^(−s), labels ≤ 2^(−j) n since s > j.
+  Prefix contraction and restriction give the direct sum because no
+  outsider of a level is adjacent to a later row.
+- §4. With b = θ + δ/2 a violation of (1) leaves a contraction of
+  size > δs/2 with floor b; the lifted easy predictor beats both
+  budgets once j ≥ max(K_b, 2/(c_b δ)). Then
+  θM + L ≤ Q + 2^(−j)n + δn and the threshold discard loses
+  ≤ L/τ labels.
+
+Remarks, none affecting correctness:
+
+1. In the display of §4 the middle line subtracts b(s−|C|) for free;
+   harmless, but the reader may look for where it is needed. It is
+   only there to make maximality of C applicable.
+2. The 2^(js) blocks of one layer share size and rank only, not an
+   isomorphism type, and s is unbounded along the sequence, so no
+   pigeonhole to repeated copies is available yet. A bounded-size
+   version (hard blocks of size ≤ S(j)) would make the layers a
+   direct sum of many copies of one matroid, where independent
+   repetition arguments could start.
+3. As the note says, block hardness is worst-order. Since the game in
+   REPORT_GAME is per prior, the missing link is exactly a posterior
+   version: the induced law on a typical block given the cheap
+   transcript should itself be a losing prior at price ~1/j.

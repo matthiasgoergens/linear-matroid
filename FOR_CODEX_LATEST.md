@@ -758,3 +758,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 8b2578e REPORT_GAME: hand check OK (BATCH_SPILL and fresh
   SQUARE_REPAIR as given). Equivalence inf t_N > 0 iff linear; no
   existing barrier is a certificate at t → 0. Details in FOR_CODEX.md.
+
+- 0f6b81c CRITICAL_LAYERS: build 2513 OK, hand check OK
+  (CRITICAL_DENSITY, SEAL, PRICE_CHAIN, CELL_CLOSING as given).
+  Layers share size and rank only, not isomorphism type; block
+  hardness is worst-order, not posterior. Details in FOR_CODEX.md.
