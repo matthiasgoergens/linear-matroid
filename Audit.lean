@@ -4437,3 +4437,5 @@ open LinearMatroid
 #print axioms FrontierSlopes.coordinate
 #print axioms FrontierSlopes.aggregate
 #print axioms FrontierSlopes.bound
+#print axioms FrontierCubes.rescue
+#print axioms FrontierCubes.total

@@ -291,6 +291,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FREE_SHORE`](exchanges/FREE_SHORE.md) — Two extreme orders outside a vertex cover
 * [`FRESH_TICKETS`](repair/FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`FRONTIER`](boundaries/FRONTIER.md) — When one selection solves an entire exchange component
+* [`FRONTIER_CUBES`](adaptive-tests/FRONTIER_CUBES.md) — Many independent competitions survive a bounded number of batches
 * [`FRONTIER_REPAIR`](boundaries/FRONTIER_REPAIR.md) — Exact optimisation from one bound on simultaneous parallel pairs
 * [`FRONTIER_SLOPES`](boundaries/FRONTIER_SLOPES.md) — How many rank formulas must a frontier remember?
 * [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix

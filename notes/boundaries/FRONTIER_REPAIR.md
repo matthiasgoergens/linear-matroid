@@ -1,5 +1,7 @@
 # Exact optimisation from one bound on simultaneous parallel pairs
 
+[Frontier cubes](../adaptive-tests/FRONTIER_CUBES.md) show that a linear budget needs unboundedly many batches to force bounded K.
+
 [Swap repair](SWAP_REPAIR.md) also uses the number of sensitive adjacent swaps to reduce the cost when K is large.
 
 Let P be a known partial order of cheap-first comparisons on n elements.
