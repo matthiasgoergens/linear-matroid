@@ -15201,9 +15201,46 @@ A graph without t vertex-disjoint three-edge paths loses at most
 at most (4t−3)r edges. That would leave O(tr) representatives, which
 the child-size count can absorb at rank r ≤ n/(Ct).
 
-What is missing: the supports must meet the four keys in exactly
-those pairs. Inside one group earliness gives this. Across groups an
-outsider can contain another key of the path as a cheap partner, and
-I have not shown a five-element circuit survives in general (in the
-binary example x = a+b+c, y = b+c, z = c+d it does: {x,z,a,b,d}).
-The level with three bad partners is not addressed at all.
+**Update: the single-path step is proved.** Let x, y, z each have
+exactly two bad partners, {a,b}, {b,c}, {c,d}, with a, b, c, d
+distinct. Any other of the four keys in a support is then cheaper
+than its outsider. Contract F outside the four keys and keep the
+seven labels. If some support has all four keys its fundamental
+circuit has five elements. Otherwise each outsider has at most one
+extra key, and the order constraints (pair above, extra below) rule
+out 14 of the 27 patterns, for instance c in x with b in z gives
+c < x < b < z < c. The 13 left fall into 7 classes under reversing
+the path. Write D_k for k together with the outsiders containing k;
+a circuit meets no D_k exactly once. In each class a five-set S is
+forced to be a circuit because every D_k ∩ S links its members:
+
+    extras (x,y,z)     S
+    (−,−,−)            a d x y z
+    (−,−,a)            b c d x z
+    (−,−,b)            a c d x z
+    (−,a,−)            a b d y z
+    (−,a,b)            a c d x z
+    (−,d,a)            a c d x y
+    (−,a,a)            see below
+
+For (−,a,a) the set {a,b,d,y,z} contains a circuit that is either all
+five or {b,d,y,z}, and {a,d,x,y,z} one that is all five or {d,x,y,z}.
+If both were the four-sets, eliminating y gives a circuit inside
+{b,d,x,z}; there D_c meets it in z only, then D_a in x only, then
+D_b in b only, leaving {d}, which is not a circuit. A finite check
+over GF(2), GF(3) and GF(5) agrees (13, 296 and 7744 order-feasible
+configurations, all with a five-element circuit); that is a check of
+this statement in those fields, nothing more.
+
+What is still missing is the packing. Disjoint paths give disjoint
+witnesses, but an outsider of one path can contain keys of another
+as cheap partners, so t disjoint paths need not give a direct sum.
+The device of FOUR_FILTER (arcs for cross incidences) bounds the
+independence number for a code, not the number of pairs. I also
+doubt the count over all two-partner outsiders: with keys
+1 < 2 < … < r and an outsider x_{ij} just below key i whose support
+is i, j and every cheaper key, all pairs occur and every two
+disjoint paths have a cross incidence. That example is harmless for
+the algorithm, since only the x_{1j} are early. So the count should
+be asked of early pairs only. The level with three bad partners is
+not addressed at all.
