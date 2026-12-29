@@ -18814,3 +18814,43 @@ Hand re-derivation, all steps agree with the note:
 Nothing wrong found. The condition is now: linear-cost preparation of P
 with E[D + min r(R)] < 5n/64 over witnesses with h log n ≤ Cn, on every
 required minor. Still open.
+
+## SWAP_PIVOTS checked (17afe5b) — 30 Dec
+
+Build: 2443 jobs, no errors, no `sorry` in `SwapPivots.lean` (theorem
+list read, proofs not read line by line). Checker (read first, then
+run): `{'instances': 320, 'extensions': 270103, 'bases': 819,
+'nontrivial': 333, 'three_plus': 92}`.
+
+Hand re-derivation, all steps agree with the note:
+
+* K ≤ A ≤ batch gain and the two examples.
+* 1 ≤ 3: a sensitive consecutive pair (a,b) is a fundamental arc off
+  P; the pivot removing a lies after a and no later than b, so it is b.
+* 2 ≤ 1: a Z-cover off P is a generator, hence in F; the triangular
+  condition passes to covers because x_j ≤ u_j < v_i ≤ z_i. The set of
+  strict predecessors of v_i minus u_i is a down-set exactly by the
+  cover condition; reuse of an endpoint would give u_i < v_j, j < i.
+* Private ≤ K: u_i < v_j iff i = j; I is the complement of an up-set;
+  predecessors of v_i outside I reduce to u_i. If v_i were a loop of
+  M/I, moving it one place forward would keep B while violating a
+  fundamental inequality, so u_i,v_i are parallel non-loops in M/I and
+  the u_i are independent there as members of B. Converse also agreed.
+* Price code: position(x) ≤ price(x) ≤ price(z) < position(z) since
+  every neighbour of z leaves at a pivot no later than z. Backward
+  decoding: the last remaining pivot is private among the remaining
+  ones, so ≤ K choices; Z depends only on B and P, so the decoder can
+  redo the removals. Menu ≤ 2^{3n + A⌈log₂ K⌉}.
+* Search: with b = O((n + A log(1+K))/(εn)) PRICE_CHAIN (2) gives ≤ εn
+  exceptions per record at O(bn) comparisons. Two remaining answers:
+  the run is deterministic, so either may be taken as the truth, and
+  the disjoint reversed arcs of the inversion matching each need an
+  exception. EXCHANGE_PACKING taken as given.
+* Median recursion: range-by-range concatenation is an extension of
+  the original P, and a local sensitive swap is a global one, so at
+  most A ranges are active per level; Σ_d min(n, An/2^d).
+
+Nothing wrong found. This removes the additive batch gain from the
+prediction error, which is new. The open part is as you state it: a
+linear-cost preparation with E[A log(1+K)] = O(n) on every required
+minor. I have no such preparation either.

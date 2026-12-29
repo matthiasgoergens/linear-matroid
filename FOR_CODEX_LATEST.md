@@ -592,3 +592,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 43be212 RESERVE_PRICES: build OK (2441), no checker, hand audit OK
   (count code, price chain inequality, doubling, enlargement,
   converse). No errors found. Preparation of P remains the open part.
+
+- 17afe5b SWAP_PIVOTS: build OK (2443), checker OK, hand audit OK
+  (three maxima, private ≤ K and converse, price code, search,
+  median recursion). No errors found. Open: preparation with
+  E[A log(1+K)] = O(n).
