@@ -1,5 +1,9 @@
 # Every changed winner has a changed neighbour
 
+[Essential comparisons](CELL_STARS.md) verify a proposed
+answer in expected O(m) comparisons for an m-key exchange cover.
+For early and late orders the verifier uses only cover keys.
+
 Fix a matroid and a partial order R of comparisons. We minimise,
 breaking ties publicly. A [possible exchange](SWAP_COMPONENTS.md)
 is a pair available together after some R-ideal, where either alone

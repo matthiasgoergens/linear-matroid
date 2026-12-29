@@ -1,5 +1,9 @@
 # Research log
 
+[Essential comparisons](exchanges/CELL_STARS.md) verify a proposed
+answer in expected O(m) comparisons for an m-key exchange cover.
+For early and late orders the verifier uses only cover keys.
+
 [Direct exchanges](exchanges/DIRECT_EXCHANGE.md) show that every changed
 winner has an oppositely changed neighbour. Membership bits on
 any exchange cover determine the entire optimal basis.
