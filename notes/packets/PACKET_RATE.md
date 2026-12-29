@@ -1,5 +1,10 @@
 # Repeated keys priced by rank or by count error
 
+[Square-root repair](../repair/ROOT_REPAIR.md) matches the ordinary rate at
+linear total count error. [Combined passes](../repair/HYBRID_PASSES.md)
+give O(n H log₂(2H+k/n) log₂(2+k/n)) expected comparisons on n keys
+with count error k and H = 1 + log* n.
+
 [A random level](../lower-bounds/LEVEL_REPLAY.md) can force Ω(n log* n) comparisons
 to learn an order for fresh tests with hindsight matchings.
 [Count-based optimisation](SHUFFLE_COUNTS.md) solves every matroid

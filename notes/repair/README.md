@@ -6,6 +6,7 @@
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
 * [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FRESH_TICKETS`](FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
+* [`HYBRID_PASSES`](HYBRID_PASSES.md) — One global pass and local passes for multiplicity
 * [`JOINT_REPAIR`](JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
 * [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise
 * [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another
@@ -15,6 +16,7 @@
 * [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
 * [`REPAIR`](REPAIR.md) — Repairing a prediction on an arbitrary matroid
 * [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
+* [`ROOT_REPAIR`](ROOT_REPAIR.md) — Pay for the geometric mean of keys and errors
 * [`RUN_REPAIR`](RUN_REPAIR.md) — Changing the relaxation during median repair
 * [`SAMPLE_POTENTIAL`](SAMPLE_POTENTIAL.md) — What a sample and its survivors conserve
 * [`SCALE_REPAIR`](SCALE_REPAIR.md) — Repair at progressively finer accuracy

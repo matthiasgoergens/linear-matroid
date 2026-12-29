@@ -306,6 +306,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HOLD_BIN`](rivals/HOLD_BIN.md) — Two choices after filtering by span
 * [`HYBRID_CELLS`](exchanges/HYBRID_CELLS.md) — Matching disagreements by switching whole rows
 * [`HYBRID_CHARGES`](batches/HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
+* [`HYBRID_PASSES`](repair/HYBRID_PASSES.md) — One global pass and local passes for multiplicity
 * [`HYBRID_STAIR`](sampling/HYBRID_STAIR.md) — When both half-sampling and weight cuts stall
 * [`HYPOTHESIS`](structure/HYPOTHESIS.md) — Research problem — prove or refute Grace–van Zwam Hypothesis 4.2
 * [`IDEAL_BLOCKS`](ideals/IDEAL_BLOCKS.md) — Solving between changes of context
@@ -662,6 +663,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ROBUST_CELLS`](exchanges/ROBUST_CELLS.md) — Robust matching when one order puts its basis first
 * [`ROBUST_REPLAY`](entropy/ROBUST_REPLAY.md) — A hard matroid would force shared information after adversarial erasures
 * [`ROLLBACK`](prices/ROLLBACK.md) — A jump can pay back an earlier miss
+* [`ROOT_REPAIR`](repair/ROOT_REPAIR.md) — Pay for the geometric mean of keys and errors
 * [`ROUND_DEFECT`](projections/ROUND_DEFECT.md) — Losing rank once per nomination round
 * [`ROUTE_BARRIER`](prices/ROUTE_BARRIER.md) — How far can repeated price completion reach?
 * [`ROUTE_LOAD`](prices/ROUTE_LOAD.md) — A hard exchange graph must spread its edges across cheap rectangles

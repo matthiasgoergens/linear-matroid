@@ -1,5 +1,10 @@
 # Repair repeated keys at the ordinary single-use rate
 
+[Square-root repair](../repair/ROOT_REPAIR.md) matches the ordinary rate at
+linear total count error. [Combined passes](../repair/HYBRID_PASSES.md)
+give O(n H log₂(2H+k/n) log₂(2+k/n)) expected comparisons on n keys
+with count error k and H = 1 + log* n.
+
 [Iterating count repair](../repair/PRICE_ROUNDS.md) gives exact expected
 O(n + k H log₂²(2H)) comparisons and a separate bound of n H^(1+o(1))
 for k ≤ n H^c with any fixed c ≥ 0, H = 1 + log* n.

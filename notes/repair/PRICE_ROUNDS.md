@@ -17,13 +17,13 @@ O(n + P k). Neither algorithm needs k. Structural work is free.
 This applies to integer submodular greedy increments by
 [symmetric copies](COUNT_REPAIR.md#replace-the-constraints-by-symmetric-copies).
 
-For example, take at most H^c ordinary matroids on subsets of the
-same n keys, for any fixed c ≥ 0. Guess zero and take D = ⌈(2H)^(c+1)⌉.
-Then k ≤ n H^c, so **the entire batch costs n H^(1+o(1))** in
-expectation. The same holds if only the total error is bounded by
-n H^c. The [single-matroid bound](../general/FUTURE_TREES.md) is
-O(n H log₂(2H)). This leaves a gap even before asking for linear
-comparisons.
+**Comparison with existing bounds.** The example of H^c matroids on
+subsets of n keys for fixed c ≥ 0 gives n H^(1+o(1)) here. The earlier
+[packet rate](../packets/PACKET_RATE.md) already gives the sharper
+O_c(n H log₂²(2H)) for that example. The sparse estimate above improves
+the previous error coefficient. [Square-root repair](ROOT_REPAIR.md)
+reuses the two paths below with a different charge, and
+[combined passes](HYBRID_PASSES.md) give a stronger dense bound.
 
 The idea is to buy a discount on errors repeatedly. A single very
 accurate prediction has a large per-key price. Instead make a less

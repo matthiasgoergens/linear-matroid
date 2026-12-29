@@ -1,9 +1,9 @@
 # Research log
 
-[Discounting count errors](repair/PRICE_ROUNDS.md) solves any polynomial
-in H many matroids on the same n keys in expected n H^(1+o(1))
-comparisons, H = 1 + log* n. This uses [one count per key](general/GROUP_FUTURE.md)
-across the adaptive traversal.
+[Square-root repair](repair/ROOT_REPAIR.md) gives the ordinary rate
+for batches of total rank O(n) on n keys. [Combined passes](repair/HYBRID_PASSES.md)
+improve the second logarithm of [packet rates](packets/PACKET_RATE.md)
+from log₂(2H+k/n) to log₂(2+k/n) for count error k, H = 1 + log* n.
 
 **[Counting future splits](general/FUTURE_TREES.md)** gives deterministic
 prediction and exact expected O(n H log₂(2H)) comparisons on every
