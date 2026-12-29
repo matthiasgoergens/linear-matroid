@@ -1,5 +1,8 @@
 # How few labels can distinguish two approximate bases?
 
+[A fixed outsider pool](PROBE_POOL.md) makes the inspection size independent
+of the distance for fixed error radius, with a quadratic bound over a field.
+
 Let B and H be bases at distance d = |B − H| > 2k, and let G be
 the minimum basis with ties broken consistently. We want to disprove
 at least one of |G − B| ≤ k and |G − H| ≤ k. Neither need be true.

@@ -4498,3 +4498,8 @@ open LinearMatroid
 #print axioms ReferenceChanges.capacity
 #print axioms ReferenceChanges.sandwich
 #print axioms ReferenceChanges.uniform
+#print axioms ProbePool.peel
+#print axioms ProbePool.extend
+#print axioms ProbePool.replaceAll
+#print axioms ProbePool.pool
+#print axioms ProbePool.duel

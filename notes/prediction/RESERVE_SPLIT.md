@@ -1,5 +1,8 @@
 # Half the anchors by moving one outsider at a time
 
+[A fixed outsider pool](PROBE_POOL.md) makes the inspection size independent
+of the distance for fixed error radius, with a quadratic bound over a field.
+
 [Embedded cores](RESERVE_CORE.md) show that the auxiliary solve can
 contain an arbitrary matroid even when the probes need no preparation.
 

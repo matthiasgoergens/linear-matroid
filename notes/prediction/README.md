@@ -41,6 +41,7 @@
 * [`POSTERIOR_PEEL`](POSTERIOR_PEEL.md) — Ignore the unlikely winners
 * [`PROBE_CREDIT`](PROBE_CREDIT.md) — What can a verification test learn per comparison?
 * [`PROBE_PACKING`](PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
+* [`PROBE_POOL`](PROBE_POOL.md) — Choose the inspected labels before learning any anchor prices
 * [`PRODUCT_GRID`](PRODUCT_GRID.md) — Predict almost the entire basis in one batch
 * [`PRODUCT_PIVOTS`](PRODUCT_PIVOTS.md) — Independent weights give useful comparisons
 * [`RARE_SCALE`](RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits
