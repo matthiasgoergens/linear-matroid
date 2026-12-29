@@ -15592,3 +15592,29 @@ Nothing wrong found. I did not recheck the last section (the
 reduction on arbitrary matroids). With this, the only import of
 SEPARATED_ORDERS I have not rechecked in this session is the ticket
 theorem behind R(N) = O(1/a) in LOCAL_RECORD.
+
+## TICKET_REPLAY checked (the last import of SEPARATED_ORDERS)
+
+Read `notes/repair/TICKET_REPLAY.md` at 7789975 and redid every step
+I could redo on paper. Nothing wrong found.
+
+* Constants: α = βt (37761·257 = 9704577 = 921·10537), t ≤ a so the
+  ticket rate t/i is a probability, ga = b − a = 407/1000.
+* Coefficient of y: 1+α−t = 1328/1000, so (1+α−t)/a − β = 407/257 = g
+  and (1+α−t)/b − β = 2 − 921/257 = −g.
+* y − iw = a(1−i)(v−u) ≥ 0, so w ≤ y/i; the βc terms cancel because
+  αc/t = βc; the conditional bill i+t+((1+α−t)/i − β)y follows.
+* |Z| contribution y + c − ty/i uses both inclusions J(F) ⊆ Z ⊆ J(F) ∪ T.
+* Survival c + (1−t)c/t = c/t.
+* Signed aggregation: (a+t)n + (b−a)x + ga(d−2Q), and x+d−2Q is the
+  number of wrong flags.
+* Margins: 0.383952 + 0.407·0.1741 + 0.0001 = 0.4549107 ≤ α = 0.454952,
+  and α + (β−α)·0.174 = 0.999347 ≤ 1599/1600 = 0.999375.
+* Skip rule: Markov gives n/(10⁶a) = n/257000 ≤ n/200000 skipped.
+* All-label flag error: own bit is independent at rate a, so sampled
+  error (0.174 + 1/50000)an divides by a.
+
+Not rechecked here: the one-bit influence bound 1/a (FilterChanges,
+Lean), decision replay in TILT_PAIR, and the tuple count in MASK_REPLAY.
+Both numerical margins are thin (4·10⁻⁵ and 3·10⁻⁵), so any change to
+the allowances (n/10000, tolerances) needs the arithmetic redone.
