@@ -14887,3 +14887,33 @@ amplification ideas, in both directions. It does not, as far as I
 can see, make either b(π) ≤ O(n) or its failure easier to prove for
 a single copy, and the single-copy question is where LOCAL_RECORD
 already places the hard prior.
+
+## IMPROVING_CUTS: the theorem and bound (1) check
+
+One of the five items FUTURE_TREES was left resting on.
+
+* One direction. For a local winner z and a globally cheaper external
+  outsider y, each other member b of the fundamental circuit of y is
+  outside A, or is in A and cheaper than y (else b, y would be an
+  improving edge leaving A), so y is spanned by B − A with the
+  cheaper labels of A. Hence z wins globally, and the local ranks sum
+  to |B|.
+* One covered label. Deleting the prescribed outsiders keeps old
+  winners and adds as many as were deleted; contracting prescribed
+  insiders adds no winner. So |F − Z| is at most the number of
+  deleted winners plus the prescribed insiders missing from Z, both
+  inside C ∩ (Z △ F), and equal sizes give
+  |Z △ F| ≤ 2|C ∩ (Z △ F)|.
+* Cancellation. Outside C each difference is at most its part inside
+  C; a label of C changed by both cancels in G △ H and carries charge
+  two, one changed once carries one inside and one outside. So
+  |G △ H| ≤ 2|C| and |H − G| ≤ c.
+* Bound (1). E 2^(−s) ≤ (1 − p²/2)^d ≤ exp(−p²d/2) by domination,
+  summing over options and Jensen on the selected one give
+  E c ≤ 2(ln L + ln 2 · E s)/p² with E s ≤ p c₀.
+
+Nothing wrong found. I took as given that the local minors after
+forcing equal the forced block minors (the note's commuting
+contractions sentence). Four FUTURE_TREES items remain: its hidden
+split, the one-root-graph argument, the online split code and
+PORTAL_FLOOD.
