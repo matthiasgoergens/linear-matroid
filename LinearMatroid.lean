@@ -1083,3 +1083,4 @@ import LinearMatroid.SplitCredit
 import LinearMatroid.SignedSplits
 import LinearMatroid.PacketEnergy
 import LinearMatroid.PairSwitch
+import LinearMatroid.HindsightSlack

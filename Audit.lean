@@ -4562,3 +4562,7 @@ open LinearMatroid
 #print axioms PairSwitch.parallel
 #print axioms PairSwitch.routing
 #print axioms PairSwitch.decode
+#print axioms HindsightSlack.step
+#print axioms HindsightSlack.fork
+#print axioms HindsightSlack.triangle
+#print axioms HindsightSlack.close

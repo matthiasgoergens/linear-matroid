@@ -1,5 +1,7 @@
 # Independent tests inside an approximate split
 
+[Hindsight slack](HINDSIGHT_SLACK.md) bounds the expected sum of worst prefix slacks, with one cut chosen in hindsight per block.
+
 [Deterministic multiselection](PREFIX_MENU.md) turns short prefix
 lists into exact smaller problems. With 2^d options per cut the
 worst comparison rate is within constant factors of 1 + the

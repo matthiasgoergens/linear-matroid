@@ -361,6 +361,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HIDDEN_TARGETS`](certificates/HIDDEN_TARGETS.md) — Testing a menu when the useful rows are hidden
 * [`HIDDEN_TIERS`](entropy/HIDDEN_TIERS.md) — Pay the general comparison rate only for hidden difficult labels
 * [`HIDDEN_WIRES`](certificates/HIDDEN_WIRES.md) — The algorithm need never see the circuit
+* [`HINDSIGHT_SLACK`](pivots/HINDSIGHT_SLACK.md) — Bound the worst prefix after seeing the order
 * [`HOLD_BIN`](rivals/HOLD_BIN.md) — Two choices after filtering by span
 * [`HYBRID_CELLS`](exchanges/HYBRID_CELLS.md) — Matching disagreements by switching whole rows
 * [`HYBRID_CHARGES`](batches/HYBRID_CHARGES.md) — Learning shared suspects without forecasting them
