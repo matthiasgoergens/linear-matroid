@@ -13,6 +13,7 @@ This is a research record, not a claim to have settled the literature.
 * [A two-way test](notes/prediction/REPORT_GAME.md) reduces the general question to winning a single partial prediction round under every prior.
 * [The winner-only test](notes/prediction/STRICT_GAME.md) needs only two disjoint bases with strict rank inequalities on all proper nonempty subsets.
 * [The surplus game](notes/prediction/SURPLUS_GAME.md) lets us contract a temporary set and earn credit for projected losers without guessing any original memberships.
+* [A changing contraction price](notes/prediction/POWER_SURPLUS.md) rewards splits into pieces of different rank fractions and charges less for contractions at higher ranks.
 * [A local test](notes/prediction/PAID_TREES.md) uses short lists of unknown blockers and gives necessary and sufficient budget inequalities for a lower bound.
 * [Flat prefixes and strict balance](notes/prediction/FLAT_GAME.md) adds a bound on every prefix of every supported order, even for strategies making a single rare report.
 * [The split game](notes/prediction/SPLIT_GAME.md) lets a round group labels without predicting any memberships.

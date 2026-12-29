@@ -1,5 +1,7 @@
 # A single extra projected loser can pay for a comparison
 
+[A changing price](POWER_SURPLUS.md) lowers the cost of contracting above half rank and allows several simultaneous children.
+
 The [majority criterion](../certificates/MAJORITY_CORE.md) looks for
 a contraction with a linear excess of winners over other candidates.
 Here is a different target. **Any positive net increase** in the excess

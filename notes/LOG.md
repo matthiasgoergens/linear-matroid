@@ -1,5 +1,7 @@
 # Research log
 
+[Changing the contraction price](prediction/POWER_SURPLUS.md) makes the rank threshold arbitrarily close to the current rank fraction and rewards variance across children.
+
 [Paid trees](prediction/PAID_TREES.md) turn overlapping span witnesses into distinct projected losses and give a comparison budget test for a negative answer.
 
 [The surplus game](prediction/SURPLUS_GAME.md) charges a contraction by twice its rank minus its size and accepts arbitrarily small positive gains.

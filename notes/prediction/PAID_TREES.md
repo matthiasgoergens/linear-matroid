@@ -1,5 +1,7 @@
 # A local test for linear comparisons
 
+[The power potential](POWER_SURPLUS.md) improves the seed charge in this test above half rank.
+
 Minimise with strict prices. All structural search is free. Use the
 promise family of the [surplus game](SURPLUS_GAME.md), fixing its
 parameters once and for all. Here is a version with **no errors, no

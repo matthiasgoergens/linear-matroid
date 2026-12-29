@@ -4670,3 +4670,9 @@ open LinearMatroid
 #print axioms PaidTrees.eliminate
 #print axioms PaidTrees.nominate
 #print axioms PaidTrees.roundBound
+#print axioms PowerSurplus.tangent
+#print axioms PowerSurplus.floorBound
+#print axioms PowerSurplus.child
+#print axioms PowerSurplus.project
+#print axioms PowerSurplus.branch
+#print axioms PowerSurplus.sample
