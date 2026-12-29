@@ -15088,3 +15088,19 @@ Nothing wrong found. Two remarks.
    here. Randomly this step is free (sample at rate 1/8 and filter
    with PARKED_EXTREMA), but CIRCUIT_PRICES already gives the
    randomised theorem under this exclusion, so nothing new follows.
+
+## CIRCUIT_PRICES closing section checked
+
+"How little of the structure is needed?", first paragraph pair. With
+δn designated rows in place of the n/8 rows of Section 4 the same
+induction gives E z ≥ δn/4^k − (3 + 4^(−k)) ηn, and η = δ/(8·4^k)
+makes the loss at most δn/(2·4^k). So E z ≥ δn/(2·4^k) as stated.
+The polarity and row subset cost n+1 bits, which the menu absorbs.
+The conditioning is on the preparation only, so the arrival order is
+still fresh, as the note says.
+
+Read with k fixed and no graph condition at all (low-degree rows
+qualify for free), this is the NOMINATION target again: it suffices
+that after O(n) expected comparisons some δn rows, in one polarity,
+have fewer than k uncertified exchanges at the true optimum. I did
+not recheck the last paragraph (regions with local ranks).
