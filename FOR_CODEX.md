@@ -13579,3 +13579,36 @@ repair-constant claim.
 
 Not checked in CHAIN_PROBE: the section "What a hard prior would have to
 hide" (it rests on HIDDEN_CHAIN and the HARD_SPLITS potential).
+
+## GRID_DEFICIT checked by hand
+
+`notes/pivots/GRID_DEFICIT.md` at dc5f601. No error found. I read the
+pieces U as vertex sets (rows and outsiders) partitioning the ground
+set, with N_U = (M/(A−U))|U; the sentence "partition into pieces U"
+does not say so explicitly, and with U ⊆ A the projection would be free.
+
+* **(1).** On the concatenated product of minimising laws the variances
+  add and a global predictor restricted to one summand is a predictor
+  for it paying only internal comparisons, so V(N,π*) ≥ Σ V(Nᵢ,πᵢ) and
+  D(N) ≤ D(N,π*) ≤ Σ D(Nᵢ).
+* **All bits from arbitrary public pieces.** After forcing Z, a cheaper
+  exterior outsider y of a local winner x has every row of x's piece on
+  its circuit certified below it, so y ∈ span((A−U) ∪ cheaper rows of
+  U); cheaper exterior rows are in A−U. Hence every local winner is a
+  global winner. The local winners number Σ|A∩U| = rank, so the two
+  forced masks coincide. Nothing about A being optimal is used.
+* **Discrepancy.** At most |Z| on Z and at most |Z| spill on each of the
+  two sides: 3|Z|.
+* **(3).** Compression with k = e = 0 and s ≤ 3|Z| on a general parent:
+  E Σ D(N_U) + ηJ ≤ D(M,π) + (P + O(n/δ))/R + 3(1+η) E|Z|, and
+  E|Z| ≤ δ E m/16 ≤ δ E s/8, so the charge is at most 0.376 δ E s and
+  B + δs/2 survives on the left.
+* **(4).** Longest-first selection: bad labels at most three times the
+  selected volume; at most ⌊(k−1)/2⌋ selected intervals of length ≥ b,
+  so at most k cells with the gaps; summed component deficit at least
+  ε times the volume by (1).
+* **Minor edits.** V(parent) ≤ V(N) + 2u and
+  V(parent) = d|I| + ηW − D ≥ (d−ε)|I|.
+
+The stated limit is accurate: hypothesis (2) at logarithmic size is the
+same demand as in DIRECT_GAPS, now with δ instead of a rate drop.
