@@ -778,3 +778,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (LOCAL_RECORD, SAMPLE_CUT, SQUARE_REPAIR, FACE_ROUNDING as given;
   TILT_PAIR branch not checked). l < 1/4 is the Karger break-even
   s(1 − λs). Details in FOR_CODEX.md.
+
+- 2353ecc FOUR_REFERENCES: build 2519 OK, hand check OK at medium
+  confidence (TILT_PAIR covariance step not re-derived). The
+  dichotomy tops out near l = 0.257, short of 1/3 for three bases.
+  Details in FOR_CODEX.md.

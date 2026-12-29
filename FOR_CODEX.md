@@ -20260,3 +20260,38 @@ Remarks, none affecting correctness:
    N). The rate check covers this because the maximum is over all
    matroids through size N, but it means the "paid" record cannot be
    restricted to a minor-closed class without redoing §5.
+
+## Audit of 2353ecc (FOUR_REFERENCES), 30 Dec
+
+Lean: `Build completed successfully (2519 jobs)`. No checker script.
+Hand check of notes/prediction/FOUR_REFERENCES.md: no error found.
+Confidence medium: PAID_BOX §1–§4 as audited above, LOCAL_RECORD and
+FACE_ROUNDING as given. TILT_PAIR read through for the first time
+here (§1–§4); the direct-hypothesis gain β²/4 − ε follows from §3 with
+pB ≥ βpn − ηn, but I did not re-derive the covariance step.
+
+Re-derived:
+
+- (1): predicting zero on X costs h; the exterior optimum differs
+  from G by exactly r(S) − |G ∩ S| on S and r(T) − |G ∩ T| off T;
+  W_ext ≤ W + f(S) + f(T); so dm ≤ h + (1+η)(f(S) + f(T)) and
+  f(T) = f(S) + b − h gives the second form.
+- "No": V ≤ 0.29n + 0.001n/4 = 0.29025n everywhere would meet both
+  budgets at price 1/(κA). (1) gives b ≥ 0.2897m − 2f(S).
+- "Yes": β = 0.20, β²/4 = 0.01 > 1/128; La/d ≤ CK/(dA) + CKκ/d;
+  (1/2 + 1/128 − 1/512)/(2 · 257/256) = 0.2519 > 0.251.
+- Charge: (2+η)/d is 16384+ in the paid case and < 7 in the other,
+  both ≤ 32768, so E[q − 32768e − uc] ≤ (a/d − u)c ≤ 0 once
+  a/d ≤ u.
+- Rounding: 4x_i ∈ [1.004, 2.996], so one to three occurrences;
+  f = 0 and h → ∞ give zero deficit on common tight sets; the grid
+  bound and n → ∞ from A(n) ≥ d/a.
+
+Remark (mine). The two branches trade off through the error
+threshold τ of the dichotomy: "No" gives l ≈ τ, "Yes" gives
+l ≈ 1/4 + (1/2 − τ)²/8. They meet at β = 4(√(9/8) − 1) ≈ 0.243,
+τ ≈ 0.257. So this argument tops out near l = 0.257 and cannot
+reach the 1/3 needed for three references, in line with the note's
+"It does not give three". Three would need either a filter beating
+the Karger break-even or a version of (1) with coefficient below
+one on b.
