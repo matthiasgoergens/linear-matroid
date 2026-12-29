@@ -19702,3 +19702,34 @@ Hand pass:
 No errors found. Uses the upper-bound side of REPLAY_LIMIT only, so
 the gap I reported in its converse does not touch this note. Still a
 conditional target, not a decision of the question.
+
+## Audit of 760ac97 (TRACE_SLACK) — 30 Dec
+
+Build: `Build completed successfully (2493 jobs)`, TraceEdges built, no
+sorry; Lean file read in full (shift = union/intersection does not
+lose edges; density = one-inclusion bound with offset). No checker.
+
+Hand pass. Re-derived:
+
+- s = E⟨G−p, 1_X⟩ = E⟨p_last − p, q_last⟩; the telescoping and the
+  vanishing cross terms (martingale increments of p against
+  earlier-measurable q).
+- Hide-one argument: Bayes error summed over the hidden coordinate is
+  Σ_edges min(w(z),w(y)); layer-cake over h; E u(trace) ≤ E f(X);
+  factor (n−t)/(t+1). (3) follows given the weighted edge bound.
+- Batches: first term √((P+t₀)n/R); each doubling batch
+  √(t/R · n(s+n/R²)/t); log₂R batches; AM–GM. (1) and (2) follow.
+- Order statistic: deviation O(n/√m + 1) with m = R⁴, and
+  √(nP/R) = O(n/R) needs R⁵ log R = O(n), fine for R = O(log n).
+- Fixed partition: I re-proved the slice inequality directly
+  (contract G∩P instead of P: missing ≤ r(P) − |G∩P|, then extra
+  ≤ r(Q) − |G∩Q| by counting), so E|G△Y| ≤ 2Σ f(A).
+
+Taken as given (SLACK_CODE, which I audited only partly): the
+shattering bound d ≤ C s + C m b^(−2γ), and that the compressed word
+of z has weight ≤ C(u(z)+n/R²). Also the LOCAL_RECORD posterior
+movement bound O(C/R) and its compression charge.
+
+No errors found in the new material. Scope as the note states: these
+are estimates under a hard prior; the slice solves are still charged
+and the child priors need not be records, so no recursion yet.

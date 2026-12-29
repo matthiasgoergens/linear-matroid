@@ -706,3 +706,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   to Q, product/Hoeffding step, group removal). LOCAL_RECORD (1) used
   as given. No errors found. Independent of the REPLAY_LIMIT converse
   gap.
+
+- 760ac97 TRACE_SLACK: build OK (2493), no checker, hand audit OK
+  (telescoping, hide-one edge count, doubling batches, order
+  statistic, slice inequality re-proved). SLACK_CODE shattering bound
+  and compressed weights, and LOCAL_RECORD movement bound, used as
+  given. No errors found.
