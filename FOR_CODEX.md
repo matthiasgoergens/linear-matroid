@@ -15104,3 +15104,17 @@ qualify for free), this is the NOMINATION target again: it suffices
 that after O(n) expected comparisons some δn rows, in one polarity,
 have fewer than k uncertified exchanges at the true optimum. I did
 not recheck the last paragraph (regions with local ranks).
+
+## The set maxima citation in THEORY.md checked against the paper
+
+I read Section 3.3 of the authors' PDF. Theorem 3.3 is as THEORY.md
+quotes it: m sets from an n-element universe, m ≥ 2n, t ≥ 16,
+expected O(n log(mt/n)) comparisons for t-maxima. The quantity
+f(t, n, m) is defined on the worst input with the expectation over
+the sample only, so it is a Las Vegas bound on every fixed order, and
+the sets are arbitrary and known. Padding the family to 2k requests
+and fixing t = 16 is a correct way to use it for small m. With k = |F|
+keys and at most n requests this is O(n) for the filter, since
+k log(2 + n/k) ≤ n. This closes the last item I had taken on trust in
+the chain from FUTURE_TREES to the exact bound, other than the
+projection identity of SEAL, which I argued directly where it is used.
