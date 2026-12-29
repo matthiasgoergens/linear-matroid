@@ -4589,3 +4589,8 @@ open LinearMatroid
 #print axioms CriticalLayers.smallLevels
 #print axioms CriticalLayers.density
 #print axioms CriticalLayers.uniform
+#print axioms CriticalLayers.cover
+#print axioms CriticalLayers.strip
+#print axioms CriticalLayers.flow
+#print axioms CriticalLayers.commonCut
+#print axioms CriticalLayers.cutApart

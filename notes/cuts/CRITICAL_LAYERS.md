@@ -1,5 +1,7 @@
 # Almost all labels must lie in repeated hard minors
 
+[One public basis](PUBLIC_DENSITY.md) simultaneously nearly fills all hidden block ideals and limits cross-block exchanges to sublinearly many chains.
+
 Suppose the general expected linear comparison conjecture fails.
 Use the uniformly dense instances and priors from
 [critical density](../prediction/CRITICAL_DENSITY.md), of rank
