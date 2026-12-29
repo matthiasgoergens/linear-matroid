@@ -287,6 +287,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FOUR_MASKS`](cuts/FOUR_MASKS.md) — Four guesses in a fixed priority order
 * [`FOUR_PARTNERS`](sampling/FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
 * [`FOUR_PATHS`](rivals/FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
+* [`FOUR_REFERENCES`](prediction/FOUR_REFERENCES.md) — Four public bases suffice for the partial prediction test
 * [`FRACTIONAL_CLAIMS`](lower-bounds/FRACTIONAL_CLAIMS.md) — Short proofs on just one side
 * [`FRACTIONAL_PROBES`](prediction/FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
 * [`FRACTIONAL_RELEASE`](projections/FRACTIONAL_RELEASE.md) — What must a winning release hit?

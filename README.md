@@ -11,6 +11,7 @@ This is a research record, not a claim to have settled the literature.
 
 * [The comparison model](THEORY.md) introduces greedy, verification and sampling.
 * [A two-way test](notes/prediction/REPORT_GAME.md) reduces the general question to winning a single partial prediction round under every prior.
+* [Four public bases](notes/prediction/FOUR_REFERENCES.md) suffice for that test with a larger error penalty and a simultaneous prefix guarantee.
 * [Prediction threshold](notes/repair/REPLAY_LIMIT.md) shows that predicting
   membership with any expected error fraction below (5−√13)/8 suffices
   for exact expected linear optimisation if prediction costs expected

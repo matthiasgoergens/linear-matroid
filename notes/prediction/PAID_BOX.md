@@ -1,5 +1,7 @@
 # Five reference bases from sampling in every contraction
 
+[Four references](FOUR_REFERENCES.md) now follow without a weak prediction hypothesis by changing records at each size ceiling.
+
 Suppose expected linear comparisons fail for arbitrary matroids.
 There is a sequence of hard priors with the following properties
 on the **same** instances. Write G for the true minimum basis, p

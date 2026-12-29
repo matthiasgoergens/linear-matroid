@@ -4609,3 +4609,7 @@ open LinearMatroid
 #print axioms PaidBox.adaptive
 #print axioms PaidBox.coverage
 #print axioms PaidBox.grid
+#print axioms FourReferences.exterior
+#print axioms FourReferences.cancel
+#print axioms FourReferences.hard
+#print axioms FourReferences.easy

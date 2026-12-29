@@ -23,6 +23,7 @@
 * [`DUEL_RACE`](DUEL_RACE.md) — A randomised test of two approximate bases
 * [`DUEL_SAMPLE`](DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
 * [`FAR_HALVING`](FAR_HALVING.md) — Halving the number of distant pairs
+* [`FOUR_REFERENCES`](FOUR_REFERENCES.md) — Four public bases suffice for the partial prediction test
 * [`FRACTIONAL_PROBES`](FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
 * [`GROUP_ROWS`](GROUP_ROWS.md) — How many bits can approximate optimisation save?
 * [`GROWING_CONFLICTS`](GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus

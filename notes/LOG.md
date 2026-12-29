@@ -1,5 +1,7 @@
 # Research log
 
+[Four public bases](prediction/FOUR_REFERENCES.md) suffice for the general report game by decoupling predictions from contractions.
+
 [Essential comparisons](exchanges/CELL_STARS.md) verify a proposed
 answer in expected O(m) comparisons for an m-key exchange cover.
 For early and late orders the verifier uses only cover keys.
