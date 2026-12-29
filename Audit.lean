@@ -3884,3 +3884,6 @@ open LinearMatroid
 #print axioms ShoreFlips.transfer
 #print axioms ShoreFlips.possible
 #print axioms ShoreFlips.permanent
+#print axioms DirectExchange.opposite
+#print axioms DirectExchange.localAnti
+#print axioms DirectExchange.decode

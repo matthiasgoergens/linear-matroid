@@ -949,3 +949,4 @@ import LinearMatroid.ShoreAnchors
 import LinearMatroid.ShoreRounds
 import LinearMatroid.ShoreVariation
 import LinearMatroid.ShoreFlips
+import LinearMatroid.DirectExchange
