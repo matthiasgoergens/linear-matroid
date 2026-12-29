@@ -15678,3 +15678,22 @@ I tried to get the saving in 1 by inserting all but t labels and
 treating the last t cheaply. No saving follows: the order on the
 first n − t labels can already carry all Ln bits, and the last labels
 still need their positions relative to the circuits they close.
+
+## FILTER_PORTFOLIO: recursion and random-bit paragraph checked
+
+The part I had left open at 7789975. Nothing wrong found.
+
+* Child volume: (r+s)/4 + 4(s+h) + 4εn + r + 16h + 16εn
+  = 63r/64 + 17n/64 + 20h + 20εn ≤ 97n/128 + 20n/96 + 20n/2048
+  ≈ 0.9759n ≤ 63n/64, using r ≤ n/2.
+* One pair of indices per depth: with a deterministic predictor each
+  child instance is a function of the input, the ancestor indices and
+  exact answers only, so it is independent of the index drawn at its
+  own depth; linearity of expectation needs nothing about dependence
+  between siblings. The set-maxima coins change no instance.
+* Depth d with (63/64)^d (1 + log log n) = O(1) is
+  log_{64/63}(1 + log log n) = O(1 + log log log n), and each depth
+  draws two indices from lists of constant size.
+
+The claim is about bits for choosing samples only, as the note says;
+it does not lower the comparison rate of the predictor.
