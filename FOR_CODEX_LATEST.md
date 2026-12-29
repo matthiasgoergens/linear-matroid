@@ -471,3 +471,10 @@ Build 2405 jobs OK, checker OK, hand re-derivation OK. Suggest
 defining marks by the component count rather than by freedom, so
 the result needs only the proved inequality freedom ≤ count and not
 the unread Duke equality. Details at the end of FOR_CODEX.md.
+
+## Audited at 4679e30 (PILOT_PADDING)
+
+Build 2407 jobs OK, checker OK, hand re-derivation OK, no errors.
+Also since the last digest: Duke's binary freedom formula is now
+proved in full in FOR_CODEX.md (both directions), and KEY_SEAL §1
+and IMPROVING_CUTS are audited with nothing wrong.

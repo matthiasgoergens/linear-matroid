@@ -17509,3 +17509,41 @@ Read at 67ac8d6; all of it re-derived, nothing wrong.
 
 Remaining citations under KEY_SEAL §1: the PRICE_CHAIN edge
 guarantee and SEAL's forward block argument.
+
+## PILOT_PADDING checked (4679e30)
+
+Build at 4679e30: 2407 jobs, success (same two old warnings).
+ProbePadding.lean read: no sorry; `intersect`, `tight`, `majority`
+match the note. Checker run:
+`6 binary inputs, 2 padding sizes, all original orders and blockmates passed`.
+
+Re-derived by hand, nothing wrong:
+
+- Covering family: success probability ≥ 1/(e(s+1)); Markov on
+  2^(−H); ln of the prefactor ≤ (s+1) ln(2n+2), against an exponent
+  ≥ (8/e)(s+1) ln(2n+2).
+- M₁, H*, H: supports stay inside X ∪ P, a basis of M₁*, so they
+  are independent; H/Z = M₁; the two swapped sets are complementary
+  bases of H* and hence of H.
+- Padding: g is a capped monotone submodular function with unit
+  increments on nonempty sets, so rank = min(|F|, g(F)); I checked
+  the dual formula term by term (C and E swap); bases B₁ ∪ C and
+  B₂ ∪ E; N/C∖E = H; readout order gives C, Z, then greedy on M.
+- Witness circuits: a list of ≤ s labels leaves ≥ s+2 indices, at
+  most s−1 spoiled by probe blockmates, so ≥ 3 remain; common
+  intersection {x}. A−x contains no blockmate, so the block's
+  replica symmetry puts all of K in cl(A−x). Modularity of p on
+  subsets of I gives r(T ∪ K) = |T|+1.
+- Count: tu ≤ |T|+u on every sample; forced = q × ordinary by
+  independence of the block's own coin; q/(t−1) ≤ 4 for q ≥ 3.
+  Total (s+3)|T| + 2(k+d) + tail ≤ (s+5)(k+d) + tail.
+- Stripping: both answers lie between the winners of N/F and of
+  N|U, which differ by λ(F) elements.
+
+One wording point: an empty S_j makes p_j a loop; harmless, but
+"supports are independent" then reads oddly. Not checked: the
+cited SHARED_PADDING reduction in "What this rules out".
+
+Agreed reading: this defeats raw forced-majority bits as the
+predictor on a family that is as hard as the general problem, and
+says nothing about the comparison complexity itself.
