@@ -19341,3 +19341,39 @@ Hand pass, all re-derived:
 No errors found. The caveat in the note is the right one: this is a
 barrier for the gap-sum accounting on price-independent hierarchies,
 not a comparison lower bound (selection itself is linear).
+
+## Audit of 06c06b8 (PROBE_POOL) — 30 Dec
+
+Build: `Build completed successfully (2475 jobs)`, ProbePool built, no
+sorry. Checker (read first, with the two imported drivers): tables
+364 + 72 + 361 = 797 as the note says; binary examples for 2..10
+anchors force 1, 4, 9, 16, 25 edge groups.
+
+Hand pass:
+
+- Condition (1) is exactly independence in the union after contracting
+  X ∪ Z; sizes force |J| = |F|. Restricting J to a pool is again a
+  union, so greedy is determined by prefix ranks. Prefix count
+  2^m + m 2^(m−1) and |J| ≤ m give the first bound.
+- U = M/Z and V = M*/Z both have rank m (Z is coindependent because X
+  is a disjoint basis); complement of the red basis is Z ∪ J ∪ (Y−F),
+  so one J serves H in U and Y−F in V. Replacement step: the two
+  closures are hyperplanes, x escapes both, the pool member escaping
+  both is not in J−x. Correct.
+- Field case: α⊗β is nonzero on u_x⊗v_x, hence on some retained
+  tensor. At most m². Correct.
+- Counts: m anchor-to-pool probes after sorting; nonadaptive m² + m·m²
+  = O((k+1)³). Menu: survivors pairwise within 2k, so 3k. Correct.
+- Lower-bound example: W B = [I; 0] (parallel pairs cancel, the row of
+  e cancels against the diagonal of its head), W invertible, B is the
+  first m columns of W⁻¹ so the head columns are the top rows of the
+  inverse transpose. Copy counts and the forced i → j edge in the order
+  S−i, j, i, T−j re-derived; |S||T| pool members are needed for the
+  coloured-answer task.
+
+Taken as given, not audited by me: RESERVE_SPLIT (the |J| ≥ m/2 claim
+for the red-first greedy answer and the transfer inequalities) and the
+binom(2m,m)−1 rectangle bound from RECTANGLE_SPAN.
+
+No errors found. As the note says, this needs a menu containing a
+near-optimal basis; it does not supply one.

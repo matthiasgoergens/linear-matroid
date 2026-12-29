@@ -654,3 +654,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   (δ as connectivity, persistence, g = δ+u+v, range, sandwich, uniform
   Ω(n log n) gap-sum barrier); LOCAL_CORE_BILL and FREE_CHAIN taken as
   given. No errors found.
+
+- 06c06b8 PROBE_POOL: build OK (2475), checker OK (797 tables), hand
+  audit OK (prefix pool, flat pool, m² over a field, binary quadratic
+  example); RESERVE_SPLIT and RECTANGLE_SPAN taken as given. No errors
+  found.
