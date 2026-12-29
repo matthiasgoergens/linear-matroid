@@ -4145,3 +4145,5 @@ open LinearMatroid
 #print axioms CellClosing.proposal
 #print axioms CellClosing.dates
 #print axioms CellClosing.score
+#print axioms CellClosing.deficit
+#print axioms CellClosing.cheap

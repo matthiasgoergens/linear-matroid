@@ -68,4 +68,19 @@ theorem score (hit hw hl q qw ql bad e : Nat)
     (choose : qw ≤ q ∧ ql ≤ q) (restore : e ≤ bad) :
     hit + 24*e ≤ 2*q + 26*bad := by omega
 
+/-- Expected values, with comparison bills divided by the record rate.
+The two experiments can be charged separately even if reports overlap. -/
+theorem deficit (mass rows small lost best reports bill prep errors : Rat)
+    (witness : mass ≤ 1735 * rows - 10000 * small)
+    (choice : 1735 * (rows - lost) - 10000 * (small + best) ≤
+      1735 * reports - 10000 * bill)
+    (record : 1735 * reports ≤ 10000 * (prep + bill) + 20010 * errors)
+    (restore : errors ≤ lost) :
+    mass ≤ 10000 * (prep + best) + 21745 * lost := by grind
+
+/-- A slice cheap per label has positive deficit on its larger shore. -/
+theorem cheap (size shore cost : Rat) (pos : 0 ≤ size) (majority : size ≤ 2 * shore)
+    (low : 25 * cost ≤ size) :
+    467 * size ≤ 1735 * shore - 10000 * cost := by grind
+
 end LinearMatroid.CellClosing

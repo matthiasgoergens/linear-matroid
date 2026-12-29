@@ -21,8 +21,8 @@ a = max(1, ceil(log₂ k)).
 
 For a partition into at most k consecutive cells, contract all earlier
 cells and restrict to the current cell. Count each label in a connected
-component of this slice that belongs to F or has size at most a. Let h be the **maximum** count
-over partitions. Different orders on the same matroid may have completely
+component of this slice that belongs to F or has size at most a.
+Let h be the **maximum** count over partitions. Different orders on the same matroid may have completely
 different witnesses.
 
 **Theorem.** For any integer b ≥ 1 an algorithm using expected
@@ -207,11 +207,88 @@ then use the [stopping game](../prediction/STOP_GAME.md). We have
 not proved such a preparation exists. Taking k=n always works for
 the graph promise but puts R(ceil(log₂ n)) back into the cost.
 
+## 4. Hardness persists inside the actual slices
+
+There is a stronger necessary condition. Let C(N) be the **absolute**
+optimal worst-order expected exact comparison cost of matroid N.
+Take the record of §3 with d = 0.1735. For a component N of a slice
+write m for its size, t for its rank and put
+
+    gain(N) = max(0, d max(t,m−t) − C(N)/r).
+
+For each order maximise the sum of gains over all partitions into
+at most k consecutive cells, summing over all components of their
+slices. Call this maximum D. Then
+
+    E D ≤ O(n/b + n(b + R(a))/r).                              (5)
+
+In particular the expected **maximum total size** of components with
+C(N) ≤ rm/25 is at most the same bound up to a constant. Each such
+component contributes at least 0.0467 m. This concerns the cost of
+the component itself, with no closure assumption on a family of
+solvers. The hard orders for the individual components might be
+quite different from their actual orders here.
+
+For example, suppose r diverges and log* k ≤ √r. Even after looking
+at the whole order, with probability tending to one **every**
+partition into at most k intervals leaves all but o(n) labels in
+components costing more than r/25 comparisons per label in the
+worst case. This follows from (5) with b = ceil(√r) and Markov's
+inequality. For k nearly equal intervals this forces many disjoint
+hard minors along the order. Their simultaneous direct sum need
+not be a minor.
+
+### Proof
+
+Absolute cost is minor monotone. Simulate the parent solver with
+contracted labels first and deleted labels last, in fixed internal
+orders. The greedy answer on the middle labels solves the minor.
+Duality preserves cost by reversing order and complementing.
+These costs and optimal strategies are public in the comparison
+model. One can optimise over finitely many exact trees without
+repeated comparisons by a rational linear program.
+
+Use both polarities as **separate experiments**. In each use the
+price search above with no initial transcript. In the public search
+keep the disjointness, suspension and coverage requirements, dropping
+the size and family tests. Instead maximise
+
+    d q − (sum of C over public projections)/r,
+
+where q is the total group size. Include the empty choice. This
+is computable before solving any projection. Solve the selected
+projections optimally. Their summed C bounds the conditional expected
+bill. The record inequality bounds the expected maximum objective
+in each experiment by O(bn/r) + 2.001 n/b, since only the price
+search is left to charge and at most n/b reports can be wrong.
+
+To lower bound the two maxima, use a partition attaining D. Assign
+each positive-gain component to the polarity in which its rank is
+larger, breaking ties arbitrarily. In each experiment take X to be
+all winners in the assigned components. Run the hidden closing
+argument of §1. It uses no family or size promise to obtain (3).
+Use the true public-search witness of §2. Before removing exceptions
+the two row counts together sum to the assigned larger ranks. At
+most 2n/b rows are lost.
+
+Old and terminal pieces together cost at most n R(a) per experiment.
+A fresh piece with a retained row is an entire assigned component
+before removing exceptions. Indeed all winners in that component
+were selected and no arrows were initially erased. Its public
+projection after exceptions is a minor of that component. Charge
+it at most C(N), once across both experiments. Consequently the
+sum of public maxima is at least
+
+    D − 2d n/b − 2n R(a)/r.
+
+Combine the bounds to get (5). Overlap between the two actual
+outputs is harmless because the record bounds each separately.
+
 ## Checks
 
 [Lean](../../LinearMatroid/CellClosing.lean) verifies the crossing
 alternatives from the co-presence invariant, the two price cases,
-the outsider maximum, date budget and combined score. See also
+the outsider maximum, date budget, combined score and the arithmetic of (5). See also
 [forest decoding](../../LinearMatroid/SealForest.lean) and
 [restoring omitted outsiders](../../LinearMatroid/StarGaps.lean).
 The algorithmic composition and probabilistic consequences are
