@@ -1,5 +1,7 @@
 # Research log
 
+[A shared matching estimate](certificates/FLOW_SCREEN.md) tests exponentially many plans at once when large matchings can spread across competing pairs.
+
 [Five bases](prediction/WIDE_CAP.md) turn arbitrarily small positive expected gain into a linear margin on every successful run by counting expensive comparison endpoints.
 
 [Changing the contraction price](prediction/POWER_SURPLUS.md) makes the rank threshold arbitrarily close to the current rank fraction and rewards variance across children.

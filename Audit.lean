@@ -4683,3 +4683,9 @@ open LinearMatroid
 #print axioms WideCap.scanLabels
 #print axioms WideCap.prune
 #print axioms WideCap.retry
+#print axioms FlowScreen.trim
+#print axioms FlowScreen.coin
+#print axioms FlowScreen.increment
+#print axioms FlowScreen.overload
+#print axioms FlowScreen.capStep
+#print axioms FlowScreen.selectPlan

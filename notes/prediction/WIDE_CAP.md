@@ -1,5 +1,7 @@
 # Five bases turn any profit into a linear margin
 
+[Testing many candidate bases](../certificates/FLOW_SCREEN.md) gives a sufficient condition using one sorted sample and a final comparison cover.
+
 The [surplus game](SURPLUS_GAME.md) allows a tiny positive expected
 gain. Can one insist on a linear gain on **each** successful run?
 Yes, even allowing arbitrary deletions before naming winners. The
