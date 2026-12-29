@@ -13359,3 +13359,45 @@ R(n^{1/2+o(1)}) = Ω(R(N)). Any R of polylogarithmic growth or slower satisfies 
 bound already forces R to be far slower. Girth √(2n) and self-duality
 are likewise compatible. So LOCAL_RECORD does not exclude the candidate
 and does not single it out.
+
+## BUCKET_RETRY checked by hand; finite test reproduced (main dc5f601)
+
+`notes/entropy/BUCKET_RETRY.md` checks. Imports taken as given: the
+ONLINE_MERGE split code (cost 6 + Φ(x) + Φ(y) − Φ(r−1)), linear
+selection, BOUNDARY and CELL_CLOSING. Lean not built by me.
+
+* **Normalising.** Mask and rank set: 2n bits. A proposal bucket with s
+  labels of S and g holes spans s+g ≤ b+g ranks, so it meets at most
+  2 + ⌈g/b⌉ ≤ 3 + ⌊g/b⌋ grid buckets, and 2 + ⌊g/b⌋ bits name
+  4·2^⌊g/b⌋ ≥ 3 + ⌊g/b⌋ choices. Per bucket s(2 + ⌊g/b⌋) ≤ 2s + g, the
+  holes are disjoint, so 3n bits and 5n in all.
+* **Pivot code.** Telescoping gives 8p + Σ Φ(final spans) − Φ(n)
+  ≤ 8p + 2(n−p) ≤ 8n, using Φ(r−1) ≥ Φ(r) − 2. Branch weights sum to at
+  most one, so mass does not grow at a split.
+* **Votes.** Pivots are at least b+1 apart in rank, so a grid address
+  contains at most one pivot rank and a record votes for at most two
+  adjacent gaps. Vote weight ≤ 2W, each miss at a weighted median at
+  least halves it, a surviving record has at least its mass in votes
+  left, so survivors weigh at most W/2 before doubling. On the true
+  record the correct gap is never strictly on the wrong side.
+* **Count.** True record starts at 2^(−B−5n), loses at most 8n bits,
+  total mass at most 1: at most B+13n failures on S, so G ≤ D = B+14n.
+  With t passes: t|S∩U| ≤ G ≤ D and (k+1)D ≤ A ≤ min(tn, G + th), hence
+  kD ≤ th and D/t ≤ min(h/k, n/(k+1)). Both lines of (1) follow.
+* **Matroid reduction.** The fundamental circuit of an outsider in the
+  slice is its circuit in M minus the earlier buckets, so the induced
+  graph is the slice's fundamental graph. Exchange edges go weakly
+  forward, Σ(head − tail bucket index) is a function of the degrees and
+  of the known bipartition and is zero for the true forest, so every
+  realised edge is inside a bucket. |S| − #components edges then force
+  spanning trees of exactly the chosen components. At most n/a
+  components at a bits each. Menu size O(n) bits.
+* `scripts/check_bucket_retry.py` at dc5f601, unchanged, prints
+  `Counter({'retries': 26698, 'passes': 24691, 'instances': 1680,
+  'good misses': 33})` with no assertion failing. Note that the script
+  uses a simpler rank code and stopping rule (k = 2) than the note; it
+  tests the search and credit invariant, not the 8n constant.
+
+The closing paragraph is the honest state: when the slices have only
+components below size a the extraction can return h = n, and joining
+that case to CELL_CLOSING is open. I have nothing to add there yet.
