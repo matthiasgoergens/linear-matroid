@@ -18246,3 +18246,29 @@ TABLE_RANK, any fixed number of heaps:
   (i, i − 1); q[parent = i] − q(parent − child bit i+1) is q on
   (i, i) and 0 on (i, i + 1). Leaf increment 1 − bit j is
   nonincreasing. Penalties a(1 − b) are submodular.
+
+## OUTSIDE_ANSWER re-read (cited by PRICE_SWITCH and TIGHT_QUOTA)
+
+Re-derived given LOCAL_RECORD's construction (audited earlier);
+nothing wrong.
+
+- (3): V = dn + μ(W + H(G)) at the extremal prior, V ≤ ac + E V_post
+  and the ceiling at each posterior give
+  μ(W − E W_post) + μ I(G;T) ≤ ac; W is concave.
+- Marginals: dn ≤ 0.5N + 0.08(n − N).
+- (5) and uv ≤ b/L: for q ≤ t, u ≤ b/L; otherwise u ≤ b and
+  v ≤ b/q < √b, and tL ≤ 1 since log₂ z ≤ z.
+- Partner: some y on the circuit of x in H lies outside
+  cl(G − x), else x would; that y is in H, not in G, and both
+  exchanges are bases.
+- Two runs: I(G;T) ≤ I(G;T|V) by independence of G and V;
+  I(H;T|G) ≤ I(H;T,U|G) = I(H;T|U) since G is a function of U
+  and H is independent of U.
+- (6): binary divergence of the success bit with γ ≤ bk/L, the
+  (1 − β) term dropped.
+- (2): G ∩ S is greedy on D, D is a function of G − S, and
+  I(G ∩ S;T|D) ≤ I(G;T) because D is a function of G.
+- List: Markov at surprise √(mh).
+
+Not re-derived: inequality (4), which I read as the LOCAL_RECORD
+compression step with the entropy term added.
