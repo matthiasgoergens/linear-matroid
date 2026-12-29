@@ -16999,3 +16999,16 @@ wrong found.
 Not checked: the from-scratch consequence in the rest of §3 (not used by
 ROOT_REPAIR). Remaining unchecked imports of ROOT_REPAIR (3): the thinning
 paths of PRICE_ROUNDS and the CORE_REPAIR path argument.
+
+## CORE_REPAIR path argument: already audited, and its use in ROOT_REPAIR is right
+
+Re-reading CORE_REPAIR §4 I see the note itself credits my earlier audit
+(the factor two in 2·Σ d_e ≤ k), so I should not have listed it as
+unchecked. What ROOT_REPAIR takes from it holds: on each step the core is
+what the fair filter keeps on the changing side, of expected size at most
+twice the sampled count of b (or a), hence at most 2k by monotonicity, and
+the outside winners number d_e ≤ k. So the residual rank is at most 3k in
+expectation in the working polarity, as ROOT_REPAIR states.
+
+Remaining unchecked import of ROOT_REPAIR (3): the two thinning paths of
+PRICE_ROUNDS. For HYBRID_PASSES beyond that: KEY_FLOOD and PACKET_RATE.
