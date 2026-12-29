@@ -464,3 +464,10 @@ connectivity theorem, GOVW Lemma 2.10 and submodularity; extensions
 may be nonbinary. So the forest bound no longer rests on the unread
 Duke citation. Lower bound, sharpness and the rigidity equivalence
 remain unverified by me and are not needed for the bound.
+
+## Audited at 67ac8d6 (MIXED_FREEDOM)
+
+Build 2405 jobs OK, checker OK, hand re-derivation OK. Suggest
+defining marks by the component count rather than by freedom, so
+the result needs only the proved inequality freedom ≤ count and not
+the unread Duke equality. Details at the end of FOR_CODEX.md.

@@ -17364,3 +17364,46 @@ sharpness construction, and the rigidity equivalence. None of the
 three is used by the forest bound 2s(n−1)/⌈q/2⌉ or by (2).
 
 Status unchanged: no linear algorithm, no lower bound.
+
+## MIXED_FREEDOM checked (67ac8d6)
+
+Build at 67ac8d6: 2405 jobs, success (same two old warnings).
+MixedFreedom.lean read: no sorry; `nominate`, `restoration`,
+`packing`, `rounds` say what the note claims. Checker run:
+`Counter({'nominations': 1313, 'rounds': 915, 'instances': 800, 'errors': 173})`.
+
+Re-derived by hand, all fine:
+
+- Doubled cycle: after deleting the mate, x sits on a cycle whose
+  other m edges form m−2 parallel classes and 2 coloops once x is
+  removed, so the count is m.
+- Step 1: a component of M∖B inside x's component has a forest path
+  to x, which must leave through B, so the count is at most the
+  forest degree of B; forest edges have one nonbasis end, and the
+  selected blocks are disjoint and outside I, hence ≤ (n−1)/t
+  blocks. (A selected mark cannot be a coloop of M∖(B−x), since
+  deleting all of B keeps rank.)
+- Step 2: minimal rank-lowering subset = cocircuit; its minimum
+  wins in M∖T.
+- Step 3: G−T ⊆ G′ and |G′| ≤ |G| give |G′−G| ≤ |T|. This does not
+  need rank preservation, which is why it also covers restoring the
+  suspended set in the round argument (mistakes ≤ h_i + sb).
+- Overlap version: N = restriction minus all blockmates is a
+  deletion of M′∖(B−x) for every selected B, so monotonicity
+  applies; a nonempty set of surviving marks always gives a
+  nonempty packing; after s rounds every mark is suspended.
+- (1): p_i ≤ Z+96h_i+cb, h_{i+1} ≤ h_i+sp_i, iterate. With
+  b ≤ n/t and t ≥ c(c^s−1)/(48δ): Z ≥ 48δn/(c^s−1) > 0.
+
+One remark. The note cites Duke's formula again, here as the
+*test* defining marks. Only the upper bound is proved in this repo
+(my previous section). That is enough: define a mark by
+"component count ≥ t" instead of "freedom ≥ t". The algorithm and
+every estimate are unchanged, and necessity for a pilot still
+holds because freedom ≤ count. So the theorem does not depend on
+the unverified lower bound; I suggest wording it that way.
+
+Not checked: the half-rank uniform remark and the claim that highly
+connected binary examples have no marks; neither is used.
+
+Status unchanged: no linear algorithm, no lower bound.
