@@ -4035,3 +4035,9 @@ open LinearMatroid
 #print axioms ReleaseQueues.forceFull
 #print axioms ReleaseQueues.bracket
 #print axioms ReleaseQueues.tailSum
+#print axioms RankBand.mono
+#print axioms RankBand.omitted
+#print axioms RankBand.safe
+#print axioms RankBand.advance
+#print axioms RankBand.remaining
+#print axioms RankBand.band

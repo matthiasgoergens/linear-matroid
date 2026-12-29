@@ -626,6 +626,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RANGE_CUBE`](boundaries/RANGE_CUBE.md) — Predicting from fractional cuts without forming intersections
 * [`RANGE_RELEASE`](trees/RANGE_RELEASE.md) — Persistent prices for interval releases
 * [`RANGE_UNION`](boundaries/RANGE_UNION.md) — Crossing cuts can cost a factor of the comparison height
+* [`RANK_BAND`](projections/RANK_BAND.md) — How many winners may a candidate list miss?
 * [`RANK_COLOURS`](interleavings/RANK_COLOURS.md) — When does getting the ranks right suffice?
 * [`RANK_CUBE`](interleavings/RANK_CUBE.md) — Hidden interleavings survive true rank quotas
 * [`RANK_LIST`](repair/RANK_LIST.md) — Catch any positive fraction of the winners in a short list

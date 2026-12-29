@@ -148,3 +148,6 @@ superset for the bottleneck rule.
 [Marked cutoffs](../batches/MARKED_CUTOFF.md) extend the sparse-list
 algorithm to prefix tests without uniformity, with a logarithmic
 penalty for overlapping lists of superlinear total size.
+
+[Rank bands](RANK_BAND.md) allow a list to omit projected winners
+and construct lists by finding large low-rank flats.
