@@ -4333,3 +4333,6 @@ open LinearMatroid
 #print axioms PilotBreadth.stitch
 #print axioms PilotBreadth.generate
 #print axioms FaceRepair.repair
+#print axioms ForcedDemand.signed
+#print axioms ForcedDemand.largest
+#print axioms ForcedDemand.bias

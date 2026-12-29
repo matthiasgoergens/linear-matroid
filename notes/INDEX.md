@@ -260,6 +260,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FLAT_SUPPORT`](general/FLAT_SUPPORT.md) — Charge flat searches to distinct winners
 * [`FLEXIBLE_BLOCK`](cuts/FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions
 * [`FLOOD`](general/FLOOD.md) — Reuse the transcript to recover the hidden blocks
+* [`FORCED_DEMAND`](adaptive-tests/FORCED_DEMAND.md) — Charge only the demand trapped inside a resource set
 * [`FORECAST_CHAIN`](prices/FORECAST_CHAIN.md) — Deterministically enforcing the predictions of a causal code
 * [`FORECAST_CODE`](pivots/FORECAST_CODE.md) — Paying for every rank forecast with one sort
 * [`FORECAST_DEADLINES`](lower-bounds/FORECAST_DEADLINES.md) — What deadlines cost on a single sorted chain

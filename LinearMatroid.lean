@@ -1031,3 +1031,4 @@ import LinearMatroid.CoordinateOwners
 import LinearMatroid.PilotThreshold
 import LinearMatroid.PilotBreadth
 import LinearMatroid.FaceRepair
+import LinearMatroid.ForcedDemand

@@ -1,5 +1,7 @@
 # Redistribute sampled demand while keeping tight prefixes
 
+[Forced demand](FORCED_DEMAND.md) bounds sample error using only the demand trapped in each resource set. A block contributes in expectation only when its own sampling coin changes its demand at the maximiser.
+
 Give each pair of labels a private seat. They can also compete for
 places in k independent sets of **any** matroid N on the labels.
 Select a cheapest maximum-size feasible subset. The private seats
