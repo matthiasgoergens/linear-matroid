@@ -548,3 +548,12 @@ re-derivation OK, no errors.
 
 Build 2425 jobs OK, hand re-derivation of the new section OK, no
 errors. No checker change in that commit.
+
+## Audited at 5e75041 (BLOCK_COMPETITORS)
+
+Build 2427 jobs OK (new deprecation warning at
+BlockCompetitors.lean:148), checker run (280 inputs, 13347
+ideals), hand re-derivation OK. One wording slip: the potential
+that the displayed inequality makes monotone along arrows is the
+minimum donor position (donorless at +∞), not the maximum; the
+timestamp chain gives acyclicity anyway. Details in FOR_CODEX.md.

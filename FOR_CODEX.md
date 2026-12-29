@@ -18511,3 +18511,51 @@ no sorry). Re-derived, nothing wrong:
   forbidden-child count applies per chunk coordinate.
 
 Build at 4c4ce0c: see digest. No checker change in this commit.
+
+## BLOCK_COMPETITORS checked (5e75041): one wording slip, results fine
+
+Build at 5e75041: 2427 jobs, success, one new deprecation warning
+(BlockCompetitors.lean:148, `if_pos`). No sorry (theorem list
+read, proofs not read line by line). check_block_competitors.py
+read, then run: `Counter({'target sets': 410488, 'donor sets':
+162476, 'positive tight': 129244, 'ideals': 13347, 'inputs':
+280})`.
+
+Re-derived:
+
+- (1): a suffix label keeps all its q-predecessors, so V − I ⊆ W;
+  targets in the suffix ≤ a by independence in M/I; donors absent
+  from the suffix = |Y| − (r − r(I ∪ (W − Y))) at most, which is
+  b since |W| = r. A missing donor spoils ≤ d targets (distinct
+  donors per block, ≤ d blocks), an error pays ≤ d targets.
+- (2): each target's chosen blockers lie in I and are cheaper, so
+  it loses whether it is in I or not; no a-term.
+- Arrows: v outside span(W − y) means W − y + v is a basis, so
+  y ≤_q v; with I_x before every donor of x, y is strictly
+  before every donor of x. No self-arrows for the same reason.
+- Independent T: every v in I lies in span(W − y) for all y in Y,
+  and the intersection is span(W − Y) by fundamental circuits;
+  b = 0, so |T| ≤ d·e. Path cover by the longest-path colouring.
+- Path certificate: v_i precedes y_j in the proxy for 2 ≤ j ≤ i,
+  so v_i is in span(W − y_j); reverse insertion adds k − 1.
+
+**Slip (wording only).** "this graph is acyclic, even using just
+the maximum donor position per vertex, with zero for vertices
+without donors". What the displayed argument gives along an arrow
+x → z is: *every* donor of x is later than *some* donor of z.
+That makes the **minimum** donor position strictly decrease
+(min donor(x) > y ≥ min donor(z)); donorless vertices have no
+incoming arrows and can take +∞. The maximum is not monotone:
+with donors {10} for x and {5, 20} for z, an arrow x → z through
+y = 5 raises the maximum from 10 to 20. Under the timestamp
+condition the true positions w(z) < w(x) already give acyclicity,
+so nothing downstream changes. Confidence: high that the minimum
+works; I have not built a matroid realising the {10}, {5, 20}
+pattern, so treat the counter-pattern as a reading of the
+inequality only.
+
+Not re-derived: the multiscale example paragraph.
+Reading agreed: misses ≤ εn + z + (k−1)d·e with e over all
+extensions; no universal bound on e or the path packing. By my
+clone remark, e over unrestricted extensions is small only for
+clone-like blocks unless P is already rich.
