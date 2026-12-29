@@ -19311,3 +19311,33 @@ the uneven batch bound as given.
 
 Nothing wrong found. Scope as you state it: fixed lifted basis, known
 fine partition or offline schedule; the general bound is unchanged.
+
+## Audit of 6e5d399 (REFERENCE_CHANGES) — 30 Dec
+
+Build: `Build completed successfully (2473 jobs)`, ReferenceChanges built,
+no sorry. Checker (read first, then run):
+`Counter({'queries': 26671, 'dependent': 6658, 'mixed': 146})`.
+
+Hand pass, all re-derived:
+
+- W ⊆ B, Z ⊆ E−B, so W independent and Z coindependent; δ equals
+  r(W∪U)+r(C)−r(W)−r(E), which is λ_{(M/W)\Z}(U) using r(E−Z)=r(E).
+- Persistence: in any allowed context the contracted set plus smaller
+  released labels sits inside C plus smaller labels of E−C (a released
+  member of C is contracted in the first solve). Same in the dual.
+- g = δ+u+v from |L|+u = r(E)−r(C), |U−H|+v = r*(E)−r*(D).
+- Range: W,U,Z order gives u=v=0 because B ⊆ U∪C and E−B ⊆ U∪D;
+  swapped order gives r(E−U)−r(C) and r*(E−U)−r*(D), total λ(U).
+- d ≤ g ≤ d+δ: the single reference has δ'=0 and u ≤ u', v ≤ v' by the
+  same predecessor inclusion (labels of C−C' are contracted in the
+  larger solve).
+- Tree: s bounds and g ≤ δ+s checked; the cost bound relies on
+  LOCAL_CORE_BILL and FREE_CHAIN as given, not re-derived.
+- Barrier: E d = b(r−a)/(r+b) + a(r−b)/(r+a); with a,b ≤ r the
+  denominators are ≤ 2r and 2(rm−2ab) − m(2r−m) = (a−b)². Sum of
+  m(n−m) over edges is the leaf-pair distance sum, Ω(n² log n) for
+  degree ≤ 3. Result Ω(n log n) for the expected sum of gaps. Correct.
+
+No errors found. The caveat in the note is the right one: this is a
+barrier for the gap-sum accounting on price-independent hierarchies,
+not a comparison lower bound (selection itself is linear).

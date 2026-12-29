@@ -649,3 +649,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 1159647 BLOCK_WALK: build OK (2471), checker OK, hand audit OK
   (bracket, 2d(P) identity, laminar regions, weighted expansion);
   CUT_LOAD and batch bound taken as given. No errors found.
+
+- 6e5d399 REFERENCE_CHANGES: build OK (2473), checker OK, hand audit OK
+  (δ as connectivity, persistence, g = δ+u+v, range, sandwich, uniform
+  Ω(n log n) gap-sum barrier); LOCAL_CORE_BILL and FREE_CHAIN taken as
+  given. No errors found.
