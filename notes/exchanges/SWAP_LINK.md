@@ -1,5 +1,7 @@
 # The possible partners of a label form a connected graph
 
+[Connected antichains](CONNECTED_ANTICHAIN.md) separate overlapping groups by certifying the cheapest label of a maximal simultaneous competition.
+
 [Sorting a separator](SWAP_SHORE.md) splits the possible-exchange
 graph without comparing across the cut. Summable separator costs
 give deterministic linear comparisons. Hitting every triple that

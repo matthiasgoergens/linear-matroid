@@ -984,3 +984,4 @@ import LinearMatroid.DenseAssignment
 import LinearMatroid.GapLocalization
 import LinearMatroid.AssignmentRegions
 import LinearMatroid.StarGaps
+import LinearMatroid.ConnectedAntichain

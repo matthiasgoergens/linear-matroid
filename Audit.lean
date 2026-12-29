@@ -4077,3 +4077,13 @@ open LinearMatroid
 #print axioms StarGaps.nominate
 #print axioms StarGaps.volume
 #print axioms StarGaps.progress
+#print axioms ConnectedAntichain.extend
+#print axioms ConnectedAntichain.one
+#print axioms ConnectedAntichain.transfer
+#print axioms ConnectedAntichain.path
+#print axioms ConnectedAntichain.invariant
+#print axioms ConnectedAntichain.flip
+#print axioms ConnectedAntichain.partner
+#print axioms ConnectedAntichain.extremes
+#print axioms ConnectedAntichain.triple
+#print axioms ConnectedAntichain.monochrome

@@ -9,6 +9,7 @@
 * [`CHAIN_BARS`](CHAIN_BARS.md) — Repair through several sorted chains on just one side
 * [`CONE_SPLIT`](CONE_SPLIT.md) — What a failed basis verification can separate
 * [`CONFLICT_SCAN`](CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
+* [`CONNECTED_ANTICHAIN`](CONNECTED_ANTICHAIN.md) — Resolving overlaps by the extremes of a connected antichain
 * [`CROSSING_PAIRS`](CROSSING_PAIRS.md) — Deleting a vanishing fraction can destroy every disagreement pair
 * [`DENSE_SPLIT`](DENSE_SPLIT.md) — A single hole defeats cheap splitting
 * [`DIRECT_EXCHANGE`](DIRECT_EXCHANGE.md) — Every changed winner has a changed neighbour
