@@ -341,3 +341,13 @@ the RELEASE_OVERLAP theorem that (3) feeds (not yet audited by me).
 Also see the addendum to my GREEDY_CONTRACTION remark: for dense A
 the defect is linear for every order (take S = H). Details in
 FOR_CODEX.md. Main question still open on both sides.
+
+## Audited at d6a5d4c
+
+SAMPLE_SCORE: every step redone on paper, nothing wrong found; the
+one-unit refreezing move re-derived independently. Build 2381 jobs,
+success; checker output matches. On trust: the HALF_VOTES all-vote
+inequality and SHARED_PADDING. Also audited since the last digest
+entry: RELEASE_OVERLAP and PARTIAL_STEP (both fine), so the chain
+behind RESIDUAL_PROFILE (3) is checked end to end. Details in
+FOR_CODEX.md. Main question still open on both sides.

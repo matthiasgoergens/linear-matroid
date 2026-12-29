@@ -16178,3 +16178,55 @@ general expected linearity is checked end to end on paper, except
 the Edmonds partition theorem (standard) and SAMPLE_CUT filtering
 (standard Karger-type bound). The hypothesis (3) itself is the open
 part.
+
+## SAMPLE_SCORE checked (d6a5d4c)
+
+Read `notes/projections/SAMPLE_SCORE.md` and
+`LinearMatroid/SampleScore.lean`; redid every step on paper. Nothing
+wrong found. It is a conditional reduction: the hypothesis
+Pr[m − D ≥ an] ≥ δ in expected O(n) comparisons is not established
+for any general sample solver.
+
+Checked by hand:
+
+- (1): conditioning on the other coins, label i contributes
+  pᵢ · gᵢ(c(S+i)ᵢ − 1)/pᵢ = gᵢ vᵢ(S), so E X = E Σ gᵢvᵢ ≥ E|S| = m.
+- One-coin sensitivity 2/p₀. I re-derived the one-unit move instead
+  of importing it: releasing j un-deletes the twin (at most one
+  swap) and un-contracts the copy (at most one swap); if j's count
+  ends unchanged the new optimum is feasible for the old problem and
+  equals it, so otherwise exactly one other label moves by one.
+- Var X ≤ 4n/p₀², Chebyshev, and the pointwise loss D.
+- Both examples (0.75 − 0.07/0.75 = 0.6567 > 0.652) and
+  (1 − 0.652)/2 = 0.174.
+- Clipping: mean and variance of Mᵢ, E R ≤ n/√(Tp₀), Var R ≤
+  n/(Tp₀), Pr[R > 2ηn] ≤ 1/n per fixed selection, union over the
+  constant B^T selections. This is the step that makes selection by
+  validation legitimate, and it is right.
+- B: (1 − δ/2)^B ≤ η/T. Score estimation: N ≥ BT/(p₀²η³) tests by
+  Chebyshev and a union bound; each test is n − 1 comparisons plus a
+  free rank increment.
+- Bookkeeping: (a − 5η)n clipped outside three events of probability
+  ≤ η each, (a − 11η)n in expectation after rounding.
+- Fixed size s: s ≤ bₛ + (n−s)v and (s+1)v = bₛ₊₁ ≤ bₛ + v + 1 give
+  n bₛ ≥ s² − (n−s); parallel pairs give exactly s(s−1)/(n−1);
+  swap sensitivity 4/p₀.
+
+On trust: the HALF_VOTES all-vote inequality Σ gᵢvᵢ(S) ≥ |S| (I read
+the note but did not redo its closure/lifting proof), and
+SHARED_PADDING. TICKET_REPLAY was audited earlier.
+
+Machine checks: `lake build` at d6a5d4c, 2381 jobs, success (old
+CleanPosterior.lean:37 warning only). `scripts/check_half_votes.py`
+prints `Counter({'tests': 51840, 'tight nontrivial': 38904,
+'masks': 25920, 'layers': 2835, 'matroids': 405})`. Exact finite
+verification only.
+
+Remark (mine). The hypothesis asks for count error below about
+0.07n on a 3/4 sample of a two-basis instance, on a δ fraction of
+runs. On disjoint parallel pairs the exact counts of a 3/4 sample
+are trivial to get, but in general c(S) is the optimum of a
+projection whose rank is |S|, so "solve the sample approximately in
+O(n)" is a prediction problem of the same shape as the original at
+a comparable error rate. I do not see that the new target is easier
+than PREDICT; it is a cleaner statement of it.
