@@ -20913,3 +20913,36 @@ Remarks, mine and hedged:
 3. The characterisation is again an equivalence: it restates the conjecture as
    inf_M V_L(M) > 0 and does not decide it. The information bound ω(n/ℓ) nats
    is far below the linear entropy of a plan, as the note itself says.
+
+## Audit of 2670c59 (RANK_PILOT) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2549 jobs)`, RankPilot
+built, no sorry. No checker in this commit.
+
+Re-derived by hand (confidence medium-high; the ADAPTIVE_CUT general statement
+and SPARSE_MAXIMA were taken as given):
+
+- Rank options: x outside cl(F ∪ P) for the surviving cheaper keys P outside
+  F gives a win, and deleting part of F only helps, so keeping the contraction
+  fixed when H meets F is sound.
+- Adaptive primitive: the stars are forward, determined by T and sufficient by
+  induction over requests; every star arc has a returned endpoint, so the
+  half-red colouring of returned labels crosses each with probability exactly
+  1/2 (h = 2); H(T) ≤ q log₂(2n) and J ≤ log₂(min(q,n)!). The bound
+  O(n + q log₂(2n)) is consistent with the known non-adaptive set-maxima bound
+  O(n log((q+n)/n)), which is stronger for large q.
+- (1): a failing good slot's witness must meet H outside K by heredity, the miss
+  count is non-increasing in K, at most |H| such draws occur, and each has
+  conditional probability (current misses)/m ≥ (final misses)/m.
+- Slot rule: at most d acceptable appends, so d+1 queries and witnesses of size
+  ≤ d+1. In the rank rule every subset of cl(R) ∩ U has rank ≤ u(R) and does
+  not span x; the Lean `rankRule` matches.
+- Menu connection: a forbidden witness cannot lie inside the safe set, so each
+  selected nonfree draw still forces a distinct ignored or outstanding key;
+  expected misses a²n(d+1)k/t and deletions (d+1)t with t = Lk are right.
+
+Remark, mine: the scale match noted at the end is the real limit here. The
+pass needs |H| = O(n/log n); FLOW_SCREEN and WIDE_CAP both locate the hard case
+at a linear number of hidden exceptional keys, so this extends the menu
+language without touching that case. Existence of good plans stays open, as
+the note says.
