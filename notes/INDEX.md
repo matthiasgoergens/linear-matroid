@@ -762,6 +762,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SELECTION_BARRIER`](lower-bounds/SELECTION_BARRIER.md) — How much can batches of unordered selections learn?
 * [`SELECTIVE_MELD`](heaps/SELECTIVE_MELD.md) — Let winners from one heap compete with losers from another
 * [`SELF_WITNESS`](certificates/SELF_WITNESS.md) — One outsider cannot be the sole suspect twice
+* [`SEPARATED_ORDERS`](prediction/SEPARATED_ORDERS.md) — One hidden row of a separated table
 * [`SEPARATOR_WIRES`](prices/SEPARATOR_WIRES.md) — Long paths in a planar network cost a linear number of bits
 * [`SHARED_ANCHOR`](layouts/SHARED_ANCHOR.md) — One training sample for a whole hierarchy
 * [`SHARED_BOUNDARY`](boundaries/SHARED_BOUNDARY.md) — Sharing a boundary can still force sorting

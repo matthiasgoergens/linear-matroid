@@ -4254,3 +4254,6 @@ open LinearMatroid
 #print axioms TotalExtrema.budget
 #print axioms TotalExtrema.interval
 #print axioms TotalExtrema.dense
+#print axioms SeparatedOrders.sound
+#print axioms SeparatedOrders.count
+#print axioms SeparatedOrders.length_bound

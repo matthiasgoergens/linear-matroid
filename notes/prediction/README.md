@@ -49,6 +49,7 @@
 * [`RESERVE_CORE`](RESERVE_CORE.md) — Easy probes can hide an arbitrary auxiliary optimum
 * [`RESERVE_SPLIT`](RESERVE_SPLIT.md) — Half the anchors by moving one outsider at a time
 * [`SEED_ORDER`](SEED_ORDER.md) — When can two approximate bases explain the same local order?
+* [`SEPARATED_ORDERS`](SEPARATED_ORDERS.md) — One hidden row of a separated table
 * [`SHORT_CONFLICTS`](SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
 * [`SHUFFLED_LIST`](SHUFFLED_LIST.md) — A public list of orders suffices to decide linearity
 * [`STABLE_PROBES`](STABLE_PROBES.md) — Half a sorted sample gives reliable unit comparisons
