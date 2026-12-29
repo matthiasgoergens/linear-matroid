@@ -7,6 +7,7 @@
 * [`BIASED_VOLUME`](BIASED_VOLUME.md) — One bit per label buys arbitrary hidden sampling rates
 * [`BRACKET`](BRACKET.md) — Stopping a sort at unknown, unequal blocks
 * [`CHECKPOINT`](CHECKPOINT.md) — Split unordered components for free, even inside hidden intervals
+* [`CONDITIONAL_INTERVALS`](CONDITIONAL_INTERVALS.md) — Free adaptive selection and hardness under the actual posterior
 * [`DIRECT_GAPS`](DIRECT_GAPS.md) — Go straight to the final gaps
 * [`ERASED_PEEL`](ERASED_PEEL.md) — Even approximate winner runs can cost sorting
 * [`FLAT_PREFIX`](FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks

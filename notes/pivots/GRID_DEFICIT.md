@@ -6,6 +6,8 @@ arbitrary predictors. In particular a slice that is only slightly
 easier than the record now earns credit in proportion to the difference.
 The result includes all the large components at once.
 
+[Adaptive selection](CONDITIONAL_INTERVALS.md) gives a related guarantee on the actual conditional law for intervals chosen using a public transcript.
+
 ## The common price
 
 Use the price 1/R and ceiling from the [local record](../prediction/LOCAL_RECORD.md).

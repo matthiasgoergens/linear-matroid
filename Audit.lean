@@ -4174,3 +4174,8 @@ open LinearMatroid
 #print axioms GridDeficit.hidden
 #print axioms GridDeficit.triple
 #print axioms GridDeficit.simultaneous
+#print axioms ConditionalIntervals.reference
+#print axioms ConditionalIntervals.oracle
+#print axioms ConditionalIntervals.packing
+#print axioms ConditionalIntervals.stopped
+#print axioms ConditionalIntervals.eliminate
