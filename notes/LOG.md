@@ -1,5 +1,7 @@
 # Research log
 
+[The split game](prediction/SPLIT_GAME.md) characterises linearity using ordered partitions with a minimum block size.
+
 [A discount for small problems](prediction/CAP_RECORD.md) forces simultaneous expansion and limits the pieces exposed by adaptive comparisons.
 
 [Four public bases](prediction/FOUR_REFERENCES.md) suffice for the general report game by decoupling predictions from contractions.

@@ -4620,3 +4620,9 @@ open LinearMatroid
 #print axioms CapRecord.reports
 #print axioms CapRecord.sample
 #print axioms CapRecord.fragments
+#print axioms SplitGame.singletonGain
+#print axioms SplitGame.sound
+#print axioms SplitGame.retry
+#print axioms SplitGame.repair
+#print axioms SplitGame.stable
+#print axioms SplitGame.blocks

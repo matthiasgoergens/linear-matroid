@@ -65,6 +65,7 @@
 * [`SHORT_CONFLICTS`](SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
 * [`SHUFFLED_LIST`](SHUFFLED_LIST.md) — A public list of orders suffices to decide linearity
 * [`SPAN_SLOTS`](SPAN_SLOTS.md) — Putting outsiders in the wrong gaps, safely
+* [`SPLIT_GAME`](SPLIT_GAME.md) — Decide linearity by splitting without reporting any memberships
 * [`STABLE_PROBES`](STABLE_PROBES.md) — Half a sorted sample gives reliable unit comparisons
 * [`STOP_GAME`](STOP_GAME.md) — One linear feasibility test for both sides of the comparison question
 * [`SWITCH_COVER`](SWITCH_COVER.md) — One error budget across a whole tree of changing bases

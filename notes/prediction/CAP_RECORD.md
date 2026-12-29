@@ -1,5 +1,7 @@
 # Hard priors must resist splitting at every scale
 
+[The split game](SPLIT_GAME.md) gives a two-way test using this reward without requiring any membership reports.
+
 Suppose expected linear comparisons fail, even just within a fixed
 minor-closed class. Let A(N) be its worst exact Las Vegas comparison
 rate per label through size N. We can adjoin the dual class without
