@@ -1,5 +1,7 @@
 # Pay for exit times instead of all separation times
 
+[Direct gap search](DIRECT_GAPS.md) avoids exit dates altogether for a fixed grid.
+
 We can repeat [posterior cleanup](../prediction/CLEAN_POSTERIOR.md)
 at every level of a pivot search **with the same constants**. The
 accounting uses the original record once for the entire run.

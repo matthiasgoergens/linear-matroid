@@ -4160,3 +4160,10 @@ open LinearMatroid
 #print axioms GapReplay.address
 #print axioms GapReplay.rival
 #print axioms GapReplay.gap
+#print axioms DirectGaps.immediate
+#print axioms DirectGaps.across
+#print axioms DirectGaps.stopped
+#print axioms DirectGaps.rows
+#print axioms DirectGaps.score
+#print axioms DirectGaps.escape
+#print axioms DirectGaps.refineMass

@@ -20,7 +20,7 @@ def audit(n, winners, edges, cuts, a):
     for x, y in edges:
         adj[x].add(y)
         adj[y].add(x)
-    piece, price = {}, {}
+    piece, price, large = {}, {}, set()
     live = set()
     lo = 0
     for hi in sorted(cuts | {n}):
@@ -43,12 +43,20 @@ def audit(n, winners, edges, cuts, a):
                     piece[x] = min(part)
                     if x in winners:
                         price[x] = hi
+        for part in within:
+            if len(part) > a:
+                large.update(part)
+                assert part.isdisjoint(live)
+                assert all(piece[x] == min(part) for x in part)
         lo = hi
     for part in components(live, adj):
         assert len(part) <= a
         for x in part:
             piece[x] = min(part)
     assert len(piece) == n
+    # Every final piece lies entirely on one side of the size test.
+    assert {piece[x] for x in large}.isdisjoint(
+        piece[x] for x in piece if x not in large)
     crossing = [(x, y) for x, y in edges if piece[x] != piece[y]]
     for x, y in crossing:
         assert x not in live and x in price

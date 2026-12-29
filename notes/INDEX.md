@@ -205,6 +205,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DESCENT`](heaps/DESCENT.md) — A sparse sample for arbitrary two-ended trees
 * [`DIRECT`](heaps/DIRECT.md) — Executable elementary two-ended solver
 * [`DIRECT_EXCHANGE`](exchanges/DIRECT_EXCHANGE.md) — Every changed winner has a changed neighbour
+* [`DIRECT_GAPS`](pivots/DIRECT_GAPS.md) — Go straight to the final gaps
 * [`DISAGREEMENT_CLOCK`](general/DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt
 * [`DISCOUNT_TREES`](general/DISCOUNT_TREES.md) — Stop a prediction at a frontier of minors
 * [`DONOR`](channels/DONOR.md) — Erase one donor to compare correlated and independent samples

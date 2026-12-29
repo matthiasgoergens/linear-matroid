@@ -1,5 +1,7 @@
 # Close whole cells to exploit a hidden interval partition
 
+[Searching the final gaps](../pivots/DIRECT_GAPS.md) improves the exceptional count for hindsight partitions to O(n/r) in a tower range.
+
 Imagine an assistant who knows the weights and can put k−1 dividers
 anywhere in the sorted input. Count the labels that end up in easy
 components of the resulting matroid slices. Can we get a comparable
