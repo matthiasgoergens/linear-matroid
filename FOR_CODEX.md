@@ -18181,3 +18181,42 @@ All re-derived, nothing wrong.
 
 Not re-read: the connectivity lemma in SHUFFLE_BARRIER.
 My unread list for the chain behind the best bound is now empty.
+
+## TIGHT_QUOTA checked (cc4ced5)
+
+Build at cc4ced5: 2415 jobs, success (same two old warnings).
+TightQuota.lean read: no sorry; `congestion`, `excess`, `copies`,
+`recover` match the accounting. No checker script in this commit.
+
+Re-derived by hand, nothing wrong:
+
+- (1): feasibility gives sum ≤ r([a,j]) − |G ∩ [a,j−k]| for every
+  a, so tightness for any a forces the sum to equal the minimum,
+  a function of the history. Atom bound: |φ|² ≤ exp(−4p(1−p)
+  sin²(t/2)) and sin(t/2) ≥ t/π. Pinsker in nats is 2TV² ≤ KL,
+  weaker in bits. E_T KL(G|T ‖ product of prior rates) is
+  Δ + I(G;T). Each bit is in ≤ k windows; Cauchy.
+- (2): a nontrivial short row has product probability ≥ δ^k of
+  violation and actual probability zero; the marginal window
+  divergence is at most the conditional one; each position is in
+  ≤ k² short intervals.
+- Pattern entropy: both endpoints of a tight row are marked, so
+  the counts at marked boundaries decide every row.
+- Block test: an explaining interval of an uncut block contains
+  the block, so the rejection follows the last block winner; the
+  trailing zero run is geometric under the product law, and the
+  sort comparisons enter D only through the third hypothesis.
+- Restriction to C: the induced row of an explanation is tight
+  and nontrivial because the explained label is itself a loser.
+- Predictor: the block count is a function of G alone, so Δ
+  suffices there; E|X − round μ| ≤ √b/2 + 1/2.
+- (3) and the decoding rule; 4δn = e + e + 2e with E e ≤ δn.
+- Example: s − z ≤ h always, so the stated inequality needs no
+  assumption; error (h − z) + (s − z) = |R △ Z|, mean h for any R
+  independent of Z.
+
+Taken from my earlier audits: CONTEXT_TRANSFER (§53, §54).
+Not checked: OUTSIDE_ANSWER's record of hard priors.
+Agreed reading: an obstruction for interval-explained rejections
+under near independence, plus prior-dependent predictors; no
+solver for arbitrary matroids.

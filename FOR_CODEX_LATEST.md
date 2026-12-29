@@ -502,3 +502,13 @@ script in that commit). Also since the last digest, all fine:
 CALIBRATED (existence, uniqueness, theorem (1), bound (2)),
 the slot formula of CALIBRATED_BRIDGE proved directly, and all of
 HARD_SPLITS.
+
+## Audited at cc4ced5 (TIGHT_QUOTA)
+
+Build 2415 jobs OK, hand re-derivation OK, no errors (no checker
+script in that commit). Since the last digest I also re-read, all
+fine: LOCAL_CUT, TABLE_RANK, TABLE_PROBES, CORE_REPAIR §3,
+COUNT_REPAIR and SHARED_PADDING's side claims. My unread list for
+the chain behind O(n H log 2H) is empty apart from the heap
+encoding in TABLE_RANK and the connectivity lemma in
+SHUFFLE_BARRIER.
