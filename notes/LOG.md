@@ -1,5 +1,10 @@
 # Research log
 
+[Sparse packet repair](batches/SPARSE_PACKETS.md) gives expected linear
+comparisons for bounded marginal drops if at most n/(1+log* n)^(1+ε)
+coordinates are wrong on each compatible order, for any fixed ε > 0.
+The errors may have arbitrary sizes and signs.
+
 [One repair for the whole tree](batches/SIGNED_JUMPS.md) improves the
 bound for submodular greedy increments to O(n H log₂(2HD) log₂(2D))
 expected comparisons. For bounded marginal drop counts D this matches

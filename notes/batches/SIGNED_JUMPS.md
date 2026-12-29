@@ -1,5 +1,10 @@
 # Repairing signed errors once for a whole tree
 
+[Sparse packet repair](SPARSE_PACKETS.md) gives expected linear
+comparisons for bounded marginal drops if at most n/(1+log* n)^(1+ε)
+coordinates are wrong on each compatible order, for any fixed ε > 0.
+The errors may have arbitrary sizes and signs.
+
 Let f be a known submodular function on n keys. We want its greedy
 increments Δf in a hidden strict order. Let D ≥ 1 bound the number of
 strict decreases of each key's marginal on any chain avoiding that key.

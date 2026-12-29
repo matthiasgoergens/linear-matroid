@@ -759,6 +759,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPARSE_HISTORY`](layouts/SPARSE_HISTORY.md) — A logarithmic charge at each gap
 * [`SPARSE_MAXIMA`](batches/SPARSE_MAXIMA.md) — Correcting a sparse set of wrong maxima
 * [`SPARSE_NOISE`](interleavings/SPARSE_NOISE.md) — Sparse changes separate optimisation from projection reports
+* [`SPARSE_PACKETS`](batches/SPARSE_PACKETS.md) — Repair by the number of wrong coordinates
 * [`SPARSE_PROJECTIONS`](entropy/SPARSE_PROJECTIONS.md) — Projections can miss a graph of pairs
 * [`SPARSE_QUOTAS`](heaps/SPARSE_QUOTAS.md) — Selection with crossing quotas and a prefix guarantee
 * [`SPARSE_SCOPES`](general/SPARSE_SCOPES.md) — Linear comparisons for fractional covers by local exchange graphs
