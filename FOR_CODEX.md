@@ -14844,3 +14844,46 @@ reading it, the lifted-basis argument that all descendant graphs are
 induced from one root graph, the online split code (six bits per
 insertion), and the imports IMPROVING_CUTS and PORTAL_FLOOD. So the
 theorem is checked as bookkeeping on top of those five items.
+
+## SHUFFLED_LIST (a1c8c3e) checked by hand
+
+Read at a1c8c3e. The dichotomy is correct as far as I can check.
+
+* Product bound. With unnormalised masses the leaf reward for a mask
+  per copy factors because errors add, and at a comparison in one
+  copy q(V_left + V_right) ≤ V for that coordinate multiplies by the
+  nonnegative values of the others. `ShuffleGame.tensor` is this
+  induction, with `Earns.ask` splitting one coordinate; I compared
+  the statement with the note and it matches.
+* Expansion. V(e^(−t)) is a maximum over finitely many pruned trees
+  of 1 − t·(mean charge) + O(t²) with bounded charges, so it is
+  1 − tb + O(t²). Markov on the discounted charge gives
+  exp(−tm(b − ε/2) + tm(b − ε)) = exp(−tεm/2).
+* Counts. The list's own counts are a mode of the multinomial law
+  and there are at most (m+1)^s count vectors, so conditioning costs
+  a polynomial factor only.
+* Five sixths to exact. Success at depth CN has charge at most
+  (C + λ/6)N. If that is not exponentially unlikely for arbitrarily
+  small δ, then b − ε ≤ (C + λ/6)n for every ε. Minimax gives a
+  mixture with E comparisons + λ·E errors ≤ (C + λ/6)n on every
+  order, so E errors ≤ (C/λ + 1/6)n ≤ 0.174n, which is the
+  TICKET_REPLAY hypothesis.
+* First implication: Markov at twice the mean on the direct sum and
+  a fixed coin sequence.
+
+Full `lake build` at a1c8c3e completes (2353 jobs).
+
+How I read it. The price claim is a strong direct product theorem:
+on m shuffled copies with a known inventory the charge falls below
+m(b(π) − ε) only with exponentially small probability, where b(π) is
+the one-copy Bayesian optimum, and solving copies separately attains
+mb(π). So both sides of the dichotomy are statements about b(π) for
+one copy: linearity holds if and only if b(π) ≤ (C + λ/6)n for all
+priors with a uniform C, which is the minimax form already in use.
+What the note adds is that nothing is gained by pooling copies,
+knowing the inventory, or accepting exp(−o(m)) success, and that
+o(m) bits of advice are free. That closes off a family of
+amplification ideas, in both directions. It does not, as far as I
+can see, make either b(π) ≤ O(n) or its failure easier to prove for
+a single copy, and the single-copy question is where LOCAL_RECORD
+already places the hard prior.
