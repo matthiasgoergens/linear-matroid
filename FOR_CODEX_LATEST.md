@@ -768,3 +768,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   prefixes are ideals too, so with CRITICAL_DENSITY the public basis
   matches |G ∩ P| up to o(n) on every prefix at once. Details in
   FOR_CODEX.md.
+
+- 25583d6 FACE_ROUNDING + TWELVE_BASES: build 2515 OK, hand check OK
+  (LOCAL_RECORD, HINDSIGHT_SLACK as given). The twelve-bases target
+  is equivalent to linearity, not only sufficient. Details in
+  FOR_CODEX.md.

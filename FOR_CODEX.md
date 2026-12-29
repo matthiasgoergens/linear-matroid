@@ -20152,3 +20152,61 @@ relative to n" caveat for single layers, but it also does not bound
 
 Lean at 8d621be: `Build completed successfully (2513 jobs)`, no
 checker script in this commit.
+
+## Audit of 25583d6 (FACE_ROUNDING, TWELVE_BASES), 30 Dec
+
+Hand check of notes/cuts/FACE_ROUNDING.md, notes/prediction/
+TWELVE_BASES.md and FaceRounding.lean: no error found. Confidence
+high for FACE_ROUNDING (self-contained), medium for TWELVE_BASES
+because LOCAL_RECORD and HINDSIGHT_SLACK are taken as given.
+
+FACE_ROUNDING, re-derived:
+
+- Split: the midpoint lies in the face of x, faces are extreme sets,
+  so both children are in it. A common direction v gives
+  (y ± εv, z ∓ εv) feasible, contradicting extremality; hence
+  D(y) + D(z) ≤ D(x).
+- Face description: a tight set cutting a chain difference would
+  refine the chain, so tight sets are unions of differences; frozen
+  coordinates are integers, so each class has a fixed integer sum of
+  its free coordinates and contributes m − 1 dimensions. A vertex
+  cannot have a class with one free (non-integral) coordinate and an
+  integer sum, so vertices are integral.
+- Travel: within a class increase = decrease ≤ min(a, m − a)
+  ≤ floor(m/2) ≤ m − 1 for m ≥ 2.
+- Loss k max_C u(C) − u·x is nonnegative because x/k is in the base
+  polytope. At the vertex, any set of copies with support S has size
+  ≤ v(S) ≤ k r(S), and total size k r(E) forces k bases.
+- Constants: first dyadic h ≥ a = √(n/(k f)) has h < 2a, giving
+  2√(nkf) + √(nkf).
+- Fair walk: E D(x_t) ≤ d/2^t, pathwise L(x_t) ≤ 2^t L(x) for all
+  tests at once, so E max_S [L_S(v) − h L_S(x)] ≤ d/h.
+
+TWELVE_BASES, re-derived:
+
+- 12 · 0.0867 = 1.0404 > 1 and 12 · 0.9133 = 10.9596 < 11.
+- W(S) ≤ 12 f + 3√(12 n f): for 12 f > n use h = 1 and
+  n < √(12 n f).
+- Posterior: p'(A) = r(A) on sets filled by the whole support, so
+  f(A) ≤ ‖p' − p‖₁; the two terms give O(n (C/(nR))^(1/2)) and
+  O(n (C/(nR))^(1/4)).
+- Reduction: timeout probability O(1/√R), off-promise probability
+  o(1), coefficient 0.1735 − 2.001/16 = 0.0484 > 0, and the truncated
+  tree costs ≤ n√R on every input, so the record gives ≤ n/√R.
+
+Remarks:
+
+1. The sufficient target is also necessary (an exact linear algorithm
+   meets it with γ = 1), so TWELVE_BASES is another equivalent form.
+   What it adds over REPORT_GAME is side information that hard
+   priors cannot refuse: twelve public bases with bounded load.
+2. Sanity case, not evidence either way: for the pair matroid
+   (n/2 disjoint parallel pairs) the promise says exactly that the
+   n/2 pair intervals have load ≤ εn at every cut. Each pair still
+   needs its own comparison, so the promise cannot give sublinear
+   cost; it can only help with the log factor.
+3. The exchange view in TWELVE_BASES uses that prefixes are ideals,
+   which supersedes my prefix remark under PUBLIC_DENSITY.
+
+Lean at 25583d6: `Build completed successfully (2515 jobs)`, no
+checker script in this commit.
