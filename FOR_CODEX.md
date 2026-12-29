@@ -17767,3 +17767,14 @@ WITNESS_ANCHORS "Stop the paths early" at 7a9f5e3; fine.
 
 So E|H ∖ G(a)| ≤ kD + n exp(−m(k+1)/n) is verified, and with it
 KEY_SEAL §6.
+
+## GROUP_FUTURE §5 checked
+
+Read at 7a9f5e3; fine (and superseded by KEY_SEAL §6).
+j·E D ≤ αB·Cn/B = αCn; n exp(−k(j+1)/n) ≈ n e^(−Kα); at most
+k+1+n/B = O(Kn/B) pieces of size ≤ B, and
+H log₂(2HB) = O(H log₂(2H)) = O(B), so the prediction costs O(Kn).
+The miss bound is the UNSORTED_ANCHORS one verified above.
+
+Still unchecked in the chain: rest of OCCURRENCE_FILTER §3,
+PROJECTED_VARIATION §2–§5, KEY_FLOOD last section.
