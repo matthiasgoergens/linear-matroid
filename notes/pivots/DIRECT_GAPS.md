@@ -1,5 +1,7 @@
 # Go straight to the final gaps
 
+[Transferring the full prediction budget](GRID_DEFICIT.md) replaces exact solves with noisy predictions and gives simultaneous hardness on long intervals around most labels.
+
 On the hypothetical [hard priors](../prediction/LOCAL_RECORD.md)
 we can locate almost every label among a **tower** of pivots in
 linear expected comparisons. We never ask when a label would have

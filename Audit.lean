@@ -4167,3 +4167,10 @@ open LinearMatroid
 #print axioms DirectGaps.score
 #print axioms DirectGaps.escape
 #print axioms DirectGaps.refineMass
+#print axioms GridDeficit.allBits
+#print axioms GridDeficit.cover
+#print axioms GridDeficit.refine
+#print axioms GridDeficit.transfer
+#print axioms GridDeficit.hidden
+#print axioms GridDeficit.triple
+#print axioms GridDeficit.simultaneous

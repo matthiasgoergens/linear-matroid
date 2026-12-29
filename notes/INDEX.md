@@ -288,6 +288,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GEOMETRIC_PATHS`](rivals/GEOMETRIC_PATHS.md) — A discount at every finite exchange degree
 * [`GRAPH_ANCHORS`](entropy/GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
 * [`GRAPH_ENTROPY`](entropy/GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
+* [`GRID_DEFICIT`](pivots/GRID_DEFICIT.md) — Transfer the full prediction budget across a grid
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
 * [`GROUP_COLOURS`](projections/GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`GROUP_FORECAST`](prices/GROUP_FORECAST.md) — Passing the sibling-order obstruction with chronological reports

@@ -998,3 +998,4 @@ import LinearMatroid.CellClosing
 import LinearMatroid.CleanPosterior
 import LinearMatroid.GapReplay
 import LinearMatroid.DirectGaps
+import LinearMatroid.GridDeficit

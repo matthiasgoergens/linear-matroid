@@ -12,6 +12,7 @@
 * [`FLAT_PREFIX`](FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks
 * [`FORECAST_CODE`](FORECAST_CODE.md) — Paying for every rank forecast with one sort
 * [`GAP_REPLAY`](GAP_REPLAY.md) — Pay for exit times instead of all separation times
+* [`GRID_DEFICIT`](GRID_DEFICIT.md) — Transfer the full prediction budget across a grid
 * [`IDEAL_CORE`](IDEAL_CORE.md) — A majority of winners from another matroid
 * [`LAZY_PIVOTS`](LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?
 * [`PACKET_PRICE`](PACKET_PRICE.md) — Paying once for each hidden interval

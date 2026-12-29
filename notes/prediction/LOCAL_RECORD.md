@@ -1,5 +1,7 @@
 # A hard prior at the scale of a single label
 
+[Prediction across grids](../pivots/GRID_DEFICIT.md) constrains the prediction values on all long intervals around a typical label at once.
+
 [Cleaning up the posterior](CLEAN_POSTERIOR.md) restores a local guarantee without additive losses after comparisons and omissions.
 
 [Codes for many pivots](../pivots/SLACK_CODE.md) bound how many low-slack splits can coexist in any interval on this prior.
