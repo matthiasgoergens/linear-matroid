@@ -1,5 +1,8 @@
 # How much randomness does matroid greedy need?
 
+[Coarse thresholds](COARSE_THRESHOLD.md) need randomness only in one
+balanced partition and tolerate simultaneous displacement of every label.
+
 **Update.** [Random suborder cuts](SUBORDER_CUT.md) recover this
 bound by measuring shared information directly on the order prior.
 

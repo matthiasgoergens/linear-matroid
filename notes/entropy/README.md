@@ -11,6 +11,7 @@
 * [`BUCKET_RETRY`](BUCKET_RETRY.md) — Deterministic bucket recovery with unknown deletions
 * [`CHAIN_SANDWICH`](CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
 * [`COARSE_REPLAY`](COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
+* [`COARSE_THRESHOLD`](COARSE_THRESHOLD.md) — Randomness in one coarse partition suffices
 * [`CONTACT_FOREST`](CONTACT_FOREST.md) — A short forest certificate removes pair coverage
 * [`CUBE_DICTIONARY`](CUBE_DICTIONARY.md) — The cube lower bounds disappear with unrestricted adaptation
 * [`CUT_COVER`](CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut

@@ -4444,3 +4444,6 @@ open LinearMatroid
 #print axioms CubeDictionary.linear
 #print axioms CubeDictionary.fields
 #print axioms CubeDictionary.escape
+#print axioms CoarseThreshold.restore
+#print axioms CoarseThreshold.decode
+#print axioms CoarseThreshold.window
