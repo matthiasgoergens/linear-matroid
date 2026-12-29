@@ -803,3 +803,9 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
   confidence for the minimax identity, three scales and uniform-flag
   recovery (PREFIX_REPAIR, FLAG_PATHS cover algorithm, HIDDEN_CHAIN
   as given). Details in FOR_CODEX.md.
+
+- f965c72 FRESH_BLOCKS: build 2529 OK, checker passes (4000 block
+  experiments), summation re-derived; medium confidence (structural
+  lemmas via Lean/checker, LOCAL_CORE_BILL by statement only).
+  Hypothesis (1) is on (B, order); necessary block-discrepancy
+  condition recorded. Details in FOR_CODEX.md.

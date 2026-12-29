@@ -20465,3 +20465,55 @@ private pairs above have W = m in one order and are trivially easy.
 
 Lean at 8948b3c: `Build completed successfully (2527 jobs)`, no
 checker script in this commit.
+
+## Audit of f965c72 (FRESH_BLOCKS), 30 Dec
+
+Lean: `Build completed successfully (2529 jobs)`. Checker (helpers
+read first; they only import itertools/random/functools):
+`4000 block experiments, 1274 reused batches not locally optimal`,
+all assertions pass, including exact resolution at the one-block
+level, the fair-coin identities for both lists and the balance form
+of (3).
+
+Hand check of notes/layouts/FRESH_BLOCKS.md: no error found in the
+parts I re-derived. Confidence medium overall: SHARED_ANCHOR,
+GROUP_REPORT, FLEXIBLE_BLOCK, RELEASE_RANGE, TILE_PIVOT are taken as
+given, and I read LOCAL_CORE_BILL only for its statement (cost
+O(distinct keys + Σ k b(k) L(k))), not its proof.
+
+Re-derived:
+
+- Level ranges: least t with 2^(αt) ≥ n/m gives
+  Cn 2^(−α(t+j)) ≤ Cm 2^(−αj).
+- (5): pool outsiders are positives of a test ignoring the own coin,
+  heads are the outsider part of J − H, and |J − H| ≤ |R| rows, so
+  E v ≤ pm/q; likewise E l ≤ K/(pq) from (3).
+- Decay exponents: v: ε; l: α − 2 − 3ε; pilot misses qm + K/p:
+  1 + ε and α − 1 − 2ε, both above 1 + ε/2 when 2 + 4ε < α.
+- Rate: b(bᵢ) = 1 + 2^i, so per-miss factor O(2^((1+ε/2)i)); the
+  bill is O(m 2^((1+ε/2)t)) and (1+ε/2)/α < 1/2 gives O(√(nm)).
+- Child sizes (p + √p)m, (p + √p)m, (3p + q)m ≤ 4cm 2^(−j/2);
+  multiplier 12√c/(1 − 2^(−1/4)) ≈ 0.295 at c = 2^(−16).
+- Unresolved after both polarities ≤ 2K/p, zero at one block.
+
+Remarks:
+
+1. w(U) depends on the true order, so (1) is a hypothesis on the
+   pair (B, order), not on M. It holds trivially for B = G (every
+   release lifts to G, all ranges zero), which shows the theorem is
+   really a statement about how good a reference is. A necessary
+   condition worth recording: comparing the empty and the full
+   release gives, for every level i,
+
+       Σ over blocks I of | |G ∩ I| − |B ∩ I| | ≤ 2Cn 2^(−αi),
+
+   i.e. B must have block discrepancy against G decaying like
+   (log log b)^(−α) at block size b.
+2. The constant C/c³ = 2^48 C in the group reports is harmless for
+   the theorem but worth flagging if anyone tries to instantiate it.
+3. The hypothesis is on the order side only and is weak (a power of
+   log log b). Combined with
+   PUBLIC_DENSITY / FACE_ROUNDING (public bases with small prefix
+   gaps on hard priors), the natural next question is whether hard
+   priors force (1) for some public B and partition; prefix gaps
+   control only nested U, whereas (1) needs all unions of blocks.
