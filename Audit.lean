@@ -3789,3 +3789,7 @@ open LinearMatroid
 #print axioms PriceRounds.cap
 #print axioms PriceRounds.series
 #print axioms PriceRounds.rounds
+#print axioms RootRepair.pool
+#print axioms RootRepair.grid
+#print axioms RootRepair.discount
+#print axioms RootRepair.hybrid

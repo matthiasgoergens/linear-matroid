@@ -930,3 +930,4 @@ import LinearMatroid.BatchBridge
 import LinearMatroid.PriceWindow
 import LinearMatroid.GroupFuture
 import LinearMatroid.PriceRounds
+import LinearMatroid.RootRepair
