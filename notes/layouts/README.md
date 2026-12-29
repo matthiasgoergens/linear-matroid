@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`ANCHOR_FILTER`](ANCHOR_FILTER.md) — One batched filter for all scales, and what can go wrong
+* [`BLOCK_WALK`](BLOCK_WALK.md) — Interpolate whole splits and merges by sorting the uncertain labels
 * [`DEPTH_SCAN`](DEPTH_SCAN.md) — All prefix bases at bounded layout deficit
 * [`FLAG_LOADS`](FLAG_LOADS.md) — A public scan from the sizes of hidden groups
 * [`GAP_MERGE`](GAP_MERGE.md) — Merging through a few bad gaps

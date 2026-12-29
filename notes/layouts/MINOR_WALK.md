@@ -143,3 +143,6 @@ are written proofs. The [audit](../../scripts/check_minor_walk.py)
 uses direct greedy scans in place of batch subroutines. It exercises
 all six status transitions, paths, stars and branching updates
 on binary and Vámos examples.
+
+[Block walks](BLOCK_WALK.md) price whole splits and merges by cut
+load and prepare for arbitrary adaptive unions from a single anchor.

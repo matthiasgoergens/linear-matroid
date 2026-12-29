@@ -4487,3 +4487,9 @@ open LinearMatroid
 #print axioms MinorWalk.volume
 #print axioms MinorWalk.tickets
 #print axioms MinorWalk.mass
+#print axioms BlockWalk.keep
+#print axioms BlockWalk.agree
+#print axioms BlockWalk.internal
+#print axioms BlockWalk.twice
+#print axioms BlockWalk.transition
+#print axioms BlockWalk.arms

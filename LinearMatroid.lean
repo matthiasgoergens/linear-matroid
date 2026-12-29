@@ -1067,3 +1067,4 @@ import LinearMatroid.PacketClocks
 import LinearMatroid.SignedMedian
 import LinearMatroid.PromotionDates
 import LinearMatroid.MinorWalk
+import LinearMatroid.BlockWalk

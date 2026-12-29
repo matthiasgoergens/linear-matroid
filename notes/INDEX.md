@@ -84,6 +84,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BLOCK_RESTORE`](packets/BLOCK_RESTORE.md) — Predict directly from overlapping blocks by restoring one key
 * [`BLOCK_SANDWICH`](boundaries/BLOCK_SANDWICH.md) — Local problems shared by every possible optimum
 * [`BLOCK_SPONSOR`](sampling/BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
+* [`BLOCK_WALK`](layouts/BLOCK_WALK.md) — Interpolate whole splits and merges by sorting the uncertain labels
 * [`BOUNDARY`](boundaries/BOUNDARY.md) — Live elements across a matroid cut
 * [`BRACKET`](pivots/BRACKET.md) — Stopping a sort at unknown, unequal blocks
 * [`BRACKET_LOSS`](structure/BRACKET_LOSS.md) — Disjoint threshold failures force a two-basis minor
