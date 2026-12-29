@@ -1024,3 +1024,4 @@ import LinearMatroid.FlatSupport
 import LinearMatroid.GreedyContraction
 import LinearMatroid.SampleScore
 import LinearMatroid.CloneSample
+import LinearMatroid.GuardChunks

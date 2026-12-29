@@ -311,6 +311,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GROWING_BALLS`](channels/GROWING_BALLS.md) — Grow blocks when Gaussian comparison fails
 * [`GROWING_CONFLICTS`](prediction/GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
 * [`GUARDED_CUBES`](adaptive-tests/GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs
+* [`GUARD_CHUNKS`](ideals/GUARD_CHUNKS.md) — Keep retired chunks in the next comparison problem
 * [`GUARD_HORIZON`](layouts/GUARD_HORIZON.md) — Stop guarding at the last useful merge
 * [`HALF_ELIMINATION`](projections/HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`HALF_EXPANSION`](structure/HALF_EXPANSION.md) — Low rank and nearly maximal cut connectivity are equivalent for comparisons

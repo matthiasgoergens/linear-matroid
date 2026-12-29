@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Guarded chunks](notes/ideals/GUARD_CHUNKS.md) allow approximate grouping in the true exchange graph. Reusing retired chunks avoids exponential error growth and gives exact expected linear comparisons at O(n/(H log⁴(2H))) blocks and O(n/(H log³(2H))) exceptions for H = 1 + log* n.
+
 [Sampling interchangeable copies](notes/projections/CLONE_SAMPLE.md) reduces general linearity to predicting two-copy counts at any fixed positive sample density, even 1%, with absolute error one third of sample size and any fixed positive success probability.
 
 [Approximate sample counts](notes/projections/SAMPLE_SCORE.md) suffice for general linearity if, for example, on a random three-quarter sample of a two-basis input we can guess the released counts within 0.07n total absolute error with any fixed positive probability in expected linear comparisons.

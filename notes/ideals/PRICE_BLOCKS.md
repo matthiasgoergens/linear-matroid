@@ -1,5 +1,7 @@
 # Optimising with hidden prices at block boundaries
 
+[Guarded chunks](GUARD_CHUNKS.md) keep the retirement error additive across rounds and allow far more blocks.
+
 Suppose someone partitions the labels of a matroid into large blocks.
 They do **not** tell us the relative prices of the blocks, the cheap
 labels inside each one, or even how many we should take from each.

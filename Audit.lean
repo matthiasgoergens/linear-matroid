@@ -4301,3 +4301,7 @@ open LinearMatroid
 #print axioms CloneSample.diff
 #print axioms CloneSample.recover
 #print axioms CloneSample.score
+#print axioms GuardChunks.protect
+#print axioms GuardChunks.donor
+#print axioms GuardChunks.progress
+#print axioms GuardChunks.epoch

@@ -6,6 +6,7 @@
 * [`CONTRACTION_COST`](CONTRACTION_COST.md) — Knowing where the mistakes are can cost a logarithm
 * [`ESSENTIAL_IDEALS`](ESSENTIAL_IDEALS.md) — Which quota implications can we add for free?
 * [`GROUP_PRICES`](GROUP_PRICES.md) — The exact cost of making labels interchangeable
+* [`GUARD_CHUNKS`](GUARD_CHUNKS.md) — Keep retired chunks in the next comparison problem
 * [`HIDDEN_LAYOUT`](HIDDEN_LAYOUT.md) — A small menu of layouts is insufficient, even for graphs
 * [`IDEAL_BLOCKS`](IDEAL_BLOCKS.md) — Solving between changes of context
 * [`IDEAL_CUTS`](IDEAL_CUTS.md) — Localising the rank defect to a cut
