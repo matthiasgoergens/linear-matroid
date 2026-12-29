@@ -1082,3 +1082,4 @@ import LinearMatroid.TraceEdges
 import LinearMatroid.SplitCredit
 import LinearMatroid.SignedSplits
 import LinearMatroid.PacketEnergy
+import LinearMatroid.PairSwitch

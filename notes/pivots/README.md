@@ -19,6 +19,7 @@
 * [`PACKET_ENERGY`](PACKET_ENERGY.md) — Fair comparisons can keep paying for the wrong optimum
 * [`PACKET_PRICE`](PACKET_PRICE.md) — Paying once for each hidden interval
 * [`PAIR_ENVELOPE`](PAIR_ENVELOPE.md) — The smallest paired extension
+* [`PAIR_SWITCH`](PAIR_SWITCH.md) — One binary matroid can change the competitors at every stage
 * [`PARTNER_CODE`](PARTNER_CODE.md) — Finding the splits from a forest of threshold partners
 * [`PIVOT_ESCAPE`](PIVOT_ESCAPE.md) — How many actual competitions can many pivots catch?
 * [`PIVOT_TAGS`](PIVOT_TAGS.md) — Random pivots can split components independently

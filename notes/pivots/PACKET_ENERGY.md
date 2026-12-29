@@ -1,5 +1,7 @@
 # Fair comparisons can keep paying for the wrong optimum
 
+[Changing the competitors](PAIR_SWITCH.md) defeats the coarse rank bound on general binary slices, even for pair tests.
+
 Does the signed budget B in [signed splits](SIGNED_SPLITS.md) follow
 automatically from the cleanup payoff and small final disagreement?
 **No.** There are fixed binary matroids, a prior and a prescribed

@@ -565,6 +565,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PAIR_OVERLAP`](cuts/PAIR_OVERLAP.md) — Large overlap can coexist with perfectly balanced uncertainty
 * [`PAIR_PROJECTION`](projections/PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
 * [`PAIR_STAIR`](structure/PAIR_STAIR.md) — Two unavoidable minors in a long sequence of pairs
+* [`PAIR_SWITCH`](pivots/PAIR_SWITCH.md) — One binary matroid can change the competitors at every stage
 * [`PAIR_TOWER`](structure/PAIR_TOWER.md) — Lifting a paired minor through two nested quota problems
 * [`PAIR_TRANSPORT`](sampling/PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?
 * [`PAIR_VOTE`](rivals/PAIR_VOTE.md) — What does the better of two buy?

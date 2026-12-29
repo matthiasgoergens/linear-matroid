@@ -4558,3 +4558,7 @@ open LinearMatroid
 #print axioms PacketEnergy.independent
 #print axioms PacketEnergy.walk
 #print axioms PacketEnergy.profitable
+#print axioms PairSwitch.cancel
+#print axioms PairSwitch.parallel
+#print axioms PairSwitch.routing
+#print axioms PairSwitch.decode
