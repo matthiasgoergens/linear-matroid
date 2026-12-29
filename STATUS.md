@@ -1,5 +1,7 @@
 # Research status, 29 December 2026
 
+[Restoring one sampled key](notes/packets/BLOCK_RESTORE.md) gives a computable upper bound in expectation for prediction errors on arbitrary matroids. All single-key removal tests together cost linear expected additional comparisons. The overlapping block criterion uses no prior.
+
 [Fitting local cutoffs](notes/rivals/BLOCK_FIT.md) decodes overlapping blocks using no labelled examples. For a fixed number of interval layouts this gives exact expected linear comparisons under a quantitative near-independence condition, averaging over a known prior and algorithm coins.
 
 [Near independence and interval quotas](notes/rivals/TIGHT_QUOTA.md) rule out a linear number of uncertain rejections explained by intervals in any cheaply chosen layout on hard priors with sublinear total correlation. For several interval layouts, sorting small blocks leaves arbitrarily little answer entropy per label under near independence.

@@ -1,5 +1,7 @@
 # One flipped coin witnesses a packet error
 
+[One restoration across overlapping blocks](BLOCK_RESTORE.md) bounds promotions directly and allows the witnessing block to change with the sample.
+
 [Grouped prediction](../general/KEY_SEAL.md#the-same-substitution-for-packets)
 reduces the required average packet size to order H² log₂(2H) and
 the number of thinnings to O(log(2H)) for H = 1 + log* n. Below

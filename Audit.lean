@@ -4369,3 +4369,8 @@ open LinearMatroid
 #print axioms BlockFit.round
 #print axioms BlockFit.colour
 #print axioms BlockFit.push
+#print axioms BlockRestore.alternative
+#print axioms BlockRestore.gap
+#print axioms BlockRestore.price
+#print axioms BlockRestore.marginal
+#print axioms BlockRestore.probe

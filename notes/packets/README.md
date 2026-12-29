@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`BLOCK_RESTORE`](BLOCK_RESTORE.md) — Predict directly from overlapping blocks by restoring one key
 * [`HIDDEN_PACKETS`](HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
 * [`INTERLEAVED_PACKETS`](INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
 * [`PACKET_ANCHORS`](PACKET_ANCHORS.md) — Predicting packet counts with a single sample

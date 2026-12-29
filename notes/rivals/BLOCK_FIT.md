@@ -1,5 +1,7 @@
 # Fit overlapping cutoffs from counts alone
 
+[Restoring one key](../packets/BLOCK_RESTORE.md) bypasses the regional counts when local cutoffs work on a sequence of sampled orders.
+
 The [tight endpoint test](TIGHT_QUOTA.md) left a decoding problem.
 After sorting small blocks, a short message specifying their last
 winners would reveal almost everything. Can we get the winners
