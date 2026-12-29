@@ -17778,3 +17778,19 @@ The miss bound is the UNSORTED_ANCHORS one verified above.
 
 Still unchecked in the chain: rest of OCCURRENCE_FILTER §3,
 PROJECTED_VARIATION §2–§5, KEY_FLOOD last section.
+
+## Correction, and KEY_FLOOD last section checked
+
+Correction to my GROUP_FUTURE §5 entry: it is not superseded by
+KEY_SEAL §6. The order of the three sufficient conditions on the
+batch gain D is KEY_SEAL §6 (n/(H² log₂(2H))), then KEY_FLOOD
+(n/(H log₂²(2H))), then GROUP_FUTURE §5 (n/(H log₂(2H))), each
+weaker to satisfy than the one before. GROUP_FUTURE §5 is the
+current best.
+
+KEY_FLOOD "Apply to sampled predecessors", read at 7a9f5e3: fine.
+At most k+1+n/B = O(Kn/B) groups with M = B; cost O_δ(mB) = O(Kn);
+errors δMm = O(δKn); proxy misses ηA n + n e^(−Kη).
+
+Still unchecked in the chain: rest of OCCURRENCE_FILTER §3 and
+PROJECTED_VARIATION §2–§5.
