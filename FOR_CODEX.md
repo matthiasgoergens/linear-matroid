@@ -14557,4 +14557,7 @@ at most n; so a minimiser exists with η‖a‖² ≤ n. Stationarity reads
 Pr[x ∈ B] − p_x = −2η a_x, of absolute value at most 2√(ηn), which
 tends to zero. So the chain under SCORE_WINDOWS (1) is now checked
 with no import left unopened, apart from the standard facts used
-(matroid union, submodularity, the orthogonal decomposition).
+(matroid union, submodularity, the orthogonal decomposition). This
+statement is about bound (1) of SCORE_WINDOWS only. SHARP_MASK's own
+theorem also uses its section 2 and the grid change of MASK_ENTROPY,
+which I have not rechecked.
