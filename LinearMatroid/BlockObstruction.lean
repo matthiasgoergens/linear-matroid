@@ -79,4 +79,31 @@ theorem aggregate (uses n h k bad : Nat)
   rw [Nat.mul_add,Nat.mul_one]
   omega
 
+/-- For many restored labels and many unchanged donors a mixing
+relation supplies an arc. The choice of both sets may use s. -/
+theorem sparseClash {α : Type} (s t w : α → Nat) (arc : α → α → Prop)
+    (res kept : α → Prop)
+    (mix : ∃ x y, res x ∧ kept y ∧ arc x y)
+    (late : ∀ x, res x → s x = w x)
+    (early : ∀ y, kept y → s y = t y)
+    (cross : ∀ x y, res x → kept y → w x > t y)
+    (mono : ∀ x y, arc x y → s x ≤ s y) : False := by
+  obtain ⟨x,y,hx,hy,xy⟩ := mix
+  have m := mono x y xy
+  rw [late x hx, early y hy] at m
+  exact Nat.not_lt_of_ge m (cross x y hx hy)
+
+/-- A single anchor cannot change a clock downstream of a marker
+already strictly above the anchor's true position. -/
+theorem stopped (w t u : Nat) (covered : w < t) (prop : t ≤ u) :
+    max u w = u := Nat.max_eq_left (by omega)
+
+/-- Charge each exceptional donor at most once, and discard sparse
+targets and sparse donors separately. -/
+theorem sparseBudget (total changed fewX fewY many used m chunks fee : Nat)
+    (parts : total ≤ changed + fewX + fewY + many)
+    (x : fewX ≤ chunks*fee) (y : fewY ≤ chunks*fee)
+    (z : many ≤ used*m) :
+    total ≤ changed + 2*(chunks*fee) + used*m := by omega
+
 end LinearMatroid.BlockObstruction

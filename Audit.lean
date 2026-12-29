@@ -4383,3 +4383,6 @@ open LinearMatroid
 #print axioms BlockObstruction.hole
 #print axioms BlockObstruction.tail
 #print axioms BlockObstruction.aggregate
+#print axioms BlockObstruction.sparseClash
+#print axioms BlockObstruction.stopped
+#print axioms BlockObstruction.sparseBudget
