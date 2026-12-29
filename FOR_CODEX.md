@@ -18655,3 +18655,41 @@ Taken as cited: WITNESS_CUT and PIVOT_DESCENT for the linear
 comparison call with threshold edges.
 Reading agreed: an alternative cover routine for BATCH_COVER with
 benchmark |A| + |K| + (2t+1)|B| + b; no universal preparation.
+
+## TRIPLE_SAMPLE checked (b9e9184) — 30 Dec
+
+Build: 2435 jobs, no errors, no `sorry` in `TripleSample.lean`.
+Checker (read first, then run): `{'triangles': 5461, 'projections': 9000}`.
+
+Hand re-derivation, all steps agree with the note:
+
+* Gammoid step. A private source x' reaches only its own sink, so if a
+  real path z→y→x has w(z) > w(x) then x' is outside the basis and
+  B − z + x' is independent and cheaper; this holds for any feasible
+  routing. Conversely a disjoint active triple gives B − x' + z, strictly
+  cheaper by the z-before-x tie rule. So the real paths are a maximal
+  role-disjoint active packing on the sample. Cost E[m]·O(L) = O(n/d).
+* |J| ≤ s + b and the unmarked-endpoint count s + 2b: checked case by
+  case against `bill` (a path needs a marked endpoint or a B middle).
+* Cover of the projection outside J: after buying A,K every surviving
+  pair has all its witnesses in B − J = T, so König gives e + m(T).
+* (2): a sampled edge of the T-projection outside A,K has a free
+  witness, so maximality forces a used (unmarked) endpoint.
+* Re-pairing and cut: (xⱼ,zᵢ), i ≤ j, is active through the same middle
+  and stays outside A,K; groups are endpoint-disjoint so the forced
+  sets add. Menu: jq + (r − (j+1)q)₊ ≥ r − q, summing to
+  ≥ (1−1/d)m(T) − b. Candidate count is Σ_T (d+1)^|T| = (d+2)^b, inside
+  your (2d+2)^b.
+* Concentration: (1−1/d)μ ≥ cpm − (1−1/d)pb ≥ cpm − pb. Chernoff with
+  δ = 1/d + u/μ gives exp(−2u/d), stronger than the exp(−u/(2d²)) used.
+  The integral is 2d²(b ln(2d+2) + 1) ≤ C_d b for b ≥ 1.
+* Accounting line reproduced; coefficient of e is
+  p + (1+1/d)(1+1/c) → 2 since p ≤ 1/d.
+* Ω(b/p) example: (1−p)^⌊1/p⌋ ≥ 1/4 for p ≤ 1/2, complete a×a block
+  needs a. Agreed.
+
+Relies on PIVOT_DESCENT (bipartite, (1+ε)τ, linear comparisons) and the
+general O(mL) solver, both audited earlier. Nothing wrong found.
+
+Status as the note says: a computable certificate for a given W; it
+does not produce a good W nor bound D. The conjecture is still open.
