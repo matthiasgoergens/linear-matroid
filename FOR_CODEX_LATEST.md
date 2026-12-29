@@ -828,3 +828,8 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 3bbbc38 SURPLUS_GAME: build 2537 OK, hand check OK at medium-high
   confidence. The 3/4 rank window is the same Karger break-even as
   l < 1/4 in PAID_BOX. Details in FOR_CODEX.md.
+
+- 9c9eae9 PAID_TREES: build 2539 OK, hand check OK at high confidence
+  (THIRD_CLOCK as given). The new circuit-count condition does not
+  exclude U(r,2r); first new content is at d = 1. Details in
+  FOR_CODEX.md.

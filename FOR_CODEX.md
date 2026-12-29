@@ -20697,3 +20697,54 @@ Remarks:
    allowed only as abstention here; it might be worth allowing
    same-ground replacements with e = 0 explicitly, since they change
    which free cases fire afterwards.
+
+## Audit of 9c9eae9 (PAID_TREES, SURPLUS_GAME addendum), 30 Dec
+
+Hand check of notes/prediction/PAID_TREES.md, PaidTrees.lean and the
+new paragraph in SURPLUS_GAME.md: no error found. Confidence high for
+the tree algorithm, the reduction to the surplus game and the budget
+certificate; the THIRD_CLOCK inequality is used as given.
+
+Re-derived:
+
+- d = 0: x ∈ cl(C ∪ P(x)) iff x loses in M/C on every linear
+  extension (place x right after its predecessors otherwise).
+- Necessity: a leaf of a correct deterministic tree is reached by
+  exactly the extensions of its poset, so every loser is certain;
+  m_d ≥ m_0 ≥ n/8.
+- Tree step: a tree component has no marked loop, so at a leaf all
+  blockers other than the parent edge are unmarked or already
+  restored; exchange restores the parent edge; the root is spanned
+  by A ∪ U. The nominee is spanned by strictly cheaper labels in
+  either case. A blocker lies in ≤ 2 lists, so each mark gets ≤ 2
+  nominations; marks inject into old trees of the same new
+  component, so edges ≤ vertices and (vertices − marks) = number of
+  trees, which halves.
+- Overlap: at most dm' edges on any m' targets, so degeneracy ≤ 2d
+  and |X| ≥ m/(2d+1); H ∩ S = ∅; s(C ∪ H) ≤ s(C) + |H|;
+  (1 − 1/(2k)) − 1/(2k) = 1 − 1/k; (1 − 1/k)(1 + 2/k) ≥ 1 for
+  k ≥ 2; λd/2 ≤ d/2 + 1.
+- Budgets: the local construction ends in a poset where its
+  nominees are certain losers of M/(C ∪ H), so any feasible budget
+  dominates μ(P)V_d(P) at t ≤ p_d; at the empty relation this is
+  the circuit-count condition.
+- U(7,14): M/C = U(2,9), all six targets lose, at most
+  r(C) + z = 5 of them win originally, any five can, and a can lose.
+
+Remarks:
+
+1. Sanity check of the new necessary condition on U(r,2r), which is
+   easy and so must not be excluded by it for the wrong reason: with
+   |C| ≥ r − d all 2r − |C| remaining labels lie in circuits of size
+   ≤ d+1, and a_d(2r − |C|) ≤ a_d(r + d) ≤ r − d ≤ |C| = s(C) once
+   r ≥ 3d, since a_d < 1/2. So the condition does not separate uniform matroids
+   from hard candidates; it only excludes instances where a cheap
+   seed creates many short circuits.
+2. For d = 0 the condition at the empty relation is just
+   |cl(C)| ≤ 2r(C), i.e. non-strict balance, already in the family.
+   The first new information is d = 1: for every C, the number of
+   loops and labels in nontrivial parallel classes of M/C is at most
+   s(C)/a_1 with a_1 = e^(−3/2)/6 ≈ 0.037.
+
+Lean at 9c9eae9: `Build completed successfully (2539 jobs)`, no
+checker script in this commit.
