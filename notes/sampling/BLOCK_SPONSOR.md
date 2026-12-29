@@ -1,5 +1,7 @@
 # One sample certifies a common set of decisions for later releases
 
+[Fresh training](../layouts/FRESH_BLOCKS.md) uses independent samples at each scale to obtain a linear comparison theorem on arbitrary matroids with small release ranges.
+
 Take any matroid with reference basis B, partition its labels into
 blocks, and minimise in a fixed strict order. Call B the rows and
 the remaining labels X the challengers. Releasing V means contracting

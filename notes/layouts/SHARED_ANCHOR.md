@@ -1,5 +1,7 @@
 # One training sample for a whole hierarchy
 
+[Fresh training](FRESH_BLOCKS.md) proves the linear bound under this range hypothesis by changing samples at every scale. It bypasses the fixed-anchor list problem below.
+
 Here is a reduction for arbitrary matroids. At every scale we need
 shortlists of **external** winners. There exist lists with linear
 expected total length under a cut condition below. Given covering

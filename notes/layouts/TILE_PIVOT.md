@@ -1,5 +1,7 @@
 # Turning local optimum bases into a low-rank representation
 
+[Fresh training](FRESH_BLOCKS.md#a-layout-application-without-matrices) gives expected linear comparisons for Q = O(n) on arbitrary matroids, using no representation.
+
 Take a matroid represented over any field and a layout of n ≥ 1
 labels. Use its layout-greedy basis B as rows, writing the matrix
 as [I | A]. The actual price order is unrelated, with public tie

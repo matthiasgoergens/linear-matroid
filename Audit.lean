@@ -4630,3 +4630,9 @@ open LinearMatroid
 #print axioms BlockTrails.balance
 #print axioms BlockTrails.cut
 #print axioms BlockTrails.cover
+#print axioms FreshBlocks.price
+#print axioms FreshBlocks.hit
+#print axioms FreshBlocks.coverage
+#print axioms FreshBlocks.reanchor
+#print axioms FreshBlocks.certificates
+#print axioms FreshBlocks.volume

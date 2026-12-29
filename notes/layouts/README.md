@@ -6,6 +6,7 @@
 * [`BLOCK_WALK`](BLOCK_WALK.md) — Interpolate whole splits and merges by sorting the uncertain labels
 * [`DEPTH_SCAN`](DEPTH_SCAN.md) — All prefix bases at bounded layout deficit
 * [`FLAG_LOADS`](FLAG_LOADS.md) — A public scan from the sizes of hidden groups
+* [`FRESH_BLOCKS`](FRESH_BLOCKS.md) — Fresh training at every scale gives linear comparisons
 * [`GAP_MERGE`](GAP_MERGE.md) — Merging through a few bad gaps
 * [`GAP_SWEEP`](GAP_SWEEP.md) — All cross-only solves for the price of sorting by average displacement
 * [`GUARD_HORIZON`](GUARD_HORIZON.md) — Stop guarding at the last useful merge

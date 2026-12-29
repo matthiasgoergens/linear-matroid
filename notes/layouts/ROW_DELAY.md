@@ -1,5 +1,7 @@
 # Delay the rows that make external competitors expensive
 
+[Fresh training](FRESH_BLOCKS.md) gives expected linear comparisons under the range hypothesis alone.
+
 The [regional guard](GUARD_HORIZON.md) can fail because a single
 row makes many competitors look nonlocal. There is another option.
 Leave that row forced until a larger block needs it. **Each delayed

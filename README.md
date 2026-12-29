@@ -14,6 +14,7 @@ This is a research record, not a claim to have settled the literature.
 * [The split game](notes/prediction/SPLIT_GAME.md) lets a round group labels without predicting any memberships.
 * [Four public bases](notes/prediction/FOUR_REFERENCES.md) suffice for that test with a larger error penalty and a simultaneous prefix guarantee.
 * [Connectivity across scales](notes/prediction/CAP_RECORD.md) restricts the test further and gives a separator condition for minor-closed classes.
+* [Fresh training](notes/layouts/FRESH_BLOCKS.md) gives expected linear comparisons when suitable partitions limit how far the winner counts move under releases.
 * [Prediction threshold](notes/repair/REPLAY_LIMIT.md) shows that predicting
   membership with any expected error fraction below (5−√13)/8 suffices
   for exact expected linear optimisation if prediction costs expected

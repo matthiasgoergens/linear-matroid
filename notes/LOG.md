@@ -1,5 +1,7 @@
 # Research log
 
+[Fresh training](layouts/FRESH_BLOCKS.md) proves a linear bound under the release range hypothesis, including the dyadic layout test without a representation.
+
 [The split game](prediction/SPLIT_GAME.md) characterises linearity using ordered partitions with a minimum block size.
 
 [A discount for small problems](prediction/CAP_RECORD.md) forces simultaneous expansion and limits the pieces exposed by adaptive comparisons.

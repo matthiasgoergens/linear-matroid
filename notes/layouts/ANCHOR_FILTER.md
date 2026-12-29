@@ -1,5 +1,7 @@
 # One batched filter for all scales, and what can go wrong
 
+[Fresh training](FRESH_BLOCKS.md) avoids the obstruction below by keeping all released rows and sampling blocks again after thinning.
+
 The [shared anchor](SHARED_ANCHOR.md) leaves the problem of finding
 external winners for a hierarchy of blocks. Here is an exact algorithm
 that needs only **one batched filtering step per polarity**. The bill
