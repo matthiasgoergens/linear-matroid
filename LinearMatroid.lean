@@ -1165,3 +1165,4 @@ import LinearMatroid.QuarterReplay
 import LinearMatroid.PriceMerge
 import LinearMatroid.MergeDistance
 import LinearMatroid.VirtualMerge
+import LinearMatroid.MergeWalk

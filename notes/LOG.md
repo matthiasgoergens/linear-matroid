@@ -1,5 +1,7 @@
 # Research log
 
+[Following a walk of proposals](projections/MERGE_WALK.md) bounds all actual changes and the total scan cost on any one compatible order by the walk length. Confirmations remain uncharged.
+
 [Merge before lifting](projections/VIRTUAL_MERGE.md) can reduce q comparisons to one. Clamping a running count on a single worst order gives the exact relaxed preparation distance.
 
 [Distance to a dominating basis](projections/MERGE_DISTANCE.md) equals the worst separate distance over compatible orders. A single change after a merge can force a full rank of new comparisons even for spanning trees.

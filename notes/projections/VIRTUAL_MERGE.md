@@ -1,5 +1,7 @@
 # Merge before lifting to a genuine basis
 
+[Following a walk of proposals](MERGE_WALK.md) bounds all actual changes and the total scan cost on any one compatible order by the walk length. Confirmations remain uncharged.
+
 The [distance formula](MERGE_DISTANCE.md) can overcharge by an
 arbitrarily large factor, even after choosing the better direction.
 We can retain the progress of every previous comparison while

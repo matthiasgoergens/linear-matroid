@@ -520,6 +520,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MENU_ROWS`](prediction/MENU_ROWS.md) — How many approximate answers can we afford to guess?
 * [`MENU_SCREEN`](cuts/MENU_SCREEN.md) — Finding a cheap hierarchy among many unrelated blocks
 * [`MERGE_DISTANCE`](projections/MERGE_DISTANCE.md) — How many new comparisons can a changed forecast cost?
+* [`MERGE_WALK`](projections/MERGE_WALK.md) — How far does the running answer move?
 * [`MIDDLE_PILOT`](batches/MIDDLE_PILOT.md) — Sample the middles and reserve both endpoint assignments
 * [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
 * [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise

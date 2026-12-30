@@ -4937,3 +4937,6 @@ open LinearMatroid
 #print axioms VirtualMerge.realise
 #print axioms VirtualMerge.optimal
 #print axioms VirtualMerge.strip
+#print axioms MergeWalk.Window.add
+#print axioms MergeWalk.Window.drop
+#print axioms MergeWalk.charge

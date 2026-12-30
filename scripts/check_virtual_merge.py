@@ -26,6 +26,15 @@ def check():
                     direct = min(count[e][15 ^ d] for e in virtual
                                  if all(count[e][s]+t >= count[c][s] for s in ideals))
 
+                    closest = min(((e & ~d).bit_count(), (e & ~c).bit_count())
+                                  for e in virtual
+                                  if all(count[e][s]+t >= count[c][s] for s in ideals))
+                    for e in virtual:
+                        if ((e & ~d).bit_count(), (e & ~c).bit_count()) != closest:
+                            continue
+                        if all(count[e][s]+t >= count[c][s] for s in ideals):
+                            assert not (d & c & ~e or e & ~(d | c))
+
                     def scan(p):
                         level = total = prev = 0
                         for i in p:
