@@ -21457,3 +21457,36 @@ general, so the unconditional factor remains F from BATCH_REBUILD. The open
 question it ends on — bounding the sum over depths of the exceptional costs —
 is the right one if the aim is to remove F altogether; even then the menu of
 reference bases would still be missing.
+
+## Audit of 593e37c (BATCH_INSERTION) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2579 jobs)`,
+BatchInsertion built, no sorry. Checker read (with its imports; fixed seed)
+then run: `101 instances with all coin outcomes. Positive masses by first
+failure: [89, 3, 1]`.
+
+Re-derived by hand (confidence medium-high):
+
+- (1): for y absent from S and in L, a first trial i exists where y escapes
+  D ∪ H ∪ P(y) because the final D and H lie in K. In the present run with
+  y kept out of the first i+1 grandchild samples, earlier grandchild covers
+  and batches are unchanged (y passed those tests and absent labels do not
+  influence a call), so the run reaches trial i with the same retry coins;
+  there y fails and wins, since substituting K for cheaper active outsiders
+  would otherwise cover y. Odds (1−q)/q and (1−q)^(i+1) give (1).
+- (2): each trial retries with probability 1/2 after its batch is known, a
+  retry lowers the count by at least Bᵢ, and the decreases telescope along
+  the surviving path.
+- (3): a trial's batch is charged to its sampled child, which joins the path
+  with probability 1/2 independently of its execution, hence the factor
+  2·32 = 64; summing over the reached trials of a depth leaves exactly the
+  stopping trial's child. Terminal depth 12d₀/q plus d₀.
+
+Remark, mine and hedged. Using only (2) and Bᵢ ≤ d₀ with reach probability
+2^(−i), the weighted sum in (3) is maximised by putting all mass at
+i ≈ log₂ J in each of the J calls, giving about 2 d₀ J^(log₂(32/31)) ≈
+2 d₀ J^0.046. So the crude accounting is asymptotically worse than F, as
+the note's "gap" paragraph says. For general q the exponent is
+log₂(1/(1−q)), which tends to 0 as q → 0, but 1/q multiplies the other
+terms; q ≈ 1/log J only reproduces a log J factor. So a rate change alone
+does not close the gap; some genuine control on late winners is needed.

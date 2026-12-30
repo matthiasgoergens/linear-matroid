@@ -878,3 +878,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 24755e3 BATCH_REBUILD: no error found; build 2575 jobs OK; checker passes. (2) re-derived in full (high confidence). Single-basis reading: a basis within Cn/(ℓF) exchanges of the optimum gives |B| − εn certified winners in expected O(n). Menu construction still open.
 
 - 020b903 BATCH_COMPRESSION: no error found; build 2577 jobs OK; checker passes. Conditional on hypothesis (1), which the note itself shows can fail; unconditional factor stays F.
+
+- 593e37c BATCH_INSERTION: no error found; build 2579 jobs OK; checker passes. Conditional on a moment condition. My remark: crude accounting from (2) alone gives about J^0.046, and changing q does not close the gap.
