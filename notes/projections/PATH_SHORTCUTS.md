@@ -1,5 +1,7 @@
 # Sharing a path without learning the cost of every branch
 
+[Omitting swaps](MERGE_BARRIER.md) can require sorting even when one proposal needs no movement. [Price buckets](PRICE_BUCKETS.md) remove the graph-size charge for shared shortcuts with few distinct disabled prices.
+
 An [augmenting path](AUGMENT_MERGE.md) proposes many swaps in parallel.
 We can sometimes skip a whole interval with a single comparison.
 The following results minimise the number of swap positions left

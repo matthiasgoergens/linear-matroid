@@ -4951,3 +4951,5 @@ open LinearMatroid
 #print axioms PathShortcuts.priceSplice
 #print axioms PathShortcuts.one
 #print axioms PathShortcuts.distribute
+#print axioms PriceBuckets.evaluate
+#print axioms MergeBarrier.pair

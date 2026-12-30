@@ -1,5 +1,7 @@
 # How many new comparisons can a changed forecast cost?
 
+[Omitting swaps](MERGE_BARRIER.md) can require sorting even when one proposal needs no movement. [Price buckets](PRICE_BUCKETS.md) remove the graph-size charge for shared shortcuts with few distinct disabled prices.
+
 [Merge before lifting](VIRTUAL_MERGE.md) can reduce q comparisons to one. Clamping a running count on a single worst order gives the exact relaxed preparation distance.
 
 Keep a running basis D. A new forecast C is also a basis. We want

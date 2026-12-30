@@ -1,5 +1,7 @@
 # How far does the running answer move?
 
+[Omitting swaps](MERGE_BARRIER.md) can require sorting even when one proposal needs no movement. [Price buckets](PRICE_BUCKETS.md) remove the graph-size charge for shared shortcuts with few distinct disabled prices.
+
 [Correcting a whole menu](EXCHANGE_SCREEN.md) gives an exact rank test for freezing every label untouched by a failed prediction.
 
 [One shortest augmentation](AUGMENT_MERGE.md) handles a one-unit proposal in one parallel batch. [Finding the first k wrong predictions](../batches/FIRST_ERRORS.md) skips arbitrarily long runs of confirmations.

@@ -1,5 +1,7 @@
 # Research log
 
+[Omitting swaps](projections/MERGE_BARRIER.md) can require sorting even when one proposal needs no movement. [Price buckets](projections/PRICE_BUCKETS.md) remove the graph-size charge for shared shortcuts with few distinct disabled prices.
+
 [Sharing path shortcuts](projections/PATH_SHORTCUTS.md) minimises the common set of enabled swaps in linear comparisons even when learning the separate costs would require sorting.
 
 [Correcting a whole menu](projections/EXCHANGE_SCREEN.md) gives an exact rank test for freezing every label untouched by a failed prediction.

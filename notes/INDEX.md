@@ -522,6 +522,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MENU_RETURN`](batches/MENU_RETURN.md) — Find the best forecast in each of many menus
 * [`MENU_ROWS`](prediction/MENU_ROWS.md) — How many approximate answers can we afford to guess?
 * [`MENU_SCREEN`](cuts/MENU_SCREEN.md) — Finding a cheap hierarchy among many unrelated blocks
+* [`MERGE_BARRIER`](projections/MERGE_BARRIER.md) — Omitting a constant fraction of swaps can require sorting
 * [`MERGE_DISTANCE`](projections/MERGE_DISTANCE.md) — How many new comparisons can a changed forecast cost?
 * [`MERGE_WALK`](projections/MERGE_WALK.md) — How far does the running answer move?
 * [`MIDDLE_PILOT`](batches/MIDDLE_PILOT.md) — Sample the middles and reserve both endpoint assignments
@@ -700,6 +701,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICE_BANDS`](prices/PRICE_BANDS.md) — Guaranteed price bands from comparisons
 * [`PRICE_BLOCKS`](ideals/PRICE_BLOCKS.md) — Optimising with hidden prices at block boundaries
 * [`PRICE_BRIDGE`](trees/PRICE_BRIDGE.md) — Local prices without locally sorted weights
+* [`PRICE_BUCKETS`](projections/PRICE_BUCKETS.md) — Evaluating a dense graph of shortcuts by price intervals
 * [`PRICE_BUDGET`](trees/PRICE_BUDGET.md) — A smaller budget for simultaneous tree comparisons
 * [`PRICE_CHAIN`](prices/PRICE_CHAIN.md) — Learning a short list of possible dual prices
 * [`PRICE_CONTACTS`](prices/PRICE_CONTACTS.md) — When a hidden matching must nest

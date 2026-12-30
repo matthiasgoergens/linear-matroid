@@ -47,6 +47,7 @@
 * [`LINK_PEEL`](LINK_PEEL.md) — Finding useful pairs from one cheap set
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
+* [`MERGE_BARRIER`](MERGE_BARRIER.md) — Omitting a constant fraction of swaps can require sorting
 * [`MERGE_DISTANCE`](MERGE_DISTANCE.md) — How many new comparisons can a changed forecast cost?
 * [`MERGE_WALK`](MERGE_WALK.md) — How far does the running answer move?
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
@@ -68,6 +69,7 @@
 * [`PREFIX_BLOCKS`](PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis
 * [`PREFIX_REBUILD`](PREFIX_REBUILD.md) — Rebuild a prefix after contracting a newly elected outsider
 * [`PREFIX_ROWS`](PREFIX_ROWS.md) — Two copies and the circuits of an unknown order
+* [`PRICE_BUCKETS`](PRICE_BUCKETS.md) — Evaluating a dense graph of shortcuts by price intervals
 * [`PRICE_MERGE`](PRICE_MERGE.md) — Merge two forecasts without knowing the optimum
 * [`PROFILE_DISTANCE`](PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
 * [`PROFILE_RECORDS`](PROFILE_RECORDS.md) — Record highs are exactly distinct nominations
