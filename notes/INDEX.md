@@ -50,6 +50,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_BASES`](batches/BATCH_BASES.md) — Many matroids on one set of keys
 * [`BATCH_BRIDGE`](boundaries/BATCH_BRIDGE.md) — Why the order of a batch matters for matching
 * [`BATCH_CELLS`](exchanges/BATCH_CELLS.md) — Robust inversion matching by promoting batches
+* [`BATCH_COMPRESSION`](projections/BATCH_COMPRESSION.md) — Shrink failures before contracting them
 * [`BATCH_CORRECTION`](batches/BATCH_CORRECTION.md) — Correct many predicted bases on the same keys
 * [`BATCH_COVER`](batches/BATCH_COVER.md) — How far is a proposed basis from one legal batch?
 * [`BATCH_DISTANCE`](batches/BATCH_DISTANCE.md) — How many independent batches separate two orders?

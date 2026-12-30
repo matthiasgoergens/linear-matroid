@@ -4766,3 +4766,7 @@ open LinearMatroid
 #print axioms BatchRebuild.coin
 #print axioms BatchRebuild.retry
 #print axioms BatchRebuild.geometric
+#print axioms BatchCompression.killed
+#print axioms BatchCompression.progress
+#print axioms BatchCompression.stop
+#print axioms BatchCompression.envelope

@@ -1,5 +1,7 @@
 # Contract the entire batch, including the losers
 
+[Compressing the failures](BATCH_COMPRESSION.md) preserves the guaranteed decrease and improves the loss factor under a local winner condition.
+
 [Prefix rebuilding](PREFIX_REBUILD.md) handled a fixed number of
 outsider wins in a group. Here we can put **all outsiders in one
 group**. The price is a slowly growing factor on the number of

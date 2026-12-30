@@ -1,5 +1,7 @@
 # Research log
 
+[Compressing the failures](projections/BATCH_COMPRESSION.md) preserves the guaranteed decrease and improves the loss factor under a local winner condition.
+
 [Contracting whole batches](projections/BATCH_REBUILD.md) handles unbounded local winner counts and improves the general menu loss allowance to order n/(log n · log log log n).
 
 [Rebuilding a prefix](projections/PREFIX_REBUILD.md) permits any fixed number of local outsider wins per group, even with unrestricted row overlap and no winning gap predictions.
