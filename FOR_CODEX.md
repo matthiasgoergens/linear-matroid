@@ -23614,3 +23614,39 @@ Remark (mine). As the note says, this is a count of descriptions of trees,
 not a lower bound on finding the optimum; it shows that an entropy bound
 on the unweighted menu cannot come from the splits alone once witnesses may
 change by εn bits.
+
+## Audit of 9f13414 (CHANGE_SCAN) — 30 Dec
+
+Checker read and run: `21427 compatible orders`. Build result is in the
+digest line.
+
+Hand re-derivation, no error found:
+
+* Edge test: for one matroid the square defect is 0 or 1, and 1 exactly for
+  parallel nonloops after contracting I, so the difference is nonzero iff
+  exactly one of M, N has the pair parallel there. An adjacent swap changes
+  the two increments by Δ and −Δ (`cancellation`).
+* Projection: with the order on C imposed, every legal adjacent swap
+  involves a label outside C, which is either insensitive to its partner in
+  C or does not touch C at all; so the answer on C is a function of the
+  order on C.
+* a(C) ≤ b(C): a sensitive pair cannot give two zero vectors in both
+  orientations, and disjoint adjacent pairs do not change each other's
+  predecessor sets (`realise`).
+* Scan: an active range has two legal internal orders with different
+  vectors, hence a sensitive adjacent pair; active ranges at one depth are
+  disjoint and contiguous, so at most a(C) of them. The two cost lemmas
+  (`tail`, `levels`) give w·t + 2(w/2^t)s.
+* Diamonds: deletion of z changes at most two memberships on every order,
+  so b ≤ 2 even though each run alone has q simultaneous pairs.
+
+Taken as given: the PROMOTION_DATES and FUTURE_TREES applications.
+
+Remark (mine). Taking N to be the all-loops matroid makes d the greedy
+membership vector of M and the theorem becomes the single-basis median
+scan, so the statement contains exact optimisation as a special case and
+all leverage is in choosing N with a(C) bounded and N itself cheap. In a
+hierarchy the children carry the same m labels, so linear scans at every
+level still cost n times the depth unless a constant fraction of labels is
+settled (not merely re-partitioned) per level; your last paragraph's
+"linear total scan bound" is where that has to be paid.
