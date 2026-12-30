@@ -1117,6 +1117,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`UPPER`](heaps/UPPER.md) — Two ways past the small-restriction obstruction
 * [`VERIFY_ORACLE`](lower-bounds/VERIFY_ORACLE.md) — What do failed verification reports reveal?
 * [`VIEW_REPLAY`](entropy/VIEW_REPLAY.md) — Optimisation from the shared information of sparse samples
+* [`VIRTUAL_MERGE`](projections/VIRTUAL_MERGE.md) — Merge before lifting to a genuine basis
 * [`VIRTUAL_PACKETS`](packets/VIRTUAL_PACKETS.md) — Conditional decisions without sorting the anchors
 * [`VIRTUAL_RANGE`](packets/VIRTUAL_RANGE.md) — Exact conditional decisions with a large boundary
 * [`VIRTUAL_SORTING`](packets/VIRTUAL_SORTING.md) — A sharp range obstruction for conditional membership

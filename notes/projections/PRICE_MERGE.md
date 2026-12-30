@@ -1,5 +1,7 @@
 # Merge two forecasts without knowing the optimum
 
+[Merge before lifting](VIRTUAL_MERGE.md) can reduce q comparisons to one. Clamping a running count on a single worst order gives the exact relaxed preparation distance.
+
 [Distance to a dominating basis](MERGE_DISTANCE.md) equals the worst separate distance over compatible orders. A single change after a merge can force a full rank of new comparisons even for spanning trees.
 
 Minimise with a strict order, breaking ties publicly. Only comparisons

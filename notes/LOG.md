@@ -1,5 +1,7 @@
 # Research log
 
+[Merge before lifting](projections/VIRTUAL_MERGE.md) can reduce q comparisons to one. Clamping a running count on a single worst order gives the exact relaxed preparation distance.
+
 [Distance to a dominating basis](projections/MERGE_DISTANCE.md) equals the worst separate distance over compatible orders. A single change after a merge can force a full rank of new comparisons even for spanning trees.
 
 [A static catalogue obstruction](projections/STATIC_CATALOGUE.md) forces linear preparation for every proper restriction-closed class in the prefix rank test, even allowing subexponential menus.

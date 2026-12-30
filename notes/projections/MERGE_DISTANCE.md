@@ -1,5 +1,7 @@
 # How many new comparisons can a changed forecast cost?
 
+[Merge before lifting](VIRTUAL_MERGE.md) can reduce q comparisons to one. Clamping a running count on a single worst order gives the exact relaxed preparation distance.
+
 Keep a running basis D. A new forecast C is also a basis. We want
 to retain the better count on every cheap prefix, as in the
 [price merge](PRICE_MERGE.md), reusing the comparisons already made.

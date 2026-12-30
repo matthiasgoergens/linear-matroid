@@ -4933,3 +4933,7 @@ open LinearMatroid
 #print axioms PriceMerge.retire
 #print axioms PriceMerge.blockLoss
 #print axioms MergeDistance.bound
+#print axioms VirtualMerge.bit
+#print axioms VirtualMerge.realise
+#print axioms VirtualMerge.optimal
+#print axioms VirtualMerge.strip
