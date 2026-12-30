@@ -546,6 +546,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`NOMINEE_DRIFT`](projections/NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
 * [`NOMINEE_GAPS`](projections/NOMINEE_GAPS.md) — How much order is left between sampled winners?
 * [`NOMINEE_LAYERS`](projections/NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
+* [`NOMINEE_TAIL`](projections/NOMINEE_TAIL.md) — Let the sample choose the order of the groups
 * [`OCCURRENCE_FILTER`](batches/OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
 * [`OFFLINE_SURVIVAL`](prediction/OFFLINE_SURVIVAL.md) — A common basis chosen in hindsight
 * [`ONE_BIT_RANK`](boundaries/ONE_BIT_RANK.md) — How much helper rank does one bit cost?

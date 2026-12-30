@@ -1,5 +1,7 @@
 # A failed batch forces a matching of intervening winners
 
+[A geometric tail](NOMINEE_TAIL.md) allows choosing the worst group order after seeing the entire sample when matching against final deadlines.
+
 Suppose a thousand rows all nominate the same winner. Release a
 random two thirds of them. What happens to the other third?
 

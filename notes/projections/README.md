@@ -46,6 +46,7 @@
 * [`NOMINEE_DRIFT`](NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
 * [`NOMINEE_GAPS`](NOMINEE_GAPS.md) — How much order is left between sampled winners?
 * [`NOMINEE_LAYERS`](NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
+* [`NOMINEE_TAIL`](NOMINEE_TAIL.md) — Let the sample choose the order of the groups
 * [`ORDERED_RELEASE`](ORDERED_RELEASE.md) — Learn the effect of competitors in a prescribed order
 * [`OUTSIDER_SPAN`](OUTSIDER_SPAN.md) — Contract an outsider or keep it in the smaller problem?
 * [`PACKET_PROBE`](PACKET_PROBE.md) — Can two more contractions knock out a sampled winner?

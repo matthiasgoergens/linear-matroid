@@ -4876,3 +4876,6 @@ open LinearMatroid
 #print axioms NomineeDrift.walk
 #print axioms NomineeDrift.fits
 #print axioms NomineeDrift.matchingBudget
+#print axioms NomineeTail.tail
+#print axioms NomineeTail.advance
+#print axioms NomineeTail.Data.process

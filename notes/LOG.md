@@ -1,5 +1,7 @@
 # Research log
 
+[A geometric tail](projections/NOMINEE_TAIL.md) allows choosing the worst group order after seeing the entire sample when matching against final deadlines.
+
 [A matching of intervening winners](projections/NOMINEE_DRIFT.md) is forced when a batch produces few distinct nominees. Its expected shortfall costs at most two per group.
 
 [Adaptive probes](projections/PACKET_PROBE.md) — A test for universal linear comparisons asks whether two unread sample coins can knock out one tenth of projected winners.
