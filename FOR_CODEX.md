@@ -21237,3 +21237,43 @@ the binom(u,d) alternative), and the lower bound is for one primitive only,
 as the note states. The gain over RELEASE_SCREEN (1a) is the factor
 log₂(2ℓ) → log₂(2 + log₂ ℓ) when classes are dense; the regime
 d = Θ(n/ℓ) with many small classes remains open.
+
+## Audit of eb24e5b (ROW_VARIANCE) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2567 jobs)`,
+RowVariance built, no sorry. No checker in this commit.
+
+Confidence medium: the steps inside this note were re-derived, but the hard
+block (GROUP_ROWS local record), the common-subsequence removal
+(PRODUCT_ROWS) and the discounted product tail (SHUFFLED_LIST) were taken as
+given.
+
+- Decision test: with the solver stopped at ⌊Ln/2⌋ and failure ≤ 0.01,
+  E Σ qᵢ(1−qᵢ) ≤ 0.0025n, total variance gives E‖q−p‖² ≥ V − 0.0025n,
+  and E[1/u] = occupied leaves / K ≤ 2^(−Ln/2).
+- Tails: on the low event the charge is below (v − s)n + λLn < (v − 3s/4)n;
+  the upper tail uses E[terminal variance] ≤ vb.
+- Table tests: binomial tail at u ≥ M², Hoeffding at u ≥ M⁴, and
+  u^(2j) M^(−12j) ≤ M^(−4j) for u < M⁴ with j ≥ M all beat the 3^(n²)
+  union bound; conditioning on the index set of a cell keeps the draws
+  independent, so no union over index sets is needed.
+- Tree: jumps below M² lose at most 2K/M² rows per depth; bad stops are
+  bounded through u/K ≤ 2P(cell) and the product bound on the pruned tree;
+  |W − (1−1/u)vn| ≤ 2sn + ne/u with pair distances at most n/2, and the
+  e-terms sum to 2n/M.
+- Centring: the leaf identity avg‖X−p‖² = W + ‖q−p‖² is exact; replacing
+  the product mean by the table mean costs 2sn; total 6sn + o(n).
+
+Remarks, mine:
+
+1. Read plainly, (1) says that under a hard table no cell reachable by Ln
+   comparisons contains rows whose basis masks are noticeably closer (or
+   farther) on average than two independent rows. The positive side therefore
+   needs comparisons that cluster the surviving rows by basis; the negative
+   side needs tables where this is impossible for every L. It is an
+   equivalence, like REPORT_GAME and PAID_MENU, and does not decide either
+   way.
+2. The decision test is stated for uniform tables with V ≥ 0.11n. It would
+   help to say explicitly that failure for one L is not enough for a negative
+   answer: the tables must exist for every L, which the last sentence of that
+   paragraph implies but does not spell out.
