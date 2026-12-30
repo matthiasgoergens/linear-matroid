@@ -884,6 +884,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHARED_SAMPLE`](sampling/SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
 * [`SHARED_SWEEP`](certificates/SHARED_SWEEP.md) — Spending the singleton savings only once
 * [`SHARP_MASK`](channels/SHARP_MASK.md) — Charge only mistakes on monochromatic components
+* [`SHELL_ROUNDS`](lower-bounds/SHELL_ROUNDS.md) — One more round reveals almost n bits of a binary optimum
 * [`SHIELD_MARGIN`](boundaries/SHIELD_MARGIN.md) — What does extra contraction rank buy?
 * [`SHIELD_REDUCTION`](boundaries/SHIELD_REDUCTION.md) — Finding the cheapest common contraction can encode optimisation
 * [`SHIFTED_PAIRS`](exchanges/SHIFTED_PAIRS.md) — Shifting a matching bounds the height of a triangular support

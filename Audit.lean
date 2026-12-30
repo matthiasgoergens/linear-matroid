@@ -4850,3 +4850,10 @@ open LinearMatroid
 #print axioms TrimSplit.persist
 #print axioms TrimSplit.safe
 #print axioms TrimSplit.tight
+#print axioms ShellRounds.expand
+#print axioms ShellRounds.isolate
+#print axioms ShellRounds.recover
+#print axioms ShellRounds.flipped
+#print axioms ShellRounds.budget
+#print axioms ShellRounds.listBound
+#print axioms ShellRounds.decode

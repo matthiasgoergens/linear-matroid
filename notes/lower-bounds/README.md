@@ -42,6 +42,7 @@
 * [`REACH_CLAIMS`](REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons
 * [`REDIRECT`](REDIRECT.md) — Finding every available one-comparison certificate
 * [`SELECTION_BARRIER`](SELECTION_BARRIER.md) — How much can batches of unordered selections learn?
+* [`SHELL_ROUNDS`](SHELL_ROUNDS.md) — One more round reveals almost n bits of a binary optimum
 * [`SHORT_COVER`](SHORT_COVER.md) — Predicting from short proofs without finding them
 * [`SHUFFLE_BARRIER`](SHUFFLE_BARRIER.md) — A sorting bill for the hidden-interval bound
 * [`SPAN_BARRIER`](SPAN_BARRIER.md) — How much rank must a single comparison span have?

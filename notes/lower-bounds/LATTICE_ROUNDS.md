@@ -1,5 +1,7 @@
 # Linear comparisons require at least doubly logarithmic rounds
 
+[Equal-norm directions](SHELL_ROUNDS.md) give nearly n bits of residual uncertainty and one extra round decoding at cost n+o(n).
+
 [Grouped leaves](PREFIX_ROUNDS.md) extend the round lower bound to a menu of bases and hidden prefix choices.
 
 [Recursive translations](TRANSLATION_LIFT.md) give a stronger fixed-round exponent for exact optimisation and sufficiently small error, even for multiset selection queries.

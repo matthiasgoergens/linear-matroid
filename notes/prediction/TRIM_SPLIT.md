@@ -1,5 +1,7 @@
 # Correcting an approximate split after the first sample
 
+[A round lower bound](../lower-bounds/SHELL_ROUNDS.md#consequence-for-preparing-splits) rules out preparing these menus in constantly many linear batches in general.
+
 The [last-label test](LAST_LABEL.md) needs an exactly tight proposal.
 We can make one from an approximate proposal by guessing **a flat
 on just one side**. The key is when to remove the other labels.

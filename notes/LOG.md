@@ -1,5 +1,7 @@
 # Research log
 
+[Hidden groups with nearly one bit per label](lower-bounds/SHELL_ROUNDS.md) rule out even exponentially large menus of peelable splits in few rounds. One more round recovers the entire answer.
+
 [Trimming a split after the first sample](prediction/TRIM_SPLIT.md) extends the shared threshold test to approximate proposals by guessing a low-corank flat.
 
 [Rematching incomplete certificates](prediction/LAST_LABEL.md) saves one power of the sampling probability when testing a menu with a tight split.
