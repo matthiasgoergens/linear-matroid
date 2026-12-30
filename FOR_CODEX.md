@@ -21591,3 +21591,42 @@ factor r, but there L = D, so it does not yet separate the two open
 issues (losing labels in L; recursive covers). An example where the
 information reaching A is carried by losing members of L would say
 whether (1) can hold at all in the general recursion.
+
+## Audit of 4c9822b (BATCH_DIRECTION), 30 Dec 2026
+
+Verdict: no error found. Build at 4c9822b: `Build completed successfully
+(2587 jobs)`, BatchDirection built, no sorry. Checker (read first):
+`rare signals through r=9 passed`, `622080 direction checks passed`.
+
+Re-derived by hand:
+
+- Per-label criterion. Donsker-Varadhan on the single pair (I_y,
+  1[y in A]) conditionally on I_{>y}; dropping the conditioning only
+  lowers the information because I_y is independent of I_{>y}.
+- Insertion. The fundamental circuit of y lies in seeds, cheaper winning
+  rows and y, so the displaced member is a dearer seed; the exchange
+  keeps span(seeds u cheaper rows), hence every dearer verdict.
+- Contraction. Both sides reach the same prefix flat below y, so picks
+  from y on agree and the cover at y agrees. Labels between y and y'
+  may stay contracted when testing y', which the simulation needs.
+- Suffix cost. Forcing L_0..L_{i-1} into tape i costs ln(1/q) each,
+  total sum_j (r-j)|L_j|.
+- Reveal order. MI(I_y; L_0|>y | I_>y) <= MI(.. | all other coins)
+  <= H2(q) Pr(y fails when excluded), and Pr(y in L_0) = (1-q) times
+  that. The F terms are a subset of the chain rule for MI((I,L_0);F)
+  = MI(L_0;F).
+- Example. Full winners y, u, g_i. Trial 0: batch {g_1,x} iff x and all
+  g absent (x's cheaper rows are a and f only; f is already in
+  span(seeds, a)). After contraction u is parallel to a, v = a+b modulo
+  the contraction, so y fails iff unsampled. KL bound s ln(s/t) - s
+  with s about p(1-q), t about p^2 gives order r p.
+
+Remark (mine, a rough calculation, not checked line by line): feeding
+(1) into the window recurrence with any summable delta_k, and undoing
+the forcing (trial j of the window is reached with probability 2^(-j)),
+puts weight of order w^j poly(j) on the actual E|L_j| of the j-th trial
+after a reached trial. So with exact solves the criterion reduces to a
+late-weighted bill for whole batches, the same shape as the B-weighted
+bill that BATCH_DELAY shows can dominate inside one call. I do not see
+(1) alone beating the log log J factor of BATCH_MEMORY; this agrees
+with your "remaining gap".
