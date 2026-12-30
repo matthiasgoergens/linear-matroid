@@ -226,3 +226,46 @@ reinsertion window, split saving and strict quota slack. The
 counting argument, oracle reduction and algorithm are written
 proofs. No general bound on the three tests or the minimum charge
 is known here.
+
+## Bounded prefix deficit can still cost linear variation
+
+Here is a separation even after optimising the uniform partition.
+Fix q = 12 and pᵢ = wᵢ = 6 throughout, with levels fixed at zero.
+Take m disjoint copies of a six-label matroid. In each, allow at
+most three labels overall and at most two of the first three.
+Visit the copies consecutively in numerical order. There are two
+complementary bases, for example {1,2,4} and {3,5,6} per copy.
+Repeat each six times. Greedy in each copy reads
+
+    1 1 0 1 0 0
+
+so W on all prefixes repeats 6,12,6,12,6,0. Splitting each copy
+in half gives exact uniform slices of ranks two and one. The
+variation on these boundaries alone is 12m.
+
+In fact **any** uniform-only description with these fixed forecasts
+has charge Ω(m), even with order deletions. To see this, write its
+predicted bits in grouped order, preserving internal order. They
+differ from actual greedy by at most the sum of the e_X plus twice
+the number of deletions, counting disagreements by label. Give
+exceptional singletons their actual grouped greedy bit. Mark copies
+with a deletion, a disagreement, or a deleted label reinserted
+between their surviving labels. This marks O(h) copies. Among the
+remaining copies there are at least m−1−O(h) consecutive pairs
+still contiguous in grouped order, since an intervening insertion
+can spoil at most one additional junction.
+
+In the first copy of each such pair, positions 3 and 6 must both
+end blocks. Each is a zero followed by a one, impossible inside
+a cheapest-prefix mask. Positions 4 through 6 thus consist of
+whole blocks. At least one has odd size, costing at least six
+units of discrepancy or a singleton charge. These triples are
+disjoint. Hence m ≤ O(h)+1.
+
+Yet each entire copy satisfies (1). For a proper nonempty A the
+rank is min(3, |A|, 2 + number of labels from the second half),
+strictly greater than |A|/2. The mixed theorem has h = 0 with
+B = 6. This example concerns fixed forecasts. It neither rules
+out learning better forecasts nor shows hardness of optimisation.
+It explains why looking for larger strict slices can help even
+when every fine slice is already uniform.
