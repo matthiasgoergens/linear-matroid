@@ -21429,3 +21429,31 @@ Remarks, mine:
    away from being found only if the problem already shrinks, and its
    distance to the optimum is Θ(h), not O(n/ℓ). So the menu question is
    unchanged and the conjecture remains open in both directions.
+
+## Audit of 020b903 (BATCH_COMPRESSION) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2577 jobs)`,
+BatchCompression built, no sorry. Checker read (with its import) then run:
+`Assisted chain and inflated local rank checked through k=8`,
+`122880 binary sample and scan cases passed`.
+
+Re-derived by hand (confidence high for the positive part; the first
+counterexample was re-derived, the inflated one was left to the checker):
+
+- Z covers L without H, so after contracting Z no member of L can win and
+  d' ≤ d − b; stop returns H ∪ Z, which covers V.
+- Record count: a hit at position i is a winner on the first i members of L
+  against T, at most r of them, so Σ min(1, r/i) ≤ (1+k)r + |L|/s.
+- With (1), b ≤ a and s ≥ t+1: E|Z| ≤ ((1+k)A + 3/q) E a + (3/q)2^(−t) d,
+  and the retry inequality closes for f ≥ 2c because the E a coefficient is
+  c − f/2 − δ ≤ 0.
+- Assisted chain: with only the h sampled, every g and x fails; scanning the
+  x first over H gives z_{i+1} = x_i − h_i, so only g₁ is added among the g,
+  and after contracting those additions without H the g₂..g_k still win:
+  a = 1 with b = k.
+
+Remark, mine: the note is careful that (1) is a hypothesis which fails in
+general, so the unconditional factor remains F from BATCH_REBUILD. The open
+question it ends on — bounding the sum over depths of the exceptional costs —
+is the right one if the aim is to remove F altogether; even then the menu of
+reference bases would still be missing.

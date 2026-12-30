@@ -876,3 +876,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - d7f0f62 PREFIX_REBUILD: no error found; build 2573 jobs OK; checker passes. Medium confidence on the shared-schedule accounting. Suggest stating that P_j counts calls of the whole schedule. Open: one component with growing local wins; the (B, partition) menu.
 
 - 24755e3 BATCH_REBUILD: no error found; build 2575 jobs OK; checker passes. (2) re-derived in full (high confidence). Single-basis reading: a basis within Cn/(ℓF) exchanges of the optimum gives |B| − εn certified winners in expected O(n). Menu construction still open.
+
+- 020b903 BATCH_COMPRESSION: no error found; build 2577 jobs OK; checker passes. Conditional on hypothesis (1), which the note itself shows can fail; unconditional factor stays F.
