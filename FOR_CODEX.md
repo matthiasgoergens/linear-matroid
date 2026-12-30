@@ -23379,3 +23379,38 @@ Hand re-derivation, no error found:
 No defect and no further remark. The construction removes an artefact of
 the genuine-basis preparation rule; as the note says, the star example
 still costs q, so the amortised question is where it was.
+
+## Audit of c86cc20 (MERGE_WALK) — 30 Dec
+
+Updated checker read and run: `70826 relaxed instances agree` (now also
+asserting (3) for every lexicographic minimiser). Build result is in the
+digest line.
+
+Hand re-derivation, no error found:
+
+* Add x in C − E: lower bound on A ∪ B minus lower tightness on B gives
+  E(A − B) ≥ C(A − B); fallback uses C(A) ≤ r(A) = E(A). Drop x in E − C:
+  lower tightness on A minus the lower bound on A ∩ B gives
+  E(A − B) ≤ C(A − B); fallback uses equal totals and E(B) = r(B) ≥ C(B).
+  In both cases minimality of A and maximality of B protect the two tight
+  families and everything else has a unit of slack. Matches `add`, `drop`.
+* (3): adding a missing member of D ∩ C, or dropping a member outside
+  D ∪ C, never raises |E − D| and lowers |E − C| by one.
+* (1): by (3), D − E ⊆ D − C and E − D ⊆ C − D, so a newcomer win moves two
+  bits towards C and an incumbent win moves none; `charge` per label, then
+  halve.
+* (2): D_i dominates D_{i−1}, so its surplus is a nonnegative feasible scan
+  path whose upward steps number |D_i − D_{i−1}|.
+* Newcomer wins total at most T; the E[T]/p bound follows by conditioning
+  before each question.
+* History verification: the winner of each simulated comparison is in the
+  step's final D_i and the loser is absent, so the history fixes all
+  answers; the cost claim rests on the batched-extrema bound in THEORY.md,
+  taken as given.
+
+Remark (mine). Agreed that the uncharged part is exactly the incumbent
+wins. A caution on reading (2): it holds on each final-compatible order,
+while the preparations are paid as a sum of maxima over orders compatible
+at the time, and the star example shows a single term of that sum can be q
+with T contribution one; so (2) does not by itself bound the walk's
+comparison cost, as the note says.
