@@ -1,5 +1,7 @@
 # Research log
 
+[Matrix translations](lower-bounds/MATRIX_ROUNDS.md) keep almost n bits hidden through (1−o(1)) log₂ log₂ n rounds of linear work. One extra round recovers the whole basis on these orders.
+
 [Hidden groups with nearly one bit per label](lower-bounds/SHELL_ROUNDS.md) rule out even exponentially large menus of peelable splits in few rounds. One more round recovers the entire answer.
 
 [Trimming a split after the first sample](prediction/TRIM_SPLIT.md) extends the shared threshold test to approximate proposals by guessing a low-corank flat.

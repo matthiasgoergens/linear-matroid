@@ -503,6 +503,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MATCHED_CUT`](projections/MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
 * [`MATCHING_ADVICE`](lower-bounds/MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
 * [`MATCHING_PILOT`](certificates/MATCHING_PILOT.md) — Finding a small set of exceptions to a matroid split
+* [`MATRIX_ROUNDS`](lower-bounds/MATRIX_ROUNDS.md) — Hiding almost every bit through repeated matrix translations
 * [`MEDIAN_REPAIR`](sampling/MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats
 * [`MELD`](heaps/MELD.md) — Dual melds, Higgs lifts and the limits of truncation
 * [`MELD_SYNC`](heaps/MELD_SYNC.md) — Online Sync Heap with destructive meld

@@ -1,5 +1,7 @@
 # Hiding arbitrary binary matroids by translation
 
+[Matrix translations](MATRIX_ROUNDS.md) reach this exponent up to o(1) for pair comparisons even when the task is saving any constant fraction of the bits of the optimum.
+
 For any fixed R ≥ 1, exact minimum basis optimisation in R comparison
 rounds requires worst-input expected work
 

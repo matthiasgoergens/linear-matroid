@@ -1146,3 +1146,4 @@ import LinearMatroid.PeelSample
 import LinearMatroid.LastLabel
 import LinearMatroid.TrimSplit
 import LinearMatroid.ShellRounds
+import LinearMatroid.MatrixRounds

@@ -30,6 +30,7 @@
 * [`LOCAL_SORT`](LOCAL_SORT.md) — Sorting selected neighbourhoods to find short proofs
 * [`MARK_LEVELS`](MARK_LEVELS.md) — Recovering one side of the short proofs after any transcript
 * [`MATCHING_ADVICE`](MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
+* [`MATRIX_ROUNDS`](MATRIX_ROUNDS.md) — Hiding almost every bit through repeated matrix translations
 * [`MENU_BARRIER`](MENU_BARRIER.md) — How much information must choose the projections?
 * [`PAIR_CERT`](PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
 * [`PATH_HALVING`](PATH_HALVING.md) — Short certificates after any linear comparison transcript

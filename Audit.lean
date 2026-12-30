@@ -4857,3 +4857,10 @@ open LinearMatroid
 #print axioms ShellRounds.budget
 #print axioms ShellRounds.listBound
 #print axioms ShellRounds.decode
+#print axioms MatrixRounds.identity
+#print axioms MatrixRounds.lower
+#print axioms MatrixRounds.total
+#print axioms MatrixRounds.strict
+#print axioms MatrixRounds.increment
+#print axioms MatrixRounds.own
+#print axioms MatrixRounds.codeSlack

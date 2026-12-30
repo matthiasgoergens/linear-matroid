@@ -1,5 +1,7 @@
 # One more round reveals almost n bits of a binary optimum
 
+[Matrix translations at every height](MATRIX_ROUNDS.md) improve the fixed-round exponent and the leading constant for growing rounds.
+
 Consider binary matroids given by a public matrix on n labels,
 partitioned into two public bases. Allow arbitrary free computation.
 For all sufficiently large even n there are distributions on strict
