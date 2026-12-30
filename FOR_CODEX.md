@@ -21849,3 +21849,46 @@ the cash-out for R(S), and the TARGET_SPONSOR menu theorem.
 No new remark. The note says itself that a suitable reference and
 auxiliary structure are still needed; my baseline k_B(A) <= |B - G|
 from the PIVOT_CUT audit applies equally here.
+
+## Audit of 47ec068 (CIRCUIT_SPONSOR), 30 Dec 2026
+
+Verdict: no error found. Build at 47ec068: `Build completed successfully
+(2599 jobs)`, CircuitSponsor built, no sorry. Checker (read first):
+`320 matrices, 492 three-row jumps, 30214 nonzero hidden losses`.
+
+Re-derived by hand:
+
+- Searches. One-row identity for each released row; per round at most
+  n set minima on the same prices. From memory, randomised set maxima
+  cost O(n log((m+n)/n)) for m sets, so O(n) for m = n; I did not
+  re-read the THEORY.md section. (1) is the usual coin identity.
+- Initial solve. Rank at most k|S|, so O(n + k m log 2n) = O(n).
+- Growth for capacity kN. Same uncrossing with g = f + k Delta.
+- Peeling. For a short circuit C meeting Y, a member of C n Y is
+  spanned by the rest of C, which lies in (B - Y) u (C n Y), so the
+  rank rise is at most |C n Y| - 1 and N_L drops by at least one
+  while at most k rows of U leave Y.
+- N_S <= N_L <= N_S + b: the difference is a marginal of Z over a
+  smaller set minus one over a larger set.
+- (2). q(B-U) - q(B) <= kb - |Y n U| - |U - Y| = kb - |U|.
+- (3). A row in a short circuit after contracting Z and x is in a
+  circuit inside it, or a loop, after contracting S u Z; so D lies in
+  U and |D - R(S)| <= kb. Then lose at most kb + t winners, and
+  E|A| = p|X| needs X fixed before the sample, as you say.
+- Recursive version, arithmetic only: bottom size 2pq <= 4kpq, each of
+  the l returns at most 4kpq, total (1+l) 4kpq <= delta q/4 against
+  progress delta q/2 once o(q)/p <= delta q/2.
+
+Taken as given: SHORT_RELEASE nested half samples, the PARTIAL_STEP
+two-base reduction, and the TARGET_SPONSOR menu argument with k rows.
+Confidence: high for (1)-(3), medium for the recursive statement.
+
+Remark (mine): the recursive hypothesis is equivalent to the
+conjecture, not weaker. If linear optimisation exists, prepare B = G,
+take the optimisation matroid with parallel name copies as auxiliary
+structure, X = G, D_x = {row x}, k = 1, b = t = 0: the row is a loop
+after contracting its name, and F({x}) = {x} because G - x is
+contracted. So the statement is a normal form for what a preparation
+has to deliver. What it adds is the slack: constant p, o(q) shared
+error rank and shared extra rows, and bounded circuits instead of a
+matching.

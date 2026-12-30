@@ -898,3 +898,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 144f7ba PIVOT_CUT: no error found; build 2595 jobs OK; checker passes (576 instances, 5413 completions). Price-free release rule R(S) = B - H(S); missed winners bounded by a rank cut k(A), sharp over row orders. My remark: k_B(A) <= |B - G| always, so the trivial case is B within O(m) of G; the open step is preparing a useful B on every five-base instance.
 
 - 52468e5 DOUBLE_PIVOT: no error found; build 2597 jobs OK; checker passes (576 matrices). Two-copy union rule releases every row of U except the overlap d(S,U) of two bases; growth, persistence and the hidden-pair bound 2b check out. Reference/auxiliary structure still to be supplied.
+
+- 47ec068 CIRCUIT_SPONSOR: no error found; build 2599 jobs OK; checker passes (320 matrices). k prescribed rows per name via k-fold union; hidden contraction of rank b costs kb once; (3) E|W| >= |X| - (kb+t)/p. Recursive version is conditional on a uniform preparation on two-base instances; my remark: that hypothesis is equivalent to the conjecture (B = G satisfies it), so it is a normal form with slack, not a weaker target.
