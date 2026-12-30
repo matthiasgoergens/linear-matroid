@@ -22275,3 +22275,54 @@ Still taken as given: (2) itself (COUNT_REPAIR symmetric copies and the
 square repair), the lifting argument across depths, TABLE_ROUTE and
 KEY_SEAL. So my confidence in LEAF_PROXY (1) moves up but is not yet
 "audited end to end".
+
+## Audit of b252fe2 (SPLIT_SAMPLE) — no error found
+
+Build at b252fe2: 2617 jobs, completed, no sorry reported.
+Checker (read first; imports only check_batch_repair.vamos and
+check_boundary.greedy): `131072 split/pilot combinations, 496 duels`.
+
+Re-derived by hand:
+
+- Loss identity. A (greedy on M|X) contains G ∩ X and has r(X)
+  members; B (greedy on M/X) lies in G ∩ Y and has r − r(X) members.
+  So |A − G| = r(X) − |G ∩ X| = |(G ∩ Y) − B| = d(X).
+- (2). Deleting Y − S leaves M|X and A unchanged and can only add
+  winners, so left losses shrink. Contracting X − S afterwards leaves
+  (M \ (Y−S))/X unchanged and can only remove winners, so right gains
+  shrink. Hence 0 <= z <= d.
+- Step 1. At least d/b components of M/X hold a right gain; a fully
+  sampled component keeps its greedy answer because M/X is a direct
+  sum, and the marked label still wins globally after deletion.
+  Disjoint components, probability >= q each, lower tail
+  exp(−mean/8) with mean >= qd/b.
+- Step 2. M|X is untouched by the first deletion, so its components
+  still have size <= b; marks depend on the Y coins only; a fully
+  sampled component keeps its mark in (M|X)/(X−S); the mark still
+  loses globally. Failure exp(−q d'/(8b)) <= exp(−q² d/(16b²)), and
+  the first failure term is smaller since q/b <= 1. Factor 2 is right.
+- Union and integration. Above threshold T_u = 16b²(ln 2L + u)/q² the
+  per-proposal failure is e^(−u)/L. Then d(chosen) <=
+  max(T_u, 4b² d_min/q²), which integrates to
+  (4b² d_min + 16b²(ln 2L + 1))/q². Matches (1).
+- Large components. Fundamental circuit of y at B has only cheaper
+  members besides y; fundamental cocircuit of x at A has only dearer
+  members besides x, so contracted and cheaper labels of X all lie in
+  cl(A − x). Both certificates do what the note says.
+- Duel. v_i = sum of e_j over j != i, so on alternative i greedy takes
+  v_i, the e_j (j >= 1, j != i), rejects e_0, takes u, rejects the
+  rest. Coupling: both answers correct with probability >= 1/3, which
+  forces a touch of pair i; one comparison touches at most two pairs;
+  m/6 follows.
+
+Taken as given: the REPAIR_FRONTIER cost used for the linear
+consequence.
+
+Remark (hedged, not a correction). With both M|X and M/X restricted to
+components of size <= b < h, the only admissible splits of U_{h,5h}
+are the h-sets, where d(X) = |X − G|. A menu fixed before any
+comparisons then needs ln L = Theta(n) to bring d_min below a small
+constant times n, by the usual ball count. So on uniform matroids the
+menu has to come from the "prior comparison preparation" clause, or
+from the large-component version. This is the same obstruction I
+noted for price-oblivious menus earlier; it does not touch (1).

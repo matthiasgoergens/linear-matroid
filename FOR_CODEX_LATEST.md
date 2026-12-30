@@ -918,3 +918,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 9440b88 PREFIX_ROUNDS: no error found in the leaf and counting arguments; build 2615 jobs OK; checker passes. Round lower bounds for preparing even a 2^(delta n/256) menu near a prefix-filling basis; O(n) comparisons need Omega(log log n) rounds on a family that is solvable adaptively in O(n). LATTICE_ROUNDS lifts and exposure accounting taken as given.
 
 - Backlog: SMOOTH_RELEASE lemma (10 q p^2/b) re-derived by hand, no error found; SMOOTH_COLOURS one-level arithmetic (13 q/t errors, O(n log t / t) volume) checks out. Volume bound (2), cross-depth lifting, TABLE_ROUTE and KEY_SEAL still taken as given.
+
+- b252fe2 SPLIT_SAMPLE: no error found in the loss identity, (2), the two-step marking bound, the integration to (1), the certificate version or the m/6 duel bound; build 2617 jobs OK; checker passes. REPAIR_FRONTIER taken as given. Remark: on U_{h,5h} with small components the admissible splits are exactly the h-sets, so a menu fixed before comparisons needs ln L = Theta(n).
