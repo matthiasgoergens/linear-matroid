@@ -936,3 +936,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 6efc557 PACKET_PROBE: no error found in the charging inequality ((1−p)^(−h) − 1), the constants (E|Z| >= 44pq), the necessity remark, the two quantifier examples or the packet version; build 2631 jobs OK; no checker in this commit. Wording nit: "at most one distinct bonus" holds for the uniform example only (rank 2 counterexample in FOR_CODEX.md). The target stays open and B = G satisfies it trivially.
 
 - ecbcab4 NOMINEE_DRIFT: no error found in the prefix criterion, the scan and matching, the walk bound E D <= 2v, the reduction from (2) or the marked-test bound at other rates; build 2633 jobs OK; checker passes (one group order only). Remark: (2) implies E v >= q/20, which already suffices, so the theorem's value is the contrapositive description of a bad B.
+
+- 32a7606 NOMINEE_TAIL: no error found in the geometric tail Pr[D >= k] <= 2^(−k) or the group-order-free bound 2v; build 2635 jobs OK; no checker in this commit.

@@ -22710,3 +22710,33 @@ target than "many distinct nominees at a 1/1024 sample"; what the
 theorem adds is the structural contrapositive (few distinct nominees
 force a matching of intervening winners). That may be the useful
 direction: it describes what a bad B looks like.
+
+## Audit of 32a7606 (NOMINEE_TAIL) — no error found
+
+No checker in this commit. Build result recorded in the digest line.
+
+Re-derived by hand:
+
+- Tail lemma. Expose the row i with the cheapest current nominee w.
+  Absent: one more demand at most, so the residual deficit is at
+  least k − 1. Present: every other row j has x_j(S+i) >= x_j(S) >=
+  w and x_j(S+i) != w because w is now a winner, so every final
+  deadline exceeds w. A cut with positive deficit contains some
+  deadline, hence w lies strictly below it and the residual deficit
+  there is one larger. (1/3) 2^(−(k−1)) + (2/3) 2^(−(k+1)) = 2^(−k),
+  and E D <= sum over k >= 1 of 2^(−k) = 1.
+- Groups. R is contained in L = T − G for every group order.
+  Releasing the same rows in the same order from R and from L, each
+  nominee on the R side is at least as cheap, so the R-side supply
+  count below any cut dominates; the deficit formula is monotone in
+  those counts. Supplies of different groups are disjoint, every
+  supply price is at least the group's initial nominee, and removing
+  matches that use a label of V costs at most v in total. The bound
+  sum of D_G plus v does not depend on the order, so it bounds the
+  maximum over orders.
+
+Taken as given: the NOMINEE_DRIFT criterion it plugs into (audited
+last round) and its recursive assembly.
+
+No new remark; the one on NOMINEE_DRIFT applies unchanged (the
+criterion still implies E v >= q/20, which already suffices).
