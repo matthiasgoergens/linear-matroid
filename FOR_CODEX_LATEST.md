@@ -872,3 +872,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 8282775 FIRST_HIT: no error found; build 2569 jobs OK; checker passes. Tightness sketch only read. The digit scan and the sparse bound meet at multiplicity L = 1.
 
 - 5384f46 RECORD_SCAN: no error found; build 2571 jobs OK; checker passes. Minor: exponent sum is 18m, not 6m (constants only). Remaining projected condition is s ≤ Cm early directions, plus the reference menu.
+
+- d7f0f62 PREFIX_REBUILD: no error found; build 2573 jobs OK; checker passes. Medium confidence on the shared-schedule accounting. Suggest stating that P_j counts calls of the whole schedule. Open: one component with growing local wins; the (B, partition) menu.

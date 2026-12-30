@@ -21345,3 +21345,44 @@ Remarks, mine:
    projected condition. What is left is exactly what the last paragraph
    says: a nonspanning early flat with more than O(m) directions, and the
    reference menu.
+
+## Audit of d7f0f62 (PREFIX_REBUILD) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2573 jobs)`,
+PrefixRebuild built, no sorry. Checker read (with its imports; fixed seed)
+then run: `7680 exhaustive and 1000 random inputs: {'rebuild': 15014,
+'nested': 6255, 'excess': 1112, 'discarded': 1144}`.
+
+Re-derived by hand (confidence medium-high for the local lemmas and the
+overflow bound, medium for the shared-schedule accounting):
+
+- Local: if H covers V and y hits, every cheaper member of V lies in
+  cl(C₀ ∪ H ∪ P(y)), so y wins on T ∪ V ∪ {y}; contracting a winner leaves
+  the other winners, so the child count is d(V+y) − 1; child seeds plus y
+  cover V+y. d is monotone because row wins only fall.
+- Seed count ≤ d + overflow by induction over rebuilds, appends and
+  monotonicity; budget 0 means every member is already covered.
+- Overflow: every hit is a winning arrival; exposing backwards, the last of
+  the first i labels is one of at most k winners with probability ≤ k/i,
+  so E[2^Z] ≤ Π(1 + k/i) ≤ 2^k ≤ exp(k), and (Z − L)₊ ≤ 2^(Z−L).
+- Schedule: arrays only shrink through first halves and rebuild calls reuse
+  the same array, so there are at most P_j calls at scale j in total (not
+  2^j P_j); visits Σ_j P_j (A+j+1) N/2^j = O(n); cutoff sum
+  pN Σ P_j (A+j+1) 2^(−⌈j/2⌉) = O(m); discounted hits g(k+1) Σ P_j w_j =
+  O(m); each state has one pending test per visit because the groups
+  partition the outsiders.
+- Transfer: local winners only disappear under extra contraction, and
+  g ≤ Σ d_G < |T| ≤ 2m for a positive plan.
+
+Remarks, mine:
+
+1. This is the strongest of the recent screening results: bounded local wins
+   per group with no control on supports, directions or gaps. The stated
+   limit is accurate — P_j is polynomial in j only for fixed k — so one
+   component with growing local win count is the remaining projected
+   obstacle.
+2. It may be worth stating explicitly that P_j counts calls of the whole
+   public schedule, since a reader may expect a factor 2^j from a balanced
+   recursion; the first-half-only recursion is what removes it.
+3. None of this produces the menu of (B, partition) pairs, so the conjecture
+   itself is unchanged: still neither a linear algorithm nor a lower bound.
