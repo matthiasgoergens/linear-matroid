@@ -1,5 +1,7 @@
 # Research log
 
+[Hidden uniform blocks with outliers](prediction/UNIFORM_SWEEP.md) allow arbitrary common block size and charge imperfect slices by the worst error of selection.
+
 [Two candidate partners per label](prediction/PIVOT_CHAINS.md) give a deterministic one-round prediction when nearly all labels belong to hidden adjacent pivotal pairs.
 
 [Local laminar helpers](prediction/AFFINE_HELPERS.md) have a sharp gain bound on the affine prior. Pairs attain it, and pooling the answers escapes it.

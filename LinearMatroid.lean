@@ -1182,3 +1182,4 @@ import LinearMatroid.WitnessTransfer
 import LinearMatroid.AffineHelpers
 import LinearMatroid.TripleSwitch
 import LinearMatroid.PivotChain
+import LinearMatroid.UniformSweep

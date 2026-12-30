@@ -1,5 +1,7 @@
 # Two candidate partners per label from three orders
 
+[Hidden uniform blocks with outliers](UNIFORM_SWEEP.md) allow arbitrary common block size and charge imperfect slices by the worst error of selection.
+
 The [lattice examples](../lower-bounds/LATTICE_ROUNDS.md) hide a
 different near-perfect pairing in each order. In those examples a
 large exceptional set is necessary. Here is a restriction on how

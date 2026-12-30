@@ -92,6 +92,7 @@
 * [`THRESHOLD_LIST`](THRESHOLD_LIST.md) — One sorted sample and adaptive outsider tests
 * [`TRIM_SPLIT`](TRIM_SPLIT.md) — Correcting an approximate split after the first sample
 * [`TWELVE_BASES`](TWELVE_BASES.md) — Twelve reference bases on a local hard prior
+* [`UNIFORM_SWEEP`](UNIFORM_SWEEP.md) — Selection in hidden blocks with outliers
 * [`UNIVERSAL_CONFLICTS`](UNIVERSAL_CONFLICTS.md) — A common sample for arbitrary matroids
 * [`WIDE_CAP`](WIDE_CAP.md) — Five bases turn any profit into a linear margin
 * [`WITNESS_RUNS`](WITNESS_RUNS.md) — Changing the reference basis after every decision

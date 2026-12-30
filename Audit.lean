@@ -4997,3 +4997,9 @@ open LinearMatroid
 #print axioms TripleSwitch.volume
 #print axioms PivotChain.lift
 #print axioms PivotChain.limit
+#print axioms UniformSweep.charge
+#print axioms UniformSweep.limit
+#print axioms UniformSweep.beforeAfter
+#print axioms UniformSweep.overlap
+#print axioms UniformSweep.distinguish
+#print axioms UniformSweep.crossing

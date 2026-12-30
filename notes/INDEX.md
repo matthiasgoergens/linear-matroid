@@ -1117,6 +1117,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`UNIFORM_BLOCKER`](certificates/UNIFORM_BLOCKER.md) — Uniform first blockers cost a double logarithm
 * [`UNIFORM_FILTER`](sampling/UNIFORM_FILTER.md) — One deterministic sample for every surviving order
 * [`UNIFORM_FLAGS`](layouts/UNIFORM_FLAGS.md) — Combining ordinary selection with a scan across blocks
+* [`UNIFORM_SWEEP`](prediction/UNIFORM_SWEEP.md) — Selection in hidden blocks with outliers
 * [`UNIFORM_WINDOW`](rivals/UNIFORM_WINDOW.md) — A random order can hide the whole optimisation problem
 * [`UNION_BARRIER`](projections/UNION_BARRIER.md) — Even the union can force sorting
 * [`UNION_CHARGE`](batches/UNION_CHARGE.md) — When many projections keep picking the same winners
