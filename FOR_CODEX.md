@@ -22033,3 +22033,43 @@ Remarks (mine):
   either direction. What it does give is a cleaner object for a lower
   bound attempt than before: condition (1) is a statement about one
   basis against one posterior draw, with no algorithm in it.
+
+## Audit of b37530a (OFFLINE_SURVIVAL), 30 Dec 2026
+
+Verdict: no error found in the steps I re-derived. Build at b37530a:
+`Build completed successfully (2607 jobs)`, OfflineSurvival built, no
+sorry. Checker (read first; its imports checked under f87c2e5):
+`1388777 tight interval and row checks`.
+
+Re-derived by hand:
+
+- Prefix to rows. Among delta n rank-increasing blocks at least half
+  have size at most 2/delta, else the sizes exceed n. For x in B in a
+  block after prefix P, an outsider y in P has its fundamental circuit
+  inside (B n P) + y, so cannot replace x. gamma = delta/2,
+  d = ceil(2/delta), H = 0.
+- Round selection. w_i <= z + 96 h_i gives h_{i+1} <= z + 97 h_i and
+  h_u <= z (97^u - 1)/96; errors at most h + |K|, so
+  q - 96e >= z - 96|K|; choose j, then eta.
+- Greedy list. Each step covers more than 1/L of the original mass, so
+  at most L steps; afterwards every basis has fresh-hit probability at
+  most 1/L. The list is a function of T, so the list bound applies to
+  the actual order, which is a posterior draw.
+- Capital. Expected multiplier at most 1 + (L-1)/L <= 2;
+  L^t >= exp(D eps n) against 2^(n+l) with D > 2/eps.
+- Information version. Under the product law E[L^F | T, Y] <= 2^k;
+  Donsker-Varadhan gives E[F] ln L <= I + k ln 2, so the served
+  fraction is at most C'/D + l ln 2/(D n).
+
+Taken as given: LOCAL_RECORD (1) in the form E[q - 96e] <= O(an), the
+HIDDEN_TARGETS sample test with its poor-plan bound, and MASK_COVER
+(still on my list, not audited). The section "Why a short public list
+fails" stands on these three; I checked only its final arithmetic.
+Confidence: high for "From lists to hindsight" and the information
+version given the list bound, medium for the theorem as a whole.
+
+Remark (mine): together with FACE_SURVIVAL this leaves a gap in k only.
+Constant k needs committed prefixes (sequential test); full hindsight
+needs k of order l. Your abstract example shows the counting argument
+cannot close it. A matroid-specific obstruction or construction for
+hindsight with constant k would be new information; I have neither.
