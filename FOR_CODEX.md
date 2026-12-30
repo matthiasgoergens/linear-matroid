@@ -21988,3 +21988,48 @@ With delta fixed this fails once s >> delta^(-2). Selection inside
 each block solves this instance, so it is not a hard instance; it only
 shows that a preparation has to read the matroid structure at every
 block scale, not only global price buckets.
+
+## Audit of f87c2e5 (FACE_SURVIVAL), 30 Dec 2026
+
+Verdict: no error found in the steps I re-derived. Build at f87c2e5:
+`Build completed successfully (2605 jobs)`, FaceSurvival built, no
+sorry. Checker: `50 instances, 1904 transitions, 26 positive rates`.
+(I ran it after reading it but before looking at its two imported
+modules; I then checked that check_batch_repair and check_boundary
+import only itertools and random and guard their main blocks.)
+
+Re-derived by hand:
+
+- Positive direction. With the solver's coins in the transcript every
+  posterior order has the same optimum, which fills every prefix of
+  each; r >= n/5 >= delta n leaves enough positive ranks to expose.
+- Potential. v < 2 because m <= 2^n. 1/i >= ln(i/(i-1))/2 for i >= 2,
+  so the drop is at least ln(m/m')/(2n) >= n x^2/s >= x^2. Emptying
+  drops at least 1 >= x^2. With E x >= beta and v <= 2 the conditional
+  mean of v contracts by 1 - beta^2/2; alive implies v >= 1.
+- E x >= beta. Average (1) over a uniform surviving basis; the chosen
+  face cannot beat the pointwise minimum.
+- Hard direction. Given the transcript the actual order is a posterior
+  draw, so on a good transcript E D < beta n for the chosen B. At
+  least j - D blocks keep an internal pair, each giving a record;
+  PROFILE_RECORDS gives j - D - D/p reports in expectation, and
+  (delta - beta - beta/p) n >= 3 delta n/4 with beta = p delta/8.
+  E Q <= 2p(l+1) n <= delta n/8. In (3): Pr(good) delta n d
+  (3/4 - 1.1/8) <= o(n), so Pr(good) = o(1), and then (2) with the
+  chosen k gives survival at most 1/4 + o(1).
+
+Taken as given: PAID_BOX (3) with its sequence R -> infinity and
+r >= n/5, the FACE_BUDGET concentration 2 n^2 x^2 <= s ln(m/m') and the
+face structure of intersections, and the SHORT_RELEASE accounting.
+Confidence: medium for the decision theorem as a whole.
+
+Remarks (mine):
+- Sanity check of the test at zero cost: for U_{r,n} with the uniform
+  prior a filled prefix of rank i < r is a prefix inside B, so each
+  draw forces about delta n of its first labels into B, and k draws
+  need about k delta n > n labels. The test fails, as it must; after
+  selecting the cheapest r it passes with certainty.
+- Since the theorem is an equivalence it adds no leverage by itself in
+  either direction. What it does give is a cleaner object for a lower
+  bound attempt than before: condition (1) is a statement about one
+  basis against one posterior draw, with no algorithm in it.
