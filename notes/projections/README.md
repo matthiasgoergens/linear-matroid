@@ -47,6 +47,7 @@
 * [`LEAF_PROXY`](LEAF_PROXY.md) — Short releases after hidden changes of rank
 * [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
 * [`LINK_PEEL`](LINK_PEEL.md) — Finding useful pairs from one cheap set
+* [`LOCAL_OVERLOAD`](LOCAL_OVERLOAD.md) — How often can a sparse release see small rank constraints?
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
 * [`MERGE_BARRIER`](MERGE_BARRIER.md) — Omitting a constant fraction of swaps can require sorting

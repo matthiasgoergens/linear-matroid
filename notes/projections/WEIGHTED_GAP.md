@@ -1,5 +1,7 @@
 # Hidden blocks with different forecasts on every label
 
+[Local overload](LOCAL_OVERLOAD.md) gives sufficient rank conditions for both large-block sampling tests below.
+
 Which parts of [two sampling rates](UNBOUNDED_UNIFORM.md) actually
 need uniform matroids? The answer separates into two statistical tests
 on large slices and an algorithmic test on small ones. This also

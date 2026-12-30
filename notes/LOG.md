@@ -1,5 +1,7 @@
 # Research log
 
+[Small rank constraints](projections/LOCAL_OVERLOAD.md) contribute at most a high power of the sampling rate under local nullity bounds. This gives rank conditions for the two large-slice tests.
+
 [Label-specific forecasts](projections/WEIGHTED_GAP.md) allow arbitrarily oscillating hidden quotas with small total discrepancy. The same decoder handles nonuniform slices under two sampling tests and a small-slice decision tree bound.
 
 [Arbitrary quotas and sizes](projections/QUOTA_GRID.md) remove the common denominator from the two-rate algorithm. The expected bound is O(n + F¹²⁰⁰ h) for the original sorted-sample defect h.

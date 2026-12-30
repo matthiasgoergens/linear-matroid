@@ -5037,3 +5037,8 @@ open LinearMatroid
 #print axioms WeightedGap.window
 #print axioms WeightedGap.split
 #print axioms WeightedGap.strict
+#print axioms LocalOverload.common
+#print axioms LocalOverload.lose
+#print axioms LocalOverload.many
+#print axioms LocalOverload.shift
+#print axioms LocalOverload.thin
