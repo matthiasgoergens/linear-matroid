@@ -23347,3 +23347,35 @@ Taken as given: the interval reading (depends on RANK_PROFILE's rectangle
 formula). No further remark; the per-update lower bound is consistent with
 the earlier picture that reuse of a transcript cannot be charged to the
 size of the change alone.
+
+## Audit of d0a99a0 (VIRTUAL_MERGE) — 30 Dec
+
+Checker read and run: `70826 relaxed instances agree`. Build result is in
+the digest line.
+
+Hand re-derivation, no error found:
+
+* Virtual bases are the J-bases: j(S) = |S| iff S(I) ≤ r(I) on ideals, and
+  j(E) = r. Lifting: Rado on tickets, since |T| ≤ D(down T) ≤ r(down T).
+* One-order scan: the interval is nonempty because C is virtual; z stays
+  ≥ 0 (the upper end is ≥ 0), so the final interval [−t, 0] forces z = 0 and
+  the set is rank-sized; an upward move coincides with buying a label
+  outside D. Matches `bit`, `realise`, `optimal`.
+* Certificate (1): surplus is at most r(K) − D(K) at K and at least
+  C(I) − D(I) − t at I, and only labels outside D raise it.
+* Upper bound: lower-tight ideals form a lattice because g is modular;
+  the two-family forest argument gives integral vertices; coordinate bounds
+  follow from j({x}) ≤ 1 and j(E − x) ≤ r. Uncrossing keeps h and Σλg and
+  strictly raises Σλ|I|². Rounding keeps expected multiplicities and the
+  greedy basis. Levels of h − p + 1 are D ∪ I_1 (full J-rank) and
+  I_{i+1} ∪ (D ∩ I_i). In j of the mixed set, intersecting K with I_i and
+  adjoining I_{i+1} never hurts, giving D(I_i) + min_K [r(K) − D(K)].
+* Example: on the stated order the prefix before chain i is filled by C and
+  contains only c_i of pair i, so a genuine dominating basis needs all c's;
+  the ideal of all d's and v's gives the reverse bound. E = D − d_q + c_1 is
+  virtual by the forcing chain c_i → d_i → v_i → t_i → c_{i+1}. The ideals
+  {c_1} and "everything but c_1" exclude a fixed genuine answer.
+
+No defect and no further remark. The construction removes an artefact of
+the genuine-basis preparation rule; as the note says, the star example
+still costs q, so the amortised question is where it was.
