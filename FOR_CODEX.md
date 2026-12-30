@@ -23539,3 +23539,47 @@ bound charges the size of the continuation graph, not the number of labels,
 and each trunk position enabled still becomes two marked labels in the
 recursive minor. Nothing here bounds the marked fraction away from one, so
 criterion (3) of EXCHANGE_SCREEN is untouched.
+
+## Audit of f1e2cd9 (MERGE_BARRIER, PRICE_BUCKETS) — 30 Dec
+
+Checkers read and run: `Both constructions passed for m = 1 through 5` and
+`{'skipped': 12654, 'exhaustive': 21600, 'splits': 66325, 'random': 5000}`.
+Build result is in the digest line.
+
+MERGE_BARRIER, hand re-derivation, no error found:
+
+* Public data: on an ideal the chain contributes a chain prefix (lead of C
+  at most one) and each d precedes its c. E = X's and d's works with
+  movement m. On a permutation order D leads by 1, 0, 1, 0 in each block.
+* Leaf: the orders reaching a leaf are exactly the extensions of Q, so
+  f = E − C ≥ 0 on all ideals of Q and zero ideals form a lattice. Block
+  boundaries are tight; domination of D after the first label of each block
+  forces every d into E; for an unflipped pair the prefix after X_i is tight
+  and V − U = {d_π(i), X_i} with coefficients +1, −1. Matches `pair`.
+* A second permutation σ at the leaf has tight block boundaries, which must
+  keep d_π(i) and X_i together, so σ(i) = π(i) at unflipped i; at most K!
+  permutations per leaf with K = |E − D|. The entropy step and the
+  monotonicity of log(k!)/k give (1).
+* Sharpness: X_i ← d_j and c_j ← Y_i are certified tickets, so the partial
+  flip dominates C; flips are improvements, so it dominates D.
+
+PRICE_BUCKETS, hand re-derivation, no error found:
+
+* Min and max commute with ordered coarsening; before the first unresolved
+  pass all wires carry true buckets, so each split bucket contains a whole
+  true interval or a requested point. At depth j at most min(2^j, h)
+  disjoint buckets of size ≤ ⌈n/2^j⌉ split. Matches `evaluate`.
+* Positive first coordinates are T-values of disabled nodes, so the d
+  disabled prices and the root B hit every interval.
+* Dense example: the central pair is coverable iff max X_I > min Y_J; over
+  all (I, J) this is "k-th cheapest Y below k-th cheapest X for every k";
+  on the alternating orders the tight pair lemma separates all m!
+  permutations.
+
+Remark (mine). Both lower bounds live on sums of parallel pairs, which are
+solved outright in one comparison per pair. They show that two sub-goals
+(movement-optimal merging, deciding whether a menu can leave a pair frozen)
+are harder than the optimisation problem they were meant to serve, so they
+constrain the programme and say nothing against the conjecture. They do
+suggest the working rule already in MERGE_WALK: pay for movement that
+happened, never for a certificate that movement was unnecessary.
