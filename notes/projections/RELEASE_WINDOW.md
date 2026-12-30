@@ -1,5 +1,7 @@
 # Two passes can spend nearly the whole sample
 
+[Guessing winning gaps](RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.
+
 [One outsider win](ORDERED_RELEASE.md#two-passes-for-one-outsider-win-per-component)
 per summand permits an exact one-seed repair. **Two wins can cost
 arbitrarily many charges in the second pass**, even with hindsight

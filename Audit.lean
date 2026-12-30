@@ -4719,3 +4719,7 @@ open LinearMatroid
 #print axioms OrderedRelease.oneSeed
 #print axioms ReleaseWindow.bill
 #print axioms ReleaseWindow.combine
+#print axioms ReleaseGaps.freshRank
+#print axioms ReleaseGaps.cost
+#print axioms ReleaseGaps.hit
+#print axioms ReleaseGaps.cleanup

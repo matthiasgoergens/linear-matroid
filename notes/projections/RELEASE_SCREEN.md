@@ -1,5 +1,7 @@
 # Let the sampled rows choose the auxiliary matroid
 
+[Guessing winning gaps](RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.
+
 [Ordered release tests](ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.
 
 The [flat menu](../certificates/FLAT_MENU.md) asks for a public

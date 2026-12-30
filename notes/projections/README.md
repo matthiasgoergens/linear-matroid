@@ -48,6 +48,7 @@
 * [`RELEASE_ALIGNMENT`](RELEASE_ALIGNMENT.md) — Which price windows can a small release reach?
 * [`RELEASE_CUBE`](RELEASE_CUBE.md) — One sample competes with hidden choices of rows
 * [`RELEASE_FOLD`](RELEASE_FOLD.md) — Repeating a union of small projections
+* [`RELEASE_GAPS`](RELEASE_GAPS.md) — Guess when the competitors win
 * [`RELEASE_MENU`](RELEASE_MENU.md) — Test exponentially many starting pairs with one pilot
 * [`RELEASE_OVERLAP`](RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
 * [`RELEASE_QUEUES`](RELEASE_QUEUES.md) — One selection rule for every release of rows

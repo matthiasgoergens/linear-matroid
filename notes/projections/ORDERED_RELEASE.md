@@ -1,5 +1,7 @@
 # Learn the effect of competitors in a prescribed order
 
+[Guessing winning gaps](RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.
+
 [Screening releases](RELEASE_SCREEN.md) compares many bases by
 sorting one sample of rows. To handle a small number of actual
 losses it guesses the names of the winning outsiders. Here we

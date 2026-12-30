@@ -1,5 +1,7 @@
 # Research log
 
+[Guessing winning gaps](projections/RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.
+
 [Two-pass obstruction](projections/RELEASE_WINDOW.md) shows how two losses can cost arbitrarily many charges and uniform scans can waste nearly the entire sample.
 
 [Ordered release tests](projections/ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.

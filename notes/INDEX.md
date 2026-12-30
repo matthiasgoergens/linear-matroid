@@ -763,6 +763,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RELEASE_CUBE`](projections/RELEASE_CUBE.md) — One sample competes with hidden choices of rows
 * [`RELEASE_FOLD`](projections/RELEASE_FOLD.md) — Repeating a union of small projections
 * [`RELEASE_GAP`](rivals/RELEASE_GAP.md) — Splitting before or after a random minor
+* [`RELEASE_GAPS`](projections/RELEASE_GAPS.md) — Guess when the competitors win
 * [`RELEASE_MENU`](projections/RELEASE_MENU.md) — Test exponentially many starting pairs with one pilot
 * [`RELEASE_OVERLAP`](projections/RELEASE_OVERLAP.md) — Two independent releases test for a productive batch
 * [`RELEASE_QUEUES`](projections/RELEASE_QUEUES.md) — One selection rule for every release of rows
