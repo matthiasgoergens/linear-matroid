@@ -1,5 +1,7 @@
 # Research log
 
+[Peeling short circuits](prediction/PEEL_SAMPLE.md) uses the same structural parameter to test a split and to solve its local problems. Dense fundamental circuits can hide short collective witnesses.
+
 A [tail bound for overlapping certificates](prediction/PRIVATE_COINS.md) lets one sample screen splits with arbitrarily large components. Each long fundamental certificate costs at most one exception.
 
 [Sampling both sides of a split](prediction/SPLIT_SAMPLE.md) screens many proposals using a single sorted sample, switching between two counts of the same deficit.

@@ -1,5 +1,7 @@
 # Shared witnesses can only improve the sampling guarantee
 
+[Circuit peeling](PEEL_SAMPLE.md) lets the proof choose its own order and charge a shared rank direction once.
+
 The [split sampler](SPLIT_SAMPLE.md) used disjoint certificates to
 test many proposed layouts with one sorted sample. Disjointness can
 be dropped entirely. The reason is a sampling inequality that does

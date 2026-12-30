@@ -4840,3 +4840,7 @@ open LinearMatroid
 #print axioms PrivateCoins.both
 #print axioms PrivateCoins.splitCoin
 #print axioms PrivateCoins.averageSplit
+#print axioms PeelSample.accounting
+#print axioms PeelSample.reorder
+#print axioms PeelSample.triangular
+#print axioms PeelSample.detect
