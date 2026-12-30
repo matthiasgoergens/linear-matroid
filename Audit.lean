@@ -4888,3 +4888,10 @@ open LinearMatroid
 #print axioms StableCells.same
 #print axioms StableCells.test
 #print axioms ScoreLayers.total
+#print axioms FlagRadius.nested
+#print axioms FlagRadius.halves
+#print axioms FlagRadius.spanStep
+#print axioms FlagRadius.gainStep
+#print axioms FlagRadius.support
+#print axioms FlagRadius.median
+#print axioms FlagRadius.uncross

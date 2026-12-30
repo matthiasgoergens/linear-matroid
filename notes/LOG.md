@@ -1,5 +1,7 @@
 # Research log
 
+[Predicting a chain of greedy answers](exchanges/FLAG_RADIUS.md) has an exact minimax error computed from ranks. Independent shortest paths fit auxiliary shuffles to desired scores.
+
 [Guessing levels](exchanges/SCORE_LAYERS.md) allows even infeasible guesses and costs at most two membership errors per unit of total displacement.
 
 [One partition for every interleaving](exchanges/STABLE_CELLS.md) splits overlapping temporary batches into independent minors and checks all proposed batches in expected linear additional comparisons.

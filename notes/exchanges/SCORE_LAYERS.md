@@ -1,5 +1,7 @@
 # Guess a level for each label and pay for distance moved
 
+[Predicting a chain of greedy answers](FLAG_RADIUS.md) has an exact minimax error computed from ranks. Independent shortest paths fit auxiliary shuffles to desired scores.
+
 A [temporary stable batch](STABLE_CELLS.md) separates two independent
 problems. What if we have many guesses and even their sizes are wrong?
 We can add the guesses before charging errors. A false inclusion in one

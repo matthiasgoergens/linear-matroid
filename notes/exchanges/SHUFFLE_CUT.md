@@ -1,5 +1,7 @@
 # One shuffle splits every other shuffle
 
+[Predicting a chain of greedy answers](FLAG_RADIUS.md) has an exact minimax error computed from ranks. Independent shortest paths fit auxiliary shuffles to desired scores.
+
 [Guessing levels](SCORE_LAYERS.md) allows even infeasible guesses and costs at most two membership errors per unit of total displacement.
 
 Colour the labels of an arbitrary matroid red or blue. Fix a strict
