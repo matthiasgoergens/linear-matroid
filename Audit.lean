@@ -5016,3 +5016,6 @@ open LinearMatroid
 #print axioms ColourPairs.separated
 #print axioms ColourPairs.pairStep
 #print axioms ColourPairs.phase
+#print axioms PairPruning.square
+#print axioms PairPruning.shortcut
+#print axioms PairPruning.localPath

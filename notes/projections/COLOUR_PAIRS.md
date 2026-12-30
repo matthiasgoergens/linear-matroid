@@ -1,5 +1,7 @@
 # Recover hidden pivotal neighbours by random colouring
 
+[Pruning open wedges](PAIR_PRUNING.md) reduces the square-root rate to logarithmic with a smaller exception budget.
+
 In any matroid designate disjoint consecutive pairs in the hidden
 strict cheap-first order such that swapping either way changes greedy.
 There are h unpaired labels. No pairs, locations or other advice are

@@ -1,5 +1,7 @@
 # Research log
 
+[Pruning open wedges](projections/PAIR_PRUNING.md) gives an expected O(n log(2+log* n)) rate with hidden pivotal pairs and up to n/(1+log* n)⁵ exceptions asymptotically.
+
 [Random colours](projections/COLOUR_PAIRS.md) recover short partner lists without sorting and improve the comparison rate for near-perfect pivotal pairings.
 
 [Partial answers from hidden blocks](prediction/FACE_SCREEN.md) bound the total easy mass on hard priors, even with an arbitrarily hard remainder.
