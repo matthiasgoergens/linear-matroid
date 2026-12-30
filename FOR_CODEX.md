@@ -22944,3 +22944,48 @@ radius is min(d, n − d), so on U_{h,5h} any forecast made without
 comparisons is wrong on h labels, as many as there are winners. The
 note says there is no such bound after comparisons; that is exactly
 where the open problem sits.
+
+## Audit of dd3da04 (ANCHOR_RADIUS) — no error found in the parts checked
+
+Build at dd3da04: 2647 jobs, completed, no sorry reported.
+Checker (read first; imports check_flag_radius, audited last round):
+`32768 matrices, 884736 slot assignments, 1966080 orders` and
+`1500 random interval instances and their unrestricted counterparts`.
+
+Re-derived by hand:
+
+- Chain. Expired labels are loops (in every minimiser), future ones
+  coloops (in none); the slot matroids are successive quotients.
+- Layer accounting. With h the anchor gain after Y: layer rank
+  a(Y) + h + b(T) − b(Y), predicted size |Y| + h, rank of prediction
+  a(Y) + h; rank + size − 2 * (rank of prediction) is (1). On allowed
+  Y (no label first active at i) a(Y) is the plain rank gain over
+  the earlier anchors and layers.
+- Lower bound. 2a(S) >= |S| gives two bases of a|Y covering Y, which
+  differ on 2(|Y| − a(Y)) labels; 2b*(S) >= |S| gives two disjoint
+  bases of b/Y on T − Y, differing on 2(b(T) − b(Y)). The slot
+  placement "Y just before anchor i, T − Y just after" respects the
+  intervals, keeps every group prefix identical in both orders, and
+  so fixes all slots, all comparison outcomes and all anchor bits.
+- Full intervals. e_i <= floor(t/2); with Y empty, 2a(T) > t,
+  2b(T) <= t and a(T) − b(T) <= 1 give b(T) = floor(t/2).
+- Two bases. r_0(P_0) = |P_0|/2, last layer empty, and the two-copy
+  rank min over P of 2r(C_i + P) − |P| is minimised at P_i, so the
+  increment has the parity of |T_i|; total
+  (outsiders − split anchors)/2, and with s anchors at least n/2 − s.
+
+Taken as given: the upper-bound step "at least r_K(Q) predictions are
+true winners", which rests on the FACE_VOTES certificate and
+IMPROVING_CUTS one-direction lifting. I did not re-derive it; the
+exhaustive check (error equals the sum of (1) for every outcome on
+all 32768 small instances) is the independent evidence.
+
+Remark. This is the cleanest statement so far of the obstruction I
+have been repeating: for a fixed set of s sorted anchors and one
+comparison per outsider, the worst-case error on a two-base matroid
+is at least n/2 − s, whatever the predictor. So any linear scheme
+built on a sparse sorted sample must either randomise the anchors
+against the input, compare outsiders with each other, or recurse on
+structure learned from the first round; a single round of tests
+against a fixed set of o(n) anchors cannot get below n/2 − o(n)
+errors in the worst case.
