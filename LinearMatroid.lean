@@ -1150,3 +1150,4 @@ import LinearMatroid.MatrixRounds
 import LinearMatroid.PacketProbe
 import LinearMatroid.NomineeDrift
 import LinearMatroid.NomineeTail
+import LinearMatroid.SmallStable

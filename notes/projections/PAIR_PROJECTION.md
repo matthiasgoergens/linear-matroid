@@ -1,5 +1,7 @@
 # A sharp bound on the union of projected answers
 
+[Sorting both projection unions](SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.
+
 Let P be the maximum size of a [paired minor](../structure/RECIPROCAL_WIDTH.md)
 of M, measured in pairs. Fix any basis B and any ordered restriction of
 the outsiders. For every J ⊆ B of size at most t, optimise these outsiders

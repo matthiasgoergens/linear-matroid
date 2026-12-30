@@ -1,5 +1,7 @@
 # Repairing t units of every prefix deficit in one batch
 
+[Sorting both projection unions](SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.
+
 **[One projection predicts many](CROSS_RELEASE.md).** One training
 solve and the two-row search miss at most a cubic fraction of the
 union rank in expectation at small test bias. A common filter charges

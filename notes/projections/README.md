@@ -88,6 +88,7 @@
 * [`SAFE_RELEASE`](SAFE_RELEASE.md) — Deleting labels without changing the remaining prefix spans
 * [`SAMPLE_SCORE`](SAMPLE_SCORE.md) — Approximate sample counts suffice even on occasional success
 * [`SHORT_RELEASE`](SHORT_RELEASE.md) — One short explanation per winner can pay for a recursive sample
+* [`SMALL_STABLE`](SMALL_STABLE.md) — Find every small stable pivot batch in one deterministic pass
 * [`SMOOTH_COLOURS`](SMOOTH_COLOURS.md) — All fixed-size releases for arbitrarily small recursive volume
 * [`SMOOTH_RELEASE`](SMOOTH_RELEASE.md) — A small training set and exact singleton predictions
 * [`SPLIT_DEFICIT`](SPLIT_DEFICIT.md) — Every missed winner can be assigned an earlier repeated date

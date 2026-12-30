@@ -1,5 +1,7 @@
 # When can we afford all projections?
 
+[Sorting both projection unions](SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.
+
 [Batch repair](BATCH_REPAIR.md) uses just the union of the answers
 to many matroid problems. Its sampling algorithm computes each answer.
 This distinction matters even for graphic matroids.

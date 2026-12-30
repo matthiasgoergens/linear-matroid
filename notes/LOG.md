@@ -1,5 +1,7 @@
 # Research log
 
+[Sorting both projection unions](projections/SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.
+
 [A geometric tail](projections/NOMINEE_TAIL.md) allows choosing the worst group order after seeing the entire sample when matching against final deadlines.
 
 [A matching of intervening winners](projections/NOMINEE_DRIFT.md) is forced when a batch produces few distinct nominees. Its expected shortfall costs at most two per group.

@@ -4879,3 +4879,5 @@ open LinearMatroid
 #print axioms NomineeTail.tail
 #print axioms NomineeTail.advance
 #print axioms NomineeTail.Data.process
+#print axioms SmallStable.restore
+#print axioms SmallStable.screen

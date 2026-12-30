@@ -1,5 +1,7 @@
 # Pivot a set without sorting its pairs
 
+[Sorting both projection unions](../projections/SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.
+
 [Sharing a cover across a tree](../prediction/SWITCH_COVER.md) charges repeated
 violations once per constant-sign run. A single ordinary cover
 suffices for an arbitrary sequence of feasible unordered swaps
