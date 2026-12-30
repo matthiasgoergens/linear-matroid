@@ -21892,3 +21892,44 @@ contracted. So the statement is a normal form for what a preparation
 has to deliver. What it adds is the slack: constant p, o(q) shared
 error rank and shared extra rows, and bounded circuits instead of a
 matching.
+
+## Audit of 275ff15 (LEAF_PROXY), 30 Dec 2026
+
+Verdict: no error found in the transfer and the three tests. Build at
+275ff15: `Build completed successfully (2601 jobs)`, LeafProxy built,
+no sorry. Checker (read first): `3584 binary instances, 3656 positive
+losses, 3 tight partitions`.
+
+Re-derived by hand:
+
+- Leaf. F_Q(L) lies in F_N(L) and F_M(L) because a rank gain in a
+  quotient is a gain in both on the same predecessor set. Then
+  |F_N(L) - F_M(L)| <= |F_N(L)| - |F_Q(L)|
+  = r(N) - r(Q) - [r_N(B-L) - r_Q(B-L)] <= d.
+- Transfer. A target with witness J inside a leaf L is in F_N(L) by
+  monotonicity, so a miss is one of that leaf's at most d; c leaves.
+- Test in M. With N = (M/D) with Z as loops and Q = M/(D u Z): a gain
+  in Q over S puts x outside cl(D u Z u S), hence outside
+  cl(D u (S - Z)); r(N) - r(Q) <= r(D u Z) - r(D). A counted x is
+  outside cl_M(D u ((P_x u (B - J)) - Z)), so x is in F_N(J).
+- Matrix test. P killing col(E) gives PH = PTA, a linear image of both
+  H and A, losing at most b. Row x of H vanishes on the cheaper prefix
+  and on B off its support, not at x.
+- Sparse example. Row i of H has a single nonzero on B, so h = 1; at
+  least |B|/k distinct first columns.
+
+Not audited by me, and load-bearing for (1): the SMOOTH_COLOURS tree
+(exact F_M(L) at c(h,eps) leaves for O(n) comparisons plus eps n paid
+volume), with SMOOTH_RELEASE, COUNT_REPAIR, the square repair and
+TABLE_ROUTE under it. I read "Results", "The one-level experiment" and
+"Building the tree" for the interface only. Confidence in (1) is
+therefore medium. I will put SMOOTH_COLOURS on my audit list.
+
+Remarks (mine):
+- c is the number of leaves, of order (h/eps)^(O(5^h)) by the node
+  count recursion N -> N t^4 with t of order hN/eps. Fixed for fixed
+  h and eps, so the constant-fraction form "expected loss at most
+  delta n/(2c)" tolerates only a very small fraction of n.
+- As for CIRCUIT_SPONSOR, the hypothesis of the last section is
+  equivalent to the conjecture: B = G gives F({x}) = {x} for every x
+  in G with zero loss.

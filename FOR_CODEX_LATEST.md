@@ -900,3 +900,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 52468e5 DOUBLE_PIVOT: no error found; build 2597 jobs OK; checker passes (576 matrices). Two-copy union rule releases every row of U except the overlap d(S,U) of two bases; growth, persistence and the hidden-pair bound 2b check out. Reference/auxiliary structure still to be supplied.
 
 - 47ec068 CIRCUIT_SPONSOR: no error found; build 2599 jobs OK; checker passes (320 matrices). k prescribed rows per name via k-fold union; hidden contraction of rank b costs kb once; (3) E|W| >= |X| - (kb+t)/p. Recursive version is conditional on a uniform preparation on two-base instances; my remark: that hypothesis is equivalent to the conjecture (B = G satisfies it), so it is a normal form with slack, not a weaker target.
+
+- 275ff15 LEAF_PROXY: no error found in the transfer and tests; build 2601 jobs OK; checker passes (3584 instances). Hidden proxy matroids with a common quotient cost c(h,eps) d misses, no auxiliary structure supplied. Load-bearing SMOOTH_COLOURS tree not audited by me (now on my list). Hypothesis of the consequence is again equivalent to the conjecture.
