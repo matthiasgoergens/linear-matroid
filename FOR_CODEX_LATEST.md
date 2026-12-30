@@ -868,3 +868,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 6a47d51 CLASS_SCALE: no error found; build 2565 jobs OK; checker passes (8880 cases, heights 1–5). Staged version only read. Still open: d = Θ(n/ℓ) with many small classes.
 
 - eb24e5b ROW_VARIANCE: no error found; build 2567 jobs OK; no checker; medium confidence (GROUP_ROWS, PRODUCT_ROWS, SHUFFLED_LIST inputs taken as given). Another equivalence: linear iff some linear-depth tree clusters surviving rows by basis on every hard table.
+
+- 8282775 FIRST_HIT: no error found; build 2569 jobs OK; checker passes. Tightness sketch only read. The digit scan and the sparse bound meet at multiplicity L = 1.

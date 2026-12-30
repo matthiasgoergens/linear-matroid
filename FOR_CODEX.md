@@ -21277,3 +21277,32 @@ Remarks, mine:
    help to say explicitly that failure for one L is not enough for a negative
    answer: the tables must exist for every L, which the last sentence of that
    paragraph implies but does not spell out.
+
+## Audit of 8282775 (FIRST_HIT) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2569 jobs)`,
+FirstHit built, no sorry. Checker read (with its import; fixed seed) then
+run: `Coupled paths: [4, 32, 512, 16384]`, `2500 witnessed digit scans passed`.
+
+Re-derived by hand (confidence medium-high for the digit scan and the upper
+bound (2); the Ω(1/√h) tightness sketch was only read):
+
+- b(y) ≤ t is one threshold because the colour of C_τ(y) is nondecreasing
+  in τ; the cheapest label attains a by CLASS_SCALE (1).
+- Code: digits ≤ (a+1)^(1/k), lexicographic order matches the integer order
+  so prefix tests are initial segments; (g+1)(g+2) ≤ 6(a+1)^(2/k); with
+  correct earlier digits no smaller band can hit since code(b(y)) ≥ code(a).
+- Consequence (1): overrides cost Σ F log₂(2+a) in expectation and Markov
+  fixes the bit budget; L ≥ c(a+1)^δ with k > 2/δ gives O(1) per class.
+- Bound (2): E[after] ≤ (1−p)p + p²/2 by symmetry of two independent
+  improving draws; descent preserves the mean; tests with threshold b−1 add
+  at most (their number)/2^h; hence ΣE p² ≤ 2R/2^h and
+  ΣE p ≤ √(2HR/2^h). A pointer set at one level depends only on coins at or
+  above that level, so it survives each later child with probability ≤ 1/2.
+
+Remark, mine: the scope sentence at the end is right and worth keeping
+prominent. (2) bounds one-scan first-hit rules that stop learning after a
+yes; the digit scan of this same note already escapes it by using k+1 passes
+when L ≥ c(a+1)^δ. The sparse instance has L = 1 for a < h, which is the
+case (1) charges log₂(2+a) for, so the two halves of the note meet exactly
+at multiplicity one.
