@@ -1,5 +1,7 @@
 # Research log
 
+[Partial answers from hidden blocks](prediction/FACE_SCREEN.md) bound the total easy mass on hard priors, even with an arbitrarily hard remainder.
+
 [Hidden local solvers](prediction/FLAG_TRANSFER.md) recover arbitrary expanding minors approximately via median counts. A hard prior must put little mass on orders with cheap descriptions.
 
 [A sorted sample](prediction/FLAG_SAMPLE.md) allows hidden blocks of varying sizes and nondecreasing quota fractions. A total defect of n^(1−ε) suffices for exact expected linear comparisons.

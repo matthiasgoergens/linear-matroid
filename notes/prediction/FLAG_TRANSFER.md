@@ -1,5 +1,7 @@
 # Using solvers for hidden matroid minors
 
+[Screening a face](FACE_SCREEN.md) lets us use just the cheap blocks and abstain on the remainder.
+
 Suppose someone looking at the sorted input sees a sequence of easy
 matroid problems. Can we use those algorithms without being told the
 sequence, or even which labels belong together?
