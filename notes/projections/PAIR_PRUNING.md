@@ -1,5 +1,7 @@
 # Localise hidden pivotal pairs by pruning open wedges
 
+[Two releases](PAIR_ATOMS.md) remove both logarithmic costs with a stronger bound on the number of unpaired labels.
+
 A candidate graph can be reduced to small components without comparing
 its edges. Each round solves many projections at once. Its cost depends
 on the number of **true** pairs absent from the current graph, even

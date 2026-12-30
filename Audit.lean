@@ -5019,3 +5019,6 @@ open LinearMatroid
 #print axioms PairPruning.square
 #print axioms PairPruning.shortcut
 #print axioms PairPruning.localPath
+#print axioms PairAtoms.modular
+#print axioms PairAtoms.unionTight
+#print axioms PairAtoms.pair

@@ -1,5 +1,7 @@
 # Recover hidden pivotal neighbours by random colouring
 
+[Local rank decoding](PAIR_ATOMS.md) achieves linear comparisons for up to n/(F⁶ log²(2F)) unpaired labels.
+
 [Pruning open wedges](PAIR_PRUNING.md) reduces the square-root rate to logarithmic with a smaller exception budget.
 
 In any matroid designate disjoint consecutive pairs in the hidden

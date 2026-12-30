@@ -618,6 +618,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PAID_MENU`](certificates/PAID_MENU.md) — What would decide linear comparisons?
 * [`PAID_TREES`](prediction/PAID_TREES.md) — A local test for linear comparisons
 * [`PAIRED_PROBE`](batches/PAIRED_PROBE.md) — Probe both keys and choose the graph afterwards
+* [`PAIR_ATOMS`](projections/PAIR_ATOMS.md) — Two releases remove sorting for hidden pivotal pairs
 * [`PAIR_BUDGET`](exchanges/PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
 * [`PAIR_CERT`](lower-bounds/PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
 * [`PAIR_ENERGY`](projections/PAIR_ENERGY.md) — How much can two extra releases reveal?

@@ -1188,3 +1188,4 @@ import LinearMatroid.FlagTransfer
 import LinearMatroid.FaceScreen
 import LinearMatroid.ColourPairs
 import LinearMatroid.PairPruning
+import LinearMatroid.PairAtoms

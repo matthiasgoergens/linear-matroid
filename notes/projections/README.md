@@ -59,6 +59,7 @@
 * [`ORDERED_RELEASE`](ORDERED_RELEASE.md) — Learn the effect of competitors in a prescribed order
 * [`OUTSIDER_SPAN`](OUTSIDER_SPAN.md) — Contract an outsider or keep it in the smaller problem?
 * [`PACKET_PROBE`](PACKET_PROBE.md) — Can two more contractions knock out a sampled winner?
+* [`PAIR_ATOMS`](PAIR_ATOMS.md) — Two releases remove sorting for hidden pivotal pairs
 * [`PAIR_ENERGY`](PAIR_ENERGY.md) — How much can two extra releases reveal?
 * [`PAIR_PROJECTION`](PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
 * [`PAIR_PRUNING`](PAIR_PRUNING.md) — Localise hidden pivotal pairs by pruning open wedges
