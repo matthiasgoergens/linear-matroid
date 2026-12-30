@@ -4864,3 +4864,7 @@ open LinearMatroid
 #print axioms MatrixRounds.increment
 #print axioms MatrixRounds.own
 #print axioms MatrixRounds.codeSlack
+#print axioms PacketProbe.charge
+#print axioms PacketProbe.probe
+#print axioms PacketProbe.window
+#print axioms PacketProbe.budget

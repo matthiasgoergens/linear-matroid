@@ -1,5 +1,7 @@
 # Two independent releases test for a productive batch
 
+[Adaptive probes](PACKET_PROBE.md) — Two extra contractions can be chosen separately for each label after reading the other coins.
+
 [Sampling whole blocks](../sampling/BLOCK_SPONSOR.md) certifies membership for
 every later block release containing the sample. Fair coins leave
 at most four times the mean cut cost in expected unresolved labels.

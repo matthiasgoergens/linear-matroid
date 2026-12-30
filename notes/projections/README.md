@@ -47,6 +47,7 @@
 * [`NOMINEE_LAYERS`](NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
 * [`ORDERED_RELEASE`](ORDERED_RELEASE.md) — Learn the effect of competitors in a prescribed order
 * [`OUTSIDER_SPAN`](OUTSIDER_SPAN.md) — Contract an outsider or keep it in the smaller problem?
+* [`PACKET_PROBE`](PACKET_PROBE.md) — Can two more contractions knock out a sampled winner?
 * [`PAIR_ENERGY`](PAIR_ENERGY.md) — How much can two extra releases reveal?
 * [`PAIR_PROJECTION`](PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
 * [`PARALLEL_TREE`](PARALLEL_TREE.md) — A graphic model from an unordered basis

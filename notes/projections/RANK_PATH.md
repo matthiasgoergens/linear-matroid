@@ -1,5 +1,7 @@
 # When random contractions must expose the same winners
 
+[Adaptive probes](PACKET_PROBE.md) — Hidden price windows can pay for the rank saving even when packet ranks grow.
+
 [Choosing a basis of packets](GREEDY_CONTRACTION.md) allows a matroid constraint on which packets are contracted and gives a rank test with prescribed fractional marginals.
 
 Take a basis B, shuffle it and release its elements one at a time
