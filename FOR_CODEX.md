@@ -22480,3 +22480,42 @@ Taken as given: THRESHOLD_LIST comparison, REPAIR_FRONTIER.
 
 No new remark beyond the standing one: the result needs a menu
 containing a tight split, and none is known for arbitrary matroids.
+
+## Audit of 6da2e34 (TRIM_SPLIT) — no error found
+
+Build at 6da2e34: 2625 jobs, completed, no sorry reported.
+Checker (read first; imports check_boundary, check_batch_repair,
+check_split_sample, check_peel_sample, all guarded):
+`327680 deletions, 41553 canonical flats` (41553 = 3^8 + 16 * 3^7,
+as its own assertion requires).
+
+Re-derived by hand:
+
+- Fact 1. |G' ∩ T| = r(T + P) − |G' ∩ P| <= r(X + P) − |G ∩ P|
+  = |G ∩ X|. Fact 2. W survives deletion and spans its closure.
+- Flat count. An omitted label has some added basis member on its
+  fundamental circuit, hence lies in that member's fundamental
+  cocircuit; each such cocircuit avoids T. So |X − T| <= a * corank.
+  Cocircuits of M|T are contained in cocircuits of M|X, so every
+  circuit of (M|T)* has size at most a and t_a((M|T)*) = 0.
+- Order of operations. The pilot step uses only t_c(M/X) <= u. For a
+  proposal with d <= k the canonical flat has corank j <= d <= k on
+  every pilot outcome. The uniform example for why one cannot thin
+  after trimming is right (M/(X − b) is one parallel class on Y).
+- Conditional bound. (1−w/2)^j' <= (1−w/2)^(j−k) <= e^(wk)(1−w/2)^j,
+  then the pilot average gives exp(wk − sw(d−u)/2).
+- (1). mF variants, one always live; ln(mF) + 2(ln 2)H <= 3H.
+- (2). Per-proposal mass is conserved through the pilot, so the
+  weighted exponential sum has expectation at most one. With live
+  mass at least e^(−h): at most hn/H successes, discarded fractions
+  sum to at most h, saved distributions are at most e^h times the
+  weights. E h <= H gives 2n expected probes, E V(I) <= 2H and the
+  constant 6.
+
+Taken as given: FRACTIONAL_PROBES comparison, REPAIR_FRONTIER.
+
+Remark (hedged). Allowing error k does not change my uniform-matroid
+remark: on U_{h,5h} with a = c = 1 a menu fixed before comparisons
+whose best split is within k = eps * h of G still needs
+ln m >= (const − O(eps ln(1/eps))) h. So the open step remains
+producing the menu from comparisons.
