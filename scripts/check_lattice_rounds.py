@@ -75,6 +75,13 @@ def lift(child, b, p, h):
                     seen.add(pair)
                 blocks.append((2*t*y+z, block))
         assert len(blocks)*b*h >= n*(h-2)
+        if h >= 4:
+            # These fixed queries must recover the unknown direction
+            # from the actual priority order of the row groups.
+            prices = {x: -score for score, block in blocks for x in block}
+            z0 = B*p
+            assert sum(prices[B*H+z0] < prices[z0+2*B*u-1]
+                       for u in range(1, p+1)) == t
         verify_blocks(n, b, cols, small, blocks)
     print('lift', b, p, h, 'labels', 2*n, 'tested internal pairs', len(seen))
 
@@ -154,4 +161,6 @@ if __name__ == '__main__':
     lift([(0, 0)], 1, 3, 2)
     lift([(0, 0), (0, 1), (1, 1)], 2, 2, 2)
     lift([(0, 0), (0, 1), (1, 1), (1, 2), (2, 2)], 3, 2, 2)
+    lift([(0, 0)], 1, 3, 4)
+    lift([(0, 0), (0, 1), (1, 1)], 2, 2, 4)
     field_lift()

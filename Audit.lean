@@ -4967,3 +4967,9 @@ open LinearMatroid
 #print axioms ScanAdvice.capacity
 #print axioms ScanAdvice.ranked
 #print axioms ScanAdvice.trade
+#print axioms ScanRounds.power
+#print axioms ScanRounds.decoder
+#print axioms ScanRounds.tiny
+#print axioms ScanRounds.scan
+#print axioms ScanRounds.buckets
+#print axioms ScanRounds.damage

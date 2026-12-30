@@ -1,5 +1,7 @@
 # How much can batches of unordered selections learn?
 
+[Adaptive scans and rank partitions](SCAN_ROUNDS.md) can require Ω(n log⁽ᴿ⁾ n) charge in R rounds, even when one extra round of ordinary comparisons suffices at linear cost on the promise.
+
 [Recursive translations](TRANSLATION_LIFT.md) give a polynomial overhead for any fixed number of batches at sufficiently small prediction error.
 
 The [batched selection algorithm](../batches/BATCH_SELECTION.md) makes it

@@ -884,6 +884,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SCALE_REPAIR`](repair/SCALE_REPAIR.md) — Repair at progressively finer accuracy
 * [`SCAN_ADVICE`](general/SCAN_ADVICE.md) — How much must we learn before choosing the scans?
 * [`SCAN_CREDIT`](exchanges/SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
+* [`SCAN_ROUNDS`](lower-bounds/SCAN_ROUNDS.md) — How many times must we choose new scans?
 * [`SCOPE_PRICES`](general/SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SCORE_LAYERS`](exchanges/SCORE_LAYERS.md) — Guess a level for each label and pay for distance moved
 * [`SCORE_WINDOWS`](channels/SCORE_WINDOWS.md) — A different score window for every block

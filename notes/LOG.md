@@ -1,5 +1,7 @@
 # Research log
 
+[Adaptive scans and rank partitions](lower-bounds/SCAN_ROUNDS.md) can require Ω(n log⁽ᴿ⁾ n) charge in R rounds, even when one extra round of ordinary comparisons suffices at linear cost on the promise.
+
 [Choosing scans in advance](general/SCAN_ADVICE.md) can cost Ω(n log n) in the component bound. On binary translation switches the information threshold for linear charge is sharp.
 
 [Scanning the difference](general/CHANGE_SCAN.md) recovers all membership changes without either basis, paying only for swaps that fail to cancel.

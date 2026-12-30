@@ -1,5 +1,7 @@
 # How much must we learn before choosing the scans?
 
+[Adaptive scans and rank partitions](../lower-bounds/SCAN_ROUNDS.md) can require Ω(n log⁽ᴿ⁾ n) charge in R rounds, even when one extra round of ordinary comparisons suffices at linear cost on the promise.
+
 [Change scans](CHANGE_SCAN.md) can recover the differences along a
 sequence of matroids. Could we choose a sequence from the unweighted
 matroid alone and add the component bounds to get linear comparisons?
