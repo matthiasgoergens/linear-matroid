@@ -22439,3 +22439,44 @@ script exhibits the example above. So "coupled within one of
 Binomial(m, p^3)" is true; only its proof needs replacing.
 
 Taken as given: REPAIR_FRONTIER.
+
+## Audit of 1bece79 (LAST_LABEL) — no error found
+
+Build at 1bece79: 2623 jobs, completed, no sorry reported.
+Checker (read first; same three guarded imports):
+`12240 tail inequalities, 30015 thresholds checked`.
+
+Re-derived by hand:
+
+- (2). While f is zero on the current union U, f(U + T) <= |T − U|
+  and f(U + union of J) >= |J| give Hall's condition inside the
+  witnesses. Matched labels are distinct and missing, so their
+  next-round coins are fresh and independent of the past. After a−1
+  rounds a survivor has lost a−1 labels, so it has at most one left;
+  with f(S) = 0 it has exactly one, Hall makes these distinct, and
+  adding one completes a witness. With dummy trials after f turns
+  positive the survivor count is exactly Binomial(h, p^(a−1)) and
+  V is at least it on every path. The case a = 1 is immediate.
+- Split application. The Y part uses one round, the X part the union
+  of a−1 rounds, on disjoint labels. Stage one is PEEL_SAMPLE (1);
+  stage two feeds the (j−v)+ recorded circuits of (M|X)* to (2).
+  (3) is the same generating-function computation as PEEL_SAMPLE (3)
+  with 2^(−infinity) = 0. A tight proposal has z(S) = 0 and V = 0.
+- Thresholds. Other decisions are unaffected by an adjacent swap, the
+  pair's total is fixed, and the earlier x has fewer predecessors, so
+  moving x earlier cannot lower the X winner count. Violations are a
+  final segment, and the threshold is a member of S or a sentinel.
+- Scan. A discard removes at least a tau fraction of the round's
+  starting live set, so at most ln(m)/tau successes and n failures:
+  at most 2n comparisons. At the end of a round fewer than
+  tau * (starting count) live proposals violate at x, and everything
+  discarded violated. Since x is drawn after the round's live set is
+  saved, mean V over that set is at most n(tau + E[discarded
+  fraction]); summing, E V(I) <= n tau + ln m <= 2H.
+- Final step. ln m + 2(ln 2)H <= 3H, so
+  E d(I) <= u + 2v/s + 6H/(sw). When tau >= 1, n <= H already.
+
+Taken as given: THRESHOLD_LIST comparison, REPAIR_FRONTIER.
+
+No new remark beyond the standing one: the result needs a menu
+containing a tight split, and none is known for arbitrary matroids.
