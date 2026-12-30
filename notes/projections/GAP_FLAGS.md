@@ -1,5 +1,7 @@
 # Learn the new directions at a gap
 
+[Representatives inside dense flats](CLASS_SCALE.md) guesses a merge-tree colour to replace a winning outsider without finding the cheapest label.
+
 [Date replay](DATE_REPLAY.md) may learn the same direction at many
 dates. We can isolate the **new** directions by contracting some
 extra elements during each test. With a suitable sequence of

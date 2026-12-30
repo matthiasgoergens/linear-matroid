@@ -1114,3 +1114,4 @@ import LinearMatroid.ReleaseWindow
 import LinearMatroid.ReleaseGaps
 import LinearMatroid.DateReplay
 import LinearMatroid.GapFlags
+import LinearMatroid.ClassScale

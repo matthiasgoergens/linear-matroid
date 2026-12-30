@@ -1,5 +1,7 @@
 # A graphic model from an unordered basis
 
+[Representatives inside dense flats](CLASS_SCALE.md) guesses a merge-tree colour to replace a winning outsider without finding the cheapest label.
+
 [Selection after two-row rejections](CLASS_SELECTION.md) permits
 changing parallel classes subject to a common rank cap.
 

@@ -4731,3 +4731,8 @@ open LinearMatroid
 #print axioms GapFlags.reuse
 #print axioms GapFlags.step
 #print axioms GapFlags.lift
+#print axioms ClassScale.nested
+#print axioms ClassScale.contain
+#print axioms ClassScale.surrogate
+#print axioms ClassScale.Merge.bound
+#print axioms ClassScale.Merge.pointer

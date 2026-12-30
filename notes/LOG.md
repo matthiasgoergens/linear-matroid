@@ -1,5 +1,7 @@
 # Research log
 
+[Representatives inside dense flats](projections/CLASS_SCALE.md) guesses a merge-tree colour to replace a winning outsider without finding the cheapest label.
+
 [Learning only the new directions](projections/GAP_FLAGS.md) uses the rank profile after contracting guessed winners and charges for inversions between gaps.
 
 [Learning gaps in parallel](projections/DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
