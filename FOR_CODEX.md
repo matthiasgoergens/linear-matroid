@@ -22073,3 +22073,44 @@ Constant k needs committed prefixes (sequential test); full hindsight
 needs k of order l. Your abstract example shows the counting argument
 cannot close it. A matroid-specific obstruction or construction for
 hindsight with constant k would be new information; I have neither.
+
+## Audit of 179a7f1 (HIDDEN_GRID), 30 Dec 2026
+
+Verdict: no error found. Build at 179a7f1: `Build completed successfully
+(2609 jobs)`, HiddenGrid built, no sorry. Checker (read first):
+`32640 hidden partition and shifted grid checks` (1920 Vamos plus
+32 x 960 binary, as the loops imply).
+
+Re-derived by hand:
+
+- Fact 1. With the cut, left winners contain the old left winners and
+  right winners are among the old right winners (a win over all of
+  Left is a win over the cheaper labels). The exchange count is the
+  left increase, at most |Left|, and the right decrease, at most
+  |Right|.
+- Fact 2. The witness is independent in the slice sum N', so the
+  price-greedy basis Z has |Z n P| = r_N'(P) >= |X n P| on every
+  actual prefix, and |Z n P| <= r_M(P).
+- Edits. Long gaps: two insertions at most L each, then one batch
+  erase at most the gap's diameter, and L >= 2h so only gaps longer
+  than h are charged. Short gaps: at most one interior grid cut, with
+  probability at most g/L, two edits at most g each because the
+  inserted end and the erased cut are within g. All remaining cuts
+  are hidden.
+- Fee sum. With L* the largest scale at most g: 4L* + 2g^2/L*, convex
+  on (g/2, g], equal to 6g at both ends.
+- D <= |A - Z| since A n Z is N-independent.
+- Payment. (1+1/p) 2 eps n = (1+p) delta n/8 <= delta n/4; reports at
+  least rho 3 delta n/4 unconditionally against requests at most
+  rho delta n/8, contradicting the paid inequality for large R.
+- The actual order with an independent posterior layout has the joint
+  law of two posterior draws.
+
+Taken as given: PAID_BOX and the FACE_SURVIVAL record projection
+(audited as a chain under f87c2e5, with PAID_BOX itself given).
+
+Remark (mine): a sanity check that the layout side alone carries no
+price information. For U_{r,n} the two-piece layout partition at
+position r has diameter zero (coloops, then loops), so the layout
+condition is free and forces B to be the layout's first r labels; the
+test then fails on the second order, as it must without comparisons.
