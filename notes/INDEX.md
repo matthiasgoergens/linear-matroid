@@ -820,6 +820,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ROW_SKETCH`](batches/ROW_SKETCH.md) — Pay for overlapping projections by total rank
 * [`ROW_SPLIT`](projections/ROW_SPLIT.md) — What the union of two-row projections computes
 * [`ROW_STARS`](projections/ROW_STARS.md) — Sampling one endpoint of a two-row witness
+* [`ROW_VARIANCE`](prediction/ROW_VARIANCE.md) — How much does narrowing the list teach us about the basis?
 * [`ROW_WINDOW`](exchanges/ROW_WINDOW.md) — Testing entire rows in disjoint windows
 * [`RUN_ADVICE`](boundaries/RUN_ADVICE.md) — Learning just enough order to break up large exchanges
 * [`RUN_PACKETS`](packets/RUN_PACKETS.md) — Linear comparisons when siblings can interleave

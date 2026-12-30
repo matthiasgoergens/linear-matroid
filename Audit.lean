@@ -4736,3 +4736,7 @@ open LinearMatroid
 #print axioms ClassScale.surrogate
 #print axioms ClassScale.Merge.bound
 #print axioms ClassScale.Merge.pointer
+#print axioms RowVariance.disagreement
+#print axioms RowVariance.suffixLeaf
+#print axioms RowVariance.suffixUpper
+#print axioms RowVariance.transfer

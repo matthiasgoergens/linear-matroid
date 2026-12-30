@@ -65,6 +65,7 @@
 * [`RESERVE_CORE`](RESERVE_CORE.md) — Easy probes can hide an arbitrary auxiliary optimum
 * [`RESERVE_SPLIT`](RESERVE_SPLIT.md) — Half the anchors by moving one outsider at a time
 * [`ROW_PROJECTIONS`](ROW_PROJECTIONS.md) — Every small projection would identify the row
+* [`ROW_VARIANCE`](ROW_VARIANCE.md) — How much does narrowing the list teach us about the basis?
 * [`SEED_ORDER`](SEED_ORDER.md) — When can two approximate bases explain the same local order?
 * [`SEPARATED_ORDERS`](SEPARATED_ORDERS.md) — One hidden row of a separated table
 * [`SHORT_CONFLICTS`](SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases

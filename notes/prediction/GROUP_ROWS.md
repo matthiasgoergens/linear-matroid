@@ -1,5 +1,7 @@
 # How many bits can approximate optimisation save?
 
+[The variance test on tables](ROW_VARIANCE.md) tracks both tails of pair distance and the exact number of rows left.
+
 The [public table game](PRODUCT_ROWS.md) asks whether predicting a
 basis can beat identifying a hidden weight order by even one bit.
 We can allow **11.55% wrong membership bits with one bit saved**,
