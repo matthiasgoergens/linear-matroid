@@ -4847,3 +4847,6 @@ open LinearMatroid
 #print axioms LastLabel.hall
 #print axioms LastLabel.last
 #print axioms LastLabel.earlier
+#print axioms TrimSplit.persist
+#print axioms TrimSplit.safe
+#print axioms TrimSplit.tight

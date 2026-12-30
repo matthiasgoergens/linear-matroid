@@ -1056,6 +1056,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TRIANGULAR_TEST`](exchanges/TRIANGULAR_TEST.md) — Compare both minors at the same basis
 * [`TRIGGER_SWEEP`](prices/TRIGGER_SWEEP.md) — Sweep the triggers in time order
 * [`TRIM_PACKET`](packets/TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels
+* [`TRIM_SPLIT`](prediction/TRIM_SPLIT.md) — Correcting an approximate split after the first sample
 * [`TRIPLE_BOUNDARY`](graphic/TRIPLE_BOUNDARY.md) — One returning triple per block can carry the sparse binary problem
 * [`TRIPLE_PATHS`](rivals/TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths
 * [`TRIPLE_SAMPLE`](batches/TRIPLE_SAMPLE.md) — Sample the endpoints and keep every middle

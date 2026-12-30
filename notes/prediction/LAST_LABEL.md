@@ -1,5 +1,7 @@
 # Leave the last label for a comparison
 
+[Trimming after the pilot](TRIM_SPLIT.md) handles approximate splits when a suitable retained flat has a short description.
+
 We can test a larger menu of splits when one of them is exactly
 tight. The trick is to sample all but one label of many certificates.
 The choice of which label to leave out can change during sampling.

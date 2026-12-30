@@ -1,5 +1,7 @@
 # Research log
 
+[Trimming a split after the first sample](prediction/TRIM_SPLIT.md) extends the shared threshold test to approximate proposals by guessing a low-corank flat.
+
 [Rematching incomplete certificates](prediction/LAST_LABEL.md) saves one power of the sampling probability when testing a menu with a tight split.
 
 [Peeling short circuits](prediction/PEEL_SAMPLE.md) uses the same structural parameter to test a split and to solve its local problems. Dense fundamental circuits can hide short collective witnesses.

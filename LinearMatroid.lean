@@ -1144,3 +1144,4 @@ import LinearMatroid.SplitSample
 import LinearMatroid.PrivateCoins
 import LinearMatroid.PeelSample
 import LinearMatroid.LastLabel
+import LinearMatroid.TrimSplit
