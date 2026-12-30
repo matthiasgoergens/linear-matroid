@@ -1155,3 +1155,4 @@ import LinearMatroid.StableBarrier
 import LinearMatroid.StableCells
 import LinearMatroid.ScoreLayers
 import LinearMatroid.FlagRadius
+import LinearMatroid.AnchorRadius

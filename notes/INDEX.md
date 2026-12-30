@@ -29,6 +29,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ANCHOR_FILTER`](layouts/ANCHOR_FILTER.md) — One batched filter for all scales, and what can go wrong
 * [`ANCHOR_INFORMATION`](entropy/ANCHOR_INFORMATION.md) — Exact basis selection under hidden mixtures of product laws
 * [`ANCHOR_LINKS`](projections/ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
+* [`ANCHOR_RADIUS`](ideals/ANCHOR_RADIUS.md) — One comparison per outsider is minimax against full slot information
 * [`ANCHOR_ROUNDS`](boundaries/ANCHOR_ROUNDS.md) — Replace the comparison height by a polylogarithm
 * [`ANTICHAIN_LIFT`](exchanges/ANTICHAIN_LIFT.md) — Local optima on overlapping connected antichains determine the answer
 * [`AREA_GAIN`](ideals/AREA_GAIN.md) — Pricing comparisons by the area they save

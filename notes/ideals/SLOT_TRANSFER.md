@@ -1,5 +1,7 @@
 # One comparison per outsider transfers every prefix bound
 
+[One comparison per outsider](ANCHOR_RADIUS.md) attains the exact minimax error even against predictors given all slots among sorted anchors.
+
 [Choosing the priorities](SLOT_PRIORITY.md) lets us charge only errors
 active at each prefix. Reproducing fixed-priority tests on unsorted
 anchors can require Ω(n log n) comparisons even with constant error.

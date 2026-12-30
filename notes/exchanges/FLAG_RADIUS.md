@@ -1,5 +1,7 @@
 # How well can we predict a whole chain of greedy answers from ranks?
 
+[One comparison per outsider](../ideals/ANCHOR_RADIUS.md) attains the exact minimax error even against predictors given all slots among sorted anchors.
+
 We can compute the exact minimax error of a [level forecast](SCORE_LAYERS.md)
 before seeing any prices. The individual worst cases fit together even
 though the same hidden order drives all the solves. Two consequences

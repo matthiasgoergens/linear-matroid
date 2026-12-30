@@ -1,5 +1,7 @@
 # Recover the split votes and price a whole face
 
+[One comparison per outsider](../ideals/ANCHOR_RADIUS.md) attains the exact minimax error even against predictors given all slots among sorted anchors.
+
 [Approximate samples](FACE_WIDTH.md) extend this to any feasible counts
 and show why even one misplaced unit can spoil the guarantee.
 

@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ANCHOR_RADIUS`](ANCHOR_RADIUS.md) — One comparison per outsider is minimax against full slot information
 * [`AREA_GAIN`](AREA_GAIN.md) — Pricing comparisons by the area they save
 * [`CONTRACTION_COST`](CONTRACTION_COST.md) — Knowing where the mistakes are can cost a logarithm
 * [`COORDINATE_OWNERS`](COORDINATE_OWNERS.md) — Few tight sets can still hide the competitors

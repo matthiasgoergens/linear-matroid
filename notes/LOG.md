@@ -1,5 +1,7 @@
 # Research log
 
+[One comparison per outsider](ideals/ANCHOR_RADIUS.md) attains the exact minimax error even against predictors given all slots among sorted anchors.
+
 [Predicting a chain of greedy answers](exchanges/FLAG_RADIUS.md) has an exact minimax error computed from ranks. Independent shortest paths fit auxiliary shuffles to desired scores.
 
 [Guessing levels](exchanges/SCORE_LAYERS.md) allows even infeasible guesses and costs at most two membership errors per unit of total displacement.

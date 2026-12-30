@@ -4895,3 +4895,10 @@ open LinearMatroid
 #print axioms FlagRadius.support
 #print axioms FlagRadius.median
 #print axioms FlagRadius.uncross
+#print axioms AnchorRadius.closed
+#print axioms AnchorRadius.face
+#print axioms AnchorRadius.witness
+#print axioms AnchorRadius.half
+#print axioms AnchorRadius.sharp
+#print axioms AnchorRadius.split
+#print axioms AnchorRadius.indistinguishable
