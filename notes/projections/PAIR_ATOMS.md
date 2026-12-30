@@ -1,5 +1,7 @@
 # Two releases remove sorting for hidden pivotal pairs
 
+[Hidden blocks](BLOCK_ATOMS.md) generalise this to varying ranks, internal dependencies and order deletions.
+
 Consider any matroid M on n ≥ 2 labels. In the actual strict cheap-first
 order designate disjoint consecutive pairs whose swaps change greedy.
 Let h labels be left over. Only the unweighted matroid is given.

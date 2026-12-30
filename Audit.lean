@@ -5022,3 +5022,5 @@ open LinearMatroid
 #print axioms PairAtoms.modular
 #print axioms PairAtoms.unionTight
 #print axioms PairAtoms.pair
+#print axioms BlockAtoms.restrictGain
+#print axioms BlockAtoms.decode

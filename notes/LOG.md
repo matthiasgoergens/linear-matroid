@@ -1,5 +1,7 @@
 # Research log
 
+[Hidden block rank functions](projections/BLOCK_ATOMS.md) extend the linear regime to arbitrary bounded blocks with strict local density and out-of-order labels.
+
 [Two releases](projections/PAIR_ATOMS.md) give expected linear comparisons with hidden pivotal pairs and up to n/(F⁶ log²(2F)) exceptions, for F of order (1+log* n) log²(2+log* n).
 
 [Pruning open wedges](projections/PAIR_PRUNING.md) gives an expected O(n log(2+log* n)) rate with hidden pivotal pairs and up to n/(1+log* n)⁵ exceptions asymptotically.

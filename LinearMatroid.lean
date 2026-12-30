@@ -1189,3 +1189,4 @@ import LinearMatroid.FaceScreen
 import LinearMatroid.ColourPairs
 import LinearMatroid.PairPruning
 import LinearMatroid.PairAtoms
+import LinearMatroid.BlockAtoms

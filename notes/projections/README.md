@@ -17,6 +17,7 @@
 * [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
 * [`BATCH_REPLAY`](BATCH_REPLAY.md) — What reaches the later trial?
 * [`BATCH_STACK`](BATCH_STACK.md) — Reuse the sample across retries
+* [`BLOCK_ATOMS`](BLOCK_ATOMS.md) — Linear comparisons with bounded hidden blocks of arbitrary local type
 * [`CIRCUIT_SPONSOR`](CIRCUIT_SPONSOR.md) — A prescribed extension per target is enough
 * [`CLASS_SCALE`](CLASS_SCALE.md) — One threshold per label inside a dense flat
 * [`CLASS_SELECTION`](CLASS_SELECTION.md) — Selection after all two-row rejections

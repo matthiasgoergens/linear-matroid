@@ -87,6 +87,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BLOCKER_HALL`](certificates/BLOCKER_HALL.md) — Charge a mistaken nominee to a cheaper competitor
 * [`BLOCKER_MENU`](certificates/BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong
 * [`BLOCK_ANCHORS`](entropy/BLOCK_ANCHORS.md) — Arbitrary dependence inside independent blocks
+* [`BLOCK_ATOMS`](projections/BLOCK_ATOMS.md) — Linear comparisons with bounded hidden blocks of arbitrary local type
 * [`BLOCK_CELLS`](packets/BLOCK_CELLS.md) — Tolerating misplaced winners in overlapping blocks
 * [`BLOCK_COMPETITORS`](packets/BLOCK_COMPETITORS.md) — Move the competitors first
 * [`BLOCK_CONFLICTS`](boundaries/BLOCK_CONFLICTS.md) — How much of a sample must we sort?

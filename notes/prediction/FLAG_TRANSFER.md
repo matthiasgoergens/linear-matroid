@@ -1,5 +1,7 @@
 # Using solvers for hidden matroid minors
 
+[Two releases for bounded blocks](../projections/BLOCK_ATOMS.md) improve the exception allowance in the linear regime.
+
 [Screening a face](FACE_SCREEN.md) lets us use just the cheap blocks and abstain on the remainder.
 
 Suppose someone looking at the sorted input sees a sequence of easy
