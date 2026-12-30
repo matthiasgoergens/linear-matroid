@@ -1,5 +1,7 @@
 # Hidden uniform blocks of unbounded size via two sampling rates
 
+[Separate denominators](QUOTA_GRID.md) remove the fixed-grid restriction with a larger power of F.
+
 Consider any n-label matroid with a hidden strict cheap-first order.
 Fix an integer q ≥ 2. An ordered partition into blocks X may have
 **arbitrary sizes** g. Give each a proposed quota a with integer

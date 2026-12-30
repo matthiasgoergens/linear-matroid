@@ -81,6 +81,7 @@
 * [`PROJECTION_HOLES`](PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
 * [`PROJECTION_WIDTH`](PROJECTION_WIDTH.md) — When can we afford all projections?
 * [`QUARTER_REPLAY`](QUARTER_REPLAY.md) — One spare pair or two passes suffice to reach the optimum
+* [`QUOTA_GRID`](QUOTA_GRID.md) — Hidden uniform blocks with arbitrary quotas and sizes
 * [`RANDOM_ROWS`](RANDOM_ROWS.md) — Random pivots turn small rank gaps into exact optimisation
 * [`RANK_BAND`](RANK_BAND.md) — How many winners may a candidate list miss?
 * [`RANK_PATH`](RANK_PATH.md) — When random contractions must expose the same winners

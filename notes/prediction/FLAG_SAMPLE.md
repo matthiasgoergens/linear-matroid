@@ -1,5 +1,7 @@
 # A sorted sample recovers hidden blocks of varying sizes
 
+[Arbitrary quota denominators](../projections/QUOTA_GRID.md) now give expected linear comparisons for h ≤ n/F¹²⁰⁰ in this entire model.
+
 [Two sampling rates](../projections/UNBOUNDED_UNIFORM.md) improve the asymptotic linear regime for unbounded uniform blocks when quota fractions have a fixed common denominator.
 
 [Transferring local solvers](FLAG_TRANSFER.md) extends this approach to blocks with internal dependencies using one repaired count per median.

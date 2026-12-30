@@ -767,6 +767,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`QUARTER_REPLAY`](projections/QUARTER_REPLAY.md) — One spare pair or two passes suffice to reach the optimum
 * [`QUOTA_FORECAST`](ideals/QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
 * [`QUOTA_FOREST`](heaps/QUOTA_FOREST.md) — Scheduling jobs on a tree of quotas
+* [`QUOTA_GRID`](projections/QUOTA_GRID.md) — Hidden uniform blocks with arbitrary quotas and sizes
 * [`QUOTA_SCHEDULE`](heaps/QUOTA_SCHEDULE.md) — Choosing a nested relaxation by scheduling jobs
 * [`QUOTIENTS`](structure/QUOTIENTS.md) — From open heaps to matroid quotients
 * [`QUOTIENT_PATHS`](structure/QUOTIENT_PATHS.md) — Repairing canonical pairs after contraction

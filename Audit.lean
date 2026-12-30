@@ -5029,3 +5029,7 @@ open LinearMatroid
 #print axioms UniformRelease.residue
 #print axioms UniformRelease.strict
 #print axioms UniformRelease.prefixError
+#print axioms QuotaGrid.collision
+#print axioms QuotaGrid.approximate
+#print axioms QuotaGrid.splitSaving
+#print axioms QuotaGrid.clip

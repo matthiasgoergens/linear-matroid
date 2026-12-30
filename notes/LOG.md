@@ -1,5 +1,7 @@
 # Research log
 
+[Arbitrary quotas and sizes](projections/QUOTA_GRID.md) remove the common denominator from the two-rate algorithm. The expected bound is O(n + F¹²⁰⁰ h) for the original sorted-sample defect h.
+
 [Two sampling rates](projections/UNBOUNDED_UNIFORM.md) remove the block size bound for hidden uniform selections with quota fractions on a fixed grid. The linear regime tolerates n/F²⁰⁰ total defects.
 
 [Hidden block rank functions](projections/BLOCK_ATOMS.md) extend the linear regime to arbitrary bounded blocks with strict local density and out-of-order labels.
