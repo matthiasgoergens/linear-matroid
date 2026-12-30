@@ -1,5 +1,7 @@
 # How much can an old batch tell us about a late winner?
 
+[Replaying a contraction](BATCH_REPLAY.md) isolates the information reaching a future trial and separates it from the information in the full batch.
+
 The [reinsertion argument](BATCH_INSERTION.md) costs extra when a
 winner fails late in a sequence of retries. A [binary switch](BATCH_DELAY.md)
 can make late winners dominate. The important restriction is that

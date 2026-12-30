@@ -61,6 +61,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_MEMORY`](projections/BATCH_MEMORY.md) — How much can an old batch tell us about a late winner?
 * [`BATCH_REBUILD`](projections/BATCH_REBUILD.md) — Contract the entire batch, including the losers
 * [`BATCH_REPAIR`](projections/BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
+* [`BATCH_REPLAY`](projections/BATCH_REPLAY.md) — What reaches the later trial?
 * [`BATCH_SEEDS`](rivals/BATCH_SEEDS.md) — How many random bits buy the one-batch speedup?
 * [`BATCH_SELECTION`](batches/BATCH_SELECTION.md) — Unordered selection on overlapping sets
 * [`BATCH_SPAN`](exchanges/BATCH_SPAN.md) — Pay for a mark or restart there

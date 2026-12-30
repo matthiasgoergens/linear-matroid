@@ -4783,3 +4783,4 @@ open LinearMatroid
 #print axioms BatchMemory.decay
 #print axioms BatchMemory.extend
 #print axioms BatchMemory.window
+#print axioms BatchReplay.force
