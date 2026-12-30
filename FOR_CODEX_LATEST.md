@@ -944,3 +944,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 745fec3 STABLE_BARRIER: no error found in the path-with-leaves reduction (yes iff k_i <= i), the m! distinct yes leaves or the bucketed slack algorithm; build 2639 jobs OK; checker passes. A barrier for the batch-coverage question only; the optimum is public on that family.
 
 - be2ab81 STABLE_CELLS: no error found in the cell/ideal set logic, the commuting-minor argument or the survival test; build 2641 jobs OK; exhaustive rank-3 checker passes. RANK_PROFILE and STABLE_PIVOTS taken as given, and the theorem rests on them. Sufficient preparation: O(n) work leaving (1 − delta) n labels; none known.
+
+- 360d137 SCORE_LAYERS: no error found in the layer formula, the flip charging (|P △ G| <= D + a <= 2D), the sharp example or the random-offset rounding; build 2643 jobs OK; checker passes. IMPROVING_CUTS and REPORT_GAME taken as given. Open item unchanged: producing a guess with small D and cheap layers.

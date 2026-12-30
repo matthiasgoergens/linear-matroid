@@ -22853,3 +22853,44 @@ temporary batch to mix improving and non-improving dots once it is
 larger than a constant, so cells settle only if the family is fine
 enough to separate dots near the threshold, and finding such a
 family is the selection problem again. I have not proved this.
+
+## Audit of 360d137 (SCORE_LAYERS) — no error found
+
+Build at 360d137: 2643 jobs, completed, no sorry reported.
+Checker (read first; imports check_stable_cells.greedy, guarded):
+`35478 tests, 1 sharp, 23832 changed cardinality`.
+
+Re-derived by hand:
+
+- Layer formula. At H_(i+1) an exchange crossing the split f >= i+1 /
+  f <= i pairs a basis member with a non-member of the same colour
+  (blue-in with blue-out, or red-in with red-out), so none improves;
+  fixing the upper side to its bits is "contract blue, delete red".
+  H_i and H_(i+1) differ exactly on A, and at H_i the split A / below
+  again has only same-colour crossings; fixing the lower side is
+  "contract red, delete blue". These are the note's prescriptions.
+  The same two splits apply in the expanded minor and end at the
+  identical problem on A.
+- Charging. One prescription flip changes the free greedy answer by
+  nested sets of sizes differing by at most one, so at most one bit.
+  Outgoing labels: fixed first at their expanded-optimum bits, which
+  are their G bits; only prescriptions disagreeing with G are
+  flipped. External labels change prescription only when they cross
+  level i strictly. A label moving h levels pays h − 1 crossings, one
+  own bit and at most one unit of a: at most 2h.
+- Sharpness example: G = {x0, b0}, P = {x1, b1}, D = 2.
+- Rounding. The rounded threshold j is the old threshold jw − u,
+  which lies in 1..k for 1 <= j <= floor((k+u)/w); a unit step
+  straddles a boundary for exactly one offset.
+- Batch counts as a score: {f >= j} is a union of j-fold
+  intersections of ideals.
+
+Taken as given: IMPROVING_CUTS (a split with no crossing improving
+exchange can be solved side by side), SwitchCover.flip,
+ShuffleCut.lift, REPORT_GAME's constant 64.
+
+Remark (hedged). The checker's own count is worth a line in the
+note: equality |P △ G| = 2D with D > 0 occurs in exactly one of its
+35478 cases, so the factor 2 is attained but rare at that size. For
+the main question the open item is unchanged: a guess z with
+D = o(n w) and cheap layers on every instance.
