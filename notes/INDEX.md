@@ -636,6 +636,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PATCH_COVER`](cuts/PATCH_COVER.md) — Exact optimisation from overlapping local rank bounds
 * [`PATH_FILTER`](sampling/PATH_FILTER.md) — One excluded sum of circuits suffices for deterministic filtering and optimisation
 * [`PATH_HALVING`](lower-bounds/PATH_HALVING.md) — Short certificates after any linear comparison transcript
+* [`PATH_SHORTCUTS`](projections/PATH_SHORTCUTS.md) — Sharing a path without learning the cost of every branch
 * [`PATH_TOLL`](prices/PATH_TOLL.md) — Which labels can afford their own path through interval minors?
 * [`PATH_WITNESS`](projections/PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
 * [`PEEL_SAMPLE`](prediction/PEEL_SAMPLE.md) — Screening splits by peeling short circuits

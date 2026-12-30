@@ -1,5 +1,7 @@
 # Research log
 
+[Sharing path shortcuts](projections/PATH_SHORTCUTS.md) minimises the common set of enabled swaps in linear comparisons even when learning the separate costs would require sorting.
+
 [Correcting a whole menu](projections/EXCHANGE_SCREEN.md) gives an exact rank test for freezing every label untouched by a failed prediction.
 
 [One shortest augmentation](projections/AUGMENT_MERGE.md) handles a one-unit proposal in one parallel batch. [Finding the first k wrong predictions](batches/FIRST_ERRORS.md) skips arbitrarily long runs of confirmations.

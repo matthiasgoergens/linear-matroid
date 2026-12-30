@@ -1,5 +1,7 @@
 # Correct a whole menu on the endpoints of failed predictions
 
+[Sharing path shortcuts](PATH_SHORTCUTS.md) minimises the common set of enabled swaps in linear comparisons even when learning the separate costs would require sorting.
+
 Suppose we have many proposed bases. Each may get a different part of
 the price order right. Can we keep the best prefix counts from all of
 them with a single recursive call? Here is an exact test for a proposed

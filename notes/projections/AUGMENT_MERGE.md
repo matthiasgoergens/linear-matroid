@@ -1,5 +1,7 @@
 # A single augmentation merges a one-unit improvement in parallel
 
+[Sharing path shortcuts](PATH_SHORTCUTS.md) minimises the common set of enabled swaps in linear comparisons even when learning the separate costs would require sorting.
+
 [Correcting a whole menu](EXCHANGE_SCREEN.md) gives an exact rank test for freezing every label untouched by a failed prediction.
 
 Take two bases D (incumbent) and C (proposal). The prices are strict,

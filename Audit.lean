@@ -4947,3 +4947,7 @@ open LinearMatroid
 #print axioms FirstErrors.limit
 #print axioms FirstErrors.prefixBound
 #print axioms ExchangeScreen.exactTest
+#print axioms PathShortcuts.optimal
+#print axioms PathShortcuts.priceSplice
+#print axioms PathShortcuts.one
+#print axioms PathShortcuts.distribute
