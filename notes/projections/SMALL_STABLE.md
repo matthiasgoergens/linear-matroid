@@ -1,5 +1,7 @@
 # Find every small stable pivot batch in one deterministic pass
 
+[Even deciding coverage](STABLE_BARRIER.md) by small stable batches can cost a sort on a graph with a known optimum. Extra batch capacity helps on this example.
+
 Fix a basis B on n elements, with outsider set X. Minimise with
 strict prices. A [stable batch](../exchanges/STABLE_PIVOTS.md) is a
 pair of sets A ⊆ B and C ⊆ X that can be removed by a sequence of

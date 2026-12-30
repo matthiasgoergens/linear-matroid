@@ -1,5 +1,7 @@
 # Research log
 
+[Even deciding coverage](projections/STABLE_BARRIER.md) by small stable batches can cost a sort on a graph with a known optimum. Extra batch capacity helps on this example.
+
 [Sorting both projection unions](projections/SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.
 
 [A geometric tail](projections/NOMINEE_TAIL.md) allows choosing the worst group order after seeing the entire sample when matching against final deadlines.

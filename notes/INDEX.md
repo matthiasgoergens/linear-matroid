@@ -967,6 +967,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPLIT_WIDTH`](structure/SPLIT_WIDTH.md) — Keeping one bit across a cut of an arbitrary matroid
 * [`SPOKES`](boundaries/SPOKES.md) — How much order does a star need?
 * [`SQUARE_REPAIR`](repair/SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
+* [`STABLE_BARRIER`](projections/STABLE_BARRIER.md) — Even one question about small stable batches can cost a sort
 * [`STABLE_CONTACTS`](prices/STABLE_CONTACTS.md) — Common prices on connected groups of exchange pairs
 * [`STABLE_MATCHING`](certificates/STABLE_MATCHING.md) — Pay the log-log factor only on matched pairs
 * [`STABLE_PIVOTS`](exchanges/STABLE_PIVOTS.md) — Pivot a set without sorting its pairs
