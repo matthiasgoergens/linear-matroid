@@ -1,5 +1,7 @@
 # A sorted sample recovers hidden blocks of varying sizes
 
+[Transferring local solvers](FLAG_TRANSFER.md) extends this approach to blocks with internal dependencies using one repaired count per median.
+
 A deterministic linear-comparison predictor can use an ordered
 partition that it never receives. Its blocks may have **different
 sizes and quotas**, including nested alternatives across possible

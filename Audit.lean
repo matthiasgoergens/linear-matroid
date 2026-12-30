@@ -5008,3 +5008,6 @@ open LinearMatroid
 #print axioms FlagSample.tight
 #print axioms FlagSample.chainSize
 #print axioms FlagSample.touched
+#print axioms FlagTransfer.transfer
+#print axioms FlagTransfer.budgets
+#print axioms FlagTransfer.discarded
