@@ -1,5 +1,7 @@
 # Two extreme orders outside a vertex cover
 
+[Covering signed changes](../general/CHANGE_COVER.md) reduces two greedy runs to comparisons within a cover of size m and at most 2m final comparisons to outside labels.
+
 [A projected solve](PROJECTED_SHORE.md) removes the set extrema term
 when W also meets every Hasse edge, including when C is an antichain.
 

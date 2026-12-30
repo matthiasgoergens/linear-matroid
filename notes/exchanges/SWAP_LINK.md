@@ -1,5 +1,7 @@
 # The possible partners of a label form a connected graph
 
+[Covering signed changes](../general/CHANGE_COVER.md) reduces two greedy runs to comparisons within a cover of size m and at most 2m final comparisons to outside labels.
+
 [Connected antichains](CONNECTED_ANTICHAIN.md) separate overlapping groups by certifying the cheapest label of a maximal simultaneous competition.
 
 [Sorting a separator](SWAP_SHORE.md) splits the possible-exchange

@@ -1,5 +1,7 @@
 # Find the changes without finding either basis
 
+[Covering signed changes](CHANGE_COVER.md) reduces two greedy runs to comparisons within a cover of size m and at most 2m final comparisons to outside labels.
+
 [Choosing scans in advance](SCAN_ADVICE.md) can cost Ω(n log n) in the component bound. On binary translation switches the information threshold for linear charge is sharp.
 
 A public split replaces a matroid M by a direct sum N of child

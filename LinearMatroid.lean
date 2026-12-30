@@ -1176,3 +1176,4 @@ import LinearMatroid.PacketDates
 import LinearMatroid.ChangeScan
 import LinearMatroid.ScanAdvice
 import LinearMatroid.ScanRounds
+import LinearMatroid.ChangeCover

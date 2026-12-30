@@ -4973,3 +4973,10 @@ open LinearMatroid
 #print axioms ScanRounds.scan
 #print axioms ScanRounds.buckets
 #print axioms ScanRounds.damage
+#print axioms ChangeCover.budget
+#print axioms ChangeCover.two
+#print axioms ChangeCover.jump
+#print axioms ChangeCover.active
+#print axioms ChangeCover.move
+#print axioms ChangeCover.clip
+#print axioms ChangeCover.triangle

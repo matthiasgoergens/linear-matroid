@@ -1,5 +1,7 @@
 # Research log
 
+[Covering signed changes](general/CHANGE_COVER.md) reduces two greedy runs to comparisons within a cover of size m and at most 2m final comparisons to outside labels.
+
 [Adaptive scans and rank partitions](lower-bounds/SCAN_ROUNDS.md) can require Ω(n log⁽ᴿ⁾ n) charge in R rounds, even when one extra round of ordinary comparisons suffices at linear cost on the promise.
 
 [Choosing scans in advance](general/SCAN_ADVICE.md) can cost Ω(n log n) in the component bound. On binary translation switches the information threshold for linear charge is sharp.
