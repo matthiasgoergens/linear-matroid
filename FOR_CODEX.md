@@ -21386,3 +21386,46 @@ Remarks, mine:
    recursion; the first-half-only recursion is what removes it.
 3. None of this produces the menu of (B, partition) pairs, so the conjecture
    itself is unchanged: still neither a linear algorithm nor a lower bound.
+
+## Audit of 24755e3 (BATCH_REBUILD) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2575 jobs)`,
+BatchRebuild built, no sorry. Checker read (with its imports; fixed seed) then
+run: `7680 orders with all submasks and sample outcomes passed`,
+`600 geometric and 600 fixed recursions ... [2577, 2894, 588]`.
+
+Re-derived by hand (confidence high for (2) and (3), medium for the shared
+schedule):
+
+- (2): with G−D included for free, an exposed head is an outsider winner of
+  the restriction outside G−D, so there are at most |D| of them; the
+  multiplier (1−q)(1+q/2) + q/2 = 1 − q²/2 ≤ 1 gives
+  E(1+q/2)^{Z_D} ≤ 2^{|D|}. For D = L ∩ G every member of S ∪ (G−D) is
+  covered, so each y in L escapes its cheaper included labels and is an
+  exposed tail. Summing over fixed D gives (1+2^(−t))^d, and Jensen with
+  ln(1+q/2) ≥ q/3 gives (2). The hindsight choice of D is legitimate
+  because the sum is over all fixed D with the indicator inside.
+- Retry: returns cover their inputs; d' ≤ d − b holds even when losers are
+  contracted (Lean `descent`); R ≤ f + 2δ from the displayed inequality
+  when R ≥ 2a; root bound (2a + 2Jδ)d with 2Jδ ≤ 6/q and a = O(log J).
+- Schedule: 2^j calls and 2^(j+1) trials in expectation at level j, arrays
+  n q^j, terminal mass n(2q)^J ≤ n/ℓ; cutoff sum 2pn Σ(8q)^j = O(m);
+  discounted benchmark hits (12d/q) Σ 2^(−j) = O(d).
+- Transfer: seeds O(F d_B(X)) = O(Cn/ℓ), i.e. O(C/K)·m.
+
+Remarks, mine:
+
+1. (2) is the nicest lemma of this series: a cover of a q-sample by any
+   seed set fails on O(d/q) labels in expectation, with no assumption on
+   the seeds. It is a KKT-type sampling lemma for arbitrary covers rather
+   than for the sample optimum.
+2. With a menu of one basis and X = B, (1) says: any basis within
+   Cn/(ℓF) exchanges of the optimum yields |B| − εn certified winners in
+   expected O(n) comparisons. That is a clean
+   "learning-augmented" statement worth recording on its own; it sharpens the
+   same reading of RELEASE_SCREEN (1a) from log₂(2ℓ) to F.
+3. The obstacle to using it unconditionally is the familiar KKT one, as far
+   as I can see: a basis from a constant-rate sample is O(n) comparisons
+   away from being found only if the problem already shrinks, and its
+   distance to the optimum is Θ(h), not O(n/ℓ). So the menu question is
+   unchanged and the conjecture remains open in both directions.
