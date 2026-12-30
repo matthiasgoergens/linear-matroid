@@ -1183,3 +1183,4 @@ import LinearMatroid.AffineHelpers
 import LinearMatroid.TripleSwitch
 import LinearMatroid.PivotChain
 import LinearMatroid.UniformSweep
+import LinearMatroid.FlagSample

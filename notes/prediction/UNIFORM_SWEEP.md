@@ -1,5 +1,7 @@
 # Selection in hidden blocks with outliers
 
+[A sorted sample](FLAG_SAMPLE.md) allows hidden blocks of varying sizes and nondecreasing quota fractions. A total defect of n^(1−ε) suffices for exact expected linear comparisons.
+
 [Two candidate partners](PIVOT_CHAINS.md) handle adjacent pivotal
 pairs. Here the hidden groups can be arbitrarily large. We need
 only compare extrema of intersecting candidate groups and run

@@ -1,5 +1,7 @@
 # Two candidate partners per label from three orders
 
+[A sorted sample](FLAG_SAMPLE.md) allows hidden blocks of varying sizes and nondecreasing quota fractions. A total defect of n^(1−ε) suffices for exact expected linear comparisons.
+
 [Hidden uniform blocks with outliers](UNIFORM_SWEEP.md) allow arbitrary common block size and charge imperfect slices by the worst error of selection.
 
 The [lattice examples](../lower-bounds/LATTICE_ROUNDS.md) hide a

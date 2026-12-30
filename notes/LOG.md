@@ -1,5 +1,7 @@
 # Research log
 
+[A sorted sample](prediction/FLAG_SAMPLE.md) allows hidden blocks of varying sizes and nondecreasing quota fractions. A total defect of n^(1−ε) suffices for exact expected linear comparisons.
+
 [Hidden uniform blocks with outliers](prediction/UNIFORM_SWEEP.md) allow arbitrary common block size and charge imperfect slices by the worst error of selection.
 
 [Two candidate partners per label](prediction/PIVOT_CHAINS.md) give a deterministic one-round prediction when nearly all labels belong to hidden adjacent pivotal pairs.

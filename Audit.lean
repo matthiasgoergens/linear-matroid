@@ -5003,3 +5003,8 @@ open LinearMatroid
 #print axioms UniformSweep.overlap
 #print axioms UniformSweep.distinguish
 #print axioms UniformSweep.crossing
+#print axioms FlagSample.budgets
+#print axioms FlagSample.localBill
+#print axioms FlagSample.tight
+#print axioms FlagSample.chainSize
+#print axioms FlagSample.touched

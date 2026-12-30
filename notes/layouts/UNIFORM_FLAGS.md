@@ -1,5 +1,7 @@
 # Combining ordinary selection with a scan across blocks
 
+[A sorted sample](../prediction/FLAG_SAMPLE.md) allows hidden blocks of varying sizes and nondecreasing quota fractions. A total defect of n^(1−ε) suffices for exact expected linear comparisons.
+
 [Hidden uniform blocks with outliers](../prediction/UNIFORM_SWEEP.md) allow arbitrary common block size and charge imperfect slices by the worst error of selection.
 
 [Moving thresholds](../prediction/BLOCK_TRAILS.md#recovering-hidden-uniform-blocks-for-free) recover the monotone-density blocks and improve the exponential cost to O(n(1+K)) in that case.

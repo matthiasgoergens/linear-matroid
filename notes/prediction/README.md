@@ -28,6 +28,7 @@
 * [`FACE_SURVIVAL`](FACE_SURVIVAL.md) — Can several hidden orders agree on one basis?
 * [`FAR_HALVING`](FAR_HALVING.md) — Halving the number of distant pairs
 * [`FLAG_PATHS`](FLAG_PATHS.md) — A flag can miss almost every winner in an orderly way
+* [`FLAG_SAMPLE`](FLAG_SAMPLE.md) — A sorted sample recovers hidden blocks of varying sizes
 * [`FLAT_GAME`](FLAT_GAME.md) — Strict balance and flat prefixes together, even for one report
 * [`FOUR_REFERENCES`](FOUR_REFERENCES.md) — Four public bases suffice for the partial prediction test
 * [`FRACTIONAL_PROBES`](FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
