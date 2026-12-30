@@ -1,5 +1,7 @@
 # Price a contraction at nearly the current rank fraction
 
+[Fractional bases and antichains](../projections/FACE_SURPLUS.md) give a sufficient condition using a small imperfect sample.
+
 In the [surplus game](SURPLUS_GAME.md), contracting c independent
 labels costs c projected losers. At rank fraction 2/3 we can lower
 that price to arbitrarily close to c/2. The same argument gives a

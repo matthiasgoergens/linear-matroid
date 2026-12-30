@@ -1,5 +1,7 @@
 # When is an approximate sample solve good enough?
 
+[Pricing the contraction](FACE_SURPLUS.md) lets us use arbitrarily small constant sample fractions across a wider density range.
+
 [Random sampling](SAMPLE_SCORE.md) avoids the face sensitivity by using only the approximate counts at sampled labels.
 
 [Random releases](HALF_RELEASE.md) predict from two arbitrary starting

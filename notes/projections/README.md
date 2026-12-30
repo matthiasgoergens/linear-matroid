@@ -27,6 +27,7 @@
 * [`DATE_REPLAY`](DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
 * [`DOUBLE_PIVOT`](DOUBLE_PIVOT.md) — Two releases per name without knowing the pairs
 * [`EXCHANGE_SPAN`](EXCHANGE_SPAN.md) — Charge only outsiders that beat an exchangeable row
+* [`FACE_SURPLUS`](FACE_SURPLUS.md) — How small a sample would suffice?
 * [`FACE_VOTES`](FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](FACE_WIDTH.md) — When is an approximate sample solve good enough?
 * [`FIRST_HIT`](FIRST_HIT.md) — What can the first successful threshold tell us?

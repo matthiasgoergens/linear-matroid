@@ -4905,3 +4905,6 @@ open LinearMatroid
 #print axioms AnchorGame.answer
 #print axioms AnchorGame.separates
 #print axioms AnchorGame.amplify
+#print axioms FaceSurplus.loses
+#print axioms FaceSurplus.profit
+#print axioms FaceSurplus.sample

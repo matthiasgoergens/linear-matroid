@@ -1,5 +1,7 @@
 # Research log
 
+[Small imperfect samples](projections/FACE_SURPLUS.md) would suffice for general linear comparisons. A closed prediction certifies a contraction and deletion.
+
 [Adaptive full anchor queries](ideals/ANCHOR_GAME.md) have exactly the deterministic prediction power of asking membership bits of a hidden basis.
 
 [One comparison per outsider](ideals/ANCHOR_RADIUS.md) attains the exact minimax error even against predictors given all slots among sorted anchors.

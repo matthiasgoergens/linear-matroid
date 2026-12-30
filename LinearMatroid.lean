@@ -1157,3 +1157,4 @@ import LinearMatroid.ScoreLayers
 import LinearMatroid.FlagRadius
 import LinearMatroid.AnchorRadius
 import LinearMatroid.AnchorGame
+import LinearMatroid.FaceSurplus

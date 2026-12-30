@@ -273,6 +273,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FACE_COMPONENTS`](exchanges/FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
 * [`FACE_REPAIR`](adaptive-tests/FACE_REPAIR.md) — Redistribute sampled demand while keeping tight prefixes
 * [`FACE_ROUNDING`](cuts/FACE_ROUNDING.md) — Round arbitrary marginals at every slack scale at once
+* [`FACE_SURPLUS`](projections/FACE_SURPLUS.md) — How small a sample would suffice?
 * [`FACE_SURVIVAL`](prediction/FACE_SURVIVAL.md) — Can several hidden orders agree on one basis?
 * [`FACE_VOTES`](projections/FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](projections/FACE_WIDTH.md) — When is an approximate sample solve good enough?

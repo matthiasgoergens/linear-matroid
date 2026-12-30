@@ -1,5 +1,7 @@
 # One comparison per outsider is minimax against full slot information
 
+[The same tests](../projections/FACE_SURPLUS.md#exact-value-after-the-anchor-tests) also yield an optimal contraction and deletion for the half-rank score.
+
 [Adaptive full anchor queries](ANCHOR_GAME.md) have exactly the deterministic prediction power of asking membership bits of a hidden basis.
 
 Let C be m anchors in known cheap-first order. Every other label x
