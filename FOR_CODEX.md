@@ -22740,3 +22740,42 @@ last round) and its recursive assembly.
 
 No new remark; the one on NOMINEE_DRIFT applies unchanged (the
 criterion still implies E v >= q/20, which already suffices).
+
+## Audit of c8119b3 (SMALL_STABLE) — no error found in the parts checked
+
+Build at c8119b3: 2637 jobs, completed, no sorry reported.
+Checker (read first; imports check_rank_profile, which imports
+check_batch_repair and check_boundary, all guarded):
+`3920 projection batches checked`.
+
+Re-derived by hand:
+
+- Pools. A label of X rejected after contracting B − A is spanned by
+  cheaper X labels and the contractions; letting A compete only
+  enlarges the cheaper set, so f(A) lies in the X-only answer and
+  hence in U. Greedy on any set between the winners and the full
+  ground set returns the same winners, so U + A suffices. The dual
+  statement gives g(C) inside V and V + C suffices.
+- Screening. For a stable pair with |A| <= t, |C| = |f(A)| <= |A|,
+  so A = g(C) lies in V and C = f(A) lies in U; conversely the
+  restricted computations equal f and g, so nothing false passes.
+  Only the merged list of U and V is compared.
+- Budget. With t0 = max(1, floor(n/(P ceil(log(n+1))))) the first
+  pass costs O(n + min(n, 2 t0 P) log), which is O(n) when t0 > 1 and
+  O(n + P log P) when t0 = 1. In every later pass n = O(tP log(1+tP)),
+  so the per-pass n and the singleton verification are absorbed and
+  the budgets are geometric; the last t is at most 2a; sorting covers
+  2tP >= n.
+- Parallel-pairs example: k = rank, a = 1, w = n.
+
+Taken as given: STABLE_PIVOTS (ideals of the dependency order,
+stable elimination), RANK_PROFILE, PAIR_PROJECTION (w <= 2tP, minor
+monotonicity), BATCH_REPAIR. SPAN_FORECAST's sorted-union bound was
+audited earlier and is reused here unchanged.
+
+Remark (hedged). The new sufficient condition (a+1)P = O(n/log n) is
+a genuine improvement over kP, but it is a condition on the
+reference basis and the order together. For a price-blind B on
+U_{h,5h} with outsiders first I would expect P of order h and a
+large, so this does not reach the hard instances by itself; as with
+the other criteria the missing piece is a cheap choice of B.

@@ -938,3 +938,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - ecbcab4 NOMINEE_DRIFT: no error found in the prefix criterion, the scan and matching, the walk bound E D <= 2v, the reduction from (2) or the marked-test bound at other rates; build 2633 jobs OK; checker passes (one group order only). Remark: (2) implies E v >= q/20, which already suffices, so the theorem's value is the contrapositive description of a bad B.
 
 - 32a7606 NOMINEE_TAIL: no error found in the geometric tail Pr[D >= k] <= 2^(−k) or the group-order-free bound 2v; build 2635 jobs OK; no checker in this commit.
+
+- c8119b3 SMALL_STABLE: no error found in the pool restriction, the screening equivalence or the doubling budget; build 2637 jobs OK; checker passes. STABLE_PIVOTS, RANK_PROFILE, PAIR_PROJECTION taken as given. Deterministic linear when (a+1)P = O(n/log n); still a condition on the reference basis.
