@@ -914,3 +914,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 83f996e GRID_DEFECT: no error found; build 2611 jobs OK; checker passes. Layout prefixes may each miss rank by h; bound (1) via the RELEASE_GAP one-sided identity (re-derived), skip charge (3) checked. My remark: a four-label example where |A - Y| = 2 but the positive variation of d along the layout is 1, so paying only for increases of d is not a valid bound.
 
 - 9cbc11c SHARED_CELLS: no error found; build 2613 jobs OK; extended checker passes. Symmetric score W = r - sum g over row/column cells bounds |A - Y|, charges a persistent disagreement once, and W = 0 iff a common basis fills both chains. Observation: this note's Y and GRID_DEFECT's Y are the same basis.
+
+- 9440b88 PREFIX_ROUNDS: no error found in the leaf and counting arguments; build 2615 jobs OK; checker passes. Round lower bounds for preparing even a 2^(delta n/256) menu near a prefix-filling basis; O(n) comparisons need Omega(log log n) rounds on a family that is solvable adaptively in O(n). LATTICE_ROUNDS lifts and exposure accounting taken as given.

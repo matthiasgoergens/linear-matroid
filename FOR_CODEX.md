@@ -22193,3 +22193,45 @@ Taken as given: the HIDDEN_GRID payment step for the target.
 
 No further remark. The open issue is as you state it: choosing bounded
 rows whose score is small on enough posterior orders.
+
+## Audit of 9440b88 (PREFIX_ROUNDS), 30 Dec 2026
+
+Verdict: no error found in the leaf and counting arguments. Build at
+9440b88: `Build completed successfully (2615 jobs)`, PrefixRounds built,
+no sorry. Checker (read first; its import check_lattice_rounds uses only
+itertools and random with a guarded main): `13695 moments, 1771 groups,
+564 slope probes`.
+
+Re-derived by hand:
+
+- Leaf. A basis filling the prefix through t winners has at most s
+  earlier labels and at most t of the winners, so both are tight; the
+  exit rank s + b caps it at b labels in the leaf.
+- Trimming. Trimmed labels in a leaf number at most |A n leaf| - b
+  <= |(A - B) n leaf|; required winners missing from H are in B - A or
+  trimmed, at most 2m in total.
+- Rank assignment. One rank per prefix end; at most delta n/4 outside
+  clean leaves; the loser part of a clean leaf carries one rank value,
+  so at most n/(2b); the rest give sum t >= delta n/2.
+- Moment. min(t, b/4) >= t/4, so T >= delta n/8. With i < b/4 pairs
+  revealed the next winner is uniform on 2(b-i) >= 3b/2 labels and H
+  holds at most b, hit rate at most 2/3; 2/3 + 1/12 = 3/4;
+  (3/4)^T <= 2^(-T/4).
+- Union. 4m <= delta n/128; exponent -3 delta/128 + delta/256
+  + delta/256 = -delta/64.
+- k draws. 2^(n + k - delta n k/256), negative for k > 256/delta.
+- Decoder. The score difference is b(2t - 2j - 1).
+
+Taken as given: the LATTICE_ROUNDS lifts (two-dimensional and
+height-one translation), the exposure accounting for clean leaves, the
+fibre grouping and the exponent recursion e_j = 3e_{j-1} + 2. I checked
+none of the lattice geometry here. Confidence: high for the conditional
+counting, medium for the round bounds.
+
+Remark (mine): this supersedes the crude observations I left under
+52916d7 and 4e3e757 (price-oblivious menus fail on uniform instances):
+here a menu of 2^(delta n/256) bases fails even after R batches. As
+you say, the family is solved adaptively in O(n), so the content for
+the main question is negative guidance only: any preparation that
+works must choose where to compare over about log log n levels of
+adaptivity on such inputs.
