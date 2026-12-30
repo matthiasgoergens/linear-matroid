@@ -1149,6 +1149,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`WITNESS_CLOCK`](prices/WITNESS_CLOCK.md) — Predict a residual without reconstructing earlier blocks
 * [`WITNESS_CUT`](certificates/WITNESS_CUT.md) — Choosing which predictions to keep
 * [`WITNESS_RUNS`](prediction/WITNESS_RUNS.md) — Changing the reference basis after every decision
+* [`WITNESS_TRANSFER`](general/WITNESS_TRANSFER.md) — Two witnesses for a lost winner
 * [`WITNESS_WINDOW`](certificates/WITNESS_WINDOW.md) — Which columns can a witness use?
 * [`XOR_FOUR`](projections/XOR_FOUR.md) — Four released rows in binary matroids
 * [`ZERO_FIRST`](cuts/ZERO_FIRST.md) — Additive refinement for every matroid

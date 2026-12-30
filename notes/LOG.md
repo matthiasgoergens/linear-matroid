@@ -1,5 +1,7 @@
 # Research log
 
+[Two witnesses for a lost winner](general/WITNESS_TRANSFER.md) transfer errors from approximate helpers and give a joint detection test for linear comparisons.
+
 [Sampling a larger change cover](general/ANCHOR_COVER.md) removes the height term. Insisting on the original cover until a final batch can force sorting even for median selection.
 
 [Covering signed changes](general/CHANGE_COVER.md) reduces two greedy runs to comparisons within a cover of size m and at most 2m final comparisons to outside labels.

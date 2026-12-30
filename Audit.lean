@@ -4988,3 +4988,6 @@ open LinearMatroid
 #print axioms AnchorCover.earlier
 #print axioms AnchorCover.finish
 #print axioms AnchorCover.glue
+#print axioms WitnessTransfer.transfer
+#print axioms WitnessTransfer.budget
+#print axioms WitnessTransfer.baseline

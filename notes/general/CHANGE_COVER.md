@@ -1,5 +1,7 @@
 # Recover signed changes by comparing a cover first
 
+[Two witnesses for a lost winner](WITNESS_TRANSFER.md) transfer errors from approximate helpers and give a joint detection test for linear comparisons.
+
 [Sampling a larger change cover](ANCHOR_COVER.md) removes the height term. Insisting on the original cover until a final batch can force sorting even for median selection.
 
 Let M,N be matroids on n labels with a common unknown strict order

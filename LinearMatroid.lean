@@ -1178,3 +1178,4 @@ import LinearMatroid.ScanAdvice
 import LinearMatroid.ScanRounds
 import LinearMatroid.ChangeCover
 import LinearMatroid.AnchorCover
+import LinearMatroid.WitnessTransfer
