@@ -23502,3 +23502,40 @@ a single pair can need more than q edges (five for complementary trees), so
 "one edge per differing label" is not available in general. As you say, (3)
 is met trivially by D = optimum; the open step is still the O(n)
 preparation.
+
+## Audit of 5aa2944 (PATH_SHORTCUTS) — 30 Dec
+
+Checkers read and run: `{'orders': 41067, 'saves_swaps': 32796}` and
+`12000 instances, suboptimal plans: 0`. Build result is in the digest line.
+
+Hand re-derivation, no error found:
+
+* Shortcut rule: the interior left vertices of a skipped interval keep
+  their original free partners, and those partners are rows that are not
+  swapped (the mate of x_{l+1} is y_l, skipped with the interval), so the
+  ticket argument survives compression; y_j itself is kept.
+* Recurrence and caches: by induction all cumulative maxima at levels
+  ≤ d_j are current at time j, because an insert at d_j touches only levels
+  ≥ d_j and d_{j+1} ≤ d_j + 1. Probes telescope. Lean's `optimal` covers the
+  cost and the 2m probe bill given correct probes.
+* Local optimum: a retained paid i ≤ j with x_i > y_j would allow skipping
+  [i, j], which is a union of tiles and saves at least one. Triangularity
+  gives x_i in the span of the contracted rows and y_1..y_i, so initial
+  segments have equal spans and each retained row is the dearest on a
+  circuit of cheaper challengers.
+* Two prices: t(p') is t(p), or min(y, t(p)) when e(p); max(A, min(y, B))
+  equals max(A, min(y, max over tileable tails)) since B = max(A, that).
+  e(p') = (enabled and e(p)) or x > t(p'), giving the stated A'.
+* Splice (1): a tail works iff (F and e(p)) or X > t(p); quantifying over
+  tails gives exactly (1). Constrained cost: with i the first reachable
+  position above A and a straddling shortcut [l, j], x_l ≤ A < x_i gives
+  y_j < x_i, so the route can enter at i. Matches `priceSplice`.
+* Lower bound: no internal trunk shortcut exists, the terminal step is
+  free, and path j's minimum equals the number of x_i below z_j, which
+  encodes m independent ranks.
+
+Remark (mine). The note's own scope line is the right caution: the shared
+bound charges the size of the continuation graph, not the number of labels,
+and each trunk position enabled still becomes two marked labels in the
+recursive minor. Nothing here bounds the marked fraction away from one, so
+criterion (3) of EXCHANGE_SCREEN is untouched.
