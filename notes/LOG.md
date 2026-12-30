@@ -1,5 +1,7 @@
 # Research log
 
+[Merge two bases](projections/PRICE_MERGE.md) in one comparison per disagreement on one side, retaining the better count at every threshold. Different easy matroids can cover different prefixes.
+
 [One spare pair or two passes](projections/QUARTER_REPLAY.md) lets directed rounding reach the exact optimum. Any unpaired label can be the next endpoint. Finding its partner cheaply remains open.
 
 [Directed rounding](projections/DIRECTED_ROUNDING.md) preserves every Hall certificate and rounds every surviving prefix in the favourable direction. [A dual layering](projections/TRANSFER_LAYERS.md) prices movement already available from comparisons.

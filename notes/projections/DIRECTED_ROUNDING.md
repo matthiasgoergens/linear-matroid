@@ -1,5 +1,7 @@
 # Round toward the cheaper endpoint
 
+[Merge two bases](PRICE_MERGE.md) in one comparison per disagreement on one side, retaining the better count at every threshold. Different easy matroids can cover different prefixes.
+
 [One spare pair or two passes](QUARTER_REPLAY.md) suffice to reach the optimum on strict half starts. The spare pair also handles non-strict starts.
 
 [Before rounding](TRANSFER_LAYERS.md) we can optimise how far to

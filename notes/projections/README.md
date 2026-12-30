@@ -63,6 +63,7 @@
 * [`PREFIX_BLOCKS`](PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis
 * [`PREFIX_REBUILD`](PREFIX_REBUILD.md) — Rebuild a prefix after contracting a newly elected outsider
 * [`PREFIX_ROWS`](PREFIX_ROWS.md) — Two copies and the circuits of an unknown order
+* [`PRICE_MERGE`](PRICE_MERGE.md) — Merge two forecasts without knowing the optimum
 * [`PROFILE_DISTANCE`](PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
 * [`PROFILE_RECORDS`](PROFILE_RECORDS.md) — Record highs are exactly distinct nominations
 * [`PROJECTED_ARRIVAL`](PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components

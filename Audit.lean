@@ -4928,3 +4928,6 @@ open LinearMatroid
 #print axioms QuarterReplay.endpoints
 #print axioms QuarterReplay.spare
 #print axioms QuarterReplay.finish
+#print axioms PriceMerge.merge
+#print axioms PriceMerge.envelope
+#print axioms PriceMerge.retire

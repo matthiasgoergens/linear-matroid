@@ -699,6 +699,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICE_CONTACTS`](prices/PRICE_CONTACTS.md) — When a hidden matching must nest
 * [`PRICE_DIFFERENCES`](prices/PRICE_DIFFERENCES.md) — Encode the jumps of dual prices along an exchange forest
 * [`PRICE_LISTS`](lower-bounds/PRICE_LISTS.md) — How many separate price lists does a reduction need?
+* [`PRICE_MERGE`](projections/PRICE_MERGE.md) — Merge two forecasts without knowing the optimum
 * [`PRICE_REGIONS`](ideals/PRICE_REGIONS.md) — Compare whole price forecasts instead of individual quotas
 * [`PRICE_ROUNDS`](repair/PRICE_ROUNDS.md) — Exact repair with a subpolynomial price for dense errors
 * [`PRICE_ROUTES`](prices/PRICE_ROUTES.md) — Routing exchange pairs through ordered prices
