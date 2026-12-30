@@ -1121,3 +1121,4 @@ import LinearMatroid.RecordScan
 import LinearMatroid.PrefixRebuild
 import LinearMatroid.BatchRebuild
 import LinearMatroid.BatchCompression
+import LinearMatroid.BatchInsertion

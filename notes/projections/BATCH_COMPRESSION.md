@@ -1,5 +1,7 @@
 # Shrink failures before contracting them
 
+[Reinserting a missed label](BATCH_INSERTION.md) charges failures to winners one level down and isolates a sufficient moment bound on retry indices.
+
 In [batch rebuilding](BATCH_REBUILD.md) we paid for every failed
 label. A second pass can replace the failures by a smaller set
 **without giving up any of the guaranteed decrease**. It matters

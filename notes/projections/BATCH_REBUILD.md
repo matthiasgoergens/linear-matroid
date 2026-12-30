@@ -1,5 +1,7 @@
 # Contract the entire batch, including the losers
 
+[Reinserting a missed label](BATCH_INSERTION.md) charges failures to winners one level down and isolates a sufficient moment bound on retry indices.
+
 [Compressing the failures](BATCH_COMPRESSION.md) preserves the guaranteed decrease and improves the loss factor under a local winner condition.
 
 [Prefix rebuilding](PREFIX_REBUILD.md) handled a fixed number of

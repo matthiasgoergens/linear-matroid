@@ -1,5 +1,7 @@
 # Research log
 
+[Reinserting a missed label](projections/BATCH_INSERTION.md) charges failures to winners one level down and isolates a sufficient moment bound on retry indices.
+
 [Compressing the failures](projections/BATCH_COMPRESSION.md) preserves the guaranteed decrease and improves the loss factor under a local winner condition.
 
 [Contracting whole batches](projections/BATCH_REBUILD.md) handles unbounded local winner counts and improves the general menu loss allowance to order n/(log n · log log log n).

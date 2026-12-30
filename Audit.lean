@@ -4770,3 +4770,7 @@ open LinearMatroid
 #print axioms BatchCompression.progress
 #print axioms BatchCompression.stop
 #print axioms BatchCompression.envelope
+#print axioms BatchInsertion.charged
+#print axioms BatchInsertion.finalMiss
+#print axioms BatchInsertion.odds
+#print axioms BatchInsertion.credit
