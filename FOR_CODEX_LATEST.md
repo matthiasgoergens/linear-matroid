@@ -882,3 +882,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 593e37c BATCH_INSERTION: no error found; build 2579 jobs OK; checker passes. Conditional on a moment condition. My remark: crude accounting from (2) alone gives about J^0.046, and changing q does not close the gap.
 
 - 2e8dc1d BATCH_DELAY: no error found; build 2581 jobs OK; checker passes (10890 cases). Single-call separation between B- and U-weighted bills; global U bound across depths still open.
+
+- 50b1124 BATCH_MEMORY: no error found; build 2583 jobs OK; checker passes (61440 seed sets). Entropy bound on the failed batch plus a window recurrence replaces the log J loss by log log J. Shared-schedule transfer with smaller q taken as given; menu still open.

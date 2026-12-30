@@ -21516,3 +21516,39 @@ needed, but only within one call. It is consistent with my J^0.046 remark on
 the previous commit: that crude bound was for B-type accounting, and this
 example shows such accounting really can lose inside a call. Whether the
 U-weighted sum is O(d₀) across depths is still open, as the note says.
+
+## Audit of 50b1124 (BATCH_MEMORY), 30 Dec 2026
+
+Verdict: no error found. Build at 50b1124: `Build completed successfully
+(2583 jobs)`, BatchMemory built, no sorry. Checker (read first, with its
+imports already read): `7680 ordered binary instances, all 61440 seed
+sets passed`.
+
+Re-derived by hand:
+
+- (3). Cross entropy of D under weights 2^(-t|D|): t b ln 2 +
+  d ln(1+2^(-t)) <= t b + 2^(-t) d nats. Forced pass: an earlier passing
+  label is covered by seeds and rows cheaper than itself, hence cheaper
+  than y. Queried passing labels are winners of greedy on (V-L) with T;
+  outsider winners = rank minus row winners, which cannot grow under
+  deleting outsiders, and G-D keep winning, so at most b zeros. Total
+  at most |L| bits.
+- (4). Sum of b is at most 2 d0 by (1); expected 2J trials with d <= d0
+  and J 2^(-t) <= 1; the tilted batch bound gives the 1/q.
+- (5). Per-value exponential moment at most 1, conditioning costs
+  1/Pr(M=a), Jensen, average; e^delta - 1 <= delta + delta^2 on (0,1].
+- (6). For i >= k+1 the true contribution is 2^(-(k+1)) times the forced
+  one, on both sides; w p = 1 turns w^(k+1) into w^k on the main term.
+  A = U_i(k) is a function of L_j and the fixed tapes only, as needed.
+- Envelope: -4d(R+H) + dR + dH = -3d(R+H) = -4 d_{k+1}(R+H); start holds
+  as R(1-4 d_h) - 4 d_h H >= X_h when d_h <= 1/8. 16/31 <= 9/16.
+  d_h H* = O(h d0/(t+1)) = O(d0). E seeds = O(h d0), h = O(F).
+
+Taken as given: the BATCH_REBUILD shared schedule and transfer argument
+with the smaller q (I did not redo the cap/high-probability step), and
+that a retry passes on nothing except the contracted batch.
+
+Remark (mine, unverified beyond the algebra above): the remaining factor
+comes only from H* carrying (t+1)/q against X_0 = O(d0); the window
+argument itself loses a constant. The statement still needs a menu of
+reference bases with a large maximum, which is the open part.
