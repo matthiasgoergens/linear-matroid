@@ -1,5 +1,7 @@
 # Research log
 
+[Structural row nominations](projections/PIVOT_CUT.md) use an unweighted greedy completion. A rank cut bounds losses without a supplied matching.
+
 [Sampling proposed winners](projections/TARGET_SPONSOR.md) screens menus whose sampled labels can each activate two rows and revoke earlier suggestions.
 
 [Independent depth limits](projections/BATCH_CAPS.md) remove the growing loss factor. For arbitrary matroids we can screen menus by O(n/log n) actual outsider wins in expected linear comparisons.

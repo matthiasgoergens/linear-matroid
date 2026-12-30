@@ -1129,3 +1129,4 @@ import LinearMatroid.BatchDirection
 import LinearMatroid.BatchStack
 import LinearMatroid.BatchCaps
 import LinearMatroid.TargetSponsor
+import LinearMatroid.PivotCut

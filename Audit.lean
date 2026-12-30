@@ -4805,3 +4805,4 @@ open LinearMatroid
 #print axioms TargetSponsor.report
 #print axioms TargetSponsor.count
 #print axioms TargetSponsor.move
+#print axioms PivotCut.cut

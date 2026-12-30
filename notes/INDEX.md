@@ -628,6 +628,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOT_COST`](prediction/PIVOT_COST.md) — When provisional exchanges force sorting
 * [`PIVOT_COVER`](certificates/PIVOT_COVER.md) — A linear comparison algorithm for covering improving exchanges
 * [`PIVOT_CUBE`](exchanges/PIVOT_CUBE.md) — One basis change restores many missing exchanges
+* [`PIVOT_CUT`](projections/PIVOT_CUT.md) — Let the matroid nominate the rows
 * [`PIVOT_DESCENT`](certificates/PIVOT_DESCENT.md) — Nearly minimum covers without learning the offending pairs
 * [`PIVOT_ESCAPE`](pivots/PIVOT_ESCAPE.md) — How many actual competitions can many pivots catch?
 * [`PIVOT_GAIN`](prediction/PIVOT_GAIN.md) — A single comparison as a test of a prior

@@ -1,5 +1,7 @@
 # Sample the labels we hope to win
 
+[Structural row nominations](PIVOT_CUT.md) use an unweighted greedy completion. A rank cut bounds losses without a supplied matching.
+
 The [depth cap theorem](BATCH_CAPS.md) tested a reference basis by
 sampling its rows. That can give a score of zero when a candidate
 correctly predicts many **replacements**. Instead sample the names
