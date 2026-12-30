@@ -930,3 +930,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 6da2e34 TRIM_SPLIT: no error found in the two deletion facts, the flat count, the conditional bound, (1) or the weighted version (2); build 2625 jobs OK; checker passes. FRACTIONAL_PROBES and REPAIR_FRONTIER taken as given. Fixed menus on U_{h,5h} still need ln m = Theta(n) even with error k = eps*h.
 
 - 141f4de SHELL_ROUNDS: no error found in the group count, decoding, the equal-norm lift, the size recurrence, the list counting or the split consequence (nu_D(X △ G) = 2d(X)); build 2627 jobs OK; checker passes. LATTICE_ROUNDS lifts and exposure freshness taken as given. A round lower bound only; adaptive preparation stays open.
+
+- 5c17653 MATRIX_ROUNDS: no error found in the matrix family count, positive definiteness, isolation, collision bound, decoding, size recurrence (x_j = 2x + lower order) or the (1 − o(1)) log log n round consequence; build 2629 jobs OK; checker passes. LATTICE_ROUNDS block argument and exposure taken as given. Unverified remark: exponents match those I recall for sorting in R rounds.

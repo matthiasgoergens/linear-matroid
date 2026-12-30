@@ -22567,3 +22567,51 @@ different family). The conditions of TRIM_SPLIT with fixed a, c and
 u <= n/4 fall under "t_l(D) <= n/4" with l = max(a, c), so that route
 now needs omega(1) rounds at linear work. It says nothing against
 adaptive preparation, as the note states.
+
+## Audit of 5c17653 (MATRIX_ROUNDS) — no error found in the parts checked
+
+Build at 5c17653: 2629 jobs, completed, no sorry reported.
+Checker (read first; imports check_boundary only), three lines of
+"support checks, label-type pairs, maximum multiplicity":
+`(3888, 6, 1)`, `(78732, 28, 1)`, `(49152, 496, 4)`.
+
+Re-derived by hand:
+
+- Matrix family. Low-rank count 2^(m^2 + m − r^2); greedy leaves
+  2^(r^2 − m) = 2^(9t^4 − t^3) choices, more than a since
+  log a <= 2t^4 − 6t^3.
+- B_i − B_j has binary rank 2 rank(K_i + K_j) >= d − 2r, and rational
+  rank is at least binary rank. D = C_j − B_i has z'Dz >=
+  (d+1)|z|^2 − (sum |z_k|)^2 >= |z|^2.
+- Placement. F is linear in the matrix, so with u = v the entry for
+  A[i,j] lands on the child's column j. Column sums of D are at
+  least 2, so entries move strictly forward in horizontal sum and the
+  parent is unitriangular. Margins: |2Cv| <= 4(d+1)q and
+  |v'Cv| <= 2(d+1)^2 q^2; omitted fraction at most 1/(2h) + 1/(4h).
+- Isolation. z' − z = F_D(v) − F_D(u) and the score difference is
+  (v−u)'D(v−u) by symmetry of D; identity row gives (d+1)|v|^2.
+- Collisions. Same side: at most q^(2r) solutions v. Cross side: D is
+  nonsingular, at most one. q^(2r−d) = 2^(6t^3 − 2t^4) <= 1/(aL).
+- Decoding. Actual positions with a common index share the shift
+  F_B(v), so the base scores differ by 2 v_i − (2s − 1).
+- Sizes. log(W^d H) = 2t^4 + O(t^3 log(ht)) and 2t^4 = x + O(x^(3/4)),
+  so x_j = 2x + O(x^(3/4) log x) and x_j >= 2x. Fixed R: a_R is about
+  L^(2^R − 1) times lower order factors, giving exponents 2, 4/3,
+  8/7 for nL. Growing R: x_R <= (1/4 + o(1)) log n. Decoding fraction
+  d_j q_j/(2 a_j) with log(d_j q_j) = O(x^(1/4)) is summable to o(1).
+- Round consequence. Truncating an expected-O(n) algorithm at R
+  rounds leaves it o(nL) comparisons, so it has finished with
+  probability o(1); expected rounds >= (1 − o(1)) R.
+
+Taken as given: the LATTICE_ROUNDS block argument and exposure
+(freshness of choices in clean children, "at most one clean parent
+per comparison"), and the SHELL_ROUNDS counting step audited last
+time.
+
+Remark (from memory, unverified). The exponents 1 + 1/(2^R − 1)
+coincide with the ones I recall for comparison sorting in R rounds
+(Häggkvist–Hell, Bollobás–Thomason, Alon–Azar). If that recollection
+is right it would be worth a sentence in the note on whether the
+matroid statement is implied by, implies, or is independent of the
+sorting bounds; the list/entropy form here looks stronger than a
+plain worst-case round bound in any case.
