@@ -21107,3 +21107,34 @@ Remarks, mine and hedged:
    outsider wins are dN ∼ n/ℓ, above its n/(ℓ log₂(2ℓ)) budget. So the
    family sits exactly in the open O(n/ℓ)-losses gap for these selectors,
    while remaining easy for an order chosen from the unweighted structure.
+
+## Audit of 6a8424d (RELEASE_GAPS) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2559 jobs)`,
+ReleaseGaps built, no sorry. Checker read (with its import) then run:
+`250800 gap scans passed`.
+
+Re-derived by hand (confidence medium-high; branching scan and cash-out as
+audited in ORDERED_RELEASE and RELEASE_SCREEN):
+
+- Round identity cl(P ∪ H_G) = cl(P ∪ {y in G cheaper than x}) holds on
+  any genuine path, successful or not; the right side is the span of P and
+  the local winners cheaper than x. With all winning gaps proposed, the rank
+  added in a round is at most the winners in that gap, so |H_G| ≤ |J_G|.
+- A winner w in gap x has every supported row cheaper than w inside P, so it
+  is covered at its own price; substituting into local greedy covers every
+  outsider by H and its cheaper T rows, with no independence across groups.
+- Validation: the final pass read-out is the ORDERED_RELEASE one, and
+  |T| − |H| ≤ |T| − r_Q(H), so dependence among charges only helps.
+- Retirement at |T| appends keeps at most 2m halvings on each path, so the
+  mass bounds over (k+1)n visits go through.
+- Plan count: Σ_G log₂(1+|U_G|) ≤ Σ|U_G| ≤ 2m for components.
+- Full-instance consequence: local winners, supports and gap counts all
+  shrink or merge under contraction of X−T; E Σ|U_G ∩ S| ≤ Am.
+
+Remark, mine: this removes the RELEASE_WINDOW family (one gap per summand),
+as stated. The scope section names the real remaining cost correctly: one
+full scan per gap. A summand whose k winning gaps grow with n — for instance
+the two-win chain of ORDERED_RELEASE repeated with wins spread over
+ω(1) gaps of one connected component — is the next test case, and the
+reference list is still assumed.
