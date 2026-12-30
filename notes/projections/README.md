@@ -88,6 +88,7 @@
 * [`TABLE_SAMPLE`](TABLE_SAMPLE.md) — Sampling twice to find all splitting columns
 * [`TALL_TABLE`](TALL_TABLE.md) — Many two-row searches on the same weights
 * [`TARGET_PIVOTS`](TARGET_PIVOTS.md) — One private pivot search per target
+* [`TARGET_SPONSOR`](TARGET_SPONSOR.md) — Sample the labels we hope to win
 * [`TRIPLE_TABLE`](TRIPLE_TABLE.md) — Three released rows via two kinds of table search
 * [`UNION_BARRIER`](UNION_BARRIER.md) — Even the union can force sorting
 * [`UNORDERED_ANCHORS`](UNORDERED_ANCHORS.md) — One pilot and unordered nominees

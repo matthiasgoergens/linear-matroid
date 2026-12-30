@@ -1,5 +1,7 @@
 # Constant overhead for screening by actual losses
 
+[Sampling proposed winners](TARGET_SPONSOR.md) screens menus whose sampled labels can each activate two rows and revoke earlier suggestions.
+
 Give each label an independent random depth limit at every call.
 All retries of that call use the same sample. Descendants impose
 their own limits as well. This resolves the interference term in

@@ -1000,6 +1000,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TALL_TABLE`](projections/TALL_TABLE.md) — Many two-row searches on the same weights
 * [`TAPER`](boundaries/TAPER.md) — Keeping packet errors from multiplying
 * [`TARGET_PIVOTS`](projections/TARGET_PIVOTS.md) — One private pivot search per target
+* [`TARGET_SPONSOR`](projections/TARGET_SPONSOR.md) — Sample the labels we hope to win
 * [`TENT_REPAIR`](batches/TENT_REPAIR.md) — Recurse on the marked keys too
 * [`TERMINAL_DATES`](general/TERMINAL_DATES.md) — Only terminal components need depth fields
 * [`TERMINAL_STARS`](general/TERMINAL_STARS.md) — Price only winners with crossing exchanges

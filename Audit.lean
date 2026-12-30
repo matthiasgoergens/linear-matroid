@@ -4801,3 +4801,7 @@ open LinearMatroid
 #print axioms BatchCaps.unique
 #print axioms BatchCaps.suffix
 #print axioms BatchCaps.absorb
+#print axioms TargetSponsor.amplify
+#print axioms TargetSponsor.report
+#print axioms TargetSponsor.count
+#print axioms TargetSponsor.move
