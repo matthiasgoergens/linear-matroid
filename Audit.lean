@@ -4812,3 +4812,5 @@ open LinearMatroid
 #print axioms CircuitSponsor.budget
 #print axioms CircuitSponsor.peel
 #print axioms CircuitSponsor.robust
+#print axioms LeafProxy.leaf
+#print axioms LeafProxy.transfer

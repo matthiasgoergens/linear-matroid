@@ -37,6 +37,7 @@
 * [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`HALF_RELEASE`](HALF_RELEASE.md) — Predict from the excess movement of two bases
 * [`HALF_VOTES`](HALF_VOTES.md) — One unit of prediction advantage per released label
+* [`LEAF_PROXY`](LEAF_PROXY.md) — Short releases after hidden changes of rank
 * [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
 * [`LINK_PEEL`](LINK_PEEL.md) — Finding useful pairs from one cheap set
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors

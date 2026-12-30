@@ -1,5 +1,7 @@
 # A prescribed extension per target is enough
 
+[Hidden changes of rank](LEAF_PROXY.md) allow different exceptions per price interval and charge a shared matrix error once per leaf.
+
 The [two-row rule](DOUBLE_PIVOT.md) generalises to every fixed k.
 There are two ingredients. We can afford k additional rows when
 we know **which** rows to try for each target. And we can find the

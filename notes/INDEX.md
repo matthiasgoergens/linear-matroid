@@ -444,6 +444,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LAYER_DEMAND`](adaptive-tests/LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list
 * [`LAYOUT_SLACK`](layouts/LAYOUT_SLACK.md) — How far does the optimum travel in a public order?
 * [`LAZY_PIVOTS`](pivots/LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?
+* [`LEAF_PROXY`](projections/LEAF_PROXY.md) — Short releases after hidden changes of rank
 * [`LEAKAGE_RATE`](rivals/LEAKAGE_RATE.md) — The exponential cost of missing interactions
 * [`LEVEL_PARTITION`](lower-bounds/LEVEL_PARTITION.md) — Why a hidden level cannot be encoded as a basis
 * [`LEVEL_REPLAY`](lower-bounds/LEVEL_REPLAY.md) — Learning a random level can cost the whole tower

@@ -1,5 +1,7 @@
 # Research log
 
+[Hidden changes of rank](projections/LEAF_PROXY.md) allow different exceptions per price interval and charge a shared matrix error once per leaf.
+
 [One prescribed extension per target](projections/CIRCUIT_SPONSOR.md) permits any fixed number of extra rows and covers short circuits behind a hidden contraction.
 
 [Two releases per name](projections/DOUBLE_PIVOT.md) charge only the overlap of two spanning sets and handle hidden pairs with shared errors.
