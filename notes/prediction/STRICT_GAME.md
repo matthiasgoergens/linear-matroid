@@ -1,5 +1,7 @@
 # Two disjoint bases suffice if we only guess winners
 
+[Quarter replay](../projections/QUARTER_REPLAY.md#a-comparison-problem-left-by-the-reduction) permits asking for disjoint exchange pairs with a feasible sequence of transfers instead of isolated guesses.
+
 [The surplus game](SURPLUS_GAME.md) allows projections instead of winner guesses by widening the rank window.
 
 [Flat prefixes](FLAT_GAME.md) can now be required as well for the universal problem.

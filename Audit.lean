@@ -4921,3 +4921,10 @@ open LinearMatroid
 #print axioms DirectedRounding.pair
 #print axioms DirectedRounding.preserve
 #print axioms DirectedRounding.compile
+#print axioms QuarterReplay.Caps.lattice
+#print axioms QuarterReplay.Caps.refineCuts
+#print axioms QuarterReplay.Caps.partner
+#print axioms QuarterReplay.replay
+#print axioms QuarterReplay.endpoints
+#print axioms QuarterReplay.spare
+#print axioms QuarterReplay.finish

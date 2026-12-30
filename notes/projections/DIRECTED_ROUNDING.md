@@ -1,5 +1,7 @@
 # Round toward the cheaper endpoint
 
+[One spare pair or two passes](QUARTER_REPLAY.md) suffice to reach the optimum on strict half starts. The spare pair also handles non-strict starts.
+
 [Before rounding](TRANSFER_LAYERS.md) we can optimise how far to
 move along already known comparisons, using a dual problem on layers.
 

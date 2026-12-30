@@ -742,6 +742,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PUBLIC_BUCKETS`](pivots/PUBLIC_BUCKETS.md) — One fixed balanced partition for a hard prior
 * [`PUBLIC_DENSITY`](cuts/PUBLIC_DENSITY.md) — One public basis nearly fills every set near the density floor
 * [`PURE_VOLUME`](pivots/PURE_VOLUME.md) — Hidden intervals without a stopping test
+* [`QUARTER_REPLAY`](projections/QUARTER_REPLAY.md) — One spare pair or two passes suffice to reach the optimum
 * [`QUOTA_FORECAST`](ideals/QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
 * [`QUOTA_FOREST`](heaps/QUOTA_FOREST.md) — Scheduling jobs on a tree of quotas
 * [`QUOTA_SCHEDULE`](heaps/QUOTA_SCHEDULE.md) — Choosing a nested relaxation by scheduling jobs
