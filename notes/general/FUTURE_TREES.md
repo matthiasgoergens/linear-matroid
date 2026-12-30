@@ -1,5 +1,7 @@
 # Pay for hidden splits by counting public continuations
 
+[Scanning the difference](CHANGE_SCAN.md) recovers all membership changes without either basis, paying only for swaps that fail to cancel.
+
 [Changing the packet basis](PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
 
 [Terminal dates](TERMINAL_DATES.md) isolate the depth cost in terminal

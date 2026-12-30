@@ -137,6 +137,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CHAIN_RANGE`](boundaries/CHAIN_RANGE.md) — How many winners can a region gain or lose?
 * [`CHAIN_SANDWICH`](entropy/CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
 * [`CHAIN_TIERS`](prices/CHAIN_TIERS.md) — The comparison rate can depend on the number of sorted lists
+* [`CHANGE_SCAN`](general/CHANGE_SCAN.md) — Find the changes without finding either basis
 * [`CHANNEL_ASSIGNMENT`](channels/CHANNEL_ASSIGNMENT.md) — Compare covariance rows using a regularised assignment
 * [`CHANNEL_BALLS`](channels/CHANNEL_BALLS.md) — Constant separation of covariance rows at a fixed time
 * [`CHANNEL_BANDS`](channels/CHANNEL_BANDS.md) — Use all posterior uncertainty scales together

@@ -4,6 +4,7 @@
 
 * [`AMBIGUOUS_FLOOD`](AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
 * [`CELL_CLOSING`](CELL_CLOSING.md) — Close whole cells to exploit a hidden interval partition
+* [`CHANGE_SCAN`](CHANGE_SCAN.md) — Find the changes without finding either basis
 * [`CHANNEL_RAMPS`](CHANNEL_RAMPS.md) — One spectral ramp per active label
 * [`CHUNK_PRICES`](CHUNK_PRICES.md) — One extra group of competitors per outsider
 * [`CUT_REPLAY`](CUT_REPLAY.md) — A distribution of competing blocks that tests every completion

@@ -4958,3 +4958,8 @@ open LinearMatroid
 #print axioms PacketDates.switch
 #print axioms PacketDates.threshold
 #print axioms PacketDates.changes
+#print axioms ChangeScan.outside
+#print axioms ChangeScan.cancellation
+#print axioms ChangeScan.realise
+#print axioms ChangeScan.tail
+#print axioms ChangeScan.levels

@@ -1,5 +1,7 @@
 # Pricing a basis by simultaneous adjacent swaps
 
+[Scanning the difference](../general/CHANGE_SCAN.md) recovers all membership changes without either basis, paying only for swaps that fail to cancel.
+
 [Frontier repair](FRONTIER_REPAIR.md) gives exact expected O(n log₂(2+K)) comparisons from a single transcript.
 
 Suppose we know a transitive order P of comparisons on an n-element
