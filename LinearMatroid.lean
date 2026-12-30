@@ -1137,3 +1137,4 @@ import LinearMatroid.ProfileRecords
 import LinearMatroid.FaceSurvival
 import LinearMatroid.OfflineSurvival
 import LinearMatroid.HiddenGrid
+import LinearMatroid.GridDefect

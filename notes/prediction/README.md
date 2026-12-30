@@ -30,6 +30,7 @@
 * [`FLAT_GAME`](FLAT_GAME.md) — Strict balance and flat prefixes together, even for one report
 * [`FOUR_REFERENCES`](FOUR_REFERENCES.md) — Four public bases suffice for the partial prediction test
 * [`FRACTIONAL_PROBES`](FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
+* [`GRID_DEFECT`](GRID_DEFECT.md) — Layouts that never quite fill a prefix
 * [`GROUP_ROWS`](GROUP_ROWS.md) — How many bits can approximate optimisation save?
 * [`GROWING_CONFLICTS`](GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
 * [`HIDDEN_GRID`](HIDDEN_GRID.md) — Two orders and a hidden partition

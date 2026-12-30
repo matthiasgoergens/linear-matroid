@@ -1,5 +1,7 @@
 # Two orders and a hidden partition
 
+[The rank defect test](GRID_DEFECT.md) permits approximate boundaries, even layouts with no filled interior prefix.
+
 The [offline test](OFFLINE_SURVIVAL.md) allows full hindsight on
 logarithmically many draws. Here **two draws suffice** under an extra
 condition on the gaps in one of them. One draw supplies a layout.

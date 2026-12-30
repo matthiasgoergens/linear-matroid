@@ -343,6 +343,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GRAPH_ANCHORS`](entropy/GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
 * [`GRAPH_ENTROPY`](entropy/GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
 * [`GREEDY_CONTRACTION`](projections/GREEDY_CONTRACTION.md) — Choose fractional contractions by running greedy on another matroid
+* [`GRID_DEFECT`](prediction/GRID_DEFECT.md) — Layouts that never quite fill a prefix
 * [`GRID_DEFICIT`](pivots/GRID_DEFICIT.md) — Transfer the full prediction budget across a grid
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
 * [`GROUP_COLOURS`](projections/GROUP_COLOURS.md) — One proposed group and any two more rows

@@ -1,5 +1,7 @@
 # Research log
 
+[Layouts with prefix deficits](prediction/GRID_DEFECT.md) allow every interior prefix to miss rank and let the analysis skip runs of costly grid cells.
+
 [Two orders and a hidden partition](prediction/HIDDEN_GRID.md) give a two-draw decision criterion when long gaps in one order have small total basis diameter.
 
 [Choosing one basis in hindsight](prediction/OFFLINE_SURVIVAL.md) allows all logarithmically many hypothetical orders to be seen together, with an information bound for varying the basis.

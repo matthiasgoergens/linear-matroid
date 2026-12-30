@@ -4820,3 +4820,6 @@ open LinearMatroid
 #print axioms FaceSurvival.tail
 #print axioms OfflineSurvival.tail
 #print axioms HiddenGrid.total
+#print axioms GridDefect.skip
+#print axioms GridDefect.refine
+#print axioms GridDefect.charge
