@@ -315,6 +315,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FULL_PAIRS`](rivals/FULL_PAIRS.md) — Pair both bases completely before seeing the weights
 * [`FUTURE_TREES`](general/FUTURE_TREES.md) — Pay for hidden splits by counting public continuations
 * [`GAP_COMPONENTS`](trees/GAP_COMPONENTS.md) — One correction for an arbitrary matroid relaxation
+* [`GAP_FLAGS`](projections/GAP_FLAGS.md) — Learn the new directions at a gap
 * [`GAP_FORECAST`](general/GAP_FORECAST.md) — Deterministic exact optimisation by forecasting the gaps left behind
 * [`GAP_HEIGHT`](structure/GAP_HEIGHT.md) — Pay for small gaps locally and large gaps by their height
 * [`GAP_LOCALIZATION`](general/GAP_LOCALIZATION.md) — Locate unresolved exchanges in small public blocks

@@ -1,5 +1,7 @@
 # Guess when the competitors win
 
+[Learning only the new directions](GAP_FLAGS.md) uses the rank profile after contracting guessed winners and charges for inversions between gaps.
+
 [Learning gaps in parallel](DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
 
 [Two uniform scans](RELEASE_WINDOW.md) can pay almost the whole

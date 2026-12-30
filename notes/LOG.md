@@ -1,5 +1,7 @@
 # Research log
 
+[Learning only the new directions](projections/GAP_FLAGS.md) uses the rank profile after contracting guessed winners and charges for inversions between gaps.
+
 [Learning gaps in parallel](projections/DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
 
 [Guessing winning gaps](projections/RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.

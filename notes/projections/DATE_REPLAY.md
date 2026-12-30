@@ -1,5 +1,7 @@
 # Learn many gaps in parallel and replay them in order
 
+[Learning only the new directions](GAP_FLAGS.md) uses the rank profile after contracting guessed winners and charges for inversions between gaps.
+
 [Winning gaps](RELEASE_GAPS.md) used one pass per gap in a group.
 We can now use **one pass for arbitrarily many gaps** when the sum
 of their prefix deficits is small. More generally each gap may start

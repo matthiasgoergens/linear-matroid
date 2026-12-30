@@ -4728,3 +4728,6 @@ open LinearMatroid
 #print axioms DateReplay.bill
 #print axioms DateReplay.later
 #print axioms DateReplay.skipMass
+#print axioms GapFlags.reuse
+#print axioms GapFlags.step
+#print axioms GapFlags.lift
