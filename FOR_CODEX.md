@@ -22894,3 +22894,53 @@ note: equality |P △ G| = 2D with D > 0 occurs in exactly one of its
 35478 cases, so the factor 2 is attained but rare at that size. For
 the main question the open item is unchanged: a guess z with
 D = o(n w) and cheap layers on every instance.
+
+## Audit of 6202e94 (FLAG_RADIUS) — no error found
+
+Build at 6202e94: 2645 jobs, completed, no sorry reported.
+Checkers (read first; check_flag_radius has no project imports,
+check_flag_paths imports it):
+`4096 matrices, 98304 orders, 46303 layer selections, 173376 witness
+orders` and `576000 nested pair and order combinations`.
+
+Re-derived by hand:
+
+- (1). |Y △ W| = |Y| + r(E) − 2(r(E) − |W ∩ S|); exact when S is a
+  prefix. Total error is the sum over thresholds since both families
+  are nested.
+- Nesting. a(P∩Q) + b(P∪Q) <= a(P) + b(Q) from submodularity of a
+  and the quotient inequality on Q inside P∪Q; sizes are modular, so
+  the union minimises the later objective and the largest later
+  minimiser contains P.
+- Half inequalities. Adding U to P_(i−1) gives 2 r_A(U) >= |U|;
+  removing U from P_i gives r_B(T) − r_B(T−U) <= |U|/2, hence
+  r_B*(U) >= |U|/2.
+- Layer lemma. Abel summation gives half the positive weight for a
+  maximum A-basis of the positives and half the negative weight for
+  the omitted B*-basis. (B/N)* = B*|T− so the kept negatives are a
+  basis of B/N; the quotient inequality makes them independent over
+  N in A. Value at least c(T)/2 for every c, so separation applies.
+- Hard law. Spanning of P_i by the chosen prefix in M_i persists to
+  later quotients; independence of S_i over P_(i−1) in M_(i−1) lifts
+  to every earlier M_j. Inside P_j only chosen labels win, so the win
+  probability is at most 1/2; outside P_j chosen labels win, so it is
+  at least 1/2 (unchosen ones may also win, which only helps). The
+  proposed bits are medians and lose exactly R on every such order.
+- Buckets. More red buckets before a blue bucket means a larger
+  contraction, and fewer blue buckets before a red one means a larger
+  dual contraction, so both chains are quotients; H_j is the optimum
+  of path j.
+- Uncrossing. b(T) − b(S) <= a(T) − a(S) for nested S, T is the
+  quotient inequality; the remaining terms are symmetric.
+
+Taken as given: the attainment claim for the grid ("increasing z in
+blue buckets, decreasing in red" reaches (1) at every step of every
+path) beyond what check_flag_paths exercises, and SCORE_LAYERS'
+2R consequence audited last round.
+
+Remark. The theorem quantifies my standing remark about
+price-oblivious forecasts: for one uniform matroid of rank d the
+radius is min(d, n − d), so on U_{h,5h} any forecast made without
+comparisons is wrong on h labels, as many as there are winners. The
+note says there is no such bound after comparisons; that is exactly
+where the open problem sits.

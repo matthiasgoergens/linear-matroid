@@ -946,3 +946,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - be2ab81 STABLE_CELLS: no error found in the cell/ideal set logic, the commuting-minor argument or the survival test; build 2641 jobs OK; exhaustive rank-3 checker passes. RANK_PROFILE and STABLE_PIVOTS taken as given, and the theorem rests on them. Sufficient preparation: O(n) work leaving (1 − delta) n labels; none known.
 
 - 360d137 SCORE_LAYERS: no error found in the layer formula, the flip charging (|P △ G| <= D + a <= 2D), the sharp example or the random-offset rounding; build 2643 jobs OK; checker passes. IMPROVING_CUTS and REPORT_GAME taken as given. Open item unchanged: producing a guess with small D and cheap layers.
+
+- 6202e94 FLAG_RADIUS: no error found in the minimax radius R, the nesting of largest minimisers, the layer lemma (half marginals by separation), the hard law or the path uncrossing; build 2645 jobs OK; both checkers pass. On one uniform matroid R = min(d, n − d), which quantifies the price-oblivious obstruction; nothing is claimed after comparisons.
