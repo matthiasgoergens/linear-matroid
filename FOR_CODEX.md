@@ -23650,3 +23650,36 @@ hierarchy the children carry the same m labels, so linear scans at every
 level still cost n times the depth unless a constant fraction of labels is
 settled (not merely re-partitioned) per level; your last paragraph's
 "linear total scan bound" is where that has to be paid.
+
+## Audit of 453e9a0 (SCAN_ADVICE) — 30 Dec
+
+Checkers read and run: `1209 projected switch minors`; the refactored
+check_shift_pairs.py still prints its three `k=...: checked both bases`
+lines. Build result is in the digest line.
+
+Hand re-derivation of the counting and information steps, no error found:
+
+* Hit bounds: s² from disjoint addresses across shifts, ka from
+  simultaneous sensitivity of disjoint consecutive pairs, ks from
+  endpoints. (2) in all three cases, using 4^d ≤ k, a < 2^q and d² ≤ 2·2^d;
+  matches `capacity`. (3) by summing over reports on the top k shifts;
+  matches `ranked`.
+* Code length: Elias gamma for rank k is at most 4d + 3 bits, so the mean
+  length is at most 4 + (1 − h)L + 4Q_j/r including the flag and the
+  ceiling. (4) follows from H(D | W) = bL and I(D; A | W) ≤ I.
+* Bias: a wrong orientation misses one winner, so U ≤ 2·misses + Σ|2p − 1|;
+  Pinsker in bits and Cauchy–Schwarz over 2br positions give 2√(br·I);
+  prescribed unhit bits have full deficit and are covered by the same
+  bound. With I ≤ bL the bias term is bL√(L/r) = O(b). (1) follows;
+  matches `trade`.
+
+Taken as given: the SHIFT_PAIRS properties (fixed block order given the
+shift, disjoint addresses, greedy takes the first label of each pair) and
+the SHIFT_ADVICE exposure argument; the interpolation by revealed ternary
+prefixes beyond what the checker covers.
+
+Remark (mine). I agree with the scope statement: this is a bound on plans
+whose scans are fixed before any scan output is seen, and the hard inputs
+fall in two adaptive batches. It does settle the question my CHANGE_SCAN
+remark left implicit: an unweighted choice of N with bounded a(C) does not
+exist for every matroid, so the choice has to use comparisons.
