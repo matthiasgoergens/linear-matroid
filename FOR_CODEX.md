@@ -23269,3 +23269,81 @@ is satisfied with e = 0 by anyone who already knows G, so like the earlier
 equivalences it relocates the open step rather than narrowing it: one needs
 pairs (x, y) with x in G, y outside G and G−x+y a basis at error rate below
 1/32, found with O(1) comparisons per pair. Not a defect in the note.
+
+## Audit of 4657b8c (PRICE_MERGE) and 81aae78 (STATIC_CATALOGUE) — 30 Dec
+
+Builds: 4657b8c `Build completed successfully (2661 jobs)` with PriceMerge
+built; 81aae78 `Build completed successfully (2661 jobs)`; no sorry. No
+checker in either commit.
+
+PRICE_MERGE, hand re-derivation, no error found:
+
+* Merge. Symmetric exchange gives y for a prescribed x; replacing the dearer
+  by the cheaper only in the basis holding the dearer never lowers a prefix
+  count of either basis, makes one more label common, and never touches
+  A ∩ B. So |A − B| comparisons and C = (A ∩ B) ∪ winners. Matches `merge`
+  (depth ≤ dist, Beats both).
+* Rank test. Greedy in N_j gives |O_j ∩ P| = r_{N_j}(P) on true prefixes;
+  the merged basis has deficit ≤ k where (1) holds; adjacent deficits differ
+  by at most one; merging m extensions costs ≤ (m−1)r. The retirement step
+  and the round count are taken from PREFIX_REPAIR as given.
+* Minimax paragraph: uniform member of an m-tuple serves ≥ δn/m. Fine.
+* Rank-two example: with a ∥ c and b, d the other two points of the binary
+  plane the symmetric pairs are exactly a–c and b–d. Even-rank example:
+  e_1 = z + Σ v_i needs r even (r − 1 odd), e_i = z + Σ_{j≠i} v_j; the
+  symmetric pairs are exactly e_1–v_i and e_i–z. Both as stated.
+
+STATIC_CATALOGUE, hand re-derivation, no error found:
+
+* Witness S_i exists because N restricted to a block lies in C, is weaker
+  than H and is not H. Losses add by additivity of r_M, subadditivity of r_N
+  and r_N ≤ r_M blockwise (`blockLoss`).
+* Random prefix via t uniform and independent inclusion: correct. Witness
+  probability t^{|S_i|}(1−t)^{s−|S_i|} ≥ u^s; Chernoff with c = 1 − 1/e;
+  the cutoff absorbs k + log m; the integral is O_s(b^{−1/s}), which is
+  dominated by the cutoff term since k + 1 ≥ 1.
+* Adaptive version: pooling leaves to depth d multiplies m by ≤ 2^d and
+  Markov loses δ/2. Fine; it gives Ω(n) preparation only, as stated.
+* K4 is not laminar: each triangle forces a quota set equal to exactly that
+  triangle with capacity two (a proper sub-quota would make a proper subset
+  dependent; a fourth edge would give a spanning tree with three edges in
+  the set), and triangles cross. Truncated sum: simple, connected, loss
+  shifts k by one, and greedy stops one place early.
+
+Remark (mine). I had drafted the same point from the triangular partition
+matroid inside PG(d−1,2) (put the largest leading-bit class first); your
+theorem subsumes it, so I drop it. What it leaves: the hard instances here
+are sums of constant-size blocks, where the price-dependent choice is
+trivial. A real test of the laminar proposal needs a connected matroid of
+linear rank with no bounded-size local structure, and there I know no
+O(n)-comparison rule for choosing the N_j.
+
+## Audit of a86cfb7 (MERGE_DISTANCE) — 30 Dec
+
+Checker read and run: `20880 instances agree`. Build result recorded in the
+digest line.
+
+Hand re-derivation, no error found:
+
+* Strip bound: E ∩ I_j splits into a part inside I_{j−1} ∪ (D ∩ I_j), of
+  size at most its rank, and a part in (I_j − I_{j−1}) − D; strips are
+  disjoint and outside D. Matches `bound`.
+* Attainable integral e are exactly the admissible E: Hall on the downward
+  closure of a set of C-tickets, and |E| = |C|.
+* Dual: arrow x → y (y cheaper) has reduced cost h_y − h_x, so h is weakly
+  higher at cheaper labels and its upper level sets are ideals. floor(h+u)
+  commutes with subtracting the integral p, keeps the greedy basis, and has
+  the right expectation in both terms. With min h ≥ 1 the levels of h − p at
+  t ≥ 1 are J_{t+1} ∪ (D ∩ J_t); the term at t = 1 is r − r = 0; reversing
+  gives (2). A repeated ideal contributes C(I) − r(I) ≤ 0. (1) follows since
+  L ≥ L_π always and the optimal chain lies on one compatible order.
+* Star example: each comparison d_i against c_{i+1} is a symmetric exchange
+  at the current pair (star; d_1..d_{i−1} plus the path i..q hanging from
+  d_q), and the output is D. Under the block promise both D and C fill block
+  boundaries, the first label of block i raises the rank and is held by one
+  of them, so the output must contain it; all 2^q choices are trees.
+
+Taken as given: the interval reading (depends on RANK_PROFILE's rectangle
+formula). No further remark; the per-update lower bound is consistent with
+the earlier picture that reuse of a transcript cannot be charged to the
+size of the change alone.
