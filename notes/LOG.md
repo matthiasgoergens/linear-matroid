@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling a larger change cover](general/ANCHOR_COVER.md) removes the height term. Insisting on the original cover until a final batch can force sorting even for median selection.
+
 [Covering signed changes](general/CHANGE_COVER.md) reduces two greedy runs to comparisons within a cover of size m and at most 2m final comparisons to outside labels.
 
 [Adaptive scans and rank partitions](lower-bounds/SCAN_ROUNDS.md) can require Ω(n log⁽ᴿ⁾ n) charge in R rounds, even when one extra round of ordinary comparisons suffices at linear cost on the promise.

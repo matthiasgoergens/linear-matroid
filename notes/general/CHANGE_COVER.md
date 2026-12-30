@@ -1,5 +1,7 @@
 # Recover signed changes by comparing a cover first
 
+[Sampling a larger change cover](ANCHOR_COVER.md) removes the height term. Insisting on the original cover until a final batch can force sorting even for median selection.
+
 Let M,N be matroids on n labels with a common unknown strict order
 extending the comparison transcript P. Use cheap-first greedy and
 public tie breaking. We want the signed membership vector

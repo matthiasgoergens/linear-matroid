@@ -4980,3 +4980,11 @@ open LinearMatroid
 #print axioms ChangeCover.move
 #print axioms ChangeCover.clip
 #print axioms ChangeCover.triangle
+#print axioms AnchorCover.missed
+#print axioms AnchorCover.tied
+#print axioms AnchorCover.window
+#print axioms AnchorCover.before
+#print axioms AnchorCover.first
+#print axioms AnchorCover.earlier
+#print axioms AnchorCover.finish
+#print axioms AnchorCover.glue

@@ -57,7 +57,7 @@ def solve(o, W, M, N, P, stats):
     return out
 
 
-def check(seed, stats):
+def check(seed, stats, solver=solve):
     rng = Random(seed)
     E = range(6)
     M, N = [rank_table([rng.randrange(8) for _ in E]) for _ in range(2)]
@@ -81,7 +81,7 @@ def check(seed, stats):
     W = next(set(w) for k in range(7) for w in combinations(E, k)
              if all(set(w) & edge for edge in graph))
     for o, ans in answers.items():
-        assert solve(o, W, M, N, P, stats) == ans
+        assert solver(o, W, M, N, P, stats) == ans
     return len(answers)
 
 

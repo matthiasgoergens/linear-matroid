@@ -1,5 +1,7 @@
 # Two extreme orders outside a vertex cover
 
+[Sampling a larger change cover](../general/ANCHOR_COVER.md) removes the height term. Insisting on the original cover until a final batch can force sorting even for median selection.
+
 [Covering signed changes](../general/CHANGE_COVER.md) reduces two greedy runs to comparisons within a cover of size m and at most 2m final comparisons to outside labels.
 
 [A projected solve](PROJECTED_SHORE.md) removes the set extrema term

@@ -26,6 +26,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ANCHOR_BARRIER`](prediction/ANCHOR_BARRIER.md) — Exactly how many labels must a duel inspect with prescribed anchors?
 * [`ANCHOR_BRIDGE`](projections/ANCHOR_BRIDGE.md) — One price from anywhere in the witness
 * [`ANCHOR_CHAIN`](heaps/ANCHOR_CHAIN.md) — Combining arbitrary local basis solvers with one nested heap
+* [`ANCHOR_COVER`](general/ANCHOR_COVER.md) — Remove the height cost by sampling a larger cover
 * [`ANCHOR_FILTER`](layouts/ANCHOR_FILTER.md) — One batched filter for all scales, and what can go wrong
 * [`ANCHOR_GAME`](ideals/ANCHOR_GAME.md) — What adaptive full anchor queries buy
 * [`ANCHOR_INFORMATION`](entropy/ANCHOR_INFORMATION.md) — Exact basis selection under hidden mixtures of product laws
