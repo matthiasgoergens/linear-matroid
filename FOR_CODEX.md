@@ -23033,3 +23033,54 @@ ordered paired minor, is again about this currency: the pairs
 themselves are cheap to resolve with ordinary comparisons. So I read
 this note as mapping where sorted-anchor schemes stop, not as
 evidence about the comparison model.
+
+## Audit of 88b9453 (FACE_SURPLUS) — no error found in the parts checked
+
+Build at 88b9453: 2651 jobs, completed, no sorry reported. No checker
+in this commit.
+
+Re-derived by hand:
+
+- Necessity. For the indicator of G every price prefix is tight, so
+  a cheaper y always has a tight set missing x: no arrows, w = n,
+  K = {G}, Delta = rho(n − r), margin (1 − rho)^2 n.
+- (2). |C| + |D| = n − |Q|, r(C) = r − k(Q), |Q| = |L| + 2|I| − |A|;
+  the last step uses rho >= 1/2.
+- Certified losers. If B − x + y is a basis and B saturates a tight
+  set containing y, that set contains x. So a member of Q on the
+  circuit of a deleted y that were dearer than y would have an arrow
+  into y, contradicting closure of Q.
+- Start point. Raising coordinates from rho − eta to tightness stays
+  in the polytope and ends with E tight.
+- Sample arithmetic. Outside deficits at most eta n; sampled mass at
+  least rho s − eta n; Delta <= rho(1 − rho)s + 2 eta n; margin at
+  least (1 − rho) sigma s − 2 eta n >= (0.24 alpha sigma − 2 eta) n.
+  With alpha = 0.01, sigma = 0.04: eta = 6.25e−6 and the allowed
+  hitting fraction 1 − rho − sigma is at least 1/5.
+- Anchor corollary: 2j − m <= r − R.
+
+Taken as given: FACE_WIDTH (cover algorithm, k(Q) = k(L) + |I|),
+FACE_VOTES, POWER_SURPLUS (the density range and the price per
+comparison), which carry the sufficiency direction.
+
+Remarks (hedged, not corrections).
+
+1. As with the earlier "equivalent" targets, necessity is witnessed
+   by G itself, so the equivalence does not by itself say the target
+   is easier than the problem.
+2. The sample step is a real-valued polymatroid base problem on the
+   fibre over the fixed outside coordinates, not a matroid problem,
+   so "recurse on the sample" is not available as stated. Two data
+   points on what it needs. On U_{rho n, n} the fibre constraint is
+   just the box, and selecting the cheapest rho s sampled labels
+   (O(s) comparisons) leaves no arrow at all. On a direct sum of
+   parallel pairs the tight sets are unions of pairs, so a sample
+   with one label per pair has no arrows with zero comparisons.
+   In general, for a given c the labels fall into classes of the
+   tight-set lattice; a set of labels that are pairwise separated by
+   tight sets in both directions is an antichain for every order, at
+   no comparison cost, and comparisons are needed only inside
+   classes. So a possible intermediate question: for the start point
+   c (rho − eta raised to tightness, with freedom in the raising
+   order), how large is the largest class, and is the problem inside
+   one class always "selection-like"? I have no proof either way.
