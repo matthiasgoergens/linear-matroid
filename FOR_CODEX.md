@@ -23683,3 +23683,44 @@ whose scans are fixed before any scan output is seen, and the hard inputs
 fall in two adaptive batches. It does settle the question my CHANGE_SCAN
 remark left implicit: an unweighted choice of N with bounded a(C) does not
 exist for every matroid, so the choice has to use comparisons.
+
+## Audit of 524798e (SCAN_ROUNDS) — 30 Dec
+
+Checkers read and run: `checked 1500 two-parent layouts`; the extended
+check_lattice_rounds.py prints its six lines including the two new h = 4
+lifts (`lift 1 3 4 labels 41472 ...`, `lift 2 2 4 labels 49152 ...`).
+Build result is in the digest line.
+
+Hand re-derivation of the exposure lemma and the induction, no error found:
+
+* E X ≤ s²/p because an active child holds two report labels. For s ≤ w²
+  this gives D·E X ≤ s (`tiny`).
+* Local scan, s > w²: activity of a block does not depend on the interiors
+  of other blocks (only their sets precede), so one witness per active block
+  gives a simultaneous packing and X ≤ a; then D·X ≤ D·w ≤ s if the length
+  q of a is below D, and D·X ≤ q·s otherwise (`scan`). The report's own
+  partial order is true for every layout at this history, so cross-block
+  constraints agree with the exposed block order.
+* Rank partition: each cut is straddled by at most one of the disjoint
+  intervals; at most 2w cuts touch large buckets and every other cut owns a
+  distinct small-bucket label worth at least D in the entropy sum, so
+  D·X ≤ 2s + entropy ≤ 2·charge (`buckets`). Revealed labels: 2bX ≤
+  4·charge/L (`damage`).
+* Induction: inactive children keep their law because no reply depends on
+  their interiors, nested layouts included. A clean pair costs exactly one
+  expected Hamming unit for any mask, giving Ω(nL) and the bound on
+  Pr[stop by R].
+* Size recursion: log₂(128L·b') ≤ 128L·b from b' = 48h²b²p³ with j ≤ b.
+
+Taken as given: the LATTICE_ROUNDS lift (partition by slope, at most one
+common child per pair, margins for the decoder), supported here by the
+checker.
+
+Remark (mine). Scope as I read it: reports with free internal adaptivity
+but only their outputs carried forward; at linear total charge about
+log* n rounds are forced, and R + 1 rounds do have linear total charge on
+the hard prior. So this is a statement about depth of such a scheme, with
+no superlinear consequence; it does line up with the H = 1 + log* n levels
+of the best known upper bound, which suggests a linear algorithm of this
+shape would have to make its levels cost geometrically less, not merge
+them.
