@@ -441,6 +441,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LAMINAR_SCREEN`](heaps/LAMINAR_SCREEN.md) — Using a laminar relaxation on an arbitrary matroid
 * [`LANDMARKS`](trees/LANDMARKS.md) — Comparing through hidden landmarks at every scale
 * [`LAST_BIT`](prediction/LAST_BIT.md) — Can a basis save one bit over identifying the order?
+* [`LAST_LABEL`](prediction/LAST_LABEL.md) — Leave the last label for a comparison
 * [`LATE_FLOOD`](general/LATE_FLOOD.md) — When an early failure needs later answers
 * [`LATE_SUPPORT`](exchanges/LATE_SUPPORT.md) — Making the last competitor lose
 * [`LATTICE_ROUNDS`](lower-bounds/LATTICE_ROUNDS.md) — Linear comparisons require at least doubly logarithmic rounds

@@ -1,5 +1,7 @@
 # Screening splits by peeling short circuits
 
+[Leaving one label for a comparison](LAST_LABEL.md) improves the menu penalty by a logarithmic factor when some proposal is tight.
+
 A long fundamental circuit can be a poor guide to the cost of a
 [sample test](SPLIT_SAMPLE.md). We can choose a different order
 just for the proof, even one that depends on the hidden optimum.

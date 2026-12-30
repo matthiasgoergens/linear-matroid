@@ -4844,3 +4844,6 @@ open LinearMatroid
 #print axioms PeelSample.reorder
 #print axioms PeelSample.triangular
 #print axioms PeelSample.detect
+#print axioms LastLabel.hall
+#print axioms LastLabel.last
+#print axioms LastLabel.earlier
