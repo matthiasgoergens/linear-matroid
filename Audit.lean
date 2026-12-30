@@ -4823,3 +4823,6 @@ open LinearMatroid
 #print axioms GridDefect.skip
 #print axioms GridDefect.refine
 #print axioms GridDefect.charge
+#print axioms SharedCells.common
+#print axioms SharedCells.corner
+#print axioms SharedCells.row

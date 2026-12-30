@@ -1,5 +1,7 @@
 # Research log
 
+[Shared cells](prediction/SHARED_CELLS.md) give a symmetric rank formula that charges a reversed pair once across arbitrarily many layout boundaries.
+
 [Layouts with prefix deficits](prediction/GRID_DEFECT.md) allow every interior prefix to miss rank and let the analysis skip runs of costly grid cells.
 
 [Two orders and a hidden partition](prediction/HIDDEN_GRID.md) give a two-draw decision criterion when long gaps in one order have small total basis diameter.

@@ -26,7 +26,7 @@ def check(n, rank, rng):
         seq = [x for a,b in zip(cuts,cuts[1:]) for x in price if x in pre[b]-pre[a]]
         grids.append((cuts, seq, solve(bases, seq)))
 
-    groups = changes = savings = 0
+    groups = changes = savings = strict = 0
     for hidden in partitions:
         face = {b for b in bases if all(len(b & cheap[i]) == ranks[cheap[i]]
                                        for i in hidden)}
@@ -34,6 +34,32 @@ def check(n, rank, rng):
         for cuts,seq,A in grids:
             Y = solve(face, seq)
             changes += len(A-Y)
+            shared = loss = dual = mixed = 0
+            for a,b in zip(cuts,cuts[1:]):
+                gain = 0
+                for c,f in zip(hidden, hidden[1:]):
+                    D = pre[a] | cheap[c]
+                    X = pre[b]-pre[a]
+                    Z = cheap[f]-cheap[c]
+                    g = ranks[D | (X & Z)]-ranks[D]
+                    w = ranks[D | X]+ranks[D | Z]-ranks[D | X | Z]-ranks[D]-g
+                    assert 0 <= g <= len(A & Y & X & Z) and w >= 0
+                    T = X & Z
+                    later = (e-pre[b]) | (e-cheap[f])
+                    dual_g = len(T)+ranks[e-(later | T)]-ranks[e-later]
+                    assert 0 <= dual_g <= len(T-A-Y)
+                    dual += dual_g
+                    fee = min(len(T & A)-g, len(T-Y)-dual_g)
+                    assert len((A-Y) & T) <= fee
+                    mixed += fee
+                    gain += g
+                    loss += w
+                assert ranks[pre[b]]-ranks[pre[a]]-gain <= d[b]
+                shared += gain
+            assert loss == ranks[e]-shared
+            assert (loss == 0) == (sum(d[i] for i in cuts) == 0)
+            assert len(A-Y) <= mixed <= min(loss,n-ranks[e]-dual)
+            strict += loss < sum(d[i] for i in cuts)
             best = {0: 0}
             for j,b in enumerate(cuts[1:],1):
                 costs = []
@@ -47,7 +73,7 @@ def check(n, rank, rng):
                 best[b] = min(costs)
             assert len(A-Y) <= best[n]
             savings += best[n] < sum(d[i] for i in cuts)
-    return groups, changes, savings
+    return groups, changes, savings, strict
 
 
 if __name__ == '__main__':
@@ -56,4 +82,4 @@ if __name__ == '__main__':
     for _ in range(20):
         cols = [rng.randrange(8) for _ in range(6)]
         results.append(check(6, lambda s: len(greedy(cols, (), s)), rng))
-    print('intervals, changes, strict savings:', *(sum(x) for x in zip(*results)))
+    print('intervals, changes, skip savings, cell savings:', *(sum(x) for x in zip(*results)))

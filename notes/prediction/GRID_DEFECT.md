@@ -1,5 +1,7 @@
 # Layouts that never quite fill a prefix
 
+[Shared cells](SHARED_CELLS.md) improve the endpoint charge on persistent disagreements using a symmetric rank formula.
+
 The [hidden grid](HIDDEN_GRID.md) uses a layout and a price order
 with a common basis filling certain prefixes of both. We can now
 allow **every interior layout prefix to miss rank**. The comparison

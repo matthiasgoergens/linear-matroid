@@ -871,6 +871,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SEPARATOR_WIRES`](prices/SEPARATOR_WIRES.md) — Long paths in a planar network cost a linear number of bits
 * [`SHARED_ANCHOR`](layouts/SHARED_ANCHOR.md) — One training sample for a whole hierarchy
 * [`SHARED_BOUNDARY`](boundaries/SHARED_BOUNDARY.md) — Sharing a boundary can still force sorting
+* [`SHARED_CELLS`](prediction/SHARED_CELLS.md) — A symmetric rank formula for disagreement between two orders
 * [`SHARED_EXCEPTIONS`](pivots/SHARED_EXCEPTIONS.md) — Pay for the whole refinement with one set of exceptions
 * [`SHARED_PADDING`](structure/SHARED_PADDING.md) — Almost every half is a basis, yet prediction is as hard as in general
 * [`SHARED_PILOT`](batches/SHARED_PILOT.md) — Pay for a common set of demands once
