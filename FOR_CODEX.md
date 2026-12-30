@@ -21732,3 +21732,46 @@ any preparation must extract Omega(n) bits about the order: with c
 comparisons a deterministic preparation yields at most 2^c menus, whose
 union is again a menu. On uniform matroids selection does that in O(n);
 the open part is doing it on every instance (1).
+
+## Audit of 4e3e757 (TARGET_SPONSOR), 30 Dec 2026
+
+Verdict: no error found in the steps I re-derived. Build at 4e3e757:
+`Build completed successfully (2593 jobs)`, TargetSponsor built, no
+sorry. Checker (read first; random, seed 2648): `200 inputs, two
+policies, 128 samples each. Revocations, padding, dependence: [15458,
+54308, 203043]`.
+
+Re-derived by hand:
+
+- Old theorem as a special case. With R(S) = B n S and U = X n S, row
+  winners lie in S and outsider winners of F_B(X n S) persist in
+  F_B(X), so loss <= d_B(X).
+- Example. After projecting to U the copies of rows outside U are
+  loops, the first min(k,|U|) extra columns win, the rest of the rank
+  is filled by copies of U, all sampled; rows never win.
+- Padding. |T| + |P| = |U| and |T| >= |S n F_B(U)| give |P| <= loss.
+  Q/P is the release of U - P, so its winners lie in F_B(U); sampled
+  labels outside T are spanned by earlier T labels; hence d <= loss.
+  P is disjoint from S because S lies in the closure of T in Q.
+- Sensitivity. |F(A) - F(B)| <= |A - B| (`move`) gives
+  -b <= Z(S+x) - Z(S) <= 3.
+- Tail. Increments (bit - p) times a difference of size at most c,
+  E exp(lambda u) <= exp(lambda^2 p c^2), total exp(lambda^2 m c^2).
+  The union bound is over exp(Dm/K) entries only, so large K works.
+- (3). R(S'+x) is inside R(S') plus two rows, F is monotone, and the
+  indicator of x in F_B(R(S'+x)) does not read x's coin.
+- Winners of any contraction of M are winners of M.
+
+Taken as given, not audited by me: the two-row report algorithm at
+linear cost (PAIR_ENERGY "getting the reports", resting on TABLE_ROUTE),
+adaptive set minima for F_B(R(S')), and the BATCH_CAPS learner run over
+exp(O(m)) states (entry, U) with the padded row set T. Confidence:
+medium for the full theorem (1).
+
+Remark (mine), updating the one under 52916d7: on U_{h,5h} with a
+random order the new benchmark needs an entry whose B holds about cm
+of the cheapest cm + O(Cn/l) labels. (At most about d outsiders can be
+among the winners, because the cheapest j outsiders are sampled only at
+rate p.) For a fixed B that has probability exp(-Omega(cm)), against
+exp(Dm/K) entries. So the menu must still depend on prices, but now
+only Omega(m) bits are forced rather than Omega(n).
