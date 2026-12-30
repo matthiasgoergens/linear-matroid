@@ -23172,3 +23172,62 @@ pairs are compared. I withdraw that suggestion.
 
 Taken as given: that the example meets the POWER_SURPLUS structural
 promises for large parameters.
+
+## Audit of e1df85f (DIRECTED_ROUNDING, TRANSFER_LAYERS) — 30 Dec
+
+Build at e1df85f: `Build completed successfully (2657 jobs)`, DirectedRounding
+built, no sorry. Checkers read (with their imports) and run:
+`Counter({'moves': 1440, 'points': 936, 'strict': 320, 'integral': 168,
+'matroids': 68, 'strict_dense_half': 1})`,
+`Counter({'moves': 6330, 'points': 4076, 'integral': 491, 'matroids': 405,
+'strict': 315, 'half_strict': 44, 'strict_dense_half': 30})` (the printed
+half-strict case is K4 with 16 bases, values 3, 6, 9 in units of 1/6, i.e.
+start 1/2, terminal 1 and 3/2 as the note says), and
+`7290 half-basis transfer problems passed`.
+
+Hand re-derivation, no error found:
+
+* Groups. With S the least tight set containing x and T the union of tight
+  subsets of S omitting x, S − T is exactly the class of x, with mass
+  r(S) − r(T). A fractional label therefore has a fractional partner.
+* The step. t > 0 because no tight set separates the pair; t ≤ 1 − c_y from
+  U = {y} and t ≤ c_x from U = E − x, so the box survives; the minimiser is a
+  new tight set separating x and y, so at most n − 1 comparisons. In the
+  half-integral case t = 1/2 exactly.
+* Prefix and tight-set guarantees follow directly from "mass only moves from
+  the dearer to the cheaper label inside one class".
+* Certificate identity: min(c,1−ρ) − min(1−c,ρ) = c − ρ in both cases, so
+  b(Z) − a(P) has the stated form; the three cases for x are right and match
+  `pair` / `preserve` in Lean. Lean proves monotonicity along any `Run` and
+  compiles a `Scheme` into a tree of depth ≤ dim; the existence of the
+  two-sided proposal (the geometric part) is an assumption of `Scheme`, as
+  the note says.
+* K4: the listed triangles are consistent (the three non-co-triangular pairs
+  ab, cd, ef are the perfect matchings); all proper nonempty sets have
+  rank > size/2; after comparing ab the triangles through the cheaper edge
+  avoiding the dearer become tight (mass 2) and separate both other pairs.
+  The same holds for cd and ef by symmetry of the argument.
+* TRANSFER_LAYERS. Weak duality: arrows never leave an upper layer and an
+  arrow with reward d crosses at least d layers. Lagrangian: coefficient of
+  f_xy is d − h_y + h_x, giving the difference constraints; translation of h
+  is free because c(E) = v(E) = r(E); the greedy basis gives the integral of
+  layer slack; floor(h+u) keeps integer differences and the minimum zero and
+  averages to the same integral. Forest/extreme-point argument and the
+  leaf-peeling grid claim are fine. Area inequality: a transfer from x to y
+  raises c on exactly pos(x) − pos(y) ≥ d prefixes. Complete transcript with
+  unit rewards: heights must be strictly monotone, the tightest choice has
+  the cheap prefixes as layers, so W = A_π(v).
+
+Taken as given: the relaxed-staircase paragraph (depends on the PAIR_SLACK
+layout), IDEAL_POLAR and the PREFIX_REPAIR cost bound used in the two
+consequences.
+
+Remark (mine, not a defect). Both results convert a good fractional point
+into a basis at cost ≤ n − 1; neither produces the good point. The Hall
+score here is measured against the hidden order, so monotonicity says the
+rounding does no harm, while the start c is still chosen without price
+information unless comparisons were spent on it. For TRANSFER_LAYERS, W is
+bounded by (number of layers) × max layer slack, so W within O(n) of a
+quadratic A_π(v) needs Θ(n) certified levels; your closing paragraph
+already says this. The open step is unchanged: O(n) comparisons that buy a
+start with linear expected score on the promised instances.
