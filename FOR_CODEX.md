@@ -23135,3 +23135,40 @@ whose possible-link graph has a Hamiltonian path for every outcome
 defeats every fixed pairing, as the uniform matroid does. I do not
 know whether random pairing inside classes always recovers a linear
 score; that seems the natural next test.
+
+## Audit of 86386bf (PAIR_SLACK) — no error found
+
+Build at 86386bf: 2655 jobs, completed, no sorry reported. No checker
+in this commit.
+
+Re-derived by hand:
+
+- Matroid. Complementing "at most gi + 1 in the first i levels"
+  gives "at most g(m − i) + 1 in the last m − i", so it is self-dual
+  up to reversal; v = 1/2 has prefix mass gi.
+- Symmetric proposals. c and 1 − c both under the prefix cap give
+  |c(first i levels) − gi| <= 1.
+- Hall bound. A transfer to the same or a later level never raises a
+  prefix, and within a run later levels are cheaper, so after the
+  first donor level every recipient with room in the rest of the run
+  is a successor. First level at most 2g * 1/2 = g; on the suffix
+  b − a = c − 1/2 summed is a difference of two prefix errors, at
+  most 2. So g + 2 per run, t(g + 2) in total, o(n) as L grows.
+- Directed moves. Greedy takes each run's later half: k levels into
+  run j the prefix count g(j−1)L + 1 + 2g(k − L/2) is within quota
+  iff k <= L, and the run ends exactly full. First run one extra,
+  last run one fewer. Winners outnumber losers by two in the first
+  run and the reverse in the last, so the stated pairing works and
+  yields the optimum: F = H = n/4. The reversed vector has
+  gL − 1 > gL/2 + 1 in the first half of the first run when gL > 4.
+
+This answers the question I posed in the FACE_FLOW audit, in the
+negative: here v is uniform with a single class, and every
+orientation-independent design, random or not, scores o(n), while
+price-directed pairs score n/4. So "random pairing inside a class"
+is not the right general design; whatever works has to commit to
+directions, which needs information about the order before the
+pairs are compared. I withdraw that suggestion.
+
+Taken as given: that the example meets the POWER_SURPLUS structural
+promises for large parameters.
