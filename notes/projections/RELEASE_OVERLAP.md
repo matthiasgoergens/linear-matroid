@@ -1,5 +1,7 @@
 # Two independent releases test for a productive batch
 
+[A matching of intervening winners](NOMINEE_DRIFT.md) is forced when a batch produces few distinct nominees. Its expected shortfall costs at most two per group.
+
 [Adaptive probes](PACKET_PROBE.md) — Two extra contractions can be chosen separately for each label after reading the other coins.
 
 [Sampling whole blocks](../sampling/BLOCK_SPONSOR.md) certifies membership for

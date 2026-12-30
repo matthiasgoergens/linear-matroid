@@ -43,6 +43,7 @@
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
+* [`NOMINEE_DRIFT`](NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
 * [`NOMINEE_GAPS`](NOMINEE_GAPS.md) — How much order is left between sampled winners?
 * [`NOMINEE_LAYERS`](NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
 * [`ORDERED_RELEASE`](ORDERED_RELEASE.md) — Learn the effect of competitors in a prescribed order

@@ -1,5 +1,7 @@
 # Research log
 
+[A matching of intervening winners](projections/NOMINEE_DRIFT.md) is forced when a batch produces few distinct nominees. Its expected shortfall costs at most two per group.
+
 [Adaptive probes](projections/PACKET_PROBE.md) — A test for universal linear comparisons asks whether two unread sample coins can knock out one tenth of projected winners.
 
 [Matrix translations](lower-bounds/MATRIX_ROUNDS.md) keep almost n bits hidden through (1−o(1)) log₂ log₂ n rounds of linear work. One extra round recovers the whole basis on these orders.

@@ -1,5 +1,7 @@
 # Can two more contractions knock out a sampled winner?
 
+[A matching of intervening winners](NOMINEE_DRIFT.md) is forced when a batch produces few distinct nominees. Its expected shortfall costs at most two per group.
+
 Here is a sufficient condition for exact optimisation in expected
 linear comparisons on **all matroids**. It asks about a sample of
 rank roughly one thousandth of the original. The constants are for

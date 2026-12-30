@@ -1148,3 +1148,4 @@ import LinearMatroid.TrimSplit
 import LinearMatroid.ShellRounds
 import LinearMatroid.MatrixRounds
 import LinearMatroid.PacketProbe
+import LinearMatroid.NomineeDrift

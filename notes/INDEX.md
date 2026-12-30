@@ -543,6 +543,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`NOISY_PIVOTS`](boundaries/NOISY_PIVOTS.md) — Chain pivots with hidden exceptions
 * [`NOISY_PROBES`](prediction/NOISY_PROBES.md) — Can a comparison recognise an exchange?
 * [`NOMINATION`](certificates/NOMINATION.md) — Repairing collisions in Borůvka nominations
+* [`NOMINEE_DRIFT`](projections/NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
 * [`NOMINEE_GAPS`](projections/NOMINEE_GAPS.md) — How much order is left between sampled winners?
 * [`NOMINEE_LAYERS`](projections/NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
 * [`OCCURRENCE_FILTER`](batches/OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid

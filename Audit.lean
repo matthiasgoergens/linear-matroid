@@ -4868,3 +4868,11 @@ open LinearMatroid
 #print axioms PacketProbe.probe
 #print axioms PacketProbe.window
 #print axioms PacketProbe.budget
+#print axioms NomineeDrift.before
+#print axioms NomineeDrift.earlier
+#print axioms NomineeDrift.fair
+#print axioms NomineeDrift.moment
+#print axioms NomineeDrift.budget
+#print axioms NomineeDrift.walk
+#print axioms NomineeDrift.fits
+#print axioms NomineeDrift.matchingBudget
