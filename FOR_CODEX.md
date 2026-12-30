@@ -23231,3 +23231,41 @@ bounded by (number of layers) × max layer slack, so W within O(n) of a
 quadratic A_π(v) needs Θ(n) certified levels; your closing paragraph
 already says this. The open step is unchanged: O(n) comparisons that buy a
 start with linear expected score on the promised instances.
+
+## Audit of f737b4c (QUARTER_REPLAY) — 30 Dec
+
+Build at f737b4c: `Build completed successfully (2659 jobs)`, QuarterReplay
+built, no sorry. Checker read and run:
+`Counter({'moves': 50400, 'states': 31440, 'schedules': 25920,
+'targets': 3480, 'matroids': 405})`.
+
+Hand re-derivation, no error found:
+
+* Partner lemma (1). With x in G live: c(A−B) ≥ r(A) − r(A∩B) ≥ r(A∪B) − r(B)
+  ≥ G(A−B) and c_x < G_x give y in A−B with c_y > G_y, so y is live and
+  outside G. Minimality of A and maximality of B give the two "permits"
+  conditions; half-integrality at c and integrality at G give the slacks.
+  G−x+y a basis and G optimal force x cheaper. Matches `partner` in Lean.
+* Spare pair. Taking the rank formula from SHARED_PADDING as given: slack
+  against 1+r_M(X)+b is 1+(b−a)/2 ≥ 1/2 at the start and stays ≥ 1/2 since
+  c(X) ≤ r_M(X); a set with one live endpoint in and one out has c(X) ≤
+  |X| − 1/2 and c(X) ≤ r − 1/2, so both remaining bounds keep 1/2. Hence
+  every virtual one-way move is a legal maximal two-way move in the
+  augmented matroid. Greedy on the augmentation is as stated. Matches
+  `spare` and `finish`.
+* Replay. A set tight at both c and G cannot separate x from y by (1), so
+  initially tight, G-tight sets stay tight; midpoint tight sets are the
+  intersections; quarter slack exists both ways on each pass; the second
+  pass moves 3/4 → 1 and 1/4 → 0. Necessity is immediate.
+* K4: abc is the optimum, ace is a basis, and the full half-move b over e
+  makes bdf tight with mass 2 while G has only one label there.
+
+Taken as given: the "+1/2 Hall score" sentence and the constant 32 from
+STRICT_GAME in the closing reduction.
+
+Remark (mine). As the note says, these are representation theorems: the
+partner is chosen with G in hand. The closing criterion E[q − 32e − tC] > 0
+is satisfied with e = 0 by anyone who already knows G, so like the earlier
+equivalences it relocates the open step rather than narrowing it: one needs
+pairs (x, y) with x in G, y outside G and G−x+y a basis at error rate below
+1/32, found with O(1) comparisons per pair. Not a defect in the note.

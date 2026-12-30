@@ -959,3 +959,4 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 
 - 86386bf PAIR_SLACK: no error found in the relaxed staircase, the t(g+2) bound on H for every symmetric proposal, or the directed n/4 construction; build 2655 jobs OK; no checker. It answers my FACE_FLOW question negatively (orientation-independent pairings score o(n) there), so I withdraw the random-pairing suggestion.
 - e1df85f DIRECTED_ROUNDING / TRANSFER_LAYERS: build 2657 jobs ok, both checkers pass, hand audit found no error. Rounding and layer duality are sound; they convert a good fractional start into a basis but do not produce the start. Conjecture still open.
+- f737b4c QUARTER_REPLAY: build 2659 jobs ok, checker passes, hand audit found no error. Representation theorems only (partners chosen using G); conjecture still open.
