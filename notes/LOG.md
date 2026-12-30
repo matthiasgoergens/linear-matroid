@@ -1,5 +1,7 @@
 # Research log
 
+[Two candidate partners per label](prediction/PIVOT_CHAINS.md) give a deterministic one-round prediction when nearly all labels belong to hidden adjacent pivotal pairs.
+
 [Local laminar helpers](prediction/AFFINE_HELPERS.md) have a sharp gain bound on the affine prior. Pairs attain it, and pooling the answers escapes it.
 
 [Two witnesses for a lost winner](general/WITNESS_TRANSFER.md) transfer errors from approximate helpers and give a joint detection test for linear comparisons.

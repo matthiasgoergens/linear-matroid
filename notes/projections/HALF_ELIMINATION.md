@@ -1,5 +1,7 @@
 # Eliminate hidden pairs by reserving half of each label
 
+[Two candidate partners per label](../prediction/PIVOT_CHAINS.md) give a deterministic one-round prediction when nearly all labels belong to hidden adjacent pivotal pairs.
+
 [Distinct replacement nominees](NOMINEE_LAYERS.md) remove the
 adjacency assumption for exact batches and allow repeated elimination
 without growing the number of copies.

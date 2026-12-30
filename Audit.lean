@@ -4994,3 +4994,6 @@ open LinearMatroid
 #print axioms AffineHelpers.force
 #print axioms AffineHelpers.count
 #print axioms AffineHelpers.stopped
+#print axioms TripleSwitch.volume
+#print axioms PivotChain.lift
+#print axioms PivotChain.limit

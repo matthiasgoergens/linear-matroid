@@ -52,6 +52,7 @@
 * [`PAID_TREES`](PAID_TREES.md) — A local test for linear comparisons
 * [`PARALLEL_SLOTS`](PARALLEL_SLOTS.md) — Parallel threshold tests paid for by fresh rank gains
 * [`PEEL_SAMPLE`](PEEL_SAMPLE.md) — Screening splits by peeling short circuits
+* [`PIVOT_CHAINS`](PIVOT_CHAINS.md) — Two candidate partners per label from three orders
 * [`PIVOT_COST`](PIVOT_COST.md) — When provisional exchanges force sorting
 * [`PIVOT_GAIN`](PIVOT_GAIN.md) — A single comparison as a test of a prior
 * [`POSTERIOR`](POSTERIOR.md) — How much do we need to learn per comparison?

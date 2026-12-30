@@ -1,5 +1,7 @@
 # Linear comparisons require at least doubly logarithmic rounds
 
+[Two candidate partners per label](../prediction/PIVOT_CHAINS.md) give a deterministic one-round prediction when nearly all labels belong to hidden adjacent pivotal pairs.
+
 [Adaptive scans and rank partitions](SCAN_ROUNDS.md) can require Ω(n log⁽ᴿ⁾ n) charge in R rounds, even when one extra round of ordinary comparisons suffices at linear cost on the promise.
 
 [Equal-norm directions](SHELL_ROUNDS.md) give nearly n bits of residual uncertainty and one extra round decoding at cost n+o(n).
