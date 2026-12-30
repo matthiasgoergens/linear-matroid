@@ -701,6 +701,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRODUCT_ROWS`](prediction/PRODUCT_ROWS.md) — One comparison short, with a linear allowance for mistakes
 * [`PROFILE_BUDGET`](exchanges/PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
 * [`PROFILE_DISTANCE`](projections/PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
+* [`PROFILE_RECORDS`](projections/PROFILE_RECORDS.md) — Record highs are exactly distinct nominations
 * [`PROFILE_THINNING`](exchanges/PROFILE_THINNING.md) — A single matching controls every release
 * [`PROJECTED_ARRIVAL`](projections/PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components
 * [`PROJECTED_PRIORS`](entropy/PROJECTED_PRIORS.md) — Paying entropy deficit on a projection

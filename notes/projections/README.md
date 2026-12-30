@@ -57,6 +57,7 @@
 * [`PREFIX_REBUILD`](PREFIX_REBUILD.md) — Rebuild a prefix after contracting a newly elected outsider
 * [`PREFIX_ROWS`](PREFIX_ROWS.md) — Two copies and the circuits of an unknown order
 * [`PROFILE_DISTANCE`](PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
+* [`PROFILE_RECORDS`](PROFILE_RECORDS.md) — Record highs are exactly distinct nominations
 * [`PROJECTED_ARRIVAL`](PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components
 * [`PROJECTION_HOLES`](PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
 * [`PROJECTION_WIDTH`](PROJECTION_WIDTH.md) — When can we afford all projections?

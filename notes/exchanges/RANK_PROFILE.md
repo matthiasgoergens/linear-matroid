@@ -1,5 +1,7 @@
 # Matching winners to losers by rectangular ranks
 
+[Record highs](../projections/PROFILE_RECORDS.md) characterise distinct nominations after a hidden release and give a test using the number of bases lost in a price split.
+
 [Learning only the new directions](../projections/GAP_FLAGS.md) uses the rank profile after contracting guessed winners and charges for inversions between gaps.
 
 [Learning gaps in parallel](../projections/DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.

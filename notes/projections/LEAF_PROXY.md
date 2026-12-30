@@ -1,5 +1,7 @@
 # Short releases after hidden changes of rank
 
+[Record highs](PROFILE_RECORDS.md) characterise distinct nominations after a hidden release and give a test using the number of bases lost in a price split.
+
 We can dispense with both the auxiliary structure and the prescribed
 groups in the [circuit test](CIRCUIT_SPONSOR.md) for a recursive
 sufficient condition. The algorithm receives just a reference basis B

@@ -4814,3 +4814,5 @@ open LinearMatroid
 #print axioms CircuitSponsor.robust
 #print axioms LeafProxy.leaf
 #print axioms LeafProxy.transfer
+#print axioms ProfileRecords.protect
+#print axioms ProfileRecords.simultaneous

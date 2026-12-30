@@ -1,5 +1,7 @@
 # Research log
 
+[Record highs](projections/PROFILE_RECORDS.md) characterise distinct nominations after a hidden release and give a test using the number of bases lost in a price split.
+
 [Hidden changes of rank](projections/LEAF_PROXY.md) allow different exceptions per price interval and charge a shared matrix error once per leaf.
 
 [One prescribed extension per target](projections/CIRCUIT_SPONSOR.md) permits any fixed number of extra rows and covers short circuits behind a hidden contraction.
