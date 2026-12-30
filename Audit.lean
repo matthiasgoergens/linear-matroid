@@ -4752,3 +4752,9 @@ open LinearMatroid
 #print axioms RecordScan.price
 #print axioms RecordScan.geometric
 #print axioms RecordScan.block
+#print axioms PrefixRebuild.hit
+#print axioms PrefixRebuild.descent
+#print axioms PrefixRebuild.rebuild
+#print axioms PrefixRebuild.project
+#print axioms PrefixRebuild.moment
+#print axioms PrefixRebuild.overflow

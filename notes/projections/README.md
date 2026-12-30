@@ -41,6 +41,7 @@
 * [`PARTIAL_STEP`](PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
 * [`PATH_WITNESS`](PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
 * [`PREFIX_BLOCKS`](PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis
+* [`PREFIX_REBUILD`](PREFIX_REBUILD.md) — Rebuild a prefix after contracting a newly elected outsider
 * [`PREFIX_ROWS`](PREFIX_ROWS.md) — Two copies and the circuits of an unknown order
 * [`PROFILE_DISTANCE`](PROFILE_DISTANCE.md) — How many intervals can a bad projection spoil?
 * [`PROJECTED_ARRIVAL`](PROJECTED_ARRIVAL.md) — Decide labels from the smaller of several arrival components

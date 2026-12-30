@@ -1,5 +1,7 @@
 # Pay less for early records
 
+[Recursive rebuilding](PREFIX_REBUILD.md) handles groups of bounded projected rank and even bounded local winner count.
+
 We can remove **the entire colour bill** in [class scale](CLASS_SCALE.md).
 One common random scan works even on the sparse classes that defeat
 [first-hit rules](FIRST_HIT.md). We keep changing the representative.

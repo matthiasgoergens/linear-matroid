@@ -1,5 +1,7 @@
 # Guess when the competitors win
 
+[Rebuilding a prefix](PREFIX_REBUILD.md) removes the gap advice and support bound for groups with a bounded number of actual outsider wins.
+
 [Learning only the new directions](GAP_FLAGS.md) uses the rank profile after contracting guessed winners and charges for inversions between gaps.
 
 [Learning gaps in parallel](DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.

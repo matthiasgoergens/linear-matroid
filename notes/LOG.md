@@ -1,5 +1,7 @@
 # Research log
 
+[Rebuilding a prefix](projections/PREFIX_REBUILD.md) permits any fixed number of local outsider wins per group, even with unrestricted row overlap and no winning gap predictions.
+
 [Discounted records](projections/RECORD_SCAN.md) remove the merge colour and multiplicity restrictions by letting each class change its representative repeatedly.
 
 [First successful thresholds](projections/FIRST_HIT.md) learn merge colours in a few passes and give a sharp single-scan bound on a sparse binary example.
