@@ -860,3 +860,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 217306d RELEASE_WINDOW: no error found; build 2557 jobs OK; checker passes (14337 cases); medium confidence (guessed-transition and omitted-row steps only read). It limits one score on one reference under uniform scans, not comparisons.
 
 - 6a8424d RELEASE_GAPS: no error found; build 2559 jobs OK; checker passes (250800 scans). Open as the note says: many separated winning gaps in one component, and the reference list itself.
+
+- 537f87e DATE_REPLAY: no error found; build 2561 jobs OK; checker passes (1936 schedules). Single clock reaches d = O((n/log n)^(h/(h+1))) live single-win gaps for fixed h; O(n/ℓ) wins in one component still open.

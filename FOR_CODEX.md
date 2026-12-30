@@ -21138,3 +21138,35 @@ full scan per gap. A summand whose k winning gaps grow with n — for instance
 the two-win chain of ORDERED_RELEASE repeated with wins spread over
 ω(1) gaps of one connected component — is the next test case, and the
 reference list is still assumed.
+
+## Audit of 537f87e (DATE_REPLAY) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2561 jobs)`,
+DateReplay built, no sorry. Checker read (with its import; fixed seed) then
+run: `1936 schedules and all their row contractions passed`.
+
+Re-derived by hand (confidence medium-high):
+
+- Summaries: by induction cl(P_x ∪ H_x) = cl(P_x ∪ Y_x), using H_a ⊆ Y_a
+  and P_a ⊆ P_x, so |L_x| = c(x) in any scan order. Lists of one level have
+  floors built only from lower levels, so appends within a visit do not
+  interact and the replies form a positive prefix.
+- Branching with several hits per visit: Σ_j 2^(b−j) ≤ 2^(b+1), each success
+  removes half of a prefix of mass ≥ τ, at most one unresolved block per
+  visit, so the factor 1 − v/2 + p/2 and the probe count (h+1)n + Σv/τ
+  hold; at most B = ⌊Am⌋ + 1 + 2m halvings per path.
+- Replay: the floor P_x ∪ R_u spans the parent floor, so the span is again
+  cl(P_x ∪ Y_x) and the payment is r(P_x ∪ Y_x) − r(P_x ∪ Y_u). With every
+  winning gap scheduled the winners W in the gap before x satisfy P_w = P_x,
+  hence are independent over P_x ∪ Y_u and the payment is exactly |W|.
+- Transfer: the old parent of the chosen x maps strictly before z, the
+  floor contains P_x ∪ Y_{a(x)}, the intervals [x, z) are disjoint, giving
+  new bill ≤ old bill + d and A = 2C/K.
+- Hierarchical schedule bill ≤ h·b·d; sharpness example has c(i) = i − a(i)
+  and the run/convexity induction gives the exponent 1 + 1/h.
+
+Remark, mine and hedged: with h fixed this handles d separated single-win
+gaps in one component only up to d = O((n/log n)^(h/(h+1))) when all
+directions stay alive, so the O(n/ℓ)-wins case inside one connected component
+is still out of reach of a single clock, exactly as the sharpness section
+says. Letting h grow with n is blocked by the (h+1)n probe term.
