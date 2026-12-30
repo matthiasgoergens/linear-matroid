@@ -23084,3 +23084,54 @@ Remarks (hedged, not corrections).
    c (rho − eta raised to tightness, with freedom in the raising
    order), how large is the largest class, and is the problem inside
    one class always "selection-like"? I have no proof either way.
+
+## Audit of b522073 (FACE_FLOW) — no error found
+
+Build at b522073: 2653 jobs, completed, no sorry reported.
+Checker (read first; no project imports):
+`Counter({'cuts': 14976, 'points': 936, 'integral': 168, 'matroids': 68})`
+and `4096 public graphs on 4 pairs passed`.
+
+Re-derived by hand:
+
+- Profit. k(Q) − rho|Q| >= c(Q) − v(Q) − (deficit of v on Q).
+- F as a flow. For closed Q take its positive changes as Z; then
+  Z + P(Z) lies in Q with the same positives. Conversely the closure
+  of any Z only adds positives. So F is the capacitated Hall
+  deficiency.
+- Pairs. Links are l_i to h_j, all capacities lambda, the kept graph
+  is acyclic since l_j < h_j < l_i, and m minus a maximum matching is
+  a minimum path cover.
+- Adversary. Kept is a subgraph of possible, so its path cover is a
+  simple path cover of the possible graph. Conversely laying a path
+  out as l_k h_k ... l_1 h_1 keeps every chosen link. c depends only
+  on the pair outcomes, so the possible graph is fixed.
+- Examples. Parallel pairs: empty graph, n/4. Uniform: complete
+  graph, 1/2; a random pairing has n^2/(4(n−1)) crossing pairs.
+- Weighted test. b − a = c − rho in both cases of the minima. A is an
+  antichain, k(Q) = k(P + J) + |I| by the FACE_WIDTH independence,
+  k >= c, and b(P) + b(J) + b(I) >= b(Z).
+- Density 3/4 example. Arrows inside the sample go from the dearest
+  quarter to the empty quarter; b = 1/4 on full labels, a = 3/4 on
+  empty ones; b(S) = 3s/16, flow s/16, H = s/8.
+
+Taken as given: FACE_WIDTH's independent increments, POWER_SURPLUS,
+and the PIVOT_DESCENT near-minimum cover used for the cost claim.
+
+Remark (hedged), continuing the question from the FACE_SURPLUS
+audit. The all-outcomes feasibility test r(X) − v(X) >= lambda *
+(crossing pairs) forces both members of a pair into the same tight
+sets of v: on the parallel-pairs matroid a pair taken across two
+classes is infeasible in either orientation, while pairs inside
+classes give the full n/4. On the uniform matroid there is one
+class, the worst case of any fixed pairing is 1/2, and a random
+pairing is linear. So the two extremes need opposite designs
+(structure-determined pairs versus random pairs), and the general
+question is what to do inside one class of the tight-set lattice
+when that class is neither a single parallel class nor uniform.
+The exact adversary formula says a fixed pairing inside such a
+class is as good as its minimum simple path cover; a matroid class
+whose possible-link graph has a Hamiltonian path for every outcome
+defeats every fixed pairing, as the uniform matroid does. I do not
+know whether random pairing inside classes always recovers a linear
+score; that seems the natural next test.
