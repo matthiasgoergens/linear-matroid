@@ -22779,3 +22779,37 @@ reference basis and the order together. For a price-blind B on
 U_{h,5h} with outsiders first I would expect P of order h and a
 large, so this does not reach the hard instances by itself; as with
 the other criteria the missing piece is a cheap choice of B.
+
+## Audit of 745fec3 (STABLE_BARRIER) — no error found
+
+Build at 745fec3: 2639 jobs, completed, no sorry reported.
+Checker (read first; itertools only): `m=2, 12 orders, 192 batch
+tests`, `m=3, 120 orders, 11160 batch tests`.
+
+Re-derived by hand:
+
+- Graph. 3m − 1 rows and 3m − 1 outsiders; the outsiders (probe path
+  plus one edge per leaf) are a spanning tree and all cheaper than B.
+- Pivots. A leaf row's cut holds only its own outsider, and it is the
+  dearest row on that outsider's cycle. The cut of b_i holds p_i, all
+  m data edges and the dummies with j > i, so p_i is cheapest there
+  only after the m − 1 − i dummies and the k_i earlier data edges are
+  gone. Minimal batch m + k_i − i, so "yes" iff k_i <= i for all i.
+- Leaf count. In the slot picture a data edge is below probe i iff
+  its slot is below i, so every common strict comparison (data/probe
+  or data/data) survives taking the earlier slot; a pair of data
+  edges tied in the mixed order had opposite outcomes in the two
+  inputs and so was never compared on the common path. The mixed
+  prefix before probe i is the union of both prefixes, larger than i
+  for some i when the permutations differ. So m! yes inputs occupy
+  distinct leaves and the average depth is at least log2(m!).
+- Slack algorithm. L_i <= k_i <= L_i + s; the output contains every
+  pair with k_i <= i and only pairs with k_i <= i + s; cost
+  O(m log(2 + m/s)) per copy.
+
+Taken as given: STABLE_PIVOTS' characterisation of legal batches,
+the direct-sum step and the UNION_BARRIER error version.
+
+No remark beyond the note's own caveat: this bounds a decision
+question about batches, not optimisation (the optimum is public on
+this family).

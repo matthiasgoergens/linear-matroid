@@ -940,3 +940,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 32a7606 NOMINEE_TAIL: no error found in the geometric tail Pr[D >= k] <= 2^(−k) or the group-order-free bound 2v; build 2635 jobs OK; no checker in this commit.
 
 - c8119b3 SMALL_STABLE: no error found in the pool restriction, the screening equivalence or the doubling budget; build 2637 jobs OK; checker passes. STABLE_PIVOTS, RANK_PROFILE, PAIR_PROJECTION taken as given. Deterministic linear when (a+1)P = O(n/log n); still a condition on the reference basis.
+
+- 745fec3 STABLE_BARRIER: no error found in the path-with-leaves reduction (yes iff k_i <= i), the m! distinct yes leaves or the bucketed slack algorithm; build 2639 jobs OK; checker passes. A barrier for the batch-coverage question only; the optimum is public on that family.
