@@ -1174,3 +1174,4 @@ import LinearMatroid.PriceBuckets
 import LinearMatroid.MergeBarrier
 import LinearMatroid.PacketDates
 import LinearMatroid.ChangeScan
+import LinearMatroid.ScanAdvice

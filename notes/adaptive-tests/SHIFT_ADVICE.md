@@ -1,5 +1,7 @@
 # How much preparation before choosing the comparison rules?
 
+[Choosing scans in advance](../general/SCAN_ADVICE.md) can cost Ω(n log n) in the component bound. On binary translation switches the information threshold for linear charge is sharp.
+
 The [translation switch](SHIFT_PAIRS.md) is easy on the paired
 orders if we first identify its shift. Can a sublinear number of
 comparisons always tell us which tests to run? **No**, even when the

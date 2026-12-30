@@ -4963,3 +4963,7 @@ open LinearMatroid
 #print axioms ChangeScan.realise
 #print axioms ChangeScan.tail
 #print axioms ChangeScan.levels
+#print axioms ScanAdvice.square
+#print axioms ScanAdvice.capacity
+#print axioms ScanAdvice.ranked
+#print axioms ScanAdvice.trade

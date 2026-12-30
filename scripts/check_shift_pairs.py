@@ -18,7 +18,7 @@ def dot(s, i):
     return sum(x*y for x, y in zip(s, i)) % 3
 
 
-def check(k):
+def columns(k):
     group = list(product(range(3), repeat=k))
     r = len(group)
     labels = [(i, b) for i in group for b in range(2)]
@@ -38,6 +38,12 @@ def check(k):
             if a == 2:
                 col |= mates[s, b]
             selectors[s, b, a] = col
+    return group, labels, left, right, mates, selectors
+
+
+def check(k):
+    group, labels, left, right, mates, selectors = columns(k)
+    r = len(group)
     assert rank([*left.values(), *right.values(), *mates.values()]) == 6*r
     assert rank(selectors.values()) == 6*r
 

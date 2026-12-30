@@ -1,5 +1,7 @@
 # Find the changes without finding either basis
 
+[Choosing scans in advance](SCAN_ADVICE.md) can cost Ω(n log n) in the component bound. On binary translation switches the information threshold for linear charge is sharp.
+
 A public split replaces a matroid M by a direct sum N of child
 matroids, with retired losers represented by loops. Both greedy
 runs see **the same unknown order**. Can we recover just the

@@ -882,6 +882,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SCALED_PILOT`](adaptive-tests/SCALED_PILOT.md) — Learn on a smaller network and test against the original weights
 * [`SCALE_BARRIER`](rivals/SCALE_BARRIER.md) — Why one set of Gaussian mask prices pays for every scale
 * [`SCALE_REPAIR`](repair/SCALE_REPAIR.md) — Repair at progressively finer accuracy
+* [`SCAN_ADVICE`](general/SCAN_ADVICE.md) — How much must we learn before choosing the scans?
 * [`SCAN_CREDIT`](exchanges/SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
 * [`SCOPE_PRICES`](general/SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SCORE_LAYERS`](exchanges/SCORE_LAYERS.md) — Guess a level for each label and pay for distance moved

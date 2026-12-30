@@ -34,6 +34,7 @@
 * [`POSTERIOR_GAME`](POSTERIOR_GAME.md) — Which pairs of orders must a randomised algorithm separate?
 * [`PREFIX_GAME`](PREFIX_GAME.md) — Deterministic comparison depth as a game on pairs of inputs
 * [`PROMOTION_DATES`](PROMOTION_DATES.md) — The dates of membership changes can carry a full log-star logarithm
+* [`SCAN_ADVICE`](SCAN_ADVICE.md) — How much must we learn before choosing the scans?
 * [`SCOPE_PRICES`](SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SEAL`](SEAL.md) — Closing a component when it grows too large
 * [`SPAN_FORECAST`](SPAN_FORECAST.md) — Finding the sorted greedy basis in O(n + r log r) comparisons

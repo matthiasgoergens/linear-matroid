@@ -1,5 +1,7 @@
 # Research log
 
+[Choosing scans in advance](general/SCAN_ADVICE.md) can cost Ω(n log n) in the component bound. On binary translation switches the information threshold for linear charge is sharp.
+
 [Scanning the difference](general/CHANGE_SCAN.md) recovers all membership changes without either basis, paying only for swaps that fail to cancel.
 
 [Changing the packet basis](general/PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
