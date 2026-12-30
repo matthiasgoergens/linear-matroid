@@ -21170,3 +21170,39 @@ gaps in one component only up to d = O((n/log n)^(h/(h+1))) when all
 directions stay alive, so the O(n/ℓ)-wins case inside one connected component
 is still out of reach of a single clock, exactly as the sharpness section
 says. Letting h grow with n is blocked by the (h+1)n probe term.
+
+## Audit of 00c38ec (GAP_FLAGS) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2563 jobs)`,
+GapFlags built, no sorry. Checker read (with its import; fixed seed) then
+run: `16860 flag schedules passed`.
+
+Re-derived by hand (confidence medium-high):
+
+- J stays the greedy outsider basis of N = Q/W: for y in J,
+  cl_Q(W ∪ Y_{<y}) ⊆ cl(W ∪ J_{<y}) and W ∪ J is independent.
+- (1) suffices: W−P is independent over P ∪ Y_i, so rank equality after
+  contracting W lifts to P, and P consists of rows cheaper than gap i.
+- Table: a_i(c) − a_i(c+1) ∈ {0,1} by submodularity, Σ_i a_i(c) = d − c,
+  hence one dot per endpoint.
+- Bill: H_j contributes at least a_j(max(c,t_j)) over F_c ∪ H_{<j} after
+  enlarging the floor to F_max ∪ Y_{j−1}; the j = i term is exactly the
+  batch because larger endpoints at i were processed earlier; for j < i
+  the term counts dots with v > b not yet completed, i.e. pass k or later.
+- Replay: final t_j is one less than the smallest endpoint at j, so
+  a_j(t_j) = a_j(0) and the lists through i span Y_i; d representatives.
+- Coding: marker inversions within a pass are charged in e at the later gap.
+- Complementary test and the single-clock example (dots (i,i)) check.
+
+Remark, mine and hedged. Write ρ_i = r_N(Y_i). For one pass, E = 0 holds
+exactly when the dots are monotone across gaps, i.e. when
+r(F_c ∪ Y_i) = max(c, ρ_i) for all c, i, i.e. when F_{ρ_i} is a basis of
+cl_N(Y_i) for every i. So a free flag must already sit inside the hidden
+chain of loss flats. A flag in general position to that chain has
+r(F_c ∪ Y_i) = min(d, c + ρ_i) and is fully reversed, which is the uniform
+case the note treats separately. Taking the flag from outsiders, the menu of
+all ordered d-subsets has log size about d log n, which fits the O(m) budget
+only for d = O(n/log² n); that is roughly the (1a) scale of RELEASE_SCREEN
+again. So the note converts "name the winning outsiders" into "predict the
+flag of loss flats up to O(m) inversions", and structure that makes such a
+prediction cheap on every useful projection is what remains to be found.
