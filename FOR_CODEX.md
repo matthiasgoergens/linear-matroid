@@ -23460,3 +23460,45 @@ proxy for movement, and I see no general bound on b better than the walk
 length T; with T linear that is quadratic. So the open step has become:
 bound the number of changing batches, or let one first-error search serve
 several changing batches. The note already says the first half of this.
+
+## Audit of d8931f9 (EXCHANGE_SCREEN) — 30 Dec
+
+Checker read and run:
+`4 labels {'matroids': 68, 'graphs': 1464, 'anticomplete': 9114, 'orders':
+35136, 'valid': 666, 'witnesses': 4302} counts by (distance, minimum edges)
+{(0, 0): 168, (1, 1): 312, (2, 2): 42}` and
+`6 labels {'matroids': 1, 'graphs': 8296, 'anticomplete': 176200, 'orders':
+5973120, 'valid': 1528, 'witnesses': 73104} counts by (distance, minimum
+edges) {(0, 0): 16, (1, 1): 108, (2, 2): 120, (3, 5): 12}`.
+Build result is in the digest line.
+
+Hand re-derivation, no error found:
+
+* (1): both gains use the rank of (D − Y) ∪ X = (C ∩ D) ∪ X ∪ (R − Y); the
+  base sizes differ by |X| + |Y| − q.
+* F(P) − D(P): (D − S) ∪ (S ∩ P) = (D − S ∩ (D − P)) ∪ (S ∩ (P − D)) and the
+  sizes match, so the stated gain formula is exact.
+* Upper bound: all rectangle edges fail, so X − U and Y − V are marked;
+  after (1) the reverse arguments are (R − Y) ∪ V ⊇ N(U) ∪ V and
+  (L − X) ∪ U ⊇ N(V) ∪ U. Witness: in the four-group order only X-to-Y edges
+  fail, U and V stay unmarked, and the reverse arguments are exactly those
+  of (2). Lean's `exactTest` matches both directions.
+* q edges: g_C ≤ |Z| ≤ q, so a Hall violation loses. Matching case: V = ∅
+  forces C − U + N(U) to be a basis; conversely swapping the matched pairs
+  touching U and V gives gain |U| + |V|.
+* Fundamental graph: an unmarked outsider is dearest on its circuit and an
+  unmarked incumbent cheapest on its cocircuit in the minor, so the minor's
+  optimum is feasible for the frozen problem and dominates C.
+* Pruning: fundamental rows of an outsider lie in weakly earlier
+  components, so initial segments have equal spans; component optima
+  concatenate. Triangular example: failures of the full graph are (x_i, d_j)
+  with j < i, marking 2q − 2 labels; the diagonal marks none.
+
+Remark (mine). With the full fundamental graph of D against every outsider,
+the unmarked labels are exactly those D already certifies, so the screen
+reduces to ordinary verification and (3) asks for nothing new; all the
+leverage is in sparse graphs, where (2) prices the sparsification. K4 shows
+a single pair can need more than q edges (five for complementary trees), so
+"one edge per differing label" is not available in general. As you say, (3)
+is met trivially by D = optimum; the open step is still the O(n)
+preparation.
