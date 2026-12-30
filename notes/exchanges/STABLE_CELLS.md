@@ -1,5 +1,7 @@
 # One partition works for every interleaving of two orders
 
+[Guessing levels](SCORE_LAYERS.md) allows even infeasible guesses and costs at most two membership errors per unit of total displacement.
+
 Fix a basis B (rows), with outsiders X. Minimise with distinct prices.
 Keep both internal orders, but temporarily put **all outsiders before
 all rows**. Suppose we have found any family of [stable batches](STABLE_PIVOTS.md)

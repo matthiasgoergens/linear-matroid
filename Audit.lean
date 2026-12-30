@@ -4887,3 +4887,4 @@ open LinearMatroid
 #print axioms StableCells.layers
 #print axioms StableCells.same
 #print axioms StableCells.test
+#print axioms ScoreLayers.total

@@ -1,5 +1,7 @@
 # Research log
 
+[Guessing levels](exchanges/SCORE_LAYERS.md) allows even infeasible guesses and costs at most two membership errors per unit of total displacement.
+
 [One partition for every interleaving](exchanges/STABLE_CELLS.md) splits overlapping temporary batches into independent minors and checks all proposed batches in expected linear additional comparisons.
 
 [Even deciding coverage](projections/STABLE_BARRIER.md) by small stable batches can cost a sort on a graph with a known optimum. Extra batch capacity helps on this example.

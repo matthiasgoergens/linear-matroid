@@ -1,5 +1,7 @@
 # One shuffle splits every other shuffle
 
+[Guessing levels](SCORE_LAYERS.md) allows even infeasible guesses and costs at most two membership errors per unit of total displacement.
+
 Colour the labels of an arbitrary matroid red or blue. Fix a strict
 order inside each colour. A shuffle interleaves these two lists.
 Write B for the red labels. They need not be a basis.

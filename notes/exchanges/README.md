@@ -60,6 +60,7 @@
 * [`ROBUST_CELLS`](ROBUST_CELLS.md) — Robust matching when one order puts its basis first
 * [`ROW_WINDOW`](ROW_WINDOW.md) — Testing entire rows in disjoint windows
 * [`SCAN_CREDIT`](SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
+* [`SCORE_LAYERS`](SCORE_LAYERS.md) — Guess a level for each label and pay for distance moved
 * [`SEED_COMPONENTS`](SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions
 * [`SHIFTED_PAIRS`](SHIFTED_PAIRS.md) — Shifting a matching bounds the height of a triangular support
 * [`SHORE_ANCHORS`](SHORE_ANCHORS.md) — Shared deadlines for a projected solve
