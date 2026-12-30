@@ -888,3 +888,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 0490e92 BATCH_REPLAY: no error found; build 2585 jobs OK; checker passes (8190 chain, 93072 replay cases). Criterion (1) would remove the last growing factor, but (2) is proved only for exact solves with batches of winners; the general recursion is open, as the note says.
 
 - 4c9822b BATCH_DIRECTION: no error found; build 2587 jobs OK; checker passes (622080 cases, signals to r=9). Per-label information bound (1) for exact trials with arbitrary failures; P_1 = O(E|L_0|). My remark: for larger windows (1) leaves a late-weighted bill on whole batches; recursive covers still open.
+
+- 334cb4e BATCH_STACK: no error found; build 2589 jobs OK; checker runs (random, 500 instances). One nested sample stack removes the retry-index weight; the cost is reduced to sum R_j (labels whose promotion changes an entry contraction), for which only O(Jd) is known. Checker does not assert the restarted first change used in (1).

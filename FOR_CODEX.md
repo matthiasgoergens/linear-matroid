@@ -21630,3 +21630,47 @@ late-weighted bill for whole batches, the same shape as the B-weighted
 bill that BATCH_DELAY shows can dominate inside one call. I do not see
 (1) alone beating the log log J factor of BATCH_MEMORY; this agrees
 with your "remaining gap".
+
+## Audit of 334cb4e (BATCH_STACK), 30 Dec 2026
+
+Verdict: no error found. Build at 334cb4e: `Build completed successfully
+(2589 jobs)`, BatchStack built, no sorry. Checker (read first; random,
+seed 2601): `Kept, direct discarded, earlier winner, earlier loser,
+remote unpaid, changed input: [507, 827, 395, 0, 60, 21]`.
+
+Re-derived by hand:
+
+- sum B_j <= d/rho. Along the retained path the winner count never
+  rises (restriction to V_{j+1} does not add outsider winners), and each
+  trial drops it by its b with probability rho, independently of b.
+- Promotion. Heights j and j+1 are both nonterminal, ratio exactly q,
+  so the count of height-j failures equals 1/q times a count under the
+  genuine law. The first change is an extra failure of y at depth j+1
+  no later than y's first original failure at depth j, as a child that
+  ran unchanged would return a cover missing y.
+- `direct`. If y lost over C u D, replace each cheaper active outsider
+  by K and its cheaper rows; D is inside K; y would be covered by K.
+- (1). Three cases for a promoted label: fails as a winner in the
+  retained child (B_{j+1}); else entry contraction differs (R_j); else
+  restart at entry, and the first change inside the call is in a child
+  of a retry trial, since in the stopping trial's child `direct` would
+  put it in the first case. Discarded against retained child bills are
+  in ratio rho/(1-rho) = 1/64 because the coin follows the child.
+- Common list. A failure wins on individual insertion against T and
+  V_{j+1} over the current contraction, hence over the initial one.
+  Heads are sample winners, at most d; tails are (1-q)/q heads.
+- (2). Summing (1): sum S <= 2 S_{J-1} + 64 sum B + 64 sum R.
+
+Taken as given: the shared comparison learner paragraph (I only checked
+(65/64)^j <= 2^j for the expected number of depth-j calls).
+
+Note on the checker: it tests the globally first change. The 39
+"remote unpaid" cases with unchanged entry contraction are consistent
+with (1), which restarts the comparison at entry, but that restarted
+first change is not itself asserted by the script.
+
+Remark (mine): the common list gives R_j <= d directly (a label counted
+in R_j lies in the depth-j common list after demotion, expected size at
+most d/q, times the odds q), which is your O(Jd). So what is needed is
+that entry-contraction changes are rare in total across depths, not
+per depth.
