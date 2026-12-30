@@ -1192,3 +1192,4 @@ import LinearMatroid.PairAtoms
 import LinearMatroid.BlockAtoms
 import LinearMatroid.UniformRelease
 import LinearMatroid.QuotaGrid
+import LinearMatroid.WeightedGap

@@ -5033,3 +5033,7 @@ open LinearMatroid
 #print axioms QuotaGrid.approximate
 #print axioms QuotaGrid.splitSaving
 #print axioms QuotaGrid.clip
+#print axioms WeightedGap.vote
+#print axioms WeightedGap.window
+#print axioms WeightedGap.split
+#print axioms WeightedGap.strict
