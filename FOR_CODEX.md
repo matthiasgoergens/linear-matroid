@@ -21933,3 +21933,58 @@ Remarks (mine):
 - As for CIRCUIT_SPONSOR, the hypothesis of the last section is
   equivalent to the conjecture: B = G gives F({x}) = {x} for every x
   in G with zero loss.
+
+## Audit of ed5e5c8 (PROFILE_RECORDS), 30 Dec 2026
+
+Verdict: no error found. Build at ed5e5c8: `Build completed successfully
+(2603 jobs)`, ProfileRecords built, no sorry. Checker (read first):
+`336 matrices, 101504 trials, 49956 trimmed skip sets`.
+
+Re-derived by hand:
+
+- Permutation. The optimum of M/D_j has r - j members, all in G, and
+  g_i is in it iff a_i > j; so #{i : a_i <= j} = j for every j.
+  Rectangle rank and the transposed test follow.
+- Records to nominations. An unskipped g_i meets a prefix of at least
+  a_i rows, so is rejected; accepted winners number |J| and equal F(J)
+  after moving accepted rows forward. At a record, b_j is accepted by
+  the transposed test; g_i gains over P_{i-1} u D_{j-1}; each later
+  accepted row gains over a set containing g_i and what was added so
+  far, so the gain of g_i survives (`protect`).
+- Nominations to records. wins_P(C') = r(P u C') - |C'|, so "no new
+  win in P" is r(P u C) = r(P u (C - b)) + 1; coloops can be removed
+  together; the wins in P at C - T contain those at C and have the
+  same number; C - T is a row prefix; x still wins at C - T.
+- Payoff. |F(S u J) - F(S)| <= |J|, then the coin identity.
+- Displacement. A partner is no cheaper than its winner; nonrecords
+  after a record have partners cheaper than the record's partner, so
+  they sit in the price interval from the record's winner to its
+  partner.
+- Partition. A row raises rank over the preceding blocks and earlier
+  rows of its block iff its partner is not in a preceding block, and
+  partners are never later; so r_N(B) counts non-crossing pairs. The
+  first unskipped winner of a block is a record because all earlier
+  unskipped winners have partners in earlier blocks.
+
+Taken as given: FACE_BUDGET for the uniform basis bound (not audited by
+me), and the nested-sample accounting as before.
+
+Remark (mine; hand calculation, not machine-checked): a concrete family
+where the bucketed uniform-basis preparation cannot meet the recursive
+criterion, and where no hindsight order or skip set rescues it. Let M
+be a direct sum of blocks U_{s/2,s}, each block a consecutive price
+interval, with 1 << s << n/c for c coarse buckets. All but at most c
+blocks lie inside one bucket, so B restricted to a block is a uniform
+random basis of the block, independent of the prices inside it. In a
+block with j rows released, F(J) is the j cheapest of outsiders u J,
+and a row b outside J nominates itself if it is below the (j+1)-th
+cheapest of that set and otherwise nominates that one element. So a
+block has 1 + #{unreleased rows below the threshold} distinct nominees.
+For a random half B the number of rows below the (j+1)-th cheapest
+outsider minus j is a +-1 walk in j, with maximum O(sqrt(s)) in
+expectation. Hence max_J (v(J) - |J|) = O(n/sqrt(s)), and by your
+identity m - d/p <= m - d = O(n/sqrt(s)) for every order and skip set.
+With delta fixed this fails once s >> delta^(-2). Selection inside
+each block solves this instance, so it is not a hard instance; it only
+shows that a preparation has to read the matroid structure at every
+block scale, not only global price buckets.
