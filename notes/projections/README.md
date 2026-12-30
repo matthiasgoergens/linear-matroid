@@ -13,6 +13,7 @@
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`DATE_REPLAY`](DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
 * [`EXCHANGE_SPAN`](EXCHANGE_SPAN.md) — Charge only outsiders that beat an exchangeable row
 * [`FACE_VOTES`](FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](FACE_WIDTH.md) — When is an approximate sample solve good enough?

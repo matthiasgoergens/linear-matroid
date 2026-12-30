@@ -1,5 +1,7 @@
 # Learn the effect of competitors in a prescribed order
 
+[Learning gaps in parallel](DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
+
 [Guessing winning gaps](RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.
 
 [Screening releases](RELEASE_SCREEN.md) compares many bases by

@@ -207,6 +207,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CYCLIC_SPLIT`](structure/CYCLIC_SPLIT.md) — Repairing a relaxed basis at its first failure
 * [`DAG`](heaps/DAG.md) — Offline selection under DAG quotas
 * [`DATE_FRONTIER`](prices/DATE_FRONTIER.md) — Encode dates by inserting into a live list
+* [`DATE_REPLAY`](projections/DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
 * [`DEADLINE`](prices/DEADLINE.md) — Which late replies are really needed?
 * [`DECISION_PRICE`](entropy/DECISION_PRICE.md) — A price per certified decision on the hardest priors
 * [`DECISION_TEST`](prediction/DECISION_TEST.md) — What would decide the linear comparison question?

@@ -4723,3 +4723,8 @@ open LinearMatroid
 #print axioms ReleaseGaps.cost
 #print axioms ReleaseGaps.hit
 #print axioms ReleaseGaps.cleanup
+#print axioms DateReplay.widen
+#print axioms DateReplay.replay
+#print axioms DateReplay.bill
+#print axioms DateReplay.later
+#print axioms DateReplay.skipMass

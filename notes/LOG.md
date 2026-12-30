@@ -1,5 +1,7 @@
 # Research log
 
+[Learning gaps in parallel](projections/DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
+
 [Guessing winning gaps](projections/RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.
 
 [Two-pass obstruction](projections/RELEASE_WINDOW.md) shows how two losses can cost arbitrarily many charges and uniform scans can waste nearly the entire sample.

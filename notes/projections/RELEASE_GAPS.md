@@ -1,5 +1,7 @@
 # Guess when the competitors win
 
+[Learning gaps in parallel](DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
+
 [Two uniform scans](RELEASE_WINDOW.md) can pay almost the whole
 sample for a few competing directions. Here is a way around that
 example. **Guess the gaps between rows that contain winning

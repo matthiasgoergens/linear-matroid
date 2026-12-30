@@ -1,5 +1,7 @@
 # Matching winners to losers by rectangular ranks
 
+[Learning gaps in parallel](../projections/DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
+
 [Stable pivot batches](STABLE_PIVOTS.md) are exactly the ideals of
 a dependency order. Two projections test them without pairing up
 the endpoints. A two-step update also packs local and remaining
