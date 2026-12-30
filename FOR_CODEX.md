@@ -21814,3 +21814,38 @@ cheap prefix" is available, in line with my remarks under 52916d7 and
 low-connectivity cuts exist for a B that is far from G, and a way to
 prepare such B in O(n) comparisons, or to fall back on selection-like
 preparation when they do not exist.
+
+## Audit of 52468e5 (DOUBLE_PIVOT), 30 Dec 2026
+
+Verdict: no error found. Build at 52468e5: `Build completed successfully
+(2597 jobs)`, DoublePivot built, no sorry. Checker (read first):
+`576 matrices, 72192 positive tight cases, 8216 strict savings over one
+basis`.
+
+Re-derived by hand:
+
+- N_S is the dual rank of (M/S)|B; q_S is the two-copy union rank; both
+  vanish at S empty because B is independent.
+- Growth. Delta = N_{S+x} - N_S is the marginal of x over S u (B - X)
+  minus its marginal over S u B, in {0,1} and nondecreasing in X. Then
+  g(Y n Z) + f(Y u Z) <= f(Y) + f(Z) + 2 Delta(Y n Z) <= f(Y) + g(Z).
+  Prefix and prefix plus one row give persistence; the old minimiser
+  gives the budget of two.
+- Overlap. |B1 n B2 n T| >= 2h(T) - |T|.
+- Main chain. B - (Y - T) = (B - Y) u T, and U - T lies in B - Y, so
+  the marginal of T there is at most h(T). With Y - T as witness on
+  B - U: |U| + q(B-U) - q(B) <= |U| - 2(|T| - h(T)) - |U - Y|
+  = 2h(T) - |T|. And |R n U| >= q(B) - q(B - U).
+- Comparisons. |F(U) - F(U n R(S))| <= |U - R(S)| <= d by unit growth;
+  the hidden subrelease U n R(S) has no more unsampled wins than U.
+- Hidden pairs. In the quotient by S and the error space every
+  component is all zero or all parallel, so one vertex per component
+  spans, as does the rest; each side needs at most b more rows over S
+  alone; overlap at most 2b.
+
+Taken as given, as before: two-row extension reports at linear cost,
+the cash-out for R(S), and the TARGET_SPONSOR menu theorem.
+
+No new remark. The note says itself that a suitable reference and
+auxiliary structure are still needed; my baseline k_B(A) <= |B - G|
+from the PIVOT_CUT audit applies equally here.
