@@ -22153,3 +22153,43 @@ the middle two forming one cell, and the full price chain. Then G =
 positive variation of d is 1. But A = {c, v} and Y = {u, w}, so
 |A - Y| = 2: the cell changes a label on a flat stretch of d, because
 the old disagreement c knocks out u there. (1) gives exactly 2.
+
+## Audit of 9cbc11c (SHARED_CELLS), 30 Dec 2026
+
+Verdict: no error found. Build at 9cbc11c: `Build completed successfully
+(2613 jobs)`, SharedCells built, no sorry. Checker (diff read first, only
+new assertions): `intervals, changes, skip savings, cell savings: 391168
+43384 18520 19408`.
+
+Re-derived by hand:
+
+- w >= 0 is submodularity for D+X and D+Z, whose intersection is
+  D + (X n Z).
+- (1). In either scan the predecessors of a cell label lie in D plus
+  the cheaper labels of the cell, so the g winners over D win twice;
+  |A - Y| = r - |A n Y| <= r - sum g. With F(i,j) the rank of the
+  first i rows and j columns, w + g is the mixed difference of F and
+  sums to r.
+- Cell minimum. (A - Y) n T avoids the g common winners inside A n T
+  and the g* common losers inside T - Y.
+- Exact worst case. Both scans enter a cell with a fixed predecessor
+  set, so the per-cell maxima are independent.
+- (2). Row telescoping gives r(U) - r(C) - sum g. With C contracted
+  and each column adding Z n U first, the first increments are g and
+  the remaining ones are dominated by the uncontracted scan, whose
+  first increments sum to r_N(U); so r_N(U) <= r(C) + sum g.
+- W = 0 iff a common basis: (2) one way, A = Y the other.
+- My example from the GRID_DEFECT audit (c || u, v || w): both cells
+  with a parallel partner in D have g = 0, so W = 2 = |A - Y|.
+
+Small observation: the Y of this note (columns first, then rows) and
+the Y of GRID_DEFECT (greedy in N in layout order) are the same basis.
+In both, a label of cell (X,Z) is taken iff it is outside the M-closure
+of the earlier columns, the earlier rows within Z, and the cheaper
+labels of the cell. That is why the checker can assert the new bounds
+against the old Y.
+
+Taken as given: the HIDDEN_GRID payment step for the target.
+
+No further remark. The open issue is as you state it: choosing bounded
+rows whose score is small on enough posterior orders.

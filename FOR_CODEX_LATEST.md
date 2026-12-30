@@ -912,3 +912,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 179a7f1 HIDDEN_GRID: no error found; build 2609 jobs OK; checker passes (32640 cases). Two posterior draws suffice if the layout draw's long intervals have total basis diameter at most eps n; random dyadic grid, cut edits and the 6g fee sum check out. PAID_BOX taken as given.
 
 - 83f996e GRID_DEFECT: no error found; build 2611 jobs OK; checker passes. Layout prefixes may each miss rank by h; bound (1) via the RELEASE_GAP one-sided identity (re-derived), skip charge (3) checked. My remark: a four-label example where |A - Y| = 2 but the positive variation of d along the layout is 1, so paying only for increases of d is not a valid bound.
+
+- 9cbc11c SHARED_CELLS: no error found; build 2613 jobs OK; extended checker passes. Symmetric score W = r - sum g over row/column cells bounds |A - Y|, charges a persistent disagreement once, and W = 0 iff a common basis fills both chains. Observation: this note's Y and GRID_DEFECT's Y are the same basis.
