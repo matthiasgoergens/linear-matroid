@@ -4745,3 +4745,10 @@ open LinearMatroid
 #print axioms FirstHit.records
 #print axioms FirstHit.pointers
 #print axioms FirstHit.digit
+#print axioms RecordScan.record
+#print axioms RecordScan.step
+#print axioms RecordScan.scan
+#print axioms RecordScan.visit
+#print axioms RecordScan.price
+#print axioms RecordScan.geometric
+#print axioms RecordScan.block

@@ -1,5 +1,7 @@
 # Learn the effect of competitors in a prescribed order
 
+[Discounted records](RECORD_SCAN.md) can afford a logarithmic number of changes per class when the earlier changes are more frequent.
+
 [Learning gaps in parallel](DATE_REPLAY.md) pays a rank increment per date during training and only the actual losses after replay.
 
 [Guessing winning gaps](RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.

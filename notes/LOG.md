@@ -1,5 +1,7 @@
 # Research log
 
+[Discounted records](projections/RECORD_SCAN.md) remove the merge colour and multiplicity restrictions by letting each class change its representative repeatedly.
+
 [First successful thresholds](projections/FIRST_HIT.md) learn merge colours in a few passes and give a sharp single-scan bound on a sparse binary example.
 
 [Variance on a public table](prediction/ROW_VARIANCE.md) compares the amount learned about the basis with the chance of naming the hidden row.

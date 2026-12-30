@@ -1,5 +1,7 @@
 # One threshold per label inside a dense flat
 
+[Discounted records](RECORD_SCAN.md) remove the colour bill entirely, including for sparse classes.
+
 [Using the first hit](FIRST_HIT.md) removes the colour bill with enough witnesses and bounds fixed priority scans on sparse classes.
 
 A proper flat can contain almost every outsider and still be cheap

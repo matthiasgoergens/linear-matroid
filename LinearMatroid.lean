@@ -1117,3 +1117,4 @@ import LinearMatroid.GapFlags
 import LinearMatroid.ClassScale
 import LinearMatroid.RowVariance
 import LinearMatroid.FirstHit
+import LinearMatroid.RecordScan

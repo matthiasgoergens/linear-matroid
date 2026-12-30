@@ -1,5 +1,7 @@
 # What can the first successful threshold tell us?
 
+[Discounted records](RECORD_SCAN.md) remove the witness density condition by continuing after a hit.
+
 The [class scan](CLASS_SCALE.md) chooses a representative of a
 projected parallel class. Previously we guessed a colour a for each
 class and allowed any positive test to give the answer. We can often
