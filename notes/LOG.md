@@ -1,5 +1,7 @@
 # Research log
 
+[Common bases for several hidden orders](prediction/FACE_SURVIVAL.md) give a decision test via the survival probability of an adaptive sequence of price splits.
+
 [Record highs](projections/PROFILE_RECORDS.md) characterise distinct nominations after a hidden release and give a test using the number of bases lost in a price split.
 
 [Hidden changes of rank](projections/LEAF_PROXY.md) allow different exceptions per price interval and charge a shared matrix error once per leaf.

@@ -1,5 +1,7 @@
 # A uniform reference basis prices an ordered split
 
+[Common bases for several hidden orders](../prediction/FACE_SURVIVAL.md) give a decision test via the survival probability of an adaptive sequence of price splits.
+
 Consider a known matroid M on n labels, rank r, and put
 s = min(r,n−r). An ordered partition Π gives a direct sum N of
 slices. On each block contract the preceding blocks and restrict

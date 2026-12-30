@@ -24,6 +24,7 @@
 * [`DUEL_BATCH`](DUEL_BATCH.md) — Linear lists of approximate bases
 * [`DUEL_RACE`](DUEL_RACE.md) — A randomised test of two approximate bases
 * [`DUEL_SAMPLE`](DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
+* [`FACE_SURVIVAL`](FACE_SURVIVAL.md) — Can several hidden orders agree on one basis?
 * [`FAR_HALVING`](FAR_HALVING.md) — Halving the number of distant pairs
 * [`FLAG_PATHS`](FLAG_PATHS.md) — A flag can miss almost every winner in an orderly way
 * [`FLAT_GAME`](FLAT_GAME.md) — Strict balance and flat prefixes together, even for one report

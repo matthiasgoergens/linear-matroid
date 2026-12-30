@@ -1134,3 +1134,4 @@ import LinearMatroid.DoublePivot
 import LinearMatroid.CircuitSponsor
 import LinearMatroid.LeafProxy
 import LinearMatroid.ProfileRecords
+import LinearMatroid.FaceSurvival

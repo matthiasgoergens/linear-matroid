@@ -4816,3 +4816,5 @@ open LinearMatroid
 #print axioms LeafProxy.transfer
 #print axioms ProfileRecords.protect
 #print axioms ProfileRecords.simultaneous
+#print axioms FaceSurvival.drift
+#print axioms FaceSurvival.tail

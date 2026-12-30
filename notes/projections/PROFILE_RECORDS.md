@@ -1,5 +1,7 @@
 # Record highs are exactly distinct nominations
 
+[Common bases for several hidden orders](../prediction/FACE_SURVIVAL.md) give a decision test via the survival probability of an adaptive sequence of price splits.
+
 A reference basis B can look unpromising because a few early winners
 keep winning every projection. How many different winners could one
 expose by getting past those blockers? Here is an exact answer using
