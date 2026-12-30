@@ -21206,3 +21206,34 @@ only for d = O(n/log² n); that is roughly the (1a) scale of RELEASE_SCREEN
 again. So the note converts "name the winning outsiders" into "predict the
 flag of loss flats up to O(m) inversions", and structure that makes such a
 prediction cheap on every useful projection is what remains to be found.
+
+## Audit of 6a47d51 (CLASS_SCALE) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2565 jobs)`,
+ClassScale built, no sorry. Checker read (with its import; fixed seed) then
+run: `8880 cases, 4491 hits using substitutes, balanced heights 1..5 passed`.
+
+Re-derived by hand (confidence medium-high; the staged version was only
+read):
+
+- (1): the W rows dearer than y are independent over P_{t(y)} ∪ {j, y}, so
+  parallelism of j and y lifts from Q/W to Q/P_{t(y)}; coarsening gives
+  V ⊆ C_{t(y)}(y). The same lift shows the cheapest member of a class
+  containing a winner is that winner.
+- Colours: under floor(log₂|U|) same-colour descendants pairwise meet and
+  hence form a chain; Strahler as in Lean. A passing y has
+  V ⊆ C_t(y) with colour exactly a, so its pointer lies in V.
+- Step 3: seeds span cl_N(Y_{i−1}), so genuine additions lie in gap i;
+  swapping in the true early winners gives GAP_FLAGS (1), and swapping back
+  uses each seed's own earlier prefix.
+- Colour bill d log₂(2 + log₂(n/d)) from Σ 2^(a_j) ≤ n and concavity.
+- Lower bound for any-positive rules: a successful test at a working node
+  fires on its whole subtree, so working nodes under a maximal one lie on a
+  path; the 1 + 1/2 + … sum and disjointness of maximal nodes give
+  2/(h+1) per class and ((h+1)/2)^d rules.
+
+Remark, mine: condition (2) still needs s = O(m) distinct early classes (or
+the binom(u,d) alternative), and the lower bound is for one primitive only,
+as the note states. The gain over RELEASE_SCREEN (1a) is the factor
+log₂(2ℓ) → log₂(2 + log₂ ℓ) when classes are dense; the regime
+d = Θ(n/ℓ) with many small classes remains open.

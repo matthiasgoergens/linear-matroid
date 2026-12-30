@@ -864,3 +864,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 537f87e DATE_REPLAY: no error found; build 2561 jobs OK; checker passes (1936 schedules). Single clock reaches d = O((n/log n)^(h/(h+1))) live single-win gaps for fixed h; O(n/ℓ) wins in one component still open.
 
 - 00c38ec GAP_FLAGS: no error found; build 2563 jobs OK; checker passes (16860 schedules). My remark: one-pass E = 0 iff F_{ρ_i} is a basis of cl_N(Y_i) for all i; a generic flag is fully reversed; an all-ordered-outsider-subsets menu fits only for d = O(n/log² n).
+
+- 6a47d51 CLASS_SCALE: no error found; build 2565 jobs OK; checker passes (8880 cases, heights 1–5). Staged version only read. Still open: d = Θ(n/ℓ) with many small classes.
