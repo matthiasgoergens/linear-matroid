@@ -4791,3 +4791,13 @@ open LinearMatroid
 #print axioms BatchStack.detectable
 #print axioms BatchStack.promote
 #print axioms BatchStack.absorb
+#print axioms BatchCaps.half
+#print axioms BatchCaps.bounds
+#print axioms BatchCaps.shrink
+#print axioms BatchCaps.marker
+#print axioms BatchCaps.telescope
+#print axioms BatchCaps.prodpos
+#print axioms BatchCaps.density
+#print axioms BatchCaps.unique
+#print axioms BatchCaps.suffix
+#print axioms BatchCaps.absorb

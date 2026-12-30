@@ -1,5 +1,7 @@
 # Reuse the sample across retries
 
+[Independent depth limits](BATCH_CAPS.md) remove the growing loss factor. For arbitrary matroids we can screen menus by O(n/log n) actual outsider wins in expected linear comparisons.
+
 There is another way around the growing retry weights in
 [reinsertion](BATCH_INSERTION.md). Use **one nested sequence of
 samples for the entire execution**. The local calculation then

@@ -1,5 +1,7 @@
 # How much can an old batch tell us about a late winner?
 
+[Independent depth limits](BATCH_CAPS.md) remove the growing loss factor. For arbitrary matroids we can screen menus by O(n/log n) actual outsider wins in expected linear comparisons.
+
 [Replaying a contraction](BATCH_REPLAY.md) isolates the information reaching a future trial and separates it from the information in the full batch.
 
 The [reinsertion argument](BATCH_INSERTION.md) costs extra when a

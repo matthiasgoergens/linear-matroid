@@ -49,6 +49,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_BARRIER`](lower-bounds/BATCH_BARRIER.md) — Why a bounded number of comparison rounds cannot suffice
 * [`BATCH_BASES`](batches/BATCH_BASES.md) — Many matroids on one set of keys
 * [`BATCH_BRIDGE`](boundaries/BATCH_BRIDGE.md) — Why the order of a batch matters for matching
+* [`BATCH_CAPS`](projections/BATCH_CAPS.md) — Constant overhead for screening by actual losses
 * [`BATCH_CELLS`](exchanges/BATCH_CELLS.md) — Robust inversion matching by promoting batches
 * [`BATCH_COMPRESSION`](projections/BATCH_COMPRESSION.md) — Shrink failures before contracting them
 * [`BATCH_CORRECTION`](batches/BATCH_CORRECTION.md) — Correct many predicted bases on the same keys

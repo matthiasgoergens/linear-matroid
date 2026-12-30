@@ -1127,3 +1127,4 @@ import LinearMatroid.BatchMemory
 import LinearMatroid.BatchReplay
 import LinearMatroid.BatchDirection
 import LinearMatroid.BatchStack
+import LinearMatroid.BatchCaps
