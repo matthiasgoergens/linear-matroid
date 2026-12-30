@@ -54,6 +54,7 @@
 * [`PACKET_PROBE`](PACKET_PROBE.md) — Can two more contractions knock out a sampled winner?
 * [`PAIR_ENERGY`](PAIR_ENERGY.md) — How much can two extra releases reveal?
 * [`PAIR_PROJECTION`](PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
+* [`PAIR_SLACK`](PAIR_SLACK.md) — Requiring feasibility in both directions can destroy the gain
 * [`PARALLEL_TREE`](PARALLEL_TREE.md) — A graphic model from an unordered basis
 * [`PARTIAL_STEP`](PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
 * [`PATH_WITNESS`](PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal

@@ -610,6 +610,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PAIR_ORACLE`](adaptive-tests/PAIR_ORACLE.md) — What if we get every nomination from a basis?
 * [`PAIR_OVERLAP`](cuts/PAIR_OVERLAP.md) — Large overlap can coexist with perfectly balanced uncertainty
 * [`PAIR_PROJECTION`](projections/PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
+* [`PAIR_SLACK`](projections/PAIR_SLACK.md) — Requiring feasibility in both directions can destroy the gain
 * [`PAIR_STAIR`](structure/PAIR_STAIR.md) — Two unavoidable minors in a long sequence of pairs
 * [`PAIR_SWITCH`](pivots/PAIR_SWITCH.md) — One binary matroid can change the competitors at every stage
 * [`PAIR_TOWER`](structure/PAIR_TOWER.md) — Lifting a paired minor through two nested quota problems

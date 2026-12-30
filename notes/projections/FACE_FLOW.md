@@ -1,5 +1,7 @@
 # What do paired comparisons buy?
 
+[A staircase with one spare place](PAIR_SLACK.md) defeats both scores for every proposal reversible about the uniform half basis. Using the observed direction solves that example.
+
 Suppose we have a fractional basis v, close to uniform. Choose m
 disjoint pairs and compare each pair. Shift λ units of mass in every
 pair from its dearer member to its cheaper one. We must check that

@@ -1,5 +1,7 @@
 # Research log
 
+[One spare place](projections/PAIR_SLACK.md) makes the hard-instance promises compatible with a staircase defeating all reversible proposals from the half basis for both flow scores.
+
 [Paired comparisons and weighted Hall cuts](projections/FACE_FLOW.md) give a path formula for the guaranteed movement score and an asymmetric alternative to counting bad sample labels.
 
 [Small imperfect samples](projections/FACE_SURPLUS.md) would suffice for general linear comparisons. A closed prediction certifies a contraction and deletion.

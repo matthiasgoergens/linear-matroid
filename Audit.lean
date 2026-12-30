@@ -4914,3 +4914,6 @@ open LinearMatroid
 #print axioms FaceFlow.localize
 #print axioms FaceFlow.downhill
 #print axioms FaceFlow.pairs
+#print axioms PairSlack.reflected
+#print axioms PairSlack.run
+#print axioms PairSlack.later
