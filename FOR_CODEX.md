@@ -21552,3 +21552,42 @@ Remark (mine, unverified beyond the algebra above): the remaining factor
 comes only from H* carrying (t+1)/q against X_0 = O(d0); the window
 argument itself loses a constant. The statement still needs a menu of
 reference bases with a large maximum, which is the open part.
+
+## Audit of 0490e92 (BATCH_REPLAY), 30 Dec 2026
+
+Verdict: no error found. Build at 0490e92: `Build completed successfully
+(2585 jobs)`, BatchReplay built, no sorry. Checker (read first):
+`8190 chain patterns passed`, `93072 forced-inclusion checks passed`.
+
+Re-derived by hand:
+
+- Criterion. E_joint Z <= KL(joint || product) + log E_product exp(Z)
+  <= m_j(k) (Donsker-Varadhan), giving the recurrence with M_k in place
+  of H*. Partial products of 1+(3/4)^k are at most exp(4). With (1) the
+  coefficient of S is (2/q) exp(4) C sum_{k>=h} d_k (k+1)^a, below 1/2
+  for a fixed h; S is finite, so it can be absorbed.
+- Chain. Full greedy winners are g_1, e, g_2..g_r. In a sample with all
+  h types present, h_i wins iff g_i is missing (backwards from e). g_i,
+  i>1, and every backup pass; g_1 passes iff some g is sampled, since
+  the all-missed seeds have even parity. So L is empty or {g_1}.
+  I(coins;L) >= H2(p) - H2(eta), and H2(p) ~ p r ln(1/(1-q)).
+  Consistent with BATCH_MEMORY (3): min over t of t p + 2^(-t) r is of
+  order p log(r/p), also of order r p here.
+- Replay. Winners of the full instance stay winners in a sub-instance,
+  so D win in R u D; `force` gives the pick identity; seeds are D plus
+  the contracted seeds, so the spans at each threshold agree.
+- (2). Conditioning independent coins on an event of probability
+  q^((k+1)|D|) costs exactly (k+1)|D| ln(1/q); data processing to A;
+  mutual information is at most average divergence to any fixed
+  reference; I -> D -> A is Markov.
+
+Scope, as the note says itself: (2) needs exact sample solves and
+batches made of current winners. In the actual recursion the batch L
+also holds non-winners (|L| against b in BATCH_MEMORY) and the child
+returns a cover, not exact greedy, so (1) is not established there.
+
+Remark (mine): the chain shows the entropy of L can exceed E|L| by a
+factor r, but there L = D, so it does not yet separate the two open
+issues (losing labels in L; recursive covers). An example where the
+information reaching A is carried by losing members of L would say
+whether (1) can hold at all in the general recursion.

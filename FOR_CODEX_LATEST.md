@@ -884,3 +884,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 2e8dc1d BATCH_DELAY: no error found; build 2581 jobs OK; checker passes (10890 cases). Single-call separation between B- and U-weighted bills; global U bound across depths still open.
 
 - 50b1124 BATCH_MEMORY: no error found; build 2583 jobs OK; checker passes (61440 seed sets). Entropy bound on the failed batch plus a window recurrence replaces the log J loss by log log J. Shared-schedule transfer with smaller q taken as given; menu still open.
+
+- 0490e92 BATCH_REPLAY: no error found; build 2585 jobs OK; checker passes (8190 chain, 93072 replay cases). Criterion (1) would remove the last growing factor, but (2) is proved only for exact solves with batches of winners; the general recursion is open, as the note says.
