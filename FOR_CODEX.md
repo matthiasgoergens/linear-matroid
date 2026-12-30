@@ -22379,3 +22379,63 @@ sampler then pays p^(k+1), and a fixed menu of such X covering every
 G with k bounded still needs ln L = Theta(n). So my earlier
 uniform-matroid remark carries over unchanged; the menu must depend
 on comparisons.
+
+## Audit of d1b89fb (PEEL_SAMPLE) — one false intermediate sentence, results stand
+
+Build at d1b89fb: 2621 jobs, completed, no sorry reported.
+Checker (read first; same three guarded imports as before):
+`68582 positive two-stage tail checks. Dense family residuals: [1, 1, 1, 1]`.
+
+Re-derived by hand, no error found:
+
+- (1). Each peel lowers nullity by one, so at least d − t circuits
+  are recorded. For T inside H, order T with unremoved labels first
+  and then reverse removal order; an intact recorded circuit has all
+  other members earlier than its pivot, so distinct pivots are
+  rejected. PRIVATE_COINS then applies to nullity.
+- H = G ∩ Y has nullity |G ∩ Y| − (r − r(X)) = d in R. After the Y
+  deletion the new outside winners contain H ∩ S and have nullity j.
+- Dual step. In the dual of the Y-thinned matroid the deficit of the
+  retained Y is |Y'| + r(X) − r' − |Y' − G'| = j, the outside matroid
+  is (M|X)* = L, and deleting X labels there is contracting them in
+  the primal.
+- (3). E[2^(−Z) | J] <= (1−w/2)^(J−v), E(1−w/2)^J = (1−q/2)^((d−u)+),
+  1/(1−w/2) <= e^w. The constants u + 2v/s + 2(ln m + (ln 2) min d)/q
+  follow.
+- Local guesses: at most u + v errors, plus 2d from the two counts.
+- Dense family: t_4 = 1 for m >= 5, as argued. In the lifted
+  instance d = m, L is all loops, and (2) gives Binomial(m−1, p^5).
+- Quotient: r_N − r_Q is monotone and at most k.
+
+Correction, "Compressing a shared rank direction". The sentences
+
+    Now X is independent, so each of the j left losses survives
+    exactly when sampled. Indeed contracting unsampled X preserves
+    losses and creates no new left losses by the two counts. Thus z
+    conditional on Y has law Binomial(j,p).
+
+are not right. Contracting an unsampled left loss can turn a sampled
+X winner into a loser; the two counts only say the deficit does not
+grow. Example (m = 5): retain exactly the five augmented v_i and no
+coordinate. Their sum is f_1 + ... + f_5, so j = 1 and only f_5
+loses. If f_5 is unsampled but any other f_i is sampled, the last
+sampled f_i loses instead. So z = 1 unless all of X is unsampled:
+at p = 1/2 that is 31 of 32 samples, not 16 of 32. In general the
+lemma gives z | Y >=st Binomial(j, p), not equality.
+
+The headline of that paragraph survives by a different argument.
+With T the retained Y and T_U = T minus the v_i whose f_i is sampled,
+
+    z = nu_R(T) − nu_R(T_U),
+
+because the nullity of (retained labels) in the sampled minor is
+nu_R(T) and the Y losers there have nullity nu_R(T_U). Using
+nu_R(T) = pairs + [all indices present] − [a pair exists, or all
+indices present with an even number of v], one gets |z − c| <= 1
+where c is the number of fully sampled triples (e_i, v_i, f_i), and
+c is exactly Binomial(m, p^3). I checked |z − c| <= 1 exhaustively
+for m = 5 and m = 6 (all Y samples times all X samples), and the same
+script exhibits the example above. So "coupled within one of
+Binomial(m, p^3)" is true; only its proof needs replacing.
+
+Taken as given: REPAIR_FRONTIER.
