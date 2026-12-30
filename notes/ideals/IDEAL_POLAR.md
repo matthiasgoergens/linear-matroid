@@ -1,5 +1,7 @@
 # How much do two possible prefixes tell us?
 
+[Directed rounding](../projections/DIRECTED_ROUNDING.md#two-consequences-for-forecasts) uses at most n−1 extra comparisons to achieve floor(V) simultaneously on every surviving ideal.
+
 [Switching an antichain](../lower-bounds/SWING.md) gives linear-cost prediction at
 bounded defect with a linear transcript, without a layout. Defect
 one admits exact expected linear comparisons on any transcript.

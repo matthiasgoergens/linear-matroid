@@ -1,5 +1,7 @@
 # One round improves every deficient prefix
 
+[Prices for known comparisons](../projections/TRANSFER_LAYERS.md) give a certified deduction from the initial fractional area before repair.
+
 [Repair on a cover](COVER_REPAIR.md) charges only matching endpoints
 and allows the comparison cover to be chosen in hindsight.
 

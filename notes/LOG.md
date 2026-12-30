@@ -1,5 +1,7 @@
 # Research log
 
+[Directed rounding](projections/DIRECTED_ROUNDING.md) preserves every Hall certificate and rounds every surviving prefix in the favourable direction. [A dual layering](projections/TRANSFER_LAYERS.md) prices movement already available from comparisons.
+
 [One spare place](projections/PAIR_SLACK.md) makes the hard-instance promises compatible with a staircase defeating all reversible proposals from the half basis for both flow scores.
 
 [Paired comparisons and weighted Hall cuts](projections/FACE_FLOW.md) give a path formula for the guaranteed movement score and an asymmetric alternative to counting bad sample labels.

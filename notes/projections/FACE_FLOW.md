@@ -1,5 +1,7 @@
 # What do paired comparisons buy?
 
+[Directed rounding](DIRECTED_ROUNDING.md) preserves the weighted Hall score at every step while turning any fractional basis into an ordinary basis.
+
 [A staircase with one spare place](PAIR_SLACK.md) defeats both scores for every proposal reversible about the uniform half basis. Using the observed direction solves that example.
 
 Suppose we have a fractional basis v, close to uniform. Choose m

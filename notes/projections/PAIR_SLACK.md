@@ -1,5 +1,7 @@
 # Requiring feasibility in both directions can destroy the gain
 
+[Adaptive pairing](DIRECTED_ROUNDING.md#beyond-reversible-designs) realises the directed solution using only pairs that permit movement both ways at the moment of comparison.
+
 Here is a limitation on the [paired movement and weighted Hall tests](FACE_FLOW.md).
 Start at the uniform half basis. Even if we knew the entire price
 order, we could fail by insisting that reversing every proposed move

@@ -238,6 +238,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DEPTH_SCAN`](layouts/DEPTH_SCAN.md) — All prefix bases at bounded layout deficit
 * [`DESCENT`](heaps/DESCENT.md) — A sparse sample for arbitrary two-ended trees
 * [`DIRECT`](heaps/DIRECT.md) — Executable elementary two-ended solver
+* [`DIRECTED_ROUNDING`](projections/DIRECTED_ROUNDING.md) — Round toward the cheaper endpoint
 * [`DIRECT_EXCHANGE`](exchanges/DIRECT_EXCHANGE.md) — Every changed winner has a changed neighbour
 * [`DIRECT_GAPS`](pivots/DIRECT_GAPS.md) — Go straight to the final gaps
 * [`DISAGREEMENT_CLOCK`](general/DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt
@@ -1055,6 +1056,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TOWER_REPLAY`](entropy/TOWER_REPLAY.md) — Sparse samples still agree after adversarial erasure
 * [`TRACE_ERASURE`](lower-bounds/TRACE_ERASURE.md) — Charge just the failed tests
 * [`TRACE_SLACK`](pivots/TRACE_SLACK.md) — A nearly inverse-rate bound for the slack of a real prefix
+* [`TRANSFER_LAYERS`](projections/TRANSFER_LAYERS.md) — Optimally reuse a transcript for directed transfers
 * [`TRANSLATION_LIFT`](lower-bounds/TRANSLATION_LIFT.md) — Hiding arbitrary binary matroids by translation
 * [`TRANSPOSE_FOREST`](graphic/TRANSPOSE_FOREST.md) — Turning predecessor supports around
 * [`TRANSVERSAL_NOMINATION`](certificates/TRANSVERSAL_NOMINATION.md) — Finding many distinct minima behind unknown blockers

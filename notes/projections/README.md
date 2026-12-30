@@ -25,6 +25,7 @@
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
 * [`DATE_REPLAY`](DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
+* [`DIRECTED_ROUNDING`](DIRECTED_ROUNDING.md) — Round toward the cheaper endpoint
 * [`DOUBLE_PIVOT`](DOUBLE_PIVOT.md) — Two releases per name without knowing the pairs
 * [`EXCHANGE_SPAN`](EXCHANGE_SPAN.md) — Charge only outsiders that beat an exchangeable row
 * [`FACE_FLOW`](FACE_FLOW.md) — What do paired comparisons buy?
@@ -102,6 +103,7 @@
 * [`TALL_TABLE`](TALL_TABLE.md) — Many two-row searches on the same weights
 * [`TARGET_PIVOTS`](TARGET_PIVOTS.md) — One private pivot search per target
 * [`TARGET_SPONSOR`](TARGET_SPONSOR.md) — Sample the labels we hope to win
+* [`TRANSFER_LAYERS`](TRANSFER_LAYERS.md) — Optimally reuse a transcript for directed transfers
 * [`TRIPLE_TABLE`](TRIPLE_TABLE.md) — Three released rows via two kinds of table search
 * [`UNION_BARRIER`](UNION_BARRIER.md) — Even the union can force sorting
 * [`UNORDERED_ANCHORS`](UNORDERED_ANCHORS.md) — One pilot and unordered nominees

@@ -4917,3 +4917,7 @@ open LinearMatroid
 #print axioms PairSlack.reflected
 #print axioms PairSlack.run
 #print axioms PairSlack.later
+#print axioms DirectedRounding.enlarge
+#print axioms DirectedRounding.pair
+#print axioms DirectedRounding.preserve
+#print axioms DirectedRounding.compile
