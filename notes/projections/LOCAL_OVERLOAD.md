@@ -7,6 +7,9 @@ over all small sets, even ones chosen after seeing the sample.
 It applies separately in the dual. This gives rank conditions for
 both large-block tests in [the heterogeneous decoder](WEIGHTED_GAP.md).
 
+[Middle cuts](MIDDLE_CUTS.md) isolates what remains when the middle
+slack hypothesis is dropped. The proposed bounds there are open.
+
 ## A local estimate without any order assumptions
 
 Take a matroid on g labels, integer q ≥ 2 and reservations

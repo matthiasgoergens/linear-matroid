@@ -53,6 +53,7 @@
 * [`MERGE_BARRIER`](MERGE_BARRIER.md) — Omitting a constant fraction of swaps can require sorting
 * [`MERGE_DISTANCE`](MERGE_DISTANCE.md) — How many new comparisons can a changed forecast cost?
 * [`MERGE_WALK`](MERGE_WALK.md) — How far does the running answer move?
+* [`MIDDLE_CUTS`](MIDDLE_CUTS.md) — Where the sparse release argument stops
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`NOMINEE_DRIFT`](NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
 * [`NOMINEE_GAPS`](NOMINEE_GAPS.md) — How much order is left between sampled winners?

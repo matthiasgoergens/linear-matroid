@@ -5,7 +5,7 @@ element comparisons on every input? **Open in these notes.** We have neither
 a linear algorithm for arbitrary matroids nor a superlinear lower bound.
 This is a research record, not a claim to have settled the literature.
 
-[Browse the research notes by topic](notes/README.md) · [Alphabetical index](notes/INDEX.md) · [Research log](notes/LOG.md) · [Python prototypes and checks](scripts/README.md)
+[Open research questions](RESEARCH_AGENDA.md) · [Browse the research notes by topic](notes/README.md) · [Alphabetical index](notes/INDEX.md) · [Research log](notes/LOG.md) · [Python prototypes and checks](scripts/README.md)
 
 ## Where to start
 

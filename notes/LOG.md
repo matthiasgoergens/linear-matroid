@@ -1,5 +1,7 @@
 # Research log
 
+[Open research questions](../RESEARCH_AGENDA.md) collect the decision criteria, alternatives and proof backlog. [Middle cuts](projections/MIDDLE_CUTS.md) records where the sampling proof stops and the distinct error budgets of the two pilots.
+
 [Small rank constraints](projections/LOCAL_OVERLOAD.md) contribute at most a high power of the sampling rate under local nullity bounds. This gives rank conditions for the two large-slice tests.
 
 [Label-specific forecasts](projections/WEIGHTED_GAP.md) allow arbitrarily oscillating hidden quotas with small total discrepancy. The same decoder handles nonuniform slices under two sampling tests and a small-slice decision tree bound.

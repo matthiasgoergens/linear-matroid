@@ -1,5 +1,10 @@
 # Research status, 30 December 2026
 
+Start with the [open research questions](RESEARCH_AGENDA.md) for
+the decision criteria and current proof gaps. The [middle-cut
+handoff](notes/projections/MIDDLE_CUTS.md) records the unfinished
+sampling argument. The [log](notes/LOG.md) lists recent results.
+
 [One contraction](notes/batches/RANK_BATCH.md) estimates missed winners within the maximum batch gain for any proposed set. It charges the rank of a triple cover once. On a binary family a different support after contracting one label replaces a linear-rank triple cover.
 
 [A shared sample of middles](notes/batches/MIDDLE_PILOT.md) pays a constant per benchmark mark plus a surcharge on disjoint marked pairs enclosing unmarked gaps. It handles large complete products alongside shared extremes.
@@ -1535,7 +1540,7 @@ including median constants, sparse paving and unavoidable minors.
 | [Cyclic orderability](OPEN_PROBLEMS.md#cyclic) and [Rota](OPEN_PROBLEMS.md#rota) | Related structural questions. No general solution or linear comparison reduction here. |
 | [Grace–van Zwam 4.2](notes/structure/HYPOTHESIS.md) | A precise conditional implication for optimisation and a proposed binary counterexample criterion. The known vertical-connectivity counterexample addresses a different hypothesis. |
 
-## Next experiments, in priority order
+## Heap experiments, in priority order
 
 1. **Strengthen the central proof.** Derive a 35n comparison tree by
    construction, or use an abstract query interface that makes
