@@ -1,5 +1,7 @@
 # Research log
 
+[Random colours](projections/COLOUR_PAIRS.md) recover short partner lists without sorting and improve the comparison rate for near-perfect pivotal pairings.
+
 [Partial answers from hidden blocks](prediction/FACE_SCREEN.md) bound the total easy mass on hard priors, even with an arbitrarily hard remainder.
 
 [Hidden local solvers](prediction/FLAG_TRANSFER.md) recover arbitrary expanding minors approximately via median counts. A hard prior must put little mass on orders with cheap descriptions.

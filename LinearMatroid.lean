@@ -1186,3 +1186,4 @@ import LinearMatroid.UniformSweep
 import LinearMatroid.FlagSample
 import LinearMatroid.FlagTransfer
 import LinearMatroid.FaceScreen
+import LinearMatroid.ColourPairs

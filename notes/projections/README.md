@@ -23,6 +23,7 @@
 * [`CLASS_VARIATION`](CLASS_VARIATION.md) — Exactly when the two-outsider test misses
 * [`CLONE_SAMPLE`](CLONE_SAMPLE.md) — Even a one-percent sample can encode the whole problem
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
+* [`COLOUR_PAIRS`](COLOUR_PAIRS.md) — Recover hidden pivotal neighbours by random colouring
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
 * [`DATE_REPLAY`](DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order

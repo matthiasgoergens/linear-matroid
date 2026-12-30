@@ -5012,3 +5012,7 @@ open LinearMatroid
 #print axioms FlagTransfer.budgets
 #print axioms FlagTransfer.discarded
 #print axioms FaceScreen.screen
+#print axioms ColourPairs.bill
+#print axioms ColourPairs.separated
+#print axioms ColourPairs.pairStep
+#print axioms ColourPairs.phase

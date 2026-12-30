@@ -1,5 +1,7 @@
 # Eliminate hidden pairs by reserving half of each label
 
+[Colouring the releases](COLOUR_PAIRS.md) locates hidden partners via tight sets and sparse count repair.
+
 [Two candidate partners per label](../prediction/PIVOT_CHAINS.md) give a deterministic one-round prediction when nearly all labels belong to hidden adjacent pivotal pairs.
 
 [Distinct replacement nominees](NOMINEE_LAYERS.md) remove the
