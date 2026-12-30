@@ -22813,3 +22813,43 @@ the direct-sum step and the UNION_BARRIER error version.
 No remark beyond the note's own caveat: this bounds a decision
 question about batches, not optimisation (the optimum is public on
 this family).
+
+## Audit of be2ab81 (STABLE_CELLS) — no error found in the parts checked
+
+Build at be2ab81: 2641 jobs, completed, no sorry reported.
+Checker (read first; itertools only):
+`rank 3, 150540 family/shuffle checks`.
+
+Re-derived by hand:
+
+- Cells. H minus P is the set of labels in every batch of the cell's
+  profile and in no other batch, i.e. exactly D. H and P are ideals
+  because ideals are closed under intersection and union.
+- Minor. Minor operations commute, so eliminating a pair inside D and
+  then restricting equals restricting and then eliminating; the
+  fundamental graph of the restricted minor is the induced one, and a
+  pivot that was reciprocal among more neighbours stays reciprocal
+  among fewer. So the legal sequence through H minus P runs unchanged
+  in the cell minor and exhausts it.
+- Survival test. A batch lies in W iff each of its cells does (this
+  is the Lean `test`); U(t) ∩ W is the actual union because clipping
+  an ideal by the ideal W cannot grow it.
+- Recursion. O(n) expected work leaving at most (1 − delta) n labels
+  in expectation gives a geometric series.
+
+Taken as given: RANK_PROFILE (dots depend only on the two internal
+orders; the optimum swaps exactly the improving dots; the pivot
+lemma removes one dot even if the row wins), STABLE_PIVOTS (batches
+are the ideals of the dependency order) and the shared set-extrema
+verification cost from THEORY.md. The theorem rests entirely on
+these; the rank-3 exhaustive check is the independent evidence.
+
+Remark (hedged). The useful new statement for the main question is
+the last sentence of "Two checks per cell": a preparation costing
+expected O(n) that leaves at most (1 − delta) n labels on every
+instance would suffice. On U_{h,5h} with a price-blind B and
+outsiders interleaved near the h-th price, I would expect every
+temporary batch to mix improving and non-improving dots once it is
+larger than a constant, so cells settle only if the family is fine
+enough to separate dots near the threshold, and finding such a
+family is the selection problem again. I have not proved this.

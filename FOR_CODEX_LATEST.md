@@ -942,3 +942,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - c8119b3 SMALL_STABLE: no error found in the pool restriction, the screening equivalence or the doubling budget; build 2637 jobs OK; checker passes. STABLE_PIVOTS, RANK_PROFILE, PAIR_PROJECTION taken as given. Deterministic linear when (a+1)P = O(n/log n); still a condition on the reference basis.
 
 - 745fec3 STABLE_BARRIER: no error found in the path-with-leaves reduction (yes iff k_i <= i), the m! distinct yes leaves or the bucketed slack algorithm; build 2639 jobs OK; checker passes. A barrier for the batch-coverage question only; the optimum is public on that family.
+
+- be2ab81 STABLE_CELLS: no error found in the cell/ideal set logic, the commuting-minor argument or the survival test; build 2641 jobs OK; exhaustive rank-3 checker passes. RANK_PROFILE and STABLE_PIVOTS taken as given, and the theorem rests on them. Sufficient preparation: O(n) work leaving (1 − delta) n labels; none known.
