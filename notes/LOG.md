@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling both sides of a split](prediction/SPLIT_SAMPLE.md) screens many proposals using a single sorted sample, switching between two counts of the same deficit.
+
 [Hidden batches of winners](lower-bounds/PREFIX_ROUNDS.md) force doubly logarithmic rounds even to approach a basis filling a fraction of price prefixes. The example admits a matching adaptive algorithm.
 
 [Shared cells](prediction/SHARED_CELLS.md) give a symmetric rank formula that charges a reversed pair once across arbitrarily many layout boundaries.

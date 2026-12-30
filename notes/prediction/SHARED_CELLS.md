@@ -1,5 +1,7 @@
 # A symmetric rank formula for disagreement between two orders
 
+[A menu algorithm](SPLIT_SAMPLE.md) finds a useful two-layer layout when both local matroids have small components and a short list contains a good split.
+
 [A round lower bound](../lower-bounds/PREFIX_ROUNDS.md) rules out preparing bounded-size rows in a constant number of linear batches.
 
 The [endpoint bound](GRID_DEFECT.md) can charge the same disagreement

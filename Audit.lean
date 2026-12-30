@@ -4832,3 +4832,7 @@ open LinearMatroid
 #print axioms PrefixRounds.odds
 #print axioms PrefixRounds.decay
 #print axioms PrefixRounds.decode
+#print axioms SplitSample.balance
+#print axioms SplitSample.retainLeft
+#print axioms SplitSample.retainRight
+#print axioms SplitSample.lowerBound

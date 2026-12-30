@@ -954,6 +954,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPLIT_FOREST`](graphic/SPLIT_FOREST.md) — Two spanning forests find the splitting columns
 * [`SPLIT_GAME`](prediction/SPLIT_GAME.md) — Decide linearity by splitting without reporting any memberships
 * [`SPLIT_ROUTES`](adaptive-tests/SPLIT_ROUTES.md) — Routing the missing winners, and predicting with a matching
+* [`SPLIT_SAMPLE`](prediction/SPLIT_SAMPLE.md) — One sorted sample tests many proposed splits
 * [`SPLIT_WIDTH`](structure/SPLIT_WIDTH.md) — Keeping one bit across a cut of an arbitrary matroid
 * [`SPOKES`](boundaries/SPOKES.md) — How much order does a star need?
 * [`SQUARE_REPAIR`](repair/SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
