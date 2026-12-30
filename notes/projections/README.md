@@ -6,6 +6,7 @@
 * [`ANCHOR_BRIDGE`](ANCHOR_BRIDGE.md) — One price from anywhere in the witness
 * [`ANCHOR_LINKS`](ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ARRIVAL_SCORES`](ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
+* [`BATCH_REBUILD`](BATCH_REBUILD.md) — Contract the entire batch, including the losers
 * [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
 * [`CLASS_SCALE`](CLASS_SCALE.md) — One threshold per label inside a dense flat
 * [`CLASS_SELECTION`](CLASS_SELECTION.md) — Selection after all two-row rejections

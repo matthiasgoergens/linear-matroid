@@ -1119,3 +1119,4 @@ import LinearMatroid.RowVariance
 import LinearMatroid.FirstHit
 import LinearMatroid.RecordScan
 import LinearMatroid.PrefixRebuild
+import LinearMatroid.BatchRebuild

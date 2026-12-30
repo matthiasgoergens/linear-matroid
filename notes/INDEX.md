@@ -55,6 +55,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_DISTANCE`](batches/BATCH_DISTANCE.md) — How many independent batches separate two orders?
 * [`BATCH_GRAPH`](batches/BATCH_GRAPH.md) — Which pairs of bases fit in one independent batch?
 * [`BATCH_INTERVALS`](batches/BATCH_INTERVALS.md) — Which comparisons work before we know their answers?
+* [`BATCH_REBUILD`](projections/BATCH_REBUILD.md) — Contract the entire batch, including the losers
 * [`BATCH_REPAIR`](projections/BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
 * [`BATCH_SEEDS`](rivals/BATCH_SEEDS.md) — How many random bits buy the one-batch speedup?
 * [`BATCH_SELECTION`](batches/BATCH_SELECTION.md) — Unordered selection on overlapping sets

@@ -1,5 +1,7 @@
 # Rebuild a prefix after contracting a newly elected outsider
 
+[Contracting whole batches](BATCH_REBUILD.md) removes the fixed winner bound with a slowly growing loss factor.
+
 The [discounted record scan](RECORD_SCAN.md) used one pointer per
 parallel class. Here a new label can depend on several old ones.
 When a test fails we need not work out which representative to

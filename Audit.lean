@@ -4758,3 +4758,11 @@ open LinearMatroid
 #print axioms PrefixRebuild.project
 #print axioms PrefixRebuild.moment
 #print axioms PrefixRebuild.overflow
+#print axioms BatchRebuild.remain
+#print axioms BatchRebuild.partition
+#print axioms BatchRebuild.descent
+#print axioms BatchRebuild.expose
+#print axioms BatchRebuild.restore
+#print axioms BatchRebuild.coin
+#print axioms BatchRebuild.retry
+#print axioms BatchRebuild.geometric

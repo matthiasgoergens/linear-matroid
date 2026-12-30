@@ -1,5 +1,7 @@
 # Research log
 
+[Contracting whole batches](projections/BATCH_REBUILD.md) handles unbounded local winner counts and improves the general menu loss allowance to order n/(log n · log log log n).
+
 [Rebuilding a prefix](projections/PREFIX_REBUILD.md) permits any fixed number of local outsider wins per group, even with unrestricted row overlap and no winning gap predictions.
 
 [Discounted records](projections/RECORD_SCAN.md) remove the merge colour and multiplicity restrictions by letting each class change its representative repeatedly.
