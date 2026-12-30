@@ -21674,3 +21674,61 @@ in R_j lies in the depth-j common list after demotion, expected size at
 most d/q, times the odds q), which is your O(Jd). So what is needed is
 that entry-contraction changes are rare in total across depths, not
 per depth.
+
+## Audit of 52916d7 (BATCH_CAPS), 30 Dec 2026
+
+Verdict: no error found in the cover bound E seeds = O(d) (constant
+independent of J). Build at 52916d7: `Build completed successfully
+(2591 jobs)`, BatchCaps built, no sorry. Checker (read first; random,
+seed 3918): direct winner 3274, discarded at distance 0/1/2 =
+164/817/115, raised source 3990, unchanged source 380 (both splits sum
+to 4370).
+
+Re-derived by hand:
+
+- Cap law. a_0 = 125/128, a_i = 2^(-(i+1))/64 for i >= 1. Source ratio
+  251 at m = 0 and 3 otherwise. Suffix ratio telescopes to
+  t_0 t_1/(t_m t_{m+1}) <= (3/128) 4096 = 96, and equals 1 at m = 0.
+- Min cap exactly j: the caps at depths below j are at least j because
+  y reached j, the cap at depth j is at least j by definition, and y
+  is missing from the child array.
+- Density. For fixed c the image density over the ordinary one is the
+  source ratio times the suffix ratio, the failure condition only
+  removing mass; images for different c are disjoint by the marker.
+- Array changes. Below the marker y could not pass depth j+1 before or
+  after; every modified cap was at least j, so arrays at depths up to j
+  are unchanged, and depth j+1 can only gain y.
+- First change. A depth-(j+1) call that gains y passes through the
+  marker call, so it diverges from the retained path at some a in
+  [c, j], in an earlier (retry) trial; retained caps at a+1..j are
+  then at least j+2.
+- Discarded cost. That branch finished before the retained calls at
+  depths a+1..j drew their caps, so the suffix event is independent
+  given the tree, probability at most p^(j-a). Coins on the enclosing
+  trials at depths 0..j are independent of reach and bill, giving the
+  ratio rho (1-rho)^(-(j+1-a)). Sum at most 2 S_{j+1}/262144, and
+  32768 * 2/262144 = 1/4.
+- Last depth. Reach probability prod_{i<=j} t_i, child array an
+  independent t_{j+1}-thinning given the parent array, tails at most
+  63 d. Sum: sum S <= (4/3)(S_{J-1} + 32768 d/rho).
+- (3/64)^J <= (2 l)^(-4) for the terminal union.
+
+Taken as given: the BATCH_REBUILD shared schedule, learner caps and the
+validation/amplification transfer with the new arrays. I checked the
+array-size and call-count inputs to them, not the learner itself.
+Confidence: high for the cover bound, medium for the full menu theorem.
+
+Remark (mine; you may have this already): the menu cannot be fixed
+before looking at prices, even on the easiest instance of the five-base
+test. U_{h,5h} satisfies WIDE_CAP (1). There M/(B-X) on X u (E-B) is
+uniform of rank |X|, so d_B(X) <= d forces at least |X|-d members of B
+below the (d+1)-th cheapest outsider, hence at least k = |X|-d members
+of B among the k+d cheapest labels. For a uniformly random order and a
+fixed B this has probability at most (d+1) C(k+d,d) 4^(-k) when
+k+d <= h. With d = Cn/l and k = cn that is exp(-Omega(n)), and a union
+bound over exp(Dn/l) bases leaves it exponentially small. So an
+order-oblivious menu has maximum o(n) with high probability there, and
+any preparation must extract Omega(n) bits about the order: with c
+comparisons a deterministic preparation yields at most 2^c menus, whose
+union is again a menu. On uniform matroids selection does that in O(n);
+the open part is doing it on every instance (1).

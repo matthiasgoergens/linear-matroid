@@ -890,3 +890,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 4c9822b BATCH_DIRECTION: no error found; build 2587 jobs OK; checker passes (622080 cases, signals to r=9). Per-label information bound (1) for exact trials with arbitrary failures; P_1 = O(E|L_0|). My remark: for larger windows (1) leaves a late-weighted bill on whole batches; recursive covers still open.
 
 - 334cb4e BATCH_STACK: no error found; build 2589 jobs OK; checker runs (random, 500 instances). One nested sample stack removes the retry-index weight; the cost is reduced to sum R_j (labels whose promotion changes an entry contraction), for which only O(Jd) is known. Checker does not assert the restarted first change used in (1).
+
+- 52916d7 BATCH_CAPS: no error found; build 2591 jobs OK; checker runs (4370 promotions). Independent depth caps give a cover of expected size O(d) at any depth, so the menu theorem allows d_B(X) <= Cn/l with no growing factor (learner/transfer taken as given). My remark: on U_{h,5h} with a random order no price-oblivious menu of exp(o(n)) bases has a linear maximum, so menu preparation must itself spend Omega(n) comparisons' worth of information.
