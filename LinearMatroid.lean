@@ -1123,3 +1123,4 @@ import LinearMatroid.BatchRebuild
 import LinearMatroid.BatchCompression
 import LinearMatroid.BatchInsertion
 import LinearMatroid.BatchDelay
+import LinearMatroid.BatchMemory

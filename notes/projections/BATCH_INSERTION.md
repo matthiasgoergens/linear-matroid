@@ -1,5 +1,7 @@
 # Charge a missed label one level down
 
+[Bounding the information in old batches](BATCH_MEMORY.md) removes another logarithm from the menu loss factor for arbitrary matroids.
+
 [Delayed winners](BATCH_DELAY.md) separate the weighted counts of all and never-sampled winners within one binary call.
 
 The [local ratio](BATCH_COMPRESSION.md#even-averaging-over-the-sample-does-not-imply-1)

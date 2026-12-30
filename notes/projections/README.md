@@ -9,6 +9,7 @@
 * [`BATCH_COMPRESSION`](BATCH_COMPRESSION.md) — Shrink failures before contracting them
 * [`BATCH_DELAY`](BATCH_DELAY.md) — Late winners can dominate one call
 * [`BATCH_INSERTION`](BATCH_INSERTION.md) — Charge a missed label one level down
+* [`BATCH_MEMORY`](BATCH_MEMORY.md) — How much can an old batch tell us about a late winner?
 * [`BATCH_REBUILD`](BATCH_REBUILD.md) — Contract the entire batch, including the losers
 * [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
 * [`CLASS_SCALE`](CLASS_SCALE.md) — One threshold per label inside a dense flat

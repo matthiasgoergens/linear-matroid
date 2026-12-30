@@ -1,5 +1,7 @@
 # Let the sampled rows choose the auxiliary matroid
 
+[Bounding the information in old batches](BATCH_MEMORY.md) removes another logarithm from the menu loss factor for arbitrary matroids.
+
 [Contracting whole batches](BATCH_REBUILD.md) improves (1a) to order n/(log n · log log log n) without any restriction on the projected matroid.
 
 [Guessing winning gaps](RELEASE_GAPS.md) learns many competitor directions at once and handles different local deadlines in a common scan.

@@ -1,5 +1,7 @@
 # Research log
 
+[Bounding the information in old batches](projections/BATCH_MEMORY.md) removes another logarithm from the menu loss factor for arbitrary matroids.
+
 [Delayed winners](projections/BATCH_DELAY.md) separate the weighted counts of all and never-sampled winners within one binary call.
 
 [Reinserting a missed label](projections/BATCH_INSERTION.md) charges failures to winners one level down and isolates a sufficient moment bound on retry indices.

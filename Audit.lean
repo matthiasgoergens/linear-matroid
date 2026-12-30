@@ -4779,3 +4779,7 @@ open LinearMatroid
 #print axioms BatchDelay.delay
 #print axioms BatchDelay.separation
 #print axioms BatchDelay.cancel
+#print axioms BatchMemory.query
+#print axioms BatchMemory.decay
+#print axioms BatchMemory.extend
+#print axioms BatchMemory.window

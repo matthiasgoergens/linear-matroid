@@ -1,5 +1,7 @@
 # Contract the entire batch, including the losers
 
+[Bounding the information in old batches](BATCH_MEMORY.md) removes another logarithm from the menu loss factor for arbitrary matroids.
+
 [Reinserting a missed label](BATCH_INSERTION.md) charges failures to winners one level down and isolates a sufficient moment bound on retry indices.
 
 [Compressing the failures](BATCH_COMPRESSION.md) preserves the guaranteed decrease and improves the loss factor under a local winner condition.
