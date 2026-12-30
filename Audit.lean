@@ -4740,3 +4740,8 @@ open LinearMatroid
 #print axioms RowVariance.suffixLeaf
 #print axioms RowVariance.suffixUpper
 #print axioms RowVariance.transfer
+#print axioms FirstHit.strictPairs
+#print axioms FirstHit.localDrop
+#print axioms FirstHit.records
+#print axioms FirstHit.pointers
+#print axioms FirstHit.digit

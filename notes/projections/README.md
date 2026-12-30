@@ -18,6 +18,7 @@
 * [`EXCHANGE_SPAN`](EXCHANGE_SPAN.md) — Charge only outsiders that beat an exchangeable row
 * [`FACE_VOTES`](FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](FACE_WIDTH.md) — When is an approximate sample solve good enough?
+* [`FIRST_HIT`](FIRST_HIT.md) — What can the first successful threshold tell us?
 * [`FRACTIONAL_RELEASE`](FRACTIONAL_RELEASE.md) — What must a winning release hit?
 * [`GAP_FLAGS`](GAP_FLAGS.md) — Learn the new directions at a gap
 * [`GREEDY_CONTRACTION`](GREEDY_CONTRACTION.md) — Choose fractional contractions by running greedy on another matroid

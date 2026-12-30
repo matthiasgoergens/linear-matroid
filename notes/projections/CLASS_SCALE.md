@@ -1,5 +1,7 @@
 # One threshold per label inside a dense flat
 
+[Using the first hit](FIRST_HIT.md) removes the colour bill with enough witnesses and bounds fixed priority scans on sparse classes.
+
 A proper flat can contain almost every outsider and still be cheap
 to handle. In the [gap flag test](GAP_FLAGS.md) we can count
 **parallel classes instead of labels** in the early flat, with an
