@@ -22665,3 +22665,48 @@ as every earlier reformulation: the open step is choosing B (or the
 menu, or the layout) from comparisons, and nothing here constrains
 how. I do not see a reason to think this form is easier or harder
 than the conjecture itself; taking B = G satisfies it trivially.
+
+## Audit of ecbcab4 (NOMINEE_DRIFT) — no error found
+
+Build at ecbcab4: 2633 jobs, completed, no sorry reported.
+Checker (read first; imports check_rank_list, guarded main, itertools
+only): `48121 small draws`, `18225 binary draws`. It uses one group
+order (cheapest initial nominee first), not arbitrary orders.
+
+Re-derived by hand:
+
+- Prefix criterion. |F(S+i) ∩ P| − |F(S) ∩ P| =
+  r(P + D) − r(P + D + i) + 1 by independence of the rows, so the
+  nominee is in P iff i is spanned by P + D. Spanning persists as D
+  grows, so releases move nominees later; an elected label stays in F
+  and is never nominated again.
+- Scan. A pooled label was strictly below every still-untested
+  nominee of its group right after its election, and those only move
+  later, so it is below the eventual deadline x_i(R') of any later
+  "no". It is at least the group's initial nominee, strictly after
+  discarding the at most v matches that use a label of V (each label
+  is elected once). Pooled labels of a group are exactly
+  F(R') − F(R).
+- Walk. (1/3) 2^(−(b−1)) + (2/3) 2^(−(b+1)) = 2^(−b); at zero
+  (1 + 1)/3 + (2/3)/2 = 1. One per group plus v discards gives 2v.
+- (2) implies E v >= q/20, and 2 * 22q/1024 < q/20.
+- Converse: with B the optimum every remaining row nominates itself
+  in every state, giving (1023/1024) q/3.
+- U_{2,4} copies: the stated 4/9 is the contribution of the
+  exactly-one-release case; the both-contracted case adds 2/9 more,
+  so E D = 2/3 per copy (still below 2v = 2). Not an error, since the
+  sentence is about failures where the nominee moves.
+- Other rates. Marked noes dominate M; marked yeses elect distinct
+  global winners inside the union of intervals, at most hv; E N = c
+  E K; the multiplier (1 + 1/(2c)) and 1/2 has mean
+  (c + 1/2 + 1/2)/(c + 1) = 1. With c = 1, h = 4: q/5 <= 4 E v.
+
+Taken as given: RELEASE_OVERLAP, PARTIAL_STEP and the recursive
+assembly.
+
+Remark (hedged). By (1), target (2) implies E v >= q/20, and E v >=
+q/20 is by itself what the recursion needs. So (2) is not a weaker
+target than "many distinct nominees at a 1/1024 sample"; what the
+theorem adds is the structural contrapositive (few distinct nominees
+force a matching of intervening winners). That may be the useful
+direction: it describes what a bad B looks like.
