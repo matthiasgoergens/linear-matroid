@@ -41,6 +41,7 @@
 * [`MENU_ROWS`](MENU_ROWS.md) — How many approximate answers can we afford to guess?
 * [`MOVING_MENU`](MOVING_MENU.md) — Let candidates correct themselves during the comparisons
 * [`NOISY_PROBES`](NOISY_PROBES.md) — Can a comparison recognise an exchange?
+* [`OFFLINE_SURVIVAL`](OFFLINE_SURVIVAL.md) — A common basis chosen in hindsight
 * [`OUTSIDE_ANSWER`](OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?
 * [`PAID_BOX`](PAID_BOX.md) — Five reference bases from sampling in every contraction
 * [`PAID_DENSITY`](PAID_DENSITY.md) — Charging exact calls inside a partial prediction

@@ -1,5 +1,7 @@
 # Research log
 
+[Choosing one basis in hindsight](prediction/OFFLINE_SURVIVAL.md) allows all logarithmically many hypothetical orders to be seen together, with an information bound for varying the basis.
+
 [Common bases for several hidden orders](prediction/FACE_SURVIVAL.md) give a decision test via the survival probability of an adaptive sequence of price splits.
 
 [Record highs](projections/PROFILE_RECORDS.md) characterise distinct nominations after a hidden release and give a test using the number of bases lost in a price split.

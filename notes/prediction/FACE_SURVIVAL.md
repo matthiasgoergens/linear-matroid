@@ -1,5 +1,7 @@
 # Can several hidden orders agree on one basis?
 
+[The offline version](OFFLINE_SURVIVAL.md) permits revising all choices after logarithmically many draws.
+
 Here is a decision test for expected linear comparisons. It uses a
 constant number of draws from the posterior, each allowed to expose
 an arbitrary subsequence of its price prefixes. **No bound on the

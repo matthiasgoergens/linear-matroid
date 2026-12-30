@@ -542,6 +542,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`NOMINEE_GAPS`](projections/NOMINEE_GAPS.md) — How much order is left between sampled winners?
 * [`NOMINEE_LAYERS`](projections/NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth
 * [`OCCURRENCE_FILTER`](batches/OCCURRENCE_FILTER.md) — Filter individual occurrences in an arbitrary matroid
+* [`OFFLINE_SURVIVAL`](prediction/OFFLINE_SURVIVAL.md) — A common basis chosen in hindsight
 * [`ONE_BIT_RANK`](boundaries/ONE_BIT_RANK.md) — How much helper rank does one bit cost?
 * [`ONE_CAP`](structure/ONE_CAP.md) — One extra quota can encode every matroid
 * [`ONLINE_MERGE`](prices/ONLINE_MERGE.md) — Merging hidden prices with thresholds that arrive online
