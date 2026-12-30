@@ -1166,3 +1166,5 @@ import LinearMatroid.PriceMerge
 import LinearMatroid.MergeDistance
 import LinearMatroid.VirtualMerge
 import LinearMatroid.MergeWalk
+import LinearMatroid.AugmentMerge
+import LinearMatroid.FirstErrors

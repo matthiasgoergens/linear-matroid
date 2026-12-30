@@ -6,6 +6,7 @@
 * [`ANCHOR_BRIDGE`](ANCHOR_BRIDGE.md) — One price from anywhere in the witness
 * [`ANCHOR_LINKS`](ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ARRIVAL_SCORES`](ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
+* [`AUGMENT_MERGE`](AUGMENT_MERGE.md) — A single augmentation merges a one-unit improvement in parallel
 * [`BATCH_CAPS`](BATCH_CAPS.md) — Constant overhead for screening by actual losses
 * [`BATCH_COMPRESSION`](BATCH_COMPRESSION.md) — Shrink failures before contracting them
 * [`BATCH_DELAY`](BATCH_DELAY.md) — Late winners can dominate one call

@@ -1,5 +1,7 @@
 # Research log
 
+[One shortest augmentation](projections/AUGMENT_MERGE.md) handles a one-unit proposal in one parallel batch. [Finding the first k wrong predictions](batches/FIRST_ERRORS.md) skips arbitrarily long runs of confirmations.
+
 [Following a walk of proposals](projections/MERGE_WALK.md) bounds all actual changes and the total scan cost on any one compatible order by the walk length. Confirmations remain uncharged.
 
 [Merge before lifting](projections/VIRTUAL_MERGE.md) can reduce q comparisons to one. Clamping a running count on a single worst order gives the exact relaxed preparation distance.

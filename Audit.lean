@@ -4940,3 +4940,9 @@ open LinearMatroid
 #print axioms MergeWalk.Window.add
 #print axioms MergeWalk.Window.drop
 #print axioms MergeWalk.charge
+#print axioms AugmentMerge.simultaneous
+#print axioms AugmentMerge.noShortcut
+#print axioms FirstErrors.undo
+#print axioms FirstErrors.force
+#print axioms FirstErrors.limit
+#print axioms FirstErrors.prefixBound

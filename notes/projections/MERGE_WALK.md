@@ -1,5 +1,7 @@
 # How far does the running answer move?
 
+[One shortest augmentation](AUGMENT_MERGE.md) handles a one-unit proposal in one parallel batch. [Finding the first k wrong predictions](../batches/FIRST_ERRORS.md) skips arbitrarily long runs of confirmations.
+
 Suppose the incoming proposals C₀,…,Cₘ form a walk of length
 
     T = Σᵢ |Cᵢ − Cᵢ₋₁|.

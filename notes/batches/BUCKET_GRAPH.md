@@ -1,5 +1,7 @@
 # Correcting guessed comparisons using only set extrema
 
+[Prioritised errors](FIRST_ERRORS.md) give the same bound with k in place of W when we need only the first k mistakes.
+
 **Theorem.** A graph on n keys has one guessed direction per edge.
 If W guesses are wrong, we can learn every actual direction using
 expected O(n log₂(2+W/n)) comparisons on each strict order. W need
