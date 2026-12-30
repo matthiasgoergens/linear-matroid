@@ -1163,3 +1163,4 @@ import LinearMatroid.PairSlack
 import LinearMatroid.DirectedRounding
 import LinearMatroid.QuarterReplay
 import LinearMatroid.PriceMerge
+import LinearMatroid.MergeDistance

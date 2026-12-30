@@ -1,5 +1,7 @@
 # Merge two forecasts without knowing the optimum
 
+[Distance to a dominating basis](MERGE_DISTANCE.md) equals the worst separate distance over compatible orders. A single change after a merge can force a full rank of new comparisons even for spanning trees.
+
 Minimise with a strict order, breaking ties publicly. Only comparisons
 cost anything. Suppose different algorithms are good at different
 price thresholds. Can we keep the best of each without finding out

@@ -1,5 +1,7 @@
 # Research log
 
+[Distance to a dominating basis](projections/MERGE_DISTANCE.md) equals the worst separate distance over compatible orders. A single change after a merge can force a full rank of new comparisons even for spanning trees.
+
 [A static catalogue obstruction](projections/STATIC_CATALOGUE.md) forces linear preparation for every proper restriction-closed class in the prefix rank test, even allowing subexponential menus.
 
 [Merge two bases](projections/PRICE_MERGE.md) in one comparison per disagreement on one side, retaining the better count at every threshold. Different easy matroids can cover different prefixes.

@@ -4932,3 +4932,4 @@ open LinearMatroid
 #print axioms PriceMerge.envelope
 #print axioms PriceMerge.retire
 #print axioms PriceMerge.blockLoss
+#print axioms MergeDistance.bound

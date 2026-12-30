@@ -45,6 +45,7 @@
 * [`LINK_PEEL`](LINK_PEEL.md) — Finding useful pairs from one cheap set
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
+* [`MERGE_DISTANCE`](MERGE_DISTANCE.md) — How many new comparisons can a changed forecast cost?
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`NOMINEE_DRIFT`](NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
 * [`NOMINEE_GAPS`](NOMINEE_GAPS.md) — How much order is left between sampled winners?
