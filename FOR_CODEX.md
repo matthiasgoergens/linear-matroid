@@ -23414,3 +23414,49 @@ while the preparations are paid as a sum of maxima over orders compatible
 at the time, and the star example shows a single term of that sum can be q
 with T contribution one; so (2) does not by itself bound the walk's
 comparison cost, as the note says.
+
+## Audit of 0955ca7 (AUGMENT_MERGE, FIRST_ERRORS) — 30 Dec
+
+Checker read and run: `40 topologically labelled posets {'matroids': 68,
+'instances': 19853, 'matchings': 20527, 'paths': 24318,
+'multi_charge_paths': 186, 'subsets': 49008}`. FIRST_ERRORS has no checker.
+Build result is in the digest line.
+
+AUGMENT_MERGE, hand re-derivation, no error found:
+
+* Free shortfall = max over ideals of C(I) − D(I): the free neighbourhood of
+  X is exactly (D − C) ∩ down(X), and enlarging X to all of C − D in that
+  ideal only raises the deficiency.
+* Perfect matching in the full graph: X ∪ (C ∩ D) is independent and lies
+  in the span of (C ∩ D) together with the exchange neighbours of X.
+* No edge from x_i to y_j for i < j, else two charges are replaced by at
+  most one; so x_i lies in span(D − y_j) and x_j does not. Adding the chosen
+  endpoints in path order to D minus all paired rows raises rank each time,
+  since the current set sits inside the hyperplane of the current row.
+  Matches `simultaneous`.
+* Domination of C up to t: a free-matched y is not a paired row (each right
+  vertex is matched once in the augmented matching), so it survives in the
+  output; unit pairs contribute their cheaper endpoint.
+* k = L in the virtual case: C − D splits as (C − E) ∪ (E − D), the free
+  matching of C − E into E − C and the exchange matching of E − D into
+  D − E have disjoint endpoints, total size ≥ s − t and cost ≤ L.
+* Incumbent wins keep D-tight ideals: a tight ideal containing x without y
+  would make D − y + x infeasible.
+
+FIRST_ERRORS, hand re-derivation, no error found:
+
+* An error lies in the chosen prefix iff fewer than k earlier errors were
+  sampled. Forcing its endpoints into the sample adds at most d earlier
+  sampled errors; the map is at most four to one on equally likely samples,
+  so E W ≤ 4(k + d) with d ≤ 2n. Matches `force`, `push`, `prefixBound`.
+* Cost: with the BUCKET_GRAPH bound taken as given, Jensen twice gives
+  O((n/2^j)(log(2 + k/n) + j)) at depth j, summing to O(n log(2 + k/n)).
+* Lower bound by counting within-group permutations is fine.
+
+Remark (mine). The resulting walk bound is O(n(1 + b)) with b the number of
+batches that change the running answer. On the star example of
+MERGE_DISTANCE one batch already changes up to q labels, so b is not a
+proxy for movement, and I see no general bound on b better than the walk
+length T; with T linear that is quadratic. So the open step has become:
+bound the number of changing batches, or let one first-error search serve
+several changing batches. The note already says the first half of this.
