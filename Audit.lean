@@ -4902,3 +4902,6 @@ open LinearMatroid
 #print axioms AnchorRadius.sharp
 #print axioms AnchorRadius.split
 #print axioms AnchorRadius.indistinguishable
+#print axioms AnchorGame.answer
+#print axioms AnchorGame.separates
+#print axioms AnchorGame.amplify

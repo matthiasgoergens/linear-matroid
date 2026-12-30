@@ -1,5 +1,7 @@
 # One comparison per outsider is minimax against full slot information
 
+[Adaptive full anchor queries](ANCHOR_GAME.md) have exactly the deterministic prediction power of asking membership bits of a hidden basis.
+
 Let C be m anchors in known cheap-first order. Every other label x
 has a permitted interval [lₓ,uₓ] of slots, numbered by how many anchors
 precede it. The intervals may be full. Allow all orders satisfying

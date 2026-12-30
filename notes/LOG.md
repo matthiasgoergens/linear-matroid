@@ -1,5 +1,7 @@
 # Research log
 
+[Adaptive full anchor queries](ideals/ANCHOR_GAME.md) have exactly the deterministic prediction power of asking membership bits of a hidden basis.
+
 [One comparison per outsider](ideals/ANCHOR_RADIUS.md) attains the exact minimax error even against predictors given all slots among sorted anchors.
 
 [Predicting a chain of greedy answers](exchanges/FLAG_RADIUS.md) has an exact minimax error computed from ranks. Independent shortest paths fit auxiliary shuffles to desired scores.
