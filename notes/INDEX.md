@@ -1119,6 +1119,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TWO_SIDED`](heaps/TWO_SIDED.md) — Linear comparisons for laminar lower and upper quotas
 * [`TWO_SLOTS`](exchanges/TWO_SLOTS.md) — Two positions per label
 * [`TWO_SUSPECTS`](certificates/TWO_SUSPECTS.md) — Three errors need at least three suspects
+* [`UNBOUNDED_UNIFORM`](projections/UNBOUNDED_UNIFORM.md) — Hidden uniform blocks of unbounded size via two sampling rates
 * [`UNCROSS`](trees/UNCROSS.md) — Which matroids let us draw the exchanges without crossings?
 * [`UNEQUAL_RELEASE`](certificates/UNEQUAL_RELEASE.md) — A surviving fraction of a tiny row sample suffices
 * [`UNIFORM_BLOCKER`](certificates/UNIFORM_BLOCKER.md) — Uniform first blockers cost a double logarithm

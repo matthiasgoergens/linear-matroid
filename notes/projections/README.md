@@ -119,6 +119,7 @@
 * [`TARGET_SPONSOR`](TARGET_SPONSOR.md) — Sample the labels we hope to win
 * [`TRANSFER_LAYERS`](TRANSFER_LAYERS.md) — Optimally reuse a transcript for directed transfers
 * [`TRIPLE_TABLE`](TRIPLE_TABLE.md) — Three released rows via two kinds of table search
+* [`UNBOUNDED_UNIFORM`](UNBOUNDED_UNIFORM.md) — Hidden uniform blocks of unbounded size via two sampling rates
 * [`UNION_BARRIER`](UNION_BARRIER.md) — Even the union can force sorting
 * [`UNORDERED_ANCHORS`](UNORDERED_ANCHORS.md) — One pilot and unordered nominees
 * [`VIRTUAL_MERGE`](VIRTUAL_MERGE.md) — Merge before lifting to a genuine basis

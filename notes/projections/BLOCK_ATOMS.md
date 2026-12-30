@@ -1,5 +1,7 @@
 # Linear comparisons with bounded hidden blocks of arbitrary local type
 
+[Uniform fragments](UNBOUNDED_UNIFORM.md) remove the size bound for hidden uniform blocks on a fixed quota grid.
+
 The [two releases for pivotal pairs](PAIR_ATOMS.md) do not require
 pairs or uniform matroids. They can also tolerate labels moved across
 the entire input. The trick is to test **all permutations inside each

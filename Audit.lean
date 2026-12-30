@@ -5024,3 +5024,8 @@ open LinearMatroid
 #print axioms PairAtoms.pair
 #print axioms BlockAtoms.restrictGain
 #print axioms BlockAtoms.decode
+#print axioms UniformRelease.gap
+#print axioms UniformRelease.vote
+#print axioms UniformRelease.residue
+#print axioms UniformRelease.strict
+#print axioms UniformRelease.prefixError

@@ -1190,3 +1190,4 @@ import LinearMatroid.ColourPairs
 import LinearMatroid.PairPruning
 import LinearMatroid.PairAtoms
 import LinearMatroid.BlockAtoms
+import LinearMatroid.UniformRelease
