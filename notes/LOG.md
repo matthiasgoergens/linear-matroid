@@ -1,5 +1,7 @@
 # Research log
 
+[Changing the packet basis](general/PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
+
 [Omitting swaps](projections/MERGE_BARRIER.md) can require sorting even when one proposal needs no movement. [Price buckets](projections/PRICE_BUCKETS.md) remove the graph-size charge for shared shortcuts with few distinct disabled prices.
 
 [Sharing path shortcuts](projections/PATH_SHORTCUTS.md) minimises the common set of enabled swaps in linear comparisons even when learning the separate costs would require sorting.

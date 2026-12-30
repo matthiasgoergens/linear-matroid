@@ -27,6 +27,7 @@
 * [`LOAD_REPLAY`](LOAD_REPLAY.md) — Carry degrees through changing exchange graphs
 * [`OVERLAP_SCOPES`](OVERLAP_SCOPES.md) — Overlapping groups and much wider hidden rectangles
 * [`PACKED_FUTURE`](PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition
+* [`PACKET_DATES`](PACKET_DATES.md) — What a change of basis costs in the packet hierarchy
 * [`PORTAL_FLOOD`](PORTAL_FLOOD.md) — Recover the trigger order from two counts per block
 * [`POSTERIOR_FLOOD`](POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
 * [`POSTERIOR_GAME`](POSTERIOR_GAME.md) — Which pairs of orders must a randomised algorithm separate?

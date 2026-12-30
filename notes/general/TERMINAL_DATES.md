@@ -1,5 +1,7 @@
 # Only terminal components need depth fields
 
+[Changing the packet basis](PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
+
 [Pricing only crossings](TERMINAL_STARS.md) removes the date charge
 for one-outsider components under a different scheduling rule and
 shows why using more triggers can help.

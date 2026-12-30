@@ -1,5 +1,7 @@
 # Linear bits cover all exchanges at logarithmic-star multiplicity
 
+[Changing the packet basis](../general/PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
+
 Put H = 1 + log* n, using binary logs. Fix any bipartite graph on
 n labels, oriented from rows to columns. An unknown strict order
 makes every edge point forward. In a **truthful list** of distinct

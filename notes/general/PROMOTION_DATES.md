@@ -1,5 +1,7 @@
 # The dates of membership changes can carry a full log-star logarithm
 
+[Changing the packet basis](PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
+
 Can the [future tree](FUTURE_TREES.md) decoder just remember **which**
 labels ever flip? Even with a fixed traversal and no uncertainty at
 either end, the dates can carry Θ(n log₂ H) bits for H = 1 + log* n.

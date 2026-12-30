@@ -581,6 +581,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKET_CLOCKS`](prices/PACKET_CLOCKS.md) — Linear bits cover all exchanges at logarithmic-star multiplicity
 * [`PACKET_CONTEXT`](packets/PACKET_CONTEXT.md) — A random prefix reveals little about the minor on a packet
 * [`PACKET_CROSSING`](packets/PACKET_CROSSING.md) — One exchange graph pays for all packet errors
+* [`PACKET_DATES`](general/PACKET_DATES.md) — What a change of basis costs in the packet hierarchy
 * [`PACKET_DISAGREEMENT`](packets/PACKET_DISAGREEMENT.md) — Which mistakes can we switch independently?
 * [`PACKET_ENERGY`](pivots/PACKET_ENERGY.md) — Fair comparisons can keep paying for the wrong optimum
 * [`PACKET_ESCAPE`](packets/PACKET_ESCAPE.md) — Why a fixed packet hierarchy must sometimes reopen its packets

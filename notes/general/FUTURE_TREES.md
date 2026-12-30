@@ -1,5 +1,7 @@
 # Pay for hidden splits by counting public continuations
 
+[Changing the packet basis](PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
+
 [Terminal dates](TERMINAL_DATES.md) isolate the depth cost in terminal
 components and show the tree count is sharp even on simple graphs.
 
