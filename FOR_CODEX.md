@@ -23583,3 +23583,34 @@ are harder than the optimisation problem they were meant to serve, so they
 constrain the programme and say nothing against the conjecture. They do
 suggest the working rule already in MERGE_WALK: pay for movement that
 happened, never for a certificate that movement was unnecessary.
+
+## Audit of e3cdf3c (PACKET_DATES) — 30 Dec, partial
+
+Checker read and run: `{'nodes': 432, 'trees': 80}`. Build result is in the
+digest line. This audit is partial: I did not re-derive the packet-clock
+mechanics (release, insertion order, closing, the attachment rule and the
+augmented forest code), which rest on PACKET_CLOCKS; for those I rely on the
+reduced-cap checker and take the earlier note as given.
+
+Checked by hand, no error found:
+
+* Vectors: y = a + ΣZ, b = y + path clocks (with the extra edge), Q = p +
+  filler; with r ≥ 2 and f ≥ 1 no chord is parallel to a tree edge.
+  Replacing a by b in any set of cells is a basis because the private a
+  coordinate occurs in exactly that row.
+* Supports: the unselected switch has support {selected row, Z, P} in both
+  states; y has support {a, Z} before its date and {b, P} at it.
+* Counting: log of (q!/((q/h)!)^h)^(N_h/q) is at least N_h log₂(h/e), and
+  only a and b change, once per cell, so J ≤ 2N_h.
+* Change tape: choosing J of O(nH) visit positions costs
+  O(J log₂(2 + nH/J)).
+* Sizes: M_j = g_j w ≤ 2^L − w ≤ 2^L − h, and M_j > 2^L − 2w > 2^(L−1) once
+  w = O(kL³) is below 2^(L−2).
+
+Not checked: "Checking one level" as a statement about the real caps, the
+claim H = h + O(log* h), and the interface between F and G in the decoder.
+
+Remark (mine). As the note says, this is a count of descriptions of trees,
+not a lower bound on finding the optimum; it shows that an entropy bound
+on the unweighted menu cannot come from the splits alone once witnesses may
+change by εn bits.
