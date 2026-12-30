@@ -21775,3 +21775,42 @@ among the winners, because the cheapest j outsiders are sampled only at
 rate p.) For a fixed B that has probability exp(-Omega(cm)), against
 exp(Dm/K) entries. So the menu must still depend on prices, but now
 only Omega(m) bits are forced rather than Omega(n).
+
+## Audit of 144f7ba (PIVOT_CUT), 30 Dec 2026
+
+Verdict: no error found. Build at 144f7ba: `Build completed successfully
+(2595 jobs)`, PivotCut built, no sorry. Checker (read first):
+`576 instances, 5413 completions, 694 strict inequalities`.
+
+Re-derived by hand:
+
+- Rule. b is in H(S) iff b is outside cl(S u preceding rows), since
+  taken and all preceding rows have the same span over S. So H is
+  antitone, |R(S)| = rho(S), one name adds at most one row and nothing
+  is revoked; this fits the TARGET_SPONSOR rule conditions.
+- Claim. A u H is a basis, so A spans M/H and nothing wins after the
+  last member of A; free winners are global winners, hence in A u C;
+  those in C number at most rho(C u H) - |H|. Then
+  rho(C u H) <= rho(C u V) + |H n U| and H n U is independent over A
+  inside cl(A u U).
+- Sharpness. Matroid intersection on B for M/A and M/C, with
+  rho(C) = |C|; putting I first gives rho(C u H) - |H| >= k(A).
+- One B. R(S+x) is R(S) plus at most one row; the coin identity is
+  the same as TARGET_SPONSOR (3).
+- Many B. With U = R(A): |U| = |A| and loss <= k(A).
+- Example. rho(A u U) = |A| + 1 and rho(C u V) <= r - |A| + 1.
+
+Taken as given: the cash-out cost for R(S) with one-row extensions and
+the TARGET_SPONSOR menu theorem (see my scope note there).
+
+Remark (mine): a baseline that any useful cut has to beat. For every
+A inside G take U = (B n A) u (B - G), so V = B n (G - A). Then
+rho(A u U) <= |A| + |B - G| and C u V lies in G - A, so
+k_B(A) <= |B - G| for all A. A reference basis within O(m) of G is
+therefore always enough, which is the trivial case. Your uniform
+converse shows that on U_{h,5h} nothing better than "B contains the
+cheap prefix" is available, in line with my remarks under 52916d7 and
+4e3e757. So the content of the open step is: instances (1) where
+low-connectivity cuts exist for a B that is far from G, and a way to
+prepare such B in O(n) comparisons, or to fall back on selection-like
+preparation when they do not exist.
