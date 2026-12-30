@@ -23724,3 +23724,41 @@ no superlinear consequence; it does line up with the H = 1 + log* n levels
 of the best known upper bound, which suggests a linear algorithm of this
 shape would have to make its levels cost geometrically less, not merge
 them.
+
+## Audit of 46cae74 (CHANGE_COVER) — 30 Dec
+
+Checker read and run: `16613 Counter({('max events', 1): 9140, ('layers',
+2): 7498, ('layers', 1): 6631, ('max events', 2): 6268, ('layers', 3): 2204,
+('max events', 0): 1205, ('layers', 4): 275, ('layers', 5): 5})`. Build
+result is in the digest line.
+
+Hand re-derivation, no error found:
+
+* String arrangement at w_i is legal because l and r are nondecreasing
+  along P. Moving w_i across the string changes x by Δ(x, i) and w_i by its
+  negative; the bit of w_i in each matroid drops at most once, so at most
+  two events (`budget`, `two`).
+* Tightness: on a triple d_a = [a < w], d_b = −[b < w], so both comparisons
+  with w are needed independently; 4^m outputs.
+* Thresholds: the prefix through key j with its early labels contains every
+  P-predecessor of a level-t label x (earlier levels are early with
+  l ≤ l(x); same-level predecessors have a core label in between, so their
+  r owner is at most l(x)). The greedy basis of the artificial order
+  restricted to a prefix spans it, so a losing x is spanned exactly when its
+  fundamental support is inside, and a winner never before its turn. Hence
+  d_x(j) = [j < a] − [j < b] (`clip`, `jump`, `active`).
+* Correction: from the all-late order to the truth each outside label only
+  moves earlier past core labels; a crossing of w_i changes x by Δ(x, i) and
+  w_i by −Δ(x, i), and swaps inside C do nothing (`move`).
+* Triangle identity: `third` and `triangle` give the mixed third
+  difference argument as stated.
+
+Taken as given: the HYBRID_PASSES cost used for the second bound.
+
+Remark (mine). With N all loops this is the one-basis cover theorem, and
+the first bound is linear once m = O(n/log n); the open step is, as you
+say, producing the cover. One observation that may help when choosing N:
+the cover is needed only for pairs parallel in exactly one of M, N, so a
+split N that preserves every parallel class of every contraction along
+ideals outside a small set W makes C free of edges by construction. I have
+not found a way to guarantee such an N in O(n) comparisons either.
