@@ -950,3 +950,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 6202e94 FLAG_RADIUS: no error found in the minimax radius R, the nesting of largest minimisers, the layer lemma (half marginals by separation), the hard law or the path uncrossing; build 2645 jobs OK; both checkers pass. On one uniform matroid R = min(d, n − d), which quantifies the price-oblivious obstruction; nothing is claimed after comparisons.
 
 - dd3da04 ANCHOR_RADIUS: no error found in the layer accounting (1), the two-order lower bound, the floor(t/2) sharpness or the two-base formula (outsiders − split anchors)/2; build 2647 jobs OK; checker passes. Upper-bound lifting step (FACE_VOTES, IMPROVING_CUTS) taken as given, supported by the exhaustive check. With s fixed sorted anchors the worst-case error is at least n/2 − s.
+
+- 46aed50 ANCHOR_GAME: no error found in the reduction of deterministic full-anchor queries to basis-membership queries, the leaf value max |A − B|, the r − k bound, the six-edge graphic gap or exact recovery at n minus components; build 2649 jobs OK; checker passes. A restricted query model; says nothing about ordinary comparisons with private coins.

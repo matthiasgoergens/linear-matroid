@@ -22989,3 +22989,47 @@ against the input, compare outsiders with each other, or recurse on
 structure learned from the first round; a single round of tests
 against a fixed set of o(n) anchors cannot get below n/2 − o(n)
 errors in the worst case.
+
+## Audit of 46aed50 (ANCHOR_GAME) — no error found
+
+Build at 46aed50: 2649 jobs, completed, no sorry reported.
+Checker (read first; functools and itertools only):
+`Fixed: [3, 2, 2, 1, 1, 0, 0] Adaptive: [3, 2, 1, 1, 1, 0, 0]`.
+
+Re-derived by hand:
+
+- Simulation. A queried winner sees exactly the earlier queried
+  winners as cheaper, an independent set of the hidden basis, so it
+  raises rank; a queried loser sees everything but the earlier
+  queried losers, which contains the whole basis, so it does not.
+  The final order lists the basis first.
+- Leaf value. Two possible bases force error |A − B| by the triangle
+  inequality. The one-level forecast has worst error
+  n − r + min over P of (2r(P) − |P|), and the two-copy union rank
+  min over P of (2r(P) + n − |P|) equals max |A ∪ B|, so the two
+  agree.
+- One query lowers d by at most one: exchange the queried label out
+  of the basis holding it for a label of the other. Hence r − k on
+  two complementary bases.
+- Graph. The four listed leaf families are sets of trees at pairwise
+  distance one. Direct sums: adaptive t from the strategy and r − k;
+  fixed at least (5t − 2t)/2, met by mixing one-query and
+  three-query copies.
+- Exact recovery. n minus the number of components: one bit per
+  component is inferred from rank, and in a connected matroid on at
+  least two elements deletion or contraction of any element stays
+  connected (the standard fact), with both replies possible since
+  there are no loops or coloops.
+- Uniform matroid with random pivots: O(log n) anchors, as stated.
+
+Taken as given: IDEAL_CORE's union formula as cited, and the
+PAIR_ENVELOPE statement used for the private-coin obstruction.
+
+Remark. The note is careful that anchors are a restricted currency
+(one anchor may cost n − 1 comparisons) and that the deterministic
+simulation says nothing about private coins. The one private-coin
+statement, "expected error plus expected anchors at least p" on an
+ordered paired minor, is again about this currency: the pairs
+themselves are cheap to resolve with ordinary comparisons. So I read
+this note as mapping where sorted-anchor schemes stop, not as
+evidence about the comparison model.
