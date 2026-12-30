@@ -28,6 +28,7 @@
 * [`DATE_REPLAY`](DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
 * [`DIRECTED_ROUNDING`](DIRECTED_ROUNDING.md) — Round toward the cheaper endpoint
 * [`DOUBLE_PIVOT`](DOUBLE_PIVOT.md) — Two releases per name without knowing the pairs
+* [`EXCHANGE_SCREEN`](EXCHANGE_SCREEN.md) — Correct a whole menu on the endpoints of failed predictions
 * [`EXCHANGE_SPAN`](EXCHANGE_SPAN.md) — Charge only outsiders that beat an exchangeable row
 * [`FACE_FLOW`](FACE_FLOW.md) — What do paired comparisons buy?
 * [`FACE_SURPLUS`](FACE_SURPLUS.md) — How small a sample would suffice?

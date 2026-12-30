@@ -1,5 +1,7 @@
 # Research log
 
+[Correcting a whole menu](projections/EXCHANGE_SCREEN.md) gives an exact rank test for freezing every label untouched by a failed prediction.
+
 [One shortest augmentation](projections/AUGMENT_MERGE.md) handles a one-unit proposal in one parallel batch. [Finding the first k wrong predictions](batches/FIRST_ERRORS.md) skips arbitrarily long runs of confirmations.
 
 [Following a walk of proposals](projections/MERGE_WALK.md) bounds all actual changes and the total scan cost on any one compatible order by the walk length. Confirmations remain uncharged.

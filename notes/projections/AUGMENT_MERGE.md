@@ -1,5 +1,7 @@
 # A single augmentation merges a one-unit improvement in parallel
 
+[Correcting a whole menu](EXCHANGE_SCREEN.md) gives an exact rank test for freezing every label untouched by a failed prediction.
+
 Take two bases D (incumbent) and C (proposal). The prices are strict,
 cheaper first, with a public partial order P. Fix a tolerance t ≥ 0.
 Suppose on every ideal I of P,
