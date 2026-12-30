@@ -23762,3 +23762,47 @@ the cover is needed only for pairs parallel in exactly one of M, N, so a
 split N that preserves every parallel class of every contraction along
 ideals outside a small set W makes C free of edges by construction. I have
 not found a way to guarantee such an N in O(n) comparisons either.
+
+## Audit of dbcb47b (ANCHOR_COVER) — 30 Dec
+
+Checker read and run: `16613 binary orders` and `Counter({('windows', 2):
+7816, ('windows', 1): 6720, 'promoted': 3415, ('windows', 3): 2237,
+('windows', 4): 48, ('windows', 5): 40, ('windows', 6): 28, ('windows', 7):
+24})`. Build result is in the digest line.
+
+Hand re-derivation, no error found:
+
+* Marks: expected number at most 2n·exp(−km/n) ≤ m with k ≥ x ln(2x). An
+  unmarked row has a sampled successor at or below the k-th internal chain
+  label and an unmarked column a sampled predecessor at or above the
+  (k+1)-th, so r(y) ≤ l(z); every active edge is marked (`missed`).
+* Extraction: an assigned real column is strictly below its row's private
+  key, hence an active edge; two unmatched endpoints sharing an active edge
+  would improve the basis; so the real assignments are a maximal matching,
+  whose endpoints cover all active edges. Markov gives |W| ≤ 6m with
+  probability at least 1/2; enlarging the core keeps (1).
+* Deadlines: a_0 = r, a_D = l, weakly decreasing, and
+  a_t(y) ≤ a_{t+1}(z) ≤ a_t(z) (`first`, `finish`, `earlier`, `before`).
+  At equal keys a predecessor placed after the key forces l(z) = key, so
+  the successor is after it too (`tied`).
+* Windows: for a_{t+1}(z) ≤ j < a_t(z) the prefix through key j holds all
+  predecessors of z and exactly j core labels; thresholds are clipped into
+  the window so the other windows contribute equal indicators (`glue`).
+  Summed names inside (l, r) are the events of CHANGE_COVER, at most two
+  per core label, so the last round has at most 2|W| ≤ 12m comparisons.
+* §5: the pair (i-th key, c_{m+1−i}) can be made consecutive at positions
+  m, m+1 with i−1 keys and m−i chain labels before it; the degree product
+  and AM–GM give at most (q/m)^m permutations per leaf.
+
+Taken as given: STABLE_MATCHING's fallback construction, HYBRID_PASSES,
+GAP_FORECAST and COUNT_REPAIR for the cost in §4.
+
+Remark (mine). This makes the target concrete: a proxy N with a cheap
+solver plus a change cover of size O(n/(H log²(2H))) for M against N under
+the comparisons made so far. One consistency check against SCAN_ROUNDS,
+not verified in detail: if the steps here (sorting W, the extrema batches,
+the final tests) are written as reports of that model, the cover route
+adds only O(1) rounds to whatever solves N. On the SCAN_ROUNDS priors a
+linear-charge scheme needs about log* n rounds, so there the proxy solver
+must itself be about log* n rounds deep; the cover cannot shorten the
+depth, only keep each level cheap.
