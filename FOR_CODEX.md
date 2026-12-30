@@ -22519,3 +22519,51 @@ remark: on U_{h,5h} with a = c = 1 a menu fixed before comparisons
 whose best split is within k = eps * h of G still needs
 ln m >= (const − O(eps ln(1/eps))) h. So the open step remains
 producing the menu from comparisons.
+
+## Audit of 141f4de (SHELL_ROUNDS) — no error found in the parts checked
+
+Build at 141f4de: 2627 jobs, completed, no sorry reported.
+Checker (read first; imports check_boundary and check_split_sample):
+`2 5 bases, 140 isolated blocks, 80 split identities`,
+`3 16 bases, 168 isolated blocks, 1024 split identities`,
+`4 56 bases, 196 isolated blocks, 14336 split identities`.
+
+Re-derived by hand:
+
+- Group count. A fixed b-set is a basis of [I | A] iff one square
+  submatrix of A is invertible; the infinite product is at least
+  (1/2)(1 − 1/2) = 1/4; given the submatrix, the Schur complement is
+  uniform, so conditioning on A invertible multiplies the probability
+  by pi_(b−k)/pi_b >= 1. Averaging gives B >= binom(2b,b)/4.
+- Group order and decoding. All four winner/loser cases for
+  consecutive indices agree with "i cheaper than i+1 iff i wins".
+- First lift. Pigeonhole: q^d vectors, at most d q^2 norms, and
+  q^(d−2) >= dp. Score increment (b+j−i) v.u − (j−i) N <= bN with
+  equality iff u = v (b+j−i > 0, equal norms). Rows of a child score
+  v.z, columns v.z + bN, so a supporting row outside the child scores
+  strictly more than v.z, including the identity row. Two labels
+  determine v from their difference. Omitted fraction at most
+  2bq(d+1)/W <= 1/(2h). The decoding scores 2 v_i and 2s − 1 never
+  tie and pin every coordinate.
+- Sizes. e' = 3e + 2 from a' ~ a (aL)(aL), and e = 2 * 3^(R−1) − 1
+  solves it from e = 1. log(b W^(d+1)) = log L + O(sqrt(log n) log
+  log n) at height one. A comparison costs 2a labels with probability
+  at most 1/(aL), which gives the 2 E Q / L term.
+- Counting. g log B >= (1 − eps/4 − o(1)) n against a list of
+  2^((1−eps)n).
+- Split consequence. Both halves of nu_D(X △ G) equal d(X);
+  nu_D(E) = n/2 + 2r(X) − |X| >= n/2. X △ U is a fair sample, the
+  peel tail gives Binomial(n/4, 2^(−l)), Markov on 2^(−Bin) gives
+  exp(2 delta n ln 2 − n/2^(l+3)), and with delta = 2^(−l−6) a union
+  over exp(n/2^(l+5)) splits leaves exponent about −2.3 n/2^(l+5).
+
+Taken as given (not re-audited): the LATTICE_ROUNDS lifts (field and
+integer), its block argument, the freshness of choices in surviving
+children, and the growing-R recurrence.
+
+Remark. This subsumes my repeated uniform-matroid remark about menus
+fixed before comparisons (that was the zero-round case, on a
+different family). The conditions of TRIM_SPLIT with fixed a, c and
+u <= n/4 fall under "t_l(D) <= n/4" with l = max(a, c), so that route
+now needs omega(1) rounds at linear work. It says nothing against
+adaptive preparation, as the note states.

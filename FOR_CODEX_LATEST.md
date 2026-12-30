@@ -928,3 +928,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 1bece79 LAST_LABEL: no error found in the rematching bound (2), the split application (3), the threshold monotonicity or the quantile scan (at most 2n comparisons, E V(I) <= 2H, constant 6 in (1)); build 2623 jobs OK; checker passes. THRESHOLD_LIST and REPAIR_FRONTIER taken as given.
 
 - 6da2e34 TRIM_SPLIT: no error found in the two deletion facts, the flat count, the conditional bound, (1) or the weighted version (2); build 2625 jobs OK; checker passes. FRACTIONAL_PROBES and REPAIR_FRONTIER taken as given. Fixed menus on U_{h,5h} still need ln m = Theta(n) even with error k = eps*h.
+
+- 141f4de SHELL_ROUNDS: no error found in the group count, decoding, the equal-norm lift, the size recurrence, the list counting or the split consequence (nu_D(X △ G) = 2d(X)); build 2627 jobs OK; checker passes. LATTICE_ROUNDS lifts and exposure freshness taken as given. A round lower bound only; adaptive preparation stays open.
