@@ -14,6 +14,7 @@
 * [`BATCH_REBUILD`](BATCH_REBUILD.md) — Contract the entire batch, including the losers
 * [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch
 * [`BATCH_REPLAY`](BATCH_REPLAY.md) — What reaches the later trial?
+* [`BATCH_STACK`](BATCH_STACK.md) — Reuse the sample across retries
 * [`CLASS_SCALE`](CLASS_SCALE.md) — One threshold per label inside a dense flat
 * [`CLASS_SELECTION`](CLASS_SELECTION.md) — Selection after all two-row rejections
 * [`CLASS_VARIATION`](CLASS_VARIATION.md) — Exactly when the two-outsider test misses

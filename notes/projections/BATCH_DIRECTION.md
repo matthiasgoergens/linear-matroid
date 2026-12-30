@@ -1,5 +1,7 @@
 # Replay cheaper contractions, reveal dearer ones
 
+[Reusing samples across retries](BATCH_STACK.md) handles recursive approximate children locally and isolates interference from discarded calls.
+
 A losing label can transmit a rare signal into the **next** failed
 winner set. This defeats a local version of the [whole-output
 information bound](BATCH_REPLAY.md). But for exact trials we can

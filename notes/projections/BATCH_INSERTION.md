@@ -1,5 +1,7 @@
 # Charge a missed label one level down
 
+[Reusing samples across retries](BATCH_STACK.md) handles recursive approximate children locally and isolates interference from discarded calls.
+
 [Bounding the information in old batches](BATCH_MEMORY.md) removes another logarithm from the menu loss factor for arbitrary matroids.
 
 [Delayed winners](BATCH_DELAY.md) separate the weighted counts of all and never-sampled winners within one binary call.

@@ -1,5 +1,7 @@
 # Research log
 
+[Reusing samples across retries](projections/BATCH_STACK.md) handles recursive approximate children locally and isolates interference from discarded calls.
+
 [Replaying cheaper contractions](projections/BATCH_DIRECTION.md) handles losers in two exact trials and separates information about a selected label from the whole output.
 
 [Replaying a contraction](projections/BATCH_REPLAY.md) isolates the information reaching a future trial and separates it from the information in the full batch.

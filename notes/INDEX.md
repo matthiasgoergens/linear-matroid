@@ -67,6 +67,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_SELECTION`](batches/BATCH_SELECTION.md) — Unordered selection on overlapping sets
 * [`BATCH_SPAN`](exchanges/BATCH_SPAN.md) — Pay for a mark or restart there
 * [`BATCH_SPILL`](prediction/BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
+* [`BATCH_STACK`](projections/BATCH_STACK.md) — Reuse the sample across retries
 * [`BATCH_UPDATES`](batches/BATCH_UPDATES.md) — How a selection changes the possible batches
 * [`BATCH_VARIANCE`](channels/BATCH_VARIANCE.md) — Sum the variance drops across a batch of levels
 * [`BATCH_WINDOWS`](prediction/BATCH_WINDOWS.md) — Which wrong guesses can cancel together?

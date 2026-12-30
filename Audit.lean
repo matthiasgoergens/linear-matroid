@@ -4787,3 +4787,7 @@ open LinearMatroid
 #print axioms BatchDirection.suffix
 #print axioms BatchDirection.cut
 #print axioms BatchDirection.gated
+#print axioms BatchStack.direct
+#print axioms BatchStack.detectable
+#print axioms BatchStack.promote
+#print axioms BatchStack.absorb
