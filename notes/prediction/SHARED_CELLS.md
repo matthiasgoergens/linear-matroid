@@ -1,5 +1,7 @@
 # A symmetric rank formula for disagreement between two orders
 
+[A round lower bound](../lower-bounds/PREFIX_ROUNDS.md) rules out preparing bounded-size rows in a constant number of linear batches.
+
 The [endpoint bound](GRID_DEFECT.md) can charge the same disagreement
 at every boundary. Here is a way to charge for it once. It gives a
 test for a proposed layout using just ranks of unions and intersections.

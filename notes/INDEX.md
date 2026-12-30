@@ -674,6 +674,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PREFIX_PROBE`](batches/PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
 * [`PREFIX_REBUILD`](projections/PREFIX_REBUILD.md) — Rebuild a prefix after contracting a newly elected outsider
 * [`PREFIX_REPAIR`](repair/PREFIX_REPAIR.md) — One round improves every deficient prefix
+* [`PREFIX_ROUNDS`](lower-bounds/PREFIX_ROUNDS.md) — Even choosing a few price prefixes requires adaptive comparisons
 * [`PREFIX_ROWS`](projections/PREFIX_ROWS.md) — Two copies and the circuits of an unknown order
 * [`PREFIX_UNIONS`](trees/PREFIX_UNIONS.md) — Crossing quotas at every level of a tree
 * [`PRICED_WITNESS`](certificates/PRICED_WITNESS.md) — Charging witnesses without finding the first pivot

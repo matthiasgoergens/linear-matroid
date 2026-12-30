@@ -1,5 +1,7 @@
 # Research log
 
+[Hidden batches of winners](lower-bounds/PREFIX_ROUNDS.md) force doubly logarithmic rounds even to approach a basis filling a fraction of price prefixes. The example admits a matching adaptive algorithm.
+
 [Shared cells](prediction/SHARED_CELLS.md) give a symmetric rank formula that charges a reversed pair once across arbitrarily many layout boundaries.
 
 [Layouts with prefix deficits](prediction/GRID_DEFECT.md) allow every interior prefix to miss rank and let the analysis skip runs of costly grid cells.

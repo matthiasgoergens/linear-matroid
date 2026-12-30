@@ -1,5 +1,7 @@
 # A common basis chosen in hindsight
 
+[Hidden batches of winners](../lower-bounds/PREFIX_ROUNDS.md) obstruct this test even for a sufficiently large constant number of draws if comparison rounds are limited.
+
 [Two draws suffice](HIDDEN_GRID.md) under a diameter condition on the long gaps of just one draw.
 
 Suppose you could see ten plausible price lists at once. Could you find

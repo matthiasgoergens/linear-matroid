@@ -4826,3 +4826,9 @@ open LinearMatroid
 #print axioms SharedCells.common
 #print axioms SharedCells.corner
 #print axioms SharedCells.row
+#print axioms PrefixRounds.forced
+#print axioms PrefixRounds.trim
+#print axioms PrefixRounds.quarter
+#print axioms PrefixRounds.odds
+#print axioms PrefixRounds.decay
+#print axioms PrefixRounds.decode

@@ -36,6 +36,7 @@
 * [`PLANTED_LEVEL`](PLANTED_LEVEL.md) — Choosing one almost true matching takes a tower of tests
 * [`PLANTED_SPLIT`](PLANTED_SPLIT.md) — Choosing even one listed reference and split can require sorting cost
 * [`PREFIX_NET`](PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
+* [`PREFIX_ROUNDS`](PREFIX_ROUNDS.md) — Even choosing a few price prefixes requires adaptive comparisons
 * [`PRICE_LISTS`](PRICE_LISTS.md) — How many separate price lists does a reduction need?
 * [`RARE_INSERTION`](RARE_INSERTION.md) — The cost of choosing one order promise
 * [`REACH_CLAIMS`](REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons

@@ -1,5 +1,7 @@
 # Linear comparisons require at least doubly logarithmic rounds
 
+[Grouped leaves](PREFIX_ROUNDS.md) extend the round lower bound to a menu of bases and hidden prefix choices.
+
 [Recursive translations](TRANSLATION_LIFT.md) give a stronger fixed-round exponent for exact optimisation and sufficiently small error, even for multiset selection queries.
 
 A binary matroid can hide a large number of independent two-element
