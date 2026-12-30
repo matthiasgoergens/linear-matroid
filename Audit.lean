@@ -4809,3 +4809,6 @@ open LinearMatroid
 #print axioms DoublePivot.persist
 #print axioms DoublePivot.budget
 #print axioms DoublePivot.misses
+#print axioms CircuitSponsor.budget
+#print axioms CircuitSponsor.peel
+#print axioms CircuitSponsor.robust

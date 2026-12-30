@@ -1,5 +1,7 @@
 # Two releases per name without knowing the pairs
 
+[One prescribed extension per target](CIRCUIT_SPONSOR.md) permits any fixed number of extra rows and covers short circuits behind a hidden contraction.
+
 [One completion](PIVOT_CUT.md) releases at most one row per sampled
 name. We can use the second row allowed by [the sampling theorem](TARGET_SPONSOR.md)
 to handle a different kind of uncertainty.

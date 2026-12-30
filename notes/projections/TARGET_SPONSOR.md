@@ -1,5 +1,7 @@
 # Sample the labels we hope to win
 
+[One prescribed extension per target](CIRCUIT_SPONSOR.md) permits any fixed number of extra rows and covers short circuits behind a hidden contraction.
+
 [Structural row nominations](PIVOT_CUT.md) use an unweighted greedy completion. A rank cut bounds losses without a supplied matching.
 
 The [depth cap theorem](BATCH_CAPS.md) tested a reference basis by

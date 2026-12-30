@@ -1131,3 +1131,4 @@ import LinearMatroid.BatchCaps
 import LinearMatroid.TargetSponsor
 import LinearMatroid.PivotCut
 import LinearMatroid.DoublePivot
+import LinearMatroid.CircuitSponsor
