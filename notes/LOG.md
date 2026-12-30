@@ -1,5 +1,7 @@
 # Research log
 
+[Two releases per name](projections/DOUBLE_PIVOT.md) charge only the overlap of two spanning sets and handle hidden pairs with shared errors.
+
 [Structural row nominations](projections/PIVOT_CUT.md) use an unweighted greedy completion. A rank cut bounds losses without a supplied matching.
 
 [Sampling proposed winners](projections/TARGET_SPONSOR.md) screens menus whose sampled labels can each activate two rows and revoke earlier suggestions.

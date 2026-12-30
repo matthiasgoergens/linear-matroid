@@ -4806,3 +4806,6 @@ open LinearMatroid
 #print axioms TargetSponsor.count
 #print axioms TargetSponsor.move
 #print axioms PivotCut.cut
+#print axioms DoublePivot.persist
+#print axioms DoublePivot.budget
+#print axioms DoublePivot.misses

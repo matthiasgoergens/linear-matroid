@@ -1,5 +1,7 @@
 # Let the matroid nominate the rows
 
+[Two releases per name](DOUBLE_PIVOT.md) charge only the overlap of two spanning sets and handle hidden pairs with shared errors.
+
 [Sampling proposed winners](TARGET_SPONSOR.md) allows a sampled
 label to suggest rows to release. Here there is no matching to find.
 A rank cut in the **unknown winning basis** suffices, and the cut
