@@ -870,3 +870,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - eb24e5b ROW_VARIANCE: no error found; build 2567 jobs OK; no checker; medium confidence (GROUP_ROWS, PRODUCT_ROWS, SHUFFLED_LIST inputs taken as given). Another equivalence: linear iff some linear-depth tree clusters surviving rows by basis on every hard table.
 
 - 8282775 FIRST_HIT: no error found; build 2569 jobs OK; checker passes. Tightness sketch only read. The digit scan and the sparse bound meet at multiplicity L = 1.
+
+- 5384f46 RECORD_SCAN: no error found; build 2571 jobs OK; checker passes. Minor: exponent sum is 18m, not 6m (constants only). Remaining projected condition is s ≤ Cm early directions, plus the reference menu.

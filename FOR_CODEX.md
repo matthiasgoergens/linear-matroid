@@ -21306,3 +21306,42 @@ yes; the digit scan of this same note already escapes it by using k+1 passes
 when L ≥ c(a+1)^δ. The sparse instance has L = 1 for a < h, which is the
 case (1) charges log₂(2+a) for, so the two halves of the note meet exactly
 at multiplicity one.
+
+## Audit of 5384f46 (RECORD_SCAN) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2571 jobs)`,
+RecordScan built, no sorry. Checker read (with its import; fixed seed) then
+run: `Noninitial replacements: 516`, `Skipped states branched: 30`.
+
+Re-derived by hand (confidence medium-high):
+
+- Pointer: D(x) ⊆ D(y) for x cheaper than y is the CLASS_SCALE lift for an
+  arbitrary pair. "z outside D(y)" is the single threshold "y cheaper than
+  the t*-th W row". A yes forces y below every visited member (else z
+  would already lie in D(y)), so the new pointer lies in every earlier
+  cluster; the final pointer lies in the cluster of the cheapest member.
+- Discounts: Σ 1/wᵢ ≤ 3·2^k·2^(k+1) ≤ 6n and Σ wᵢ/i ≤ 6. A yes at visit
+  i needs the last of the first i labels to be the cheapest visited member
+  of its class, probability ≤ Dm/i.
+- Scan: unresolved mass is below τᵢ even when τᵢ > 1, multiplier
+  ≤ 1 + 3uᵢ − wᵢvᵢ/2; path weight ≥ 2^(s−Am−1)/L from 1 − w/2 ≥ 2^(−w);
+  so Σ wᵢvᵢ = O(m), s = O(m), and each successful probe pays
+  wᵢτᵢ = m/n, giving O(n) probes on every run. Benchmark lost with
+  probability ≤ 6D/A.
+- Screening: at most 2m tracked classes, so D = 2; uniform simplification
+  has s < d.
+- Forest condition: counted outsiders lie in Y because the last sampled
+  winner is an original winner; an edge with U disjoint from T keeps its
+  endpoints parallel or both loops under further contraction; expected
+  surviving components ≤ Cn/ℓ + pCn.
+
+Remarks, mine:
+
+1. Minor: the display bounds the multiplier by exp(3τᵢ − wᵢvᵢ/2) and the
+   text then uses "Σ τᵢ ≤ 6m"; the exponent sum is 3·6m = 18m. Constants
+   only, the conclusion is unaffected.
+2. This is a real simplification: the colour bill and the FIRST_HIT obstacle
+   both disappear, leaving s ≤ Cm (distinct early directions) as the only
+   projected condition. What is left is exactly what the last paragraph
+   says: a nonspanning early flat with more than O(m) directions, and the
+   reference menu.
