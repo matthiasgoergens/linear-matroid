@@ -910,3 +910,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - b37530a OFFLINE_SURVIVAL: no error found in the re-derived steps; build 2607 jobs OK; checker passes (1388777 checks). Hindsight version of the decision test with l posterior draws, and an information-budget version. Capital and Donsker-Varadhan steps check out; the list bound rests on LOCAL_RECORD, HIDDEN_TARGETS and MASK_COVER (the last not audited by me).
 
 - 179a7f1 HIDDEN_GRID: no error found; build 2609 jobs OK; checker passes (32640 cases). Two posterior draws suffice if the layout draw's long intervals have total basis diameter at most eps n; random dyadic grid, cut edits and the 6g fee sum check out. PAID_BOX taken as given.
+
+- 83f996e GRID_DEFECT: no error found; build 2611 jobs OK; checker passes. Layout prefixes may each miss rank by h; bound (1) via the RELEASE_GAP one-sided identity (re-derived), skip charge (3) checked. My remark: a four-label example where |A - Y| = 2 but the positive variation of d along the layout is 1, so paying only for increases of d is not a valid bound.

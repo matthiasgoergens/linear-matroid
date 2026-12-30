@@ -22114,3 +22114,42 @@ price information. For U_{r,n} the two-piece layout partition at
 position r has diameter zero (coloops, then loops), so the layout
 condition is free and forces B to be the layout's first r labels; the
 test then fails on the second order, as it must without comparisons.
+
+## Audit of 83f996e (GRID_DEFECT), 30 Dec 2026
+
+Verdict: no error found. Build at 83f996e: `Build completed successfully
+(2611 jobs)`, GridDefect built, no sorry. Checker (read first):
+`intervals, changes, strict savings: 391168 43384 18520`.
+
+Re-derived by hand:
+
+- d(X) is the least deficit over N-bases; greedy in N in layout order
+  attains it at every layout prefix.
+- (1), per cell. A n cell is the free answer F of (M/C)|U by true
+  prices. A label wins in N over C and the cheaper cell labels iff it
+  wins in its own price slice with C and the cell restricted to that
+  slice, so Y n cell is the union L of local answers. I re-derived the
+  RELEASE_GAP two-slice identity (|F - L| = d(U) - d(W) with
+  W = C u (A n U): local wins imply global wins after the first slice,
+  and the count difference is as stated) and the refinement
+  telescoping, giving |F - L| <= d(U).
+- (2). Each interior position is an exit with probability 1/L and
+  costs min(L, d); with L >= h/eps the sum is at most 2 eps n.
+- (3). |Y n U| = r_N(U) <= r_M(C u J) + |I| and
+  |A n S| = r_M(U) - r_M(C), so |(A - Y) n S| <= d(U) + r_H(J).
+- Combined test. In a short gap whose ends the witness fills,
+  d(X) <= X - a <= g.
+- Converse. With the optimum first in the layout all deficits vanish.
+
+Taken as given: the HIDDEN_GRID payment step (audited there) with
+PAID_BOX underneath.
+
+Remark (mine), on "where the bound loses information". One might hope
+to pay only for increases of d along the layout. That is false, so the
+missing ingredient is not just a variation bound. Take parallel pairs
+c || u and v || w with prices w < u < v < c and layout c, [u, v], w,
+the middle two forming one cell, and the full price chain. Then G =
+{w, u}, d = 1 after c and after the cell, 0 at the ends, so the
+positive variation of d is 1. But A = {c, v} and Y = {u, w}, so
+|A - Y| = 2: the cell changes a label on a flat stretch of d, because
+the old disagreement c knocks out u there. (1) gives exactly 2.
