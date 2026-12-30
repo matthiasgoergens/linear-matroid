@@ -271,6 +271,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`EXTREMA_SHADOW`](adaptive-tests/EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
 * [`FACE_BUDGET`](rivals/FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FACE_COMPONENTS`](exchanges/FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
+* [`FACE_FLOW`](projections/FACE_FLOW.md) — What do paired comparisons buy?
 * [`FACE_REPAIR`](adaptive-tests/FACE_REPAIR.md) — Redistribute sampled demand while keeping tight prefixes
 * [`FACE_ROUNDING`](cuts/FACE_ROUNDING.md) — Round arbitrary marginals at every slack scale at once
 * [`FACE_SURPLUS`](projections/FACE_SURPLUS.md) — How small a sample would suffice?

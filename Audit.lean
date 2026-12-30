@@ -4908,3 +4908,9 @@ open LinearMatroid
 #print axioms FaceSurplus.loses
 #print axioms FaceSurplus.profit
 #print axioms FaceSurplus.sample
+#print axioms FaceFlow.boundary
+#print axioms FaceFlow.caps
+#print axioms FaceFlow.hall
+#print axioms FaceFlow.localize
+#print axioms FaceFlow.downhill
+#print axioms FaceFlow.pairs

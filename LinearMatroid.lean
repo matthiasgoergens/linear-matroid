@@ -1158,3 +1158,4 @@ import LinearMatroid.FlagRadius
 import LinearMatroid.AnchorRadius
 import LinearMatroid.AnchorGame
 import LinearMatroid.FaceSurplus
+import LinearMatroid.FaceFlow

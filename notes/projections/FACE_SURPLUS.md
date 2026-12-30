@@ -1,5 +1,7 @@
 # How small a sample would suffice?
 
+[Weighted Hall cuts](FACE_FLOW.md) allow different charges at the two ends of each improving transfer. For paired moves a path formula gives the exact worst movement score.
+
 Here is a sufficient target for exact Las Vegas linear comparisons
 on arbitrary matroids. We minimise with strict prices and charge
 only price comparisons. The expectation is for each fixed input.
