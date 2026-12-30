@@ -4882,3 +4882,8 @@ open LinearMatroid
 #print axioms SmallStable.restore
 #print axioms SmallStable.screen
 #print axioms StableBarrier.Tree.lower
+#print axioms StableCells.clip
+#print axioms StableCells.difference
+#print axioms StableCells.layers
+#print axioms StableCells.same
+#print axioms StableCells.test

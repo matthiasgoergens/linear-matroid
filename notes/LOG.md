@@ -1,5 +1,7 @@
 # Research log
 
+[One partition for every interleaving](exchanges/STABLE_CELLS.md) splits overlapping temporary batches into independent minors and checks all proposed batches in expected linear additional comparisons.
+
 [Even deciding coverage](projections/STABLE_BARRIER.md) by small stable batches can cost a sort on a graph with a known optimum. Extra batch capacity helps on this example.
 
 [Sorting both projection unions](projections/SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.

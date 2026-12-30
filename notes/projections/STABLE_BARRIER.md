@@ -1,5 +1,7 @@
 # Even one question about small stable batches can cost a sort
 
+[One partition for every interleaving](../exchanges/STABLE_CELLS.md) splits overlapping temporary batches into independent minors and checks all proposed batches in expected linear additional comparisons.
+
 Fix a tree B in a graphic matroid. Does **every edge** belong to
 some [stable batch](../exchanges/STABLE_PIVOTS.md) of at most t
 pivots? The batch can be different for each edge.

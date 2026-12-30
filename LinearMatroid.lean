@@ -1152,3 +1152,4 @@ import LinearMatroid.NomineeDrift
 import LinearMatroid.NomineeTail
 import LinearMatroid.SmallStable
 import LinearMatroid.StableBarrier
+import LinearMatroid.StableCells

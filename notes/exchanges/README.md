@@ -70,6 +70,7 @@
 * [`SHORE_VARIATION`](SHORE_VARIATION.md) — A linear total prediction error across projected solves
 * [`SHUFFLE_CUT`](SHUFFLE_CUT.md) — One shuffle splits every other shuffle
 * [`SLOT_BARRIER`](SLOT_BARRIER.md) — Eight exceptions can force linearly many false pairs
+* [`STABLE_CELLS`](STABLE_CELLS.md) — One partition works for every interleaving of two orders
 * [`STABLE_PIVOTS`](STABLE_PIVOTS.md) — Pivot a set without sorting its pairs
 * [`SUPPORT_SWEEP`](SUPPORT_SWEEP.md) — Sweeping supports through a tree
 * [`SURPLUS_ORDER`](SURPLUS_ORDER.md) — Reorder a surplus test using three exchange graphs

@@ -1,5 +1,7 @@
 # Pivot a set without sorting its pairs
 
+[One partition for every interleaving](STABLE_CELLS.md) splits overlapping temporary batches into independent minors and checks all proposed batches in expected linear additional comparisons.
+
 [Sorting both projection unions](../projections/SMALL_STABLE.md) finds every stable batch of at most t pivots in deterministic O(n + w log(w+1)) comparisons for actual combined union size w.
 
 [Sharing a cover across a tree](../prediction/SWITCH_COVER.md) charges repeated
