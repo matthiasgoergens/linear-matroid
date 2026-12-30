@@ -54,6 +54,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_CORRECTION`](batches/BATCH_CORRECTION.md) — Correct many predicted bases on the same keys
 * [`BATCH_COVER`](batches/BATCH_COVER.md) — How far is a proposed basis from one legal batch?
 * [`BATCH_DELAY`](projections/BATCH_DELAY.md) — Late winners can dominate one call
+* [`BATCH_DIRECTION`](projections/BATCH_DIRECTION.md) — Replay cheaper contractions, reveal dearer ones
 * [`BATCH_DISTANCE`](batches/BATCH_DISTANCE.md) — How many independent batches separate two orders?
 * [`BATCH_GRAPH`](batches/BATCH_GRAPH.md) — Which pairs of bases fit in one independent batch?
 * [`BATCH_INSERTION`](projections/BATCH_INSERTION.md) — Charge a missed label one level down

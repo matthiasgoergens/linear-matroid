@@ -1,5 +1,7 @@
 # What reaches the later trial?
 
+[Replaying cheaper contractions](BATCH_DIRECTION.md) handles losers in two exact trials and separates information about a selected label from the whole output.
+
 [Batch memory](BATCH_MEMORY.md) bounds the information in an entire
 failed batch. We can instead charge only information that reaches
 a particular future set, averaging over the intervening randomness.

@@ -1,5 +1,7 @@
 # Research log
 
+[Replaying cheaper contractions](projections/BATCH_DIRECTION.md) handles losers in two exact trials and separates information about a selected label from the whole output.
+
 [Replaying a contraction](projections/BATCH_REPLAY.md) isolates the information reaching a future trial and separates it from the information in the full batch.
 
 [Bounding the information in old batches](projections/BATCH_MEMORY.md) removes another logarithm from the menu loss factor for arbitrary matroids.

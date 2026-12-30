@@ -4784,3 +4784,6 @@ open LinearMatroid
 #print axioms BatchMemory.extend
 #print axioms BatchMemory.window
 #print axioms BatchReplay.force
+#print axioms BatchDirection.suffix
+#print axioms BatchDirection.cut
+#print axioms BatchDirection.gated

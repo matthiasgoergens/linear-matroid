@@ -1125,3 +1125,4 @@ import LinearMatroid.BatchInsertion
 import LinearMatroid.BatchDelay
 import LinearMatroid.BatchMemory
 import LinearMatroid.BatchReplay
+import LinearMatroid.BatchDirection

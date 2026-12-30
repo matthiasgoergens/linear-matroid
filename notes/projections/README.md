@@ -8,6 +8,7 @@
 * [`ARRIVAL_SCORES`](ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
 * [`BATCH_COMPRESSION`](BATCH_COMPRESSION.md) — Shrink failures before contracting them
 * [`BATCH_DELAY`](BATCH_DELAY.md) — Late winners can dominate one call
+* [`BATCH_DIRECTION`](BATCH_DIRECTION.md) — Replay cheaper contractions, reveal dearer ones
 * [`BATCH_INSERTION`](BATCH_INSERTION.md) — Charge a missed label one level down
 * [`BATCH_MEMORY`](BATCH_MEMORY.md) — How much can an old batch tell us about a late winner?
 * [`BATCH_REBUILD`](BATCH_REBUILD.md) — Contract the entire batch, including the losers
