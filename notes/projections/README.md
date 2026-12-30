@@ -7,6 +7,7 @@
 * [`ANCHOR_LINKS`](ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ARRIVAL_SCORES`](ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
 * [`BATCH_COMPRESSION`](BATCH_COMPRESSION.md) — Shrink failures before contracting them
+* [`BATCH_DELAY`](BATCH_DELAY.md) — Late winners can dominate one call
 * [`BATCH_INSERTION`](BATCH_INSERTION.md) — Charge a missed label one level down
 * [`BATCH_REBUILD`](BATCH_REBUILD.md) — Contract the entire batch, including the losers
 * [`BATCH_REPAIR`](BATCH_REPAIR.md) — Repairing t units of every prefix deficit in one batch

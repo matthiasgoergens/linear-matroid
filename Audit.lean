@@ -4774,3 +4774,8 @@ open LinearMatroid
 #print axioms BatchInsertion.finalMiss
 #print axioms BatchInsertion.odds
 #print axioms BatchInsertion.credit
+#print axioms BatchDelay.firstExclusion
+#print axioms BatchDelay.centre
+#print axioms BatchDelay.delay
+#print axioms BatchDelay.separation
+#print axioms BatchDelay.cancel

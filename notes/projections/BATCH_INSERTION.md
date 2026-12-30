@@ -1,5 +1,7 @@
 # Charge a missed label one level down
 
+[Delayed winners](BATCH_DELAY.md) separate the weighted counts of all and never-sampled winners within one binary call.
+
 The [local ratio](BATCH_COMPRESSION.md#even-averaging-over-the-sample-does-not-imply-1)
 can be arbitrarily bad. Instead, count a failure **in its sampled
 child**. This gives a different sufficient condition for removing

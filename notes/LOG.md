@@ -1,5 +1,7 @@
 # Research log
 
+[Delayed winners](projections/BATCH_DELAY.md) separate the weighted counts of all and never-sampled winners within one binary call.
+
 [Reinserting a missed label](projections/BATCH_INSERTION.md) charges failures to winners one level down and isolates a sufficient moment bound on retry indices.
 
 [Compressing the failures](projections/BATCH_COMPRESSION.md) preserves the guaranteed decrease and improves the loss factor under a local winner condition.
