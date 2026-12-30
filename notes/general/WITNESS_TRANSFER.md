@@ -1,5 +1,7 @@
 # Two witnesses for a lost winner
 
+[Local laminar helpers](../prediction/AFFINE_HELPERS.md) have a sharp gain bound on the affine prior. Pairs attain it, and pooling the answers escapes it.
+
 What would settle the linear-comparison question? Here is an equivalent
 test using *other* greedy problems. The test is useful only if we find
 cheap ones. In particular, necessity uses the target problem itself.

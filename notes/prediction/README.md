@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`AFFINE_HELPERS`](AFFINE_HELPERS.md) — How much can fixed laminar helpers learn locally?
 * [`AFFINE_ORDER`](AFFINE_ORDER.md) — Why a useful batch can need log log n comparisons
 * [`AFFINE_ROUNDS`](AFFINE_ROUNDS.md) — How many rounds does affine basis recovery need?
 * [`ANCHOR_BARRIER`](ANCHOR_BARRIER.md) — Exactly how many labels must a duel inspect with prescribed anchors?

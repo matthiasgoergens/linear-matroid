@@ -1,5 +1,7 @@
 # Research log
 
+[Local laminar helpers](prediction/AFFINE_HELPERS.md) have a sharp gain bound on the affine prior. Pairs attain it, and pooling the answers escapes it.
+
 [Two witnesses for a lost winner](general/WITNESS_TRANSFER.md) transfer errors from approximate helpers and give a joint detection test for linear comparisons.
 
 [Sampling a larger change cover](general/ANCHOR_COVER.md) removes the height term. Insisting on the original cover until a final batch can force sorting even for median selection.

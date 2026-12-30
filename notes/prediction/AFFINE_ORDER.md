@@ -1,5 +1,7 @@
 # Why a useful batch can need log log n comparisons
 
+[Local laminar helpers](AFFINE_HELPERS.md) have a sharp gain bound on the affine prior. Pairs attain it, and pooling the answers escapes it.
+
 [Parallel recovery](AFFINE_ROUNDS.md) takes Θ(m² + m 2^(m/r))
 comparisons in r rounds, with an exact one-round cost of m(n−1).
 

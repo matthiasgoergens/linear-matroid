@@ -4991,3 +4991,6 @@ open LinearMatroid
 #print axioms WitnessTransfer.transfer
 #print axioms WitnessTransfer.budget
 #print axioms WitnessTransfer.baseline
+#print axioms AffineHelpers.force
+#print axioms AffineHelpers.count
+#print axioms AffineHelpers.stopped

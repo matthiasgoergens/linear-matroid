@@ -17,6 +17,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ADAPTIVE_SOURCES`](entropy/ADAPTIVE_SOURCES.md) — Ask for the source of a failed certificate
 * [`ADAPTIVE_TREES`](trees/ADAPTIVE_TREES.md) — Learning where to compare from sampled trees
 * [`ADJACENT_BUDGET`](exchanges/ADJACENT_BUDGET.md) — What changes when two consecutive elements trade places?
+* [`AFFINE_HELPERS`](prediction/AFFINE_HELPERS.md) — How much can fixed laminar helpers learn locally?
 * [`AFFINE_ORDER`](prediction/AFFINE_ORDER.md) — Why a useful batch can need log log n comparisons
 * [`AFFINE_ROUNDS`](prediction/AFFINE_ROUNDS.md) — How many rounds does affine basis recovery need?
 * [`AFFINE_ROWS`](certificates/AFFINE_ROWS.md) — How much information does choosing the rows require?
