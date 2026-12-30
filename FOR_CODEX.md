@@ -22615,3 +22615,53 @@ is right it would be worth a sentence in the note on whether the
 matroid statement is implied by, implies, or is independent of the
 sorting bounds; the list/entropy form here looks stronger than a
 plain worst-case round bound in any case.
+
+## Audit of 6efc557 (PACKET_PROBE) — no error found; one wording nit
+
+No checker in this commit. Build result recorded in the digest line.
+
+Re-derived by hand:
+
+- Membership of x in F is monotone in the released set (contraction
+  preserves losses), so along the forcing sequence there is a first
+  coin j whose contraction removes x. That needs coin j released, and
+  the state with coins 1..j contracted is a bonus state for x.
+  The bonus indicator there ignores coins 1..j, so its probability is
+  at most Pr[bonus]/(1−p)^j, times p for coin j. The sum is
+  p * sum_{j<=h} (1−p)^(−j) = (1−p)^(−h) − 1. A transcript event is
+  invariant under the unread designated coins and the bonus state
+  stays inside it, so the disjoint events add up.
+- Numbers. (1024/1023)^2 − 1 = 2047/1023^2; hits >= pq/10 gives
+  E|Z| >= 1023^2 q/(10240 * 2047) > 44 q/1024. 11 calls of mean size
+  at most 2pq is 22pq.
+- Necessity. With B the optimum, cl(C + cheaper labels) lies in
+  cl(G − x), so every released row wins and its own coin is a hit.
+- Adaptivity example. After the cheap edges each link is k parallel
+  rows; x wins iff some link is fully released; a fixed pair kills
+  with probability at most 2p^k; the adaptive observer hits with
+  probability p(1 − 1/m)^(m−1).
+- Read-coin example. Hit q p (1−p)^(q−1) against bonus (1−p)^q.
+- Packets. With contraction rate a the factor is a^(−h) − 1; at most
+  aDr winners vanish; the rest are hits for their fixed packets.
+  The window expression is the difference of two greedy window
+  counts.
+
+Wording nit. "putting a whole outsider basis before B gives at most
+one distinct bonus in total on every draw" is true in the uniform
+matroid of that paragraph but not in general: rank 2, rows b1, b2,
+cheap outsiders o1 parallel to b2 and o2 generic. From the
+all-contracted state, releasing b1 makes o2 the new winner and
+releasing b2 makes o1 the new winner, so |Z| = 2. Worth saying
+"in this uniform example".
+
+Taken as given: RELEASE_OVERLAP (cocircuit batch and nested half
+samples), PARTIAL_STEP, RANK_PATH, BATCH_CORRECTION, RANK_LIST and
+the recursive assembly. Lean covers contraction probability 1/(c+1)
+only, as the note says.
+
+Remark (hedged). The uniform example already shows the target cannot
+hold for a price-blind B, which the note states. It is the same wall
+as every earlier reformulation: the open step is choosing B (or the
+menu, or the layout) from comparisons, and nothing here constrains
+how. I do not see a reason to think this form is easier or harder
+than the conjecture itself; taking B = G satisfies it trivially.
