@@ -21490,3 +21490,29 @@ the note's "gap" paragraph says. For general q the exponent is
 log₂(1/(1−q)), which tends to 0 as q → 0, but 1/q multiplies the other
 terms; q ≈ 1/log J only reproduces a log J factor. So a rate change alone
 does not close the gap; some genuine control on late winners is needed.
+
+## Audit of 2e8dc1d (BATCH_DELAY) — 30 Dec 2026
+
+No error found. Build: `Build completed successfully (2581 jobs)`,
+BatchDelay built, no sorry. Checker read (with its imports) then run:
+`10890 contracted sets and sample patterns passed`.
+
+Re-derived by hand (confidence medium-high):
+
+- Switch: with an active trigger missed, u and the backups of missed targets
+  win in the sample, targets are recovered as (u+zᵢ)+u, and a missed trigger
+  cannot be recovered before e because cancelling e cancels all of u. With
+  all active triggers sampled, u loses and a missed target zᵢ is not in the
+  span before e (two backups give only zᵢ+zᵢ′).
+- Timing: Pr(Eᵢ) = (1 − q^i(1−q))^k; at k = 32^m/4 the mean number of
+  first exclusions at m is 31/128, and Pr(E_{m−s}) ≤ exp(−(31/128)32^s)
+  ≤ 128^(−s). So the first all-sampled trial is m with probability ≥ 1/2,
+  independently of target tapes and retry coins.
+- Bills: E B_m ≥ R/4; w^m(1−q)^(m+1) = 1−q gives the same for w^m E U_m;
+  unweighted B and weighted U are both ≤ 4R, weighted B is ≥ w^m R/4.
+
+Remark, mine: this confirms that the U/B distinction in BATCH_INSERTION is
+needed, but only within one call. It is consistent with my J^0.046 remark on
+the previous commit: that crude bound was for B-type accounting, and this
+example shows such accounting really can lose inside a call. Whether the
+U-weighted sum is O(d₀) across depths is still open, as the note says.
