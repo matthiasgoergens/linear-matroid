@@ -1136,3 +1136,4 @@ import LinearMatroid.LeafProxy
 import LinearMatroid.ProfileRecords
 import LinearMatroid.FaceSurvival
 import LinearMatroid.OfflineSurvival
+import LinearMatroid.HiddenGrid

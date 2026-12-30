@@ -32,6 +32,7 @@
 * [`FRACTIONAL_PROBES`](FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
 * [`GROUP_ROWS`](GROUP_ROWS.md) — How many bits can approximate optimisation save?
 * [`GROWING_CONFLICTS`](GROWING_CONFLICTS.md) — One deterministic sample for nearly exponential menus
+* [`HIDDEN_GRID`](HIDDEN_GRID.md) — Two orders and a hidden partition
 * [`HIDDEN_PIVOT`](HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
 * [`LAST_BIT`](LAST_BIT.md) — Can a basis save one bit over identifying the order?
 * [`LOCAL_LIST`](LOCAL_LIST.md) — Testing a list of approximate bases

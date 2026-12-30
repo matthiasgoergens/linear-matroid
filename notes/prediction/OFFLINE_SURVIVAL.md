@@ -1,5 +1,7 @@
 # A common basis chosen in hindsight
 
+[Two draws suffice](HIDDEN_GRID.md) under a diameter condition on the long gaps of just one draw.
+
 Suppose you could see ten plausible price lists at once. Could you find
 one team that fills many cheap prefixes on each list? The
 [sequential test](FACE_SURVIVAL.md) asks you to commit to the prefixes

@@ -1,5 +1,7 @@
 # Research log
 
+[Two orders and a hidden partition](prediction/HIDDEN_GRID.md) give a two-draw decision criterion when long gaps in one order have small total basis diameter.
+
 [Choosing one basis in hindsight](prediction/OFFLINE_SURVIVAL.md) allows all logarithmically many hypothetical orders to be seen together, with an information bound for varying the basis.
 
 [Common bases for several hidden orders](prediction/FACE_SURVIVAL.md) give a decision test via the survival probability of an adaptive sequence of price splits.

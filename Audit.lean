@@ -4819,3 +4819,4 @@ open LinearMatroid
 #print axioms FaceSurvival.drift
 #print axioms FaceSurvival.tail
 #print axioms OfflineSurvival.tail
+#print axioms HiddenGrid.total

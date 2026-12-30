@@ -377,6 +377,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HIDDEN_CUTS`](general/HIDDEN_CUTS.md) — Test all binary cuts to find a hidden partition
 * [`HIDDEN_EXTREMA`](adaptive-tests/HIDDEN_EXTREMA.md) — Hiding a linear basis change from adaptive set extrema
 * [`HIDDEN_FRAME`](graphic/HIDDEN_FRAME.md) — Finding a graph inside the weight order
+* [`HIDDEN_GRID`](prediction/HIDDEN_GRID.md) — Two orders and a hidden partition
 * [`HIDDEN_HIERARCHY`](structure/HIDDEN_HIERARCHY.md) — One description for a hierarchy of ordered and unordered cuts
 * [`HIDDEN_LAYOUT`](ideals/HIDDEN_LAYOUT.md) — A small menu of layouts is insufficient, even for graphs
 * [`HIDDEN_PACKETS`](packets/HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
