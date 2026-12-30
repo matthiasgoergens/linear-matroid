@@ -4836,3 +4836,7 @@ open LinearMatroid
 #print axioms SplitSample.retainLeft
 #print axioms SplitSample.retainRight
 #print axioms SplitSample.lowerBound
+#print axioms PrivateCoins.uncross
+#print axioms PrivateCoins.both
+#print axioms PrivateCoins.splitCoin
+#print axioms PrivateCoins.averageSplit

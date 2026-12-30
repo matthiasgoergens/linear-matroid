@@ -1,5 +1,7 @@
 # One sorted sample tests many proposed splits
 
+[Private copies of shared coins](PRIVATE_COINS.md) remove the disjointness requirement below and give a sharp binomial tail.
+
 We want to learn where to compare without knowing a layout in
 advance. Here the data are a menu of subsets X of the labels.
 A proposal says to do greedy on X, then on its complement after

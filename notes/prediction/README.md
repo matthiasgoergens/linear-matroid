@@ -54,6 +54,7 @@
 * [`POSTERIOR`](POSTERIOR.md) — How much do we need to learn per comparison?
 * [`POSTERIOR_PEEL`](POSTERIOR_PEEL.md) — Ignore the unlikely winners
 * [`POWER_SURPLUS`](POWER_SURPLUS.md) — Price a contraction at nearly the current rank fraction
+* [`PRIVATE_COINS`](PRIVATE_COINS.md) — Shared witnesses can only improve the sampling guarantee
 * [`PROBE_CREDIT`](PROBE_CREDIT.md) — What can a verification test learn per comparison?
 * [`PROBE_PACKING`](PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
 * [`PROBE_POOL`](PROBE_POOL.md) — Choose the inspected labels before learning any anchor prices
