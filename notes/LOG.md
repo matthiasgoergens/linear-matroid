@@ -1,5 +1,7 @@
 # Research log
 
+[A static catalogue obstruction](projections/STATIC_CATALOGUE.md) forces linear preparation for every proper restriction-closed class in the prefix rank test, even allowing subexponential menus.
+
 [Merge two bases](projections/PRICE_MERGE.md) in one comparison per disagreement on one side, retaining the better count at every threshold. Different easy matroids can cover different prefixes.
 
 [One spare pair or two passes](projections/QUARTER_REPLAY.md) lets directed rounding reach the exact optimum. Any unpaired label can be the next endpoint. Finding its partner cheaply remains open.

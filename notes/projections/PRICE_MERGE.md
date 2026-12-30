@@ -34,8 +34,8 @@ block forces the cheaper endpoint. All 2^|A−B| choices are possible.
 
 ## A sufficient rank test for linear comparisons
 
-Here is a concrete open target. Fix absolute constants m, k and δ > 0
-(with k allowed to be zero). On every minor M with n > 0 labels, find
+Here is a concrete open target. Fix integers m ≥ 1 and k ≥ 0
+and a constant δ > 0. On every minor M with n > 0 labels, find
 m matroids Nⱼ on those labels satisfying the following conditions.
 
 * Every independent set of Nⱼ is independent in M. Lower rank is fine.
@@ -50,7 +50,8 @@ One can choose a distribution over tuples instead, requiring the count
 in expectation on each fixed chain. One can also spend expected O(n)
 comparisons to choose the tuple and require the expected count just on
 the actual order. All recursive calls need the guarantee on their own
-inputs. The specific proposal using laminar matroids is unproved.
+inputs. For laminar proposals [linear preparation is necessary](STATIC_CATALOGUE.md)
+in general. Whether it suffices is open.
 
 **Theorem.** These conditions imply exact Las Vegas optimisation in
 expected O(n) comparisons. No chain or good positions have to be

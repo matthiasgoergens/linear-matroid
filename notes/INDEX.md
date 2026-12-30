@@ -989,6 +989,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STAR_FILTER`](sampling/STAR_FILTER.md) — Deterministic optimisation beyond independent pairs
 * [`STAR_GAPS`](general/STAR_GAPS.md) — Localising exchanges while leaving a few competitors per row
 * [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect
+* [`STATIC_CATALOGUE`](projections/STATIC_CATALOGUE.md) — A fixed catalogue must essentially contain everything
 * [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time
 * [`STOPPED_PRICES`](cuts/STOPPED_PRICES.md) — What fraction of the masks separate each pair?
 * [`STOP_GAME`](prediction/STOP_GAME.md) — One linear feasibility test for both sides of the comparison question

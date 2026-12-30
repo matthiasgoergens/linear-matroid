@@ -155,3 +155,24 @@ theorem retire (before after k : Nat) (adj : before ≤ after + 1)
   omega
 
 end LinearMatroid.PriceMerge
+
+namespace LinearMatroid.PriceMerge
+
+/-- Local rank losses in disjoint summands cannot cancel. The first
+two hypotheses are respectively additivity and subadditivity. -/
+theorem blockLoss {α : Type} (blocks : List α) (r s : α → Nat)
+    (a b : Nat) (sum : a = (blocks.map r).sum)
+    (sub : b ≤ (blocks.map s).sum) (le : ∀ i ∈ blocks, s i ≤ r i) :
+    (blocks.map fun i => if s i < r i then 1 else 0).sum ≤ a - b := by
+  suffices h : (blocks.map fun i => if s i < r i then 1 else 0).sum +
+      (blocks.map s).sum ≤ (blocks.map r).sum by omega
+  clear sum sub
+  induction blocks with
+  | nil => simp
+  | cons i xs ih =>
+    specialize ih (fun j hj => le j (by simp [hj]))
+    have := le i (by simp)
+    simp only [List.map_cons,List.sum_cons]
+    split <;> omega
+
+end LinearMatroid.PriceMerge

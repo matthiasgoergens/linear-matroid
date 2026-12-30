@@ -99,6 +99,7 @@
 * [`SMOOTH_RELEASE`](SMOOTH_RELEASE.md) — A small training set and exact singleton predictions
 * [`SPLIT_DEFICIT`](SPLIT_DEFICIT.md) — Every missed winner can be assigned an earlier repeated date
 * [`STABLE_BARRIER`](STABLE_BARRIER.md) — Even one question about small stable batches can cost a sort
+* [`STATIC_CATALOGUE`](STATIC_CATALOGUE.md) — A fixed catalogue must essentially contain everything
 * [`TABLE_ROUNDS`](TABLE_ROUNDS.md) — Finding the splitting columns by nominating disagreements
 * [`TABLE_ROUTE`](TABLE_ROUTE.md) — A linear comparison algorithm for all splitting columns
 * [`TABLE_SAMPLE`](TABLE_SAMPLE.md) — Sampling twice to find all splitting columns
