@@ -22326,3 +22326,56 @@ constant times n, by the usual ball count. So on uniform matroids the
 menu has to come from the "prior comparison preparation" clause, or
 from the large-component version. This is the same obstruction I
 noted for price-oblivious menus earlier; it does not touch (1).
+
+## Audit of d8b8b88 (PRIVATE_COINS) — no error found
+
+Build at d8b8b88: 2619 jobs, completed, no sorry reported.
+Checker (read first; its imports are check_split_sample, check_boundary
+and check_batch_repair, all with guarded mains and only itertools /
+random / math imports): `3876 witness families, 5069 positive split
+tail bounds`.
+
+Re-derived by hand:
+
+- Sampling lemma. f(S) >= f(S + missing labels of J) − (number
+  missing) >= v(J). In the threshold argument the "otherwise" case
+  does give max u = t exactly, with every maximiser meeting D ∪ E;
+  maximisers are closed under intersection because u is |J| minus a
+  coverage function; so one of D, E is met by all of them and the
+  split model needs that copy, probability at most p. The algebraic
+  form in Lean, RHS − LHS = p(1−p)(f0 + fU − fD − fE) +
+  (1−p)²(fU − fDE), agrees and allows D and E to overlap.
+  With private copies v(J) is a sum of 1 − (missing copies of W_i),
+  so the maximum is the number of fully sampled certificates.
+- Exception removal. Contracting a in A changes r(X) by one and
+  |G ∩ X| by at most one in the right direction; deleting y outside
+  B adds at most one winner. So the loss drops by at most one per
+  operation. Other fundamental cocircuits X − cl(A − x) never contain
+  a, other fundamental circuits lie in B + z; the opposite local
+  minor is literally unchanged. The reduced sampled minor is the
+  sampled minor of the reduced matroid, so z >= z'.
+- Two applications. The hypothesis f(T) >= #{certificates inside T}
+  holds for every T on both sides, by the same arguments as in
+  SPLIT_SAMPLE. Bin(Bin(d, p^c), p^a) = Bin(d, p^(a+c)) and the
+  composition is legitimate since binomial tails increase with the
+  number of trials.
+- (2). E 2^(−Bin(m,q)) = (1−q/2)^m <= exp(−qm/2); sum over
+  proposals, bound the chosen term, Jensen. The weighted version
+  follows the same way with w_i inside the sum.
+- Corank/rank example. Fundamental cocircuit in a component of corank
+  k has at most k+1 members; circuits in a component of rank k have
+  at most k+1.
+- Heavy overlap. X is a circuit-hyperplane of the otherwise uniform
+  matroid; cocircuits {x, last of X}, circuits {y, first of Y}; d = m.
+- Sharp exponent. Deficit survives iff all a+c labels are retained.
+
+Taken as given: REPAIR_FRONTIER, and the iteration from one split to
+all-private copies is not in Lean (the written induction is fine).
+
+Remark (hedged). On U_{h,5h} the certificate version admits more
+splits than the component version, e.g. X of size h+k containing G
+has loss 0 with cocircuits of size k+1 and trivial circuits. But the
+sampler then pays p^(k+1), and a fixed menu of such X covering every
+G with k bounded still needs ln L = Theta(n). So my earlier
+uniform-matroid remark carries over unchanged; the menu must depend
+on comparisons.
