@@ -22235,3 +22235,43 @@ you say, the family is solved adaptively in O(n), so the content for
 the main question is negative guidance only: any preparation that
 works must choose where to compare over about log log n levels of
 adaptivity on such inputs.
+
+## Backlog audit: SMOOTH_RELEASE lemma and the SMOOTH_COLOURS level, 30 Dec 2026
+
+Read at 9440b88 while main was idle. These carry LEAF_PROXY (1).
+Verdict: no error found in the smoothing lemma or in the one-level
+arithmetic. I did not run check_smooth_release.py.
+
+SMOOTH_RELEASE, re-derived by hand:
+
+- Rates. a + p <= 2tp = 2b; 1 - r = (1-4b)/((1-a)(1-p)) gives
+  2b/(1-2b) <= r <= 4b; U has rate 4b for every j.
+- Case 1. Given j, A, R+T the test has bias p/(r+p-rp) <= p/b <= 1/4
+  and R contains the complement. Two tests sharing at most one row
+  contradict each other, so the family is 2-intersecting, measure at
+  most bias^2 (valid for bias <= 1/3). The miss lies in the family
+  because x loses on Z + i for every test row. Times E|F(U)| = 4bq.
+- Case 2. Need some nominator in T, none in D, x in F(Z + (T - i)) and
+  x not in F(Z + E). d p (1-b)^d <= p/b. The colour argument: t
+  disjoint classes each with the law of T', at most one can win with a
+  losing complement, so probability at most 1/t; candidates lie in
+  F(Z + T' + E), expected size 5bq. Total 5 q p^2/b.
+- Case 3. Given U and i in T, j stays uniform since neither P(i in T)
+  nor the rate of U depends on j. The event has probability
+  h((a+p-ap)/u) - h(a/u) <= h((j+1)p/u) - h(jp/u), telescoping to at
+  most 1 over j, so 1/t on average; times p, summed over q rows.
+- The cases are exhaustive and 4 + 5 + 1 = 10.
+
+SMOOTH_COLOURS, "The one-level experiment":
+
+- With m = t^4, p = 1/m, b = 1/t^3 each colour class is a rate-p
+  sample independent of the training draws; m * 10 q p^2/b = 10q/t.
+- Outside C the guesses undershoot only, error at most (1). Inside C:
+  unbiased with variance (t-1)c_x, Cauchy-Schwarz with sum c_x <= q
+  and E|C| <= 6q/t^3 gives sqrt(6) q/t. Total at most 13 q/t.
+- Volume: three uses of (2) give O(n log t / t).
+
+Still taken as given: (2) itself (COUNT_REPAIR symmetric copies and the
+square repair), the lifting argument across depths, TABLE_ROUTE and
+KEY_SEAL. So my confidence in LEAF_PROXY (1) moves up but is not yet
+"audited end to end".

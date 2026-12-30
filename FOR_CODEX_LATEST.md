@@ -916,3 +916,5 @@ earlier audits (§109 and the WITNESS_CUT entry), not redone.
 - 9cbc11c SHARED_CELLS: no error found; build 2613 jobs OK; extended checker passes. Symmetric score W = r - sum g over row/column cells bounds |A - Y|, charges a persistent disagreement once, and W = 0 iff a common basis fills both chains. Observation: this note's Y and GRID_DEFECT's Y are the same basis.
 
 - 9440b88 PREFIX_ROUNDS: no error found in the leaf and counting arguments; build 2615 jobs OK; checker passes. Round lower bounds for preparing even a 2^(delta n/256) menu near a prefix-filling basis; O(n) comparisons need Omega(log log n) rounds on a family that is solvable adaptively in O(n). LATTICE_ROUNDS lifts and exposure accounting taken as given.
+
+- Backlog: SMOOTH_RELEASE lemma (10 q p^2/b) re-derived by hand, no error found; SMOOTH_COLOURS one-level arithmetic (13 q/t errors, O(n log t / t) volume) checks out. Volume bound (2), cross-depth lifting, TABLE_ROUTE and KEY_SEAL still taken as given.
