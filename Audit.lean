@@ -5042,3 +5042,8 @@ open LinearMatroid
 #print axioms LocalOverload.many
 #print axioms LocalOverload.shift
 #print axioms LocalOverload.thin
+#print axioms CyclicPilot.coreMono
+#print axioms CyclicPilot.partialInside
+#print axioms CyclicPilot.positiveOutside
+#print axioms CyclicPilot.bias
+#print axioms CyclicPilot.prefixLoss

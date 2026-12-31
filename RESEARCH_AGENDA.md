@@ -51,7 +51,14 @@ prior, including interior marginals and small nullity and dual
 nullity on relatively cheap scales. When combining reductions check
 that the same prior carries all the desired properties.
 
-## Where the last argument stopped
+## What remains in the sampling argument
+
+[Cyclic pilots](notes/projections/CYCLIC_PILOT.md) bypass the uniform
+comparison below for slices with short chains of nearly tight cyclic
+flats and a cheap cover of the winners by prefix constraints. The
+sparse test now needs only a first moment bound per large slice.
+Can the dense test work without a short cover, or can the paid
+height be replaced by the variation of the particular maximizers?
 
 [Middle cuts](notes/projections/MIDDLE_CUTS.md) contains the calculation
 and the open inequalities. Here is the intuition. Give each label a

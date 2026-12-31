@@ -1,5 +1,7 @@
 # Hidden blocks with different forecasts on every label
 
+[Intersecting sparse pilots](CYCLIC_PILOT.md) replaces the tail test by a first moment test. Chains of nearly tight cyclic flats also control the dense pilot without any uniform-prefix requirement.
+
 [Local overload](LOCAL_OVERLOAD.md) gives sufficient rank conditions for both large-block sampling tests below.
 
 Which parts of [two sampling rates](UNBOUNDED_UNIFORM.md) actually

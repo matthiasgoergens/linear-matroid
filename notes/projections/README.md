@@ -27,6 +27,7 @@
 * [`COLOUR_PAIRS`](COLOUR_PAIRS.md) — Recover hidden pivotal neighbours by random colouring
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`CYCLIC_PILOT`](CYCLIC_PILOT.md) — Two sampling tests from chains of nearly tight cyclic flats
 * [`DATE_REPLAY`](DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
 * [`DIRECTED_ROUNDING`](DIRECTED_ROUNDING.md) — Round toward the cheaper endpoint
 * [`DOUBLE_PIVOT`](DOUBLE_PIVOT.md) — Two releases per name without knowing the pairs

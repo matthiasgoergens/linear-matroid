@@ -1,5 +1,7 @@
 # Where the sparse release argument stops
 
+[Cyclic pilots](CYCLIC_PILOT.md) bypass these estimates when nearly tight cyclic flats have short chains and a few low-slack constraints cover the winners. The example there violates both uniform budgets.
+
 This is a handoff for the argument after [local overload](LOCAL_OVERLOAD.md).
 The aim is to handle many nearly tight sets at once. The formula
 below isolates the unresolved estimate. It is a way to analyse a
