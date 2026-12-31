@@ -5051,3 +5051,6 @@ open LinearMatroid
 #print axioms LayerWalk.step
 #print axioms LayerWalk.optimal
 #print axioms LayerWalk.attain
+#print axioms PilotTilt.path
+#print axioms PilotTilt.recenter
+#print axioms PilotTilt.coin

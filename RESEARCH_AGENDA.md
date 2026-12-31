@@ -53,6 +53,12 @@ that the same prior carries all the desired properties.
 
 ## What remains in the sampling argument
 
+[Tilting the sampling probabilities](notes/projections/PILOT_TILT.md)
+improves both cyclic height and shared-resource estimates. The
+height bound is sharp for one pilot on disjoint uniform blocks.
+Can we switch to local selection where the sampled counts fluctuate
+most, or use the expected number of sensitive switches instead?
+
 [Minimum-cost walks](notes/projections/LAYER_WALK.md) express the
 sample error exactly as a minimum over nested sets. A fixed flag
 can have arbitrarily many layers when their local errors add to

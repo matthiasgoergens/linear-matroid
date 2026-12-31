@@ -1196,3 +1196,4 @@ import LinearMatroid.WeightedGap
 import LinearMatroid.LocalOverload
 import LinearMatroid.CyclicPilot
 import LinearMatroid.LayerWalk
+import LinearMatroid.PilotTilt

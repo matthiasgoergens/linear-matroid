@@ -1,5 +1,7 @@
 # Exact release error as a minimum over nested sets
 
+[Tilting the coins](PILOT_TILT.md) replaces the height term by a square root of the global cyclic height times the ground size. Disjoint uniform blocks attain the resulting error order.
+
 A sparse release asks what would win if the unsampled labels kept
 their reservations. Its answer need not resemble uniform selection.
 Here is an exact measure of its error against **any binary target**.

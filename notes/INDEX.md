@@ -664,6 +664,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PILOT_RIGIDITY`](adaptive-tests/PILOT_RIGIDITY.md) — When every scaled pilot is just restriction
 * [`PILOT_SQUARE`](repair/PILOT_SQUARE.md) — Predict on one minor to choose another
 * [`PILOT_THRESHOLD`](adaptive-tests/PILOT_THRESHOLD.md) — One comparison to read a large sampled count
+* [`PILOT_TILT`](projections/PILOT_TILT.md) — Put the height inside the square root
 * [`PIVOTAL_GRAPH`](rivals/PIVOTAL_GRAPH.md) — When independent sampling fails, look for frequent threshold partners
 * [`PIVOTAL_TREE`](rivals/PIVOTAL_TREE.md) — Pay once for frequent partners throughout a recursion
 * [`PIVOTAL_WINDOW`](rivals/PIVOTAL_WINDOW.md) — One round of real comparisons with guaranteed progress

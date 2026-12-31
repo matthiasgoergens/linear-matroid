@@ -1,5 +1,7 @@
 # Research log
 
+[Changing the sampling probabilities in the proof](projections/PILOT_TILT.md) puts the chain height inside the square root. This gives a sharp pilot error bound and removes a factor of t from the forced demand comparison cost.
+
 [Minimum-cost walks](projections/LAYER_WALK.md) give an exact formula for missed sample copies and a comparison bound adding local charges over arbitrarily long flags.
 
 [Cyclic-flat chains](projections/CYCLIC_PILOT.md) bound both pilot errors without uniform filling. A first moment for neutral votes suffices after intersecting independent samples.
