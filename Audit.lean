@@ -5054,3 +5054,7 @@ open LinearMatroid
 #print axioms PilotTilt.path
 #print axioms PilotTilt.recenter
 #print axioms PilotTilt.coin
+#print axioms SlotPilot.normal
+#print axioms SlotPilot.interval
+#print axioms SlotPilot.detect
+#print axioms SlotPilot.cancel

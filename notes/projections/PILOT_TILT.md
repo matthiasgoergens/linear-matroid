@@ -1,5 +1,7 @@
 # Put the height inside the square root
 
+[Sampling both sides](SLOT_PILOT.md) gives an order-independent height bound for matroids with a basis filling all cyclic flats and for their minors.
+
 The charge for a chain of changing constraints can be reduced from
 h√(δm) to O(√(hδm)). The algorithm uses the original independent
 coins. In the analysis, raise their probabilities together over a

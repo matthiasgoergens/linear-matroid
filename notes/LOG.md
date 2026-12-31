@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling jobs and private slots](projections/SLOT_PILOT.md) removes the need for an order-dependent forecast when one basis fills every cyclic flat. Arbitrary minors retain the comparison bound at the original height.
+
 [Changing the sampling probabilities in the proof](projections/PILOT_TILT.md) puts the chain height inside the square root. This gives a sharp pilot error bound and removes a factor of t from the forced demand comparison cost.
 
 [Minimum-cost walks](projections/LAYER_WALK.md) give an exact formula for missed sample copies and a comparison bound adding local charges over arbitrarily long flags.

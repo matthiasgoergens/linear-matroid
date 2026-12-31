@@ -1,5 +1,7 @@
 # Count capacity increases instead of resource types
 
+[Sampling private slots](../projections/SLOT_PILOT.md) allows one additional priced private job on every slot without charging these jobs in the neighbourhood height.
+
 [Redistributing sampled demand](FACE_REPAIR.md) extends the capacity bound to bounded private blocks. For example, the repeated union can include a private matroid on every block.
 
 Let N be **any** matroid. Select a cheapest maximum-size set that

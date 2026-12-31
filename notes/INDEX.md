@@ -970,6 +970,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SLOT_MERGE`](batches/SLOT_MERGE.md) — Dropping rows can unlock a whole subtree
 * [`SLOT_PACKING`](adaptive-tests/SLOT_PACKING.md) — Exact worst-case error of the fundamental matching prediction
 * [`SLOT_PAIR`](heaps/SLOT_PAIR.md) — Solve two crossing families by relaxing one at a time
+* [`SLOT_PILOT`](projections/SLOT_PILOT.md) — Sample both jobs and private slots
 * [`SLOT_PIVOT`](heaps/SLOT_PIVOT.md) — Restore just one family of windows
 * [`SLOT_PRIORITY`](ideals/SLOT_PRIORITY.md) — What if we skip sorting the anchors?
 * [`SLOT_TRANSFER`](ideals/SLOT_TRANSFER.md) — One comparison per outsider transfers every prefix bound

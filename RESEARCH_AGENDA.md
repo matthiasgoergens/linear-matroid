@@ -53,6 +53,12 @@ that the same prior carries all the desired properties.
 
 ## What remains in the sampling argument
 
+[Sampling both sides of a matching](notes/projections/SLOT_PILOT.md)
+gives a bound depending only on cyclic height for matroids with a
+basis filling every cyclic flat. It also handles minors at the
+original height. Can we replace that basis by several local choices,
+or pay only for the height of the minor actually being solved?
+
 [Tilting the sampling probabilities](notes/projections/PILOT_TILT.md)
 improves both cyclic height and shared-resource estimates. The
 height bound is sharp for one pilot on disjoint uniform blocks.
