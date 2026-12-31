@@ -465,6 +465,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LATE_SUPPORT`](exchanges/LATE_SUPPORT.md) — Making the last competitor lose
 * [`LATTICE_ROUNDS`](lower-bounds/LATTICE_ROUNDS.md) — Linear comparisons require at least doubly logarithmic rounds
 * [`LAYER_DEMAND`](adaptive-tests/LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list
+* [`LAYER_WALK`](projections/LAYER_WALK.md) — Exact release error as a minimum over nested sets
 * [`LAYOUT_SLACK`](layouts/LAYOUT_SLACK.md) — How far does the optimum travel in a public order?
 * [`LAZY_PIVOTS`](pivots/LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?
 * [`LEAF_PROXY`](projections/LEAF_PROXY.md) — Short releases after hidden changes of rank

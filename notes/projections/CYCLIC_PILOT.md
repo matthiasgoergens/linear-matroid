@@ -1,5 +1,7 @@
 # Two sampling tests from chains of nearly tight cyclic flats
 
+[Layer walks](LAYER_WALK.md) replace repeated global error charges by a sum over slices and give an exact minimum formula for missed target copies.
+
 We can drop both the middle slack floor and the small-set nullity
 assumptions of [local overload](LOCAL_OVERLOAD.md) under a different
 condition. Even the **actual** cheapest rank-sized prefix can have

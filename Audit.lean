@@ -5047,3 +5047,7 @@ open LinearMatroid
 #print axioms CyclicPilot.positiveOutside
 #print axioms CyclicPilot.bias
 #print axioms CyclicPilot.prefixLoss
+#print axioms LayerWalk.nested
+#print axioms LayerWalk.step
+#print axioms LayerWalk.optimal
+#print axioms LayerWalk.attain

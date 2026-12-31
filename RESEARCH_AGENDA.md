@@ -53,6 +53,12 @@ that the same prior carries all the desired properties.
 
 ## What remains in the sampling argument
 
+[Minimum-cost walks](notes/projections/LAYER_WALK.md) express the
+sample error exactly as a minimum over nested sets. A fixed flag
+can have arbitrarily many layers when their local errors add to
+little. Can choosing the flag after seeing the sample yield a
+general guarantee, or expose a useful alternative on costly orders?
+
 [Cyclic pilots](notes/projections/CYCLIC_PILOT.md) bypass the uniform
 comparison below for slices with short chains of nearly tight cyclic
 flats and a cheap cover of the winners by prefix constraints. The

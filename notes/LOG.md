@@ -1,5 +1,7 @@
 # Research log
 
+[Minimum-cost walks](projections/LAYER_WALK.md) give an exact formula for missed sample copies and a comparison bound adding local charges over arbitrarily long flags.
+
 [Cyclic-flat chains](projections/CYCLIC_PILOT.md) bound both pilot errors without uniform filling. A first moment for neutral votes suffices after intersecting independent samples.
 
 [Open research questions](../RESEARCH_AGENDA.md) collect the decision criteria, alternatives and proof backlog. [Middle cuts](projections/MIDDLE_CUTS.md) records where the sampling proof stops and the distinct error budgets of the two pilots.

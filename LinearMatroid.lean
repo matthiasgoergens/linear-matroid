@@ -1195,3 +1195,4 @@ import LinearMatroid.QuotaGrid
 import LinearMatroid.WeightedGap
 import LinearMatroid.LocalOverload
 import LinearMatroid.CyclicPilot
+import LinearMatroid.LayerWalk
