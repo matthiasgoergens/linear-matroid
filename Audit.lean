@@ -5130,3 +5130,8 @@ open LinearMatroid
 #print axioms FlatScale.interval
 #print axioms FlatScale.exclusive
 #print axioms FlatScale.regroup
+#print axioms ParityDrift.defect
+#print axioms ParityDrift.absorb
+#print axioms ParityDrift.drift
+#print axioms ParityDrift.total
+#print axioms ParityDrift.block
