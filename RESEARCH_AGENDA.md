@@ -271,6 +271,8 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Shared paths](notes/rivals/FOREST_RIVALS.md) settle the worst loss
   for k laminar families with the exchange requirement. Can unrestricted
   incomparable pairs achieve a constant for two families?
+  [Signature hierarchies](notes/rivals/SIGNATURE_JOIN.md) give a constant
+  for two partitions and logarithmic loss for two trees before comparisons.
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

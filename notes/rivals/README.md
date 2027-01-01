@@ -43,6 +43,7 @@
 * [`RIVAL_SHIFTS`](RIVAL_SHIFTS.md) — How many rival patterns fit in fixed trees?
 * [`SCALE_BARRIER`](SCALE_BARRIER.md) — Why one set of Gaussian mask prices pays for every scale
 * [`SHORT_WITNESS`](SHORT_WITNESS.md) — Count all labels in short circuits, including after projection
+* [`SIGNATURE_JOIN`](SIGNATURE_JOIN.md) — Pairing across partitions without requiring a direct exchange
 * [`SLACK_GRAPH`](SLACK_GRAPH.md) — Pairing labels before seeing any weights
 * [`TIGHT_QUOTA`](TIGHT_QUOTA.md) — Near independence makes tight interval endpoints rare
 * [`TRIPLE_PATHS`](TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths

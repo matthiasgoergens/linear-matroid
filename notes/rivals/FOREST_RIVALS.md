@@ -1,5 +1,7 @@
 # How many nested families can one exchange matching respect?
 
+[Joining cells](SIGNATURE_JOIN.md) gives constant loss for two partitions when the pairs need only be incomparable, and solves the binary grid by comparing its diagonals.
+
 Take two possible greedy minimum bases B,C after a comparison transcript
 P. Write d = |B − C| > 0. We want a perfect matching from B − C to
 C − B. Every pair must still be incomparable in P and must be a

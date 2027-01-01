@@ -5335,3 +5335,10 @@ open LinearMatroid
 #print axioms ForestRivals.unbiased
 #print axioms ForestRivals.separated
 #print axioms ForestRivals.grid
+#print axioms SignatureJoin.maximum
+#print axioms SignatureJoin.combine
+#print axioms SignatureJoin.retention
+#print axioms SignatureJoin.separated
+#print axioms SignatureJoin.layer
+#print axioms SignatureJoin.integrate
+#print axioms SignatureJoin.dyadic
