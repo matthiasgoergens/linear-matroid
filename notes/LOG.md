@@ -1,5 +1,7 @@
 # Research log
 
+[Two quota corrections](repair/QUOTA_CORNERS.md) extend minority-sensitive row optimisation to shared hidden coordinates. The rank of the two corrections together is at most the total distance to the nearer quota endpoints.
+
 [Retiring unanimous keys](repair/RETIRE_VOTES.md) removes the double logarithm for arbitrary row frequencies. Exact recovery takes O(m + √(mk)) ordinary volume and extra comparisons, where k counts minority occurrences.
 
 [Irregular frequencies](repair/IRREGULAR_VOTE.md) admit O(m + √(mk)) solver volume and O(m log log(4+m) + √(mk)) extra comparisons. [Repeated voting alone](lower-bounds/IRREGULAR_BIAS.md) can lose a logarithmic factor even on rank-one rows.

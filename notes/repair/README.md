@@ -26,6 +26,7 @@
 * [`PREFIX_REPAIR`](PREFIX_REPAIR.md) — One round improves every deficient prefix
 * [`PRICE_BRACKETS`](PRICE_BRACKETS.md) — Solve two perturbed samples to bracket many counts
 * [`PRICE_ROUNDS`](PRICE_ROUNDS.md) — Exact repair with a subpolynomial price for dense errors
+* [`QUOTA_CORNERS`](QUOTA_CORNERS.md) — Move shared quotas in two directions
 * [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
 * [`RANK_LADDER`](RANK_LADDER.md) — Refine two rounded ranks together
 * [`RANK_LIST`](RANK_LIST.md) — Catch any positive fraction of the winners in a short list

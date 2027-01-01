@@ -1228,3 +1228,4 @@ import LinearMatroid.CircuitSuffix
 import LinearMatroid.RowVote
 import LinearMatroid.IrregularVote
 import LinearMatroid.RetireVotes
+import LinearMatroid.QuotaCorners

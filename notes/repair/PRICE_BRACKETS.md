@@ -1,5 +1,7 @@
 # Solve two perturbed samples to bracket many counts
 
+[Centring hidden quotas](QUOTA_CORNERS.md) replaces total hidden incidence by distance to the nearer endpoint for ordinary row terms.
+
 [Individual widths](WEIGHTED_BRACKETS.md) remove V from the volume potential and permit skipping narrow coordinates.
 
 Suppose there are m types of applicant. Type i supplies bᵢ ≥ 1

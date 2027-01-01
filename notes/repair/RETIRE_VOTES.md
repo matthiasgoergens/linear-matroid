@@ -1,5 +1,7 @@
 # Retire unanimous keys and pay once for the scans
 
+[Two corrections](QUOTA_CORNERS.md) also handle shared hidden quotas with a dimension-dependent cost.
+
 Let ordinary matroid rows share a strict order on m keys, at most
 one occurrence per key per row. Write dᵢ for a key's multiplicity,
 cᵢ for its number of greedy wins and k = Σ min(cᵢ,dᵢ−cᵢ).

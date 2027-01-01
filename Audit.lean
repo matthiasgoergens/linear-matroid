@@ -5194,3 +5194,9 @@ open LinearMatroid
 #print axioms RetireVotes.tail
 #print axioms RetireVotes.stable
 #print axioms RetireVotes.endgame
+#print axioms QuotaCorners.dual
+#print axioms QuotaCorners.telescope
+#print axioms QuotaCorners.masks
+#print axioms QuotaCorners.centered
+#print axioms QuotaCorners.clip
+#print axioms QuotaCorners.child

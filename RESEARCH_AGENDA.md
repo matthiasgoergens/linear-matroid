@@ -202,7 +202,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   tolerate noise with linear error in minority mass. [Retirement](notes/repair/RETIRE_VOTES.md)
   gives O(m + √(mk)) solver volume and extra comparisons for arbitrary
   frequencies and minority mass k. Can we exploit this without
-  a row presentation?
+  a row presentation? [Shared quotas](notes/repair/QUOTA_CORNERS.md)
+  suffice with a penalty for the hidden dimension. Removing that
+  penalty would imply the square-root grouped converse.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)
