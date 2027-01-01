@@ -139,5 +139,5 @@ comparison bound for the **exact** minimum basis after
 No bound is needed on how many clean alternatives beat the reference
 member. Conversely [supplied cutoffs](EDGE_SCREEN.md#application-to-arbitrary-matroids-with-a-reference)
 can handle arbitrarily many cheaper blockers if the clean prefix
-through each cutoff is inexpensive in aggregate. The general
-case with neither guarantee is open.
+through each cutoff is inexpensive in aggregate. The [pooled filter](../certificates/THRESHOLD_POOL.md)
+now handles both difficulties simultaneously.

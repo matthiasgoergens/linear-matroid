@@ -64,6 +64,7 @@
 * [`THIN_COVER`](THIN_COVER.md) — Sort a few endpoints and expose the remaining errors
 * [`THIRD_CLOCK`](THIRD_CLOCK.md) — Two forests give an additive contribution from every cheap row
 * [`THRESHOLD_COVER`](THRESHOLD_COVER.md) — Sampling a graph of possible comparisons
+* [`THRESHOLD_POOL`](THRESHOLD_POOL.md) — Two phases suffice for arbitrary hidden blockers
 * [`TICKET_COVER`](TICKET_COVER.md) — Biasing a comparison cover without paying for the bias
 * [`TRANSVERSAL_NOMINATION`](TRANSVERSAL_NOMINATION.md) — Finding many distinct minima behind unknown blockers
 * [`TREE_EMBEDDING`](TREE_EMBEDDING.md) — What the two trees can encode

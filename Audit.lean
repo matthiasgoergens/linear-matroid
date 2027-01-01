@@ -5279,3 +5279,7 @@ open LinearMatroid
 #print axioms EdgeScreen.forecast
 #print axioms SafePrefixes.untouched
 #print axioms SafePrefixes.reject
+#print axioms ThresholdPool.safe
+#print axioms ThresholdPool.boundary
+#print axioms ThresholdPool.charge
+#print axioms ThresholdPool.pool

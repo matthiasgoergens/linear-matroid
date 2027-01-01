@@ -1131,6 +1131,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`THIRD_SPLIT`](exchanges/THIRD_SPLIT.md) — Matching with two copies of the precedence constraints
 * [`THRESHOLD_COVER`](certificates/THRESHOLD_COVER.md) — Sampling a graph of possible comparisons
 * [`THRESHOLD_LIST`](prediction/THRESHOLD_LIST.md) — One sorted sample and adaptive outsider tests
+* [`THRESHOLD_POOL`](certificates/THRESHOLD_POOL.md) — Two phases suffice for arbitrary hidden blockers
 * [`TICKET_COVER`](certificates/TICKET_COVER.md) — Biasing a comparison cover without paying for the bias
 * [`TICKET_REPLAY`](repair/TICKET_REPLAY.md) — Ask what would have happened with a ticket
 * [`TIGHT_LIFT`](ideals/TIGHT_LIFT.md) — One worst order and two disjoint repair problems

@@ -1,5 +1,7 @@
 # Open only blocks containing a pilot winner
 
+[Pooled thresholds](THRESHOLD_POOL.md) now reach linear comparisons for n rows at the full blocker scale without any incidence condition.
+
 Suppose a key can compete in many different requests. When a group
 of keys loses in one request, some of them may still be needed by
 a joint allocation. Here is an exact way to identify which groups

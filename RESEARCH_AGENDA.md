@@ -235,23 +235,14 @@ The branch conjecture is a proposal, not a proved dichotomy.
   handle bounded lists and certify winners. Can we maintain
   inexpensive slot optimisation after contraction?
   [Middle copies](notes/prediction/MIDDLE_COPIES.md) obstruct an
-  argument from support alone. Can [collision sampling](notes/certificates/HIDDEN_SLOTS.md)
-  handle n/P shared blockers without extra rounds?
-  [Compressed lists](notes/certificates/COLLISION_LISTS.md) reach
-  this scale with extra rounds if the total number of eligibility
-  patterns scanned stays linear. [Sampling both sides](notes/certificates/DOUBLE_SAMPLE.md)
-  works on arbitrary eligibility for n/√P unresolved rows.
-  [Revalidation](notes/certificates/REVALIDATE.md) reaches n/P^δ
-  for every fixed δ > 0. Can we avoid rebuilding the filter and
-  remove the remaining log-log overhead for a linear number of rows?
-  [Cached union pilots](notes/certificates/CACHE_UNION.md) suffice for
-  O(n√P/log(2P)) incidences or a shared block cover. Can we build
-  such a cover after comparisons while losing only O(n/P) clean rows?
-  [Edge screening](notes/batches/EDGE_SCREEN.md) does this given
-  cutoffs with O(n log^T(2P)) total clean hits for fixed T.
-  [Automatic cutoffs](notes/batches/SAFE_PREFIXES.md) suffice when
-  each clean winner has at most polylogarithmically many cheaper
-  blockers in P. Can we remove both prefix conditions?
+  argument from support alone. [Pooled thresholds](notes/certificates/THRESHOLD_POOL.md)
+  now handle n/P hidden blockers and n/P exceptions with linear
+  comparisons for n bounded-rank requests of bounded clean load.
+  There are no eligibility or price assumptions. Two phases of
+  [revalidation](notes/certificates/REVALIDATE.md) with
+  [cached union pilots](notes/certificates/CACHE_UNION.md) suffice.
+  Can we obtain references with near-distinct clean nominations
+  or use many colliding clean answers without paying per repetition?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

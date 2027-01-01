@@ -1,5 +1,7 @@
 # Reopen a row when its filtered answer fails a check
 
+[Pooled thresholds](THRESHOLD_POOL.md) now reach linear comparisons for n rows at the full blocker scale without any incidence condition.
+
 The [double sample](DOUBLE_SAMPLE.md) has two probabilities. Sampling
 fewer rows makes the pilot cheaper. Sampling more keys makes the
 filtered requests smaller. Doing both at once used to lose too many
