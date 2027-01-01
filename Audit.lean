@@ -5501,3 +5501,12 @@ open LinearMatroid
 #print axioms FieldBatch.leaf
 #print axioms FieldBatch.product
 #print axioms FieldBatch.forced
+#print axioms FirstBatch.loses
+#print axioms FirstBatch.rejected
+#print axioms FirstBatch.early
+#print axioms FirstBatch.position
+#print axioms FirstBatch.risk
+#print axioms FirstBatch.halve
+#print axioms FirstBatch.stop
+#print axioms FirstBatch.small
+#print axioms FirstBatch.large

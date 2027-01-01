@@ -1,5 +1,7 @@
 # How many decisions can share the field search?
 
+[The first batch on arbitrary matroids](../general/FIRST_BATCH.md) gives a universal upper bound and a second lower bound from local records.
+
 Use the [scrambled field prior](FIELD_REPORTS.md) with q a power of
 two and n = q³. The player names s distinct labels of its choice
 and predicts membership with at most s/10 expected errors. The

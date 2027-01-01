@@ -334,6 +334,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FILTER_PADDING`](sampling/FILTER_PADDING.md) — How much do near-independent sample answers reveal?
 * [`FILTER_PORTFOLIO`](sampling/FILTER_PORTFOLIO.md) — A constant list of Karger samples for every weight order
 * [`FILTER_RESIDUAL`](sampling/FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
+* [`FIRST_BATCH`](general/FIRST_BATCH.md) — The first batch on an arbitrary matroid
 * [`FIRST_ERRORS`](batches/FIRST_ERRORS.md) — Find the first k wrong predictions in a comparison list
 * [`FIRST_HIT`](projections/FIRST_HIT.md) — What can the first successful threshold tell us?
 * [`FIVE_PATHS`](rivals/FIVE_PATHS.md) — Five disjoint covers and a treewidth finish

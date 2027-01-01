@@ -1,5 +1,7 @@
 # Research log
 
+[The first batch](general/FIRST_BATCH.md) predicts s arbitrary membership bits in O(√(ns) + s R(s)) expected comparisons and shows the second term is necessary.
+
 [Batching field reports](lower-bounds/FIELD_BATCH.md) gives a comparison tradeoff for any batch size, sharp for large batches, and reduces the one-report upper bound.
 
 [Scrambled field symbols](lower-bounds/FIELD_REPORTS.md) force polynomial startup cost for one reliable guess while the promised basis takes sublinear comparisons.

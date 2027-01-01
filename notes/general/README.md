@@ -14,6 +14,7 @@
 * [`DISAGREEMENT_CLOCK`](DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt
 * [`DISCOUNT_TREES`](DISCOUNT_TREES.md) — Stop a prediction at a frontier of minors
 * [`ERASE_FLOOD`](ERASE_FLOOD.md) — Can we skip the earlier passes?
+* [`FIRST_BATCH`](FIRST_BATCH.md) — The first batch on an arbitrary matroid
 * [`FLAT_SPLIT`](FLAT_SPLIT.md) — Charge split depths to rank by following the first spanning prefix
 * [`FLAT_SUPPORT`](FLAT_SUPPORT.md) — Charge flat searches to distinct winners
 * [`FLOOD`](FLOOD.md) — Reuse the transcript to recover the hidden blocks

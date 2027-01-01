@@ -1,5 +1,7 @@
 # Pay for hidden splits by counting public continuations
 
+[The first batch](FIRST_BATCH.md) needs the general rate only at the number of reports requested.
+
 [Scanning the difference](CHANGE_SCAN.md) recovers all membership changes without either basis, paying only for swaps that fail to cancel.
 
 [Changing the packet basis](PACKET_DATES.md) can encode Ω(n log₂ H) bits in the splits alone on simple graphs. A joint code pays only for the mask changes beyond linear cost.
