@@ -1224,3 +1224,4 @@ import LinearMatroid.MinorHalf
 import LinearMatroid.BinaryRows
 import LinearMatroid.BinaryTests
 import LinearMatroid.BinaryMargin
+import LinearMatroid.CircuitSuffix

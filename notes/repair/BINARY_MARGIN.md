@@ -1,5 +1,7 @@
 # Switch direction after every test
 
+[A cycle obstruction](../lower-bounds/CIRCUIT_SUFFIX.md) forces quadratic volume for the strict-majority circuit rule even on binary inputs.
+
 The [circuit test](BINARY_TESTS.md) certifies a loser. On the
 dual with the order reversed it certifies a winner, since the
 dual counts are q minus the primal counts. A loser can be deleted

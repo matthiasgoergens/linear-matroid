@@ -200,7 +200,8 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Binary orders](notes/repair/BINARY_ROWS.md) admit one adaptive
   occurrence per key for agreeing rows. [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
-  under a local deficit condition. Does O(m) ordinary volume
+  under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)
+  can cost quadratic volume. Does O(m) ordinary volume
   suffice on every all-or-nothing promise with m keys?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful

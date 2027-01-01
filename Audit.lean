@@ -5173,3 +5173,8 @@ open LinearMatroid
 #print axioms BinaryMargin.budget
 #print axioms BinaryMargin.robust
 #print axioms BinaryMargin.exact
+#print axioms CircuitSuffix.spread
+#print axioms CircuitSuffix.block
+#print axioms CircuitSuffix.volume
+#print axioms CircuitSuffix.first
+#print axioms CircuitSuffix.quadratic

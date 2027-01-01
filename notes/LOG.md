@@ -1,5 +1,7 @@
 # Research log
 
+[Strict-majority circuit tests](lower-bounds/CIRCUIT_SUFFIX.md) can take quadratic solver volume even with adaptive dualisation. A single matching solves the same binary inputs at the half threshold.
+
 [Switching direction](repair/BINARY_MARGIN.md) allows arbitrary alternating contractions and deletions with error at most 4k at a one-third cap. At a tie one error can travel an entire path.
 
 [Adaptive binary tests](repair/BINARY_TESTS.md) certify losers from circuit deficits. Three guards turn the fixed-call obstruction into a strict expected overhead even for adaptive calls on disjoint copies.
