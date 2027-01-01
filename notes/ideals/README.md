@@ -26,6 +26,7 @@
 * [`PRICE_REGIONS`](PRICE_REGIONS.md) — Compare whole price forecasts instead of individual quotas
 * [`QUOTA_FORECAST`](QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
 * [`RANDOM_SLOTS`](RANDOM_SLOTS.md) — One question just before each contraction
+* [`RUN_BANDS`](RUN_BANDS.md) — Group long runs by the number of scale reductions
 * [`RUN_BATCH`](RUN_BATCH.md) — Batch local comparisons and recurse on fewer prices
 * [`RUN_PACKING`](RUN_PACKING.md) — Bounded runs give linear comparisons
 * [`RUN_PRICES`](RUN_PRICES.md) — Large quota sets via runs of membership

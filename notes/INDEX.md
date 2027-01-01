@@ -891,6 +891,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ROW_VARIANCE`](prediction/ROW_VARIANCE.md) — How much does narrowing the list teach us about the basis?
 * [`ROW_WINDOW`](exchanges/ROW_WINDOW.md) — Testing entire rows in disjoint windows
 * [`RUN_ADVICE`](boundaries/RUN_ADVICE.md) — Learning just enough order to break up large exchanges
+* [`RUN_BANDS`](ideals/RUN_BANDS.md) — Group long runs by the number of scale reductions
 * [`RUN_BATCH`](ideals/RUN_BATCH.md) — Batch local comparisons and recurse on fewer prices
 * [`RUN_PACKETS`](packets/RUN_PACKETS.md) — Linear comparisons when siblings can interleave
 * [`RUN_PACKING`](ideals/RUN_PACKING.md) — Bounded runs give linear comparisons

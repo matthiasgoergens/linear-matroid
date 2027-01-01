@@ -1,5 +1,7 @@
 # Batch local comparisons and recurse on fewer prices
 
+[Grouping long runs by length band](RUN_BANDS.md) improves the log* n term in (1) below.
+
 Suppose upper quotas on subsets describe the independent sets of a
 matroid on n ≥ 1 labels. Use public ties. All bounds are expected
 weight comparisons for an always correct algorithm on every order.

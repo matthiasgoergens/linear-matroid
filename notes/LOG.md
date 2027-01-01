@@ -1,5 +1,7 @@
 # Research log
 
+[Length bands](ideals/RUN_BANDS.md) replace the log* term inside the ordered-quota comparison bound by a slower diagonal function. Each endpoint pays at most twice per band level.
+
 [Batching quota comparisons](ideals/RUN_BATCH.md) gives linear expected comparisons for linear total changes on a fixed-depth tree. With only linear total runs the factor per label is now O(log(2+log* n)).
 
 [Run counts bound packing depth](ideals/RUN_PACKING.md). This gives exact linear expected comparisons for every fixed run bound and even for bounded p-th moment with any fixed p > 1.

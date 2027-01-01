@@ -5078,3 +5078,7 @@ open LinearMatroid
 #print axioms RunBatch.tangent
 #print axioms RunBatch.shrink
 #print axioms RunBatch.rates
+#print axioms RunBands.twoBills
+#print axioms RunBands.crossing
+#print axioms RunBands.drops
+#print axioms RunBands.doubles
