@@ -1317,3 +1317,4 @@ import LinearMatroid.ScalarBlocks
 import LinearMatroid.LogSchedule
 import LinearMatroid.FrameRoutes
 import LinearMatroid.CyclePacking
+import LinearMatroid.RowContraction

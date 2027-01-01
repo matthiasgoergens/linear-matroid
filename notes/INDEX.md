@@ -980,6 +980,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ROWS`](certificates/ROWS.md) — Combining nominations from different bases
 * [`ROW_ANCHOR`](batches/ROW_ANCHOR.md) — One sample gives every extension of a cover
 * [`ROW_BLOCKS`](certificates/ROW_BLOCKS.md) — Keep any rows and pay only for suspended columns
+* [`ROW_CONTRACTION`](adaptive-tests/ROW_CONTRACTION.md) — Predict a basis, then ask when the rows become spanned
 * [`ROW_DEFECT`](certificates/ROW_DEFECT.md) — When can several row minima be wrong together?
 * [`ROW_DELAY`](layouts/ROW_DELAY.md) — Delay the rows that make external competitors expensive
 * [`ROW_ERASURE`](projections/ROW_ERASURE.md) — Replacing hidden quotients by ordinary row contractions

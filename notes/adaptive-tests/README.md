@@ -41,6 +41,7 @@
 * [`RADIUS_SCHEDULE`](RADIUS_SCHEDULE.md) — How fast should the accuracy increase?
 * [`ROUTE_TIMES`](ROUTE_TIMES.md) — Linear comparisons through sparse submodular tables
 * [`ROUTE_TOLL`](ROUTE_TOLL.md) — Stopping before exponential growth gets expensive
+* [`ROW_CONTRACTION`](ROW_CONTRACTION.md) — Predict a basis, then ask when the rows become spanned
 * [`SCALED_PILOT`](SCALED_PILOT.md) — Learn on a smaller network and test against the original weights
 * [`SHIFT_ADVICE`](SHIFT_ADVICE.md) — How much preparation before choosing the comparison rules?
 * [`SHIFT_HEIGHT`](SHIFT_HEIGHT.md) — Even approximate prediction can require a long chain of deductions

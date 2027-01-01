@@ -1,5 +1,7 @@
 # Paying for disjoint cycles across blocks
 
+[The shared-row rank formula](ROW_CONTRACTION.md) extends to arbitrary matroids. Asking when each row becomes spanned gives a contraction certificate from the relaxed optimum.
+
 Consider the union of graphic matroids on overlapping label sets with
 O(n) total edge occurrences. A label has the same weight in every
 operand. We seek a cheapest maximum set that can be assigned to the

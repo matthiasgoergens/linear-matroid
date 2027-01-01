@@ -5594,3 +5594,9 @@ open LinearMatroid
 #print axioms LinearMatroid.FrameRoutes.terminal
 #print axioms LinearMatroid.CyclePacking.variation
 #print axioms LinearMatroid.CyclePacking.projected
+#print axioms LinearMatroid.RowContraction.fromScores
+#print axioms LinearMatroid.RowContraction.propagate
+#print axioms LinearMatroid.RowContraction.reduce
+#print axioms LinearMatroid.RowContraction.certify
+#print axioms LinearMatroid.RowContraction.groupBill
+#print axioms LinearMatroid.RowContraction.lowerStep

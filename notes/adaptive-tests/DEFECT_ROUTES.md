@@ -1,5 +1,7 @@
 # Pairing every prediction error through a distinct local rank loss
 
+[Grouping by the last prerequisite](ROW_CONTRACTION.md) gives a dual retention certificate. Knowing the order of the reported maxima makes the worst error and minimum universal contraction cost coincide.
+
 [Editing the next sample](../sampling/JOINT_TILT.md) shows that expected
 total loss at most 0.265 r on two bases would suffice for the general
 linear comparison conjecture.

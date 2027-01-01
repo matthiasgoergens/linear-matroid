@@ -1,5 +1,7 @@
 # Exact worst-case error of the fundamental matching prediction
 
+[Row maxima](ROW_CONTRACTION.md) can reduce this worst price from m to one with a single batch of set extrema. They give a contraction certificate for arbitrary equal-rank relaxations.
+
 Fix **any** basis B in any matroid M, rank q. Join each row i of B
 to labels x with B−i+x a basis, including i itself. A column of
 this graph is the fundamental support of x. The auxiliary transversal
