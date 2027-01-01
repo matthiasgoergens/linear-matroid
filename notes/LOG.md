@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling targets with their prerequisites](sampling/PACKET_SURPLUS.md) certifies all but b/p targets in expectation for joint price b. A single paid solve can omit the largest bundles after assigning each requested label to its first sampled user. A projective plane example gives positive surplus even with long individual certificates.
+
 [Contraction from row maxima](adaptive-tests/ROW_CONTRACTION.md) turns a relaxation answer Y into a smaller problem on Y with certified winners. The exact worst error given the ordered maxima equals the least universal contraction size. Even unsorted maxima cut a staircase bill from m to one.
 
 [Disjoint cycles across blocks](adaptive-tests/CYCLE_PACKING.md) count the exact worst greedy gains from relaxing a frame operand. Sparse unions admit linear expected comparisons when the total packing number is O(n/(H log²(2H))) at constant block size, H = 1 + log* n.

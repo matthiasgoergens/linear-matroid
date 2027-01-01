@@ -694,6 +694,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKET_SLICES`](packets/PACKET_SLICES.md) — How many mistakes can one packet really make?
 * [`PACKET_SPAN`](packets/PACKET_SPAN.md) — Charge each hidden packet for its own span
 * [`PACKET_SPLICE`](packets/PACKET_SPLICE.md) — Witnessing several packet errors in the same order
+* [`PACKET_SURPLUS`](sampling/PACKET_SURPLUS.md) — A Karger sample priced by joint mistakes and the first users of evidence
 * [`PACKET_THRESHOLD`](packets/PACKET_THRESHOLD.md) — Test all extreme rules without sorting the anchors
 * [`PACKET_TREE`](packets/PACKET_TREE.md) — A limit of arbitrary hidden hierarchies
 * [`PACKING_DEPTH`](cuts/PACKING_DEPTH.md) — Paying for the order by the size of each closed block

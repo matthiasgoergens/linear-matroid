@@ -1,5 +1,7 @@
 # Charging errors jointly can beat every mixture of contractions
 
+[Sampling whole predecessor sets](../sampling/PACKET_SURPLUS.md) converts joint price directly into certified decisions with a recursive bill depending on the distribution of the first users.
+
 Take a basis of sources and a disjoint basis of targets. We minimise.
 Our evidence consists of comparisons from sources to targets. Every
 comparison in the example below is a fundamental exchange. How many

@@ -1,5 +1,7 @@
 # Test all extreme rules without sorting the anchors
 
+[Sampling only the targets](../sampling/PACKET_SURPLUS.md) charges the unresolved count to joint target error and reduces the recursive cost by setting aside the largest packets.
+
 [Paired delays](PAIRED_DELAY.md) pay for unresolved keys by disagreement on one shared sample and improve the exponent for imperfect one-sided cutoffs.
 
 [Downset replay](DOWNSET_REPLAY.md) removes the reverse cutoff family by recursing on fewer keys while keeping the original matroid and order promise.

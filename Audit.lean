@@ -5600,3 +5600,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RowContraction.certify
 #print axioms LinearMatroid.RowContraction.groupBill
 #print axioms LinearMatroid.RowContraction.lowerStep
+#print axioms LinearMatroid.PacketSurplus.safe
+#print axioms LinearMatroid.PacketSurplus.run
+#print axioms LinearMatroid.PacketSurplus.fairBound

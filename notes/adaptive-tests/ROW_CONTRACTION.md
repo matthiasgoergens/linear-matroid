@@ -1,5 +1,7 @@
 # Predict a basis, then ask when the rows become spanned
 
+[Sampling the outsiders](../sampling/PACKET_SURPLUS.md) provides an alternative when their joint error is small and many prerequisites share a few first users.
+
 Let N be a relaxation of M of the same rank r on n labels.
 Every M-independent set is N-independent. Suppose we have bought
 the minimum basis Y of N, with public tie breaks. Y need not be
