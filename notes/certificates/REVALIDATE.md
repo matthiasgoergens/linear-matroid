@@ -184,3 +184,5 @@ The logarithm of A grows by a factor 5/4, giving O(1+log log(4P))
 phases, or O_δ(1) when m ≤ n/P^δ. The remaining repeated linear
 term comes from rebuilding filters on all keys even with the local check.
 The probability and comparison accounting here are written proofs.
+
+[Cached union pilots](CACHE_UNION.md) avoid the overhead for a linear number of rows with a small block cover.

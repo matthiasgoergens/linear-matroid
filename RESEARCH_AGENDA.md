@@ -244,6 +244,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Revalidation](notes/certificates/REVALIDATE.md) reaches n/P^δ
   for every fixed δ > 0. Can we avoid rebuilding the filter and
   remove the remaining log-log overhead for a linear number of rows?
+  [Cached union pilots](notes/certificates/CACHE_UNION.md) suffice for
+  O(n√P/log(2P)) incidences or a shared block cover. Can we build
+  such a cover after comparisons while losing only O(n/P) clean rows?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

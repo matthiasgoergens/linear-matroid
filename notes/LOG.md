@@ -1,5 +1,7 @@
 # Research log
 
+[Cached union pilots](certificates/CACHE_UNION.md) give linear comparisons for a linear number of bounded-load requests with O(n√P/log(2P)) incidences or shared blocks. Only blocks containing a winning representative need opening.
+
 [Revalidation](certificates/REVALIDATE.md) reaches linear comparisons for n/P^δ unresolved rows for any fixed δ > 0 at the full blocker scale. For n rows the overhead drops to O(1 + log log(4P)).
 
 [Sampling both sides](certificates/DOUBLE_SAMPLE.md) filters arbitrary row matroids against a common hidden deletion. At most n/√P unresolved bounded-rank rows suffice for linear comparisons at the n/P error scale, with bounded clean load and unrestricted eligibility.

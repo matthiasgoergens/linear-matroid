@@ -6,6 +6,7 @@
 * [`AFFINE_ROWS`](AFFINE_ROWS.md) — How much information does choosing the rows require?
 * [`BLOCKER_HALL`](BLOCKER_HALL.md) — Charge a mistaken nominee to a cheaper competitor
 * [`BLOCKER_MENU`](BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong
+* [`CACHE_UNION`](CACHE_UNION.md) — Open only blocks containing a pilot winner
 * [`CAPACITY_MENU`](CAPACITY_MENU.md) — Choosing a reference basis while allowing two improvements per outsider
 * [`CAPPED_PIVOT`](CAPPED_PIVOT.md) — Stop expensive comparison covers early
 * [`COLLISION_LISTS`](COLLISION_LISTS.md) — Pay for each shared blocker once

@@ -1243,3 +1243,4 @@ import LinearMatroid.HiddenSlots
 import LinearMatroid.CollisionLists
 import LinearMatroid.DoubleSample
 import LinearMatroid.Revalidate
+import LinearMatroid.CacheUnion

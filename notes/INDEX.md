@@ -119,6 +119,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BUCKET_RETRY`](entropy/BUCKET_RETRY.md) — Deterministic bucket recovery with unknown deletions
 * [`BUFFERED_PRICES`](boundaries/BUFFERED_PRICES.md) — Buffered price search for a small exceptional set
 * [`BUTTERFLY`](adaptive-tests/BUTTERFLY.md) — Exponential comparison graphs are sometimes necessary
+* [`CACHE_UNION`](certificates/CACHE_UNION.md) — Open only blocks containing a pilot winner
 * [`CALIBRATED`](rivals/CALIBRATED.md) — A random reference basis with exactly the right marginals
 * [`CALIBRATED_BRIDGE`](rivals/CALIBRATED_BRIDGE.md) — Certain synthetic partners can hide an arbitrary optimum
 * [`CAPACITY_MENU`](certificates/CAPACITY_MENU.md) — Choosing a reference basis while allowing two improvements per outsider

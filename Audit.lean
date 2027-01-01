@@ -5274,3 +5274,5 @@ open LinearMatroid
 #print axioms DoubleSample.spill
 #print axioms DoubleSample.insertTotal
 #print axioms Revalidate.stable
+#print axioms CacheUnion.openBlock
+#print axioms CacheUnion.work
