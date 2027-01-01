@@ -1,5 +1,7 @@
 # How many alarms can a lattice chain colour?
 
+[A coupled walk](TIGHT_WALK.md) overcomes the rank-two obstruction after projection for every fixed visible order.
+
 [Short projected paths](CHAIN_PROJECTION.md) handle prices on a
 product of long chains. Here the price can live on **any finite
 lattice**, including a nondistributive one. We charge its height

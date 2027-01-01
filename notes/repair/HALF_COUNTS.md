@@ -1,5 +1,7 @@
 # A single approximate halving would suffice
 
+[Coupled rounding](TIGHT_WALK.md) gives inputwise halving when the tight constraints have small rank, even on nondistributive lattices.
+
 [Extreme extensions](EXTREME_EXTENSION.md) reduce the vanishing-error question to extreme rays of the polymatroid cone.
 
 [Parity drift](../lower-bounds/PARITY_DRIFT.md) rules out rounding the entire rank with submodular corrections before and after division, even on edge coverage.

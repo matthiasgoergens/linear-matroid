@@ -1,5 +1,7 @@
 # Research log
 
+[Coupling two walks](repair/TIGHT_WALK.md) bounds the expected projected error of independent rounding by the rank of tight constraints. This removes the binary-term assumption on arbitrary finite lattices for each fixed order.
+
 [Colouring lattice chains](repair/LATTICE_COLOUR.md) gives sharp VC dimension 2h−1 at height h for first exits. Binary submodular terms admit simultaneous halving on arbitrary lattices, with a grouped cyclic-flat application.
 
 [Counting hidden chain jumps](repair/CHAIN_PROJECTION.md) gives simultaneous approximate halving with arbitrarily many price levels. For bounded-rank terms and boundedly many chains the error is O(m + √(mR)) at total rank R.

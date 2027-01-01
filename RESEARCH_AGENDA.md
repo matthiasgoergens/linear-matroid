@@ -186,7 +186,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   arbitrarily long hidden chains. [First exits](notes/repair/LATTICE_COLOUR.md)
   give a sharp dimension bound on arbitrary lattices for monotone
   binary terms. Rank two defeats uniform control before projection.
-  Can we charge only the states reached by actual minimisers?
+  [Coupled walks](notes/repair/TIGHT_WALK.md) overcome this for
+  each fixed order by charging the span of tight constraints.
+  Does every grouped rank have a lift admitting independent
+  rounding with small variation and small tight span?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

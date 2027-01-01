@@ -5147,3 +5147,8 @@ open LinearMatroid
 #print axioms LatticeColour.deletionParity
 #print axioms LatticeColour.step
 #print axioms LatticeColour.collision
+#print axioms TightWalk.flat
+#print axioms TightWalk.extend
+#print axioms TightWalk.fair
+#print axioms TightWalk.energy
+#print axioms TightWalk.stage

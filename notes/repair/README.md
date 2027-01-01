@@ -37,6 +37,7 @@
 * [`SQUARE_REPAIR`](SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
 * [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest
 * [`TICKET_REPLAY`](TICKET_REPLAY.md) — Ask what would have happened with a ticket
+* [`TIGHT_WALK`](TIGHT_WALK.md) — Independent rounding after lattice minimisation
 * [`TWO_RATES`](TWO_RATES.md) — Thin the predictable labels or promote the surprises
 * [`UNIFORM_HALF`](UNIFORM_HALF.md) — One rounding for every order
 * [`WEIGHTED_BRACKETS`](WEIGHTED_BRACKETS.md) — Skip prices narrower than one unit
