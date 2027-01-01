@@ -26,6 +26,7 @@
 * [`COARSE_GRAPH`](COARSE_GRAPH.md) — Find almost exactly the wrong guesses in linear comparisons
 * [`COCIRCUIT_PROBE`](COCIRCUIT_PROBE.md) — Adaptive selection of arbitrary ranks and bounded-circuit requests
 * [`CONTEXT_HEIGHT`](CONTEXT_HEIGHT.md) — Prepaying a few demands to merge pilot choices
+* [`COUNT_CAPS`](COUNT_CAPS.md) — Cap the error in the counts, not in the assignments
 * [`COUNT_COVER`](COUNT_COVER.md) — Distinguish changes of greedy counts without fitting their values
 * [`DELETION_SPAN`](DELETION_SPAN.md) — One report survives every allowed deletion
 * [`DENSE_PROBE`](DENSE_PROBE.md) — Adaptive minimum bases with bounded rank defect

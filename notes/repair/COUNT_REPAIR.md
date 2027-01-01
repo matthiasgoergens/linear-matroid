@@ -1,5 +1,7 @@
 # Predict how many times each key wins
 
+[Capped count correction](../batches/COUNT_CAPS.md) charges the overlap itself for whole partitions, even with arbitrarily many blocks.
+
 [Square-root repair](ROOT_REPAIR.md) matches the ordinary rate at
 linear total count error. [Combined passes](HYBRID_PASSES.md)
 give O(n H log₂(2H+k/n) log₂(2+k/n)) expected comparisons on n keys

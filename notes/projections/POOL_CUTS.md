@@ -1,5 +1,7 @@
 # Intersecting winner lists across cuts
 
+[Capped count correction](../batches/COUNT_CAPS.md) charges the overlap itself for whole partitions, even with arbitrarily many blocks.
+
 An old label can serve several parts of a decomposition. Keep **all**
 the parts that still have a claim on it. Counting the extra copies
 bounds both the space for the local problems and the error after

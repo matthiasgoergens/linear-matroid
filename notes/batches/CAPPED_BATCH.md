@@ -1,5 +1,7 @@
 # Recover only the predictions that are close enough
 
+[Capped count correction](COUNT_CAPS.md) charges the overlap itself for whole partitions, even with arbitrarily many blocks.
+
 [Uneven caps](LOCAL_CORE_BILL.md#caps-and-certified-mistakes) give a second
 bound using the smaller of the actual error and the cap plus one
 in each request, including overflow witnesses.

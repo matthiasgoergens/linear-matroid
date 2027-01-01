@@ -5292,3 +5292,7 @@ open LinearMatroid
 #print axioms PoolCuts.safe
 #print axioms PoolCuts.copies
 #print axioms PoolCuts.total
+#print axioms CountCaps.moments
+#print axioms CountCaps.fourth
+#print axioms CountCaps.markov
+#print axioms CountCaps.tail

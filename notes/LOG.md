@@ -1,5 +1,7 @@
 # Research log
 
+[Capped count correction](batches/COUNT_CAPS.md) recovers every projection in low-overlap partitions without predicting the assignment. The comparison bound charges squared count errors per request even with arbitrary multiplicities.
+
 [Intersecting cut reports](projections/POOL_CUTS.md) discovers tree-compatible prefix splits on arbitrary two-basis inputs. The duplicate count in the retained pools bounds the cost of recombining noisy cuts.
 
 [Collision partitions](projections/COLLISION_PARTITION.md) tolerate repeated nominations inside unknown bounded groups even after hidden deletions. Merge predicted overlaps locally and repair once.
