@@ -244,6 +244,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUT_DECAY`](cuts/CUT_DECAY.md) — Halving the interaction between cells
 * [`CUT_DECODING`](boundaries/CUT_DECODING.md) — How much can the neighbours predict about a cut?
 * [`CUT_ENTROPY`](prediction/CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
+* [`CUT_ENVELOPE`](cuts/CUT_ENVELOPE.md) — A single block model for many weight orders
 * [`CUT_LOAD`](cuts/CUT_LOAD.md) — Pay for winners across a cut
 * [`CUT_PRICES`](boundaries/CUT_PRICES.md) — Random prices improve the fractional range bound
 * [`CUT_REGIONS`](prediction/CUT_REGIONS.md) — Recover many hidden regions and solve across them

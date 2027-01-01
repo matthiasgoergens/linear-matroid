@@ -1,5 +1,7 @@
 # Matching the changes in a release
 
+The factor-four estimate (2) already appears in [release context](../cuts/RELEASE_CONTEXT.md). The Hall identity generalises the matching interpretation to arbitrary allowed pairs. [Cut envelopes](../cuts/CUT_ENVELOPE.md) use one synthetic order for many real orders.
+
 Fix a matroid, a reference basis B and the actual cheap-first order
 (with public tie breaks). Write X = E ∖ B. A release frees rows R ⊆ B
 and offers outsiders Y ⊆ X. Contract B ∖ R, delete X ∖ Y, solve and

@@ -1290,3 +1290,4 @@ import LinearMatroid.NominationDeadline
 import LinearMatroid.BufferedLayout
 import LinearMatroid.MaskScaleTransfer
 import LinearMatroid.ReleaseHall
+import LinearMatroid.CutEnvelope

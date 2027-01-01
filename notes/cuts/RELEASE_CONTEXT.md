@@ -1,5 +1,7 @@
 # One cut predicts every release
 
+[Cut envelopes](CUT_ENVELOPE.md) make this construction simultaneous over a family of orders, with an additive charge for exceptional labels.
+
 [Sampling whole blocks](../sampling/BLOCK_SPONSOR.md) certifies membership for
 every later block release containing the sample. Fair coins leave
 at most four times the mean cut cost in expected unresolved labels.
