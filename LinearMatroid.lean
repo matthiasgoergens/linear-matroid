@@ -1302,3 +1302,4 @@ import LinearMatroid.WindowVolume
 import LinearMatroid.ConfidenceRepair
 import LinearMatroid.LinearTargets
 import LinearMatroid.ParityGroups
+import LinearMatroid.PairParity

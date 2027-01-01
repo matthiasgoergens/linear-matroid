@@ -1,5 +1,7 @@
 # Predicting a slowly growing number of parity bits suffices
 
+[One bit](PAIR_PARITY.md) suffices if we count pairs with both endpoints selected.
+
 Partition N labels uniformly into g numbered groups of prescribed
 sizes differing by at most one. Reveal the partition **before** any
 comparisons. For each group predict whether it contains an odd number

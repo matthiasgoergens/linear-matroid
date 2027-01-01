@@ -701,6 +701,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PAIR_KERNEL`](sampling/PAIR_KERNEL.md) — A symmetric rank table with an arbitrary residual matroid
 * [`PAIR_ORACLE`](adaptive-tests/PAIR_ORACLE.md) — What if we get every nomination from a basis?
 * [`PAIR_OVERLAP`](cuts/PAIR_OVERLAP.md) — Large overlap can coexist with perfectly balanced uncertainty
+* [`PAIR_PARITY`](prediction/PAIR_PARITY.md) — One bit suffices — are there oddly many winning pairs?
 * [`PAIR_PILOTS`](lower-bounds/PAIR_PILOTS.md) — Pair thresholds below sorting cost
 * [`PAIR_PROJECTION`](projections/PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
 * [`PAIR_PRUNING`](projections/PAIR_PRUNING.md) — Localise hidden pivotal pairs by pruning open wedges

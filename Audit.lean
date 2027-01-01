@@ -5535,3 +5535,9 @@ open LinearMatroid
 #print axioms ParityGroups.factor
 #print axioms ParityGroups.decay
 #print axioms ParityGroups.point
+#print axioms PairParity.rectangle
+#print axioms PairParity.atom
+#print axioms PairParity.bias
+#print axioms PairParity.decay
+#print axioms PairParity.record
+#print axioms PairParity.packing

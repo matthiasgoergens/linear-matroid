@@ -1,5 +1,7 @@
 # Research log
 
+[One parity bit](prediction/PAIR_PARITY.md) suffices for arbitrary matroids. Guess whether a random matching has oddly many pairs with both endpoints in the optimum.
+
 [Parity groups](prediction/PARITY_GROUPS.md) reduce general optimisation to beating chance on a slowly growing number of random group parities.
 
 [Random linear targets](prediction/LINEAR_TARGETS.md) reduce exact binary matroid optimisation to any fixed prediction advantage for preferred solutions of binary linear equations.

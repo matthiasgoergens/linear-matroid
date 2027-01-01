@@ -1,5 +1,7 @@
 # What would decide the linear comparison question?
 
+[Paired parity](PAIR_PARITY.md) reduces the question to guessing a single bit with any fixed advantage over chance.
+
 [Predicting random group parities](PARITY_GROUPS.md) also suffices, even for arbitrarily slowly growing numbers of output bits.
 
 [One linear feasibility test](STOP_GAME.md) searches jointly for a hard

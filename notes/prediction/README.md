@@ -60,6 +60,7 @@
 * [`PAID_BOX`](PAID_BOX.md) — Five reference bases from sampling in every contraction
 * [`PAID_DENSITY`](PAID_DENSITY.md) — Charging exact calls inside a partial prediction
 * [`PAID_TREES`](PAID_TREES.md) — A local test for linear comparisons
+* [`PAIR_PARITY`](PAIR_PARITY.md) — One bit suffices — are there oddly many winning pairs?
 * [`PARALLEL_SLOTS`](PARALLEL_SLOTS.md) — Parallel threshold tests paid for by fresh rank gains
 * [`PARITY_GROUPS`](PARITY_GROUPS.md) — Predicting a slowly growing number of parity bits suffices
 * [`PEEL_SAMPLE`](PEEL_SAMPLE.md) — Screening splits by peeling short circuits
