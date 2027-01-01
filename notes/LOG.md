@@ -1,5 +1,7 @@
 # Research log
 
+[Unit quotas on two links](repair/QUOTA_FRAME.md) give a frame correction even for nonrepresentable rows. Rank-one projections are exactly gammoids, already with mixed unit pairs and singletons.
+
 [Splitting rows into stars](repair/STAR_SPLIT.md) turns a shared quota into a laminar correction. Projection preserves basis brackets, eliminating the repeated hidden cost for incidence forests with O(m) hidden coordinates.
 
 [Two quota corrections](repair/QUOTA_CORNERS.md) extend minority-sensitive row optimisation to shared hidden coordinates. The rank of the two corrections together is at most the total distance to the nearer quota endpoints.

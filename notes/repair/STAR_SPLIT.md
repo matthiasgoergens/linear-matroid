@@ -1,5 +1,7 @@
 # A single shared quota gives a laminar correction
 
+[Two hidden coordinates per row](QUOTA_FRAME.md) give frame corrections at unit quotas, with a gammoid characterisation for rank-one projections.
+
 Use the [shared-quota model](QUOTA_CORNERS.md). Rows are arbitrary
 matroids, each with at most one occurrence per visible key and one
 per hidden coordinate. There are m visible keys, h interior hidden

@@ -796,6 +796,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`QUOTA_CORNERS`](repair/QUOTA_CORNERS.md) — Move shared quotas in two directions
 * [`QUOTA_FORECAST`](ideals/QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
 * [`QUOTA_FOREST`](heaps/QUOTA_FOREST.md) — Scheduling jobs on a tree of quotas
+* [`QUOTA_FRAME`](repair/QUOTA_FRAME.md) — Unit quotas, two supports and directed paths
 * [`QUOTA_GRID`](projections/QUOTA_GRID.md) — Hidden uniform blocks with arbitrary quotas and sizes
 * [`QUOTA_SCHEDULE`](heaps/QUOTA_SCHEDULE.md) — Choosing a nested relaxation by scheduling jobs
 * [`QUOTIENTS`](structure/QUOTIENTS.md) — From open heaps to matroid quotients

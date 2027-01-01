@@ -5205,3 +5205,11 @@ open LinearMatroid
 #print axioms StarSplit.gap
 #print axioms StarSplit.star
 #print axioms StarSplit.bracket
+#print axioms QuotaFrame.marker
+#print axioms QuotaFrame.independent
+#print axioms QuotaFrame.support
+#print axioms QuotaFrame.pivot
+#print axioms QuotaFrame.halve
+#print axioms QuotaFrame.arc
+#print axioms QuotaFrame.row
+#print axioms QuotaFrame.residual
