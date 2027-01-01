@@ -1,5 +1,7 @@
 # Research log
 
+[Local price windows](repair/WINDOW_CUT.md) give exact repair at a different scale for each label, with a sharp formula for the effect of retiring correct decisions.
+
 [Bucket dots](prediction/BUCKET_DOTS.md) subtract exchanges spanning a whole bucket from the repair cost and count the probes supplied by boundaries.
 
 [Stopping auxiliary repair early](prediction/TAIL_VOTES.md) gives linear comparison duels when most true anchor prefixes have bounded directed cut value.

@@ -1,5 +1,7 @@
 # Which exchanges can a bucket pay for?
 
+[Local price windows](../repair/WINDOW_CUT.md) give exact repair at a different scale for each label, with a sharp formula for the effect of retiring correct decisions.
+
 The auxiliary [tail vote](TAIL_VOTES.md) works when the cut is small
 at most anchor positions. We can subtract the part of the cut that
 continues across a whole price bucket. The same picture gives a

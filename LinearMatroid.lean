@@ -1269,3 +1269,4 @@ import LinearMatroid.ThreeHop
 import LinearMatroid.DuelCut
 import LinearMatroid.TailVotes
 import LinearMatroid.BucketDots
+import LinearMatroid.WindowCut

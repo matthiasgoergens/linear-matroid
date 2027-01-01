@@ -52,3 +52,4 @@
 * [`TWO_RATES`](TWO_RATES.md) — Thin the predictable labels or promote the surprises
 * [`UNIFORM_HALF`](UNIFORM_HALF.md) — One rounding for every order
 * [`WEIGHTED_BRACKETS`](WEIGHTED_BRACKETS.md) — Skip prices narrower than one unit
+* [`WINDOW_CUT`](WINDOW_CUT.md) — Exact repair at a different price scale for each label

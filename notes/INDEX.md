@@ -1237,6 +1237,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`WEIGHTED_GAP`](projections/WEIGHTED_GAP.md) — Hidden blocks with different forecasts on every label
 * [`WIDE_CAP`](prediction/WIDE_CAP.md) — Five bases turn any profit into a linear margin
 * [`WIDTH_THREE`](exchanges/WIDTH_THREE.md) — Delete at most 19m/100 vertices to leave treewidth three
+* [`WINDOW_CUT`](repair/WINDOW_CUT.md) — Exact repair at a different price scale for each label
 * [`WINDOW_DECODER`](exchanges/WINDOW_DECODER.md) — Pay once for a label across a sequence of overlapping windows
 * [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
 * [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?

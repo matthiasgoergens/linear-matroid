@@ -1,5 +1,7 @@
 # Repair a basis at the cost of a cover chosen in hindsight
 
+[Local price windows](WINDOW_CUT.md) give exact repair at a different scale for each label, with a sharp formula for the effect of retiring correct decisions.
+
 Minimise with public tie breaking. We know a partial comparison order P
 and an arbitrary forecast basis B. Let G be the initial
 [possible-exchange graph](../exchanges/SWAP_COMPONENTS.md). Only weight

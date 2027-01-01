@@ -5404,3 +5404,6 @@ open LinearMatroid
 #print axioms BucketDots.bridge
 #print axioms BucketDots.exceptional
 #print axioms BucketDots.boundary
+#print axioms WindowCut.easier
+#print axioms WindowCut.extremal
+#print axioms WindowCut.straddlers
