@@ -1,5 +1,7 @@
 # A different list of forecasts for every label
 
+[Fixed forecasts](CLONE_FORECAST.md) can leave almost every label unresolved even with adaptive global cuts and collateral pivot certificates on a connected nested matroid.
+
 Use a strict cheap-first order on n labels. Give each label x its
 own nonempty list of proposed orders of the whole ground set. Charge
 separately for any comparisons used to prepare these lists. They can

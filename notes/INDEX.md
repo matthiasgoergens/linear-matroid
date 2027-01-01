@@ -178,6 +178,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CLEAN_POSTERIOR`](prediction/CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap
 * [`CLIQUE_PEEL`](boundaries/CLIQUE_PEEL.md) — Finding a loser by one maximum
 * [`CLONE_BATCH`](rivals/CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
+* [`CLONE_FORECAST`](repair/CLONE_FORECAST.md) — Fixed forecasts can miss almost every label
 * [`CLONE_SAMPLE`](projections/CLONE_SAMPLE.md) — Even a one-percent sample can encode the whole problem
 * [`CLOSURE_SPAN`](batches/CLOSURE_SPAN.md) — Learning the consequences of true comparisons
 * [`COARSE_GRAPH`](batches/COARSE_GRAPH.md) — Find almost exactly the wrong guesses in linear comparisons

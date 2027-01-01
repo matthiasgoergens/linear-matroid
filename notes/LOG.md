@@ -1,5 +1,7 @@
 # Research log
 
+[Fixed forecasts](repair/CLONE_FORECAST.md) can leave almost every label unresolved even with adaptive global cuts and collateral pivot certificates on a connected nested matroid.
+
 [Private forecasts](repair/PRIVATE_FORECAST.md) let every label choose a different successful proposal, with logarithmic comparison cost in the list size for bounded pivot depth.
 
 [Coloured thresholds](lower-bounds/COLOUR_THRESHOLDS.md) detect all certificates of any fixed length in expected O(n log log(4+n)) comparisons.

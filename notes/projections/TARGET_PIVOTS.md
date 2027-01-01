@@ -1,5 +1,7 @@
 # One private pivot search per target
 
+[Fixed forecasts](../repair/CLONE_FORECAST.md) can leave almost every label unresolved even with adaptive global cuts and collateral pivot certificates on a connected nested matroid.
+
 [Private forecasts](../repair/PRIVATE_FORECAST.md) let every label choose a different successful proposal, with logarithmic comparison cost in the list size for bounded pivot depth.
 
 For each target b choose **its own** reference basis B containing b.

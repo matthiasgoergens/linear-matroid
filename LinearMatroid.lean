@@ -1273,3 +1273,4 @@ import LinearMatroid.WindowCut
 import LinearMatroid.PairThreshold
 import LinearMatroid.ColourThreshold
 import LinearMatroid.PrivateForecast
+import LinearMatroid.CloneForecast

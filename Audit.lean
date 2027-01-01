@@ -5421,3 +5421,4 @@ open LinearMatroid
 #print axioms PrivateForecast.entry
 #print axioms PrivateForecast.cost
 #print axioms PrivateForecast.cover
+#print axioms CloneForecast.obstruct
