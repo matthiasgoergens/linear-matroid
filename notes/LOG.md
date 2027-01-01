@@ -1,5 +1,7 @@
 # Research log
 
+[Disjoint cycles across blocks](adaptive-tests/CYCLE_PACKING.md) count the exact worst greedy gains from relaxing a frame operand. Sparse unions admit linear expected comparisons when the total packing number is O(n/(H log²(2H))) at constant block size, H = 1 + log* n.
+
 [Unions of frame matroids and their duals](adaptive-tests/FRAME_ROUTES.md) take n·2^O(√log H) expected comparisons for linear total incidence, H = 1 + log* n. Subexponential power growth inside each operand gives linear comparisons even with arbitrary overlap.
 
 [Interaction versus comparison rate](repair/INTERACTION_RATE.md) gives linear expected comparisons when block interaction decays as any inverse power greater than one of log-star. Padding locates the critical power of the actual comparison rate. A [sharp schedule](repair/LOG_SCHEDULE.md) settles every fixed logarithmic correction in the square budget.

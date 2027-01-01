@@ -1316,3 +1316,4 @@ import LinearMatroid.HiddenFibres
 import LinearMatroid.ScalarBlocks
 import LinearMatroid.LogSchedule
 import LinearMatroid.FrameRoutes
+import LinearMatroid.CyclePacking

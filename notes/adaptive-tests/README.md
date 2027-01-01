@@ -15,6 +15,7 @@
 * [`CAP_BARRIER`](CAP_BARRIER.md) — One batch of capped matroid answers can miss the decisive pairs
 * [`CAP_REPLAY`](CAP_REPLAY.md) — The sampled overflow witnesses still need adaptation across requests
 * [`CUBE_DECODE`](CUBE_DECODE.md) — Reading the hidden splits with comparisons
+* [`CYCLE_PACKING`](CYCLE_PACKING.md) — Paying for disjoint cycles across blocks
 * [`DEFECT_ROUTES`](DEFECT_ROUTES.md) — Pairing every prediction error through a distinct local rank loss
 * [`DENSE_ASSIGNMENT`](DENSE_ASSIGNMENT.md) — Exact selection with dense eligibility and sparse exceptions
 * [`EXTREMA_PACKING`](EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries

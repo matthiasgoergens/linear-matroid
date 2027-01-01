@@ -5592,3 +5592,5 @@ open LinearMatroid
 #print axioms LinearMatroid.FrameRoutes.depthGap
 #print axioms LinearMatroid.FrameRoutes.fee
 #print axioms LinearMatroid.FrameRoutes.terminal
+#print axioms LinearMatroid.CyclePacking.variation
+#print axioms LinearMatroid.CyclePacking.projected

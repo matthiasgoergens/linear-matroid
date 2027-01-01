@@ -1,5 +1,7 @@
 # Short inversion pairs for unions of graphic and frame matroids
 
+[Disjoint cycles across blocks](CYCLE_PACKING.md) give a separate linear case including high-girth graphs without growth restrictions.
+
 Take matroid union on n labels with O(n) total operand sizes. Allow
 graphic and cographic operands, or more generally frame matroids
 (representations with at most two nonzeros per column) and their

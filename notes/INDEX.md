@@ -256,6 +256,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUT_REGIONS`](prediction/CUT_REGIONS.md) — Recover many hidden regions and solve across them
 * [`CUT_REPLAY`](general/CUT_REPLAY.md) — A distribution of competing blocks that tests every completion
 * [`CUT_WINDOW`](projections/CUT_WINDOW.md) — Bracket the active part of two price orders
+* [`CYCLE_PACKING`](adaptive-tests/CYCLE_PACKING.md) — Paying for disjoint cycles across blocks
 * [`CYCLE_SWEEP`](rivals/CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`CYCLIC_PILOT`](projections/CYCLIC_PILOT.md) — Two sampling tests from chains of nearly tight cyclic flats
 * [`CYCLIC_SPLIT`](structure/CYCLIC_SPLIT.md) — Repairing a relaxed basis at its first failure
