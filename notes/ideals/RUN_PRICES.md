@@ -1,5 +1,7 @@
 # Large quota sets via runs of membership
 
+[Counting private runs](RUN_PACKING.md) gives linear expected comparisons for bounded p-th moment of the column run counts, for any fixed p > 1.
+
 [One price per group](INTERVAL_PRICES.md) removes the additive cost per row under a bounded number of runs per label, at the cost of solving much smaller minors.
 
 Order the f rows of an upper-quota presentation of a matroid on

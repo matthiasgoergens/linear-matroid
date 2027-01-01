@@ -5068,3 +5068,8 @@ open LinearMatroid
 #print axioms IntervalPrices.common
 #print axioms IntervalPrices.transfer
 #print axioms IntervalPrices.reject
+#print axioms RunPacking.needed
+#print axioms RunPacking.clash
+#print axioms RunPacking.bound
+#print axioms RunPacking.privateQuota
+#print axioms RunPacking.levels

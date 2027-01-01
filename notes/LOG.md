@@ -1,5 +1,7 @@
 # Research log
 
+[Run counts bound packing depth](ideals/RUN_PACKING.md). This gives exact linear expected comparisons for every fixed run bound and even for bounded p-th moment with any fixed p > 1.
+
 [Shared cutoffs for nearby quotas](ideals/INTERVAL_PRICES.md) replace a charge per row by local solves on changing labels. Bounded runs per label allow repeated reduction to problems of size L(n)².
 
 [Correcting the sampled objective](projections/PILOT_CORRECTION.md) charges variation along one chain. A single unit covers all conflicts on star quotas, while four crossing quotas force linear cost for this certificate.

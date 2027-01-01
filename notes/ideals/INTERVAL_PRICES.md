@@ -1,5 +1,7 @@
 # One price for many nearby quotas
 
+[Packing depth](RUN_PACKING.md) now gives expected linear comparisons for the fixed-run case. The local exchange lemma below also applies to arbitrary groups without a bound on changes inside the group.
+
 Take any matroid given by upper quotas on sets of labels. Order the
 rows so that each label occurs in at most d runs, for fixed d. No
 bound on the number of rows or on their sizes is needed. The row

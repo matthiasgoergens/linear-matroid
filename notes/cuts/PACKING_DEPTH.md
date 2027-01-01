@@ -1,5 +1,7 @@
 # Paying for the order by the size of each closed block
 
+[Private quota rows](../ideals/RUN_PACKING.md) bound the depth by the maximum number of runs in a column of any ordered upper-quota presentation.
+
 [Critical layers](../cuts/CRITICAL_LAYERS.md) force almost all labels into repeated hard summands of nearly uniform density if linearity fails.
 
 [Charging average visits](../general/PACKED_FUTURE.md) gives exact expected
