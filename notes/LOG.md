@@ -1,5 +1,7 @@
 # Research log
 
+[Adaptive binary tests](repair/BINARY_TESTS.md) certify losers from circuit deficits. Three guards turn the fixed-call obstruction into a strict expected overhead even for adaptive calls on disjoint copies.
+
 [All-or-nothing keys](repair/BINARY_ROWS.md) give an adaptive one-occurrence-per-key algorithm for agreeing rows, robust to noise. Exact rescaling can require every copy, and an arbitrary fixed one-ticket decoder can fail on 45 keys.
 
 [Half-size minors](lower-bounds/MINOR_HALF.md) lose a constant fraction of accuracy even with arbitrary decoding under uniform orders. A change of presentation allows simple pair sampling on exactly the same grouped rank.

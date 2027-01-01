@@ -1,5 +1,7 @@
 # When a whole key wins or loses together
 
+[Adaptive tests](BINARY_TESTS.md) extend the negative result to adaptive volume m and give a circuit-based alternative with a noise bound.
+
 Suppose m keys have q copies each. Call an order binary if every
 greedy count is either 0 or q. This case already contains arbitrary
 ordinary matroids, by taking q copies of the same matroid on the

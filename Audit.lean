@@ -5166,3 +5166,7 @@ open LinearMatroid
 #print axioms BinaryRows.denominator
 #print axioms BinaryRows.row
 #print axioms BinaryRows.recurrence
+#print axioms BinaryTests.latest
+#print axioms BinaryTests.discarded
+#print axioms BinaryTests.forecast
+#print axioms BinaryTests.mixture

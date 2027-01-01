@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`BINARY_ROWS`](BINARY_ROWS.md) — When a whole key wins or loses together
+* [`BINARY_TESTS`](BINARY_TESTS.md) — Adaptive tests for all-or-nothing keys
 * [`CHAIN_PROJECTION`](CHAIN_PROJECTION.md) — Count the jumps of a hidden chain, not its levels
 * [`CORE_REPAIR`](CORE_REPAIR.md) — New winners pay for releasing the rows
 * [`COUNT_BANDS`](COUNT_BANDS.md) — Widen count predictions before paying for the full problem
