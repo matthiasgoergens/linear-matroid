@@ -144,6 +144,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CHAIN_PROBE`](prices/CHAIN_PROBE.md) — A sorted subset buys membership predictions
 * [`CHAIN_PROJECTION`](repair/CHAIN_PROJECTION.md) — Count the jumps of a hidden chain, not its levels
 * [`CHAIN_RANGE`](boundaries/CHAIN_RANGE.md) — How many winners can a region gain or lose?
+* [`CHAIN_RIVALS`](rivals/CHAIN_RIVALS.md) — Perfect exchange pairings along a chain of ideals
 * [`CHAIN_SANDWICH`](entropy/CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
 * [`CHAIN_TIERS`](prices/CHAIN_TIERS.md) — The comparison rate can depend on the number of sorted lists
 * [`CHANGE_COVER`](general/CHANGE_COVER.md) — Recover signed changes by comparing a cover first

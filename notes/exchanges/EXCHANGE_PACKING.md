@@ -1,5 +1,7 @@
 # How widely must the disagreements spread?
 
+[A weighted extension](../rivals/CHAIN_RIVALS.md) bounds the price of a perfect feasible inversion matching on a chain of common ideals.
+
 [Testing disagreements on trees](../trees/TREE_PACKING.md) gives a single
 posterior coupling on arbitrary matroids that hides inversions from
 every fixed tree, even with extra true comparisons chosen in hindsight.

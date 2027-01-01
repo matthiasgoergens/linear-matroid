@@ -1,5 +1,7 @@
 # Sharing the rank cost of missing comparisons
 
+[Exchange pairings](../rivals/CHAIN_RIVALS.md) give another joint bound when the predictions form a basis. A chain chosen after testing pays for missing comparisons.
+
 A comparison that we failed to learn may be useful in isolation
 and redundant after other tests. We give a bound that charges its
 rank **when first needed** and refunds the part still unused at

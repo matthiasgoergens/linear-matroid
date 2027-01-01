@@ -7,6 +7,7 @@
 * [`BLOCK_FIT`](BLOCK_FIT.md) — Fit overlapping cutoffs from counts alone
 * [`CALIBRATED`](CALIBRATED.md) — A random reference basis with exactly the right marginals
 * [`CALIBRATED_BRIDGE`](CALIBRATED_BRIDGE.md) — Certain synthetic partners can hide an arbitrary optimum
+* [`CHAIN_RIVALS`](CHAIN_RIVALS.md) — Perfect exchange pairings along a chain of ideals
 * [`CLONE_BATCH`](CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
 * [`CONTEXT_TRANSFER`](CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
 * [`CYCLE_SWEEP`](CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs

@@ -1,5 +1,7 @@
 # Pair opposite shores while avoiding every known comparison
 
+[Chains of ideals](CHAIN_RIVALS.md) admit perfect matchings with factor one, even with all exchanges at a prescribed one of the two bases in the distribution version.
+
 Let P be the order information already learned, cheaper first.
 Take two linear extensions U,V with greedy bases B,C in any matroid.
 Write X = B − C, Y = C − B, d = |X| = |Y| > 0. For an ideal A of P

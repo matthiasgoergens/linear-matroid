@@ -1,5 +1,7 @@
 # Research log
 
+[Perfect pairings along a chain](rivals/CHAIN_RIVALS.md) attain factor one on arbitrary matroids. Fixing the exchange basis gives a weighted assignment bound and a test for missing comparisons.
+
 [Sharing the rank cost](repair/JOINT_GUARDS.md) transfers simultaneous mistake bounds to weaker comparisons. Pay for missing predecessors when needed and refund the remaining rank gap.
 
 [Global and local windows](repair/GUARD_WINDOWS.md) removes the choice of two bases from the cutoff bound and learns overlapping local tests with hindsight prefix lengths.

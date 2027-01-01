@@ -5314,3 +5314,15 @@ open LinearMatroid
 #print axioms JointGuards.account
 #print axioms JointGuards.transfer
 #print axioms JointGuards.shared
+#print axioms ChainRivals.ends
+#print axioms ChainRivals.perfect
+#print axioms ChainRivals.flip
+#print axioms ChainRivals.unknown
+#print axioms ChainRivals.reversed
+#print axioms ChainRivals.cut
+#print axioms ChainRivals.pivot
+#print axioms ChainRivals.cell
+#print axioms ChainRivals.charge
+#print axioms ChainRivals.horizontal
+#print axioms ChainRivals.level
+#print axioms ChainRivals.weighted
