@@ -5608,3 +5608,4 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainBridges.clipDiagonal
 #print axioms LinearMatroid.ChainBridges.clipFrozen
 #print axioms LinearMatroid.ChainBridges.correct
+#print axioms LinearMatroid.ChainBridges.forced
