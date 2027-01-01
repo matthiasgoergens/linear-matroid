@@ -1,5 +1,7 @@
 # Four released rows can test arbitrary graphs
 
+[Pair thresholds](../lower-bounds/PAIR_PILOTS.md) take expected O(n log log(4+n)) comparisons for arbitrary graphs, giving the same bound for two-comparison certificate detection.
+
 [Leaving out the largest child](LIGHT_QUERIES.md) charges only pairs
 across smaller children and gives a logarithmic bound for large tables.
 

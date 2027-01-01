@@ -5407,3 +5407,9 @@ open LinearMatroid
 #print axioms WindowCut.easier
 #print axioms WindowCut.extremal
 #print axioms WindowCut.straddlers
+#print axioms PairThreshold.recover
+#print axioms PairThreshold.missed
+#print axioms PairThreshold.initial
+#print axioms PairThreshold.filter
+#print axioms PairThreshold.beforeFirst
+#print axioms PairThreshold.processed

@@ -40,6 +40,7 @@
 * [`MINOR_HALF`](MINOR_HALF.md) — A half-size minor can hide a long interval of key positions
 * [`NETWORK_SHIFT`](NETWORK_SHIFT.md) — How many wires does a hidden translation need?
 * [`PAIR_CERT`](PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
+* [`PAIR_PILOTS`](PAIR_PILOTS.md) — Pair thresholds below sorting cost
 * [`PARITY_DRIFT`](PARITY_DRIFT.md) — Why correcting a single rounded rank can cost a constant fraction
 * [`PATH_HALVING`](PATH_HALVING.md) — Short certificates after any linear comparison transcript
 * [`PLANTED_LEVEL`](PLANTED_LEVEL.md) — Choosing one almost true matching takes a tower of tests

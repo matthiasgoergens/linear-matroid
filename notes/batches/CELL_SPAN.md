@@ -1,5 +1,7 @@
 # Spanning true comparisons by alternating half samples
 
+[Pair thresholds](../lower-bounds/PAIR_PILOTS.md) take expected O(n log log(4+n)) comparisons for arbitrary graphs, giving the same bound for two-comparison certificate detection.
+
 [A rank lower bound](../lower-bounds/SPAN_BARRIER.md) limits using one fixed span
 to recover an optimal basis, even for ordinary selection.
 
