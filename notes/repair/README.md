@@ -9,6 +9,7 @@
 * [`CLONE_FORECAST`](CLONE_FORECAST.md) — Fixed forecasts can miss almost every label
 * [`CONFIDENCE_REPAIR`](CONFIDENCE_REPAIR.md) — Repair at the log loss of individual membership predictions
 * [`CORE_REPAIR`](CORE_REPAIR.md) — New winners pay for releasing the rows
+* [`CORNER_LINK`](CORNER_LINK.md) — The exact worst-case error of three-corner repair
 * [`COUNT_BANDS`](COUNT_BANDS.md) — Widen count predictions before paying for the full problem
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
 * [`COVER_REPAIR`](COVER_REPAIR.md) — Repair a basis at the cost of a cover chosen in hindsight

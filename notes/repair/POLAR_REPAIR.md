@@ -1,5 +1,7 @@
 # Repair by forcing the confident guesses twice
 
+[The sharp error bound](CORNER_LINK.md) for the three-answer forecast is twice the minimum connectivity separating the forced sets. Lean verifies both directions.
+
 For arbitrary matroids the following would suffice for exact Las Vegas
 optimisation in expected linear comparisons. For each prior on strict
 orders, spend expected O(n) comparisons leaving expected total posterior

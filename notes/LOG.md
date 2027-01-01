@@ -1,5 +1,7 @@
 # Research log
 
+[Three-corner repair](repair/CORNER_LINK.md) makes at most twice the minimum separating connectivity in bit errors, sharply. Recovering the answer given the two side solves is equivalent to low-rank optimisation.
+
 [Forcing confident guesses](repair/POLAR_REPAIR.md) raises the sufficient posterior variance threshold to 0.11554 per label. Three overlapping solves recover a forecast whose mistakes share a budget with the displacement caused by forcing.
 
 [Group count risk](prediction/GROUP_RISK.md) adds exactly on direct sums for random bins. An arbitrarily slowly growing number of bins recovers the worst individual prediction cost at every comparison price.

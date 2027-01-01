@@ -5558,3 +5558,8 @@ open LinearMatroid
 #print axioms PolarRepair.price
 #print axioms PolarRepair.margins
 #print axioms PolarRepair.reconstruction
+#print axioms CornerLink.locate
+#print axioms CornerLink.upper
+#print axioms CornerLink.preserve
+#print axioms CornerLink.link
+#print axioms CornerLink.lower
