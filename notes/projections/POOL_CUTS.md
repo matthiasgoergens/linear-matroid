@@ -1,5 +1,7 @@
 # Intersecting winner lists across cuts
 
+[Stable partners](STABLE_PARTNERS.md) learns one pairing for all interleavings when mean complementary overlap is small.
+
 [Capped count correction](../batches/COUNT_CAPS.md) charges the overlap itself for whole partitions, even with arbitrarily many blocks.
 
 An old label can serve several parts of a decomposition. Keep **all**

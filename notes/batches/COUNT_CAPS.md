@@ -1,5 +1,7 @@
 # Cap the error in the counts, not in the assignments
 
+[Stable partners](../projections/STABLE_PARTNERS.md) learns one pairing for all interleavings when mean complementary overlap is small.
+
 The [cut pool](../projections/POOL_CUTS.md) problem has an exact
 solution for low overlap. A cut can have just one duplicate and
 almost every old label assigned to the wrong side. Predict **one

@@ -1065,6 +1065,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STABLE_CELLS`](exchanges/STABLE_CELLS.md) — One partition works for every interleaving of two orders
 * [`STABLE_CONTACTS`](prices/STABLE_CONTACTS.md) — Common prices on connected groups of exchange pairs
 * [`STABLE_MATCHING`](certificates/STABLE_MATCHING.md) — Pay the log-log factor only on matched pairs
+* [`STABLE_PARTNERS`](projections/STABLE_PARTNERS.md) — A random cut learns partners for every interleaving
 * [`STABLE_PIVOTS`](exchanges/STABLE_PIVOTS.md) — Pivot a set without sorting its pairs
 * [`STABLE_PROBES`](prediction/STABLE_PROBES.md) — Half a sorted sample gives reliable unit comparisons
 * [`STAIRCASE_RATE`](structure/STAIRCASE_RATE.md) — A fixed staircase is enough to capture the general comparison problem

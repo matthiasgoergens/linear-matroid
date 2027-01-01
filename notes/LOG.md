@@ -1,5 +1,7 @@
 # Research log
 
+[Stable partners](projections/STABLE_PARTNERS.md) learns one pairing for every interleaving of two bases from the old order alone. Mean complementary overlap estimates worst-order pairing error within a constant factor.
+
 [Capped count correction](batches/COUNT_CAPS.md) recovers every projection in low-overlap partitions without predicting the assignment. The comparison bound charges squared count errors per request even with arbitrary multiplicities.
 
 [Intersecting cut reports](projections/POOL_CUTS.md) discovers tree-compatible prefix splits on arbitrary two-basis inputs. The duplicate count in the retained pools bounds the cost of recombining noisy cuts.

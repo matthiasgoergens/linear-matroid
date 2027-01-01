@@ -1,5 +1,7 @@
 # When can a paired design remove all outsider ambiguity?
 
+[Stable partners](STABLE_PARTNERS.md) learns one pairing for all interleavings when mean complementary overlap is small.
+
 **[Discovering independent selections](PREFIX_BLOCKS.md).** On two
 bases, expected linear comparisons suffice if contracting each prefix
 of one leaves a sum of uniforms on a fixed unknown partition of

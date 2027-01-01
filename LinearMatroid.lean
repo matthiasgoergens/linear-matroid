@@ -1251,3 +1251,4 @@ import LinearMatroid.CoarseGraph
 import LinearMatroid.CollisionPartition
 import LinearMatroid.PoolCuts
 import LinearMatroid.CountCaps
+import LinearMatroid.StablePartners

@@ -5296,3 +5296,9 @@ open LinearMatroid
 #print axioms CountCaps.fourth
 #print axioms CountCaps.markov
 #print axioms CountCaps.tail
+#print axioms StablePartners.cover
+#print axioms StablePartners.divide
+#print axioms StablePartners.charge
+#print axioms StablePartners.uniform
+#print axioms StablePartners.edge
+#print axioms StablePartners.spectral

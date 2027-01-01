@@ -251,6 +251,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   whole partitions with few duplicates regardless of assignment errors.
   Can we generate menus containing a partition with both small
   overlap and inexpensive local solves?
+  [Stable partners](notes/projections/STABLE_PARTNERS.md) resolves
+  small mean complementary overlap by learning a pairing that works
+  for every interleaving. Can we exploit large overlap as in selection?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
