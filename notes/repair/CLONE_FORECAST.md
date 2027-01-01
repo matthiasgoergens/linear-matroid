@@ -1,5 +1,7 @@
 # Fixed forecasts can miss almost every label
 
+[Replaying imperfect packet decisions](../packets/PACKET_REPLAY.md) gives exact optimisation from one preparation, charging additive error while keeping every retired label in the matroid.
+
 [Private forecasts](PRIVATE_FORECAST.md) can vary with the target.
 Can we draw them using just the unweighted matroid? Even allowing
 global price cuts, many pivot rounds, both orientations and **all**

@@ -1,5 +1,7 @@
 # Advance packets and repair the order
 
+[Replaying imperfect packet decisions](PACKET_REPLAY.md) gives exact optimisation from one preparation, charging additive error while keeping every retired label in the matroid.
+
 [Random pairing versus fixed batches](../rivals/CLONE_BATCH.md) gives sharp
 one-round prediction bounds for p groups of interchangeable labels.
 Random comparisons cost Θ(n + p²) in the worst case and a fixed

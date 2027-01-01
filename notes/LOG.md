@@ -1,5 +1,7 @@
 # Research log
 
+[Replaying imperfect packet decisions](packets/PACKET_REPLAY.md) gives exact optimisation from one preparation, charging additive error while keeping every retired label in the matroid.
+
 [Fixed forecasts](repair/CLONE_FORECAST.md) can leave almost every label unresolved even with adaptive global cuts and collateral pivot certificates on a connected nested matroid.
 
 [Private forecasts](repair/PRIVATE_FORECAST.md) let every label choose a different successful proposal, with logarithmic comparison cost in the list size for bounded pivot depth.

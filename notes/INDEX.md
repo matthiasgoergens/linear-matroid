@@ -654,6 +654,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PACKET_PRICE`](pivots/PACKET_PRICE.md) — Paying once for each hidden interval
 * [`PACKET_PROBE`](projections/PACKET_PROBE.md) — Can two more contractions knock out a sampled winner?
 * [`PACKET_RATE`](packets/PACKET_RATE.md) — Repeated keys priced by rank or by count error
+* [`PACKET_REPLAY`](packets/PACKET_REPLAY.md) — Reusing imperfect decisions on the original matroid
 * [`PACKET_RIVALS`](rivals/PACKET_RIVALS.md) — Discover small competing groups by contracting whole packets
 * [`PACKET_ROWS`](packets/PACKET_ROWS.md) — Every missed winner can pay exactly once
 * [`PACKET_SHIFT`](packets/PACKET_SHIFT.md) — Advance packets and repair the order

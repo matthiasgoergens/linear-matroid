@@ -5422,3 +5422,6 @@ open LinearMatroid
 #print axioms PrivateForecast.cost
 #print axioms PrivateForecast.cover
 #print axioms CloneForecast.obstruct
+#print axioms PacketReplay.phase
+#print axioms PacketReplay.replay
+#print axioms PacketReplay.decay
