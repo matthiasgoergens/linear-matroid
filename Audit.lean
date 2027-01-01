@@ -5510,3 +5510,9 @@ open LinearMatroid
 #print axioms FirstBatch.stop
 #print axioms FirstBatch.small
 #print axioms FirstBatch.large
+#print axioms WinnerWindow.split
+#print axioms WinnerWindow.path
+#print axioms WinnerWindow.wrap
+#print axioms WinnerWindow.reverse
+#print axioms WinnerWindow.marginal
+#print axioms WinnerWindow.errors

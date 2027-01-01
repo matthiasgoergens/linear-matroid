@@ -1269,6 +1269,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?
 * [`WINDOW_SAMPLE`](exchanges/WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too
 * [`WINDOW_SWEEP`](rivals/WINDOW_SWEEP.md) — What all the comparisons together rule out
+* [`WINNER_WINDOW`](general/WINNER_WINDOW.md) — An exact batch with equal inclusion probabilities
 * [`WIRE_FORECAST`](prices/WIRE_FORECAST.md) — Saving a rejected rank on a wire
 * [`WIRE_GAP`](certificates/WIRE_GAP.md) — A linear-comparison criterion from bounded-depth linear circuits
 * [`WITNESS_ANCHORS`](boundaries/WITNESS_ANCHORS.md) — One witness chain per label saves a logarithm

@@ -1,5 +1,7 @@
 # The first batch on an arbitrary matroid
 
+[Winner windows](WINNER_WINDOW.md) give an exact batch in a prescribed direction at half rank for O(n + s R(s)) expected comparisons.
+
 How much of an exact solver do we need to predict s decisions out
 of n? The [field examples](../lower-bounds/FIELD_BATCH.md) require
 polynomial work before the first reliable decision. Here is a

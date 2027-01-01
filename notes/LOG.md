@@ -1,5 +1,7 @@
 # Research log
 
+[Winner windows](general/WINNER_WINDOW.md) sample s exact winners with equal marginals in optimal worst-case O(n + s R(s)) expected comparisons at half rank.
+
 [The first batch](general/FIRST_BATCH.md) predicts s arbitrary membership bits in O(√(ns) + s R(s)) expected comparisons and shows the second term is necessary.
 
 [Batching field reports](lower-bounds/FIELD_BATCH.md) gives a comparison tradeoff for any batch size, sharp for large batches, and reduces the one-report upper bound.

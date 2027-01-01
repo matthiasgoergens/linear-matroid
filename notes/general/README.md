@@ -48,4 +48,5 @@
 * [`TERMINAL_STARS`](TERMINAL_STARS.md) — Price only winners with crossing exchanges
 * [`TURN_REPLAY`](TURN_REPLAY.md) — Count changes of direction across many bases
 * [`UNSEEN_FLOOD`](UNSEEN_FLOOD.md) — Count the winners an outsider will bring in
+* [`WINNER_WINDOW`](WINNER_WINDOW.md) — An exact batch with equal inclusion probabilities
 * [`WITNESS_TRANSFER`](WITNESS_TRANSFER.md) — Two witnesses for a lost winner
