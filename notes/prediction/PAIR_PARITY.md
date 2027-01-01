@@ -1,5 +1,7 @@
 # One bit suffices — are there oddly many winning pairs?
 
+[Ordinary parity](CUT_PARITY.md) on a random half has a sharp threshold on copies and yields exact separation along any chosen cut.
+
 On an even number N of labels, draw a uniform perfect matching P.
 Show it to the algorithm before it makes comparisons. Let G be the
 minimum basis with public tie breaks. Ask for **one bit**

@@ -249,6 +249,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUT_ENTROPY`](prediction/CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
 * [`CUT_ENVELOPE`](cuts/CUT_ENVELOPE.md) — A single block model for many weight orders
 * [`CUT_LOAD`](cuts/CUT_LOAD.md) — Pay for winners across a cut
+* [`CUT_PARITY`](prediction/CUT_PARITY.md) — Guessing one parity buys an exact cut
 * [`CUT_PRICES`](boundaries/CUT_PRICES.md) — Random prices improve the fractional range bound
 * [`CUT_REGIONS`](prediction/CUT_REGIONS.md) — Recover many hidden regions and solve across them
 * [`CUT_REPLAY`](general/CUT_REPLAY.md) — A distribution of competing blocks that tests every completion

@@ -1,5 +1,7 @@
 # Research log
 
+[Cut parity](prediction/CUT_PARITY.md) turns a weak guess on a random half into exact counts and component separation for any prescribed cut.
+
 [One parity bit](prediction/PAIR_PARITY.md) suffices for arbitrary matroids. Guess whether a random matching has oddly many pairs with both endpoints in the optimum.
 
 [Parity groups](prediction/PARITY_GROUPS.md) reduce general optimisation to beating chance on a slowly growing number of random group parities.

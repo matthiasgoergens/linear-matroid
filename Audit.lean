@@ -5541,3 +5541,6 @@ open LinearMatroid
 #print axioms PairParity.decay
 #print axioms PairParity.record
 #print axioms PairParity.packing
+#print axioms CutParity.recover
+#print axioms CutParity.separates
+#print axioms CutParity.exactCount
