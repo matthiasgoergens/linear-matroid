@@ -1,5 +1,7 @@
 # One rounding for every order
 
+[Short projected paths](CHAIN_PROJECTION.md) replace the height of each hidden chain by the number of visible steps.
+
 [Recombining quota columns](REGROUP_CAPS.md) solves the high-rank counterexample below with error at most one per key by constructing new rows.
 
 For the [halving question](HALF_COUNTS.md) it is enough to toss fresh

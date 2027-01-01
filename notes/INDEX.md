@@ -138,6 +138,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CHAIN_JOIN`](trees/CHAIN_JOIN.md) — One deterministic transcript for many hidden orders
 * [`CHAIN_PIVOTS`](boundaries/CHAIN_PIVOTS.md) — Deterministic linear comparisons for a fixed number of rank functions
 * [`CHAIN_PROBE`](prices/CHAIN_PROBE.md) — A sorted subset buys membership predictions
+* [`CHAIN_PROJECTION`](repair/CHAIN_PROJECTION.md) — Count the jumps of a hidden chain, not its levels
 * [`CHAIN_RANGE`](boundaries/CHAIN_RANGE.md) — How many winners can a region gain or lose?
 * [`CHAIN_SANDWICH`](entropy/CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
 * [`CHAIN_TIERS`](prices/CHAIN_TIERS.md) — The comparison rate can depend on the number of sorted lists

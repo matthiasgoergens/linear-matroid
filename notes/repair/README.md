@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`CHAIN_PROJECTION`](CHAIN_PROJECTION.md) — Count the jumps of a hidden chain, not its levels
 * [`CORE_REPAIR`](CORE_REPAIR.md) — New winners pay for releasing the rows
 * [`COUNT_BANDS`](COUNT_BANDS.md) — Widen count predictions before paying for the full problem
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins

@@ -1,5 +1,7 @@
 # One quota makes every grouped rank indecomposable
 
+[Counting jumps on hidden chains](CHAIN_PROJECTION.md) permits arbitrarily many prices per auxiliary chain.
+
 [Parity drift](../lower-bounds/PARITY_DRIFT.md) rules out fixing a
 single rounded rank by submodular corrections. Splitting the rank and
 rounding its summands separately succeeds on that example. Could the

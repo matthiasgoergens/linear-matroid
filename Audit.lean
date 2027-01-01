@@ -5140,3 +5140,7 @@ open LinearMatroid
 #print axioms ExtremeExtension.recover
 #print axioms ExtremeExtension.mixed
 #print axioms ExtremeExtension.cap
+#print axioms ChainProjection.noDeficit
+#print axioms ChainProjection.affine
+#print axioms ChainProjection.complement
+#print axioms ChainProjection.shrink

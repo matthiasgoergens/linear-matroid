@@ -1216,3 +1216,4 @@ import LinearMatroid.HalfCounts
 import LinearMatroid.FlatScale
 import LinearMatroid.ParityDrift
 import LinearMatroid.ExtremeExtension
+import LinearMatroid.ChainProjection

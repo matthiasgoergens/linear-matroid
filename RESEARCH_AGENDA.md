@@ -182,6 +182,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   show that a single quota can hide every additive split while
   preserving the comparison problem. Can we reveal parts that
   round independently by lifting the rank to a larger domain?
+  [Short projected paths](notes/repair/CHAIN_PROJECTION.md) permit
+  arbitrarily long hidden chains. Can we bound the number of
+  relevant jumps for more general hidden lattices?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)
