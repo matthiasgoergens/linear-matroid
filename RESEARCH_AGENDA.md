@@ -205,6 +205,8 @@ The branch conjecture is a proposal, not a proved dichotomy.
   a row presentation? [Shared quotas](notes/repair/QUOTA_CORNERS.md)
   suffice with a penalty for the hidden dimension. Removing that
   penalty would imply the square-root grouped converse.
+  [Star splitting](notes/repair/STAR_SPLIT.md) avoids the repeated
+  charge for incidence forests with O(m) hidden coordinates.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

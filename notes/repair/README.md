@@ -42,6 +42,7 @@
 * [`SCALE_REPAIR`](SCALE_REPAIR.md) — Repair at progressively finer accuracy
 * [`SIGNED_SQUARE`](SIGNED_SQUARE.md) — Opposite charges let us edit both sides of a random minor
 * [`SQUARE_REPAIR`](SQUARE_REPAIR.md) — Repairing a prediction with one shared random minor
+* [`STAR_SPLIT`](STAR_SPLIT.md) — A single shared quota gives a laminar correction
 * [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest
 * [`TICKET_REPLAY`](TICKET_REPLAY.md) — Ask what would have happened with a ticket
 * [`TIGHT_WALK`](TIGHT_WALK.md) — Independent rounding after lattice minimisation

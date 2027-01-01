@@ -5200,3 +5200,8 @@ open LinearMatroid
 #print axioms QuotaCorners.centered
 #print axioms QuotaCorners.clip
 #print axioms QuotaCorners.child
+#print axioms StarSplit.penalty
+#print axioms StarSplit.project
+#print axioms StarSplit.gap
+#print axioms StarSplit.star
+#print axioms StarSplit.bracket

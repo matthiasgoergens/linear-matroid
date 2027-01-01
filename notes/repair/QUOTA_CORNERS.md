@@ -1,5 +1,7 @@
 # Move shared quotas in two directions
 
+[Star splitting](STAR_SPLIT.md) removes the repeated hidden cost for rows meeting one shared coordinate each and extends by a public rank gap.
+
 Take ordinary matroid rows. Each contains at most one occurrence
 of each of m visible keys and h hidden coordinates. Visible labels
 in different rows are distinct, sharing a comparison key and

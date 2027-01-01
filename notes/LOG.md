@@ -1,5 +1,7 @@
 # Research log
 
+[Splitting rows into stars](repair/STAR_SPLIT.md) turns a shared quota into a laminar correction. Projection preserves basis brackets, eliminating the repeated hidden cost for incidence forests with O(m) hidden coordinates.
+
 [Two quota corrections](repair/QUOTA_CORNERS.md) extend minority-sensitive row optimisation to shared hidden coordinates. The rank of the two corrections together is at most the total distance to the nearer quota endpoints.
 
 [Retiring unanimous keys](repair/RETIRE_VOTES.md) removes the double logarithm for arbitrary row frequencies. Exact recovery takes O(m + √(mk)) ordinary volume and extra comparisons, where k counts minority occurrences.
