@@ -5530,3 +5530,8 @@ open LinearMatroid
 #print axioms LinearTargets.missed
 #print axioms LinearTargets.moments
 #print axioms LinearTargets.enough
+#print axioms ParityGroups.movement
+#print axioms ParityGroups.uncovered
+#print axioms ParityGroups.factor
+#print axioms ParityGroups.decay
+#print axioms ParityGroups.point

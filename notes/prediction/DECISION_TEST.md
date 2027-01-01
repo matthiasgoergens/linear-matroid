@@ -1,5 +1,7 @@
 # What would decide the linear comparison question?
 
+[Predicting random group parities](PARITY_GROUPS.md) also suffices, even for arbitrarily slowly growing numbers of output bits.
+
 [One linear feasibility test](STOP_GAME.md) searches jointly for a hard
 prior and credits, using only partial guesses and linear depth.
 

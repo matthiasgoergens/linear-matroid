@@ -1,5 +1,7 @@
 # Any fixed advantage on random linear targets suffices for binary matroids
 
+[Parity groups](PARITY_GROUPS.md) give a weak prediction test on arbitrary matroids using parities of the actual basis.
+
 There is an alternative to predicting basis membership. Give the
 algorithm a full row rank binary matrix A with n columns, a uniform
 right-hand side z, and access to comparisons of column weights.

@@ -1,5 +1,7 @@
 # Research log
 
+[Parity groups](prediction/PARITY_GROUPS.md) reduce general optimisation to beating chance on a slowly growing number of random group parities.
+
 [Random linear targets](prediction/LINEAR_TARGETS.md) reduce exact binary matroid optimisation to any fixed prediction advantage for preferred solutions of binary linear equations.
 
 [Confidence repair](repair/CONFIDENCE_REPAIR.md) corrects individual forecasts at their log loss. [Counting bases](sampling/BASIS_VOLUME.md) uses O(ln b) expected solver labels through the maximum basis distance.
