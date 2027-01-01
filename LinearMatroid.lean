@@ -1294,3 +1294,4 @@ import LinearMatroid.CutEnvelope
 import LinearMatroid.EnvelopeCover
 import LinearMatroid.TorusReports
 import LinearMatroid.FieldReports
+import LinearMatroid.FieldBatch

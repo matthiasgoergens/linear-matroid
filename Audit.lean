@@ -5496,3 +5496,8 @@ open LinearMatroid
 #print axioms FieldReports.hazard
 #print axioms FieldReports.charge
 #print axioms FieldReports.price
+#print axioms FieldBatch.incidence
+#print axioms FieldBatch.pairs
+#print axioms FieldBatch.leaf
+#print axioms FieldBatch.product
+#print axioms FieldBatch.forced

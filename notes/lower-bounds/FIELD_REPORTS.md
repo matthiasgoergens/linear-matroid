@@ -1,5 +1,7 @@
 # A polynomial price for one reliable membership guess
 
+[Batching reports](FIELD_BATCH.md) improves the individual upper bound to O(√(q log q)) and obtains q² log q reports within the same asymptotic budget.
+
 How much must we spend before a comparison experiment pays for
 itself? The [torus](TORUS_REPORTS.md) needs a logarithmic number of
 reports to amortise its search. Over growing finite fields even a
