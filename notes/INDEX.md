@@ -1100,6 +1100,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time
 * [`STOPPED_PRICES`](cuts/STOPPED_PRICES.md) — What fraction of the masks separate each pair?
 * [`STOP_GAME`](prediction/STOP_GAME.md) — One linear feasibility test for both sides of the comparison question
+* [`STRATA_REPLAY`](packets/STRATA_REPLAY.md) — Replaying imperfect packets across arbitrary comparisons
 * [`STREAM_REPLAY`](entropy/STREAM_REPLAY.md) — Charge each report to one of many dependent streams
 * [`STRICT_GAME`](prediction/STRICT_GAME.md) — Two disjoint bases suffice if we only guess winners
 * [`SUBMODULAR_PIVOT`](batches/SUBMODULAR_PIVOT.md) — Choose one cover with a submodular cost

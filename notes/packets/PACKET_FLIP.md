@@ -1,5 +1,7 @@
 # One flipped coin witnesses a packet error
 
+[Stratified replay](STRATA_REPLAY.md) removes the colouring assumption for exact optimisation from one imperfect packet preparation under arbitrary prior comparisons.
+
 [One restoration across overlapping blocks](BLOCK_RESTORE.md) bounds promotions directly and allows the witnessing block to change with the sample.
 
 [Grouped prediction](../general/KEY_SEAL.md#the-same-substitution-for-packets)

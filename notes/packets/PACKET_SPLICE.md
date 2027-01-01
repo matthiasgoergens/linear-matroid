@@ -1,5 +1,7 @@
 # Witnessing several packet errors in the same order
 
+[Stratified replay](STRATA_REPLAY.md) removes the colouring assumption for exact optimisation from one imperfect packet preparation under arbitrary prior comparisons.
+
 [Replaying imperfect packet decisions](PACKET_REPLAY.md) gives exact optimisation from one preparation, charging additive error while keeping every retired label in the matroid.
 
 [Sampling packet anchors](PACKET_ANCHORS.md) removes the colour

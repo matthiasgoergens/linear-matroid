@@ -5425,3 +5425,9 @@ open LinearMatroid
 #print axioms PacketReplay.phase
 #print axioms PacketReplay.replay
 #print axioms PacketReplay.decay
+#print axioms StrataReplay.weighted
+#print axioms StrataReplay.sample
+#print axioms StrataReplay.occupied
+#print axioms StrataReplay.strip
+#print axioms StrataReplay.absorb
+#print axioms StrataReplay.last

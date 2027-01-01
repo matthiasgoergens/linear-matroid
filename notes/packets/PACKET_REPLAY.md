@@ -1,5 +1,7 @@
 # Reusing imperfect decisions on the original matroid
 
+[Stratified replay](STRATA_REPLAY.md) removes the colouring assumption for exact optimisation from one imperfect packet preparation under arbitrary prior comparisons.
+
 A packet is a public set of labels in which we expect the greedy
 winners to be a cheap prefix. For example a class of clones always
 has this property. What if the exceptions vary with the weight order?

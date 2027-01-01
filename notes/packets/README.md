@@ -32,6 +32,7 @@
 * [`RUN_PACKETS`](RUN_PACKETS.md) — Linear comparisons when siblings can interleave
 * [`SHUFFLE_COUNTS`](SHUFFLE_COUNTS.md) — Optimise across arbitrary sibling shuffles without learning them
 * [`SIGNATURE_PACKETS`](SIGNATURE_PACKETS.md) — Many rank functions in nearly linear comparisons
+* [`STRATA_REPLAY`](STRATA_REPLAY.md) — Replaying imperfect packets across arbitrary comparisons
 * [`TRIM_PACKET`](TRIM_PACKET.md) — Move a packet earlier by paying for its last few labels
 * [`UNSORTED_ANCHORS`](UNSORTED_ANCHORS.md) — Give each element the weight of its latest sampled predecessor
 * [`VIRTUAL_PACKETS`](VIRTUAL_PACKETS.md) — Conditional decisions without sorting the anchors

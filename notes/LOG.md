@@ -1,5 +1,7 @@
 # Research log
 
+[Stratified replay](packets/STRATA_REPLAY.md) removes the colouring assumption for exact optimisation from one imperfect packet preparation under arbitrary prior comparisons.
+
 [Replaying imperfect packet decisions](packets/PACKET_REPLAY.md) gives exact optimisation from one preparation, charging additive error while keeping every retired label in the matroid.
 
 [Fixed forecasts](repair/CLONE_FORECAST.md) can leave almost every label unresolved even with adaptive global cuts and collateral pivot certificates on a connected nested matroid.
