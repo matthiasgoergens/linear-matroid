@@ -5572,3 +5572,8 @@ open LinearMatroid
 #print axioms FilterHits.build
 #print axioms LinearMatroid.ExtremeRounds.count
 #print axioms LinearMatroid.ExtremeRounds.progress
+#print axioms LinearMatroid.HiddenFibres.peak
+#print axioms LinearMatroid.HiddenFibres.scale
+#print axioms LinearMatroid.HiddenFibres.sandwich
+#print axioms LinearMatroid.HiddenFibres.pair
+#print axioms LinearMatroid.HiddenFibres.reports

@@ -1,5 +1,7 @@
 # Research log
 
+[Hidden affine fibres](lower-bounds/HIDDEN_FIBRES.md) force 2^Ω(√log n) expected comparisons for one binary membership guess with any fixed advantage. Over growing fields the exponent approaches 1/4 at high constant confidence.
+
 [Parallel filters](adaptive-tests/EXTREME_ROUNDS.md) take Θ(1 + n/(h + log(q+1))) rounds for q nullity-h probes per round. Even binary matroids under random order attain the lower bound.
 
 [Basis filters](sampling/FILTER_HITS.md) have an exact worst residual given by a neighbourhood formula. A two-label extension hides any matroid from a specified basis, even over the same field.

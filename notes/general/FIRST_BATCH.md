@@ -1,5 +1,7 @@
 # The first batch on an arbitrary matroid
 
+[Hidden affine fibres](../lower-bounds/HIDDEN_FIBRES.md) give a binary startup lower bound and exponents approaching 1/4 over growing fields for sufficiently large fixed a.
+
 [Winner windows](WINNER_WINDOW.md) give an exact batch in a prescribed direction at half rank for O(n + s R(s)) expected comparisons.
 
 How much of an exact solver do we need to predict s decisions out

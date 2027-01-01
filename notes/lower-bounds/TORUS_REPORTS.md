@@ -1,5 +1,7 @@
 # Finding the first reliable winner can cost logarithmically many comparisons
 
+[Hidden affine fibres](HIDDEN_FIBRES.md) strengthen the binary lower bound to 2^Ω(√log n) for any fixed advantage.
+
 [Scrambled field symbols](FIELD_REPORTS.md) raise the startup bound to a power of n over growing finite fields.
 
 Can we win the [one-sided report game](../prediction/FLAT_GAME.md)

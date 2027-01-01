@@ -451,6 +451,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HIDDEN_CUBE`](interleavings/HIDDEN_CUBE.md) — A laminar tree alone cannot choose a good interleaving
 * [`HIDDEN_CUTS`](general/HIDDEN_CUTS.md) — Test all binary cuts to find a hidden partition
 * [`HIDDEN_EXTREMA`](adaptive-tests/HIDDEN_EXTREMA.md) — Hiding a linear basis change from adaptive set extrema
+* [`HIDDEN_FIBRES`](lower-bounds/HIDDEN_FIBRES.md) — A superpolylogarithmic price for the first guess on binary matroids
 * [`HIDDEN_FRAME`](graphic/HIDDEN_FRAME.md) — Finding a graph inside the weight order
 * [`HIDDEN_GRID`](prediction/HIDDEN_GRID.md) — Two orders and a hidden partition
 * [`HIDDEN_HIERARCHY`](structure/HIDDEN_HIERARCHY.md) — One description for a hierarchy of ordered and unordered cuts

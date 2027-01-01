@@ -1312,3 +1312,4 @@ import LinearMatroid.CornerLink
 import LinearMatroid.FilterOrders
 import LinearMatroid.FilterHits
 import LinearMatroid.ExtremeRounds
+import LinearMatroid.HiddenFibres

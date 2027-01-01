@@ -1,5 +1,7 @@
 # A polynomial price for one reliable membership guess
 
+[Scrambling multiple coordinates together](HIDDEN_FIBRES.md) gives a superpolylogarithmic binary lower bound and exponents approaching 1/4 at sufficiently high constant confidence over growing fields.
+
 [Batching reports](FIELD_BATCH.md) improves the individual upper bound to O(√(q log q)) and obtains q² log q reports within the same asymptotic budget.
 
 How much must we spend before a comparison experiment pays for

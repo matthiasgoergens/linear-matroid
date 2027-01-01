@@ -28,6 +28,7 @@
 * [`GATE_TAIL`](GATE_TAIL.md) — One unrestricted set per win
 * [`HALVING_STALL`](HALVING_STALL.md) — A long pause in halving over bases
 * [`HIDDEN_CHAIN`](HIDDEN_CHAIN.md) — Sorting almost all of an unknown subsequence
+* [`HIDDEN_FIBRES`](HIDDEN_FIBRES.md) — A superpolylogarithmic price for the first guess on binary matroids
 * [`HIDDEN_PEEL`](HIDDEN_PEEL.md) — Even a losing label can count towards the short-proof target
 * [`IRREGULAR_BIAS`](IRREGULAR_BIAS.md) — More votes can reinforce the wrong answer
 * [`LATTICE_ROUNDS`](LATTICE_ROUNDS.md) — Linear comparisons require at least doubly logarithmic rounds
