@@ -1,5 +1,7 @@
 # A quadratic cost for guessing where to compare
 
+[Routing these pairs](../lower-bounds/NETWORK_SHIFT.md) requires order n log n public wires even at unrestricted depth, and quadratic backward records after a small number of stops.
+
 [Lifting an arbitrary child](../lower-bounds/TRANSLATION_LIFT.md) extends the translation construction to any number of rounds.
 
 [Half elimination](../projections/HALF_ELIMINATION.md) recovers hidden

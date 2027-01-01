@@ -1,5 +1,7 @@
 # Research log
 
+[Wire costs for hidden shifts](lower-bounds/NETWORK_SHIFT.md) rule out fixed linear-size networks at every depth and force quadratic backward records. The depth trade-off is sharp on the translation promise.
+
 [Public networks for feasible exchanges](ideals/RUN_NETWORK.md) give linear expected comparisons for fixed-depth, linear-size union circuits describing quota sets. The last shared vertex gives a comparison certificate even when the active paths are hidden.
 
 [Length bands](ideals/RUN_BANDS.md) replace the log* term inside the ordered-quota comparison bound by a slower diagonal function. Each endpoint pays at most twice per band level.

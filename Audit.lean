@@ -5087,3 +5087,6 @@ open LinearMatroid
 #print axioms RunNetwork.lastHub
 #print axioms RunNetwork.protect
 #print axioms RunNetwork.rowPrice
+#print axioms NetworkShift.separate
+#print axioms NetworkShift.destinations
+#print axioms NetworkShift.wireCost

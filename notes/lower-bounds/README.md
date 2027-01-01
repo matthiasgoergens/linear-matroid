@@ -32,6 +32,7 @@
 * [`MATCHING_ADVICE`](MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
 * [`MATRIX_ROUNDS`](MATRIX_ROUNDS.md) — Hiding almost every bit through repeated matrix translations
 * [`MENU_BARRIER`](MENU_BARRIER.md) — How much information must choose the projections?
+* [`NETWORK_SHIFT`](NETWORK_SHIFT.md) — How many wires does a hidden translation need?
 * [`PAIR_CERT`](PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
 * [`PATH_HALVING`](PATH_HALVING.md) — Short certificates after any linear comparison transcript
 * [`PLANTED_LEVEL`](PLANTED_LEVEL.md) — Choosing one almost true matching takes a tower of tests

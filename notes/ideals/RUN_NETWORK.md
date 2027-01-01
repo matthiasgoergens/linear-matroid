@@ -147,11 +147,10 @@ routing decision for every incidence.
 
 ## What remains
 
-Can we build such a network, or just the small backward records,
-from the unweighted matroid for every instance? The construction
-with one quota per circuit can be enormous. Even a small circuit
-for one basis is insufficient if its wires depend on that basis.
-The public searches must work without knowing which paths are active.
+[Hidden translations](../lower-bounds/NETWORK_SHIFT.md) rule out
+both fixed linear-size networks and small backward records for
+arbitrary matroids. Can preliminary comparisons choose enough of
+the wiring adaptively? The active paths may still remain unknown.
 
 [Lean](../../LinearMatroid/RunNetwork.lean) checks the last-hub
 decomposition, path splicing, the resulting comparison inequality

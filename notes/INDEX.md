@@ -565,6 +565,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`NEAR_CIRCUITS`](trees/NEAR_CIRCUITS.md) — Group by approximate circuit rank
 * [`NESTED_REPORTS`](prices/NESTED_REPORTS.md) — Hard nearby replies must nest at both ends
 * [`NESTED_SCAN`](boundaries/NESTED_SCAN.md) — Two orders suffice to price a scan after nested selection
+* [`NETWORK_SHIFT`](lower-bounds/NETWORK_SHIFT.md) — How many wires does a hidden translation need?
 * [`NOISY`](certificates/NOISY.md) — Noisy partial answers suffice
 * [`NOISY_CORE`](sampling/NOISY_CORE.md) — A majority can afford mistakes
 * [`NOISY_PIVOTS`](boundaries/NOISY_PIVOTS.md) — Chain pivots with hidden exceptions

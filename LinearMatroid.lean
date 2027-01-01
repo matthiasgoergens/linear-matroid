@@ -1205,3 +1205,4 @@ import LinearMatroid.RunPacking
 import LinearMatroid.RunBatch
 import LinearMatroid.RunBands
 import LinearMatroid.RunNetwork
+import LinearMatroid.NetworkShift
