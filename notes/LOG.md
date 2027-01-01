@@ -1,5 +1,7 @@
 # Research log
 
+[Refining two rounded ranks](repair/RANK_LADDER.md) gives logarithmic-depth deterministic compression for weighted quota trees and projected sums. [Aggregate rounding loss](lower-bounds/AGGREGATE_GRID.md) forces polynomial overhead on bipartite edge coverage even with hidden bits, and separately bounds signed errors on a common input distribution.
+
 [Checking rounded squares](repair/GRID_RANK.md) gives a two-call reduction for repeated keys. [A star](lower-bounds/STAR_GRID.md) rules out uniformly accurate integral gradients, even with modular offsets. On complete bipartite graphs the obstruction survives optimising the scale and summing individual error budgets.
 
 [Coordinate price widths](repair/WEIGHTED_BRACKETS.md) remove the visible volume term from the energy and allow prices narrower than one integer unit.

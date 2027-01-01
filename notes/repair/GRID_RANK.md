@@ -1,5 +1,7 @@
 # Round marginal counts and check the squares
 
+[Refining two rounded ranks](RANK_LADDER.md) lets the uncertainty budget move between coordinates, with no fixed allowances.
+
 Can we compress the counts of a grouped matroid directly, without
 [decomposing its rank](WEIGHTED_BRACKETS.md)? Here is a sufficient
 condition with **two ordinary calls and no other comparisons**.

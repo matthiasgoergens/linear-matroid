@@ -21,6 +21,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`AFFINE_ORDER`](prediction/AFFINE_ORDER.md) — Why a useful batch can need log log n comparisons
 * [`AFFINE_ROUNDS`](prediction/AFFINE_ROUNDS.md) — How many rounds does affine basis recovery need?
 * [`AFFINE_ROWS`](certificates/AFFINE_ROWS.md) — How much information does choosing the rows require?
+* [`AGGREGATE_GRID`](lower-bounds/AGGREGATE_GRID.md) — Rounding loses polynomial mass even on a single order
 * [`ALTERNATING_PEEL`](pivots/ALTERNATING_PEEL.md) — The depth term is necessary for ordered partitions
 * [`AMBIGUOUS_FLOOD`](general/AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
 * [`ANCHORED_FOREST`](pivots/ANCHORED_FOREST.md) — Pay only for components that still need an address
@@ -799,6 +800,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RANK_BATCH`](batches/RANK_BATCH.md) — One contraction measures prediction error up to the batch gain
 * [`RANK_COLOURS`](interleavings/RANK_COLOURS.md) — When does getting the ranks right suffice?
 * [`RANK_CUBE`](interleavings/RANK_CUBE.md) — Hidden interleavings survive true rank quotas
+* [`RANK_LADDER`](repair/RANK_LADDER.md) — Refine two rounded ranks together
 * [`RANK_LIST`](repair/RANK_LIST.md) — Catch any positive fraction of the winners in a short list
 * [`RANK_PATH`](projections/RANK_PATH.md) — When random contractions must expose the same winners
 * [`RANK_PILOT`](certificates/RANK_PILOT.md) — Paying for rank instead of the number of cheaper keys

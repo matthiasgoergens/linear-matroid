@@ -156,7 +156,11 @@ The branch conjecture is a proposal, not a proved dichotomy.
   gives another test. Can a small first solve leave narrow count
   intervals given its whole answer? [Single-scale rounding](notes/lower-bounds/STAR_GRID.md)
   fails even on bipartite edge coverage if we charge each key its
-  worst numerical error. Can every grouped rank be approximated by
+  worst numerical error. [Refining rounded ranks](notes/repair/RANK_LADDER.md)
+  handles projected sums with O(m) unweighted term rank in
+  O(m log₂(2+v/m)) ordinary volume. [Aggregate loss](notes/lower-bounds/AGGREGATE_GRID.md)
+  rules out such presentations universally, even with arbitrary
+  hidden bits. Can every grouped rank be approximated by
   projecting a sum of terms with small squared increments? For arbitrary
   repetitions can we forecast win counts with total mean squared
   error O(v) at O(√(mv)) cost in comparisons and ordinary solver volume?

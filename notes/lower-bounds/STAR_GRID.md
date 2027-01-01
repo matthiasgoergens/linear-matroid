@@ -1,5 +1,7 @@
 # A star obstructs integral rounding of marginal values
 
+[Aggregate loss](AGGREGATE_GRID.md) also gives a polynomial obstruction when we sum on one order and allow random estimates.
+
 The [two-call reduction](../repair/GRID_RANK.md) suggests approximating
 a scaled rank by an integer submodular function, then solving just
 the uncertain count intervals. Even allowing arbitrary modular

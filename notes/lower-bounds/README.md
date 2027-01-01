@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`AGGREGATE_GRID`](AGGREGATE_GRID.md) — Rounding loses polynomial mass even on a single order
 * [`BAND_SWEEP`](BAND_SWEEP.md) — Two tests per step remove the iterated logarithm
 * [`BATCH_BARRIER`](BATCH_BARRIER.md) — Why a bounded number of comparison rounds cannot suffice
 * [`BINARY`](BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
