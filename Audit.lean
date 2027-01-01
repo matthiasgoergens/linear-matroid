@@ -5155,3 +5155,9 @@ open LinearMatroid
 #print axioms FlatRigidity.Lift.uncross
 #print axioms FlatRigidity.Lift.constant
 #print axioms FlatRigidity.odd
+#print axioms MinorHalf.signedTest
+#print axioms MinorHalf.shortfall
+#print axioms MinorHalf.deficiency
+#print axioms MinorHalf.mix
+#print axioms MinorHalf.plateau
+#print axioms MinorHalf.sameChoice

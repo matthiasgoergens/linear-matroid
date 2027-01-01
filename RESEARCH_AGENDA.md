@@ -194,6 +194,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   rules out retaining every price on the flat lattice, even with
   further auxiliary variables. Can we instead use a different
   lattice or a nearby central objective?
+  [Half-size minors](notes/lower-bounds/MINOR_HALF.md) can fail
+  even with arbitrary decoding of the optimum. What changes of
+  presentation suffice before sampling?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

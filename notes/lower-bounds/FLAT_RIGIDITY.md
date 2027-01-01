@@ -1,5 +1,7 @@
 # The price of retaining all flat prices
 
+[Retaining a minor](MINOR_HALF.md) can fail on symmetric copies even when another presentation admits accurate sampling.
+
 The [coupled walk](../repair/TIGHT_WALK.md) charges the squared
 chain variations B of the rounding directions. Every grouped rank
 has a presentation using a minimum over flats. Could we introduce

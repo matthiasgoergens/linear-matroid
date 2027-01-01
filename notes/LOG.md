@@ -1,5 +1,7 @@
 # Research log
 
+[Half-size minors](lower-bounds/MINOR_HALF.md) lose a constant fraction of accuracy even with arbitrary decoding under uniform orders. A change of presentation allows simple pair sampling on exactly the same grouped rank.
+
 [Rigidity of flat prices](lower-bounds/FLAT_RIGIDITY.md) forces a full-rank rounding direction even after arbitrary further lattice lifts of the standard flat prices. Changing the presentation can cut the error to one.
 
 [Coupling two walks](repair/TIGHT_WALK.md) bounds the expected projected error of independent rounding by the rank of tight constraints. This removes the binary-term assumption on arbitrary finite lattices for each fixed order.

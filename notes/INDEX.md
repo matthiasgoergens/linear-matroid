@@ -552,6 +552,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MIDDLE_CUTS`](projections/MIDDLE_CUTS.md) — Where the sparse release argument stops
 * [`MIDDLE_PILOT`](batches/MIDDLE_PILOT.md) — Sample the middles and reserve both endpoint assignments
 * [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
+* [`MINOR_HALF`](lower-bounds/MINOR_HALF.md) — A half-size minor can hide a long interval of key positions
 * [`MINOR_RECTANGLE`](adaptive-tests/MINOR_RECTANGLE.md) — A large minor can retain the whole description and still be easy to optimise
 * [`MINOR_WALK`](layouts/MINOR_WALK.md) — Sparse predictions along a branching tree of minor updates
 * [`MIXED_FIBRES`](sampling/MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?

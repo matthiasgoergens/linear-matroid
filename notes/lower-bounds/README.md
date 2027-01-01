@@ -34,6 +34,7 @@
 * [`MATCHING_ADVICE`](MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
 * [`MATRIX_ROUNDS`](MATRIX_ROUNDS.md) — Hiding almost every bit through repeated matrix translations
 * [`MENU_BARRIER`](MENU_BARRIER.md) — How much information must choose the projections?
+* [`MINOR_HALF`](MINOR_HALF.md) — A half-size minor can hide a long interval of key positions
 * [`NETWORK_SHIFT`](NETWORK_SHIFT.md) — How many wires does a hidden translation need?
 * [`PAIR_CERT`](PAIR_CERT.md) — Searching for short certificates is a hypergraph problem
 * [`PARITY_DRIFT`](PARITY_DRIFT.md) — Why correcting a single rounded rank can cost a constant fraction

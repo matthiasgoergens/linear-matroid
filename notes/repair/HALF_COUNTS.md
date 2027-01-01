@@ -1,5 +1,7 @@
 # A single approximate halving would suffice
 
+[A minor alone](../lower-bounds/MINOR_HALF.md) can fail even with arbitrary decoding of its complete optimum. Changing the presentation can suffice.
+
 [Coupled rounding](TIGHT_WALK.md) gives inputwise halving when the tight constraints have small rank, even on nondistributive lattices.
 
 [Extreme extensions](EXTREME_EXTENSION.md) reduce the vanishing-error question to extreme rays of the polymatroid cone.
