@@ -16,6 +16,7 @@
 * [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CLEAN_POSTERIOR`](CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap
 * [`CONTEXT_MENU`](CONTEXT_MENU.md) — Testing many block partitions with one sorted sample
+* [`COPY_CUT`](COPY_CUT.md) — Copy membership along hidden comparison edges
 * [`CRITICAL_COPIES`](CRITICAL_COPIES.md) — What a hard prior can hide in adjacent pairs
 * [`CRITICAL_DENSITY`](CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction
 * [`CROSS_CONTEXT`](CROSS_CONTEXT.md) — Learning how blocks interact from a random cut

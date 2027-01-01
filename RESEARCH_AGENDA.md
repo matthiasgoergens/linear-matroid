@@ -217,6 +217,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Slot shortlists](notes/certificates/SLOT_LISTS.md) achieve
   O(n log₂(2+log* n)) under linear total matched positions and
   small component losses. Can we remove the extra factor?
+  [Copying membership](notes/prediction/COPY_CUT.md) gives linear
+  comparisons when few improving edges cross the winner cut and
+  nonzero degrees are large. Can we handle intermediate degrees
+  without describing every low-degree label?
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

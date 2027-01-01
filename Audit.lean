@@ -5223,3 +5223,7 @@ open LinearMatroid
 #print axioms SlotLists.defect
 #print axioms SlotLists.tail
 #print axioms SlotLists.transfer
+#print axioms CopyCut.exactSource
+#print axioms CopyCut.mistake
+#print axioms CopyCut.firstHit
+#print axioms CopyCut.flags

@@ -1,5 +1,7 @@
 # Research log
 
+[Copying membership](prediction/COPY_CUT.md) gives linear comparisons if the improving graph has high nonzero degrees and only O(n) edges across the hidden winner cut. The decoder corrects sources before copying their bits.
+
 [Slot shortlists](certificates/SLOT_LISTS.md) combine two-ended trimming with component rank losses for any reference basis. Linear total matched positions and small loss give O(n log₂(2+log* n)) expected comparisons.
 
 [Disjoint switches](lower-bounds/DISJOINT_SWITCHES.md) force Ω(n log n) static comparison candidates while allowing adaptive discovery in O(log log n) expected comparisons. [Two shortlists](certificates/SWITCH_LISTS.md) lose at most one winner per missing assignment edge.

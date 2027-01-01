@@ -115,3 +115,8 @@ arguments are mathematical proofs.
 individual positions and the cheaper end to query were supplied,
 one could allocate p+1 slots at that end of each switch. The
 difficulty is discovering the budgets without repeated full scans.
+
+[Copying membership](../prediction/COPY_CUT.md) reaches linear
+comparisons for a sparse active switched submatrix with high
+nonzero active degrees. It uses a menu of masks instead of guessing
+the list lengths.

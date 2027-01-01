@@ -201,6 +201,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CONTINUATIONS`](boundaries/CONTINUATIONS.md) — Exactly what can a continuation ask?
 * [`CONTRACTION_COST`](ideals/CONTRACTION_COST.md) — Knowing where the mistakes are can cost a logarithm
 * [`COORDINATE_OWNERS`](ideals/COORDINATE_OWNERS.md) — Few tight sets can still hide the competitors
+* [`COPY_CUT`](prediction/COPY_CUT.md) — Copy membership along hidden comparison edges
 * [`CORE_PRODUCT`](structure/CORE_PRODUCT.md) — How much difficulty survives connecting the pieces?
 * [`CORE_REPAIR`](repair/CORE_REPAIR.md) — New winners pay for releasing the rows
 * [`COUNT_BANDS`](repair/COUNT_BANDS.md) — Widen count predictions before paying for the full problem
