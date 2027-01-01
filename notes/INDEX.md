@@ -463,6 +463,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LAST_LABEL`](prediction/LAST_LABEL.md) — Leave the last label for a comparison
 * [`LATE_FLOOD`](general/LATE_FLOOD.md) — When an early failure needs later answers
 * [`LATE_SUPPORT`](exchanges/LATE_SUPPORT.md) — Making the last competitor lose
+* [`LATTICE_PILOT`](projections/LATTICE_PILOT.md) — Sample on the lattice of cyclic flats
 * [`LATTICE_ROUNDS`](lower-bounds/LATTICE_ROUNDS.md) — Linear comparisons require at least doubly logarithmic rounds
 * [`LAYER_DEMAND`](adaptive-tests/LAYER_DEMAND.md) — A sampled winner can use earlier places on a hidden list
 * [`LAYER_WALK`](projections/LAYER_WALK.md) — Exact release error as a minimum over nested sets

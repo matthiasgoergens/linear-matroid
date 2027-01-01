@@ -1,5 +1,7 @@
 # Sample both jobs and private slots
 
+[Sampling on cyclic flats](LATTICE_PILOT.md) removes the common basis assumption when each label admits a consistent sampling direction, and allows a separate charge for exceptions.
+
 The [height bound](PILOT_TILT.md) needed a good forecast and a
 compatible ordered partition. Here is an order-independent condition
 under which neither is needed. It survives taking arbitrary minors

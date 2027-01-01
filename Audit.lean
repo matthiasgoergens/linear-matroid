@@ -5058,3 +5058,6 @@ open LinearMatroid
 #print axioms SlotPilot.interval
 #print axioms SlotPilot.detect
 #print axioms SlotPilot.cancel
+#print axioms LatticePilot.step
+#print axioms LatticePilot.error
+#print axioms LatticePilot.defect

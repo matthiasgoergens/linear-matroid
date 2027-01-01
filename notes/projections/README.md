@@ -45,6 +45,7 @@
 * [`HALF_ELIMINATION`](HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`HALF_RELEASE`](HALF_RELEASE.md) — Predict from the excess movement of two bases
 * [`HALF_VOTES`](HALF_VOTES.md) — One unit of prediction advantage per released label
+* [`LATTICE_PILOT`](LATTICE_PILOT.md) — Sample on the lattice of cyclic flats
 * [`LAYER_WALK`](LAYER_WALK.md) — Exact release error as a minimum over nested sets
 * [`LEAF_PROXY`](LEAF_PROXY.md) — Short releases after hidden changes of rank
 * [`LIGHT_QUERIES`](LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
