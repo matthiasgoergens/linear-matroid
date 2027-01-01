@@ -5400,3 +5400,7 @@ open LinearMatroid
 #print axioms TailVotes.target
 #print axioms TailVotes.release
 #print axioms TailVotes.votes
+#print axioms BucketDots.redGain
+#print axioms BucketDots.bridge
+#print axioms BucketDots.exceptional
+#print axioms BucketDots.boundary

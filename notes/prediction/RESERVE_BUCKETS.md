@@ -1,5 +1,7 @@
 # Small probe batches give small optimisation problems
 
+[Bucket dots](BUCKET_DOTS.md) subtract exchanges spanning a whole bucket from the repair cost and count the probes supplied by boundaries.
+
 Let X,Y be disjoint bases of size d covering the matroid. We know
 Y in ordered nonempty buckets Y₁,…,Yᵦ, including the maxima of
 nonfinal buckets. A label's slot is one plus the number of these

@@ -1,5 +1,7 @@
 # Research log
 
+[Bucket dots](prediction/BUCKET_DOTS.md) subtract exchanges spanning a whole bucket from the repair cost and count the probes supplied by boundaries.
+
 [Stopping auxiliary repair early](prediction/TAIL_VOTES.md) gives linear comparison duels when most true anchor prefixes have bounded directed cut value.
 
 [A directed cut](prediction/DUEL_CUT.md) gives linear comparison duels for small maximum cuts or large median cuts. Greedy joint extensions expose the paired case.

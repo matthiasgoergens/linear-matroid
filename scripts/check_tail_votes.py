@@ -4,11 +4,9 @@ from check_fractional_probes import check
 from check_stable_probes import larger
 
 
-def test(m, low, high, stats, d=3):
+def coloured(m, low, high, d):
     X = (1 << d) - 1
     anchors = [1 << (d+i) for i in range(m)]
-    outsiders = [1 << i for i in range(d)]
-    Y = sum(anchors)
     # Colour copies sorted by anchor then red before blue.
     copies = [(i, colour) for i in range(m) for colour in (0, 1)]
     bases = {}
@@ -22,6 +20,16 @@ def test(m, low, high, stats, d=3):
                     continue
                 base = frozenset((i, c) for i, c in copies if (f, h)[c] >> i & 1)
                 bases.setdefault(base, []).append((j, f << d, h << d))
+    return bases
+
+
+def test(m, low, high, stats, d=3):
+    X = (1 << d) - 1
+    anchors = [1 << (d+i) for i in range(m)]
+    outsiders = [1 << i for i in range(d)]
+    Y = sum(anchors)
+    copies = [(i, colour) for i in range(m) for colour in (0, 1)]
+    bases = coloured(m, low, high, d)
     prefix = 0
     gaps = []
     for i, y in enumerate(anchors):

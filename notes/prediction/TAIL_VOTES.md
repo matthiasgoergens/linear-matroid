@@ -1,5 +1,7 @@
 # A quantile of the cut values suffices for a duel
 
+[Bucket dots](BUCKET_DOTS.md) subtract exchanges spanning a whole bucket from the repair cost and count the probes supplied by boundaries.
+
 Two candidates A,B for the minimum basis differ in d exchanges.
 Given m ≤ d arbitrary anchors in A−B, we want to refute at least
 one candidate's claim to be within k exchanges of optimality.

@@ -113,6 +113,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BRANCH_BARRIER`](interleavings/BRANCH_BARRIER.md) — A sorting lower bound for nonadaptive laminar projections
 * [`BRANCH_QUOTA`](heaps/BRANCH_QUOTA.md) — Choosing safe caps on a branching quota tree
 * [`BUCKET_ADVICE`](entropy/BUCKET_ADVICE.md) — Learning ordered buckets from unreliable advice
+* [`BUCKET_DOTS`](prediction/BUCKET_DOTS.md) — Which exchanges can a bucket pay for?
 * [`BUCKET_GRAPH`](batches/BUCKET_GRAPH.md) — Correcting guessed comparisons using only set extrema
 * [`BUCKET_PROBES`](prediction/BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`BUCKET_RETENTION`](adaptive-tests/BUCKET_RETENTION.md) — How much of a prediction can we contract?
