@@ -920,6 +920,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RIVALS`](rivals/RIVALS.md) — Which two labels compete?
 * [`RIVAL_BLOCKS`](rivals/RIVAL_BLOCKS.md) — Find the last rival outside the public graph
 * [`RIVAL_DRAIN`](layouts/RIVAL_DRAIN.md) — Learning where the groups compete
+* [`RIVAL_ENVELOPE`](rivals/RIVAL_ENVELOPE.md) — Perfect pairing after sorting disjoint groups
 * [`RIVAL_RECURSION`](rivals/RIVAL_RECURSION.md) — Pay for rival discovery again on a smaller set of priorities
 * [`RIVAL_SHIFTS`](rivals/RIVAL_SHIFTS.md) — How many rival patterns fit in fixed trees?
 * [`ROBUST_CELLS`](exchanges/ROBUST_CELLS.md) — Robust matching when one order puts its basis first

@@ -1,5 +1,7 @@
 # Perfect pairing after arbitrary comparisons
 
+[Pairing after sorting disjoint lists](RIVAL_ENVELOPE.md) transfers unrestricted transport bounds to perfect matchings avoiding known comparisons, including O(√k) loss on k arbitrary chains.
+
 Let U,V extend the known comparison order P. Their greedy minimum
 bases B,C differ on X = B − C and Y = C − B, of size d > 0 each.
 Write H = ⌈log₂(2d)⌉. There is a distribution on **perfect** matchings

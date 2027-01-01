@@ -44,6 +44,7 @@
 * [`RELEASE_GAP`](RELEASE_GAP.md) — Splitting before or after a random minor
 * [`RIVALS`](RIVALS.md) — Which two labels compete?
 * [`RIVAL_BLOCKS`](RIVAL_BLOCKS.md) — Find the last rival outside the public graph
+* [`RIVAL_ENVELOPE`](RIVAL_ENVELOPE.md) — Perfect pairing after sorting disjoint groups
 * [`RIVAL_RECURSION`](RIVAL_RECURSION.md) — Pay for rival discovery again on a smaller set of priorities
 * [`RIVAL_SHIFTS`](RIVAL_SHIFTS.md) — How many rival patterns fit in fixed trees?
 * [`SCALE_BARRIER`](SCALE_BARRIER.md) — Why one set of Gaussian mask prices pays for every scale

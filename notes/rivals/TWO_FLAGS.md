@@ -1,5 +1,7 @@
 # Two orders, one comparison per rank
 
+[Pairing after sorting disjoint lists](RIVAL_ENVELOPE.md) transfers unrestricted transport bounds to perfect matchings avoiding known comparisons, including O(√k) loss on k arbitrary chains.
+
 Fix a matroid M of rank r and two lists p,q, each a permutation of its
 labels. They are advice, known before looking at weights. Break weight
 ties by label throughout.

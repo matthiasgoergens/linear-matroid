@@ -280,6 +280,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   when each set is an ideal. [Perfect pairings](notes/rivals/IDEAL_SPLIT.md)
   cost O(log³(2d)) on all ideals. Can we reach the square root
   logarithm or remove the dependence on d for two chains?
+  [Assignment envelopes](notes/rivals/RIVAL_ENVELOPE.md) give a constant
+  for two chains after sorting disjoint lists. Can the same analysis
+  tolerate comparisons between lists?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

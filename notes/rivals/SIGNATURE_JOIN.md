@@ -1,5 +1,7 @@
 # Pairing across partitions without requiring a direct exchange
 
+[Pairing after sorting disjoint lists](RIVAL_ENVELOPE.md) transfers unrestricted transport bounds to perfect matchings avoiding known comparisons, including O(√k) loss on k arbitrary chains.
+
 [Two orders](TWO_FLAGS.md) need at most one fixed comparison per rank under a front promise. Without exchange or comparison constraints, pairing costs factor one on two chains and [constant loss](CONE_PRICES.md) on any fixed number of chains.
 
 Take two possible minimum bases B,C after the known comparisons P.

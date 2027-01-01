@@ -1264,3 +1264,4 @@ import LinearMatroid.PartialForest
 import LinearMatroid.LogPrices
 import LinearMatroid.CoreRivals
 import LinearMatroid.IdealSplit
+import LinearMatroid.RivalEnvelope

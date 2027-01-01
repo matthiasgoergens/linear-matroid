@@ -5375,3 +5375,14 @@ open LinearMatroid
 #print axioms IdealSplit.refund
 #print axioms IdealSplit.step
 #print axioms IdealSplit.rounds
+#print axioms RivalEnvelope.bridge
+#print axioms RivalEnvelope.active
+#print axioms RivalEnvelope.lipschitz
+#print axioms RivalEnvelope.selectedLeft
+#print axioms RivalEnvelope.selectedRight
+#print axioms RivalEnvelope.conflict
+#print axioms RivalEnvelope.threshold
+#print axioms RivalEnvelope.budget
+#print axioms RivalEnvelope.integrated
+#print axioms RivalEnvelope.shortcut
+#print axioms RivalEnvelope.buffered
