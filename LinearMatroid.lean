@@ -1278,3 +1278,4 @@ import LinearMatroid.PacketReplay
 import LinearMatroid.StrataReplay
 import LinearMatroid.BlockReplay
 import LinearMatroid.DownsetReplay
+import LinearMatroid.PairedDelay

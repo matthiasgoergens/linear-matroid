@@ -5442,3 +5442,7 @@ open LinearMatroid
 #print axioms DownsetReplay.Delay.before
 #print axioms DownsetReplay.retained
 #print axioms DownsetReplay.persists
+#print axioms PairedDelay.late
+#print axioms PairedDelay.sandwich
+#print axioms PairedDelay.own
+#print axioms PairedDelay.half

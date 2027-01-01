@@ -1,5 +1,7 @@
 # One preparation with overlapping blocks on both sides
 
+[Paired delays](PAIRED_DELAY.md) pay for unresolved keys by disagreement on one shared sample and improve the exponent for imperfect one-sided cutoffs.
+
 [Downset replay](DOWNSET_REPLAY.md) removes the reverse cutoff family by recursing on fewer keys while keeping the original matroid and order promise.
 
 A label can have several reasons to lose. For example an applicant

@@ -1,5 +1,7 @@
 # Exact optimisation from one bound on simultaneous parallel pairs
 
+[Paired delays](../packets/PAIRED_DELAY.md) pay for unresolved keys by disagreement on one shared sample and improve the exponent for imperfect one-sided cutoffs.
+
 [Frontier cubes](../adaptive-tests/FRONTIER_CUBES.md) show that a linear budget needs unboundedly many batches to force bounded K.
 
 [Swap repair](SWAP_REPAIR.md) also uses the number of sensitive adjacent swaps to reduce the cost when K is large.

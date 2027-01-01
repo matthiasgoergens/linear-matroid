@@ -1,5 +1,7 @@
 # One-sided cutoff rules suffice
 
+[Paired delays](PAIRED_DELAY.md) pay for unresolved keys by disagreement on one shared sample and improve the exponent for imperfect one-sided cutoffs.
+
 A single family of overlapping blocks can explain why labels lose.
 No reverse family is needed. The central step is to recurse on
 **fewer prices on the original matroid**. Merely deleting unsampled
