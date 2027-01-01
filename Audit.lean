@@ -5227,3 +5227,9 @@ open LinearMatroid
 #print axioms CopyCut.mistake
 #print axioms CopyCut.firstHit
 #print axioms CopyCut.flags
+#print axioms CutAtoms.splitSize
+#print axioms CutAtoms.splitCut
+#print axioms CutAtoms.partition
+#print axioms CutAtoms.trees
+#print axioms CutAtoms.gapBound
+#print axioms CutAtoms.endpoints

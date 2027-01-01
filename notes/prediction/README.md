@@ -21,6 +21,7 @@
 * [`CRITICAL_DENSITY`](CRITICAL_DENSITY.md) — A critical rank fraction for partial prediction
 * [`CROSS_CONTEXT`](CROSS_CONTEXT.md) — Learning how blocks interact from a random cut
 * [`CROSS_TESTS`](CROSS_TESTS.md) — Comparing many potential exchanges together
+* [`CUT_ATOMS`](CUT_ATOMS.md) — Screening a hidden cut at intermediate degrees
 * [`CUT_ENTROPY`](CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
 * [`DECISION_TEST`](DECISION_TEST.md) — What would decide the linear comparison question?
 * [`DUEL_BATCH`](DUEL_BATCH.md) — Linear lists of approximate bases

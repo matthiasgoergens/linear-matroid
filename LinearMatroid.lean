@@ -1234,3 +1234,4 @@ import LinearMatroid.QuotaFrame
 import LinearMatroid.SwitchLists
 import LinearMatroid.SlotLists
 import LinearMatroid.CopyCut
+import LinearMatroid.CutAtoms

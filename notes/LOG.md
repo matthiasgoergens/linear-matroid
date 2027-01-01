@@ -1,5 +1,7 @@
 # Research log
 
+[Screening sparse cuts](prediction/CUT_ATOMS.md) replaces the logarithmic degree threshold by the repair factor P under small-set expansion. Two samples and a count of cycles leave a constant menu of predictions.
+
 [Copying membership](prediction/COPY_CUT.md) gives linear comparisons if the improving graph has high nonzero degrees and only O(n) edges across the hidden winner cut. The decoder corrects sources before copying their bits.
 
 [Slot shortlists](certificates/SLOT_LISTS.md) combine two-ended trimming with component rank losses for any reference basis. Linear total matched positions and small loss give O(n log₂(2+log* n)) expected comparisons.

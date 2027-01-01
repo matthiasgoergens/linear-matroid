@@ -221,6 +221,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   comparisons when few improving edges cross the winner cut and
   nonzero degrees are large. Can we handle intermediate degrees
   without describing every low-degree label?
+  [Cut screening](notes/prediction/CUT_ATOMS.md) reaches the repair
+  scale under expansion on small sets. Can we resolve many pieces
+  jointly when expansion fails?
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

@@ -177,3 +177,6 @@ cut can have many vertices of intermediate degree. Treating them
 all as rare exceptions would invalidate the scan or description
 bounds. A useful next target is to combine different degree scales
 without having to describe each low-degree membership separately.
+
+[Screening small cuts](CUT_ATOMS.md) reduces the threshold from
+P log n to P with a degree bound and small-set expansion.
