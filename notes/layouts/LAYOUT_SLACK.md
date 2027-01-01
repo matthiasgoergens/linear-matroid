@@ -1,5 +1,7 @@
 # How far does the optimum travel in a public order?
 
+[Transferring forecasts across cuts](MASK_SCALE_TRANSFER.md) extends the layout area bound to trees and gives linear comparisons under a uniform budget over bases.
+
 [Dyadic rectangle completion](TILE_PIVOT.md) gives linear expected
 comparisons for representable matroids when one prescribed release
 per level has linear area. The final optimum alone need not control

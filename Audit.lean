@@ -5481,3 +5481,7 @@ open LinearMatroid
 #print axioms BufferedLayout.window
 #print axioms BufferedLayout.move
 #print axioms BufferedLayout.scanBound
+#print axioms MaskScaleTransfer.via
+#print axioms MaskScaleTransfer.transfer
+#print axioms MaskScaleTransfer.nextVolume
+#print axioms MaskScaleTransfer.quadratic

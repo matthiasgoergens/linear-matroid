@@ -14,6 +14,7 @@
 * [`LAYOUT_SLACK`](LAYOUT_SLACK.md) — How far does the optimum travel in a public order?
 * [`LOCAL_GUARD`](LOCAL_GUARD.md) — Retain local competitors permanently during thinning
 * [`LOSER_COVER`](LOSER_COVER.md) — When almost everyone has a reciprocal partner
+* [`MASK_SCALE_TRANSFER`](MASK_SCALE_TRANSFER.md) — Reusing predictions across unrelated cuts
 * [`MINOR_WALK`](MINOR_WALK.md) — Sparse predictions along a branching tree of minor updates
 * [`ORDERED_MATRIX`](ORDERED_MATRIX.md) — The part of a representation that matters in one order
 * [`RELEASE`](RELEASE.md) — Random release, sorting and LP prices

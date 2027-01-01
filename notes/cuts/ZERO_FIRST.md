@@ -1,5 +1,7 @@
 # Additive refinement for every matroid
 
+[Transferring forecasts across cuts](../layouts/MASK_SCALE_TRANSFER.md) extends the layout area bound to trees and gives linear comparisons under a uniform budget over bases.
+
 **Update.** [Hidden subsequences](../lower-bounds/HIDDEN_CHAIN.md) allow advice to
 order just the winners, or just the errors of a reference prediction.
 

@@ -569,6 +569,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MASK_REFINE`](cuts/MASK_REFINE.md) — Random priorities and a constant bound over the reals
 * [`MASK_REPLAY`](sampling/MASK_REPLAY.md) — Moving comparisons before a random restriction
 * [`MASK_SCALE`](channels/MASK_SCALE.md) — Use the variance of the mask as well as the variance of the answer
+* [`MASK_SCALE_TRANSFER`](layouts/MASK_SCALE_TRANSFER.md) — Reusing predictions across unrelated cuts
 * [`MASK_SWITCH`](channels/MASK_SWITCH.md) — Switching whole blocks between bases
 * [`MASK_TRANSPORT`](cuts/MASK_TRANSPORT.md) — Pairing basis disagreements by the cost of separating them
 * [`MASK_UNION`](channels/MASK_UNION.md) — Amplify rare bits before choosing neighbourhoods
