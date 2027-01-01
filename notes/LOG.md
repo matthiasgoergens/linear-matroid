@@ -1,5 +1,7 @@
 # Research log
 
+[Overlapping groups](projections/NOMINATION_DEADLINE.md) retain the logarithmic saving with an additive penalty for missed winners and allow local branching bounds.
+
 [Random representatives](projections/NOMINATION_DEPTH.md) save a logarithmic factor in the group charge for binary matroids with zero uncovered mass.
 
 [Nomination tails](projections/NOMINATION_TAIL.md) skip long collision paths by dropping representatives and charge the remaining rank to fractional group overlap.

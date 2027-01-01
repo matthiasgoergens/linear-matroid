@@ -5473,3 +5473,7 @@ open LinearMatroid
 #print axioms NominationTail.tail
 #print axioms NominationDepth.capacity
 #print axioms NominationDepth.progress
+#print axioms NominationDeadline.pairRun
+#print axioms NominationDeadline.deadline
+#print axioms NominationDeadline.momentStep
+#print axioms NominationDeadline.rareTail

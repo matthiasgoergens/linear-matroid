@@ -1,5 +1,7 @@
 # Random representatives reveal a path of splits
 
+[Overlapping groups](NOMINATION_DEADLINE.md) retain the logarithmic saving with an additive penalty for missed winners and allow local branching bounds.
+
 Use [nomination rounds](NOMINATION_TAIL.md) with one change.
 Independently pick a uniform representative for each distinct
 nominee, freshly each round. The algorithm needs no representation.

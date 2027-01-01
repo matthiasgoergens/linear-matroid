@@ -62,6 +62,7 @@
 * [`MERGE_WALK`](MERGE_WALK.md) — How far does the running answer move?
 * [`MIDDLE_CUTS`](MIDDLE_CUTS.md) — Where the sparse release argument stops
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
+* [`NOMINATION_DEADLINE`](NOMINATION_DEADLINE.md) — Random representatives with overlapping groups
 * [`NOMINATION_DEPTH`](NOMINATION_DEPTH.md) — Random representatives reveal a path of splits
 * [`NOMINATION_TAIL`](NOMINATION_TAIL.md) — Skipping a chain of repeated nominations
 * [`NOMINEE_DRIFT`](NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
