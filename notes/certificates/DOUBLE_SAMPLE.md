@@ -222,3 +222,5 @@ inequality. The matroid arguments and comparison analysis are
 written proofs. A [regression](../../scripts/check_double_sample.py)
 checks both samples, the residual contractions, moments, losses and
 collision charge on 500 random binary families.
+
+[Revalidation](REVALIDATE.md) reopens suspect rows and repeats with a smaller key sample, reaching n/P^δ rows for every fixed δ > 0.

@@ -42,6 +42,7 @@
 * [`PROJECTION_TREE`](PROJECTION_TREE.md) — A limit on collecting winners from small row projections
 * [`PROXY_LOAD`](PROXY_LOAD.md) — Change the matroid before counting the exchanges
 * [`RANK_PILOT`](RANK_PILOT.md) — Paying for rank instead of the number of cheaper keys
+* [`REVALIDATE`](REVALIDATE.md) — Reopen a row when its filtered answer fails a check
 * [`ROWS`](ROWS.md) — Combining nominations from different bases
 * [`ROW_BLOCKS`](ROW_BLOCKS.md) — Keep any rows and pay only for suspended columns
 * [`ROW_DEFECT`](ROW_DEFECT.md) — When can several row minima be wrong together?

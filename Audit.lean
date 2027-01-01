@@ -5273,3 +5273,4 @@ open LinearMatroid
 #print axioms DoubleSample.misses
 #print axioms DoubleSample.spill
 #print axioms DoubleSample.insertTotal
+#print axioms Revalidate.stable

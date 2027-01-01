@@ -38,6 +38,15 @@ def check(rng):
     hidden = rng.randrange(E+1)
     clean = [greedy(r, E ^ hidden) for r in rows]
     bad = [[0]*len(unions) for _ in range(E+1)]
+    # Keys that can win after any deletions preserving the clean basis.
+    possible = []
+    for r, g in zip(rows, clean):
+        envelope = sum(x for x in KEYS if x & greedy(r, g | x))
+        for live in range(E+1):
+            if not g & ~live:
+                assert greedy(r, live) == greedy(r, live & envelope)
+        possible.append(envelope)
+    unstable = [[0]*len(unions) for _ in range(E+1)]
     spill = 0
     for a, u in enumerate(unions):
         lengths = [0]*K
@@ -55,6 +64,7 @@ def check(rng):
                 for x in KEYS:
                     if not x & shared:
                         assert (x & extra) == (x & greedy(v, (s | x) ^ f, f))
+                unstable[s][a] += bool(possible[i] & ~lights)
                 bad[s][a] += (clean[i] & ~lights).bit_count()
                 if s == E and not clean[i] & f:
                     spill += greedy(rows[i], E ^ f) != clean[i]
@@ -63,6 +73,7 @@ def check(rng):
             assert lengths[i] <= (E+1)*2*d
             assert squares[i] <= (E+1)*(4*d*d+2*d)
     for s in range(E+1):
+        assert sum(unstable[s]) <= 2*len(unions)*(hidden & s).bit_count()
         assert sum(bad[s]) <= 2*len(unions)*(hidden & s).bit_count()
     assert spill <= 2*len(unions)*hidden.bit_count()
 
