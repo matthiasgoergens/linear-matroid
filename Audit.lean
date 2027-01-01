@@ -5095,3 +5095,7 @@ open LinearMatroid
 #print axioms CountBands.movement
 #print axioms CountBands.twice
 #print axioms CountBands.stage
+#print axioms PriceBrackets.compareMin
+#print axioms PriceBrackets.clipped
+#print axioms PriceBrackets.movement
+#print axioms PriceBrackets.stage

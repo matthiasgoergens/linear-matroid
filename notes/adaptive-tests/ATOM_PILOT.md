@@ -1,5 +1,7 @@
 # Sample the constraints too
 
+[Two price bounds per sample](../repair/PRICE_BRACKETS.md) handle repeated keys by shifting the hidden modular cost before minimisation.
+
 [Slicing the presentation](ATOM_SLICES.md) extends this comparison
 bound to all minors and charges disjoint slices together.
 

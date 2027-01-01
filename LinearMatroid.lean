@@ -1207,3 +1207,4 @@ import LinearMatroid.RunBands
 import LinearMatroid.RunNetwork
 import LinearMatroid.NetworkShift
 import LinearMatroid.CountBands
+import LinearMatroid.PriceBrackets

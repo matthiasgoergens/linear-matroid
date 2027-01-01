@@ -14,6 +14,7 @@
 * [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another
 * [`PREDICT`](PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation
 * [`PREFIX_REPAIR`](PREFIX_REPAIR.md) — One round improves every deficient prefix
+* [`PRICE_BRACKETS`](PRICE_BRACKETS.md) — Solve two perturbed samples to bracket many counts
 * [`PRICE_ROUNDS`](PRICE_ROUNDS.md) — Exact repair with a subpolynomial price for dense errors
 * [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
 * [`RANK_LIST`](RANK_LIST.md) — Catch any positive fraction of the winners in a short list

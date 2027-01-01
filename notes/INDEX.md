@@ -724,6 +724,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRICED_WITNESS`](certificates/PRICED_WITNESS.md) — Charging witnesses without finding the first pivot
 * [`PRICE_BANDS`](prices/PRICE_BANDS.md) — Guaranteed price bands from comparisons
 * [`PRICE_BLOCKS`](ideals/PRICE_BLOCKS.md) — Optimising with hidden prices at block boundaries
+* [`PRICE_BRACKETS`](repair/PRICE_BRACKETS.md) — Solve two perturbed samples to bracket many counts
 * [`PRICE_BRIDGE`](trees/PRICE_BRIDGE.md) — Local prices without locally sorted weights
 * [`PRICE_BUCKETS`](projections/PRICE_BUCKETS.md) — Evaluating a dense graph of shortcuts by price intervals
 * [`PRICE_BUDGET`](trees/PRICE_BUDGET.md) — A smaller budget for simultaneous tree comparisons

@@ -1,5 +1,7 @@
 # Widen count predictions before paying for the full problem
 
+[Bracketing hidden prices](PRICE_BRACKETS.md) extends the square-root reduction to competing teams and projected sums of submodular functions.
+
 Consider V occurrences of m distinct keys in an arbitrary matroid,
 with public tie breaking. Use the same model as [row sampling](../batches/ROW_SKETCH.md).
 We pay separately for comparisons of keys and for total ground size
