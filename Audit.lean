@@ -5265,3 +5265,6 @@ open LinearMatroid
 #print axioms HiddenSlots.decompose
 #print axioms HiddenSlots.collisions
 #print axioms HiddenSlots.nextPilot
+#print axioms CollisionLists.load
+#print axioms CollisionLists.retired
+#print axioms CollisionLists.cumulative

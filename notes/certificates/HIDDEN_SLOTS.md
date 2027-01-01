@@ -152,3 +152,7 @@ edges together number O_t(n), and the same repair finishes the proof.
 
 The [Lean file](../../LinearMatroid/HiddenSlots.lean) also checks
 the collision count and one step of the expected recurrence.
+
+[Collision lists](COLLISION_LISTS.md) extend the schedule to bounded
+clean load and bound the total pilot volume independently of the
+number of rounds.

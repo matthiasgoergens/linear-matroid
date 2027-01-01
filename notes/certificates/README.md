@@ -8,6 +8,7 @@
 * [`BLOCKER_MENU`](BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong
 * [`CAPACITY_MENU`](CAPACITY_MENU.md) — Choosing a reference basis while allowing two improvements per outsider
 * [`CAPPED_PIVOT`](CAPPED_PIVOT.md) — Stop expensive comparison covers early
+* [`COLLISION_LISTS`](COLLISION_LISTS.md) — Pay for each shared blocker once
 * [`CONTEXT_SUSPEND`](CONTEXT_SUSPEND.md) — How many suspended labels could win together?
 * [`DENSE_RANK_COVER`](DENSE_RANK_COVER.md) — Finding a hidden contraction by its private neighbours
 * [`EDGE_SAMPLE`](EDGE_SAMPLE.md) — Finding a sparse remainder behind hidden vertices

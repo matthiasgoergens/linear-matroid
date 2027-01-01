@@ -237,6 +237,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Middle copies](notes/prediction/MIDDLE_COPIES.md) obstruct an
   argument from support alone. Can [collision sampling](notes/certificates/HIDDEN_SLOTS.md)
   handle n/P shared blockers without extra rounds?
+  [Compressed lists](notes/certificates/COLLISION_LISTS.md) reach
+  this scale with extra rounds if the total number of eligibility
+  patterns scanned stays linear. Can we avoid those repeated scans?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

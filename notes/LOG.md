@@ -1,5 +1,7 @@
 # Research log
 
+[Collision lists](certificates/COLLISION_LISTS.md) charge each blocker once for bounded clean load. Compressing identical eligibility patterns reaches n/P blockers in linear comparisons when patterns shrink with the active rows.
+
 [Hidden slot competitors](certificates/HIDDEN_SLOTS.md) allow unequal shortlists and a shared unknown blocker set. Following collisions improves the unit-list bound.
 
 [Middle copies](prediction/MIDDLE_COPIES.md) classify two-unit presentations with matroid support and show how both easy support passes can leave any matroid.
