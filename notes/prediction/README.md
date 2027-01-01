@@ -74,6 +74,7 @@
 * [`RARE_SCALE`](RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits
 * [`REBASE`](REBASE.md) — Which part of a random minor should we keep?
 * [`RECORD_RATE`](RECORD_RATE.md) — What would the hardest priors have to look like?
+* [`REGION_EXCHANGES`](REGION_EXCHANGES.md) — Local votes from exchanges
 * [`REGION_VOTES`](REGION_VOTES.md) — Decode regions by sampling matroid problems
 * [`RELEASE_TAIL`](RELEASE_TAIL.md) — How likely is a random contraction to miss a set of winners?
 * [`REPORT_GAME`](REPORT_GAME.md) — A two-way test for the general linear-comparison question

@@ -196,3 +196,6 @@ are written proofs. A [regression](../../scripts/check_region_votes.py)
 checks all 256 interior patterns on ten positions at three widths.
 The missing step for arbitrary matroids is to produce inexpensive
 votes when good row samplers do not follow from connectivity.
+
+[Exchange lifting](REGION_EXCHANGES.md) gives another structural test
+and handles dispersed sums even with large connectivity.

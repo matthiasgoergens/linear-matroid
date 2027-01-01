@@ -1,5 +1,7 @@
 # Research log
 
+[Local exchanges](prediction/REGION_EXCHANGES.md) bound the error of regional votes even at high connectivity. Dispersed rank summands give expected O(n + Pk) comparisons with k minority labels.
+
 [Sampling local votes](prediction/REGION_VOTES.md) decodes nearly unanimous regions using fractional rows with different weights per occurrence. All common order-statistic sweeps together can leave exponentially many optima.
 
 [Hidden regions](prediction/CUT_REGIONS.md) recover an unbounded partition up to O(n/d) vertices, then solve one sparse assignment across it. A second decoder amplifies regional votes in arbitrary matroids.

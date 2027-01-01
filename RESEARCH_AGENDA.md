@@ -227,7 +227,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   the regions for arbitrary matroids without a local vote margin?
   [Fractional votes](notes/prediction/REGION_VOTES.md) suffice with
   dispersed coverage and low row error. Can we find such votes
-  beyond the connectivity test? Common order-statistic sweeps fail.
+  beyond the connectivity test? [Exchange lifting](notes/prediction/REGION_EXCHANGES.md)
+  works for dispersed sums with interchangeable labels. Can we
+  dispense with symmetry? Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

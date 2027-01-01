@@ -5246,3 +5246,8 @@ open LinearMatroid
 #print axioms RegionVotes.majority
 #print axioms RegionVotes.interior
 #print axioms RegionVotes.sweeps
+#print axioms RegionExchanges.transport
+#print axioms RegionExchanges.holes
+#print axioms RegionExchanges.integralLift
+#print axioms RegionExchanges.exchange
+#print axioms RegionExchanges.minority
