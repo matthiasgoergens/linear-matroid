@@ -11,6 +11,7 @@
 * [`CLONE_BATCH`](CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
 * [`CONE_PRICES`](CONE_PRICES.md) — Simultaneous pairing for any fixed number of chains
 * [`CONTEXT_TRANSFER`](CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
+* [`CORE_RIVALS`](CORE_RIVALS.md) — Freeze a vertex cover to one answer
 * [`CYCLE_SWEEP`](CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`FACE_BUDGET`](FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FIVE_PATHS`](FIVE_PATHS.md) — Five disjoint covers and a treewidth finish

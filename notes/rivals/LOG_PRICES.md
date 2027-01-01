@@ -1,5 +1,7 @@
 # The sharp cost of pairing across k chains
 
+[Freezing the cover](CORE_RIVALS.md) improves the cost of partial pairing after comparisons to O(√log(2d) · m/(d−m+1)), with √k in place of √log(2d) for k chains of ideals.
+
 For any two bases X,Y of any finite matroid and any k ≥ 1 chains of
 sets there is a distribution on **perfect** pairings X − Y to Y − X
 with

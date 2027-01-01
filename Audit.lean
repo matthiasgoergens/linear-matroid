@@ -5361,3 +5361,7 @@ open LinearMatroid
 #print axioms LogPrices.cauchy
 #print axioms LogPrices.single
 #print axioms LogPrices.barrier
+#print axioms CoreRivals.retain
+#print axioms CoreRivals.discard
+#print axioms CoreRivals.residual
+#print axioms CoreRivals.threshold

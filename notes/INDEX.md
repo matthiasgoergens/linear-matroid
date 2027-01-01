@@ -210,6 +210,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`COPY_CUT`](prediction/COPY_CUT.md) — Copy membership along hidden comparison edges
 * [`CORE_PRODUCT`](structure/CORE_PRODUCT.md) — How much difficulty survives connecting the pieces?
 * [`CORE_REPAIR`](repair/CORE_REPAIR.md) — New winners pay for releasing the rows
+* [`CORE_RIVALS`](rivals/CORE_RIVALS.md) — Freeze a vertex cover to one answer
 * [`COUNT_BANDS`](repair/COUNT_BANDS.md) — Widen count predictions before paying for the full problem
 * [`COUNT_CAPS`](batches/COUNT_CAPS.md) — Cap the error in the counts, not in the assignments
 * [`COUNT_COVER`](batches/COUNT_COVER.md) — Distinguish changes of greedy counts without fitting their values

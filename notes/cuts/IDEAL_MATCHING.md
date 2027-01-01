@@ -1,5 +1,7 @@
 # A perfect pairing that avoids known comparisons
 
+[Freezing the cover](../rivals/CORE_RIVALS.md) improves the cost of partial pairing after comparisons to O(√log(2d) · m/(d−m+1)), with √k in place of √log(2d) for k chains of ideals.
+
 [Partial pairings after comparisons](../rivals/IDEAL_RIVALS.md) work on every matroid,
 require opposite shores and avoid all known comparisons. At fixed
 coverage below one the cost is O(√log d) per unit of ideal slack.

@@ -275,8 +275,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   for two partitions and logarithmic loss for two trees before comparisons.
 * [Two orders](notes/rivals/TWO_FLAGS.md) give a fixed list of r tests.
   Can we choose the lists cheaply so that few winners are missed?
-  Can the [sharp √k bound for k chains](notes/rivals/LOG_PRICES.md) survive
-  prior comparisons when each set is an ideal?
+  The [sharp √k bound for k chains](notes/rivals/LOG_PRICES.md)
+  survives prior comparisons for [fixed fractional coverage](notes/rivals/CORE_RIVALS.md)
+  when each set is an ideal. Does it hold for perfect pairings too?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)
