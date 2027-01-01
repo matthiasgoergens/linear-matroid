@@ -1,5 +1,7 @@
 # Research log
 
+[A directed cut](prediction/DUEL_CUT.md) gives linear comparison duels for small maximum cuts or large median cuts. Greedy joint extensions expose the paired case.
+
 [Three-edge shortcuts](rivals/THREE_HOP.md) charge repeated batches of rival comparisons only for missing corners of three-edge paths split by the mask.
 
 [Pairing after sorting disjoint lists](rivals/RIVAL_ENVELOPE.md) transfers unrestricted transport bounds to perfect matchings avoiding known comparisons, including O(√k) loss on k arbitrary chains.

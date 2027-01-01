@@ -1,5 +1,7 @@
 # Putting outsiders in the wrong gaps, safely
 
+[A directed cut](DUEL_CUT.md) gives linear comparison duels for small maximum cuts or large median cuts. Greedy joint extensions expose the paired case.
+
 [Parallel sampling](PARALLEL_SLOTS.md) gives a round trade-off and a linear expected comparison bound for a single threshold in logarithmic rounds.
 
 The [prescribed-anchor duel](ANCHOR_BARRIER.md) needs Θ(m³) comparisons

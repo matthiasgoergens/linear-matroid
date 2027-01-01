@@ -283,6 +283,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DROP_MERGE`](batches/DROP_MERGE.md) — Exact greedy increments priced by marginal drops
 * [`DUAL_BARRIER`](lower-bounds/DUAL_BARRIER.md) — Alternating the two price completions
 * [`DUEL_BATCH`](prediction/DUEL_BATCH.md) — Linear lists of approximate bases
+* [`DUEL_CUT`](prediction/DUEL_CUT.md) — A directed cut finds rival comparisons without sorting
 * [`DUEL_RACE`](prediction/DUEL_RACE.md) — A randomised test of two approximate bases
 * [`DUEL_SAMPLE`](prediction/DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
 * [`EDGE_SAMPLE`](certificates/EDGE_SAMPLE.md) — Finding a sparse remainder behind hidden vertices

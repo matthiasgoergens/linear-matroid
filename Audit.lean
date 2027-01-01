@@ -5390,3 +5390,9 @@ open LinearMatroid
 #print axioms ThreeHop.shortcut
 #print axioms ThreeHop.marked
 #print axioms ThreeHop.congestion
+#print axioms DuelCut.fullGain
+#print axioms DuelCut.parallel
+#print axioms DuelCut.unique
+#print axioms DuelCut.pairs
+#print axioms DuelCut.votes
+#print axioms DuelCut.duel

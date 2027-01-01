@@ -1,5 +1,7 @@
 # Exactly how many labels must a duel inspect with prescribed anchors?
 
+[A directed cut](DUEL_CUT.md) gives linear comparison duels for small maximum cuts or large median cuts. Greedy joint extensions expose the paired case.
+
 [Adaptive interpolation](SPAN_SLOTS.md) achieves O(m log(m+1)) comparisons
 at the minimum anchor count for every matroid.
 

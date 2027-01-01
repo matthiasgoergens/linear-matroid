@@ -1266,3 +1266,4 @@ import LinearMatroid.CoreRivals
 import LinearMatroid.IdealSplit
 import LinearMatroid.RivalEnvelope
 import LinearMatroid.ThreeHop
+import LinearMatroid.DuelCut
