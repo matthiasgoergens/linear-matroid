@@ -1,5 +1,7 @@
 # Research log
 
+[Random representatives](projections/NOMINATION_DEPTH.md) save a logarithmic factor in the group charge for binary matroids with zero uncovered mass.
+
 [Nomination tails](projections/NOMINATION_TAIL.md) skip long collision paths by dropping representatives and charge the remaining rank to fractional group overlap.
 
 [Propagation of collisions](projections/COLLISION_WAVE.md) bounds the cost of joint projections by repeated nominations and the spread to hidden groups by their total overlap per round.

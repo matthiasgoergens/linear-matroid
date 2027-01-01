@@ -5471,3 +5471,5 @@ open LinearMatroid
 #print axioms CollisionWave.unpaid
 #print axioms NominationTail.bill
 #print axioms NominationTail.tail
+#print axioms NominationDepth.capacity
+#print axioms NominationDepth.progress

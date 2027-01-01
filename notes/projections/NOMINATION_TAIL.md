@@ -1,5 +1,7 @@
 # Skipping a chain of repeated nominations
 
+[Random representatives](NOMINATION_DEPTH.md) save a logarithmic factor in the group charge for binary matroids with zero uncovered mass.
+
 A [collision](COLLISION_WAVE.md) can travel through r rows even
 when there is just one winner left to find. There is a shortcut
 when starting from singleton rows. Use the [representative
