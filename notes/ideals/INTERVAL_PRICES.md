@@ -1,5 +1,7 @@
 # One price for many nearby quotas
 
+[Batched local orders](RUN_BATCH.md) also work without bounded individual runs and give linear comparisons for linear total edits at fixed depth.
+
 [Packing depth](RUN_PACKING.md) now gives expected linear comparisons for the fixed-run case. The local exchange lemma below also applies to arbitrary groups without a bound on changes inside the group.
 
 Take any matroid given by upper quotas on sets of labels. Order the

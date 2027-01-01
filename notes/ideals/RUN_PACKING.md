@@ -1,5 +1,7 @@
 # Bounded runs give linear comparisons
 
+[Local comparison batches](RUN_BATCH.md) give O(n log₂(2+log* n)) for bounded average runs, and linear comparisons for linear total edits on a fixed-depth tree.
+
 Suppose independence in a known matroid is given by upper quotas on
 subsets. Order these rows in any public way. For label x let dₓ be
 the number of runs of consecutive rows containing x. Put d = max dₓ.

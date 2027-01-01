@@ -1,5 +1,7 @@
 # Research log
 
+[Batching quota comparisons](ideals/RUN_BATCH.md) gives linear expected comparisons for linear total changes on a fixed-depth tree. With only linear total runs the factor per label is now O(log(2+log* n)).
+
 [Run counts bound packing depth](ideals/RUN_PACKING.md). This gives exact linear expected comparisons for every fixed run bound and even for bounded p-th moment with any fixed p > 1.
 
 [Shared cutoffs for nearby quotas](ideals/INTERVAL_PRICES.md) replace a charge per row by local solves on changing labels. Bounded runs per label allow repeated reduction to problems of size L(n)².

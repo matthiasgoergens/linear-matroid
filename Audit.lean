@@ -5073,3 +5073,8 @@ open LinearMatroid
 #print axioms RunPacking.bound
 #print axioms RunPacking.privateQuota
 #print axioms RunPacking.levels
+#print axioms RunBatch.protects
+#print axioms RunBatch.skips
+#print axioms RunBatch.tangent
+#print axioms RunBatch.shrink
+#print axioms RunBatch.rates
