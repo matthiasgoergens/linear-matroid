@@ -39,6 +39,7 @@
 * [`LATE_SUPPORT`](LATE_SUPPORT.md) — Making the last competitor lose
 * [`LIVE_CYCLES`](LIVE_CYCLES.md) — Only cycles that coexist at a price cut need to agree
 * [`LOCAL_BATCHES`](LOCAL_BATCHES.md) — Run different parts of the exchange graph on different clocks
+* [`LOCAL_ROWS`](LOCAL_ROWS.md) — Linear comparisons from locally sorted exchange neighbourhoods
 * [`LONG_DETOURS`](LONG_DETOURS.md) — Short paths really can lose a logarithm
 * [`MARK_SPAN`](MARK_SPAN.md) — Reordering across marks using a small matroid
 * [`MIXED_TESTS`](MIXED_TESTS.md) — Change the common basis before testing

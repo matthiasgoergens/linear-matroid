@@ -5612,3 +5612,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainLosers.maximise
 #print axioms LinearMatroid.ChainLosers.charge
 #print axioms LinearMatroid.ChainLosers.bound
+#print axioms LinearMatroid.LocalRows.witness
+#print axioms LinearMatroid.LocalRows.nest
+#print axioms LinearMatroid.LocalRows.separate
+#print axioms LinearMatroid.LocalRows.tieNest
+#print axioms LinearMatroid.LocalRows.halve

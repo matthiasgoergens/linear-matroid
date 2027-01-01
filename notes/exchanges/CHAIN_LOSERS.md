@@ -1,5 +1,7 @@
 # A sorted chain pays only for actual competitors
 
+[Local rows](LOCAL_ROWS.md) remove the global chain requirement. Each competitor can use its own sorted lists of targets.
+
 Let C be a chain in the known partial order P. Minimise in any
 matroid, with strict priorities after public tie breaking. Write W
 for the union of all [possible exchange](SWAP_COMPONENTS.md)

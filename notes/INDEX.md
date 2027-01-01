@@ -568,6 +568,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LOCAL_RECORD`](prediction/LOCAL_RECORD.md) — A hard prior at the scale of a single label
 * [`LOCAL_RELEASE`](projections/LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`LOCAL_REPAIR`](certificates/LOCAL_REPAIR.md) — Local repair after near-sorting
+* [`LOCAL_ROWS`](exchanges/LOCAL_ROWS.md) — Linear comparisons from locally sorted exchange neighbourhoods
 * [`LOCAL_SIGNAL`](prediction/LOCAL_SIGNAL.md) — Localising a pivot comparison by contracting the outside winners
 * [`LOCAL_SORT`](lower-bounds/LOCAL_SORT.md) — Sorting selected neighbourhoods to find short proofs
 * [`LOCAL_TIMES`](trees/LOCAL_TIMES.md) — Learning from nearly full sets in an arbitrary matroid

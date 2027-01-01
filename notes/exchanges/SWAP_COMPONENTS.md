@@ -1,5 +1,7 @@
 # Which pairs can still change the optimum?
 
+[Locally sorted neighbourhoods](LOCAL_ROWS.md) suffice for deterministic linear comparisons when their widths are bounded.
+
 [Direct exchanges](DIRECT_EXCHANGE.md) show that every changed
 winner has an oppositely changed neighbour. Membership bits on
 any exchange cover determine the entire optimal basis.

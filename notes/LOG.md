@@ -1,5 +1,7 @@
 # Research log
 
+[Local sorted rows](exchanges/LOCAL_ROWS.md) give deterministic O(nk log(2k)) additional comparisons when each possible-exchange neighbourhood has width at most k. For arbitrary targets, two passes bound the entire uncertainty set using only incoming row covers.
+
 [One bit per competitor](exchanges/CHAIN_LOSERS.md) eliminates the bridge charge entirely. A sorted chain with m possible competitors needs at most bm probes to leave at most 2m/b undecided memberships. The probes use only incident possible exchanges.
 
 [Local chain certificates](exchanges/CHAIN_BRIDGES.md) charge only possible competitors and labels between competitors whose exchange partners occur in reverse or equal order on the chain. These are exactly the slots that must vary to preserve the exchange orientations. Overlapping chains with linear total charge can be processed together.
