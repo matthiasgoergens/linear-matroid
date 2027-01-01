@@ -1305,3 +1305,4 @@ import LinearMatroid.ParityGroups
 import LinearMatroid.PairParity
 import LinearMatroid.CutParity
 import LinearMatroid.CarryBit
+import LinearMatroid.ScoreWindow

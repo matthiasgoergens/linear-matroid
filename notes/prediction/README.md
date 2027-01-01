@@ -92,6 +92,7 @@
 * [`RESERVE_SPLIT`](RESERVE_SPLIT.md) — Half the anchors by moving one outsider at a time
 * [`ROW_PROJECTIONS`](ROW_PROJECTIONS.md) — Every small projection would identify the row
 * [`ROW_VARIANCE`](ROW_VARIANCE.md) — How much does narrowing the list teach us about the basis?
+* [`SCORE_WINDOW`](SCORE_WINDOW.md) — Estimate one ordinary sum of public scores
 * [`SEED_ORDER`](SEED_ORDER.md) — When can two approximate bases explain the same local order?
 * [`SEPARATED_ORDERS`](SEPARATED_ORDERS.md) — One hidden row of a separated table
 * [`SHARED_CELLS`](SHARED_CELLS.md) — A symmetric rank formula for disagreement between two orders

@@ -1,5 +1,7 @@
 # One bit of a random sum captures exact optimisation
 
+[Estimating an ordinary sum](SCORE_WINDOW.md) also suffices, even with only constant success at error o(√N).
+
 Give each label x an independent uniform k-bit integer aₓ. These are
 public tags, independent of the unknown weight order. Sum the tags
 on the winning basis G, keeping only k bits. Predict the **top bit**

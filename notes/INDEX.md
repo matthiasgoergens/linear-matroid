@@ -1002,6 +1002,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SCAN_ROUNDS`](lower-bounds/SCAN_ROUNDS.md) — How many times must we choose new scans?
 * [`SCOPE_PRICES`](general/SCOPE_PRICES.md) — Local price searches on overlapping sets
 * [`SCORE_LAYERS`](exchanges/SCORE_LAYERS.md) — Guess a level for each label and pay for distance moved
+* [`SCORE_WINDOW`](prediction/SCORE_WINDOW.md) — Estimate one ordinary sum of public scores
 * [`SCORE_WINDOWS`](channels/SCORE_WINDOWS.md) — A different score window for every block
 * [`SCRAMBLED_LOAD`](certificates/SCRAMBLED_LOAD.md) — Absolute prices can pass the load test on an easy connected matroid
 * [`SEAL`](general/SEAL.md) — Closing a component when it grows too large

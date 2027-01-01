@@ -5547,3 +5547,4 @@ open LinearMatroid
 #print axioms CarryBit.flip
 #print axioms CarryBit.shift
 #print axioms CarryBit.injective
+#print axioms ScoreWindow.window
