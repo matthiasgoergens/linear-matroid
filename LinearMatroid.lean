@@ -1279,3 +1279,4 @@ import LinearMatroid.StrataReplay
 import LinearMatroid.BlockReplay
 import LinearMatroid.DownsetReplay
 import LinearMatroid.PairedDelay
+import LinearMatroid.AdaptiveDelay

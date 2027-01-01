@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ADAPTIVE_DELAY`](ADAPTIVE_DELAY.md) — Choosing guards after seeing the disagreements
 * [`BLOCK_CELLS`](BLOCK_CELLS.md) — Tolerating misplaced winners in overlapping blocks
 * [`BLOCK_COMPETITORS`](BLOCK_COMPETITORS.md) — Move the competitors first
 * [`BLOCK_GUARD`](BLOCK_GUARD.md) — One nearby order witnesses the errors of overlapping blocks

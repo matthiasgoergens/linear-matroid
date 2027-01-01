@@ -1,5 +1,7 @@
 # Research log
 
+[Adaptive delays](packets/ADAPTIVE_DELAY.md) let the first two answers guide extra comparisons, paying for the choice with a second sample.
+
 [Paired delays](packets/PAIRED_DELAY.md) pay for unresolved keys by disagreement on one shared sample and improve the exponent for imperfect one-sided cutoffs.
 
 [Downset replay](packets/DOWNSET_REPLAY.md) removes the reverse cutoff family by recursing on fewer keys while keeping the original matroid and order promise.

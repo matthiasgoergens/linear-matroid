@@ -5446,3 +5446,7 @@ open LinearMatroid
 #print axioms PairedDelay.sandwich
 #print axioms PairedDelay.own
 #print axioms PairedDelay.half
+#print axioms AdaptiveDelay.shrink
+#print axioms AdaptiveDelay.chips
+#print axioms AdaptiveDelay.pot
+#print axioms AdaptiveDelay.adaptive

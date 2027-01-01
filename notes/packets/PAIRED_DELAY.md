@@ -1,5 +1,7 @@
 # Sample once and solve the two extreme placements
 
+[Adaptive delays](ADAPTIVE_DELAY.md) let the first two answers guide extra comparisons, paying for the choice with a second sample.
+
 The [one-sided recursion](DOWNSET_REPLAY.md) paid for repairing
 wrong proposals on two orders per node. Both repairs can be removed.
 Use the **same** random keys twice. Put everything else as late
