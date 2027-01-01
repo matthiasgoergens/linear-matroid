@@ -188,3 +188,6 @@ budgets, agreement off the exceptional sets and the vote margin
 charge. Sampling and the application to optimality are written
 proofs. A remaining challenge is to avoid any required vote
 margin or assignment hypothesis for arbitrary matroids.
+
+[Fractional row sampling](REGION_VOTES.md) replaces prior votes
+by a test on the unweighted matroid and the proposed regions.

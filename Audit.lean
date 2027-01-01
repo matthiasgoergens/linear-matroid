@@ -5240,3 +5240,9 @@ open LinearMatroid
 #print axioms CutRegions.common
 #print axioms CutRegions.flip
 #print axioms CutRegions.spoiled
+#print axioms RegionVotes.charge
+#print axioms RegionVotes.factor
+#print axioms RegionVotes.earliest
+#print axioms RegionVotes.majority
+#print axioms RegionVotes.interior
+#print axioms RegionVotes.sweeps

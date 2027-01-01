@@ -225,6 +225,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   scale under expansion on small sets. [Hidden regions](notes/prediction/CUT_REGIONS.md)
   handle many expanding pieces for assignments. Can we decode
   the regions for arbitrary matroids without a local vote margin?
+  [Fractional votes](notes/prediction/REGION_VOTES.md) suffice with
+  dispersed coverage and low row error. Can we find such votes
+  beyond the connectivity test? Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

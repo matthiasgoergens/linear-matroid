@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling local votes](prediction/REGION_VOTES.md) decodes nearly unanimous regions using fractional rows with different weights per occurrence. All common order-statistic sweeps together can leave exponentially many optima.
+
 [Hidden regions](prediction/CUT_REGIONS.md) recover an unbounded partition up to O(n/d) vertices, then solve one sparse assignment across it. A second decoder amplifies regional votes in arbitrary matroids.
 
 [Screening sparse cuts](prediction/CUT_ATOMS.md) replaces the logarithmic degree threshold by the repair factor P under small-set expansion. Two samples and a count of cycles leave a constant menu of predictions.

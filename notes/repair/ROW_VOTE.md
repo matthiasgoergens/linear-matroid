@@ -121,3 +121,7 @@ without a row presentation.
 charge recurrence, contraction factor and union-bound arithmetic.
 The independence argument, transfer to row minors and exact repair
 are written proofs.
+
+[Regional voting](../prediction/REGION_VOTES.md) allows multiple
+votes per row for one region with different weights and arbitrary
+positive region sizes satisfying a capped coverage condition.

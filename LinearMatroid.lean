@@ -1236,3 +1236,4 @@ import LinearMatroid.SlotLists
 import LinearMatroid.CopyCut
 import LinearMatroid.CutAtoms
 import LinearMatroid.CutRegions
+import LinearMatroid.RegionVotes
