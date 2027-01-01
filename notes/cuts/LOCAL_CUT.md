@@ -1,5 +1,7 @@
 # How much does it cost to ignore the interleaving?
 
+[Overlapping envelopes](ENVELOPE_COVER.md) give an interleaving bound after arbitrary comparisons via fractional covers.
+
 [Interleaving diameter](../general/PACKED_FUTURE.md#a-sharp-interleaving-bound)
 is at most 2K. Thus concatenating blocks in any public order gives
 a basis with at most 2K misses. Disjoint parallel pairs show the

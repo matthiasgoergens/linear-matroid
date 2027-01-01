@@ -1291,3 +1291,4 @@ import LinearMatroid.BufferedLayout
 import LinearMatroid.MaskScaleTransfer
 import LinearMatroid.ReleaseHall
 import LinearMatroid.CutEnvelope
+import LinearMatroid.EnvelopeCover

@@ -1,5 +1,7 @@
 # A single block model for many weight orders
 
+[Overlapping envelopes](ENVELOPE_COVER.md) allow different synthetic orders for different groups of blocks.
+
 Suppose we have learnt just some comparisons. Can we compile a direct
 sum of small matroids *now*, before knowing the orders inside its
 blocks? Here is a constant-factor answer for one-sided information.

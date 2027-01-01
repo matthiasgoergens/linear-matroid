@@ -297,6 +297,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DUEL_SAMPLE`](prediction/DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
 * [`EDGE_SAMPLE`](certificates/EDGE_SAMPLE.md) — Finding a sparse remainder behind hidden vertices
 * [`EDGE_SCREEN`](batches/EDGE_SCREEN.md) — Keep a sparse superset of the wrong comparisons
+* [`ENVELOPE_COVER`](cuts/ENVELOPE_COVER.md) — Different orders on overlapping groups
 * [`ERASED_PEEL`](pivots/ERASED_PEEL.md) — Even approximate winner runs can cost sorting
 * [`ERASE_FLOOD`](general/ERASE_FLOOD.md) — Can we skip the earlier passes?
 * [`ESSENTIAL_IDEALS`](ideals/ESSENTIAL_IDEALS.md) — Which quota implications can we add for free?

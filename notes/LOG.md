@@ -1,5 +1,7 @@
 # Research log
 
+[Overlapping envelopes](cuts/ENVELOPE_COVER.md) allow incompatible orders on different groups and give a fractional prediction rule with unrelated reference bases.
+
 [One model for many orders](cuts/CUT_ENVELOPE.md) compiles one-sided comparisons into a direct sum with a certified loss for every release.
 
 [Matching release changes](layouts/RELEASE_HALL.md) tests a partition by one random cut and weakens the tree hypothesis to an order-specific bound.

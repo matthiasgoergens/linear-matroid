@@ -7,6 +7,7 @@
 * [`CUT_DECAY`](CUT_DECAY.md) — Halving the interaction between cells
 * [`CUT_ENVELOPE`](CUT_ENVELOPE.md) — A single block model for many weight orders
 * [`CUT_LOAD`](CUT_LOAD.md) — Pay for winners across a cut
+* [`ENVELOPE_COVER`](ENVELOPE_COVER.md) — Different orders on overlapping groups
 * [`FACE_ROUNDING`](FACE_ROUNDING.md) — Round arbitrary marginals at every slack scale at once
 * [`FLEXIBLE_BLOCK`](FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions
 * [`FOUR_MASKS`](FOUR_MASKS.md) — Four guesses in a fixed priority order
