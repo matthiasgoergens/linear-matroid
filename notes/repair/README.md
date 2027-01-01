@@ -9,6 +9,7 @@
 * [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FRESH_TICKETS`](FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`GRID_RANK`](GRID_RANK.md) — Round marginal counts and check the squares
+* [`HALF_COUNTS`](HALF_COUNTS.md) — A single approximate halving would suffice
 * [`HYBRID_PASSES`](HYBRID_PASSES.md) — One global pass and local passes for multiplicity
 * [`JOINT_REPAIR`](JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
 * [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise
@@ -32,4 +33,5 @@
 * [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest
 * [`TICKET_REPLAY`](TICKET_REPLAY.md) — Ask what would have happened with a ticket
 * [`TWO_RATES`](TWO_RATES.md) — Thin the predictable labels or promote the surprises
+* [`UNIFORM_HALF`](UNIFORM_HALF.md) — One rounding for every order
 * [`WEIGHTED_BRACKETS`](WEIGHTED_BRACKETS.md) — Skip prices narrower than one unit

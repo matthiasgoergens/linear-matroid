@@ -1,5 +1,7 @@
 # Rounding loses polynomial mass even on a single order
 
+[Fixed versus fresh samples](../repair/UNIFORM_HALF.md) gives an upper bound uniform over orders for rank sums. [Approximate halving](../repair/HALF_COUNTS.md) only needs a small constant error fraction.
+
 The [star obstruction](STAR_GRID.md) charges each key its worst error.
 Here we charge only the **sum on the same order**. We allow errors
 of either sign and a random choice of rounding. A random block of

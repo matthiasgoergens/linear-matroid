@@ -5115,3 +5115,10 @@ open LinearMatroid
 #print axioms RankLadder.slope
 #print axioms RankLadder.fourth
 #print axioms RankLadder.momentStep
+#print axioms HalfCounts.upper
+#print axioms HalfCounts.lower
+#print axioms HalfCounts.upperStep
+#print axioms HalfCounts.lowerStep
+#print axioms HalfCounts.halfSize
+#print axioms HalfCounts.repair
+#print axioms HalfCounts.path

@@ -1,5 +1,7 @@
 # A constant window per unit of key multiplicity
 
+[Approximate halving](../repair/HALF_COUNTS.md) would let us separate the ordinary preparation question from a rounding problem on dense inputs.
+
 [Count bands](../repair/COUNT_BANDS.md) give the converse at δ = 1/2 for batches with one occurrence per key per row.
 
 The [true-input radius](TRUE_WINDOW.md) was used with a window

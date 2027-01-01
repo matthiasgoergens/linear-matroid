@@ -383,6 +383,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GUARDED_CUBES`](adaptive-tests/GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs
 * [`GUARD_CHUNKS`](ideals/GUARD_CHUNKS.md) — Keep retired chunks in the next comparison problem
 * [`GUARD_HORIZON`](layouts/GUARD_HORIZON.md) — Stop guarding at the last useful merge
+* [`HALF_COUNTS`](repair/HALF_COUNTS.md) — A single approximate halving would suffice
 * [`HALF_ELIMINATION`](projections/HALF_ELIMINATION.md) — Eliminate hidden pairs by reserving half of each label
 * [`HALF_EXPANSION`](structure/HALF_EXPANSION.md) — Low rank and nearly maximal cut connectivity are equivalent for comparisons
 * [`HALF_GRAPH`](prices/HALF_GRAPH.md) — Two obstructions to short directed exchange paths
@@ -1147,6 +1148,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`UNIFORM_BLOCKER`](certificates/UNIFORM_BLOCKER.md) — Uniform first blockers cost a double logarithm
 * [`UNIFORM_FILTER`](sampling/UNIFORM_FILTER.md) — One deterministic sample for every surviving order
 * [`UNIFORM_FLAGS`](layouts/UNIFORM_FLAGS.md) — Combining ordinary selection with a scan across blocks
+* [`UNIFORM_HALF`](repair/UNIFORM_HALF.md) — One rounding for every order
 * [`UNIFORM_SWEEP`](prediction/UNIFORM_SWEEP.md) — Selection in hidden blocks with outliers
 * [`UNIFORM_WINDOW`](rivals/UNIFORM_WINDOW.md) — A random order can hide the whole optimisation problem
 * [`UNION_BARRIER`](projections/UNION_BARRIER.md) — Even the union can force sorting

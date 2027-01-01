@@ -1212,3 +1212,4 @@ import LinearMatroid.WeightedBrackets
 import LinearMatroid.GridRank
 import LinearMatroid.StarGrid
 import LinearMatroid.RankLadder
+import LinearMatroid.HalfCounts

@@ -164,6 +164,14 @@ The branch conjecture is a proposal, not a proved dichotomy.
   projecting a sum of terms with small squared increments? For arbitrary
   repetitions can we forecast win counts with total mean squared
   error O(v) at O(√(mv)) cost in comparisons and ordinary solver volume?
+* **Can we halve counts?** [One approximate halving](notes/repair/HALF_COUNTS.md)
+  with one percent expected total error would suffice for a power
+  saving in ordinary solver volume. For each prior on orders, can
+  some integer submodular function on the keys approximate half the
+  greedy increments to that accuracy once v/m is sufficiently large?
+  A [single subcollection](notes/repair/UNIFORM_HALF.md) works for
+  bounded-rank sums of total rank O(v), even simultaneously on
+  every order. At high ranks fresh sampling can do much better.
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)
