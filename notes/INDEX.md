@@ -1013,6 +1013,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SLOT_PAIR`](heaps/SLOT_PAIR.md) — Solve two crossing families by relaxing one at a time
 * [`SLOT_PILOT`](projections/SLOT_PILOT.md) — Sample both jobs and private slots
 * [`SLOT_PIVOT`](heaps/SLOT_PIVOT.md) — Restore just one family of windows
+* [`SLOT_PRICES`](prediction/SLOT_PRICES.md) — The cheapest claimant of a winning slot is a winner
 * [`SLOT_PRIORITY`](ideals/SLOT_PRIORITY.md) — What if we skip sorting the anchors?
 * [`SLOT_TRANSFER`](ideals/SLOT_TRANSFER.md) — One comparison per outsider transfers every prefix bound
 * [`SLOT_TRANSPOSE`](heaps/SLOT_TRANSPOSE.md) — When eligible jobs form a laminar family

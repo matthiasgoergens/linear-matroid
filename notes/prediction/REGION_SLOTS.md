@@ -122,3 +122,6 @@ enumerates all 195,072 feasible request and occupied-set patterns
 over four-home graphs with identity edges. It checks the blocked
 home bound by enumerating assignments and tests the cycle example
 for 2 ≤ d ≤ 100.
+
+[Cheapest claimants](SLOT_PRICES.md) resolve this obstruction and
+certify a fraction of the rank for bounded lists.

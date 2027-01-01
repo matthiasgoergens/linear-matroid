@@ -89,6 +89,7 @@
 * [`SHARED_CELLS`](SHARED_CELLS.md) — A symmetric rank formula for disagreement between two orders
 * [`SHORT_CONFLICTS`](SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
 * [`SHUFFLED_LIST`](SHUFFLED_LIST.md) — A public list of orders suffices to decide linearity
+* [`SLOT_PRICES`](SLOT_PRICES.md) — The cheapest claimant of a winning slot is a winner
 * [`SPAN_SLOTS`](SPAN_SLOTS.md) — Putting outsiders in the wrong gaps, safely
 * [`SPLIT_GAME`](SPLIT_GAME.md) — Decide linearity by splitting without reporting any memberships
 * [`SPLIT_SAMPLE`](SPLIT_SAMPLE.md) — One sorted sample tests many proposed splits

@@ -1,4 +1,4 @@
-import Std
+import LinearMatroid.Cover
 
 /-! A sink-first decomposition bounds the number of non-reversible home edges. -/
 namespace LinearMatroid.RegionSlots
@@ -61,6 +61,62 @@ theorem charge (ps : List (Nat × Nat)) (xs : List Nat) (w : Nat)
     have := matching l x r e
     have := descending ps l.length down
     omega
+  omega
+
+end LinearMatroid.RegionSlots
+
+namespace LinearMatroid.RegionSlots
+variable {α : Type}
+
+/-- Price each slot by its cheapest claimant. If an added slot has
+a losing claimant at that price, the displaced request improves. -/
+theorem claimant (G : α → Prop) (cost : α → Nat)
+    (price assigned : α → α) (exchange : α → α → Prop)
+    (cheapest : ∀ s, cost (price s) ≤ cost (assigned s))
+    (opt : ∀ s t, exchange s t → ¬ G (price t) →
+      cost (assigned s) < cost (price t))
+    {s t : α} (edge : exchange s t) (earlier : cost (price t) ≤ cost (price s)) :
+    G (price t) := by
+  apply Classical.byContradiction
+  intro h
+  have := opt s t edge h
+  have := cheapest s
+  omega
+
+/-- The number of added positions is at most the outward boundary.
+The compared bases have equal size, hence equally many deletions. -/
+theorem leakage (g y common outside boundary : Nat)
+    (same : g = y) (diff : y = common + outside)
+    (cover : outside ≤ boundary) : g + y - 2*common ≤ 2*boundary := by
+  omega
+
+end LinearMatroid.RegionSlots
+
+namespace LinearMatroid.RegionSlots
+variable {α β : Type}
+
+/-- A positive slot increment certifies the request even if the slot
+order has ties broken within a request. A losing request would have
+a blocking subset of the cheaper requests. -/
+theorem certify (N : Rank β) (reach : Mask α → Mask β)
+    (mono : ∀ A B, Sub A B → Sub (reach A) (reach B))
+    (x : α) (s : β) (cheaper : Mask α) (prior : Mask β)
+    (eligible : ∀ A, reach (add x A) s)
+    (before : Sub (reach cheaper) prior)
+    (takes : N.r prior < N.r (add s prior))
+    (won : Prop)
+    (blocked : ¬won → ∃ T, Sub T cheaper ∧ N.r (reach (add x T)) ≤ N.r (reach T))
+    (rankMono : ∀ A B, Sub A B → N.r A ≤ N.r B) : won := by
+  apply Classical.byContradiction
+  intro h
+  obtain ⟨T,st,flat⟩ := blocked h
+  have inc := Rank.smaller (A := reach T) (fun y hy => before y (mono T cheaper st y hy)) takes
+  have incl : Sub (add s (reach T)) (reach (add x T)) := by
+    intro y hy
+    rcases hy with e | old
+    · exact e.symm ▸ eligible T
+    exact mono T (add x T) (fun _ a => Or.inr a) y old
+  have := rankMono _ _ incl
   omega
 
 end LinearMatroid.RegionSlots

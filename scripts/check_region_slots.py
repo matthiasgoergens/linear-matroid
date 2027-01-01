@@ -56,6 +56,33 @@ def cycles(d):
     local = {next(p for p in order if p[1] == i) for i in range(1, d)}
     assert global_basis == {(1, i) for i in range(d-1)}
     assert len(global_basis ^ local) == 2*d-2
+    def price(side, i):
+        return min(order.index((side, i)), order.index((side, (i-side) % d)))
+    assert all(price(1, i) < price(-1, i) for i in range(1, d))
+
+
+def prices():
+    """All directed four-label lists and all orders, row capacities 1+1."""
+    n = 4
+    off = [(i, j) for i in range(n) for j in range(n) if i != j]
+    cases = 0
+    for mask in range(1 << len(off)):
+        adj = [{i} for i in range(n)]
+        for bit, (i, j) in enumerate(off):
+            if mask >> bit & 1:
+                adj[i].add(j)
+        rows = [{j // 2 for j in a} for a in adj]
+        for order in permutations(range(n)):
+            x = order[0]
+            y = next(z for z in order[1:] if len(rows[x] | rows[z]) == 2)
+            reach = adj[x] | adj[y]
+            for i in (0, 2):
+                price = min((order.index(z), s)
+                            for z in order for s in (i, i+1) if s in adj[z])
+                assert price[1] in reach
+                assert order[price[0]] in {x, y}
+            cases += 1
+    print(cases, "priced row systems checked")
 
 
 if __name__ == "__main__":
@@ -63,3 +90,4 @@ if __name__ == "__main__":
     for d in range(2, 101):
         cycles(d)
     print("cycle obstruction verified through size 100")
+    prices()

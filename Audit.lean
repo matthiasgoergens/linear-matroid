@@ -5255,3 +5255,6 @@ open LinearMatroid
 #print axioms RegionSlots.gap
 #print axioms RegionSlots.descending
 #print axioms RegionSlots.charge
+#print axioms RegionSlots.claimant
+#print axioms RegionSlots.leakage
+#print axioms RegionSlots.certify
