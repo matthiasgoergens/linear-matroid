@@ -1,5 +1,7 @@
 # Research log
 
+[Group count risk](prediction/GROUP_RISK.md) adds exactly on direct sums for random bins. An arbitrarily slowly growing number of bins recovers the worst individual prediction cost at every comparison price.
+
 [Estimating one sum](prediction/SCORE_WINDOW.md) to error o(√N) with constant success, or predicting its sign with vanishing error, suffices for linear optimisation.
 
 [A single carry bit](prediction/CARRY_BIT.md) captures exact basis optimisation with the same comparison constant, even for arbitrarily slowly growing tag lengths.

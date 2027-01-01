@@ -5548,3 +5548,7 @@ open LinearMatroid
 #print axioms CarryBit.shift
 #print axioms CarryBit.injective
 #print axioms ScoreWindow.window
+#print axioms GroupRisk.interleave
+#print axioms GroupRisk.gain
+#print axioms GroupRisk.hash
+#print axioms GroupRisk.cell

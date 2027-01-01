@@ -1,5 +1,7 @@
 # Estimate one ordinary sum of public scores
 
+[Group counts](GROUP_RISK.md) give an exact direct-sum theorem for estimating several totals with one common set of comparisons.
+
 Give every label x an independent public score aₓ uniform on the
 grid {−N,…,N}/N. The N hidden weights have a fixed strict order
 with public tie breaks. Let G be the minimum basis and set
