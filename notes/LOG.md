@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling both sides](certificates/DOUBLE_SAMPLE.md) filters arbitrary row matroids against a common hidden deletion. At most n/√P unresolved bounded-rank rows suffice for linear comparisons at the n/P error scale, with bounded clean load and unrestricted eligibility.
+
 [Collision lists](certificates/COLLISION_LISTS.md) charge each blocker once for bounded clean load. Compressing identical eligibility patterns reaches n/P blockers in linear comparisons when patterns shrink with the active rows.
 
 [Hidden slot competitors](certificates/HIDDEN_SLOTS.md) allow unequal shortlists and a shared unknown blocker set. Following collisions improves the unit-list bound.

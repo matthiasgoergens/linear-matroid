@@ -239,7 +239,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   handle n/P shared blockers without extra rounds?
   [Compressed lists](notes/certificates/COLLISION_LISTS.md) reach
   this scale with extra rounds if the total number of eligibility
-  patterns scanned stays linear. Can we avoid those repeated scans?
+  patterns scanned stays linear. [Sampling both sides](notes/certificates/DOUBLE_SAMPLE.md)
+  works on arbitrary eligibility for n/√P unresolved rows. Can we
+  reach a linear number of unresolved rows?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

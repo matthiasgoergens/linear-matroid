@@ -1241,3 +1241,4 @@ import LinearMatroid.RegionExchanges
 import LinearMatroid.RegionSlots
 import LinearMatroid.HiddenSlots
 import LinearMatroid.CollisionLists
+import LinearMatroid.DoubleSample

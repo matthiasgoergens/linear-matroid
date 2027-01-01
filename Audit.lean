@@ -5268,3 +5268,8 @@ open LinearMatroid
 #print axioms CollisionLists.load
 #print axioms CollisionLists.retired
 #print axioms CollisionLists.cumulative
+#print axioms DoubleSample.moments
+#print axioms DoubleSample.valid
+#print axioms DoubleSample.misses
+#print axioms DoubleSample.spill
+#print axioms DoubleSample.insertTotal

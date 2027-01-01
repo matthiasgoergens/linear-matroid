@@ -232,3 +232,7 @@ enumerates every fresh fair sample at reached states with budgets
 one through three and tests the conditional and pathwise charges,
 including 160,788 transitions across compressed and ordinary scans.
 The multiple-occurrence extension is a written proof.
+
+[Sampling both sides](DOUBLE_SAMPLE.md) removes the pattern assumption
+for up to n/√P unresolved requests and handles arbitrary bounded-rank
+matroid rows.

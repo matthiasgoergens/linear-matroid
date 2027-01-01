@@ -11,6 +11,7 @@
 * [`COLLISION_LISTS`](COLLISION_LISTS.md) — Pay for each shared blocker once
 * [`CONTEXT_SUSPEND`](CONTEXT_SUSPEND.md) — How many suspended labels could win together?
 * [`DENSE_RANK_COVER`](DENSE_RANK_COVER.md) — Finding a hidden contraction by its private neighbours
+* [`DOUBLE_SAMPLE`](DOUBLE_SAMPLE.md) — Sample the keys as well as the rows
 * [`EDGE_SAMPLE`](EDGE_SAMPLE.md) — Finding a sparse remainder behind hidden vertices
 * [`FLAT_MENU`](FLAT_MENU.md) — Discovering a large deletion by learning its generators
 * [`FLAT_NOMINATION`](FLAT_NOMINATION.md) — Suspend the whole flat
