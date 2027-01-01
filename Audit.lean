@@ -5552,3 +5552,9 @@ open LinearMatroid
 #print axioms GroupRisk.gain
 #print axioms GroupRisk.hash
 #print axioms GroupRisk.cell
+#print axioms PolarRepair.chord
+#print axioms PolarRepair.root
+#print axioms PolarRepair.retained
+#print axioms PolarRepair.price
+#print axioms PolarRepair.margins
+#print axioms PolarRepair.reconstruction

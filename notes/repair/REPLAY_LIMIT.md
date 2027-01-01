@@ -1,5 +1,7 @@
 # The exact threshold for two-rate signed ticket accounting
 
+[Forcing confident guesses](POLAR_REPAIR.md) uses separate error bounds for the paid initial forecast and the unpaid training learner.
+
 Write d for the expected fraction of wrong **membership bits**.
 An arbitrary mask is allowed. In the comparison model, it suffices
 to get any fixed

@@ -26,6 +26,7 @@
 * [`LATTICE_COLOUR`](LATTICE_COLOUR.md) — How many alarms can a lattice chain colour?
 * [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise
 * [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another
+* [`POLAR_REPAIR`](POLAR_REPAIR.md) — Repair by forcing the confident guesses twice
 * [`PREDICT`](PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation
 * [`PREFIX_REPAIR`](PREFIX_REPAIR.md) — One round improves every deficient prefix
 * [`PRICE_BRACKETS`](PRICE_BRACKETS.md) — Solve two perturbed samples to bracket many counts

@@ -1,5 +1,7 @@
 # How many bits can approximate optimisation save?
 
+[Forcing confident guesses](../repair/POLAR_REPAIR.md) goes beyond the limiting chord bound for posterior variance using three exact requests.
+
 [The variance test on tables](ROW_VARIANCE.md) tracks both tails of pair distance and the exact number of rows left.
 
 The [public table game](PRODUCT_ROWS.md) asks whether predicting a

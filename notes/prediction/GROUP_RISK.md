@@ -1,5 +1,7 @@
 # How much easier is estimating group counts than individual bits?
 
+[Three overlapping solves](../repair/POLAR_REPAIR.md) raise the sufficient loss coefficient to any fixed value below 0.11554.
+
 Assign each label independently and uniformly to one of g bins.
 The assignment is public before any comparisons. Estimate the
 number of minimum-basis winners in each bin. Charge the **sum** of
