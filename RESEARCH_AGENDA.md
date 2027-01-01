@@ -183,8 +183,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   preserving the comparison problem. Can we reveal parts that
   round independently by lifting the rank to a larger domain?
   [Short projected paths](notes/repair/CHAIN_PROJECTION.md) permit
-  arbitrarily long hidden chains. Can we bound the number of
-  relevant jumps for more general hidden lattices?
+  arbitrarily long hidden chains. [First exits](notes/repair/LATTICE_COLOUR.md)
+  give a sharp dimension bound on arbitrary lattices for monotone
+  binary terms. Rank two defeats uniform control before projection.
+  Can we charge only the states reached by actual minimisers?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

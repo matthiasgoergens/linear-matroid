@@ -1,5 +1,7 @@
 # Rounding directly on the lattice of cyclic flats
 
+[Colouring lattice chains](LATTICE_COLOUR.md#a-grouped-matroid-consequence) gives a polynomial height charge for halving under additional orientation and price conditions.
+
 The [rank ladder](RANK_LADDER.md) pays for a sum of terms before
 minimising out hidden variables. Here a hidden state can have its
 **own arbitrary integer price**. The number of states need never

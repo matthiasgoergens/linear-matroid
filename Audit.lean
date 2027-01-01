@@ -5144,3 +5144,6 @@ open LinearMatroid
 #print axioms ChainProjection.affine
 #print axioms ChainProjection.complement
 #print axioms ChainProjection.shrink
+#print axioms LatticeColour.deletionParity
+#print axioms LatticeColour.step
+#print axioms LatticeColour.collision

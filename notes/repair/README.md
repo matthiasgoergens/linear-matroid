@@ -15,6 +15,7 @@
 * [`HALF_COUNTS`](HALF_COUNTS.md) — A single approximate halving would suffice
 * [`HYBRID_PASSES`](HYBRID_PASSES.md) — One global pass and local passes for multiplicity
 * [`JOINT_REPAIR`](JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
+* [`LATTICE_COLOUR`](LATTICE_COLOUR.md) — How many alarms can a lattice chain colour?
 * [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise
 * [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another
 * [`PREDICT`](PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation

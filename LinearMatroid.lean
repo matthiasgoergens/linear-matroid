@@ -1217,3 +1217,4 @@ import LinearMatroid.FlatScale
 import LinearMatroid.ParityDrift
 import LinearMatroid.ExtremeExtension
 import LinearMatroid.ChainProjection
+import LinearMatroid.LatticeColour

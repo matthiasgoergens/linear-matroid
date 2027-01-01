@@ -1,5 +1,7 @@
 # Research log
 
+[Colouring lattice chains](repair/LATTICE_COLOUR.md) gives sharp VC dimension 2h−1 at height h for first exits. Binary submodular terms admit simultaneous halving on arbitrary lattices, with a grouped cyclic-flat application.
+
 [Counting hidden chain jumps](repair/CHAIN_PROJECTION.md) gives simultaneous approximate halving with arbitrarily many price levels. For bounded-rank terms and boundedly many chains the error is O(m + √(mR)) at total rank R.
 
 [Extreme extensions](repair/EXTREME_EXTENSION.md) embed every grouped rank in an indecomposable one using two banks of free labels and a single quota. The comparison target and vanishing-error halving both reduce to extreme rays.

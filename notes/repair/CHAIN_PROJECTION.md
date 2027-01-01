@@ -1,5 +1,7 @@
 # Count the jumps of a hidden chain, not its levels
 
+[First exits](LATTICE_COLOUR.md) give a height bound on arbitrary lattices for monotone binary terms.
+
 A [single quota can hide every additive split](EXTREME_EXTENSION.md).
 What if we can split the objective after introducing some auxiliary
 prices, each with a great many possible values?
