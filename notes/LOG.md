@@ -1,5 +1,7 @@
 # Research log
 
+[Rigidity of flat prices](lower-bounds/FLAT_RIGIDITY.md) forces a full-rank rounding direction even after arbitrary further lattice lifts of the standard flat prices. Changing the presentation can cut the error to one.
+
 [Coupling two walks](repair/TIGHT_WALK.md) bounds the expected projected error of independent rounding by the rank of tight constraints. This removes the binary-term assumption on arbitrary finite lattices for each fixed order.
 
 [Colouring lattice chains](repair/LATTICE_COLOUR.md) gives sharp VC dimension 2h−1 at height h for first exits. Binary submodular terms admit simultaneous halving on arbitrary lattices, with a grouped cyclic-flat application.

@@ -1,5 +1,7 @@
 # Rounding directly on the lattice of cyclic flats
 
+[Flat-price rigidity](../lower-bounds/FLAT_RIGIDITY.md) shows why independently rounding terms can be costly even after lifting these prices.
+
 [Colouring lattice chains](LATTICE_COLOUR.md#a-grouped-matroid-consequence) gives a polynomial height charge for halving under additional orientation and price conditions.
 
 The [rank ladder](RANK_LADDER.md) pays for a sum of terms before

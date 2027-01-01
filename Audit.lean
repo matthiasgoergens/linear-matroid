@@ -5152,3 +5152,6 @@ open LinearMatroid
 #print axioms TightWalk.fair
 #print axioms TightWalk.energy
 #print axioms TightWalk.stage
+#print axioms FlatRigidity.Lift.uncross
+#print axioms FlatRigidity.Lift.constant
+#print axioms FlatRigidity.odd

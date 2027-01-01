@@ -190,6 +190,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   each fixed order by charging the span of tight constraints.
   Does every grouped rank have a lift admitting independent
   rounding with small variation and small tight span?
+  [Rigidity of flat prices](notes/lower-bounds/FLAT_RIGIDITY.md)
+  rules out retaining every price on the flat lattice, even with
+  further auxiliary variables. Can we instead use a different
+  lattice or a nearby central objective?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

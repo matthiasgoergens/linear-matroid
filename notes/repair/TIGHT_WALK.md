@@ -1,5 +1,7 @@
 # Independent rounding after lattice minimisation
 
+[Flat-price rigidity](../lower-bounds/FLAT_RIGIDITY.md) rules out a universal small variation budget for lifts preserving every price in the usual flat formula.
+
 The [three-valued example](LATTICE_COLOUR.md#why-the-binary-assumption-matters)
 defeats every signing if we demand accuracy along every chain.
 **Independent signs still work after minimisation on each fixed

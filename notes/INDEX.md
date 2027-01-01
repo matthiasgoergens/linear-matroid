@@ -315,6 +315,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FLAT_NOMINATION`](certificates/FLAT_NOMINATION.md) — Suspend the whole flat
 * [`FLAT_PACKING`](structure/FLAT_PACKING.md) — Packing ordered minors by repeating a flat
 * [`FLAT_PREFIX`](pivots/FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks
+* [`FLAT_RIGIDITY`](lower-bounds/FLAT_RIGIDITY.md) — The price of retaining all flat prices
 * [`FLAT_SCALE`](repair/FLAT_SCALE.md) — Rounding directly on the lattice of cyclic flats
 * [`FLAT_SPLIT`](general/FLAT_SPLIT.md) — Charge split depths to rank by following the first spanning prefix
 * [`FLAT_SUPPORT`](general/FLAT_SUPPORT.md) — Charge flat searches to distinct winners
