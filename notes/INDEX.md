@@ -455,6 +455,8 @@ Search for a filename from an earlier revision or a source comment.
 * [`INTERVAL_SCREEN`](batches/INTERVAL_SCREEN.md) — Recover a narrow graph despite hidden exceptions
 * [`INTERVAL_WITNESS`](batches/INTERVAL_WITNESS.md) — Two keys suffice to witness an unresolved submodular request
 * [`INVERSION_MATCH`](exchanges/INVERSION_MATCH.md) — Pairing the differences between two optimum bases
+* [`IRREGULAR_BIAS`](lower-bounds/IRREGULAR_BIAS.md) — More votes can reinforce the wrong answer
+* [`IRREGULAR_VOTE`](repair/IRREGULAR_VOTE.md) — Correct votes at a sparse sequence of sampling rates
 * [`JOINT_FOREST`](batches/JOINT_FOREST.md) — One forest for a batch of matroids
 * [`JOINT_PRICE`](certificates/JOINT_PRICE.md) — Charging errors jointly can beat every mixture of contractions
 * [`JOINT_REPAIR`](repair/JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys

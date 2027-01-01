@@ -1,5 +1,7 @@
 # Research log
 
+[Irregular frequencies](repair/IRREGULAR_VOTE.md) admit O(m + √(mk)) solver volume and O(m log log(4+m) + √(mk)) extra comparisons. [Repeated voting alone](lower-bounds/IRREGULAR_BIAS.md) can lose a logarithmic factor even on rank-one rows.
+
 [Five adaptive passes](repair/ROW_VOTE.md) reduce expected row errors to 31 times the minority mass k. Retaining the row decomposition through repair gives O(m + √(mk)) solver volume and extra comparisons.
 
 [Strict-majority circuit tests](lower-bounds/CIRCUIT_SUFFIX.md) can take quadratic solver volume even with adaptive dualisation. A single matching solves the same binary inputs at the half threshold.

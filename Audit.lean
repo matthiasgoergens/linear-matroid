@@ -5181,3 +5181,10 @@ open LinearMatroid
 #print axioms RowVote.factor
 #print axioms RowVote.triple
 #print axioms RowVote.five
+#print axioms IrregularVote.fragment
+#print axioms IrregularVote.growth
+#print axioms IrregularVote.initial
+#print axioms IrregularVote.slack
+#print axioms IrregularVote.promotion
+#print axioms IrregularVote.majority
+#print axioms IrregularVote.lines

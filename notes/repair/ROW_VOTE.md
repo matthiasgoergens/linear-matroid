@@ -1,5 +1,7 @@
 # Five passes recover the minority scale
 
+[Sparse sampling stages](IRREGULAR_VOTE.md) extend the solver volume bound to unequal frequencies, where [plain repetition fails](../lower-bounds/IRREGULAR_BIAS.md).
+
 Take a family of matroids on subsets of m keys in a common unknown
 strict order. Each row contains at most one occurrence of each key.
 Suppose each key occurs in q rows. Let cᵢ be its number of wins and
