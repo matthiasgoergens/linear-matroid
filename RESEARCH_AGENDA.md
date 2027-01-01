@@ -172,6 +172,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   A [single subcollection](notes/repair/UNIFORM_HALF.md) works for
   bounded-rank sums of total rank O(v), even simultaneously on
   every order. At high ranks fresh sampling can do much better.
+  [Recombination](notes/repair/REGROUP_CAPS.md) solves that obstruction
+  by building different rows. [Lattice estimates](notes/repair/FLAT_SCALE.md)
+  handle bounded cyclic height. Can we pay for only the parts of
+  the lattice that obstruct rounding under the given prior?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

@@ -7,6 +7,7 @@
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
 * [`COVER_REPAIR`](COVER_REPAIR.md) — Repair a basis at the cost of a cover chosen in hindsight
 * [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
+* [`FLAT_SCALE`](FLAT_SCALE.md) — Rounding directly on the lattice of cyclic flats
 * [`FRESH_TICKETS`](FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`GRID_RANK`](GRID_RANK.md) — Round marginal counts and check the squares
 * [`HALF_COUNTS`](HALF_COUNTS.md) — A single approximate halving would suffice
@@ -21,6 +22,7 @@
 * [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation
 * [`RANK_LADDER`](RANK_LADDER.md) — Refine two rounded ranks together
 * [`RANK_LIST`](RANK_LIST.md) — Catch any positive fraction of the winners in a short list
+* [`REGROUP_CAPS`](REGROUP_CAPS.md) — Sort the quotas in each column independently
 * [`REPAIR`](REPAIR.md) — Repairing a prediction on an arbitrary matroid
 * [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
 * [`REPLAY_LIMIT`](REPLAY_LIMIT.md) — The exact threshold for two-rate signed ticket accounting

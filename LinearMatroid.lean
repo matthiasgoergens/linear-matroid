@@ -1213,3 +1213,4 @@ import LinearMatroid.GridRank
 import LinearMatroid.StarGrid
 import LinearMatroid.RankLadder
 import LinearMatroid.HalfCounts
+import LinearMatroid.FlatScale

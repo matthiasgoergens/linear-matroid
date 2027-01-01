@@ -5122,3 +5122,11 @@ open LinearMatroid
 #print axioms HalfCounts.halfSize
 #print axioms HalfCounts.repair
 #print axioms HalfCounts.path
+#print axioms FlatScale.residues
+#print axioms FlatScale.decay
+#print axioms FlatScale.strict
+#print axioms FlatScale.intact
+#print axioms FlatScale.split
+#print axioms FlatScale.interval
+#print axioms FlatScale.exclusive
+#print axioms FlatScale.regroup

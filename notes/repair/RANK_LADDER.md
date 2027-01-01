@@ -1,5 +1,7 @@
 # Refine two rounded ranks together
 
+[A lattice version](FLAT_SCALE.md) allows arbitrary prices on cyclic flats and charges height and the number of split groups.
+
 A coarse count need not predict each key to the same precision.
 Instead compute two count vectors that bracket the truth. Spend
 the next solve only on the difference. For the presentations below

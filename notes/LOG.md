@@ -1,5 +1,7 @@
 # Research log
 
+[Rounding on the cyclic-flat lattice](repair/FLAT_SCALE.md) allows arbitrary hidden prices at bounded height and handles groups split by flats. [Recombining quota rows](repair/REGROUP_CAPS.md) gives simultaneous unit error on the high-rank example that defeats every fixed subcollection.
+
 [Approximate halving](repair/HALF_COUNTS.md) separates ordinary proxy preparation from a comparison-free rounding problem on dense inputs. One percent total error would give a power saving. [Uniform halving](repair/UNIFORM_HALF.md) gives a fixed choice on bounded-rank sums and a high-rank separation from fresh sampling.
 
 [Refining two rounded ranks](repair/RANK_LADDER.md) gives logarithmic-depth deterministic compression for weighted quota trees and projected sums. [Aggregate rounding loss](lower-bounds/AGGREGATE_GRID.md) forces polynomial overhead on bipartite edge coverage even with hidden bits, and separately bounds signed errors on a common input distribution.

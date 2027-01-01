@@ -1,5 +1,7 @@
 # Sample on the lattice of cyclic flats
 
+[Deterministic grid estimates](../repair/FLAT_SCALE.md) use a strict lattice potential for repeated keys without a restriction on the meet and join defects.
+
 [A shared correction](PILOT_CORRECTION.md) lets many conflicting labels enter the sample together. A four-quota example shows the limit of this approach.
 
 The [assignment algorithm](SLOT_PILOT.md) needed one basis filling

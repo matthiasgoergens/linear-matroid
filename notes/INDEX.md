@@ -313,6 +313,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FLAT_NOMINATION`](certificates/FLAT_NOMINATION.md) — Suspend the whole flat
 * [`FLAT_PACKING`](structure/FLAT_PACKING.md) — Packing ordered minors by repeating a flat
 * [`FLAT_PREFIX`](pivots/FLAT_PREFIX.md) — Reduction to two bases with nearly equal prefix ranks
+* [`FLAT_SCALE`](repair/FLAT_SCALE.md) — Rounding directly on the lattice of cyclic flats
 * [`FLAT_SPLIT`](general/FLAT_SPLIT.md) — Charge split depths to rank by following the first spanning prefix
 * [`FLAT_SUPPORT`](general/FLAT_SUPPORT.md) — Charge flat searches to distinct winners
 * [`FLEXIBLE_BLOCK`](cuts/FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions
@@ -832,6 +833,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`REFINEMENT_HISTORY`](pivots/REFINEMENT_HISTORY.md) — Which greedy histories can a refinement tree produce?
 * [`REFIT`](exchanges/REFIT.md) — Recomputing the optima after deleting exceptions
 * [`REFRESH_SCREEN`](batches/REFRESH_SCREEN.md) — Round the same two pointers again in each minor
+* [`REGROUP_CAPS`](repair/REGROUP_CAPS.md) — Sort the quotas in each column independently
 * [`RELAY_FOREST`](pivots/RELAY_FOREST.md) — Passing long searches through labels that stopped early
 * [`RELAY_PRICES`](prices/RELAY_PRICES.md) — Communicate a price only where the two extremal choices meet
 * [`RELEASE`](layouts/RELEASE.md) — Random release, sorting and LP prices

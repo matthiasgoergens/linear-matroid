@@ -1,5 +1,7 @@
 # One rounding for every order
 
+[Recombining quota columns](REGROUP_CAPS.md) solves the high-rank counterexample below with error at most one per key by constructing new rows.
+
 For the [halving question](HALF_COUNTS.md) it is enough to toss fresh
 coins on each instance. When can we choose the rounding once, even
 before the surrounding problem or comparisons are specified?

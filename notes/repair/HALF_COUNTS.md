@@ -1,5 +1,7 @@
 # A single approximate halving would suffice
 
+[Cyclic-flat rounding](FLAT_SCALE.md) gives a single helper of error O(m) at bounded height. [Column recombination](REGROUP_CAPS.md) escapes the fixed-sample obstruction.
+
 The [aggregate obstruction](../lower-bounds/AGGREGATE_GRID.md) forces
 superlinear rounding loss in the number of keys. We can afford
 much more loss. Even a small **fixed fraction of the labels** works.
