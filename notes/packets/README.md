@@ -11,6 +11,7 @@
 * [`BLOCK_RESTORE`](BLOCK_RESTORE.md) — Predict directly from overlapping blocks by restoring one key
 * [`DOWNSET_REPLAY`](DOWNSET_REPLAY.md) — One-sided cutoff rules suffice
 * [`GAP_CAPACITY`](GAP_CAPACITY.md) — How many distinct keys can replace the winners in a gap?
+* [`GAP_PROJECTION`](GAP_PROJECTION.md) — Subtract the winners already found in the gaps
 * [`HIDDEN_PACKETS`](HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
 * [`INTERLEAVED_PACKETS`](INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
 * [`KEY_DONORS`](KEY_DONORS.md) — Pay for conflicting keys once across their entire bundles

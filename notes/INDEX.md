@@ -387,6 +387,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GAP_HEIGHT`](structure/GAP_HEIGHT.md) — Pay for small gaps locally and large gaps by their height
 * [`GAP_LOCALIZATION`](general/GAP_LOCALIZATION.md) — Locate unresolved exchanges in small public blocks
 * [`GAP_MERGE`](layouts/GAP_MERGE.md) — Merging through a few bad gaps
+* [`GAP_PROJECTION`](packets/GAP_PROJECTION.md) — Subtract the winners already found in the gaps
 * [`GAP_QUERIES`](boundaries/GAP_QUERIES.md) — Comparing just enough to get between two bases
 * [`GAP_REPLAY`](pivots/GAP_REPLAY.md) — Pay for exit times instead of all separation times
 * [`GAP_SWEEP`](layouts/GAP_SWEEP.md) — All cross-only solves for the price of sorting by average displacement

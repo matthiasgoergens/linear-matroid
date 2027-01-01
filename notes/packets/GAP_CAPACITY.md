@@ -1,5 +1,7 @@
 # How many distinct keys can replace the winners in a gap?
 
+[Projecting the gaps](GAP_PROJECTION.md) certifies incoming winners and charges the remaining uncertainty to repeated nominations.
+
 There is a cheaper alternative to reserving Θ(b) markers per block
 in [whole-key sampling](KEY_DONORS.md). It gives a one-sided
 bound on **every** regrouping. On the other side we identify a

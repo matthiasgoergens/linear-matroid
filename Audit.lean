@@ -5456,3 +5456,9 @@ open LinearMatroid
 #print axioms KeyDonors.protectedTime
 #print axioms GapCapacity.account
 #print axioms GapCapacity.gap
+#print axioms GapProjection.projected
+#print axioms GapProjection.global
+#print axioms GapProjection.actualLoss
+#print axioms GapProjection.count
+#print axioms GapProjection.localBound
+#print axioms GapProjection.credit
