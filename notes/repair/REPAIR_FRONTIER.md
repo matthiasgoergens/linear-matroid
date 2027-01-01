@@ -1,5 +1,7 @@
 # One prediction on the original instance
 
+[Using the iterated logarithm](INTERACTION_RATE.md) further weakens the interaction condition and compares it to the optimal universal rate.
+
 [Stopping at the error density](SAMPLE_POTENTIAL.md) gives expected
 O(n + kL (1 + log₂ min(L,n/k))) comparisons for a single prediction.
 A harmonic identity limits adaptive sample sizes in the empty-mask

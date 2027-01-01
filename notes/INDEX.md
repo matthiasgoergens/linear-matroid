@@ -488,6 +488,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`IMPROVING_CUTS`](exchanges/IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
 * [`IMPROVING_PATHS`](rivals/IMPROVING_PATHS.md) — How many increasing paths do improving exchanges need?
 * [`INDUCED_GRAPH`](boundaries/INDUCED_GRAPH.md) — Any graph can occur among a specified set of possible exchange partners
+* [`INTERACTION_RATE`](repair/INTERACTION_RATE.md) — How weak must interactions be for linear comparisons?
 * [`INTERFACE_CORNERS`](structure/INTERFACE_CORNERS.md) — Certifying winners using a nearby matroid's exchange graph
 * [`INTERLEAVE`](exchanges/INTERLEAVE.md) — Inserting matched labels into the scan
 * [`INTERLEAVED_CUTS`](prices/INTERLEAVED_CUTS.md) — Separating all disjoint brackets at once
@@ -568,6 +569,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LOCAL_TIMES`](trees/LOCAL_TIMES.md) — Learning from nearly full sets in an arbitrary matroid
 * [`LOCAL_TRANSPORT`](adaptive-tests/LOCAL_TRANSPORT.md) — Routing greedy disagreements through arbitrary submodular tables
 * [`LOG_PRICES`](rivals/LOG_PRICES.md) — The sharp cost of pairing across k chains
+* [`LOG_SCHEDULE`](repair/LOG_SCHEDULE.md) — A sharp hierarchy of corrections to the square repair schedule
 * [`LONG_DETOURS`](exchanges/LONG_DETOURS.md) — Short paths really can lose a logarithm
 * [`LOSER_COVER`](layouts/LOSER_COVER.md) — When almost everyone has a reciprocal partner
 * [`MAJORITY_CORE`](certificates/MAJORITY_CORE.md) — Find a contraction whose possible winners have a majority

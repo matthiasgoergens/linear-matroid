@@ -1,5 +1,7 @@
 # How fast should the accuracy increase?
 
+[Higher-order corrections](../repair/LOG_SCHEDULE.md) settle the sharp next coefficient and any fixed number of subsequent logarithmic terms.
+
 There are two different answers for [radius repair](../repair/RADIUS_REPAIR.md).
 For a fixed stopping depth, start with **small** samples and double
 the sampling rate each round. For an infinite sequence giving a linear

@@ -5582,3 +5582,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ScalarBlocks.layers
 #print axioms LinearMatroid.ScalarBlocks.tight
 #print axioms LinearMatroid.ScalarBlocks.cycle
+#print axioms LinearMatroid.LogSchedule.budget
+#print axioms LinearMatroid.LogSchedule.excess
+#print axioms LinearMatroid.LogSchedule.profile
+#print axioms LinearMatroid.LogSchedule.drift
+#print axioms LinearMatroid.LogSchedule.cancel
+#print axioms LinearMatroid.LogSchedule.reciprocal

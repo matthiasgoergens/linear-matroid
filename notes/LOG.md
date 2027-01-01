@@ -1,5 +1,7 @@
 # Research log
 
+[Interaction versus comparison rate](repair/INTERACTION_RATE.md) gives linear expected comparisons when block interaction decays as any inverse power greater than one of log-star. Padding locates the critical power of the actual comparison rate. A [sharp schedule](repair/LOG_SCHEDULE.md) settles every fixed logarithmic correction in the square budget.
+
 [Scalar blocks](lower-bounds/SCALAR_BLOCKS.md) raise the binary first-guess bound to a positive power of N for any fixed advantage, even under the flat-game promises. One coordinate change preserves strict balance.
 
 [Hidden affine fibres](lower-bounds/HIDDEN_FIBRES.md) force 2^Ω(√log n) expected comparisons for one binary membership guess with any fixed advantage. Over growing fields the exponent approaches 1/4 at high constant confidence.

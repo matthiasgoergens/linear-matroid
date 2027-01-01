@@ -1,5 +1,7 @@
 # Allow dense interaction at a merge
 
+[Interaction versus comparison rate](../repair/INTERACTION_RATE.md) also applies to these surrogates. An inverse power greater than one of log-star suffices in the tree criterion.
+
 [Local free product errors](FREE_MERGE.md) add across ordered splits.
 Sublinear power bounds on balanced splits give expected linear
 comparisons, including for typical random triangular binary matrices

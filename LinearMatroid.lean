@@ -1314,3 +1314,4 @@ import LinearMatroid.FilterHits
 import LinearMatroid.ExtremeRounds
 import LinearMatroid.HiddenFibres
 import LinearMatroid.ScalarBlocks
+import LinearMatroid.LogSchedule

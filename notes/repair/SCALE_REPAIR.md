@@ -1,5 +1,7 @@
 # Repair at progressively finer accuracy
 
+[Interaction versus comparison rate](INTERACTION_RATE.md) weakens the sufficient denominator to a power just above one of log-star and gives a padding converse.
+
 [Delaying packs and replaying exchanges](../structure/DELAY_PACKS.md) gives
 deterministic O(n log₂(k+2)) comparisons when each layout edge
 separates at most k pairs of any ordered paired minor. This includes
