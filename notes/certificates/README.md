@@ -48,6 +48,7 @@
 * [`SHARED_SWEEP`](SHARED_SWEEP.md) — Spending the singleton savings only once
 * [`SHIFT_LOAD`](SHIFT_LOAD.md) — Choosing the groups can take a linear number of comparisons
 * [`SLIDING_SWEEP`](SLIDING_SWEEP.md) — Only later centres can force a payment
+* [`SLOT_LISTS`](SLOT_LISTS.md) — Shortlists for a fundamental matching prediction
 * [`SPAN_GAP`](SPAN_GAP.md) — Counting false span predictions without a representation
 * [`SPARSE_COVER`](SPARSE_COVER.md) — One comparison transcript protects every small cover
 * [`SPARSE_DELETION`](SPARSE_DELETION.md) — Removing vertices to leave a tractable graph

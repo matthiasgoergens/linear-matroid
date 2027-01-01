@@ -1001,6 +1001,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SLOT_BARRIER`](exchanges/SLOT_BARRIER.md) — Eight exceptions can force linearly many false pairs
 * [`SLOT_CROSS`](heaps/SLOT_CROSS.md) — Skip nested stretches in priced slot scheduling
 * [`SLOT_LAYERS`](heaps/SLOT_LAYERS.md) — Priced slots by peeling outer windows
+* [`SLOT_LISTS`](certificates/SLOT_LISTS.md) — Shortlists for a fundamental matching prediction
 * [`SLOT_MERGE`](batches/SLOT_MERGE.md) — Dropping rows can unlock a whole subtree
 * [`SLOT_PACKING`](adaptive-tests/SLOT_PACKING.md) — Exact worst-case error of the fundamental matching prediction
 * [`SLOT_PAIR`](heaps/SLOT_PAIR.md) — Solve two crossing families by relaxing one at a time

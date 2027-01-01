@@ -75,3 +75,5 @@ loss inequalities. A [small check](../../scripts/check_switch_lists.py)
 examines 7,848 optimal assignments across two jobs and three real
 items, including 168 with omissions. The exchange and comparison
 arguments are written proofs.
+
+[Slot shortlists](SLOT_LISTS.md) combine trimming and component losses without computing the full matching prediction.

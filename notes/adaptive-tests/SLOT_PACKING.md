@@ -96,3 +96,5 @@ of individual matching edges and bound error by a cycle hitting set.
 
 [Routing local losses](DEFECT_ROUTES.md) pairs each wrongly predicted
 label with a missing winner through a distinct unit of rank loss.
+
+[Slot shortlists](../certificates/SLOT_LISTS.md) combine trimming and component losses without computing the full matching prediction.

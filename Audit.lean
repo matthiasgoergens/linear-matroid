@@ -5219,3 +5219,7 @@ open LinearMatroid
 #print axioms SwitchLists.lost
 #print axioms SwitchLists.errors
 #print axioms SwitchLists.shortlist
+#print axioms SlotLists.triangularGain
+#print axioms SlotLists.defect
+#print axioms SlotLists.tail
+#print axioms SlotLists.transfer

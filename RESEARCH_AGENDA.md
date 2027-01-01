@@ -214,6 +214,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   require adaptive candidates for sparse inversion graphs.
   Can [shortlists](notes/certificates/SWITCH_LISTS.md) adapt to
   hidden degrees without paying for repeated scans?
+  [Slot shortlists](notes/certificates/SLOT_LISTS.md) achieve
+  O(n log₂(2+log* n)) under linear total matched positions and
+  small component losses. Can we remove the extra factor?
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

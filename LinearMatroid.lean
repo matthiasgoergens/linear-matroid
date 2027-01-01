@@ -1232,3 +1232,4 @@ import LinearMatroid.QuotaCorners
 import LinearMatroid.StarSplit
 import LinearMatroid.QuotaFrame
 import LinearMatroid.SwitchLists
+import LinearMatroid.SlotLists
