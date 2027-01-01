@@ -1,5 +1,7 @@
 # Fresh training at every scale gives linear comparisons
 
+[Matching changes](RELEASE_HALL.md) reduces the range hypothesis to an expected loss on a fair colouring of the blocks.
+
 [Hidden vertices](../certificates/EDGE_SAMPLE.md) discovers these partitions under an extra sparsity and fragmentation assumption.
 
 Fix an arbitrary matroid M on n labels, a reference basis B and one

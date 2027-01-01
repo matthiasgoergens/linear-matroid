@@ -20,6 +20,7 @@
 * [`RELEASE`](RELEASE.md) — Random release, sorting and LP prices
 * [`RELEASE_AREA`](RELEASE_AREA.md) — Can one release witness all the bad gaps?
 * [`RELEASE_BATCH`](RELEASE_BATCH.md) — How large should release batches be?
+* [`RELEASE_HALL`](RELEASE_HALL.md) — Matching the changes in a release
 * [`RELEASE_RANGE`](RELEASE_RANGE.md) — How much can a prefix count move under arbitrary releases?
 * [`RELEASE_TREE`](RELEASE_TREE.md) — From a release chain to a release tree
 * [`RETIRE_CUT`](RETIRE_CUT.md) — One outstanding loss per gap

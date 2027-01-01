@@ -1,5 +1,7 @@
 # Reusing predictions across unrelated cuts
 
+[Matching changes](RELEASE_HALL.md) gives linear comparisons under an area bound on just the lifted releases for this order.
+
 The [layout area argument](LAYOUT_SLACK.md) uses nested intervals.
 We can replace them by **unrelated partitions at every scale**, even
 when their cells are put in different orders. This works because the

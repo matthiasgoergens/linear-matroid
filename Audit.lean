@@ -5485,3 +5485,5 @@ open LinearMatroid
 #print axioms MaskScaleTransfer.transfer
 #print axioms MaskScaleTransfer.nextVolume
 #print axioms MaskScaleTransfer.quadratic
+#print axioms ReleaseHall.excess
+#print axioms ReleaseHall.four

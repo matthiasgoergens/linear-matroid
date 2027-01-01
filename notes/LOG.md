@@ -1,5 +1,7 @@
 # Research log
 
+[Matching release changes](layouts/RELEASE_HALL.md) tests a partition by one random cut and weakens the tree hypothesis to an order-specific bound.
+
 [Transferring forecasts across cuts](layouts/MASK_SCALE_TRANSFER.md) extends the layout area bound to trees and gives linear comparisons under a uniform budget over bases.
 
 [Moving cuts through blocks](layouts/BUFFERED_LAYOUT.md) uses three-block forecasts and charges rank only for exchanges reaching past an intervening block.

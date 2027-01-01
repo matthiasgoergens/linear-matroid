@@ -1289,3 +1289,4 @@ import LinearMatroid.NominationDepth
 import LinearMatroid.NominationDeadline
 import LinearMatroid.BufferedLayout
 import LinearMatroid.MaskScaleTransfer
+import LinearMatroid.ReleaseHall
