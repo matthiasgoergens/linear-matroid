@@ -1,5 +1,7 @@
 # Repair at the log loss of individual membership predictions
 
+[Random linear targets](../prediction/LINEAR_TARGETS.md) use a different prediction problem for binary matroids in which any fixed advantage over fair bits suffices.
+
 A single mistake count treats every label as equally uncertain.
 Instead give each label x a forecast bit Bₓ and a probability qₓ
 in (0,1/2] that this bit is wrong. No calibration or independence

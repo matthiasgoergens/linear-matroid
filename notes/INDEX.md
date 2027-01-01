@@ -531,6 +531,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LEVEL_PARTITION`](lower-bounds/LEVEL_PARTITION.md) — Why a hidden level cannot be encoded as a basis
 * [`LEVEL_REPLAY`](lower-bounds/LEVEL_REPLAY.md) — Learning a random level can cost the whole tower
 * [`LIGHT_QUERIES`](projections/LIGHT_QUERIES.md) — Leaving the largest child out of three-row searches
+* [`LINEAR_TARGETS`](prediction/LINEAR_TARGETS.md) — Any fixed advantage on random linear targets suffices for binary matroids
 * [`LINE_STAIRCASE`](structure/LINE_STAIRCASE.md) — Binary matroids at the smallest possible staircase error scale
 * [`LINK_PEEL`](projections/LINK_PEEL.md) — Finding useful pairs from one cheap set
 * [`LIVE_CYCLES`](exchanges/LIVE_CYCLES.md) — Only cycles that coexist at a price cut need to agree

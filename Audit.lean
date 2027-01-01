@@ -5526,3 +5526,7 @@ open LinearMatroid
 #print axioms ConfidenceRepair.massFee
 #print axioms ConfidenceRepair.scaleGrowth
 #print axioms ConfidenceRepair.stage
+#print axioms LinearTargets.combined
+#print axioms LinearTargets.missed
+#print axioms LinearTargets.moments
+#print axioms LinearTargets.enough

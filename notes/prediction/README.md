@@ -46,6 +46,7 @@
 * [`HIDDEN_PIVOT`](HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
 * [`LAST_BIT`](LAST_BIT.md) — Can a basis save one bit over identifying the order?
 * [`LAST_LABEL`](LAST_LABEL.md) — Leave the last label for a comparison
+* [`LINEAR_TARGETS`](LINEAR_TARGETS.md) — Any fixed advantage on random linear targets suffices for binary matroids
 * [`LOCAL_LIST`](LOCAL_LIST.md) — Testing a list of approximate bases
 * [`LOCAL_RECORD`](LOCAL_RECORD.md) — A hard prior at the scale of a single label
 * [`LOCAL_SIGNAL`](LOCAL_SIGNAL.md) — Localising a pivot comparison by contracting the outside winners
