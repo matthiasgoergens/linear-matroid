@@ -147,6 +147,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   at window O(v/m) on v labels with m keys, using O(v(m/v)^δ)
   comparisons for some fixed δ > 0? This is equivalent to an exact
   bound at that cost and sufficient for the ordinary conjecture.
+  [Widening count bands](notes/repair/COUNT_BANDS.md) proves the converse
+  for batches with one occurrence per key in each row. For arbitrary
+  repetitions can we forecast win counts with total mean squared
+  error O(v) at O(√(mv)) cost in comparisons and ordinary solver volume?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

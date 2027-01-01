@@ -197,6 +197,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`COORDINATE_OWNERS`](ideals/COORDINATE_OWNERS.md) — Few tight sets can still hide the competitors
 * [`CORE_PRODUCT`](structure/CORE_PRODUCT.md) — How much difficulty survives connecting the pieces?
 * [`CORE_REPAIR`](repair/CORE_REPAIR.md) — New winners pay for releasing the rows
+* [`COUNT_BANDS`](repair/COUNT_BANDS.md) — Widen count predictions before paying for the full problem
 * [`COUNT_COVER`](batches/COUNT_COVER.md) — Distinguish changes of greedy counts without fitting their values
 * [`COUNT_NOISE`](channels/COUNT_NOISE.md) — Forecast fluctuations in the number of winners
 * [`COUNT_REPAIR`](repair/COUNT_REPAIR.md) — Predict how many times each key wins

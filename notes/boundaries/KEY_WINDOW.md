@@ -1,5 +1,7 @@
 # A constant window per unit of key multiplicity
 
+[Count bands](../repair/COUNT_BANDS.md) give the converse at δ = 1/2 for batches with one occurrence per key per row.
+
 The [true-input radius](TRUE_WINDOW.md) was used with a window
 growing with log* n. The [recursive proxy argument](../ideals/RUN_BATCH.md)
 lets us keep the window **constant on ordinary inputs**. The price

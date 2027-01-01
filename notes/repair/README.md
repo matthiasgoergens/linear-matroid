@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`CORE_REPAIR`](CORE_REPAIR.md) — New winners pay for releasing the rows
+* [`COUNT_BANDS`](COUNT_BANDS.md) — Widen count predictions before paying for the full problem
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
 * [`COVER_REPAIR`](COVER_REPAIR.md) — Repair a basis at the cost of a cover chosen in hindsight
 * [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample

@@ -1,5 +1,7 @@
 # When many projections keep picking the same winners
 
+[Widening count bands](../repair/COUNT_BANDS.md) removes the log factor in the dense batch volume (2), with a cubic logarithm in extra comparisons.
+
 Take a batch of matroids on subsets of n keys in one unknown strict
 order. Each key appears at most once per row (matroid). We want all
 the minimum bases. Let R be the sum of their ranks. Count comparisons

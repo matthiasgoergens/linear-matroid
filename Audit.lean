@@ -5090,3 +5090,8 @@ open LinearMatroid
 #print axioms NetworkShift.separate
 #print axioms NetworkShift.destinations
 #print axioms NetworkShift.wireCost
+#print axioms CountBands.outside
+#print axioms CountBands.tail
+#print axioms CountBands.movement
+#print axioms CountBands.twice
+#print axioms CountBands.stage

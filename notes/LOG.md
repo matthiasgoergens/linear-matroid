@@ -1,5 +1,7 @@
 # Research log
 
+[Expanding count bands](repair/COUNT_BANDS.md) removes the logarithmic loss in ordinary solver volume for dense batches. Two repair levels per expansion suffice with a second-moment bound.
+
 [A constant window on distinct keys](boundaries/KEY_WINDOW.md) suffices if the preparation also works on tied instances with a small power saving per label. This gives an equivalence for the stronger repeated-key problem.
 
 [Wire costs for hidden shifts](lower-bounds/NETWORK_SHIFT.md) rule out fixed linear-size networks at every depth and force quadratic backward records. The depth trade-off is sharp on the translation promise.
