@@ -1,5 +1,7 @@
 # Research log
 
+[Orienting exchange rows](exchanges/ORIENTED_ROWS.md) lets either endpoint host each edge. Linear hereditary row cover size gives deterministic linear comparisons. The fractional obstruction has large weighted degree everywhere yet at most unit mass on every sorted star.
+
 [Local sorted rows](exchanges/LOCAL_ROWS.md) give deterministic O(nk log(2k)) additional comparisons when each possible-exchange neighbourhood has width at most k. For arbitrary targets, two passes bound the entire uncertainty set using only incoming row covers.
 
 [One bit per competitor](exchanges/CHAIN_LOSERS.md) eliminates the bridge charge entirely. A sorted chain with m possible competitors needs at most bm probes to leave at most 2m/b undecided memberships. The probes use only incident possible exchanges.

@@ -1322,3 +1322,4 @@ import LinearMatroid.PacketSurplus
 import LinearMatroid.ChainBridges
 import LinearMatroid.ChainLosers
 import LinearMatroid.LocalRows
+import LinearMatroid.OrientedRows

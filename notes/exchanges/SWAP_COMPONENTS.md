@@ -1,5 +1,7 @@
 # Which pairs can still change the optimum?
 
+[Oriented row covers](ORIENTED_ROWS.md) give a linear comparison bound if every induced subgraph has linear cover size.
+
 [Locally sorted neighbourhoods](LOCAL_ROWS.md) suffice for deterministic linear comparisons when their widths are bounded.
 
 [Direct exchanges](DIRECT_EXCHANGE.md) show that every changed

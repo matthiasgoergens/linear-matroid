@@ -44,6 +44,7 @@
 * [`MARK_SPAN`](MARK_SPAN.md) — Reordering across marks using a small matroid
 * [`MIXED_TESTS`](MIXED_TESTS.md) — Change the common basis before testing
 * [`MULTI_RESERVE`](MULTI_RESERVE.md) — Two marks per timed path
+* [`ORIENTED_ROWS`](ORIENTED_ROWS.md) — An exchange pair needs a sorted list at only one end
 * [`OVERLAP_DISTANCE`](OVERLAP_DISTANCE.md) — Charging global changes to distinct local changes
 * [`PAIR_BUDGET`](PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
 * [`PARALLEL_SPAN`](PARALLEL_SPAN.md) — Move the prerequisites of a mark first

@@ -1,5 +1,7 @@
 # Linear comparisons from locally sorted exchange neighbourhoods
 
+[One endpoint suffices](ORIENTED_ROWS.md) for every exchange pair. The two row bills can differ by a linear factor.
+
 Fix an arbitrary matroid and a known partial order P. We minimise
 in a hidden linear extension, with public tie breaking. Count only
 weight comparisons. Draw the [possible exchanges](SWAP_COMPONENTS.md)

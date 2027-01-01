@@ -668,6 +668,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ORDER_ENTROPY`](entropy/ORDER_ENTROPY.md) — How much randomness does matroid greedy need?
 * [`ORDER_PROMISES`](entropy/ORDER_PROMISES.md) — Does entropy sensitivity imply linear decision-tree depth?
 * [`ORDER_REPAIR`](repair/ORDER_REPAIR.md) — Using a solver with an unreliable order promise
+* [`ORIENTED_ROWS`](exchanges/ORIENTED_ROWS.md) — An exchange pair needs a sorted list at only one end
 * [`OUTSIDER_SPAN`](projections/OUTSIDER_SPAN.md) — Contract an outsider or keep it in the smaller problem?
 * [`OUTSIDE_ANSWER`](prediction/OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?
 * [`OVERLAP_DISTANCE`](exchanges/OVERLAP_DISTANCE.md) — Charging global changes to distinct local changes
