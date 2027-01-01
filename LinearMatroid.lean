@@ -1200,3 +1200,4 @@ import LinearMatroid.PilotTilt
 import LinearMatroid.SlotPilot
 import LinearMatroid.LatticePilot
 import LinearMatroid.PilotCorrection
+import LinearMatroid.IntervalPrices

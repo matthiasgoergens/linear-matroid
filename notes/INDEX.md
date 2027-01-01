@@ -439,6 +439,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`INTERVAL_CLIENT`](prices/INTERVAL_CLIENT.md) — Revisiting a threshold costs no new setup
 * [`INTERVAL_CONTRACT`](trees/INTERVAL_CONTRACT.md) — Contract a batch of slots without rebuilding the rank table
 * [`INTERVAL_FACTOR`](exchanges/INTERVAL_FACTOR.md) — The interval budget alone really loses a logarithm
+* [`INTERVAL_PRICES`](ideals/INTERVAL_PRICES.md) — One price for many nearby quotas
 * [`INTERVAL_SCREEN`](batches/INTERVAL_SCREEN.md) — Recover a narrow graph despite hidden exceptions
 * [`INTERVAL_WITNESS`](batches/INTERVAL_WITNESS.md) — Two keys suffice to witness an unresolved submodular request
 * [`INVERSION_MATCH`](exchanges/INVERSION_MATCH.md) — Pairing the differences between two optimum bases

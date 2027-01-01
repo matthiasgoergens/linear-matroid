@@ -1,5 +1,7 @@
 # Selection with crossing quotas and a prefix guarantee
 
+[Local exchange certificates](../ideals/INTERVAL_PRICES.md) let the same interval solves support a shared price for many rows.
+
 Suppose someone hands us a list of sets with upper quotas. These
 sets can cross arbitrarily. We know that the intended answer G
 respects every quota. We have one more promise. For each prefix P

@@ -1,5 +1,7 @@
 # Large quota sets via runs of membership
 
+[One price per group](INTERVAL_PRICES.md) removes the additive cost per row under a bounded number of runs per label, at the cost of solving much smaller minors.
+
 Order the f rows of an upper-quota presentation of a matroid on
 n labels. In each column count the runs of ones, and let R be the
 sum. The order is public and unrelated to weights. We can minimise

@@ -5065,3 +5065,6 @@ open LinearMatroid
 #print axioms PilotCorrection.adjusted
 #print axioms PilotCorrection.obstruction
 #print axioms PilotCorrection.pair
+#print axioms IntervalPrices.common
+#print axioms IntervalPrices.transfer
+#print axioms IntervalPrices.reject
