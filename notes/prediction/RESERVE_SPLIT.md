@@ -1,5 +1,7 @@
 # Half the anchors by moving one outsider at a time
 
+[Stopping auxiliary repair early](TAIL_VOTES.md) gives linear comparison duels when most true anchor prefixes have bounded directed cut value.
+
 [A fixed outsider pool](PROBE_POOL.md) makes the inspection size independent
 of the distance for fixed error radius, with a quadratic bound over a field.
 

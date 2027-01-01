@@ -1,5 +1,7 @@
 # A directed cut finds rival comparisons without sorting
 
+[Stopping auxiliary repair early](TAIL_VOTES.md) gives linear comparison duels when most true anchor prefixes have bounded directed cut value.
+
 Given two proposed minimum bases A and H at distance d, we want
 to rule out at least one as within k replacements of the optimum.
 The answer must hold for every completion of the comparisons. The

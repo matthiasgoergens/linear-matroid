@@ -101,6 +101,7 @@
 * [`SURPLUS_GAME`](SURPLUS_GAME.md) — A single extra projected loser can pay for a comparison
 * [`SWITCH_COVER`](SWITCH_COVER.md) — One error budget across a whole tree of changing bases
 * [`TABLE_CUTOFF`](TABLE_CUTOFF.md) — When predicting a basis requires almost identifying the row
+* [`TAIL_VOTES`](TAIL_VOTES.md) — A quantile of the cut values suffices for a duel
 * [`THRESHOLD_LIST`](THRESHOLD_LIST.md) — One sorted sample and adaptive outsider tests
 * [`TRIM_SPLIT`](TRIM_SPLIT.md) — Correcting an approximate split after the first sample
 * [`TWELVE_BASES`](TWELVE_BASES.md) — Twelve reference bases on a local hard prior

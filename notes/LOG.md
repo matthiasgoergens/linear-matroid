@@ -1,5 +1,7 @@
 # Research log
 
+[Stopping auxiliary repair early](prediction/TAIL_VOTES.md) gives linear comparison duels when most true anchor prefixes have bounded directed cut value.
+
 [A directed cut](prediction/DUEL_CUT.md) gives linear comparison duels for small maximum cuts or large median cuts. Greedy joint extensions expose the paired case.
 
 [Three-edge shortcuts](rivals/THREE_HOP.md) charge repeated batches of rival comparisons only for missing corners of three-edge paths split by the mask.

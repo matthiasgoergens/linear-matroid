@@ -5396,3 +5396,7 @@ open LinearMatroid
 #print axioms DuelCut.pairs
 #print axioms DuelCut.votes
 #print axioms DuelCut.duel
+#print axioms TailVotes.singleton
+#print axioms TailVotes.target
+#print axioms TailVotes.release
+#print axioms TailVotes.votes

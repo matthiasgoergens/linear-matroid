@@ -1133,6 +1133,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TABLE_ROUNDS`](projections/TABLE_ROUNDS.md) — Finding the splitting columns by nominating disagreements
 * [`TABLE_ROUTE`](projections/TABLE_ROUTE.md) — A linear comparison algorithm for all splitting columns
 * [`TABLE_SAMPLE`](projections/TABLE_SAMPLE.md) — Sampling twice to find all splitting columns
+* [`TAIL_VOTES`](prediction/TAIL_VOTES.md) — A quantile of the cut values suffices for a duel
 * [`TALL_TABLE`](projections/TALL_TABLE.md) — Many two-row searches on the same weights
 * [`TAPER`](boundaries/TAPER.md) — Keeping packet errors from multiplying
 * [`TARGET_PIVOTS`](projections/TARGET_PIVOTS.md) — One private pivot search per target

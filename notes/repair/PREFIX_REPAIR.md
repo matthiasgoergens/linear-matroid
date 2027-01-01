@@ -1,5 +1,7 @@
 # One round improves every deficient prefix
 
+[Stopping auxiliary repair early](../prediction/TAIL_VOTES.md) gives linear comparison duels when most true anchor prefixes have bounded directed cut value.
+
 [Prices for known comparisons](../projections/TRANSFER_LAYERS.md) give a certified deduction from the initial fractional area before repair.
 
 [Repair on a cover](COVER_REPAIR.md) charges only matching endpoints
