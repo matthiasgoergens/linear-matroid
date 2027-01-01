@@ -1,5 +1,7 @@
 # Searching for short certificates is a hypergraph problem
 
+[Coloured thresholds](COLOUR_THRESHOLDS.md) detect all certificates of any fixed length in expected O(n log log(4+n)) comparisons.
+
 [Pair thresholds](PAIR_PILOTS.md) take expected O(n log log(4+n)) comparisons for arbitrary graphs, giving the same bound for two-comparison certificate detection.
 
 [Choosing the direction per target](../batches/CHOICE_SPAN.md) gives an exact

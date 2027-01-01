@@ -189,6 +189,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`COLOUR_COUNTS`](projections/COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_PAIRS`](projections/COLOUR_PAIRS.md) — Recover hidden pivotal neighbours by random colouring
 * [`COLOUR_POOL`](cuts/COLOUR_POOL.md) — One shortlist per block for adaptive local releases
+* [`COLOUR_THRESHOLDS`](lower-bounds/COLOUR_THRESHOLDS.md) — Detecting short certificates of every fixed length below sorting cost
 * [`COLOUR_TOWER`](projections/COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`COMMON_ERASURE`](lower-bounds/COMMON_ERASURE.md) — A hidden deletion shared by many short proofs
 * [`CONDITIONAL_INTERVALS`](pivots/CONDITIONAL_INTERVALS.md) — Free adaptive selection and hardness under the actual posterior

@@ -1,5 +1,7 @@
 # Pair thresholds below sorting cost
 
+[Coloured thresholds](COLOUR_THRESHOLDS.md) detect all certificates of any fixed length in expected O(n log log(4+n)) comparisons.
+
 There are three sets of labels A, B, T in an unknown strict order,
 n labels in total. Each target t in T has an arbitrary public
 bipartite graph E_t on A,B. Answer for every t whether

@@ -10,6 +10,7 @@
 * [`CHAIN_CLAIMS`](CHAIN_CLAIMS.md) — Pooling short proofs along sorted chains
 * [`CIRCUIT_SUFFIX`](CIRCUIT_SUFFIX.md) — Strict-majority tests can cost quadratic volume
 * [`CLAIM_BATCHES`](CLAIM_BATCHES.md) — Predicting with no additive error for short certificates
+* [`COLOUR_THRESHOLDS`](COLOUR_THRESHOLDS.md) — Detecting short certificates of every fixed length below sorting cost
 * [`COMMON_ERASURE`](COMMON_ERASURE.md) — A hidden deletion shared by many short proofs
 * [`CONE_BINS`](CONE_BINS.md) — Partition the endpoints, leave the targets alone
 * [`CONE_DELETION`](CONE_DELETION.md) — Recovering just a positive fraction of short wins

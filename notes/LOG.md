@@ -1,5 +1,7 @@
 # Research log
 
+[Coloured thresholds](lower-bounds/COLOUR_THRESHOLDS.md) detect all certificates of any fixed length in expected O(n log log(4+n)) comparisons.
+
 [Pair thresholds](lower-bounds/PAIR_PILOTS.md) take expected O(n log log(4+n)) comparisons for arbitrary graphs, giving the same bound for two-comparison certificate detection.
 
 [Local price windows](repair/WINDOW_CUT.md) give exact repair at a different scale for each label, with a sharp formula for the effect of retiring correct decisions.

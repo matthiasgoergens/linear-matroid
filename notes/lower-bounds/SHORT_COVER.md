@@ -1,5 +1,7 @@
 # Predicting from short proofs without finding them
 
+[Coloured thresholds](COLOUR_THRESHOLDS.md) detect all certificates of any fixed length in expected O(n log log(4+n)) comparisons.
+
 **Update.** [Pooling across queries](CHAIN_CLAIMS.md) overcomes
 the single-target obstruction for any fixed number of chains per
 query, even when different targets use different chains.

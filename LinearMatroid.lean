@@ -1271,3 +1271,4 @@ import LinearMatroid.TailVotes
 import LinearMatroid.BucketDots
 import LinearMatroid.WindowCut
 import LinearMatroid.PairThreshold
+import LinearMatroid.ColourThreshold

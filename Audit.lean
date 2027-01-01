@@ -5413,3 +5413,8 @@ open LinearMatroid
 #print axioms PairThreshold.filter
 #print axioms PairThreshold.beforeFirst
 #print axioms PairThreshold.processed
+#print axioms ColourThreshold.recover
+#print axioms ColourThreshold.missAll
+#print axioms ColourThreshold.filter
+#print axioms ColourThreshold.noPilot
+#print axioms ColourThreshold.discard
