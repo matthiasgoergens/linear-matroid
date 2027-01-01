@@ -1319,3 +1319,4 @@ import LinearMatroid.FrameRoutes
 import LinearMatroid.CyclePacking
 import LinearMatroid.RowContraction
 import LinearMatroid.PacketSurplus
+import LinearMatroid.ChainBridges

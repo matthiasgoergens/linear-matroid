@@ -8,6 +8,7 @@
 * [`BATCH_SPAN`](BATCH_SPAN.md) — Pay for a mark or restart there
 * [`CELL_STARS`](CELL_STARS.md) — Verifying a basis at the scale of an exchange cover
 * [`CHAIN_BARS`](CHAIN_BARS.md) — Repair through several sorted chains on just one side
+* [`CHAIN_BRIDGES`](CHAIN_BRIDGES.md) — Charging sorted chains only for local competitors and bridges
 * [`CONE_SPLIT`](CONE_SPLIT.md) — What a failed basis verification can separate
 * [`CONFLICT_SCAN`](CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CONNECTED_ANTICHAIN`](CONNECTED_ANTICHAIN.md) — Resolving overlaps by the extremes of a connected antichain

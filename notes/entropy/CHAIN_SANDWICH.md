@@ -1,5 +1,7 @@
 # Certifying almost all of a sorted subset
 
+[Localising the chain](../exchanges/CHAIN_BRIDGES.md) replaces the number of outsiders by the number of bridges between possible competitors.
+
 [Block certificates](../boundaries/BLOCK_SANDWICH.md) give two explicit minors
 per unordered block with small total rank difference, shared by
 every completion of the transcript.

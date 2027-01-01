@@ -5603,3 +5603,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PacketSurplus.safe
 #print axioms LinearMatroid.PacketSurplus.run
 #print axioms LinearMatroid.PacketSurplus.fairBound
+#print axioms LinearMatroid.ChainBridges.clipDown
+#print axioms LinearMatroid.ChainBridges.clipNested
+#print axioms LinearMatroid.ChainBridges.clipDiagonal
+#print axioms LinearMatroid.ChainBridges.clipFrozen
+#print axioms LinearMatroid.ChainBridges.correct

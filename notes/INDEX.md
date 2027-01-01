@@ -144,6 +144,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CELL_SPAN`](batches/CELL_SPAN.md) — Spanning true comparisons by alternating half samples
 * [`CELL_STARS`](exchanges/CELL_STARS.md) — Verifying a basis at the scale of an exchange cover
 * [`CHAIN_BARS`](exchanges/CHAIN_BARS.md) — Repair through several sorted chains on just one side
+* [`CHAIN_BRIDGES`](exchanges/CHAIN_BRIDGES.md) — Charging sorted chains only for local competitors and bridges
 * [`CHAIN_CLAIMS`](lower-bounds/CHAIN_CLAIMS.md) — Pooling short proofs along sorted chains
 * [`CHAIN_CONFLICTS`](prediction/CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHAIN_JOIN`](trees/CHAIN_JOIN.md) — One deterministic transcript for many hidden orders
