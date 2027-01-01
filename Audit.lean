@@ -5469,3 +5469,5 @@ open LinearMatroid
 #print axioms CollisionWave.residual
 #print axioms CollisionWave.squares
 #print axioms CollisionWave.unpaid
+#print axioms NominationTail.bill
+#print axioms NominationTail.tail

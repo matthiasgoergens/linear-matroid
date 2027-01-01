@@ -1,5 +1,7 @@
 # Two copies and the circuits of an unknown order
 
+[Nomination tails](NOMINATION_TAIL.md) skip long collision paths by dropping representatives and charge the remaining rank to fractional group overlap.
+
 [One short explanation](SHORT_RELEASE.md) gives a recursive sufficient condition using minimum instead of maximum prices on a hidden projection.
 
 [Combining pair projections](RELEASE_FOLD.md) makes the two-thirds

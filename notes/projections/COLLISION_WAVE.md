@@ -1,5 +1,7 @@
 # How far can a repeated nomination spread?
 
+[Nomination tails](NOMINATION_TAIL.md) skip long collision paths by dropping representatives and charge the remaining rank to fractional group overlap.
+
 A large group of projections can be cheap to combine. If 1,000
 positions have already produced 999 distinct winners, the merged
 projection needs just one more winner. Finding it can make the

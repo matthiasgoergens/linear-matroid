@@ -62,6 +62,7 @@
 * [`MERGE_WALK`](MERGE_WALK.md) — How far does the running answer move?
 * [`MIDDLE_CUTS`](MIDDLE_CUTS.md) — Where the sparse release argument stops
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
+* [`NOMINATION_TAIL`](NOMINATION_TAIL.md) — Skipping a chain of repeated nominations
 * [`NOMINEE_DRIFT`](NOMINEE_DRIFT.md) — A failed batch forces a matching of intervening winners
 * [`NOMINEE_GAPS`](NOMINEE_GAPS.md) — How much order is left between sampled winners?
 * [`NOMINEE_LAYERS`](NOMINEE_LAYERS.md) — Removing hidden replacement pairs in arbitrary depth

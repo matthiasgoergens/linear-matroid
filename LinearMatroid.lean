@@ -1284,3 +1284,4 @@ import LinearMatroid.KeyDonors
 import LinearMatroid.GapCapacity
 import LinearMatroid.GapProjection
 import LinearMatroid.CollisionWave
+import LinearMatroid.NominationTail
