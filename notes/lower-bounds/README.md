@@ -20,6 +20,7 @@
 * [`CUT_BARRIER`](CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm
 * [`DISJOINT_SWITCHES`](DISJOINT_SWITCHES.md) — A sparse exchange graph must learn where to look
 * [`DUAL_BARRIER`](DUAL_BARRIER.md) — Alternating the two price completions
+* [`FIELD_REPORTS`](FIELD_REPORTS.md) — A polynomial price for one reliable membership guess
 * [`FLAT_RIGIDITY`](FLAT_RIGIDITY.md) — The price of retaining all flat prices
 * [`FORECAST_DEADLINES`](FORECAST_DEADLINES.md) — What deadlines cost on a single sorted chain
 * [`FRACTIONAL_CLAIMS`](FRACTIONAL_CLAIMS.md) — Short proofs on just one side

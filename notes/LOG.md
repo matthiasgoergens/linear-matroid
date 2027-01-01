@@ -1,5 +1,7 @@
 # Research log
 
+[Scrambled field symbols](lower-bounds/FIELD_REPORTS.md) force polynomial startup cost for one reliable guess while the promised basis takes sublinear comparisons.
+
 [A hidden boundary on a torus](lower-bounds/TORUS_REPORTS.md) forces logarithmic expected comparisons for one reliable membership guess, even with full adaptivity.
 
 [Overlapping envelopes](cuts/ENVELOPE_COVER.md) allow incompatible orders on different groups and give a fractional prediction rule with unrelated reference bases.

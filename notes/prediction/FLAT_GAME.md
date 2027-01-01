@@ -1,5 +1,7 @@
 # Strict balance and flat prefixes together, even for one report
 
+[Scrambled field symbols](../lower-bounds/FIELD_REPORTS.md) rule out even polynomially small report caps, with an exponent depending on the prefix promise.
+
 [A logarithmic startup cost](../lower-bounds/TORUS_REPORTS.md) rules out winning this test with a sublogarithmic cap on reports.
 
 Fix any integer d ≥ 1. Work with strict orders, free structural work

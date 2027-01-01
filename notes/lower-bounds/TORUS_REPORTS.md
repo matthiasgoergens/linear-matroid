@@ -1,5 +1,7 @@
 # Finding the first reliable winner can cost logarithmically many comparisons
 
+[Scrambled field symbols](FIELD_REPORTS.md) raise the startup bound to a power of n over growing finite fields.
+
 Can we win the [one-sided report game](../prediction/FLAT_GAME.md)
 by finding just one promising small group? There is a startup cost,
 even on binary matroids. We modify the [lattice example](LATTICE_ROUNDS.md)

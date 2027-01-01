@@ -1,5 +1,7 @@
 # Why a useful batch can need log log n comparisons
 
+[Scrambled field symbols](../lower-bounds/FIELD_REPORTS.md) extend the evaluation construction to growing fields and force polynomial cost for a reliable single report.
+
 [Local laminar helpers](AFFINE_HELPERS.md) have a sharp gain bound on the affine prior. Pairs attain it, and pooling the answers escapes it.
 
 [Parallel recovery](AFFINE_ROUNDS.md) takes Θ(m² + m 2^(m/r))

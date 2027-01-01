@@ -326,6 +326,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FAR_HALVING`](prediction/FAR_HALVING.md) — Halving the number of distant pairs
 * [`FEEDBACK_SQUARE`](repair/FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FIBRE_REPLAY`](trees/FIBRE_REPLAY.md) — Test a rival basis against every order that realises it
+* [`FIELD_REPORTS`](lower-bounds/FIELD_REPORTS.md) — A polynomial price for one reliable membership guess
 * [`FILTER_CHANGES`](sampling/FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter
 * [`FILTER_COUPLING`](sampling/FILTER_COUPLING.md) — One paid sample, a different extension for each label
 * [`FILTER_LAW`](sampling/FILTER_LAW.md) — Karger filtering has an exact order-independent distribution

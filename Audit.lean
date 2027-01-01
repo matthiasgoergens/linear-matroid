@@ -5491,3 +5491,8 @@ open LinearMatroid
 #print axioms EnvelopeCover.bill
 #print axioms TorusReports.priorRow
 #print axioms TorusReports.charge
+#print axioms FieldReports.triangle
+#print axioms FieldReports.tail
+#print axioms FieldReports.hazard
+#print axioms FieldReports.charge
+#print axioms FieldReports.price
