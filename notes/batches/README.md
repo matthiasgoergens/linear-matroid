@@ -23,6 +23,7 @@
 * [`CHOICE_RETURN`](CHOICE_RETURN.md) — Choosing the better direction at no asymptotic cost
 * [`CHOICE_SPAN`](CHOICE_SPAN.md) — Choosing a comparison direction separately for every target
 * [`CLOSURE_SPAN`](CLOSURE_SPAN.md) — Learning the consequences of true comparisons
+* [`COARSE_GRAPH`](COARSE_GRAPH.md) — Find almost exactly the wrong guesses in linear comparisons
 * [`COCIRCUIT_PROBE`](COCIRCUIT_PROBE.md) — Adaptive selection of arbitrary ranks and bounded-circuit requests
 * [`CONTEXT_HEIGHT`](CONTEXT_HEIGHT.md) — Prepaying a few demands to merge pilot choices
 * [`COUNT_COVER`](COUNT_COVER.md) — Distinguish changes of greedy counts without fitting their values

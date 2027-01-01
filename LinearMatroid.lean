@@ -1247,3 +1247,4 @@ import LinearMatroid.CacheUnion
 import LinearMatroid.EdgeScreen
 import LinearMatroid.SafePrefixes
 import LinearMatroid.ThresholdPool
+import LinearMatroid.CoarseGraph

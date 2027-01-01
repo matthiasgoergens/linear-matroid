@@ -1,5 +1,7 @@
 # Keep a sparse superset of the wrong comparisons
 
+[Coarse graph correction](COARSE_GRAPH.md) now reaches expected size O(n+w) in expected linear comparisons on simple graphs. The code below also handles parallel occurrences.
+
 Suppose we expect about n log B wrong guesses on a graph of
 comparisons. Learning their identities can cost n log log B.
 But **a superset of size O(nB) costs expected linear comparisons**.

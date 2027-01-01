@@ -1,5 +1,7 @@
 # Research log
 
+[Coarse graph correction](batches/COARSE_GRAPH.md) keeps every wrong guess plus at most ε(n+w) expected extra edges in O(n/ε) expected comparisons on a simple graph, without knowing the hit count w.
+
 [Pooled thresholds](certificates/THRESHOLD_POOL.md) remove the log-log overhead for hidden blockers. Two phases suffice on arbitrary eligibility, with n bounded-rank requests, bounded clean load and n/P hidden blockers and exceptions.
 
 [Protected prefixes](batches/SAFE_PREFIXES.md) construct sparse supersets for every small deletion and arbitrary additional contraction in a batch of matroids. This gives automatic cutoffs for collision sampling with polylogarithmic blocker counts.

@@ -5283,3 +5283,5 @@ open LinearMatroid
 #print axioms ThresholdPool.boundary
 #print axioms ThresholdPool.charge
 #print axioms ThresholdPool.pool
+#print axioms CoarseGraph.overshoot
+#print axioms CoarseGraph.chunks
