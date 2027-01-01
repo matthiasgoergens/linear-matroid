@@ -1,5 +1,7 @@
 # Research log
 
+[Log prices](rivals/LOG_PRICES.md) give the sharp Θ(√k) loss for perfect pairings across k chains and a block predictor with the same dependence on k.
+
 [Partial pairing](rivals/PARTIAL_FOREST.md) keeps only unknown comparisons and covers half the disagreements at constant loss for a fixed number of laminar families, even for masks that violate the known order.
 
 [Two orders](rivals/TWO_FLAGS.md) need at most one fixed comparison per rank under a front promise. Without exchange or comparison constraints, pairing costs factor one on two chains and [constant loss](rivals/CONE_PRICES.md) on any fixed number of chains.

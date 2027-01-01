@@ -536,6 +536,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LOCAL_SORT`](lower-bounds/LOCAL_SORT.md) — Sorting selected neighbourhoods to find short proofs
 * [`LOCAL_TIMES`](trees/LOCAL_TIMES.md) — Learning from nearly full sets in an arbitrary matroid
 * [`LOCAL_TRANSPORT`](adaptive-tests/LOCAL_TRANSPORT.md) — Routing greedy disagreements through arbitrary submodular tables
+* [`LOG_PRICES`](rivals/LOG_PRICES.md) — The sharp cost of pairing across k chains
 * [`LONG_DETOURS`](exchanges/LONG_DETOURS.md) — Short paths really can lose a logarithm
 * [`LOSER_COVER`](layouts/LOSER_COVER.md) — When almost everyone has a reciprocal partner
 * [`MAJORITY_CORE`](certificates/MAJORITY_CORE.md) — Find a contraction whose possible winners have a majority

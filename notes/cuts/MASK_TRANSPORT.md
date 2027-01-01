@@ -1,5 +1,7 @@
 # Pairing basis disagreements by the cost of separating them
 
+[Log prices](../rivals/LOG_PRICES.md) give the sharp Θ(√k) loss for perfect pairings across k chains and a block predictor with the same dependence on k.
+
 [Multiscale matching](../rivals/FULL_PAIRS.md) pairs the two shores completely
 with O(log^(3/2)(2d)) expected splits per unit of slack on any matroid.
 

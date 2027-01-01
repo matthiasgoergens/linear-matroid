@@ -5358,3 +5358,6 @@ open LinearMatroid
 #print axioms PartialForest.recover
 #print axioms PartialForest.segment
 #print axioms PartialForest.spacing
+#print axioms LogPrices.cauchy
+#print axioms LogPrices.single
+#print axioms LogPrices.barrier

@@ -26,6 +26,7 @@
 * [`IMPROVING_PATHS`](IMPROVING_PATHS.md) — How many increasing paths do improving exchanges need?
 * [`LEAKAGE_RATE`](LEAKAGE_RATE.md) — The exponential cost of missing interactions
 * [`LOCAL_DECISION_PRICE`](LOCAL_DECISION_PRICE.md) — One price vector for all local experiments
+* [`LOG_PRICES`](LOG_PRICES.md) — The sharp cost of pairing across k chains
 * [`PACKET_RIVALS`](PACKET_RIVALS.md) — Discover small competing groups by contracting whole packets
 * [`PAIR_VOTE`](PAIR_VOTE.md) — What does the better of two buy?
 * [`PARTIAL_FOREST`](PARTIAL_FOREST.md) — Pairing after comparisons with arbitrary laminar masks

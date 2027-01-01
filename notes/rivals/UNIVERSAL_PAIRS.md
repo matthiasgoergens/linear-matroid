@@ -1,5 +1,7 @@
 # Pair almost two entire bases before seeing prices
 
+[Log prices](LOG_PRICES.md) give the sharp Θ(√k) loss for perfect pairings across k chains and a block predictor with the same dependence on k.
+
 [Partial pairings after comparisons](IDEAL_RIVALS.md) work on every matroid,
 require opposite shores and avoid all known comparisons. At fixed
 coverage below one the cost is O(√log d) per unit of ideal slack.

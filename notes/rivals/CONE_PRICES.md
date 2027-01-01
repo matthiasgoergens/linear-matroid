@@ -1,5 +1,7 @@
 # Simultaneous pairing for any fixed number of chains
 
+[Log prices](LOG_PRICES.md) give the sharp Θ(√k) loss for perfect pairings across k chains and a block predictor with the same dependence on k.
+
 [Partial pairing](PARTIAL_FOREST.md) keeps only unknown comparisons and covers half the disagreements at constant loss for a fixed number of laminar families, even for masks that violate the known order.
 
 Let X,Y be two bases of any finite matroid. Take k ≥ 1 chains of

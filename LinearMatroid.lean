@@ -1261,3 +1261,4 @@ import LinearMatroid.SignatureJoin
 import LinearMatroid.ConePrices
 import LinearMatroid.TwoFlags
 import LinearMatroid.PartialForest
+import LinearMatroid.LogPrices

@@ -1,5 +1,7 @@
 # Pair both bases completely before seeing the weights
 
+[Log prices](LOG_PRICES.md) give the sharp Θ(√k) loss for perfect pairings across k chains and a block predictor with the same dependence on k.
+
 Take any two bases B,C of any matroid. Write X = B minus C,
 Y = C minus B and d = |X| = |Y| > 0. For a mask A define
 

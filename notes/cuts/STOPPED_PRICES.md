@@ -1,5 +1,7 @@
 # What fraction of the masks separate each pair?
 
+[Log prices](../rivals/LOG_PRICES.md) give the sharp Θ(√k) loss for perfect pairings across k chains and a block predictor with the same dependence on k.
+
 [One distribution on pairs](../rivals/UNIVERSAL_PAIRS.md) matches, for example, 99% of two
 disjoint bases while charging every rank slack O(√log n). It also removes
 the inverse-separation logarithm from the fractional prediction bound.
