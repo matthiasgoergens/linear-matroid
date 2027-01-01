@@ -28,6 +28,7 @@
 * [`PREFIX_REPAIR`](PREFIX_REPAIR.md) — One round improves every deficient prefix
 * [`PRICE_BRACKETS`](PRICE_BRACKETS.md) — Solve two perturbed samples to bracket many counts
 * [`PRICE_ROUNDS`](PRICE_ROUNDS.md) — Exact repair with a subpolynomial price for dense errors
+* [`PRIVATE_FORECAST`](PRIVATE_FORECAST.md) — A different list of forecasts for every label
 * [`QUOTA_CORNERS`](QUOTA_CORNERS.md) — Move shared quotas in two directions
 * [`QUOTA_FRAME`](QUOTA_FRAME.md) — Unit quotas, two supports and directed paths
 * [`RADIUS_REPAIR`](RADIUS_REPAIR.md) — From a comparison graph at each accuracy to exact optimisation

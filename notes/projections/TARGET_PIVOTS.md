@@ -1,5 +1,7 @@
 # One private pivot search per target
 
+[Private forecasts](../repair/PRIVATE_FORECAST.md) let every label choose a different successful proposal, with logarithmic comparison cost in the list size for bounded pivot depth.
+
 For each target b choose **its own** reference basis B containing b.
 Minimise in strict order. Form the fundamental graph of B with an
 edge j,y when B−j+y is a basis. At b's weight retain just

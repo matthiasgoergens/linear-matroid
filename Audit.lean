@@ -5418,3 +5418,6 @@ open LinearMatroid
 #print axioms ColourThreshold.filter
 #print axioms ColourThreshold.noPilot
 #print axioms ColourThreshold.discard
+#print axioms PrivateForecast.entry
+#print axioms PrivateForecast.cost
+#print axioms PrivateForecast.cover

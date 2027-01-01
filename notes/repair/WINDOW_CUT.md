@@ -1,5 +1,7 @@
 # Exact repair at a different price scale for each label
 
+[Private forecasts](PRIVATE_FORECAST.md) let every label choose a different successful proposal, with logarithmic comparison cost in the list size for bounded pivot depth.
+
 Fix any matroid on n labels, a strict true cheap-first order p and a
 forecast order q. For example take any public basis first and the
 rest in label order. Only comparisons of true weights cost anything.
