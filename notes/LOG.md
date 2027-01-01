@@ -1,5 +1,7 @@
 # Research log
 
+[Moving cuts through blocks](layouts/BUFFERED_LAYOUT.md) uses three-block forecasts and charges rank only for exchanges reaching past an intervening block.
+
 [Overlapping groups](projections/NOMINATION_DEADLINE.md) retain the logarithmic saving with an additive penalty for missed winners and allow local branching bounds.
 
 [Random representatives](projections/NOMINATION_DEPTH.md) save a logarithmic factor in the group charge for binary matroids with zero uncovered mass.

@@ -120,6 +120,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BUCKET_PROBES`](prediction/BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`BUCKET_RETENTION`](adaptive-tests/BUCKET_RETENTION.md) — How much of a prediction can we contract?
 * [`BUCKET_RETRY`](entropy/BUCKET_RETRY.md) — Deterministic bucket recovery with unknown deletions
+* [`BUFFERED_LAYOUT`](layouts/BUFFERED_LAYOUT.md) — Passing a cut through a block in any order
 * [`BUFFERED_PRICES`](boundaries/BUFFERED_PRICES.md) — Buffered price search for a small exceptional set
 * [`BUTTERFLY`](adaptive-tests/BUTTERFLY.md) — Exponential comparison graphs are sometimes necessary
 * [`CACHE_UNION`](certificates/CACHE_UNION.md) — Open only blocks containing a pilot winner

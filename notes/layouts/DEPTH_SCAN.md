@@ -1,5 +1,7 @@
 # All prefix bases at bounded layout deficit
 
+[Moving cuts through blocks](BUFFERED_LAYOUT.md) uses three-block forecasts and charges rank only for exchanges reaching past an intervening block.
+
 [Covering losers](LOSER_COVER.md) finds a suitable layout without
 weights when nearly every label belongs to a reciprocal pair.
 

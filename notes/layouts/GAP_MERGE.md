@@ -1,5 +1,7 @@
 # Merging through a few bad gaps
 
+[Moving cuts through blocks](BUFFERED_LAYOUT.md) uses three-block forecasts and charges rank only for exchanges reaching past an intervening block.
+
 [Adaptive segmentation](SEAM_REPAIR.md) can charge a whole stretch
 of high gaps once, using the minimum number of low-depth pieces.
 

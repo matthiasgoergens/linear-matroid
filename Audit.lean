@@ -5477,3 +5477,7 @@ open LinearMatroid
 #print axioms NominationDeadline.deadline
 #print axioms NominationDeadline.momentStep
 #print axioms NominationDeadline.rareTail
+#print axioms BufferedLayout.loss
+#print axioms BufferedLayout.window
+#print axioms BufferedLayout.move
+#print axioms BufferedLayout.scanBound
