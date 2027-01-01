@@ -1310,3 +1310,4 @@ import LinearMatroid.GroupRisk
 import LinearMatroid.PolarRepair
 import LinearMatroid.CornerLink
 import LinearMatroid.FilterOrders
+import LinearMatroid.FilterHits

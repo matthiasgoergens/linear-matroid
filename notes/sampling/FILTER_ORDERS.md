@@ -1,5 +1,7 @@
 # What remains after restriction and contraction answers?
 
+[Disjoint hitting sets](FILTER_HITS.md) give the worst residual minor cost and an exact one-basis recovery criterion.
+
 A restriction reports its minimum basis. A contraction reports the
 minimum basis on the uncontracted labels. All queries use the same
 hidden strict order on a known matroid M. Allow arbitrary overlaps,

@@ -1,5 +1,7 @@
 # Research log
 
+[Basis filters](sampling/FILTER_HITS.md) have an exact worst residual given by a neighbourhood formula. A two-label extension hides any matroid from a specified basis, even over the same field.
+
 [Pure filter answers](sampling/FILTER_ORDERS.md) leave every order of the unclassified labels possible. Basis pairs give an exact test for choosing the filters, and the residual diameter gives the optimal prediction error.
 
 [Three-corner repair](repair/CORNER_LINK.md) makes at most twice the minimum separating connectivity in bit errors, sharply. Recovering the answer given the two side solves is equivalent to low-rank optimisation.

@@ -5566,3 +5566,7 @@ open LinearMatroid
 #print axioms FilterOrders.blocks
 #print axioms FilterOrders.keep
 #print axioms LocalOrder.residual
+#print axioms FilterHits.privateEdge
+#print axioms FilterHits.realise
+#print axioms FilterHits.extract
+#print axioms FilterHits.build

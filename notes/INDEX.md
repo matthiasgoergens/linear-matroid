@@ -336,6 +336,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FIELD_REPORTS`](lower-bounds/FIELD_REPORTS.md) — A polynomial price for one reliable membership guess
 * [`FILTER_CHANGES`](sampling/FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter
 * [`FILTER_COUPLING`](sampling/FILTER_COUPLING.md) — One paid sample, a different extension for each label
+* [`FILTER_HITS`](sampling/FILTER_HITS.md) — What can one basis hide from all its single exchanges?
 * [`FILTER_LAW`](sampling/FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
 * [`FILTER_ORDERS`](sampling/FILTER_ORDERS.md) — What remains after restriction and contraction answers?
 * [`FILTER_PADDING`](sampling/FILTER_PADDING.md) — How much do near-independent sample answers reveal?
