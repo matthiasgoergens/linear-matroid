@@ -253,7 +253,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   overlap and inexpensive local solves?
   [Stable partners](notes/projections/STABLE_PARTNERS.md) resolves
   small mean complementary overlap by learning a pairing that works
-  for every interleaving. Can we exploit large overlap as in selection?
+  for every interleaving. Even [maximal overlap](notes/projections/MAX_OVERLAP.md)
+  in both directions still contains the general problem.
+  Can we find useful [cutoff windows](notes/projections/CUT_WINDOW.md)
+  by changing the two bases adaptively?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

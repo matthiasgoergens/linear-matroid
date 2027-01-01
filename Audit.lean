@@ -5302,3 +5302,8 @@ open LinearMatroid
 #print axioms StablePartners.uniform
 #print axioms StablePartners.edge
 #print axioms StablePartners.spectral
+#print axioms CutWindow.earlyBound
+#print axioms CutWindow.lateBound
+#print axioms CutWindow.endpoint
+#print axioms CutWindow.firstSide
+#print axioms CutWindow.secondSide

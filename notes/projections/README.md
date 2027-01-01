@@ -28,6 +28,7 @@
 * [`COLOUR_PAIRS`](COLOUR_PAIRS.md) — Recover hidden pivotal neighbours by random colouring
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size
 * [`CROSS_RELEASE`](CROSS_RELEASE.md) — One projection predicts many smaller ones
+* [`CUT_WINDOW`](CUT_WINDOW.md) — Bracket the active part of two price orders
 * [`CYCLIC_PILOT`](CYCLIC_PILOT.md) — Two sampling tests from chains of nearly tight cyclic flats
 * [`DATE_REPLAY`](DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
 * [`DIRECTED_ROUNDING`](DIRECTED_ROUNDING.md) — Round toward the cheaper endpoint
@@ -54,6 +55,7 @@
 * [`LOCAL_OVERLOAD`](LOCAL_OVERLOAD.md) — How often can a sparse release see small rank constraints?
 * [`LOCAL_RELEASE`](LOCAL_RELEASE.md) — Many random projections for the price of small ordinary minors
 * [`MATCHED_CUT`](MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
+* [`MAX_OVERLAP`](MAX_OVERLAP.md) — Maximal overlap can hide an arbitrary instance
 * [`MERGE_BARRIER`](MERGE_BARRIER.md) — Omitting a constant fraction of swaps can require sorting
 * [`MERGE_DISTANCE`](MERGE_DISTANCE.md) — How many new comparisons can a changed forecast cost?
 * [`MERGE_WALK`](MERGE_WALK.md) — How far does the running answer move?

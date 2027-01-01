@@ -156,9 +156,9 @@ original matroid. The mask has symmetric difference at most twice
 the miss count, giving the advertised bill.
 
 The hypothesis concerns just the old order. A balanced uniform
-matroid has K of order q, despite easy ordinary selection. A next
-question is whether large K can instead pay for solving large
-groups by selection or another local rule.
+matroid has K of order q, despite easy ordinary selection. [Maximal overlap](MAX_OVERLAP.md)
+can still encode an arbitrary instance. [Cutoff windows](CUT_WINDOW.md)
+use the actual interleaving to isolate a smaller problem.
 
 ## Checks
 

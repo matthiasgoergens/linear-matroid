@@ -238,6 +238,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUT_PRICES`](boundaries/CUT_PRICES.md) — Random prices improve the fractional range bound
 * [`CUT_REGIONS`](prediction/CUT_REGIONS.md) — Recover many hidden regions and solve across them
 * [`CUT_REPLAY`](general/CUT_REPLAY.md) — A distribution of competing blocks that tests every completion
+* [`CUT_WINDOW`](projections/CUT_WINDOW.md) — Bracket the active part of two price orders
 * [`CYCLE_SWEEP`](rivals/CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`CYCLIC_PILOT`](projections/CYCLIC_PILOT.md) — Two sampling tests from chains of nearly tight cyclic flats
 * [`CYCLIC_SPLIT`](structure/CYCLIC_SPLIT.md) — Repairing a relaxed basis at its first failure
@@ -555,6 +556,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MATCHING_ADVICE`](lower-bounds/MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
 * [`MATCHING_PILOT`](certificates/MATCHING_PILOT.md) — Finding a small set of exceptions to a matroid split
 * [`MATRIX_ROUNDS`](lower-bounds/MATRIX_ROUNDS.md) — Hiding almost every bit through repeated matrix translations
+* [`MAX_OVERLAP`](projections/MAX_OVERLAP.md) — Maximal overlap can hide an arbitrary instance
 * [`MEDIAN_REPAIR`](sampling/MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats
 * [`MELD`](heaps/MELD.md) — Dual melds, Higgs lifts and the limits of truncation
 * [`MELD_SYNC`](heaps/MELD_SYNC.md) — Online Sync Heap with destructive meld
