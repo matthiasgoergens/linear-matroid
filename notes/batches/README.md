@@ -64,6 +64,7 @@
 * [`RESERVE_PRICES`](RESERVE_PRICES.md) — Searching for a prediction and a reserve together
 * [`ROW_ANCHOR`](ROW_ANCHOR.md) — One sample gives every extension of a cover
 * [`ROW_SKETCH`](ROW_SKETCH.md) — Pay for overlapping projections by total rank
+* [`SAFE_PREFIXES`](SAFE_PREFIXES.md) — Protect every short prefix without finding its members
 * [`SHARED_PILOT`](SHARED_PILOT.md) — Pay for a common set of demands once
 * [`SHRINKING_SCAN`](SHRINKING_SCAN.md) — Learning adaptive lists that only lose options
 * [`SIGNED_JUMPS`](SIGNED_JUMPS.md) — Repairing signed errors once for a whole tree

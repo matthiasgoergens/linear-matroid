@@ -1,5 +1,7 @@
 # Research log
 
+[Protected prefixes](batches/SAFE_PREFIXES.md) construct sparse supersets for every small deletion and arbitrary additional contraction in a batch of matroids. This gives automatic cutoffs for collision sampling with polylogarithmic blocker counts.
+
 [Screening edges](batches/EDGE_SCREEN.md) keeps a sparse superset of wrong guesses in expected linear comparisons even with a fixed power of log P hits per key on average. A thinned pivot cover handles arbitrary hits at hidden vertices.
 
 [Cached union pilots](certificates/CACHE_UNION.md) give linear comparisons for a linear number of bounded-load requests with O(n√P/log(2P)) incidences or shared blocks. Only blocks containing a winning representative need opening.

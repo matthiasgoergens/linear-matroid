@@ -249,7 +249,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   such a cover after comparisons while losing only O(n/P) clean rows?
   [Edge screening](notes/batches/EDGE_SCREEN.md) does this given
   cutoffs with O(n log^T(2P)) total clean hits for fixed T.
-  Can we find the cutoffs too?
+  [Automatic cutoffs](notes/batches/SAFE_PREFIXES.md) suffice when
+  each clean winner has at most polylogarithmically many cheaper
+  blockers in P. Can we remove both prefix conditions?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

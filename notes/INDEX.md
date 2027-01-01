@@ -938,6 +938,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RUN_PACKING`](ideals/RUN_PACKING.md) — Bounded runs give linear comparisons
 * [`RUN_PRICES`](ideals/RUN_PRICES.md) — Large quota sets via runs of membership
 * [`RUN_REPAIR`](repair/RUN_REPAIR.md) — Changing the relaxation during median repair
+* [`SAFE_PREFIXES`](batches/SAFE_PREFIXES.md) — Protect every short prefix without finding its members
 * [`SAFE_RELEASE`](projections/SAFE_RELEASE.md) — Deleting labels without changing the remaining prefix spans
 * [`SAMPLED_PARTNERS`](sampling/SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases
 * [`SAMPLE_CUT`](sampling/SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut

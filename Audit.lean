@@ -5277,3 +5277,5 @@ open LinearMatroid
 #print axioms CacheUnion.openBlock
 #print axioms CacheUnion.work
 #print axioms EdgeScreen.forecast
+#print axioms SafePrefixes.untouched
+#print axioms SafePrefixes.reject

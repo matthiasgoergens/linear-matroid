@@ -176,3 +176,5 @@ distinct outside the exceptional rows, union the predictions and
 [repair](../certificates/DOUBLE_SAMPLE.md#application-to-arbitrary-matroids)
 for an exact optimum at the same expected cost. We still need a
 suitable reference. Nothing in the graph theorem assumes one.
+
+[Protected prefixes](SAFE_PREFIXES.md) compute automatic cutoffs by batched selection on a common key sample, including for matroid rows.
