@@ -10,6 +10,7 @@
 * [`FILTER_CHANGES`](FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter
 * [`FILTER_COUPLING`](FILTER_COUPLING.md) — One paid sample, a different extension for each label
 * [`FILTER_LAW`](FILTER_LAW.md) — Karger filtering has an exact order-independent distribution
+* [`FILTER_ORDERS`](FILTER_ORDERS.md) — What remains after restriction and contraction answers?
 * [`FILTER_PADDING`](FILTER_PADDING.md) — How much do near-independent sample answers reveal?
 * [`FILTER_PORTFOLIO`](FILTER_PORTFOLIO.md) — A constant list of Karger samples for every weight order
 * [`FILTER_RESIDUAL`](FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls

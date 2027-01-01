@@ -1,5 +1,7 @@
 # How much do near-independent sample answers reveal?
 
+[The residual order theorem](FILTER_ORDERS.md) gives an exact basis-pair test for nonadaptive reports and characterises every realised adaptive transcript.
+
 The [exact filtering law](FILTER_LAW.md) lets us optimise the sample
 rank and size before comparing prices. Could we get much further by
 repeatedly taking specially chosen bases, or nearly independent sets,

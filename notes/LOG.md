@@ -1,5 +1,7 @@
 # Research log
 
+[Pure filter answers](sampling/FILTER_ORDERS.md) leave every order of the unclassified labels possible. Basis pairs give an exact test for choosing the filters, and the residual diameter gives the optimal prediction error.
+
 [Three-corner repair](repair/CORNER_LINK.md) makes at most twice the minimum separating connectivity in bit errors, sharply. Recovering the answer given the two side solves is equivalent to low-rank optimisation.
 
 [Forcing confident guesses](repair/POLAR_REPAIR.md) raises the sufficient posterior variance threshold to 0.11554 per label. Three overlapping solves recover a forecast whose mistakes share a budget with the displacement caused by forcing.

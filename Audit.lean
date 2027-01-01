@@ -5563,3 +5563,6 @@ open LinearMatroid
 #print axioms CornerLink.preserve
 #print axioms CornerLink.link
 #print axioms CornerLink.lower
+#print axioms FilterOrders.blocks
+#print axioms FilterOrders.keep
+#print axioms LocalOrder.residual

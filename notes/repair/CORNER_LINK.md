@@ -1,5 +1,7 @@
 # The exact worst-case error of three-corner repair
 
+[After the two side answers](../sampling/FILTER_ORDERS.md) the remaining matroid is unrestricted. Its basis diameter can be zero even at large separating connectivity.
+
 Consider a matroid M on E with rank function r. Force C in and D out,
 where C and D are disjoint. For the same hidden strict weight order
 write G for the minimum basis, and suppose we know the winner sets
