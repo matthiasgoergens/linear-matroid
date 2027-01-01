@@ -893,6 +893,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RUN_ADVICE`](boundaries/RUN_ADVICE.md) — Learning just enough order to break up large exchanges
 * [`RUN_BANDS`](ideals/RUN_BANDS.md) — Group long runs by the number of scale reductions
 * [`RUN_BATCH`](ideals/RUN_BATCH.md) — Batch local comparisons and recurse on fewer prices
+* [`RUN_NETWORK`](ideals/RUN_NETWORK.md) — Routing feasible exchanges through a public network
 * [`RUN_PACKETS`](packets/RUN_PACKETS.md) — Linear comparisons when siblings can interleave
 * [`RUN_PACKING`](ideals/RUN_PACKING.md) — Bounded runs give linear comparisons
 * [`RUN_PRICES`](ideals/RUN_PRICES.md) — Large quota sets via runs of membership

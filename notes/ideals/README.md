@@ -28,6 +28,7 @@
 * [`RANDOM_SLOTS`](RANDOM_SLOTS.md) — One question just before each contraction
 * [`RUN_BANDS`](RUN_BANDS.md) — Group long runs by the number of scale reductions
 * [`RUN_BATCH`](RUN_BATCH.md) — Batch local comparisons and recurse on fewer prices
+* [`RUN_NETWORK`](RUN_NETWORK.md) — Routing feasible exchanges through a public network
 * [`RUN_PACKING`](RUN_PACKING.md) — Bounded runs give linear comparisons
 * [`RUN_PRICES`](RUN_PRICES.md) — Large quota sets via runs of membership
 * [`SLOT_PRIORITY`](SLOT_PRIORITY.md) — What if we skip sorting the anchors?

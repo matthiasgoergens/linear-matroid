@@ -5082,3 +5082,8 @@ open LinearMatroid
 #print axioms RunBands.crossing
 #print axioms RunBands.drops
 #print axioms RunBands.doubles
+#print axioms RunNetwork.splice
+#print axioms RunNetwork.clearWalk
+#print axioms RunNetwork.lastHub
+#print axioms RunNetwork.protect
+#print axioms RunNetwork.rowPrice

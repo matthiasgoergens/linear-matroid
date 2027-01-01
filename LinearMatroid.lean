@@ -1204,3 +1204,4 @@ import LinearMatroid.IntervalPrices
 import LinearMatroid.RunPacking
 import LinearMatroid.RunBatch
 import LinearMatroid.RunBands
+import LinearMatroid.RunNetwork

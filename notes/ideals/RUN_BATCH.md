@@ -1,5 +1,7 @@
 # Batch local comparisons and recurse on fewer prices
 
+[Public networks](RUN_NETWORK.md) supply the same test for shared unions of quota sets and for hidden routes in a fixed graph.
+
 [Grouping long runs by length band](RUN_BANDS.md) improves the log* n term in (1) below.
 
 Suppose upper quotas on subsets describe the independent sets of a
