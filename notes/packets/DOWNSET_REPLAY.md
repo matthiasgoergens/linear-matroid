@@ -1,5 +1,7 @@
 # One-sided cutoff rules suffice
 
+[Sampling whole keys](KEY_DONORS.md) reduces the error term for one-sided overlapping cutoffs to O(e H^(1+η)) by protecting donors across repeated labels.
+
 [Paired delays](PAIRED_DELAY.md) pay for unresolved keys by disagreement on one shared sample and improve the exponent for imperfect one-sided cutoffs.
 
 A single family of overlapping blocks can explain why labels lose.

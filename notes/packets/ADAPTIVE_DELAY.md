@@ -1,5 +1,7 @@
 # Choosing guards after seeing the disagreements
 
+[Sampling whole keys](KEY_DONORS.md) reduces the error term for one-sided overlapping cutoffs to O(e H^(1+η)) by protecting donors across repeated labels.
+
 In [paired delay](PAIRED_DELAY.md) the unresolved keys are paid for
 by the disagreements on a small random sample. Can we see those
 disagreements, choose where to spend comparisons, and apply the same

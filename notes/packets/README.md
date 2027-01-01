@@ -12,6 +12,7 @@
 * [`DOWNSET_REPLAY`](DOWNSET_REPLAY.md) — One-sided cutoff rules suffice
 * [`HIDDEN_PACKETS`](HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
 * [`INTERLEAVED_PACKETS`](INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
+* [`KEY_DONORS`](KEY_DONORS.md) — Pay for conflicting keys once across their entire bundles
 * [`PACKET_ANCHORS`](PACKET_ANCHORS.md) — Predicting packet counts with a single sample
 * [`PACKET_CONTEXT`](PACKET_CONTEXT.md) — A random prefix reveals little about the minor on a packet
 * [`PACKET_CROSSING`](PACKET_CROSSING.md) — One exchange graph pays for all packet errors

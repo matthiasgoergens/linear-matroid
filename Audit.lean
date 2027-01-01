@@ -5450,3 +5450,7 @@ open LinearMatroid
 #print axioms AdaptiveDelay.chips
 #print axioms AdaptiveDelay.pot
 #print axioms AdaptiveDelay.adaptive
+#print axioms KeyDonors.charge
+#print axioms KeyDonors.outside
+#print axioms KeyDonors.noSelf
+#print axioms KeyDonors.protectedTime

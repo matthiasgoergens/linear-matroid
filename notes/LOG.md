@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling whole keys](packets/KEY_DONORS.md) reduces the error term for one-sided overlapping cutoffs to O(e H^(1+η)) by protecting donors across repeated labels.
+
 [Adaptive delays](packets/ADAPTIVE_DELAY.md) let the first two answers guide extra comparisons, paying for the choice with a second sample.
 
 [Paired delays](packets/PAIRED_DELAY.md) pay for unresolved keys by disagreement on one shared sample and improve the exponent for imperfect one-sided cutoffs.
