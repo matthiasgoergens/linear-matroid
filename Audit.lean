@@ -5588,3 +5588,7 @@ open LinearMatroid
 #print axioms LinearMatroid.LogSchedule.drift
 #print axioms LinearMatroid.LogSchedule.cancel
 #print axioms LinearMatroid.LogSchedule.reciprocal
+#print axioms LinearMatroid.FrameRoutes.lift
+#print axioms LinearMatroid.FrameRoutes.depthGap
+#print axioms LinearMatroid.FrameRoutes.fee
+#print axioms LinearMatroid.FrameRoutes.terminal

@@ -22,6 +22,7 @@
 * [`EXTREME_ROUNDS`](EXTREME_ROUNDS.md) — Parallel filters have a sharp round bound even on binary matroids
 * [`FACE_REPAIR`](FACE_REPAIR.md) — Redistribute sampled demand while keeping tight prefixes
 * [`FORCED_DEMAND`](FORCED_DEMAND.md) — Charge only the demand trapped inside a resource set
+* [`FRAME_ROUTES`](FRAME_ROUTES.md) — Short inversion pairs for unions of graphic and frame matroids
 * [`FRONTIER_CUBES`](FRONTIER_CUBES.md) — Many independent competitions survive a bounded number of batches
 * [`GUARDED_CUBES`](GUARDED_CUBES.md) — Even set extrema need adaptive rounds to expose short proofs
 * [`HIDDEN_EXTREMA`](HIDDEN_EXTREMA.md) — Hiding a linear basis change from adaptive set extrema

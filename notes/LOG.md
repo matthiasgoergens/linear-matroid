@@ -1,5 +1,7 @@
 # Research log
 
+[Unions of frame matroids and their duals](adaptive-tests/FRAME_ROUTES.md) take n·2^O(√log H) expected comparisons for linear total incidence, H = 1 + log* n. Subexponential power growth inside each operand gives linear comparisons even with arbitrary overlap.
+
 [Interaction versus comparison rate](repair/INTERACTION_RATE.md) gives linear expected comparisons when block interaction decays as any inverse power greater than one of log-star. Padding locates the critical power of the actual comparison rate. A [sharp schedule](repair/LOG_SCHEDULE.md) settles every fixed logarithmic correction in the square budget.
 
 [Scalar blocks](lower-bounds/SCALAR_BLOCKS.md) raise the binary first-guess bound to a positive power of N for any fixed advantage, even under the flat-game promises. One coordinate change preserves strict balance.

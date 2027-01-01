@@ -1,5 +1,7 @@
 # Linear comparisons through sparse submodular tables
 
+[Short inversion pairs](FRAME_ROUTES.md) extend the routing method to large frame and dual frame tables, with linear comparisons under a growth condition.
+
 [Unions with large, overlapping operands](UNION_ROUTES.md) admit
 expected linear comparisons for arbitrary mixtures of paving, dual
 paving and bounded-size matroids with linear total incidence. The

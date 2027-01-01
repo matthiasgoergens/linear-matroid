@@ -1,5 +1,7 @@
 # Unions with large, overlapping operands
 
+[Frame and dual frame operands](FRAME_ROUTES.md) admit a local inversion matching after projecting away a few rows. This includes graphic and cographic operands.
+
 **Theorem.** Let M be a matroid union on n labels. Each operand may
 be paving, the dual of a paving matroid, or an arbitrary matroid of
 bounded size. Suppose the total size of the supports is O(n).
