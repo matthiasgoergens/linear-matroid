@@ -5609,3 +5609,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ChainBridges.clipFrozen
 #print axioms LinearMatroid.ChainBridges.correct
 #print axioms LinearMatroid.ChainBridges.forced
+#print axioms LinearMatroid.ChainLosers.maximise
+#print axioms LinearMatroid.ChainLosers.charge
+#print axioms LinearMatroid.ChainLosers.bound

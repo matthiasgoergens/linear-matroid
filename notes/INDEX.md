@@ -148,6 +148,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CHAIN_CLAIMS`](lower-bounds/CHAIN_CLAIMS.md) — Pooling short proofs along sorted chains
 * [`CHAIN_CONFLICTS`](prediction/CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHAIN_JOIN`](trees/CHAIN_JOIN.md) — One deterministic transcript for many hidden orders
+* [`CHAIN_LOSERS`](exchanges/CHAIN_LOSERS.md) — A sorted chain pays only for actual competitors
 * [`CHAIN_PIVOTS`](boundaries/CHAIN_PIVOTS.md) — Deterministic linear comparisons for a fixed number of rank functions
 * [`CHAIN_PROBE`](prices/CHAIN_PROBE.md) — A sorted subset buys membership predictions
 * [`CHAIN_PROJECTION`](repair/CHAIN_PROJECTION.md) — Count the jumps of a hidden chain, not its levels

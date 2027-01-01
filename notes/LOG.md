@@ -1,5 +1,7 @@
 # Research log
 
+[One bit per competitor](exchanges/CHAIN_LOSERS.md) eliminates the bridge charge entirely. A sorted chain with m possible competitors needs at most bm probes to leave at most 2m/b undecided memberships. The probes use only incident possible exchanges.
+
 [Local chain certificates](exchanges/CHAIN_BRIDGES.md) charge only possible competitors and labels between competitors whose exchange partners occur in reverse or equal order on the chain. These are exactly the slots that must vary to preserve the exchange orientations. Overlapping chains with linear total charge can be processed together.
 
 [Sampling targets with their prerequisites](sampling/PACKET_SURPLUS.md) certifies all but b/p targets in expectation for joint price b. A single paid solve can omit the largest bundles after assigning each requested label to its first sampled user. A projective plane example gives positive surplus even with long individual certificates.

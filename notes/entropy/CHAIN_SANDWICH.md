@@ -1,5 +1,7 @@
 # Certifying almost all of a sorted subset
 
+[One bit per competitor](../exchanges/CHAIN_LOSERS.md) reduces 3u/b to 2m/b for m actual competitors, using only possible exchanges as probes.
+
 [Localising the chain](../exchanges/CHAIN_BRIDGES.md) replaces the number of outsiders by the number of bridges between possible competitors.
 
 [Block certificates](../boundaries/BLOCK_SANDWICH.md) give two explicit minors

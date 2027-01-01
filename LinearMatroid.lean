@@ -1320,3 +1320,4 @@ import LinearMatroid.CyclePacking
 import LinearMatroid.RowContraction
 import LinearMatroid.PacketSurplus
 import LinearMatroid.ChainBridges
+import LinearMatroid.ChainLosers

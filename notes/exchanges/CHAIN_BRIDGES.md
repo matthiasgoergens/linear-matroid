@@ -1,5 +1,7 @@
 # Charging sorted chains only for local competitors and bridges
 
+[Forecasting competitor losses](CHAIN_LOSERS.md) removes the bridge charge for membership certification. The characterisation below concerns preserving exchange orientations.
+
 Suppose comparisons so far give a strict partial order P, closed under
 transitivity. Minimise with public tie breaking. Fix any chain C and
 let W be all its neighbours in the [possible exchange graph](SWAP_COMPONENTS.md).
@@ -57,7 +59,8 @@ We will never have to find the whole virtual order.
 For each c in C put x in the public set F(c) if either
 
 * x precedes c in P, or
-* x ≤ f ≤ b for some nonbridge f and some b in W with c ≰ b.
+* x ≤ f ≤ b for some nonbridge f and some exchange (d,b) with d in C
+  and d ≤ c.
 
 These are downsets, nested increasingly along the chain, and c is
 outside F(c). The second rule places a nonbridge before c whenever
