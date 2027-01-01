@@ -6,6 +6,7 @@
 * [`COUNT_BANDS`](COUNT_BANDS.md) — Widen count predictions before paying for the full problem
 * [`COUNT_REPAIR`](COUNT_REPAIR.md) — Predict how many times each key wins
 * [`COVER_REPAIR`](COVER_REPAIR.md) — Repair a basis at the cost of a cover chosen in hindsight
+* [`EXTREME_EXTENSION`](EXTREME_EXTENSION.md) — One quota makes every grouped rank indecomposable
 * [`FEEDBACK_SQUARE`](FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FLAT_SCALE`](FLAT_SCALE.md) — Rounding directly on the lattice of cyclic flats
 * [`FRESH_TICKETS`](FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one

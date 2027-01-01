@@ -178,8 +178,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   the lattice that obstruct rounding under the given prior?
   [Parity drift](notes/lower-bounds/PARITY_DRIFT.md) rules out
   correcting one globally rounded rank with submodular terms on
-  either side of division. Can we split the rank into parts that
-  can be rounded independently with small combined error?
+  either side of division. [Extreme extensions](notes/repair/EXTREME_EXTENSION.md)
+  show that a single quota can hide every additive split while
+  preserving the comparison problem. Can we reveal parts that
+  round independently by lifting the rank to a larger domain?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

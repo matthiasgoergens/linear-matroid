@@ -5135,3 +5135,8 @@ open LinearMatroid
 #print axioms ParityDrift.drift
 #print axioms ParityDrift.total
 #print axioms ParityDrift.block
+#print axioms ExtremeExtension.tight
+#print axioms ExtremeExtension.scale
+#print axioms ExtremeExtension.recover
+#print axioms ExtremeExtension.mixed
+#print axioms ExtremeExtension.cap

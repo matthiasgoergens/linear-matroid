@@ -1,5 +1,7 @@
 # A single approximate halving would suffice
 
+[Extreme extensions](EXTREME_EXTENSION.md) reduce the vanishing-error question to extreme rays of the polymatroid cone.
+
 [Parity drift](../lower-bounds/PARITY_DRIFT.md) rules out rounding the entire rank with submodular corrections before and after division, even on edge coverage.
 
 [Cyclic-flat rounding](FLAT_SCALE.md) gives a single helper of error O(m) at bounded height. [Column recombination](REGROUP_CAPS.md) escapes the fixed-sample obstruction.

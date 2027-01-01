@@ -1,5 +1,7 @@
 # Why correcting a single rounded rank can cost a constant fraction
 
+[Adding two banks and truncating](../repair/EXTREME_EXTENSION.md#a-concrete-separation) preserves the separation even on extreme rays.
+
 Can we [halve a grouped rank](../repair/HALF_COUNTS.md) by fixing
 only the squares where division by two breaks submodularity?
 

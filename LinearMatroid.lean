@@ -1215,3 +1215,4 @@ import LinearMatroid.RankLadder
 import LinearMatroid.HalfCounts
 import LinearMatroid.FlatScale
 import LinearMatroid.ParityDrift
+import LinearMatroid.ExtremeExtension
