@@ -183,6 +183,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`COARSE_THRESHOLD`](entropy/COARSE_THRESHOLD.md) — Randomness in one coarse partition suffices
 * [`COCIRCUIT_PROBE`](batches/COCIRCUIT_PROBE.md) — Adaptive selection of arbitrary ranks and bounded-circuit requests
 * [`COLLISION_LISTS`](certificates/COLLISION_LISTS.md) — Pay for each shared blocker once
+* [`COLLISION_PARTITION`](projections/COLLISION_PARTITION.md) — Merging collisions through hidden deletions
 * [`COLOUR_COUNTS`](projections/COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_PAIRS`](projections/COLOUR_PAIRS.md) — Recover hidden pivotal neighbours by random colouring
 * [`COLOUR_POOL`](cuts/COLOUR_POOL.md) — One shortlist per block for adaptive local releases

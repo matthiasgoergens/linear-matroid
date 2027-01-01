@@ -241,8 +241,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   There are no eligibility or price assumptions. Two phases of
   [revalidation](notes/certificates/REVALIDATE.md) with
   [cached union pilots](notes/certificates/CACHE_UNION.md) suffice.
-  Can we obtain references with near-distinct clean nominations
-  or use many colliding clean answers without paying per repetition?
+  [Collision partitions](notes/projections/COLLISION_PARTITION.md)
+  tolerate arbitrary repetitions within hidden bounded groups whose
+  release answers have small total overlap after hidden deletions.
+  Can we find such references cheaply or handle large groups?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

@@ -5285,3 +5285,7 @@ open LinearMatroid
 #print axioms ThresholdPool.pool
 #print axioms CoarseGraph.overshoot
 #print axioms CoarseGraph.chunks
+#print axioms CollisionPartition.refines
+#print axioms CollisionPartition.budget
+#print axioms CollisionPartition.isolated
+#print axioms CollisionPartition.rounds

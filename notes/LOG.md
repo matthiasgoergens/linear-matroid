@@ -1,5 +1,7 @@
 # Research log
 
+[Collision partitions](projections/COLLISION_PARTITION.md) tolerate repeated nominations inside unknown bounded groups even after hidden deletions. Merge predicted overlaps locally and repair once.
+
 [Coarse graph correction](batches/COARSE_GRAPH.md) keeps every wrong guess plus at most ε(n+w) expected extra edges in O(n/ε) expected comparisons on a simple graph, without knowing the hit count w.
 
 [Pooled thresholds](certificates/THRESHOLD_POOL.md) remove the log-log overhead for hidden blockers. Two phases suffice on arbitrary eligibility, with n bounded-rank requests, bounded clean load and n/P hidden blockers and exceptions.

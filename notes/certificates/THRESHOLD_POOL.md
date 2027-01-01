@@ -181,3 +181,5 @@ above is written mathematics. A [regression](../../scripts/check_threshold_pool.
 enumerates 128,000 joint samples on random binary families. It
 checks the residual thresholds against direct greedy on each
 augmented sample and checks four caps including ties and infinities.
+
+[Collision partitions](../projections/COLLISION_PARTITION.md) extend the reference application to hidden bounded blocks with repeated nominations.
