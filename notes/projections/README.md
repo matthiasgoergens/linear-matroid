@@ -24,6 +24,7 @@
 * [`CLASS_VARIATION`](CLASS_VARIATION.md) — Exactly when the two-outsider test misses
 * [`CLONE_SAMPLE`](CLONE_SAMPLE.md) — Even a one-percent sample can encode the whole problem
 * [`COLLISION_PARTITION`](COLLISION_PARTITION.md) — Merging collisions through hidden deletions
+* [`COLLISION_WAVE`](COLLISION_WAVE.md) — How far can a repeated nomination spread?
 * [`COLOUR_COUNTS`](COLOUR_COUNTS.md) — Pay for three-row certificates by estimating win counts
 * [`COLOUR_PAIRS`](COLOUR_PAIRS.md) — Recover hidden pivotal neighbours by random colouring
 * [`COLOUR_TOWER`](COLOUR_TOWER.md) — Faster progress for every fixed release size

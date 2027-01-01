@@ -1,5 +1,7 @@
 # Research log
 
+[Propagation of collisions](projections/COLLISION_WAVE.md) bounds the cost of joint projections by repeated nominations and the spread to hidden groups by their total overlap per round.
+
 [Projecting the gaps](packets/GAP_PROJECTION.md) certifies incoming winners and charges the remaining uncertainty to repeated nominations.
 
 [Gap capacity](packets/GAP_CAPACITY.md) bounds the number of incoming keys by contraction ranks and reduces the block term under a local rank condition.

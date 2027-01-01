@@ -1,5 +1,7 @@
 # Merging collisions through hidden deletions
 
+[Propagation of collisions](COLLISION_WAVE.md) bounds the cost of joint projections by repeated nominations and the spread to hidden groups by their total overlap per round.
+
 Two rows can nominate the same winner because they need to be solved
 together. But a single cheap outsider can also make *all* rows nominate
 the same winner. How do we tell these cases apart?

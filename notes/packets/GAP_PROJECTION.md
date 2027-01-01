@@ -1,5 +1,7 @@
 # Subtract the winners already found in the gaps
 
+[Propagation of collisions](../projections/COLLISION_WAVE.md) bounds the cost of joint projections by repeated nominations and the spread to hidden groups by their total overlap per round.
+
 [Gap capacity](GAP_CAPACITY.md) charges replacements even when we
 can already tell who wins them. We can learn the local outcomes in
 one batch, including for keys with many labels. This changes the

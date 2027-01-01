@@ -5462,3 +5462,10 @@ open LinearMatroid
 #print axioms GapProjection.count
 #print axioms GapProjection.localBound
 #print axioms GapProjection.credit
+#print axioms CollisionWave.leakage
+#print axioms CollisionWave.wave
+#print axioms CollisionWave.safePath
+#print axioms CollisionWave.accumulation
+#print axioms CollisionWave.residual
+#print axioms CollisionWave.squares
+#print axioms CollisionWave.unpaid
