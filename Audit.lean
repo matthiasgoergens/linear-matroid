@@ -5233,3 +5233,10 @@ open LinearMatroid
 #print axioms CutAtoms.trees
 #print axioms CutAtoms.gapBound
 #print axioms CutAtoms.endpoints
+#print axioms CutRegions.balance
+#print axioms CutRegions.reciprocal
+#print axioms CutRegions.transfer
+#print axioms CutRegions.budgets
+#print axioms CutRegions.common
+#print axioms CutRegions.flip
+#print axioms CutRegions.spoiled

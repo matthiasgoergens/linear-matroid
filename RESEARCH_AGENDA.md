@@ -222,8 +222,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   nonzero degrees are large. Can we handle intermediate degrees
   without describing every low-degree label?
   [Cut screening](notes/prediction/CUT_ATOMS.md) reaches the repair
-  scale under expansion on small sets. Can we resolve many pieces
-  jointly when expansion fails?
+  scale under expansion on small sets. [Hidden regions](notes/prediction/CUT_REGIONS.md)
+  handle many expanding pieces for assignments. Can we decode
+  the regions for arbitrary matroids without a local vote margin?
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

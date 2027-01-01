@@ -231,6 +231,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUT_ENTROPY`](prediction/CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
 * [`CUT_LOAD`](cuts/CUT_LOAD.md) — Pay for winners across a cut
 * [`CUT_PRICES`](boundaries/CUT_PRICES.md) — Random prices improve the fractional range bound
+* [`CUT_REGIONS`](prediction/CUT_REGIONS.md) — Recover many hidden regions and solve across them
 * [`CUT_REPLAY`](general/CUT_REPLAY.md) — A distribution of competing blocks that tests every completion
 * [`CYCLE_SWEEP`](rivals/CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`CYCLIC_PILOT`](projections/CYCLIC_PILOT.md) — Two sampling tests from chains of nearly tight cyclic flats

@@ -23,6 +23,7 @@
 * [`CROSS_TESTS`](CROSS_TESTS.md) — Comparing many potential exchanges together
 * [`CUT_ATOMS`](CUT_ATOMS.md) — Screening a hidden cut at intermediate degrees
 * [`CUT_ENTROPY`](CUT_ENTROPY.md) — A linear number of exchanges is allowed if cut answers are predictable
+* [`CUT_REGIONS`](CUT_REGIONS.md) — Recover many hidden regions and solve across them
 * [`DECISION_TEST`](DECISION_TEST.md) — What would decide the linear comparison question?
 * [`DUEL_BATCH`](DUEL_BATCH.md) — Linear lists of approximate bases
 * [`DUEL_RACE`](DUEL_RACE.md) — A randomised test of two approximate bases

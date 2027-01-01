@@ -207,6 +207,8 @@ a few vertices. It still needs expansion. A disjoint union of
 many medium dense pieces can violate it. One possible next step
 is to solve the orientations of these pieces jointly instead of
 enumerating every combination.
+[Hidden regions](CUT_REGIONS.md) does this for assignments under
+expansion through half of each region.
 
 ## A family in the new degree range
 
