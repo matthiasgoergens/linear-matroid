@@ -1,5 +1,7 @@
 # Research log
 
+[Restricted reassignment](prediction/REGION_SLOTS.md) extends local votes to expanding slot lists. Two cycles can reverse nearly every vote with one minority label.
+
 [Local exchanges](prediction/REGION_EXCHANGES.md) bound the error of regional votes even at high connectivity. Dispersed rank summands give expected O(n + Pk) comparisons with k minority labels.
 
 [Sampling local votes](prediction/REGION_VOTES.md) decodes nearly unanimous regions using fractional rows with different weights per occurrence. All common order-statistic sweeps together can leave exponentially many optima.

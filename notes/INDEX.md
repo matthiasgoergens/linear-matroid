@@ -852,6 +852,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`REFIT`](exchanges/REFIT.md) — Recomputing the optima after deleting exceptions
 * [`REFRESH_SCREEN`](batches/REFRESH_SCREEN.md) — Round the same two pointers again in each minor
 * [`REGION_EXCHANGES`](prediction/REGION_EXCHANGES.md) — Local votes from exchanges
+* [`REGION_SLOTS`](prediction/REGION_SLOTS.md) — Local votes with restricted reassignment
 * [`REGION_VOTES`](prediction/REGION_VOTES.md) — Decode regions by sampling matroid problems
 * [`REGROUP_CAPS`](repair/REGROUP_CAPS.md) — Sort the quotas in each column independently
 * [`RELAY_FOREST`](pivots/RELAY_FOREST.md) — Passing long searches through labels that stopped early

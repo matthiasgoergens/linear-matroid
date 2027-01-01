@@ -143,3 +143,6 @@ existence and sampling reduction here are written proofs.
 A [regression](../../scripts/check_region_exchanges.py) checks all
 720 orders on each of 100 six-label binary slot systems with two
 layers, including 15,442 cases of positive equality.
+
+[Restricted reassignment](REGION_SLOTS.md) replaces full interchangeability
+by a neighbourhood condition and gives a cycle obstruction.

@@ -5251,3 +5251,7 @@ open LinearMatroid
 #print axioms RegionExchanges.integralLift
 #print axioms RegionExchanges.exchange
 #print axioms RegionExchanges.minority
+#print axioms RegionSlots.separator
+#print axioms RegionSlots.gap
+#print axioms RegionSlots.descending
+#print axioms RegionSlots.charge
