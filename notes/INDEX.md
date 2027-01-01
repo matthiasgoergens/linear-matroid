@@ -659,6 +659,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PATH_WITNESS`](projections/PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
 * [`PEEL_SAMPLE`](prediction/PEEL_SAMPLE.md) — Screening splits by peeling short circuits
 * [`PILOT_BREADTH`](adaptive-tests/PILOT_BREADTH.md) — Count capacity increases instead of resource types
+* [`PILOT_CORRECTION`](projections/PILOT_CORRECTION.md) — One correction can cover many conflicting labels
 * [`PILOT_FREEDOM`](adaptive-tests/PILOT_FREEDOM.md) — How many copies can win after comparisons?
 * [`PILOT_ORDERS`](entropy/PILOT_ORDERS.md) — Only the order seen by the pilots matters
 * [`PILOT_PADDING`](adaptive-tests/PILOT_PADDING.md) — Many independent copies, few majority predictions

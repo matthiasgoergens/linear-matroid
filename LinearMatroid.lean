@@ -1199,3 +1199,4 @@ import LinearMatroid.LayerWalk
 import LinearMatroid.PilotTilt
 import LinearMatroid.SlotPilot
 import LinearMatroid.LatticePilot
+import LinearMatroid.PilotCorrection

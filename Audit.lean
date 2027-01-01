@@ -5061,3 +5061,7 @@ open LinearMatroid
 #print axioms LatticePilot.step
 #print axioms LatticePilot.error
 #print axioms LatticePilot.defect
+#print axioms PilotCorrection.chain
+#print axioms PilotCorrection.adjusted
+#print axioms PilotCorrection.obstruction
+#print axioms PilotCorrection.pair

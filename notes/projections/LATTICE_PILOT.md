@@ -1,5 +1,7 @@
 # Sample on the lattice of cyclic flats
 
+[A shared correction](PILOT_CORRECTION.md) lets many conflicting labels enter the sample together. A four-quota example shows the limit of this approach.
+
 The [assignment algorithm](SLOT_PILOT.md) needed one basis filling
 every cyclic flat. We can instead choose the sampling direction
 **separately for each label**. The proof uses supermodularity on a

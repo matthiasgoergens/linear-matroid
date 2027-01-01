@@ -74,6 +74,7 @@
 * [`PARTIAL_STEP`](PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
 * [`PATH_SHORTCUTS`](PATH_SHORTCUTS.md) — Sharing a path without learning the cost of every branch
 * [`PATH_WITNESS`](PATH_WITNESS.md) — What an adaptively chosen terminal graph must reveal
+* [`PILOT_CORRECTION`](PILOT_CORRECTION.md) — One correction can cover many conflicting labels
 * [`PILOT_TILT`](PILOT_TILT.md) — Put the height inside the square root
 * [`PIVOT_CUT`](PIVOT_CUT.md) — Let the matroid nominate the rows
 * [`PREFIX_BLOCKS`](PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis

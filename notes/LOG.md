@@ -1,5 +1,7 @@
 # Research log
 
+[Correcting the sampled objective](projections/PILOT_CORRECTION.md) charges variation along one chain. A single unit covers all conflicts on star quotas, while four crossing quotas force linear cost for this certificate.
+
 [Sampling on cyclic flats](projections/LATTICE_PILOT.md) replaces a common saturating basis by a choice per label. The comparison bound charges height and the number of labels that resist both sampling directions.
 
 [Sampling jobs and private slots](projections/SLOT_PILOT.md) removes the need for an order-dependent forecast when one basis fills every cyclic flat. Arbitrary minors retain the comparison bound at the original height.

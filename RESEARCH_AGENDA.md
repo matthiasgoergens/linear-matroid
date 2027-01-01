@@ -58,9 +58,12 @@ generalises [sampling both sides of a matching](notes/projections/SLOT_PILOT.md)
 A common saturating basis is unnecessary. Each label can use deletion
 if never lost on a meet, or contraction if never gained on a join.
 The bound charges original cyclic height plus the number of conflicts,
-with further allowances for submodularity slack. Can we remove the
-conflict charge even on low-height lattices? Can we pay only for
-the height of the minor actually being solved?
+with further allowances for submodularity slack. [A shared correction](notes/projections/PILOT_CORRECTION.md)
+can replace arbitrarily many exceptions by one unit of variation.
+Four crossing quotas force linear cost for this fixed certificate
+even at height two. Can comparisons identify which cuts to keep
+before sampling? Can we pay only for the height of the minor
+actually being solved?
 
 [Tilting the sampling probabilities](notes/projections/PILOT_TILT.md)
 improves both cyclic height and shared-resource estimates. The
