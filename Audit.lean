@@ -5386,3 +5386,7 @@ open LinearMatroid
 #print axioms RivalEnvelope.integrated
 #print axioms RivalEnvelope.shortcut
 #print axioms RivalEnvelope.buffered
+#print axioms ThreeHop.starts
+#print axioms ThreeHop.shortcut
+#print axioms ThreeHop.marked
+#print axioms ThreeHop.congestion

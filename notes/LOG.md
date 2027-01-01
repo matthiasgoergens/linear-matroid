@@ -1,5 +1,7 @@
 # Research log
 
+[Three-edge shortcuts](rivals/THREE_HOP.md) charge repeated batches of rival comparisons only for missing corners of three-edge paths split by the mask.
+
 [Pairing after sorting disjoint lists](rivals/RIVAL_ENVELOPE.md) transfers unrestricted transport bounds to perfect matchings avoiding known comparisons, including O(√k) loss on k arbitrary chains.
 
 [Permanent splits](rivals/IDEAL_SPLIT.md) give perfect opposite-shore pairings using only unknown comparisons with O(log³(2d)) loss on all ideals of any matroid.

@@ -1,5 +1,7 @@
 # Perfect pairing after sorting disjoint groups
 
+[Three-edge shortcuts](THREE_HOP.md) charge repeated batches of rival comparisons only for missing corners of three-edge paths split by the mask.
+
 Suppose we know the internal order of each of some disjoint lists.
 Take two compatible greedy bases with d labels on each side of their
 difference. We can pair the differences perfectly, using only pairs

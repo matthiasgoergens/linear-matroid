@@ -51,6 +51,7 @@
 * [`SHORT_WITNESS`](SHORT_WITNESS.md) — Count all labels in short circuits, including after projection
 * [`SIGNATURE_JOIN`](SIGNATURE_JOIN.md) — Pairing across partitions without requiring a direct exchange
 * [`SLACK_GRAPH`](SLACK_GRAPH.md) — Pairing labels before seeing any weights
+* [`THREE_HOP`](THREE_HOP.md) — Comparing rival bases again
 * [`TIGHT_QUOTA`](TIGHT_QUOTA.md) — Near independence makes tight interval endpoints rare
 * [`TRIPLE_PATHS`](TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths
 * [`TWO_FLAGS`](TWO_FLAGS.md) — Two orders, one comparison per rank
