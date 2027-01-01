@@ -1260,3 +1260,4 @@ import LinearMatroid.ForestRivals
 import LinearMatroid.SignatureJoin
 import LinearMatroid.ConePrices
 import LinearMatroid.TwoFlags
+import LinearMatroid.PartialForest

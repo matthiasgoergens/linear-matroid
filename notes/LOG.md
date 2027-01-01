@@ -1,5 +1,7 @@
 # Research log
 
+[Partial pairing](rivals/PARTIAL_FOREST.md) keeps only unknown comparisons and covers half the disagreements at constant loss for a fixed number of laminar families, even for masks that violate the known order.
+
 [Two orders](rivals/TWO_FLAGS.md) need at most one fixed comparison per rank under a front promise. Without exchange or comparison constraints, pairing costs factor one on two chains and [constant loss](rivals/CONE_PRICES.md) on any fixed number of chains.
 
 [Joining signature cells](rivals/SIGNATURE_JOIN.md) gives constant loss for two partitions after dropping direct exchange feasibility. The formerly hard binary grids have an exact 3d−1 comparison algorithm.

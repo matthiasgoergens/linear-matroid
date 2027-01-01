@@ -1,5 +1,7 @@
 # Pair opposite shores while avoiding every known comparison
 
+[Partial pairing](PARTIAL_FOREST.md) keeps only unknown comparisons and covers half the disagreements at constant loss for a fixed number of laminar families, even for masks that violate the known order.
+
 [Signature hierarchies](SIGNATURE_JOIN.md) give perfect pairings with constant loss for boundedly many partitions into ideals.
 
 [Exchange matchings on forests](FOREST_RIVALS.md) give perfect coverage under a laminar restriction. Two chains can force a square-root loss when all pairs must be exchanges.

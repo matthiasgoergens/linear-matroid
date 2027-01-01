@@ -5354,3 +5354,7 @@ open LinearMatroid
 #print axioms TwoFlags.hall
 #print axioms TwoFlags.tight
 #print axioms TwoFlags.front
+#print axioms PartialForest.cheap
+#print axioms PartialForest.recover
+#print axioms PartialForest.segment
+#print axioms PartialForest.spacing

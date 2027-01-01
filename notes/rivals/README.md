@@ -28,6 +28,7 @@
 * [`LOCAL_DECISION_PRICE`](LOCAL_DECISION_PRICE.md) — One price vector for all local experiments
 * [`PACKET_RIVALS`](PACKET_RIVALS.md) — Discover small competing groups by contracting whole packets
 * [`PAIR_VOTE`](PAIR_VOTE.md) — What does the better of two buy?
+* [`PARTIAL_FOREST`](PARTIAL_FOREST.md) — Pairing after comparisons with arbitrary laminar masks
 * [`PARTIAL_LEAKAGE`](PARTIAL_LEAKAGE.md) — Predict just the groups with few outside competitors
 * [`PARTNER_PAIRS`](PARTNER_PAIRS.md) — When synthetic partners predict the real answer
 * [`PIVOTAL_GRAPH`](PIVOTAL_GRAPH.md) — When independent sampling fails, look for frequent threshold partners
