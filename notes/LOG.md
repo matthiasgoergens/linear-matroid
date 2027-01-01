@@ -1,5 +1,7 @@
 # Research log
 
+[Switching direction](repair/BINARY_MARGIN.md) allows arbitrary alternating contractions and deletions with error at most 4k at a one-third cap. At a tie one error can travel an entire path.
+
 [Adaptive binary tests](repair/BINARY_TESTS.md) certify losers from circuit deficits. Three guards turn the fixed-call obstruction into a strict expected overhead even for adaptive calls on disjoint copies.
 
 [All-or-nothing keys](repair/BINARY_ROWS.md) give an adaptive one-occurrence-per-key algorithm for agreeing rows, robust to noise. Exact rescaling can require every copy, and an arbitrary fixed one-ticket decoder can fail on 45 keys.

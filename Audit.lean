@@ -5170,3 +5170,6 @@ open LinearMatroid
 #print axioms BinaryTests.discarded
 #print axioms BinaryTests.forecast
 #print axioms BinaryTests.mixture
+#print axioms BinaryMargin.budget
+#print axioms BinaryMargin.robust
+#print axioms BinaryMargin.exact

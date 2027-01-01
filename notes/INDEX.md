@@ -80,6 +80,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BATCH_WINDOWS`](prediction/BATCH_WINDOWS.md) — Which wrong guesses can cancel together?
 * [`BIASED_VOLUME`](pivots/BIASED_VOLUME.md) — One bit per label buys arbitrary hidden sampling rates
 * [`BINARY`](lower-bounds/BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
+* [`BINARY_MARGIN`](repair/BINARY_MARGIN.md) — Switch direction after every test
 * [`BINARY_PACKING`](prices/BINARY_PACKING.md) — Linear comparisons from excluding a fan and a staircase
 * [`BINARY_PADDING`](structure/BINARY_PADDING.md) — Large circuits, large cocircuits and expanding cuts can coexist with many thresholds
 * [`BINARY_ROWS`](repair/BINARY_ROWS.md) — When a whole key wins or loses together

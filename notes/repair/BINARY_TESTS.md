@@ -1,5 +1,7 @@
 # Adaptive tests for all-or-nothing keys
 
+[Switching direction](BINARY_MARGIN.md) combines these tests with their duals in successive minors, with a depth-independent noise bound.
+
 Take m keys of q labels each, with grouped rank F. Write cᵢ for
 their greedy counts, earliest first. On a binary order cᵢ ∈ {0,q}.
 An ordinary call returns the canonical greedy basis of a public
