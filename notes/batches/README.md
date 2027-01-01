@@ -30,6 +30,7 @@
 * [`DENSE_PROBE`](DENSE_PROBE.md) — Adaptive minimum bases with bounded rank defect
 * [`DROP_CODE`](DROP_CODE.md) — Count the drops, forget the prices
 * [`DROP_MERGE`](DROP_MERGE.md) — Exact greedy increments priced by marginal drops
+* [`EDGE_SCREEN`](EDGE_SCREEN.md) — Keep a sparse superset of the wrong comparisons
 * [`FIRST_ERRORS`](FIRST_ERRORS.md) — Find the first k wrong predictions in a comparison list
 * [`FREE_CHAIN`](FREE_CHAIN.md) — An arbitrarily long sorted chain is free
 * [`GROUPED_PIVOT`](GROUPED_PIVOT.md) — Vertex covers with many copies of the same key

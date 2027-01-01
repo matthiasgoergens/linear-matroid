@@ -156,3 +156,5 @@ The [regression](../../scripts/check_cache_union.py) checks the two
 solves and cache refresh on 128,000 choices of surviving keys and
 selected rows in random binary families. In 3,571 cases the first
 restriction omitted a winner.
+
+[Screening edges](../batches/EDGE_SCREEN.md) permits a fixed power of log P clean hits per row on average and exceptions on either side.

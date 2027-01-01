@@ -1244,3 +1244,4 @@ import LinearMatroid.CollisionLists
 import LinearMatroid.DoubleSample
 import LinearMatroid.Revalidate
 import LinearMatroid.CacheUnion
+import LinearMatroid.EdgeScreen
