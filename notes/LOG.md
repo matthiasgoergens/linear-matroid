@@ -1,5 +1,7 @@
 # Research log
 
+[Low-rank windows](general/WINNER_WINDOW.md#low-rank-via-shared-arrival-records) pay only the sampled fraction of the full arrival volume for exact winner batches.
+
 [Arrival volume](sampling/ARRIVAL_VOLUME.md) prices recursive Karger solver inputs at Θ(r + ln b) for b bases and gives a structure-sensitive comparison bound.
 
 [Winner windows](general/WINNER_WINDOW.md) sample s exact winners with equal marginals in optimal worst-case O(n + s R(s)) expected comparisons at half rank.

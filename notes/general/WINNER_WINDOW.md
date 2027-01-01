@@ -128,3 +128,58 @@ covering each rank, and the restriction error identity. The algorithm,
 expected tree cost, minimax and lower bound are written arguments.
 
 [Traversal checks](../../scripts/check_winner_window.py) cover 9,305 windows on binary examples, Vámos orders and a long run of loops.
+
+## Low rank via shared arrival records
+
+For **any** positive rank r, the same cyclic sample takes expected
+
+    O(n + (s/r) A(M) R(s))
+      = O(n + s (1 + (ln b)/r) R(s))
+
+comparisons, with b the number of bases and A the
+[arrival volume](../sampling/ARRIVAL_VOLUME.md). In particular the
+factor multiplying s R(s) is O(1 + ln(n/r)). This replaces the
+unsimplified estimates above when winners are sparse.
+
+First find the two endpoint winners of each nonwrapping piece.
+To select one winner by its greedy index, split the labels by median
+and query the rank of the cheap half in the current minor. Continue
+on just one half, contracting the first and subtracting its rank from
+the index if going right. The geometric sum is linear. With at most
+four endpoints known, a linear scan identifies the price intervals
+including their endpoints and the cheaper labels to contract.
+Solve each interval by the arrival-volume algorithm. Its rank is
+the number of requested winners in the piece, at most s. Return the
+union. In particular no interior membership test or final sort is
+needed.
+
+**Sharing lemma.** For each start u let the resulting one or two
+interval minors be N. Then
+
+    Σᵤ Σ_{N at u} A(N) ≤ s A(M).
+
+Fix one random arrival permutation and use its restriction in every
+interval. A local record is a global record. Indeed all cheaper labels
+outside the interval have been contracted, while the cheaper arrivals
+inside are identical. A rank increase against this larger set of
+competitors persists against the global set of cheaper arrivals.
+
+Charge a local record to that same global label. For a winner it
+occurs in at most s windows. A loser inside an interval has a preceding
+winner inside the same interval, so charge its **coverage** to the
+nearest preceding winner. That winner has just s possible starts.
+A loser before the first winner is never covered. Thus each global
+record is counted at most s times, even if many losers use the same
+preceding winner for the coverage argument. Take expectations.
+The linear overhead of the interval solves sums to O(n) on each run.
+The lemma pays for the remaining work after averaging over starts.
+Finally use b ≤ binom(n,r) ≤ (en/r)^r.
+
+The same proof applies to any random collection of disjoint price
+intervals with each label covered with probability at most p. The
+expected sum of the arrival volumes is at most p A(M). Intervals
+can depend on prices but must be independent of the auxiliary
+arrival permutation used in the proof.
+
+[Lean](../../LinearMatroid/WindowVolume.lean) checks record persistence
+and the per-label count over starts given the covering winner.

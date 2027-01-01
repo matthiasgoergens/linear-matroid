@@ -5520,3 +5520,5 @@ open LinearMatroid
 #print axioms ArrivalVolume.replay
 #print axioms ArrivalVolume.envelope
 #print axioms ArrivalVolume.bands
+#print axioms WindowVolume.slice
+#print axioms WindowVolume.charges
