@@ -1,5 +1,7 @@
 # Sample once and solve the two extreme placements
 
+[Gap capacity](GAP_CAPACITY.md) bounds the number of incoming keys by contraction ranks and reduces the block term under a local rank condition.
+
 [Sampling whole keys](KEY_DONORS.md) reduces the error term for one-sided overlapping cutoffs to O(e H^(1+η)) by protecting donors across repeated labels.
 
 [Adaptive delays](ADAPTIVE_DELAY.md) let the first two answers guide extra comparisons, paying for the choice with a second sample.

@@ -380,6 +380,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FRONT_EXACT`](boundaries/FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
 * [`FULL_PAIRS`](rivals/FULL_PAIRS.md) — Pair both bases completely before seeing the weights
 * [`FUTURE_TREES`](general/FUTURE_TREES.md) — Pay for hidden splits by counting public continuations
+* [`GAP_CAPACITY`](packets/GAP_CAPACITY.md) — How many distinct keys can replace the winners in a gap?
 * [`GAP_COMPONENTS`](trees/GAP_COMPONENTS.md) — One correction for an arbitrary matroid relaxation
 * [`GAP_FLAGS`](projections/GAP_FLAGS.md) — Learn the new directions at a gap
 * [`GAP_FORECAST`](general/GAP_FORECAST.md) — Deterministic exact optimisation by forecasting the gaps left behind

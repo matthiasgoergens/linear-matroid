@@ -5454,3 +5454,5 @@ open LinearMatroid
 #print axioms KeyDonors.outside
 #print axioms KeyDonors.noSelf
 #print axioms KeyDonors.protectedTime
+#print axioms GapCapacity.account
+#print axioms GapCapacity.gap

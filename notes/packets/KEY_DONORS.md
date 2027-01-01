@@ -1,5 +1,7 @@
 # Pay for conflicting keys once across their entire bundles
 
+[Gap capacity](GAP_CAPACITY.md) bounds the number of incoming keys by contraction ranks and reduces the block term under a local rank condition.
+
 A regrouping of the matroid can put many labels under a single price.
 In [paired delay](PAIRED_DELAY.md#4-one-family-of-imperfect-overlapping-cutoffs)
 we protected witnesses by colouring individual labels. If a donor has

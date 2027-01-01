@@ -1281,3 +1281,4 @@ import LinearMatroid.DownsetReplay
 import LinearMatroid.PairedDelay
 import LinearMatroid.AdaptiveDelay
 import LinearMatroid.KeyDonors
+import LinearMatroid.GapCapacity
