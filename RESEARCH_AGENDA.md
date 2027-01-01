@@ -143,6 +143,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   comparisons leave a constant fraction of labels of bounded degree?
   We can then compare their incident edges and settle those labels.
   Disjoint two-element components take one comparison each.
+* **Repeated keys.** Can we obtain [small true-input radius](notes/boundaries/KEY_WINDOW.md)
+  at window O(v/m) on v labels with m keys, using O(v(m/v)^δ)
+  comparisons for some fixed δ > 0? This is equivalent to an exact
+  bound at that cost and sufficient for the ordinary conjecture.
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

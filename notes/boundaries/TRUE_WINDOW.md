@@ -1,5 +1,7 @@
 # Only the actual input needs a small radius
 
+[Recursive key compression](KEY_WINDOW.md) allows a constant window on ordinary inputs with a further requirement on repeated-key instances.
+
 [Hidden predecessor sets](../packets/PACKET_MENU.md) allow proposals with mistakes
 and many possible choices of witnesses per row.
 

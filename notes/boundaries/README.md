@@ -26,6 +26,7 @@
 * [`FRONT_EXACT`](FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
 * [`GAP_QUERIES`](GAP_QUERIES.md) — Comparing just enough to get between two bases
 * [`INDUCED_GRAPH`](INDUCED_GRAPH.md) — Any graph can occur among a specified set of possible exchange partners
+* [`KEY_WINDOW`](KEY_WINDOW.md) — A constant window per unit of key multiplicity
 * [`MIXED_PEEL`](MIXED_PEEL.md) — Choosing the cheaper certificate separately for every label
 * [`NESTED_SCAN`](NESTED_SCAN.md) — Two orders suffice to price a scan after nested selection
 * [`NOISY_PIVOTS`](NOISY_PIVOTS.md) — Chain pivots with hidden exceptions

@@ -452,6 +452,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`JUMP_HISTOGRAM`](batches/JUMP_HISTOGRAM.md) — Comparing candidate bases without sorting the sample
 * [`KEY_FLOOD`](general/KEY_FLOOD.md) — Change the basis to save the message
 * [`KEY_SEAL`](general/KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate
+* [`KEY_WINDOW`](boundaries/KEY_WINDOW.md) — A constant window per unit of key multiplicity
 * [`LABEL_FILTER`](graphic/LABEL_FILTER.md) — A spanning forest with many copies of a weight
 * [`LABEL_LAMINAR`](batches/LABEL_LAMINAR.md) — Hierarchical quotas on repeated keys, with no height dependence
 * [`LABEL_SQUARE`](batches/LABEL_SQUARE.md) — Predicting a basis when many elements share a weight
