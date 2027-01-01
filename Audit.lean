@@ -5431,3 +5431,8 @@ open LinearMatroid
 #print axioms StrataReplay.strip
 #print axioms StrataReplay.absorb
 #print axioms StrataReplay.last
+#print axioms BlockReplay.protect
+#print axioms BlockReplay.shared
+#print axioms BlockReplay.blame
+#print axioms BlockReplay.queue
+#print axioms BlockReplay.bill

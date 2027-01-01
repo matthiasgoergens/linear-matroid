@@ -1,5 +1,7 @@
 # Replaying imperfect packets across arbitrary comparisons
 
+[Shared donors](BLOCK_REPLAY.md) give exact optimisation with different overlapping cutoff families for winners and losers under arbitrary prior comparisons.
+
 Take an arbitrary matroid on n labels, a known partial comparison
 order R, and a partition into p packets. Greedy scans cheapest first
 with strict prices. For each extension of R measure the least number

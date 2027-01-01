@@ -101,6 +101,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BLOCK_OBSTRUCTION`](packets/BLOCK_OBSTRUCTION.md) — A limit on witnessing many errors by restoring endpoints
 * [`BLOCK_ORDER`](interleavings/BLOCK_ORDER.md) — How much can a random order of whole blocks reveal?
 * [`BLOCK_PILOT`](adaptive-tests/BLOCK_PILOT.md) — Keep local competition together while sampling shared constraints
+* [`BLOCK_REPLAY`](packets/BLOCK_REPLAY.md) — One preparation with overlapping blocks on both sides
 * [`BLOCK_RESTORE`](packets/BLOCK_RESTORE.md) — Predict directly from overlapping blocks by restoring one key
 * [`BLOCK_SANDWICH`](boundaries/BLOCK_SANDWICH.md) — Local problems shared by every possible optimum
 * [`BLOCK_SPONSOR`](sampling/BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases

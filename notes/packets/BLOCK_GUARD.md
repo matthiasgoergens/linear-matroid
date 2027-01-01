@@ -1,5 +1,7 @@
 # One nearby order witnesses the errors of overlapping blocks
 
+[Shared donors](BLOCK_REPLAY.md) give exact optimisation with different overlapping cutoff families for winners and losers under arbitrary prior comparisons.
+
 [Distinct donors](BLOCK_CELLS.md) tolerate Hamming errors on overlapping blocks under an additional locality condition on P.
 
 [Restoring one key](BLOCK_RESTORE.md) pays for exposed losers on

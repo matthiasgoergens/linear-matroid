@@ -1,5 +1,7 @@
 # Tolerating misplaced winners in overlapping blocks
 
+[Shared donors](BLOCK_REPLAY.md) give exact optimisation with different overlapping cutoff families for winners and losers under arbitrary prior comparisons.
+
 [A multiscale obstruction](BLOCK_OBSTRUCTION.md) shows why the same two endpoint requirements cannot witness a constant fraction of errors for arbitrary supplied clocks.
 
 [One protected winner](BLOCK_GUARD.md) can expose many losers. Here

@@ -1,5 +1,7 @@
 # Reusing imperfect decisions on the original matroid
 
+[Shared donors](BLOCK_REPLAY.md) give exact optimisation with different overlapping cutoff families for winners and losers under arbitrary prior comparisons.
+
 [Stratified replay](STRATA_REPLAY.md) removes the colouring assumption for exact optimisation from one imperfect packet preparation under arbitrary prior comparisons.
 
 A packet is a public set of labels in which we expect the greedy
