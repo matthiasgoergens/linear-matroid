@@ -1,5 +1,7 @@
 # Pair both bases completely before seeing the weights
 
+[Permanent splits](IDEAL_SPLIT.md) give perfect opposite-shore pairings using only unknown comparisons with O(log³(2d)) loss on all ideals of any matroid.
+
 [Log prices](LOG_PRICES.md) give the sharp Θ(√k) loss for perfect pairings across k chains and a block predictor with the same dependence on k.
 
 Take any two bases B,C of any matroid. Write X = B minus C,

@@ -277,7 +277,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   Can we choose the lists cheaply so that few winners are missed?
   The [sharp √k bound for k chains](notes/rivals/LOG_PRICES.md)
   survives prior comparisons for [fixed fractional coverage](notes/rivals/CORE_RIVALS.md)
-  when each set is an ideal. Does it hold for perfect pairings too?
+  when each set is an ideal. [Perfect pairings](notes/rivals/IDEAL_SPLIT.md)
+  cost O(log³(2d)) on all ideals. Can we reach the square root
+  logarithm or remove the dependence on d for two chains?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

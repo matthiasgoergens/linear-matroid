@@ -5365,3 +5365,13 @@ open LinearMatroid
 #print axioms CoreRivals.discard
 #print axioms CoreRivals.residual
 #print axioms CoreRivals.threshold
+#print axioms IdealSplit.cross
+#print axioms IdealSplit.move
+#print axioms IdealSplit.split
+#print axioms IdealSplit.endpoints
+#print axioms IdealSplit.ranks
+#print axioms IdealSplit.slack
+#print axioms IdealSplit.complement
+#print axioms IdealSplit.refund
+#print axioms IdealSplit.step
+#print axioms IdealSplit.rounds

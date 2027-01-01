@@ -457,6 +457,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`IDEAL_POLAR`](ideals/IDEAL_POLAR.md) — How much do two possible prefixes tell us?
 * [`IDEAL_RIVALS`](rivals/IDEAL_RIVALS.md) — Pair opposite shores while avoiding every known comparison
 * [`IDEAL_SANDWICH`](ideals/IDEAL_SANDWICH.md) — Signed rank predictions on possible prefixes
+* [`IDEAL_SPLIT`](rivals/IDEAL_SPLIT.md) — Perfect pairing after arbitrary comparisons
 * [`IMPROVING_CUTS`](exchanges/IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges
 * [`IMPROVING_PATHS`](rivals/IMPROVING_PATHS.md) — How many increasing paths do improving exchanges need?
 * [`INDUCED_GRAPH`](boundaries/INDUCED_GRAPH.md) — Any graph can occur among a specified set of possible exchange partners

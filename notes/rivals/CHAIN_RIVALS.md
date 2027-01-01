@@ -1,5 +1,7 @@
 # Perfect exchange pairings along a chain of ideals
 
+[Permanent splits](IDEAL_SPLIT.md) give perfect opposite-shore pairings using only unknown comparisons with O(log³(2d)) loss on all ideals of any matroid.
+
 [Shared paths](FOREST_RIVALS.md) extend the distribution theorem to one laminar family and settle the worst loss for k families when exchanges are required.
 
 Two orders U,V extend the comparisons P already known. Their greedy

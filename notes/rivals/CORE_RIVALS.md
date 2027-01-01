@@ -1,5 +1,7 @@
 # Freeze a vertex cover to one answer
 
+[Permanent splits](IDEAL_SPLIT.md) give perfect opposite-shore pairings using only unknown comparisons with O(log³(2d)) loss on all ideals of any matroid.
+
 Let U,V be two orders extending the comparisons P, with greedy bases
 B,C. Write X = B − C, Y = C − B, d = |X| = |Y| > 0. Give any family
 of P-ideals nonnegative prices. Set

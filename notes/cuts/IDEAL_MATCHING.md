@@ -1,5 +1,7 @@
 # A perfect pairing that avoids known comparisons
 
+[Permanent splits](../rivals/IDEAL_SPLIT.md) give perfect opposite-shore pairings using only unknown comparisons with O(log³(2d)) loss on all ideals of any matroid.
+
 [Freezing the cover](../rivals/CORE_RIVALS.md) improves the cost of partial pairing after comparisons to O(√log(2d) · m/(d−m+1)), with √k in place of √log(2d) for k chains of ideals.
 
 [Partial pairings after comparisons](../rivals/IDEAL_RIVALS.md) work on every matroid,
