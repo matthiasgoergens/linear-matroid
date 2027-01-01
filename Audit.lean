@@ -5161,3 +5161,8 @@ open LinearMatroid
 #print axioms MinorHalf.mix
 #print axioms MinorHalf.plateau
 #print axioms MinorHalf.sameChoice
+#print axioms BinaryRows.pivot
+#print axioms BinaryRows.petals
+#print axioms BinaryRows.denominator
+#print axioms BinaryRows.row
+#print axioms BinaryRows.recurrence

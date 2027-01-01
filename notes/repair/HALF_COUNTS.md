@@ -1,5 +1,7 @@
 # A single approximate halving would suffice
 
+[All-or-nothing keys](BINARY_ROWS.md) allow adaptive row solves with one occurrence per key when the rows agree, with a quantitative extension to small disagreement.
+
 [A minor alone](../lower-bounds/MINOR_HALF.md) can fail even with arbitrary decoding of its complete optimum. Changing the presentation can suffice.
 
 [Coupled rounding](TIGHT_WALK.md) gives inputwise halving when the tight constraints have small rank, even on nondistributive lattices.

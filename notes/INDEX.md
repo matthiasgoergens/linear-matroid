@@ -82,6 +82,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BINARY`](lower-bounds/BINARY.md) — Minimum-basis comparison lower bounds for binary matroids
 * [`BINARY_PACKING`](prices/BINARY_PACKING.md) — Linear comparisons from excluding a fan and a staircase
 * [`BINARY_PADDING`](structure/BINARY_PADDING.md) — Large circuits, large cocircuits and expanding cuts can coexist with many thresholds
+* [`BINARY_ROWS`](repair/BINARY_ROWS.md) — When a whole key wins or loses together
 * [`BINARY_SPACERS`](structure/BINARY_SPACERS.md) — Excluding repeated minors in binary matroid optimisation
 * [`BLIND_REPLAY`](entropy/BLIND_REPLAY.md) — Replaying adaptive probes without knowing the answer
 * [`BLOCKED_EDGES`](sampling/BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample

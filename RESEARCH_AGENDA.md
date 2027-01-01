@@ -197,6 +197,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Half-size minors](notes/lower-bounds/MINOR_HALF.md) can fail
   even with arbitrary decoding of the optimum. What changes of
   presentation suffice before sampling?
+  [Binary orders](notes/repair/BINARY_ROWS.md) admit one adaptive
+  occurrence per key for agreeing rows. Does O(m) ordinary volume
+  suffice on every all-or-nothing promise with m keys?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

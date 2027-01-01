@@ -1,5 +1,7 @@
 # A half-size minor can hide a long interval of key positions
 
+[Binary orders](../repair/BINARY_ROWS.md) give a separate obstruction even with a freely chosen one-ticket helper and arbitrary decoding.
+
 [Approximate halving](../repair/HALF_COUNTS.md) allows **any**
 helper matroid. Is it enough to contract and delete labels of the
 given matroid? Consider even a helper that reports its entire

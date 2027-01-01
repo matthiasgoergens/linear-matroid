@@ -1221,3 +1221,4 @@ import LinearMatroid.LatticeColour
 import LinearMatroid.TightWalk
 import LinearMatroid.FlatRigidity
 import LinearMatroid.MinorHalf
+import LinearMatroid.BinaryRows
