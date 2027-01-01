@@ -1,5 +1,7 @@
 # Test all extreme rules without sorting the anchors
 
+[Downset replay](DOWNSET_REPLAY.md) removes the reverse cutoff family by recursing on fewer keys while keeping the original matroid and order promise.
+
 [Trimming sampled packets](TRIM_PACKET.md) removes the block size
 bound when few comparisons are known within each hidden block.
 The false predictions are charged to a single contraction per side.

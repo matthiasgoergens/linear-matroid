@@ -1,5 +1,7 @@
 # Filter individual occurrences in an arbitrary matroid
 
+[Downset replay](../packets/DOWNSET_REPLAY.md) removes the reverse cutoff family by recursing on fewer keys while keeping the original matroid and order promise.
+
 [Unsorted packet thresholds](../packets/PACKET_THRESHOLD.md) test all extreme
 rules against a sparse sample in expected linear comparisons and
 give nearby pointers under inverse logarithmic switch decay.

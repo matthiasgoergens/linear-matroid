@@ -1,5 +1,7 @@
 # One preparation with overlapping blocks on both sides
 
+[Downset replay](DOWNSET_REPLAY.md) removes the reverse cutoff family by recursing on fewer keys while keeping the original matroid and order promise.
+
 A label can have several reasons to lose. For example an applicant
 may be subject to several quotas. A useful simplification occurs if
 each rejection can be explained by a group that sends no later

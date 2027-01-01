@@ -1,5 +1,7 @@
 # Replaying imperfect packets across arbitrary comparisons
 
+[Downset replay](DOWNSET_REPLAY.md) removes the reverse cutoff family by recursing on fewer keys while keeping the original matroid and order promise.
+
 [Shared donors](BLOCK_REPLAY.md) give exact optimisation with different overlapping cutoff families for winners and losers under arbitrary prior comparisons.
 
 Take an arbitrary matroid on n labels, a known partial comparison

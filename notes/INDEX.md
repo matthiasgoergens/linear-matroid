@@ -282,6 +282,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DOT_WINDOW`](exchanges/DOT_WINDOW.md) — When thousands of new exchanges cost no pairs
 * [`DOUBLE_PIVOT`](projections/DOUBLE_PIVOT.md) — Two releases per name without knowing the pairs
 * [`DOUBLE_SAMPLE`](certificates/DOUBLE_SAMPLE.md) — Sample the keys as well as the rows
+* [`DOWNSET_REPLAY`](packets/DOWNSET_REPLAY.md) — One-sided cutoff rules suffice
 * [`DRAIN_GREEDY`](heaps/DRAIN_GREEDY.md) — Near-sort first, then run matroid greedy
 * [`DROP_CODE`](batches/DROP_CODE.md) — Count the drops, forget the prices
 * [`DROP_MERGE`](batches/DROP_MERGE.md) — Exact greedy increments priced by marginal drops

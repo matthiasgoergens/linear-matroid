@@ -8,6 +8,7 @@
 * [`BLOCK_OBSTRUCTION`](BLOCK_OBSTRUCTION.md) — A limit on witnessing many errors by restoring endpoints
 * [`BLOCK_REPLAY`](BLOCK_REPLAY.md) — One preparation with overlapping blocks on both sides
 * [`BLOCK_RESTORE`](BLOCK_RESTORE.md) — Predict directly from overlapping blocks by restoring one key
+* [`DOWNSET_REPLAY`](DOWNSET_REPLAY.md) — One-sided cutoff rules suffice
 * [`HIDDEN_PACKETS`](HIDDEN_PACKETS.md) — Shuffled packets without seeing the packets
 * [`INTERLEAVED_PACKETS`](INTERLEAVED_PACKETS.md) — Let the hidden packets overlap
 * [`PACKET_ANCHORS`](PACKET_ANCHORS.md) — Predicting packet counts with a single sample

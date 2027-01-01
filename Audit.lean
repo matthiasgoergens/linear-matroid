@@ -5436,3 +5436,9 @@ open LinearMatroid
 #print axioms BlockReplay.blame
 #print axioms BlockReplay.queue
 #print axioms BlockReplay.bill
+#print axioms DownsetReplay.Delay.later
+#print axioms DownsetReplay.Delay.fixed
+#print axioms DownsetReplay.Delay.mono
+#print axioms DownsetReplay.Delay.before
+#print axioms DownsetReplay.retained
+#print axioms DownsetReplay.persists
