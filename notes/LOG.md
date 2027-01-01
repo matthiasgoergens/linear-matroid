@@ -1,5 +1,7 @@
 # Research log
 
+[Confidence repair](repair/CONFIDENCE_REPAIR.md) corrects individual forecasts at their log loss. [Counting bases](sampling/BASIS_VOLUME.md) uses O(ln b) expected solver labels through the maximum basis distance.
+
 [Low-rank windows](general/WINNER_WINDOW.md#low-rank-via-shared-arrival-records) pay only the sampled fraction of the full arrival volume for exact winner batches.
 
 [Arrival volume](sampling/ARRIVAL_VOLUME.md) prices recursive Karger solver inputs at Θ(r + ln b) for b bases and gives a structure-sensitive comparison bound.

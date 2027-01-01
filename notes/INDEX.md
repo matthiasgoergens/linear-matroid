@@ -54,6 +54,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BANDWIDTH`](batches/BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
 * [`BAND_SWEEP`](lower-bounds/BAND_SWEEP.md) — Two tests per step remove the iterated logarithm
 * [`BASIS_PRICE`](rivals/BASIS_PRICE.md) — Pricing whole bases and conditioning on hidden groups
+* [`BASIS_VOLUME`](sampling/BASIS_VOLUME.md) — Pay only for the logarithm of the number of bases
 * [`BATCH_BARRIER`](lower-bounds/BATCH_BARRIER.md) — Why a bounded number of comparison rounds cannot suffice
 * [`BATCH_BASES`](batches/BATCH_BASES.md) — Many matroids on one set of keys
 * [`BATCH_BRIDGE`](boundaries/BATCH_BRIDGE.md) — Why the order of a batch matters for matching
@@ -204,6 +205,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CONE_PACKING`](lower-bounds/CONE_PACKING.md) — One witness per disjoint successor set
 * [`CONE_PRICES`](rivals/CONE_PRICES.md) — Simultaneous pairing for any fixed number of chains
 * [`CONE_SPLIT`](exchanges/CONE_SPLIT.md) — What a failed basis verification can separate
+* [`CONFIDENCE_REPAIR`](repair/CONFIDENCE_REPAIR.md) — Repair at the log loss of individual membership predictions
 * [`CONFLICT_SCAN`](exchanges/CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CONNECTED_ANTICHAIN`](exchanges/CONNECTED_ANTICHAIN.md) — Resolving overlaps by the extremes of a connected antichain
 * [`CONNECTORS`](structure/CONNECTORS.md) — Keeping a prescribed direct sum connected

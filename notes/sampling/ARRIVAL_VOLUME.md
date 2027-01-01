@@ -1,5 +1,7 @@
 # How many labels must recursive Karger filtering send to a solver?
 
+[Two restrictions](BASIS_VOLUME.md) remove the rank charge for optimisation and bound terminal size by the maximum basis distance.
+
 There is a structure-sensitive answer for every matroid M. Let n
 be its size, r its rank and b its number of bases. Break ties publicly.
 Give the elements independent random arrival times, keeping their

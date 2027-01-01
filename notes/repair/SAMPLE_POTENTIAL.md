@@ -1,5 +1,7 @@
 # What a sample and its survivors conserve
 
+[Confidence repair](CONFIDENCE_REPAIR.md) uses individual error probabilities and charges the log loss of each bit.
+
 [Arrival volume](../sampling/ARRIVAL_VOLUME.md) gives a matching sampling bill on arbitrary matroids under full terminal charges.
 
 [Short lists](RANK_LIST.md) bypass the sample-only obstruction for

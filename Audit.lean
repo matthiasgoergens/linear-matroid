@@ -5522,3 +5522,7 @@ open LinearMatroid
 #print axioms ArrivalVolume.bands
 #print axioms WindowVolume.slice
 #print axioms WindowVolume.charges
+#print axioms ConfidenceRepair.tailFee
+#print axioms ConfidenceRepair.massFee
+#print axioms ConfidenceRepair.scaleGrowth
+#print axioms ConfidenceRepair.stage
