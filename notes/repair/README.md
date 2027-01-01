@@ -33,6 +33,7 @@
 * [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
 * [`REPLAY_LIMIT`](REPLAY_LIMIT.md) — The exact threshold for two-rate signed ticket accounting
 * [`ROOT_REPAIR`](ROOT_REPAIR.md) — Pay for the geometric mean of keys and errors
+* [`ROW_VOTE`](ROW_VOTE.md) — Five passes recover the minority scale
 * [`RUN_REPAIR`](RUN_REPAIR.md) — Changing the relaxation during median repair
 * [`SAMPLE_POTENTIAL`](SAMPLE_POTENTIAL.md) — What a sample and its survivors conserve
 * [`SCALE_REPAIR`](SCALE_REPAIR.md) — Repair at progressively finer accuracy

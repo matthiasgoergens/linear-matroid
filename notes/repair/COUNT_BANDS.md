@@ -1,5 +1,7 @@
 # Widen count predictions before paying for the full problem
 
+[Minority-sensitive recovery](ROW_VOTE.md) replaces total occurrences by minority mass plus m for regular ordinary rows.
+
 [Bracketing hidden prices](PRICE_BRACKETS.md) extends the square-root reduction to competing teams and projected sums of submodular functions.
 
 Consider V occurrences of m distinct keys in an arbitrary matroid,

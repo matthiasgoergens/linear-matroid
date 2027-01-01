@@ -1,5 +1,7 @@
 # Research log
 
+[Five adaptive passes](repair/ROW_VOTE.md) reduce expected row errors to 31 times the minority mass k. Retaining the row decomposition through repair gives O(m + √(mk)) solver volume and extra comparisons.
+
 [Strict-majority circuit tests](lower-bounds/CIRCUIT_SUFFIX.md) can take quadratic solver volume even with adaptive dualisation. A single matching solves the same binary inputs at the half threshold.
 
 [Switching direction](repair/BINARY_MARGIN.md) allows arbitrary alternating contractions and deletions with error at most 4k at a one-third cap. At a tie one error can travel an entire path.

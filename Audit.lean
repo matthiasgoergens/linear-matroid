@@ -5178,3 +5178,6 @@ open LinearMatroid
 #print axioms CircuitSuffix.volume
 #print axioms CircuitSuffix.first
 #print axioms CircuitSuffix.quadratic
+#print axioms RowVote.factor
+#print axioms RowVote.triple
+#print axioms RowVote.five

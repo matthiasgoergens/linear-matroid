@@ -1,5 +1,7 @@
 # When a whole key wins or loses together
 
+[Five independent passes](ROW_VOTE.md) improve the near-agreement bound to O(k) expected errors and give exact recovery at the minority scale.
+
 [Adaptive tests](BINARY_TESTS.md) extend the negative result to adaptive volume m and give a circuit-based alternative with a noise bound.
 
 Suppose m keys have q copies each. Call an order binary if every
