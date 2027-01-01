@@ -1,5 +1,7 @@
 # Research log
 
+[Parallel filters](adaptive-tests/EXTREME_ROUNDS.md) take Θ(1 + n/(h + log(q+1))) rounds for q nullity-h probes per round. Even binary matroids under random order attain the lower bound.
+
 [Basis filters](sampling/FILTER_HITS.md) have an exact worst residual given by a neighbourhood formula. A two-label extension hides any matroid from a specified basis, even over the same field.
 
 [Pure filter answers](sampling/FILTER_ORDERS.md) leave every order of the unclassified labels possible. Basis pairs give an exact test for choosing the filters, and the residual diameter gives the optimal prediction error.

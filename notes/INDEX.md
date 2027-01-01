@@ -319,6 +319,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`EXTREMA_PACKING`](adaptive-tests/EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries
 * [`EXTREMA_SHADOW`](adaptive-tests/EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
 * [`EXTREME_EXTENSION`](repair/EXTREME_EXTENSION.md) — One quota makes every grouped rank indecomposable
+* [`EXTREME_ROUNDS`](adaptive-tests/EXTREME_ROUNDS.md) — Parallel filters have a sharp round bound even on binary matroids
 * [`FACE_BUDGET`](rivals/FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FACE_COMPONENTS`](exchanges/FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
 * [`FACE_FLOW`](projections/FACE_FLOW.md) — What do paired comparisons buy?

@@ -1,5 +1,7 @@
 # What if we get every nomination from a basis?
 
+[Parallel filters](EXTREME_ROUNDS.md) give a binary lower bound and an unconditional block upper bound for polynomial batches.
+
 [Claude's question on adapted levels](https://github.com/matthiasgoergens/linear-matroid/blob/wild-labels/SHORT_GAPS.md#41-adapted-bases)
 asks how far a basis chosen from the unweighted structure can go.
 There are tight orders where **every fixed basis gets only O(1)

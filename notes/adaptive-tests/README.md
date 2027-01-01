@@ -19,6 +19,7 @@
 * [`DENSE_ASSIGNMENT`](DENSE_ASSIGNMENT.md) — Exact selection with dense eligibility and sparse exceptions
 * [`EXTREMA_PACKING`](EXTREMA_PACKING.md) — Hiding exchanges from whole set-minimum queries
 * [`EXTREMA_SHADOW`](EXTREMA_SHADOW.md) — One fixed batch of set extrema can cost sorting
+* [`EXTREME_ROUNDS`](EXTREME_ROUNDS.md) — Parallel filters have a sharp round bound even on binary matroids
 * [`FACE_REPAIR`](FACE_REPAIR.md) — Redistribute sampled demand while keeping tight prefixes
 * [`FORCED_DEMAND`](FORCED_DEMAND.md) — Charge only the demand trapped inside a resource set
 * [`FRONTIER_CUBES`](FRONTIER_CUBES.md) — Many independent competitions survive a bounded number of batches

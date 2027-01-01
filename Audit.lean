@@ -5570,3 +5570,5 @@ open LinearMatroid
 #print axioms FilterHits.realise
 #print axioms FilterHits.extract
 #print axioms FilterHits.build
+#print axioms LinearMatroid.ExtremeRounds.count
+#print axioms LinearMatroid.ExtremeRounds.progress
