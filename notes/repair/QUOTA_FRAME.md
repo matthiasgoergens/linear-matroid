@@ -1,5 +1,7 @@
 # Unit quotas, two supports and directed paths
 
+[Trimming private assignments](../certificates/SWITCH_LISTS.md) gives a linear result when the switched edges have short lists on at least one side.
+
 In the [projected row model](QUOTA_CORNERS.md) suppose every
 row touches at most two hidden coordinates. Visible row matroids
 are arbitrary. There are m visible keys, h hidden coordinates and

@@ -210,6 +210,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Two links](notes/repair/QUOTA_FRAME.md) give frame corrections
   for unit quotas. Can mixed unit pairs be solved directly? They
   represent exactly the gammoids when the rows have rank one.
+  [Disjoint switches](notes/lower-bounds/DISJOINT_SWITCHES.md)
+  require adaptive candidates for sparse inversion graphs.
+  Can [shortlists](notes/certificates/SWITCH_LISTS.md) adapt to
+  hidden degrees without paying for repeated scans?
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

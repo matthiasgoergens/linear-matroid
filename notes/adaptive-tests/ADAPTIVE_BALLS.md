@@ -1,5 +1,7 @@
 # Learning where two possible answers can disagree
 
+[Disjoint switches](../lower-bounds/DISJOINT_SWITCHES.md) obstruct a fixed sparse candidate graph even for private-fallback assignments.
+
 [Dense eligibility plus sparse exceptions](DENSE_ASSIGNMENT.md) allows
 a bounded-induced-matching graph on top of a sparse assignment system.
 

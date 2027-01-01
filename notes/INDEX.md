@@ -258,6 +258,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DIRECT_GAPS`](pivots/DIRECT_GAPS.md) — Go straight to the final gaps
 * [`DISAGREEMENT_CLOCK`](general/DISAGREEMENT_CLOCK.md) — Share comparisons among labels whose membership is still in doubt
 * [`DISCOUNT_TREES`](general/DISCOUNT_TREES.md) — Stop a prediction at a frontier of minors
+* [`DISJOINT_SWITCHES`](lower-bounds/DISJOINT_SWITCHES.md) — A sparse exchange graph must learn where to look
 * [`DONOR`](channels/DONOR.md) — Erase one donor to compare correlated and independent samples
 * [`DOT_CELLS`](exchanges/DOT_CELLS.md) — One matching inside two exchange partitions
 * [`DOT_LAYERS`](exchanges/DOT_LAYERS.md) — What an exceptional set can disconnect
@@ -1088,6 +1089,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SWING_SAMPLE`](prices/SWING_SAMPLE.md) — How much of a sorted sample can we afford to lose?
 * [`SWITCH_BARRIER`](pivots/SWITCH_BARRIER.md) — One switch per label can still cost a double logarithm
 * [`SWITCH_COVER`](prediction/SWITCH_COVER.md) — One error budget across a whole tree of changing bases
+* [`SWITCH_LISTS`](certificates/SWITCH_LISTS.md) — Trim an assignment from both ends
 * [`SWITCH_TIMES`](pivots/SWITCH_TIMES.md) — A soft reporting problem equivalent to matroid optimisation
 * [`SYNC`](heaps/SYNC.md) — Sync heaps without soft heaps
 * [`TABLE_CUTOFF`](prediction/TABLE_CUTOFF.md) — When predicting a basis requires almost identifying the row

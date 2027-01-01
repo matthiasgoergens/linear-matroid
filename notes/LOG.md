@@ -1,5 +1,7 @@
 # Research log
 
+[Disjoint switches](lower-bounds/DISJOINT_SWITCHES.md) force Ω(n log n) static comparison candidates while allowing adaptive discovery in O(log log n) expected comparisons. [Two shortlists](certificates/SWITCH_LISTS.md) lose at most one winner per missing assignment edge.
+
 [Unit quotas on two links](repair/QUOTA_FRAME.md) give a frame correction even for nonrepresentable rows. Rank-one projections are exactly gammoids, already with mixed unit pairs and singletons.
 
 [Splitting rows into stars](repair/STAR_SPLIT.md) turns a shared quota into a laminar correction. Projection preserves basis brackets, eliminating the repeated hidden cost for incidence forests with O(m) hidden coordinates.

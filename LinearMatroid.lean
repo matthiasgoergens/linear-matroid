@@ -1231,3 +1231,4 @@ import LinearMatroid.RetireVotes
 import LinearMatroid.QuotaCorners
 import LinearMatroid.StarSplit
 import LinearMatroid.QuotaFrame
+import LinearMatroid.SwitchLists

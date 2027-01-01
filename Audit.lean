@@ -5213,3 +5213,9 @@ open LinearMatroid
 #print axioms QuotaFrame.arc
 #print axioms QuotaFrame.row
 #print axioms QuotaFrame.residual
+#print axioms SwitchLists.forced
+#print axioms SwitchLists.witness
+#print axioms SwitchLists.discovery
+#print axioms SwitchLists.lost
+#print axioms SwitchLists.errors
+#print axioms SwitchLists.shortlist
