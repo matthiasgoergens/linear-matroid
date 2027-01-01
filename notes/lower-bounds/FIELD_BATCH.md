@@ -1,5 +1,7 @@
 # How many decisions can share the field search?
 
+[Scalar blocks](SCALAR_BLOCKS.md) transfer the batch tradeoff to strictly balanced binary matroids.
+
 [The first batch on arbitrary matroids](../general/FIRST_BATCH.md) gives a universal upper bound and a second lower bound from local records.
 
 Use the [scrambled field prior](FIELD_REPORTS.md) with q a power of

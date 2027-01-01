@@ -32,7 +32,7 @@ bases, and a prior on strict orders with the following properties.
   in prior expectation. The exact upper bound works on every order
   in the support.
 
-The field size matters. We make no binary representation claim. Below
+[Scalar blocks](SCALAR_BLOCKS.md) transfer these bounds to a binary matroid with a logarithmic size increase. Below
 we also obtain a positive power of n for **any fixed advantage** over
 chance, with an exponent depending on the advantage, even under the
 [flat game](../prediction/FLAT_GAME.md) promises.

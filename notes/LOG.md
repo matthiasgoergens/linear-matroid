@@ -1,5 +1,7 @@
 # Research log
 
+[Scalar blocks](lower-bounds/SCALAR_BLOCKS.md) raise the binary first-guess bound to a positive power of N for any fixed advantage, even under the flat-game promises. One coordinate change preserves strict balance.
+
 [Hidden affine fibres](lower-bounds/HIDDEN_FIBRES.md) force 2^Ω(√log n) expected comparisons for one binary membership guess with any fixed advantage. Over growing fields the exponent approaches 1/4 at high constant confidence.
 
 [Parallel filters](adaptive-tests/EXTREME_ROUNDS.md) take Θ(1 + n/(h + log(q+1))) rounds for q nullity-h probes per round. Even binary matroids under random order attain the lower bound.

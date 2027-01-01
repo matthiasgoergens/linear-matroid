@@ -1,5 +1,7 @@
 # Strict balance and flat prefixes together, even for one report
 
+[Scalar blocks](../lower-bounds/SCALAR_BLOCKS.md) now give polynomial startup cost even on strictly balanced binary matroids under these promises.
+
 [Hidden affine fibres](../lower-bounds/HIDDEN_FIBRES.md) raise the binary startup bound to 2^Ω(√log n) under these same promises.
 
 [Scrambled field symbols](../lower-bounds/FIELD_REPORTS.md) rule out even polynomially small report caps, with an exponent depending on the prefix promise.

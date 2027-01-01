@@ -5577,3 +5577,8 @@ open LinearMatroid
 #print axioms LinearMatroid.HiddenFibres.sandwich
 #print axioms LinearMatroid.HiddenFibres.pair
 #print axioms LinearMatroid.HiddenFibres.reports
+#print axioms LinearMatroid.ScalarBlocks.inside
+#print axioms LinearMatroid.ScalarBlocks.surplus
+#print axioms LinearMatroid.ScalarBlocks.layers
+#print axioms LinearMatroid.ScalarBlocks.tight
+#print axioms LinearMatroid.ScalarBlocks.cycle

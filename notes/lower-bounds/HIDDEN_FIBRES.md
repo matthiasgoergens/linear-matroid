@@ -1,5 +1,7 @@
 # A superpolylogarithmic price for the first guess on binary matroids
 
+[Restriction of scalars](SCALAR_BLOCKS.md) now gives polynomial binary startup bounds, including the growing-field exponents below up to a logarithmic size factor.
+
 For every fixed advantage δ in (0,1/2), there are binary matroids
 on n labels and known priors on strict orders where naming **one
 label of your choice** and predicting its minimum-basis bit with

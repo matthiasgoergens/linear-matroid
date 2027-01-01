@@ -55,6 +55,7 @@
 * [`RARE_INSERTION`](RARE_INSERTION.md) — The cost of choosing one order promise
 * [`REACH_CLAIMS`](REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons
 * [`REDIRECT`](REDIRECT.md) — Finding every available one-comparison certificate
+* [`SCALAR_BLOCKS`](SCALAR_BLOCKS.md) — Polynomial startup cost on strictly balanced binary matroids
 * [`SCAN_ROUNDS`](SCAN_ROUNDS.md) — How many times must we choose new scans?
 * [`SELECTION_BARRIER`](SELECTION_BARRIER.md) — How much can batches of unordered selections learn?
 * [`SHELL_ROUNDS`](SHELL_ROUNDS.md) — One more round reveals almost n bits of a binary optimum
