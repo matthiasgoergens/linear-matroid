@@ -5516,3 +5516,7 @@ open LinearMatroid
 #print axioms WinnerWindow.reverse
 #print axioms WinnerWindow.marginal
 #print axioms WinnerWindow.errors
+#print axioms ArrivalVolume.earlier
+#print axioms ArrivalVolume.replay
+#print axioms ArrivalVolume.envelope
+#print axioms ArrivalVolume.bands

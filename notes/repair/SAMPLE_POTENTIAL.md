@@ -1,5 +1,7 @@
 # What a sample and its survivors conserve
 
+[Arrival volume](../sampling/ARRIVAL_VOLUME.md) gives a matching sampling bill on arbitrary matroids under full terminal charges.
+
 [Short lists](RANK_LIST.md) bypass the sample-only obstruction for
 rank r if a list of O(r) labels can catch any fixed positive fraction
 of the winners. The new recursion splits the sampled solve by rank.

@@ -1,5 +1,7 @@
 # Research log
 
+[Arrival volume](sampling/ARRIVAL_VOLUME.md) prices recursive Karger solver inputs at Θ(r + ln b) for b bases and gives a structure-sensitive comparison bound.
+
 [Winner windows](general/WINNER_WINDOW.md) sample s exact winners with equal marginals in optimal worst-case O(n + s R(s)) expected comparisons at half rank.
 
 [The first batch](general/FIRST_BATCH.md) predicts s arbitrary membership bits in O(√(ns) + s R(s)) expected comparisons and shows the second term is necessary.

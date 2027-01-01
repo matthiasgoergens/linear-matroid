@@ -39,6 +39,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ANTICHAIN_LIFT`](exchanges/ANTICHAIN_LIFT.md) — Local optima on overlapping connected antichains determine the answer
 * [`AREA_GAIN`](ideals/AREA_GAIN.md) — Pricing comparisons by the area they save
 * [`ARRIVAL_SCORES`](projections/ARRIVAL_SCORES.md) — Tight cuts from a spanning forest built before we know the basis
+* [`ARRIVAL_VOLUME`](sampling/ARRIVAL_VOLUME.md) — How many labels must recursive Karger filtering send to a solver?
 * [`ARROW_CUT`](entropy/ARROW_CUT.md) — Separate the arrows, one pair at a time
 * [`ASSIGNMENT_REGIONS`](adaptive-tests/ASSIGNMENT_REGIONS.md) — Many dense assignment regions with sparse links
 * [`ATOM_BARRIER`](adaptive-tests/ATOM_BARRIER.md) — Exact hidden prices can cost linear mass even when selection is enough

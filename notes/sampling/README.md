@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ARRIVAL_VOLUME`](ARRIVAL_VOLUME.md) — How many labels must recursive Karger filtering send to a solver?
 * [`BLOCKED_EDGES`](BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample
 * [`BLOCK_SPONSOR`](BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
 * [`CRITICAL_CUT`](CRITICAL_CUT.md) — Local tests for a minimal counterexample

@@ -1,5 +1,7 @@
 # An exact batch with equal inclusion probabilities
 
+[Arrival volume](../sampling/ARRIVAL_VOLUME.md) bounds full solves at lower rank by the number of bases.
+
 How much does it cost to ask specifically for winners? Here is one
 answer when we require exactness. It also gives a way to turn small
 restrictions into approximate winner batches.
