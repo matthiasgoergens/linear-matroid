@@ -145,3 +145,6 @@ monotonicity, the global bracket arithmetic, the target bound
 from the rank axioms and its stability under enlarging the
 conditioning set and shrinking the target. The comparison algorithms
 and their cost composition are written arguments.
+
+[Joint guards](JOINT_GUARDS.md) allow multiple witnesses per target
+and charge missing comparisons by their rank along a common scan.

@@ -5311,3 +5311,6 @@ open LinearMatroid
 #print axioms GuardWindows.refine
 #print axioms GuardWindows.early
 #print axioms GuardWindows.bracket
+#print axioms JointGuards.account
+#print axioms JointGuards.transfer
+#print axioms JointGuards.shared

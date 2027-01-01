@@ -1,5 +1,7 @@
 # Research log
 
+[Sharing the rank cost](repair/JOINT_GUARDS.md) transfers simultaneous mistake bounds to weaker comparisons. Pay for missing predecessors when needed and refund the remaining rank gap.
+
 [Global and local windows](repair/GUARD_WINDOWS.md) removes the choice of two bases from the cutoff bound and learns overlapping local tests with hindsight prefix lengths.
 
 [Maximal overlap](projections/MAX_OVERLAP.md) still encodes arbitrary optimisation in both orientations. [Bracketing the cutoff](projections/CUT_WINDOW.md) prices the active window by its width and two endpoint deficits.

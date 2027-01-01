@@ -1254,3 +1254,4 @@ import LinearMatroid.CountCaps
 import LinearMatroid.StablePartners
 import LinearMatroid.CutWindow
 import LinearMatroid.GuardWindows
+import LinearMatroid.JointGuards

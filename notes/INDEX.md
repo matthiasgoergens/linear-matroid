@@ -472,6 +472,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`IRREGULAR_BIAS`](lower-bounds/IRREGULAR_BIAS.md) — More votes can reinforce the wrong answer
 * [`IRREGULAR_VOTE`](repair/IRREGULAR_VOTE.md) — Correct votes at a sparse sequence of sampling rates
 * [`JOINT_FOREST`](batches/JOINT_FOREST.md) — One forest for a batch of matroids
+* [`JOINT_GUARDS`](repair/JOINT_GUARDS.md) — Sharing the rank cost of missing comparisons
 * [`JOINT_PRICE`](certificates/JOINT_PRICE.md) — Charging errors jointly can beat every mixture of contractions
 * [`JOINT_REPAIR`](repair/JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
 * [`JOINT_SEEDS`](exchanges/JOINT_SEEDS.md) — How much can two greedy answers disagree?

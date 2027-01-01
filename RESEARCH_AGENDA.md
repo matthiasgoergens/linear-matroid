@@ -259,6 +259,8 @@ The branch conjecture is a proposal, not a proved dichotomy.
   with all choices of bases for the [cutoff bound](notes/projections/CUT_WINDOW.md).
   Can we prepare overlapping local tests with small total defect
   and a short list of undecided labels?
+  [Joint guards](notes/repair/JOINT_GUARDS.md) charge missing comparisons
+  by their incremental rank along a possible sequence of mistakes.
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
