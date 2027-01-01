@@ -5188,3 +5188,9 @@ open LinearMatroid
 #print axioms IrregularVote.promotion
 #print axioms IrregularVote.majority
 #print axioms IrregularVote.lines
+#print axioms RetireVotes.potential
+#print axioms RetireVotes.classify
+#print axioms RetireVotes.charge
+#print axioms RetireVotes.tail
+#print axioms RetireVotes.stable
+#print axioms RetireVotes.endgame

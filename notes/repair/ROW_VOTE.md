@@ -1,5 +1,7 @@
 # Five passes recover the minority scale
 
+[Permanent commitments](RETIRE_VOTES.md) now give both bounds for arbitrary frequencies.
+
 [Sparse sampling stages](IRREGULAR_VOTE.md) extend the solver volume bound to unequal frequencies, where [plain repetition fails](../lower-bounds/IRREGULAR_BIAS.md).
 
 Take a family of matroids on subsets of m keys in a common unknown

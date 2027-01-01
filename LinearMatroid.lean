@@ -1227,3 +1227,4 @@ import LinearMatroid.BinaryMargin
 import LinearMatroid.CircuitSuffix
 import LinearMatroid.RowVote
 import LinearMatroid.IrregularVote
+import LinearMatroid.RetireVotes

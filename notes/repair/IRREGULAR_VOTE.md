@@ -1,5 +1,7 @@
 # Correct votes at a sparse sequence of sampling rates
 
+**Update.** [Retiring unanimous keys](RETIRE_VOTES.md) removes the double logarithm for arbitrary frequencies.
+
 Take ordinary matroid rows on subsets of m keys, with one occurrence
 per participating key per row. Write dᵢ for the number of occurrences
 and cᵢ for the number of greedy wins of key i. Put
@@ -14,8 +16,8 @@ row bases can be recovered exactly, in expectation on every order, for
 
 A single key can occur arbitrarily often. With a bounded number
 of bounded-ratio frequency bands, even arbitrarily far apart, the
-extra comparisons drop to O(m + √(mk)). For general frequencies the
-double logarithm in overhead remains open. In particular this is
+extra comparisons drop to O(m + √(mk)). For general frequencies this
+version pays for repeated scans. In particular this is
 a reduction in solver volume, not an unconditional linear algorithm.
 
 [Five votes](ROW_VOTE.md) suffice for equal frequencies. With

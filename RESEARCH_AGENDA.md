@@ -199,8 +199,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   presentation suffice before sampling?
   [Binary orders](notes/repair/BINARY_ROWS.md) admit one adaptive
   occurrence per key for agreeing rows. [Five passes](notes/repair/ROW_VOTE.md)
-  tolerate noise with linear error in minority mass. Can we remove
-  the double logarithm in [irregular sampling](notes/repair/IRREGULAR_VOTE.md)?
+  tolerate noise with linear error in minority mass. [Retirement](notes/repair/RETIRE_VOTES.md)
+  gives O(m + √(mk)) solver volume and extra comparisons for arbitrary
+  frequencies and minority mass k. Can we exploit this without
+  a row presentation?
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)

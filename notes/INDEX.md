@@ -883,6 +883,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RESTORE_TEST`](exchanges/RESTORE_TEST.md) — Setting matched pairs aside without a common basis
 * [`RETIRED_ANCHOR`](pivots/RETIRED_ANCHOR.md) — Keeping unreliable anchors as boundaries
 * [`RETIRE_CUT`](layouts/RETIRE_CUT.md) — One outstanding loss per gap
+* [`RETIRE_VOTES`](repair/RETIRE_VOTES.md) — Retire unanimous keys and pay once for the scans
 * [`REVERSE_FORECAST`](pivots/REVERSE_FORECAST.md) — Predict a whole bucket address by hiding one label
 * [`REVERSE_PRICES`](prices/REVERSE_PRICES.md) — When exchange prices run backwards
 * [`RIVALS`](rivals/RIVALS.md) — Which two labels compete?

@@ -33,6 +33,7 @@
 * [`REPAIR`](REPAIR.md) — Repairing a prediction on an arbitrary matroid
 * [`REPAIR_FRONTIER`](REPAIR_FRONTIER.md) — One prediction on the original instance
 * [`REPLAY_LIMIT`](REPLAY_LIMIT.md) — The exact threshold for two-rate signed ticket accounting
+* [`RETIRE_VOTES`](RETIRE_VOTES.md) — Retire unanimous keys and pay once for the scans
 * [`ROOT_REPAIR`](ROOT_REPAIR.md) — Pay for the geometric mean of keys and errors
 * [`ROW_VOTE`](ROW_VOTE.md) — Five passes recover the minority scale
 * [`RUN_REPAIR`](RUN_REPAIR.md) — Changing the relaxation during median repair

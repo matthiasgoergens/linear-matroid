@@ -1,5 +1,7 @@
 # Widen count predictions before paying for the full problem
 
+[Retirement](RETIRE_VOTES.md) gives both minority-sensitive bounds for arbitrary frequencies.
+
 [Minority-sensitive recovery](ROW_VOTE.md) replaces total occurrences by minority mass plus m for regular ordinary rows.
 
 [Bracketing hidden prices](PRICE_BRACKETS.md) extends the square-root reduction to competing teams and projected sums of submodular functions.

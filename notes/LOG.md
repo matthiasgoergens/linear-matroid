@@ -1,5 +1,7 @@
 # Research log
 
+[Retiring unanimous keys](repair/RETIRE_VOTES.md) removes the double logarithm for arbitrary row frequencies. Exact recovery takes O(m + √(mk)) ordinary volume and extra comparisons, where k counts minority occurrences.
+
 [Irregular frequencies](repair/IRREGULAR_VOTE.md) admit O(m + √(mk)) solver volume and O(m log log(4+m) + √(mk)) extra comparisons. [Repeated voting alone](lower-bounds/IRREGULAR_BIAS.md) can lose a logarithmic factor even on rank-one rows.
 
 [Five adaptive passes](repair/ROW_VOTE.md) reduce expected row errors to 31 times the minority mass k. Retaining the row decomposition through repair gives O(m + √(mk)) solver volume and extra comparisons.
