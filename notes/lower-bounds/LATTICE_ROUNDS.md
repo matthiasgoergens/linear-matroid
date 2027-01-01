@@ -1,5 +1,7 @@
 # Linear comparisons require at least doubly logarithmic rounds
 
+[Wrapping the lattice](TORUS_REPORTS.md) hides every boundary label and gives an adaptive lower bound for reporting one winner.
+
 [Two candidate partners per label](../prediction/PIVOT_CHAINS.md) give a deterministic one-round prediction when nearly all labels belong to hidden adjacent pivotal pairs.
 
 [Adaptive scans and rank partitions](SCAN_ROUNDS.md) can require Ω(n log⁽ᴿ⁾ n) charge in R rounds, even when one extra round of ordinary comparisons suffices at linear cost on the promise.

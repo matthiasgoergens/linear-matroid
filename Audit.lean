@@ -5489,3 +5489,5 @@ open LinearMatroid
 #print axioms ReleaseHall.four
 #print axioms CutEnvelope.monotone
 #print axioms EnvelopeCover.bill
+#print axioms TorusReports.priorRow
+#print axioms TorusReports.charge

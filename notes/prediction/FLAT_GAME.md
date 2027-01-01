@@ -1,5 +1,7 @@
 # Strict balance and flat prefixes together, even for one report
 
+[A logarithmic startup cost](../lower-bounds/TORUS_REPORTS.md) rules out winning this test with a sublogarithmic cap on reports.
+
 Fix any integer d ≥ 1. Work with strict orders, free structural work
 and Las Vegas optimisation. In the [winner-only game](STRICT_GAME.md)
 we may impose **all** the following requirements simultaneously.

@@ -1,5 +1,7 @@
 # Research log
 
+[A hidden boundary on a torus](lower-bounds/TORUS_REPORTS.md) forces logarithmic expected comparisons for one reliable membership guess, even with full adaptivity.
+
 [Overlapping envelopes](cuts/ENVELOPE_COVER.md) allow incompatible orders on different groups and give a fractional prediction rule with unrelated reference bases.
 
 [One model for many orders](cuts/CUT_ENVELOPE.md) compiles one-sided comparisons into a direct sum with a certified loss for every release.
