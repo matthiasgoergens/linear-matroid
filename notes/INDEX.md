@@ -345,6 +345,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FORECAST_DEADLINES`](lower-bounds/FORECAST_DEADLINES.md) — What deadlines cost on a single sorted chain
 * [`FOREST_LISTS`](prices/FOREST_LISTS.md) — One forest covers a matching at the optimal description cost
 * [`FOREST_RADIUS`](prices/FOREST_RADIUS.md) — Refine both ends of an exchange with one shared forest
+* [`FOREST_RIVALS`](rivals/FOREST_RIVALS.md) — How many nested families can one exchange matching respect?
 * [`FORWARD_DEGREE`](rivals/FORWARD_DEGREE.md) — What remains after removing verified exchanges
 * [`FOURIER_SWITCH`](trees/FOURIER_SWITCH.md) — The first elements can rewire every adjacent exchange
 * [`FOUR_FILTER`](sampling/FOUR_FILTER.md) — Deterministic optimisation excluding a sum of four-element circuits

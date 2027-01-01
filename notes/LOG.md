@@ -1,5 +1,7 @@
 # Research log
 
+[Perfect exchange matchings on forests](rivals/FOREST_RIVALS.md) cost factor one for one laminar family and Θ(d^(1−1/k)) for k families. Even two partitions can force a square-root loss at either exchange basis.
+
 [Perfect pairings along a chain](rivals/CHAIN_RIVALS.md) attain factor one on arbitrary matroids. Fixing the exchange basis gives a weighted assignment bound and a test for missing comparisons.
 
 [Sharing the rank cost](repair/JOINT_GUARDS.md) transfers simultaneous mistake bounds to weaker comparisons. Pay for missing predecessors when needed and refund the remaining rank gap.

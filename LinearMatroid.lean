@@ -1256,3 +1256,4 @@ import LinearMatroid.CutWindow
 import LinearMatroid.GuardWindows
 import LinearMatroid.JointGuards
 import LinearMatroid.ChainRivals
+import LinearMatroid.ForestRivals

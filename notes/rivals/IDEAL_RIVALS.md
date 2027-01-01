@@ -1,5 +1,7 @@
 # Pair opposite shores while avoiding every known comparison
 
+[Exchange matchings on forests](FOREST_RIVALS.md) give perfect coverage under a laminar restriction. Two chains can force a square-root loss when all pairs must be exchanges.
+
 [Chains of ideals](CHAIN_RIVALS.md) admit perfect matchings with factor one, even with all exchanges at a prescribed one of the two bases in the distribution version.
 
 Let P be the order information already learned, cheaper first.

@@ -267,7 +267,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   under a local deficit condition. [Strict-majority circuit tests](notes/lower-bounds/CIRCUIT_SUFFIX.md)
   can cost quadratic volume. Does O(m) ordinary volume
   suffice on every all-or-nothing promise with m keys?
-* [Perfect exchange pairings](notes/rivals/CHAIN_RIVALS.md) control every cut of one chain. Can deterministic pairings keep every exchange at the same basis, or can we control several chains at once?
+* [Perfect exchange pairings](notes/rivals/CHAIN_RIVALS.md) control every cut of one chain. Can deterministic pairings keep every exchange at the same basis?
+  [Shared paths](notes/rivals/FOREST_RIVALS.md) settle the worst loss
+  for k laminar families with the exchange requirement. Can unrestricted
+  incomparable pairs achieve a constant for two families?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)

@@ -13,6 +13,7 @@
 * [`CYCLE_SWEEP`](CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`FACE_BUDGET`](FACE_BUDGET.md) — A uniform reference basis prices an ordered split
 * [`FIVE_PATHS`](FIVE_PATHS.md) — Five disjoint covers and a treewidth finish
+* [`FOREST_RIVALS`](FOREST_RIVALS.md) — How many nested families can one exchange matching respect?
 * [`FORWARD_DEGREE`](FORWARD_DEGREE.md) — What remains after removing verified exchanges
 * [`FOUR_PATHS`](FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
 * [`FULL_PAIRS`](FULL_PAIRS.md) — Pair both bases completely before seeing the weights

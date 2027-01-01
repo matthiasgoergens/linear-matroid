@@ -5326,3 +5326,12 @@ open LinearMatroid
 #print axioms ChainRivals.horizontal
 #print axioms ChainRivals.level
 #print axioms ChainRivals.weighted
+#print axioms ForestRivals.pivot
+#print axioms ForestRivals.charge
+#print axioms ForestRivals.horizontal
+#print axioms ForestRivals.level
+#print axioms ForestRivals.weighted
+#print axioms ForestRivals.pathError
+#print axioms ForestRivals.unbiased
+#print axioms ForestRivals.separated
+#print axioms ForestRivals.grid
