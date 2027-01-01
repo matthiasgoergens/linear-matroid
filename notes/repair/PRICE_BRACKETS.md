@@ -1,5 +1,7 @@
 # Solve two perturbed samples to bracket many counts
 
+[Individual widths](WEIGHTED_BRACKETS.md) remove V from the volume potential and permit skipping narrow coordinates.
+
 Suppose there are m types of applicant. Type i supplies bᵢ ≥ 1
 applicants at one price, V = Σ bᵢ. There are arbitrarily many
 teams. Each team accepts at most one applicant per type and the

@@ -5099,3 +5099,7 @@ open LinearMatroid
 #print axioms PriceBrackets.clipped
 #print axioms PriceBrackets.movement
 #print axioms PriceBrackets.stage
+#print axioms WeightedBrackets.integralMoment
+#print axioms WeightedBrackets.skip
+#print axioms WeightedBrackets.wide
+#print axioms WeightedBrackets.rescale

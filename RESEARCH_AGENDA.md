@@ -150,7 +150,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Widening count bands](notes/repair/COUNT_BANDS.md) proves the converse
   for batches with one occurrence per key in each row.
   [Two price bounds](notes/repair/PRICE_BRACKETS.md) extend it to
-  capacitated unions. Can every grouped rank be approximated by
+  capacitated unions. [Weighted price intervals](notes/repair/WEIGHTED_BRACKETS.md)
+  remove the visible volume term from the energy, even with widths
+  below one. Can every grouped rank be approximated by
   projecting a sum of terms with small squared increments? For arbitrary
   repetitions can we forecast win counts with total mean squared
   error O(v) at O(√(mv)) cost in comparisons and ordinary solver volume?

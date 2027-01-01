@@ -30,3 +30,4 @@
 * [`THINNED_SQUARE`](THINNED_SQUARE.md) — Keep the surprises and thin the rest
 * [`TICKET_REPLAY`](TICKET_REPLAY.md) — Ask what would have happened with a ticket
 * [`TWO_RATES`](TWO_RATES.md) — Thin the predictable labels or promote the surprises
+* [`WEIGHTED_BRACKETS`](WEIGHTED_BRACKETS.md) — Skip prices narrower than one unit

@@ -1208,3 +1208,4 @@ import LinearMatroid.RunNetwork
 import LinearMatroid.NetworkShift
 import LinearMatroid.CountBands
 import LinearMatroid.PriceBrackets
+import LinearMatroid.WeightedBrackets

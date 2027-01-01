@@ -1,5 +1,7 @@
 # Research log
 
+[Coordinate price widths](repair/WEIGHTED_BRACKETS.md) remove the visible volume term from the energy and allow prices narrower than one integer unit.
+
 [Two hidden price bounds](repair/PRICE_BRACKETS.md) extend the square-root ordinary volume reduction to capacitated unions of arbitrary matroids. The proof samples overlapping submodular terms and repairs nonnested count intervals.
 
 [Expanding count bands](repair/COUNT_BANDS.md) removes the logarithmic loss in ordinary solver volume for dense batches. Two repair levels per expansion suffice with a second-moment bound.
