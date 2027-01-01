@@ -1,5 +1,9 @@
 # Research log
 
+[Hidden slot competitors](certificates/HIDDEN_SLOTS.md) allow unequal shortlists and a shared unknown blocker set. Following collisions improves the unit-list bound.
+
+[Middle copies](prediction/MIDDLE_COPIES.md) classify two-unit presentations with matroid support and show how both easy support passes can leave any matroid.
+
 [Cheapest claimants](prediction/SLOT_PRICES.md) certify a fraction of the rank in Rado presentations and overcome the cycle obstruction to home votes.
 
 [Restricted reassignment](prediction/REGION_SLOTS.md) extends local votes to expanding slot lists. Two cycles can reverse nearly every vote with one minority label.

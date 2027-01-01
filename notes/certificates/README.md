@@ -16,6 +16,7 @@
 * [`FLOW_SCREEN`](FLOW_SCREEN.md) — Testing many sets of competing pairs with one sample
 * [`FREE_ROWS`](FREE_ROWS.md) — When a random minor changes few decisions
 * [`HIDDEN_SAMPLE`](HIDDEN_SAMPLE.md) — Sampling hidden short explanations
+* [`HIDDEN_SLOTS`](HIDDEN_SLOTS.md) — Trim assignments past hidden competitors
 * [`HIDDEN_TARGETS`](HIDDEN_TARGETS.md) — Testing a menu when the useful rows are hidden
 * [`HIDDEN_WIRES`](HIDDEN_WIRES.md) — The algorithm need never see the circuit
 * [`JOINT_PRICE`](JOINT_PRICE.md) — Charging errors jointly can beat every mixture of contractions

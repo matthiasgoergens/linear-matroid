@@ -5258,3 +5258,10 @@ open LinearMatroid
 #print axioms RegionSlots.claimant
 #print axioms RegionSlots.leakage
 #print axioms RegionSlots.certify
+#print axioms HiddenSlots.stillMissing
+#print axioms HiddenSlots.omitted
+#print axioms HiddenSlots.triple
+#print axioms HiddenSlots.peel
+#print axioms HiddenSlots.decompose
+#print axioms HiddenSlots.collisions
+#print axioms HiddenSlots.nextPilot

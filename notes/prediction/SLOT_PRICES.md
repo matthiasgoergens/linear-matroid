@@ -101,3 +101,6 @@ algorithmic bounds remain written proofs. A [regression](../../scripts/check_reg
 tests the inclusion on 98,304 four-label list systems with orders
 and two rank-one rows, and checks the corrected cycle prices through
 group size 100.
+
+[Middle copies](MIDDLE_COPIES.md) classify the two-unit case with
+matroid support. Two easy support passes can leave an arbitrary minor.

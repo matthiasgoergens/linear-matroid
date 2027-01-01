@@ -1239,3 +1239,4 @@ import LinearMatroid.CutRegions
 import LinearMatroid.RegionVotes
 import LinearMatroid.RegionExchanges
 import LinearMatroid.RegionSlots
+import LinearMatroid.HiddenSlots

@@ -120,3 +120,6 @@ difficulty is discovering the budgets without repeated full scans.
 comparisons for a sparse active switched submatrix with high
 nonzero active degrees. It uses a menu of masks instead of guessing
 the list lengths.
+
+[Hidden competitors](HIDDEN_SLOTS.md) can be bypassed by a sampled
+assignment with unequal capacities before the two shortlist batches.

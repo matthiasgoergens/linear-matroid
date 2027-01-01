@@ -234,6 +234,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   assignments for sparse lists? [Cheapest claimants](notes/prediction/SLOT_PRICES.md)
   handle bounded lists and certify winners. Can we maintain
   inexpensive slot optimisation after contraction?
+  [Middle copies](notes/prediction/MIDDLE_COPIES.md) obstruct an
+  argument from support alone. Can [collision sampling](notes/certificates/HIDDEN_SLOTS.md)
+  handle n/P shared blockers without extra rounds?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

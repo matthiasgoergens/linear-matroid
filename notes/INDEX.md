@@ -421,6 +421,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HIDDEN_PIVOT`](prediction/HIDDEN_PIVOT.md) — An uncertain pivot can be expensive to learn
 * [`HIDDEN_SAMPLE`](certificates/HIDDEN_SAMPLE.md) — Sampling hidden short explanations
 * [`HIDDEN_SCOPES`](general/HIDDEN_SCOPES.md) — Only the disagreements need a simple exchange graph
+* [`HIDDEN_SLOTS`](certificates/HIDDEN_SLOTS.md) — Trim assignments past hidden competitors
 * [`HIDDEN_SWEEP`](exchanges/HIDDEN_SWEEP.md) — Discovering a tree of supports through a hidden quotient
 * [`HIDDEN_TARGETS`](certificates/HIDDEN_TARGETS.md) — Testing a menu when the useful rows are hidden
 * [`HIDDEN_TIERS`](entropy/HIDDEN_TIERS.md) — Pay the general comparison rate only for hidden difficult labels
@@ -559,6 +560,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MERGE_BARRIER`](projections/MERGE_BARRIER.md) — Omitting a constant fraction of swaps can require sorting
 * [`MERGE_DISTANCE`](projections/MERGE_DISTANCE.md) — How many new comparisons can a changed forecast cost?
 * [`MERGE_WALK`](projections/MERGE_WALK.md) — How far does the running answer move?
+* [`MIDDLE_COPIES`](prediction/MIDDLE_COPIES.md) — Two easy support passes can leave any matroid
 * [`MIDDLE_CUTS`](projections/MIDDLE_CUTS.md) — Where the sparse release argument stops
 * [`MIDDLE_PILOT`](batches/MIDDLE_PILOT.md) — Sample the middles and reserve both endpoint assignments
 * [`MINORS`](structure/MINORS.md) — Reducing optimisation to highly connected minors
