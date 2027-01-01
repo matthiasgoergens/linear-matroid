@@ -1,5 +1,7 @@
 # Research log
 
+[Checking rounded squares](repair/GRID_RANK.md) gives a two-call reduction for repeated keys. [A star](lower-bounds/STAR_GRID.md) rules out uniformly accurate integral gradients, even with modular offsets. On complete bipartite graphs the obstruction survives optimising the scale and summing individual error budgets.
+
 [Coordinate price widths](repair/WEIGHTED_BRACKETS.md) remove the visible volume term from the energy and allow prices narrower than one integer unit.
 
 [Two hidden price bounds](repair/PRICE_BRACKETS.md) extend the square-root ordinary volume reduction to capacitated unions of arbitrary matroids. The proof samples overlapping submodular terms and repairs nonnested count intervals.

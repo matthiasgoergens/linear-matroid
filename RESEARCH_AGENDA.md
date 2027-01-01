@@ -152,7 +152,11 @@ The branch conjecture is a proposal, not a proved dichotomy.
   [Two price bounds](notes/repair/PRICE_BRACKETS.md) extend it to
   capacitated unions. [Weighted price intervals](notes/repair/WEIGHTED_BRACKETS.md)
   remove the visible volume term from the energy, even with widths
-  below one. Can every grouped rank be approximated by
+  below one. [Integrating integer edge labels](notes/repair/GRID_RANK.md)
+  gives another test. Can a small first solve leave narrow count
+  intervals given its whole answer? [Single-scale rounding](notes/lower-bounds/STAR_GRID.md)
+  fails even on bipartite edge coverage if we charge each key its
+  worst numerical error. Can every grouped rank be approximated by
   projecting a sum of terms with small squared increments? For arbitrary
   repetitions can we forecast win counts with total mean squared
   error O(v) at O(√(mv)) cost in comparisons and ordinary solver volume?

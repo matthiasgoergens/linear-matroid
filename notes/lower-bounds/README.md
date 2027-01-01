@@ -49,6 +49,7 @@
 * [`SHORT_COVER`](SHORT_COVER.md) — Predicting from short proofs without finding them
 * [`SHUFFLE_BARRIER`](SHUFFLE_BARRIER.md) — A sorting bill for the hidden-interval bound
 * [`SPAN_BARRIER`](SPAN_BARRIER.md) — How much rank must a single comparison span have?
+* [`STAR_GRID`](STAR_GRID.md) — A star obstructs integral rounding of marginal values
 * [`SWING`](SWING.md) — When short proofs fail, the remaining order can be cheap to describe
 * [`SWING_COST`](SWING_COST.md) — Local costs for the order of difficult labels
 * [`TRACE_ERASURE`](TRACE_ERASURE.md) — Charge just the failed tests

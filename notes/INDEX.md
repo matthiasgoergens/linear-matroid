@@ -365,6 +365,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GREEDY_CONTRACTION`](projections/GREEDY_CONTRACTION.md) — Choose fractional contractions by running greedy on another matroid
 * [`GRID_DEFECT`](prediction/GRID_DEFECT.md) — Layouts that never quite fill a prefix
 * [`GRID_DEFICIT`](pivots/GRID_DEFICIT.md) — Transfer the full prediction budget across a grid
+* [`GRID_RANK`](repair/GRID_RANK.md) — Round marginal counts and check the squares
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
 * [`GROUP_COLOURS`](projections/GROUP_COLOURS.md) — One proposed group and any two more rows
 * [`GROUP_FORECAST`](prices/GROUP_FORECAST.md) — Passing the sibling-order obstruction with chronological reports
@@ -1029,6 +1030,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STAR_ENTROPY`](entropy/STAR_ENTROPY.md) — Learning any graph of comparisons in O(n + H)
 * [`STAR_FILTER`](sampling/STAR_FILTER.md) — Deterministic optimisation beyond independent pairs
 * [`STAR_GAPS`](general/STAR_GAPS.md) — Localising exchanges while leaving a few competitors per row
+* [`STAR_GRID`](lower-bounds/STAR_GRID.md) — A star obstructs integral rounding of marginal values
 * [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect
 * [`STATIC_CATALOGUE`](projections/STATIC_CATALOGUE.md) — A fixed catalogue must essentially contain everything
 * [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time

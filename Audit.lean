@@ -5103,3 +5103,8 @@ open LinearMatroid
 #print axioms WeightedBrackets.skip
 #print axioms WeightedBrackets.wide
 #print axioms WeightedBrackets.rescale
+#print axioms GridRank.diamond
+#print axioms GridRank.diminishing
+#print axioms GridRank.integrate
+#print axioms StarGrid.phase
+#print axioms StarGrid.obstruction
