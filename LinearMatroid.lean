@@ -1253,3 +1253,4 @@ import LinearMatroid.PoolCuts
 import LinearMatroid.CountCaps
 import LinearMatroid.StablePartners
 import LinearMatroid.CutWindow
+import LinearMatroid.GuardWindows

@@ -1,5 +1,7 @@
 # Bracket the active part of two price orders
 
+[Global and local windows](../repair/GUARD_WINDOWS.md) matches this bound simultaneously over all choices of the two bases.
+
 For two disjoint bases B,C of size q ≥ 1, write Bᵢ and Cⱼ for their
 cheap prefixes. The lists themselves are unsorted. Put
 

@@ -1,5 +1,7 @@
 # Research log
 
+[Global and local windows](repair/GUARD_WINDOWS.md) removes the choice of two bases from the cutoff bound and learns overlapping local tests with hindsight prefix lengths.
+
 [Maximal overlap](projections/MAX_OVERLAP.md) still encodes arbitrary optimisation in both orientations. [Bracketing the cutoff](projections/CUT_WINDOW.md) prices the active window by its width and two endpoint deficits.
 
 [Stable partners](projections/STABLE_PARTNERS.md) learns one pairing for every interleaving of two bases from the old order alone. Mean complementary overlap estimates worst-order pairing error within a constant factor.

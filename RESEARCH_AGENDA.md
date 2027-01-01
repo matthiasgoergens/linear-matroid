@@ -255,8 +255,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   small mean complementary overlap by learning a pairing that works
   for every interleaving. Even [maximal overlap](notes/projections/MAX_OVERLAP.md)
   in both directions still contains the general problem.
-  Can we find useful [cutoff windows](notes/projections/CUT_WINDOW.md)
-  by changing the two bases adaptively?
+  [Global windows](notes/repair/GUARD_WINDOWS.md) already compete
+  with all choices of bases for the [cutoff bound](notes/projections/CUT_WINDOW.md).
+  Can we prepare overlapping local tests with small total defect
+  and a short list of undecided labels?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

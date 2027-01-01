@@ -5307,3 +5307,7 @@ open LinearMatroid
 #print axioms CutWindow.endpoint
 #print axioms CutWindow.firstSide
 #print axioms CutWindow.secondSide
+#print axioms GuardWindows.targets
+#print axioms GuardWindows.refine
+#print axioms GuardWindows.early
+#print axioms GuardWindows.bracket

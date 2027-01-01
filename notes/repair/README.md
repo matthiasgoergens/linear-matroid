@@ -15,6 +15,7 @@
 * [`FLAT_SCALE`](FLAT_SCALE.md) — Rounding directly on the lattice of cyclic flats
 * [`FRESH_TICKETS`](FRESH_TICKETS.md) — Choose both follow-up samples after solving the first one
 * [`GRID_RANK`](GRID_RANK.md) — Round marginal counts and check the squares
+* [`GUARD_WINDOWS`](GUARD_WINDOWS.md) — Which price windows are worth searching?
 * [`HALF_COUNTS`](HALF_COUNTS.md) — A single approximate halving would suffice
 * [`HYBRID_PASSES`](HYBRID_PASSES.md) — One global pass and local passes for multiplicity
 * [`IRREGULAR_VOTE`](IRREGULAR_VOTE.md) — Correct votes at a sparse sequence of sampling rates
