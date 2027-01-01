@@ -1,5 +1,7 @@
 # Guessing one parity buys an exact cut
 
+[One bit of a random sum](CARRY_BIT.md) reaches full optimisation when the number of public colours grows arbitrarily slowly.
+
 Colour exactly half the labels red at random, before comparing any
 weights. Is the number of red winners odd? A small advantage on this
 one bit already buys the **exact number of winners in any prescribed

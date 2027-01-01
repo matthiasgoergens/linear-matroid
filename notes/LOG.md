@@ -1,5 +1,7 @@
 # Research log
 
+[A single carry bit](prediction/CARRY_BIT.md) captures exact basis optimisation with the same comparison constant, even for arbitrarily slowly growing tag lengths.
+
 [Cut parity](prediction/CUT_PARITY.md) turns a weak guess on a random half into exact counts and component separation for any prescribed cut.
 
 [One parity bit](prediction/PAIR_PARITY.md) suffices for arbitrary matroids. Guess whether a random matching has oddly many pairs with both endpoints in the optimum.

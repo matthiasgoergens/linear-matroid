@@ -5544,3 +5544,6 @@ open LinearMatroid
 #print axioms CutParity.recover
 #print axioms CutParity.separates
 #print axioms CutParity.exactCount
+#print axioms CarryBit.flip
+#print axioms CarryBit.shift
+#print axioms CarryBit.injective

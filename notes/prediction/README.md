@@ -13,6 +13,7 @@
 * [`BUCKET_DOTS`](BUCKET_DOTS.md) — Which exchanges can a bucket pay for?
 * [`BUCKET_PROBES`](BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`CAP_RECORD`](CAP_RECORD.md) — Hard priors must resist splitting at every scale
+* [`CARRY_BIT`](CARRY_BIT.md) — One bit of a random sum captures exact optimisation
 * [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CLEAN_POSTERIOR`](CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap

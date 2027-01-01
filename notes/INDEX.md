@@ -138,6 +138,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CAP_REPLAY`](adaptive-tests/CAP_REPLAY.md) — The sampled overflow witnesses still need adaptation across requests
 * [`CAP_RETURNS`](prices/CAP_RETURNS.md) — One bill for a whole run of falling caps
 * [`CAP_WINDOWS`](prices/CAP_WINDOWS.md) — Read the changes from either end
+* [`CARRY_BIT`](prediction/CARRY_BIT.md) — One bit of a random sum captures exact optimisation
 * [`CELL_CLOSING`](general/CELL_CLOSING.md) — Close whole cells to exploit a hidden interval partition
 * [`CELL_GATE`](lower-bounds/CELL_GATE.md) — Probe a list only when it fails
 * [`CELL_SPAN`](batches/CELL_SPAN.md) — Spanning true comparisons by alternating half samples

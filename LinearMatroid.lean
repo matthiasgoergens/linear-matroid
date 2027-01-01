@@ -1304,3 +1304,4 @@ import LinearMatroid.LinearTargets
 import LinearMatroid.ParityGroups
 import LinearMatroid.PairParity
 import LinearMatroid.CutParity
+import LinearMatroid.CarryBit
