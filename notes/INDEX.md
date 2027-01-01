@@ -194,6 +194,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CONE_BINS`](lower-bounds/CONE_BINS.md) — Partition the endpoints, leave the targets alone
 * [`CONE_DELETION`](lower-bounds/CONE_DELETION.md) — Recovering just a positive fraction of short wins
 * [`CONE_PACKING`](lower-bounds/CONE_PACKING.md) — One witness per disjoint successor set
+* [`CONE_PRICES`](rivals/CONE_PRICES.md) — Simultaneous pairing for any fixed number of chains
 * [`CONE_SPLIT`](exchanges/CONE_SPLIT.md) — What a failed basis verification can separate
 * [`CONFLICT_SCAN`](exchanges/CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CONNECTED_ANTICHAIN`](exchanges/CONNECTED_ANTICHAIN.md) — Resolving overlaps by the extremes of a connected antichain
@@ -1185,6 +1186,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TWIN_CUTS`](batches/TWIN_CUTS.md) — Small circuits and whole-component pivots can stall together
 * [`TWOPATH`](heaps/TWOPATH.md) — Batching a double-ended meld tree
 * [`TWO_DROPS`](batches/TWO_DROPS.md) — When two drops really do mean two copies
+* [`TWO_FLAGS`](rivals/TWO_FLAGS.md) — Two orders, one comparison per rank
 * [`TWO_HEAPS`](heaps/TWO_HEAPS.md) — Deterministic linear comparisons for two heaps with transfers
 * [`TWO_HOP`](exchanges/TWO_HOP.md) — Where new exchanges can appear
 * [`TWO_RADII`](channels/TWO_RADII.md) — Two radii for Gaussian prediction

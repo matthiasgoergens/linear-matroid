@@ -5342,3 +5342,15 @@ open LinearMatroid
 #print axioms SignatureJoin.layer
 #print axioms SignatureJoin.integrate
 #print axioms SignatureJoin.dyadic
+#print axioms ConePrices.variance
+#print axioms ConePrices.cauchy
+#print axioms ConePrices.speed
+#print axioms ConePrices.wave
+#print axioms ConePrices.plateau
+#print axioms ConePrices.cancel
+#print axioms ConePrices.assign
+#print axioms TwoFlags.survives
+#print axioms TwoFlags.exactSlot
+#print axioms TwoFlags.hall
+#print axioms TwoFlags.tight
+#print axioms TwoFlags.front

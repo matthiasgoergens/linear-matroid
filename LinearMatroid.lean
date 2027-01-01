@@ -1258,3 +1258,5 @@ import LinearMatroid.JointGuards
 import LinearMatroid.ChainRivals
 import LinearMatroid.ForestRivals
 import LinearMatroid.SignatureJoin
+import LinearMatroid.ConePrices
+import LinearMatroid.TwoFlags

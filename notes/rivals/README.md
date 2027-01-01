@@ -9,6 +9,7 @@
 * [`CALIBRATED_BRIDGE`](CALIBRATED_BRIDGE.md) — Certain synthetic partners can hide an arbitrary optimum
 * [`CHAIN_RIVALS`](CHAIN_RIVALS.md) — Perfect exchange pairings along a chain of ideals
 * [`CLONE_BATCH`](CLONE_BATCH.md) — Random pairing can beat every fixed batch by a square root
+* [`CONE_PRICES`](CONE_PRICES.md) — Simultaneous pairing for any fixed number of chains
 * [`CONTEXT_TRANSFER`](CONTEXT_TRANSFER.md) — Guess outside winners once, then solve in two pieces
 * [`CYCLE_SWEEP`](CYCLE_SWEEP.md) — Charging a cycle across different price cutoffs
 * [`FACE_BUDGET`](FACE_BUDGET.md) — A uniform reference basis prices an ordered split
@@ -47,6 +48,7 @@
 * [`SLACK_GRAPH`](SLACK_GRAPH.md) — Pairing labels before seeing any weights
 * [`TIGHT_QUOTA`](TIGHT_QUOTA.md) — Near independence makes tight interval endpoints rare
 * [`TRIPLE_PATHS`](TRIPLE_PATHS.md) — Three arc-disjoint covers by increasing paths
+* [`TWO_FLAGS`](TWO_FLAGS.md) — Two orders, one comparison per rank
 * [`UNIFORM_WINDOW`](UNIFORM_WINDOW.md) — A random order can hide the whole optimisation problem
 * [`UNIVERSAL_PAIRS`](UNIVERSAL_PAIRS.md) — Pair almost two entire bases before seeing prices
 * [`WINDOW_SWEEP`](WINDOW_SWEEP.md) — What all the comparisons together rule out

@@ -1,5 +1,7 @@
 # Pairing across partitions without requiring a direct exchange
 
+[Two orders](TWO_FLAGS.md) need at most one fixed comparison per rank under a front promise. Without exchange or comparison constraints, pairing costs factor one on two chains and [constant loss](CONE_PRICES.md) on any fixed number of chains.
+
 Take two possible minimum bases B,C after the known comparisons P.
 Let X = B − C, Y = C − B, d = |X| = |Y| > 0. Pair X perfectly with
 Y using only P-incomparable pairs. We drop the requirement that

@@ -1,5 +1,7 @@
 # How many nested families can one exchange matching respect?
 
+[Two orders](TWO_FLAGS.md) need at most one fixed comparison per rank under a front promise. Without exchange or comparison constraints, pairing costs factor one on two chains and [constant loss](CONE_PRICES.md) on any fixed number of chains.
+
 [Joining cells](SIGNATURE_JOIN.md) gives constant loss for two partitions when the pairs need only be incomparable, and solves the binary grid by comparing its diagonals.
 
 Take two possible greedy minimum bases B,C after a comparison transcript

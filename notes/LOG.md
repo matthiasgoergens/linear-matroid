@@ -1,5 +1,7 @@
 # Research log
 
+[Two orders](rivals/TWO_FLAGS.md) need at most one fixed comparison per rank under a front promise. Without exchange or comparison constraints, pairing costs factor one on two chains and [constant loss](rivals/CONE_PRICES.md) on any fixed number of chains.
+
 [Joining signature cells](rivals/SIGNATURE_JOIN.md) gives constant loss for two partitions after dropping direct exchange feasibility. The formerly hard binary grids have an exact 3d−1 comparison algorithm.
 
 [Perfect exchange matchings on forests](rivals/FOREST_RIVALS.md) cost factor one for one laminar family and Θ(d^(1−1/k)) for k families. Even two partitions can force a square-root loss at either exchange basis.

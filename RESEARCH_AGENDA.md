@@ -273,6 +273,10 @@ The branch conjecture is a proposal, not a proved dichotomy.
   incomparable pairs achieve a constant for two families?
   [Signature hierarchies](notes/rivals/SIGNATURE_JOIN.md) give a constant
   for two partitions and logarithmic loss for two trees before comparisons.
+* [Two orders](notes/rivals/TWO_FLAGS.md) give a fixed list of r tests.
+  Can we choose the lists cheaply so that few winners are missed?
+  Can the [constant for k chains](notes/rivals/CONE_PRICES.md) survive
+  prior comparisons when each set is an ideal?
 * **Which rivals?** Can parallelism in random contractions, a failed
   verification or a group of local comparisons identify useful
   competitors? [Rivals](notes/rivals/RIVALS.md) and [the batch test](notes/batches/BATCH_COVER.md)
