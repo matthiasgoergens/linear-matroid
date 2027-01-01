@@ -1249,3 +1249,4 @@ import LinearMatroid.SafePrefixes
 import LinearMatroid.ThresholdPool
 import LinearMatroid.CoarseGraph
 import LinearMatroid.CollisionPartition
+import LinearMatroid.PoolCuts

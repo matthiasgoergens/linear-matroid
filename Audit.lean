@@ -5289,3 +5289,6 @@ open LinearMatroid
 #print axioms CollisionPartition.budget
 #print axioms CollisionPartition.isolated
 #print axioms CollisionPartition.rounds
+#print axioms PoolCuts.safe
+#print axioms PoolCuts.copies
+#print axioms PoolCuts.total

@@ -245,6 +245,9 @@ The branch conjecture is a proposal, not a proved dichotomy.
   tolerate arbitrary repetitions within hidden bounded groups whose
   release answers have small total overlap after hidden deletions.
   Can we find such references cheaply or handle large groups?
+  [Cut pools](notes/projections/POOL_CUTS.md) can use large blocks
+  when two-sided reports have few duplicates. Can we learn low-overlap
+  cuts even if their feasible assignments are far from the answers?
   Common order-statistic sweeps fail.
   [Adaptive tests](notes/repair/BINARY_TESTS.md)
   need strictly more in general, but cheap circuit tests suffice

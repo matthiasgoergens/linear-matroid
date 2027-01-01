@@ -196,3 +196,5 @@ written arguments. Run `python3 -B scripts/check_prefix_blocks.py` for
 small exhaustive binary examples, interleaved blocks, uniform and
 Vámos tests, and comparison with direct greedy. The test extrema
 use scans, so the tests check correctness rather than complexity.
+
+[Intersecting cut reports](POOL_CUTS.md) tests linear menus of proposed cuts on arbitrary matroids and composes their answers even with overlaps.

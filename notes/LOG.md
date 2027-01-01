@@ -1,5 +1,7 @@
 # Research log
 
+[Intersecting cut reports](projections/POOL_CUTS.md) discovers tree-compatible prefix splits on arbitrary two-basis inputs. The duplicate count in the retained pools bounds the cost of recombining noisy cuts.
+
 [Collision partitions](projections/COLLISION_PARTITION.md) tolerate repeated nominations inside unknown bounded groups even after hidden deletions. Merge predicted overlaps locally and repair once.
 
 [Coarse graph correction](batches/COARSE_GRAPH.md) keeps every wrong guess plus at most ε(n+w) expected extra edges in O(n/ε) expected comparisons on a simple graph, without knowing the hit count w.
