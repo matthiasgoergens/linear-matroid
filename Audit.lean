@@ -6076,3 +6076,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PrefixPins.nested
 #print axioms LinearMatroid.PrefixPins.tilt
 #print axioms LinearMatroid.PrefixPins.priceTwo
+#print axioms LinearMatroid.GridPins.early
+#print axioms LinearMatroid.GridPins.stack
+#print axioms LinearMatroid.GridPins.late
+#print axioms LinearMatroid.GridPins.telescope
+#print axioms LinearMatroid.GridPins.terminal

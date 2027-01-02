@@ -1,5 +1,7 @@
 # Reconstruct cheap prefixes from positive examples alone
 
+[Whole addresses](GRID_PINS.md) remove the per-boundary charges and give an explicit range of growing grids.
+
 A use of [thinning](../sampling/CORE_THINNING.md) on the **dual
 of a prefix restriction**. Either an experiment on a true price
 prefix can pay for itself by finding actual winners, or the prefix

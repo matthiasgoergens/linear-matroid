@@ -1,5 +1,7 @@
 # Research log
 
+[Whole bucket addresses](pivots/GRID_PINS.md) from sampled labels cost one error per misplaced label. The paid critical prior permits any grid with log bucket count little-oh of the cubic game parameter.
+
 [Positive pins](pivots/PREFIX_PINS.md) recover price prefixes from sampled members alone, or a dual restriction yields profitable winner reports. On paid critical priors a sparse sample predicts almost all addresses in a slowly growing grid.
 
 [Thinning near-tight sets](sampling/CORE_THINNING.md) shows how to turn a nearly break-even half-sample with many dependencies into a profitable smaller sample, choosing the rate from ranks alone.

@@ -14,6 +14,7 @@
 * [`FORECAST_CODE`](FORECAST_CODE.md) — Paying for every rank forecast with one sort
 * [`GAP_REPLAY`](GAP_REPLAY.md) — Pay for exit times instead of all separation times
 * [`GRID_DEFICIT`](GRID_DEFICIT.md) — Transfer the full prediction budget across a grid
+* [`GRID_PINS`](GRID_PINS.md) — Predict whole bucket addresses from a sparse sample
 * [`HINDSIGHT_SLACK`](HINDSIGHT_SLACK.md) — Bound the worst prefix after seeing the order
 * [`IDEAL_CORE`](IDEAL_CORE.md) — A majority of winners from another matroid
 * [`LAZY_PIVOTS`](LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?
