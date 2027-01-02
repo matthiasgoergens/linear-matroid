@@ -1243,6 +1243,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`THIN_VIEW`](entropy/THIN_VIEW.md) — One hidden sample suffices if it loses information
 * [`THIRD_CLOCK`](certificates/THIRD_CLOCK.md) — Two forests give an additive contribution from every cheap row
 * [`THIRD_CYCLE`](exchanges/THIRD_CYCLE.md) — Six arcs can obstruct every placement
+* [`THIRD_DEADLINE`](exchanges/THIRD_DEADLINE.md) — Move each row just past its third improving neighbour
 * [`THIRD_MODE`](exchanges/THIRD_MODE.md) — Three orders suffice for interval matching
 * [`THIRD_SPLIT`](exchanges/THIRD_SPLIT.md) — Matching with two copies of the precedence constraints
 * [`THREE_HOP`](rivals/THREE_HOP.md) — Comparing rival bases again

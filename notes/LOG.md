@@ -1,5 +1,7 @@
 # Research log
 
+[Third-neighbour deadlines](exchanges/THIRD_DEADLINE.md) certify changes on arbitrary matroids with one two-contact solve per orientation. Two matchings at the optimum bound the errors, even for dense changed graphs.
+
 [Port nominations](exchanges/PORT_NOMINEES.md) bound distinct false nominees by one deletion. Bounded popularity of losing outsiders in the first three choices suffices for linear comparisons.
 
 [Rank loss in lifted screens](exchanges/SCREEN_DEFECT.md) bounds the number of distinct failures across all projected bases. A binary clique separates this bound from the local triple count.

@@ -1,5 +1,7 @@
 # One deletion bounds all false nominations
 
+[Third-neighbour deadlines](THIRD_DEADLINE.md) use the same short lists to certify winners on arbitrary matroids without a popularity promise.
+
 In the [balanced path algorithm](PROJECTION_PORTS.md#result) we see
 a set of rows with two known cheaper winning neighbours each. We
 want to know whether there is a third. Ask all rows for their cheapest

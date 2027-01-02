@@ -126,6 +126,7 @@
 * [`SWAP_LINK`](SWAP_LINK.md) — The possible partners of a label form a connected graph
 * [`SWAP_SHORE`](SWAP_SHORE.md) — Sorting a separator splits the optimisation problem
 * [`THIRD_CYCLE`](THIRD_CYCLE.md) — Six arcs can obstruct every placement
+* [`THIRD_DEADLINE`](THIRD_DEADLINE.md) — Move each row just past its third improving neighbour
 * [`THIRD_MODE`](THIRD_MODE.md) — Three orders suffice for interval matching
 * [`THIRD_SPLIT`](THIRD_SPLIT.md) — Matching with two copies of the precedence constraints
 * [`TIMED_PATHS`](TIMED_PATHS.md) — Reserve one vertex of each path
