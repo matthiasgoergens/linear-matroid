@@ -5622,3 +5622,6 @@ open LinearMatroid
 #print axioms LinearMatroid.AnswerRows.opposite
 #print axioms LinearMatroid.AnswerRows.nesting
 #print axioms LinearMatroid.AnswerRows.antichain
+#print axioms LinearMatroid.PartialHall.matroid
+#print axioms LinearMatroid.PartialHall.first
+#print axioms LinearMatroid.PartialHall.obstruction

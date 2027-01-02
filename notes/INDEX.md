@@ -740,6 +740,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PARITY_GROUPS`](prediction/PARITY_GROUPS.md) — Predicting a slowly growing number of parity bits suffices
 * [`PARKED_EXTREMA`](batches/PARKED_EXTREMA.md) — Parking the few keys that can beat a forecast
 * [`PARTIAL_FOREST`](rivals/PARTIAL_FOREST.md) — Pairing after comparisons with arbitrary laminar masks
+* [`PARTIAL_HALL`](exchanges/PARTIAL_HALL.md) — A partial winner certificate does not suffice for the matching
 * [`PARTIAL_LEAKAGE`](rivals/PARTIAL_LEAKAGE.md) — Predict just the groups with few outside competitors
 * [`PARTIAL_STEP`](projections/PARTIAL_STEP.md) — A one-sided Borůvka step suffices on two disjoint bases
 * [`PARTNER_CODE`](pivots/PARTNER_CODE.md) — Finding the splits from a forest of threshold partners

@@ -1,5 +1,7 @@
 # Packing comparisons forced in opposite directions by two answers
 
+[Partial winner certificates](PARTIAL_HALL.md) do not suffice for the one-sided matching. The full answer case remains open.
+
 Fix a matroid and a public partial order P. Minimise with strict
 priorities. For any two attainable answers G,H let A,B be their
 answer orders. Each adds the fundamental inequalities of its basis
