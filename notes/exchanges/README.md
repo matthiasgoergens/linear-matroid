@@ -69,6 +69,7 @@
 * [`PIVOT_CUBE`](PIVOT_CUBE.md) — One basis change restores many missing exchanges
 * [`PIVOT_PLAN`](PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
 * [`PIVOT_WINDOWS`](PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
+* [`POSTERIOR_ROWS`](POSTERIOR_ROWS.md) — Paying for rows after seeing the prediction
 * [`PREFIX_PIVOT`](PREFIX_PIVOT.md) — Match the prefix and keep its surplus
 * [`PROFILE_BUDGET`](PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
 * [`PROFILE_THINNING`](PROFILE_THINNING.md) — A single matching controls every release

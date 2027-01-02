@@ -5678,3 +5678,14 @@ open LinearMatroid
 #print axioms LinearMatroid.RowVariation.nested
 #print axioms LinearMatroid.RowVariation.Weighted.budget
 #print axioms LinearMatroid.RowVariation.Weighted.errors
+#print axioms LinearMatroid.PosteriorRows.split
+#print axioms LinearMatroid.PosteriorRows.progress
+#print axioms LinearMatroid.PosteriorRows.capital
+#print axioms LinearMatroid.PosteriorRows.scale
+#print axioms LinearMatroid.PosteriorRows.increasing
+#print axioms LinearMatroid.PosteriorRows.path
+#print axioms LinearMatroid.PosteriorRows.cost
+#print axioms LinearMatroid.PosteriorRows.times
+#print axioms LinearMatroid.PosteriorRows.billing
+#print axioms LinearMatroid.PosteriorRows.offset
+#print axioms LinearMatroid.PosteriorRows.leaf

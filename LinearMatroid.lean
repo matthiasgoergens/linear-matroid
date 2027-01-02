@@ -1343,3 +1343,4 @@ import LinearMatroid.HallSpread
 import LinearMatroid.HallPrereq
 import LinearMatroid.HallInterior
 import LinearMatroid.RowVariation
+import LinearMatroid.PosteriorRows

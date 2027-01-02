@@ -1,5 +1,7 @@
 # Research log
 
+[Posterior row probes](exchanges/POSTERIOR_ROWS.md) allow input-specific prices and sparse forecasts. For single comparisons a fractional overlap condition suffices without any record size bound.
+
 [Variation within a row](exchanges/ROW_VARIATION.md) bounds repeated charges by rank and supports unequal probe budgets. A binary family attains the bound with arbitrarily many errors on one forecast.
 
 [Intersecting losses](exchanges/HALL_INTERIOR.md) gives a hyperplane criterion for one-sided matching and a prediction bound for arbitrary skipped edges. Two prefixes can beat any single rank bound by an unbounded factor.

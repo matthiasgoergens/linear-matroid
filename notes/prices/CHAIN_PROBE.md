@@ -1,5 +1,7 @@
 # A sorted subset buys membership predictions
 
+[Posterior probes](../exchanges/POSTERIOR_ROWS.md) allow a large menu of rows when each record uses only a few.
+
 [Ordered release tests](../projections/ORDERED_RELEASE.md) learn a different pool of competitors for each candidate and can reuse any subset in the next pass.
 
 [Local peeling](../trees/LOCAL_PEEL.md) produces a sorted list for every

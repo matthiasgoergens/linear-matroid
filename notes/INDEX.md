@@ -810,6 +810,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`POSTERIOR_FLOOD`](general/POSTERIOR_FLOOD.md) — Spend more probes when the answers suggest a large counter
 * [`POSTERIOR_GAME`](general/POSTERIOR_GAME.md) — Which pairs of orders must a randomised algorithm separate?
 * [`POSTERIOR_PEEL`](prediction/POSTERIOR_PEEL.md) — Ignore the unlikely winners
+* [`POSTERIOR_ROWS`](exchanges/POSTERIOR_ROWS.md) — Paying for rows after seeing the prediction
 * [`POWER_SURPLUS`](prediction/POWER_SURPLUS.md) — Price a contraction at nearly the current rank fraction
 * [`PREDECESSOR_FOREST`](graphic/PREDECESSOR_FOREST.md) — Two forests with arbitrary known predecessors
 * [`PREDICT`](repair/PREDICT.md) — Constant-error prediction suffices for exact matroid optimisation

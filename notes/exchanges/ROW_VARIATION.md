@@ -1,5 +1,7 @@
 # Different starting ideals on one sorted row
 
+[Posterior probes](POSTERIOR_ROWS.md) remove the advance pricing requirement for randomised prediction.
+
 The [multiple-prefix test](HALL_INTERIOR.md) charges an unresolved
 forecast up to once per starting ideal. Can we use a private ideal
 for each winner and still charge only once? **No.** One unresolved
