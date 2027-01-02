@@ -5872,3 +5872,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PooledRows.prune
 #print axioms LinearMatroid.PooledRows.core
 #print axioms LinearMatroid.PooledRows.singleton
+#print axioms LinearMatroid.CellScreen.localSupport
+#print axioms LinearMatroid.CellScreen.missed
+#print axioms LinearMatroid.CellScreen.localBill
+#print axioms LinearMatroid.CellScreen.bill

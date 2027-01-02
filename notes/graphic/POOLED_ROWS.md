@@ -1,5 +1,7 @@
 # Two support occurrences per row, averaged over a class
 
+[Screening by grounding class](CELL_SCREEN.md) removes the fixed column width limit and jointly charges delayed columns and remaining excess.
+
 The [transposed forest solver](TRANSPOSE_FOREST.md) allows each row
 to occur in two nonsingleton supports. A delayed scan lets us pool
 that allowance across all rows that become parallel before grounding.

@@ -1,5 +1,7 @@
 # Research log
 
+[Screening by grounding class](graphic/CELL_SCREEN.md) removes the fixed column width bound. The joint delay and overload prediction costs at most twice the true pooled excess in errors.
+
 [Pooled row loads](graphic/POOLED_ROWS.md) use sparse prefix search to solve a new order. The prediction loses at most twice the rank of delayed columns plus the excess over two occurrences per row averaged in each grounding class.
 
 [Rank-only sparse search](exchanges/RANK_SPARSE.md) handles any fixed number of endpoints on arbitrary matroids under the prefix hypothesis. Tree bipartition bounds even infeasible speculative trials.

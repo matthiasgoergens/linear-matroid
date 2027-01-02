@@ -144,6 +144,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CARRY_BIT`](prediction/CARRY_BIT.md) — One bit of a random sum captures exact optimisation
 * [`CELL_CLOSING`](general/CELL_CLOSING.md) — Close whole cells to exploit a hidden interval partition
 * [`CELL_GATE`](lower-bounds/CELL_GATE.md) — Probe a list only when it fails
+* [`CELL_SCREEN`](graphic/CELL_SCREEN.md) — Pooling without a column width bound
 * [`CELL_SPAN`](batches/CELL_SPAN.md) — Spanning true comparisons by alternating half samples
 * [`CELL_STARS`](exchanges/CELL_STARS.md) — Verifying a basis at the scale of an exchange cover
 * [`CHAIN_BARS`](exchanges/CHAIN_BARS.md) — Repair through several sorted chains on just one side

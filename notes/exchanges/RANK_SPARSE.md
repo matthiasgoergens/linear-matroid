@@ -1,5 +1,7 @@
 # Sparse prefix search by rank alone
 
+[Screening by grounding class](../graphic/CELL_SCREEN.md) combines local four-endpoint queries to recover supports of unbounded size.
+
 [Pooling row loads](../graphic/POOLED_ROWS.md) uses these supports to predict the optimum without a prefix assumption on the new order.
 
 Take two bases A and O of rank r. The dates A have a hidden strict

@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`CELL_SCREEN`](CELL_SCREEN.md) — Pooling without a column width bound
 * [`HIDDEN_FRAME`](HIDDEN_FRAME.md) — Finding a graph inside the weight order
 * [`LABEL_FILTER`](LABEL_FILTER.md) — A spanning forest with many copies of a weight
 * [`MST_FLUSH`](MST_FLUSH.md) — Deterministic MST by pairing full arrays
