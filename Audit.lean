@@ -5876,3 +5876,4 @@ open LinearMatroid
 #print axioms LinearMatroid.CellScreen.missed
 #print axioms LinearMatroid.CellScreen.localBill
 #print axioms LinearMatroid.CellScreen.bill
+#print axioms LinearMatroid.FlatScreen.sample

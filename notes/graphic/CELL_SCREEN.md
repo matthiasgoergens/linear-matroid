@@ -1,5 +1,7 @@
 # Pooling without a column width bound
 
+[Sampling a flat](FLAT_SCREEN.md) removes the forced nomination set from the exact repair bound.
+
 [Pooling occurrences](POOLED_ROWS.md) used a fixed support limit k
 and paid separately for every column needing more. The limit can
 be removed. A column can now need arbitrarily many earlier parallel

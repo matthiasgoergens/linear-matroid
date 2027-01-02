@@ -9,8 +9,9 @@ from rank_sparse import solve, forced
 from table_route import build
 
 
-def screen(rank, rows, cols, basis, first, last, cheap, before, rng, cap=3):
+def screen(rank, rows, cols, basis, first, last, cheap, before, rng, cap=3, *, thin=None):
     """first/last are batched old extrema, cheap batched true minima.
+    Optional thin = (denominator, delay rank, graph correction oracle).
     before(x,a) compares true marker x with old marker a (strict).
     """
     assert cap >= 2
@@ -41,17 +42,32 @@ def screen(rank, rows, cols, basis, first, last, cheap, before, rng, cap=3):
     pools = {(g,a): {x for x in cols-d if a in local[g,x]}
              for g,d in dates.items() for a in d}
     keep = {g: d & cols for g,d in dates.items()}
-    for _ in range(cap):
-        live = [i for i,s in pools.items() if s]
-        for (g,a), x in zip(live, cheap([pools[i] for i in live]), strict=True):
+    if thin is None:
+        for _ in range(cap):
+            live = [i for i,s in pools.items() if s]
+            for (g,a), x in zip(live, cheap([pools[i] for i in live]), strict=True):
+                keep[g].add(x)
+                pools[g,a].remove(x)
+        for (g,x), s in local.items():
+            if x not in keep[g]:
+                ignored[x].update(s)
+        live = [x for x,s in ignored.items() if s]
+        tail = {x for x,a in zip(live, last([ignored[x] for x in live]), strict=True)
+                if before(x,a)}
+    else:
+        q, cost, correct = thin
+        assert q >= 1
+        for (g,a), xs in pools.items():
+            for x in xs:
+                if rng.randrange(q) == 0:
+                    ignored[x].add(a)
+        live = [x for x,s in ignored.items() if s]
+        marked = {x for x,a in zip(live,last([ignored[x] for x in live]),strict=True)
+                  if before(x,a)}
+        k = cost(marked)
+        tail = {x for x in cols if cost(marked | {x}) == k}
+        for g,a,x in correct({(g,a,x) for (g,a),xs in pools.items() for x in xs-tail}):
             keep[g].add(x)
-            pools[g,a].remove(x)
-    for (g,x), s in local.items():
-        if x not in keep[g]:
-            ignored[x].update(s)
-    live = [x for x,s in ignored.items() if s]
-    tail = {x for x,a in zip(live, last([ignored[x] for x in live]), strict=True)
-            if before(x,a)}
     forced_late = tail.copy()
     early, late = ({x: set() for x in cols} for _ in range(2))
     for g,c in cells.items():
@@ -90,14 +106,18 @@ def screen(rank, rows, cols, basis, first, last, cheap, before, rng, cap=3):
     return list(cells.values()), early, late, forced_late, tail
 
 
-def predict(rank, groups, early, late, required, less, rng):
+def predict(rank, groups, early, late, required, less, rng, *, feasible_cost=None):
     """Minimise 2 rank(delays) + residual excess. Exponential free work."""
     choices = [x for x in early if x not in required and early[x] != late[x]]
     def bill(d):
         return 2*rank(d) + sum(max(0,sum(len(g & (late[x] if x in d else early[x]))
                                          for x in early)-2*len(g)) for g in groups)
+    def objective(d):
+        if feasible_cost is None:
+            return bill(d)
+        return (bill(d) != 2*rank(d), feasible_cost(d))
     delay = min((required | set(t) for i in range(len(choices)+1)
-                 for t in combinations(choices,i)), key=bill)
+                 for t in combinations(choices,i)), key=objective)
     supports = {x: late[x] if x in delay else early[x] for x in early}
     pivots, donors, high = plan(groups,supports)
     picked = set(pivots.values())
