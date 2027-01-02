@@ -103,6 +103,7 @@
 * [`SCAN_BARRIER`](SCAN_BARRIER.md) — Even reordered nested scans can lose half the targets
 * [`SCAN_CREDIT`](SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
 * [`SCORE_LAYERS`](SCORE_LAYERS.md) — Guess a level for each label and pay for distance moved
+* [`SCREEN_DEFECT`](SCREEN_DEFECT.md) — How much rank can a failed screen lose?
 * [`SCREEN_TREE`](SCREEN_TREE.md) — Screen overlapping regions in parallel
 * [`SEED_COMPONENTS`](SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions
 * [`SHIFTED_PAIRS`](SHIFTED_PAIRS.md) — Shifting a matching bounds the height of a triangular support

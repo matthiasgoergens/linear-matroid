@@ -1,5 +1,7 @@
 # Screen overlapping regions in parallel
 
+[Charging failures to rank loss](SCREEN_DEFECT.md) strengthens the bound by keeping the supplying rows fixed in each graph.
+
 [Freezing one triple](FROZEN_SCREENS.md) limits the number of failed
 passes when the failures have many contacts in common. Separate dense
 regions can have very different contacts. Here **the longest sequence

@@ -1060,6 +1060,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SCORE_WINDOW`](prediction/SCORE_WINDOW.md) — Estimate one ordinary sum of public scores
 * [`SCORE_WINDOWS`](channels/SCORE_WINDOWS.md) — A different score window for every block
 * [`SCRAMBLED_LOAD`](certificates/SCRAMBLED_LOAD.md) — Absolute prices can pass the load test on an easy connected matroid
+* [`SCREEN_DEFECT`](exchanges/SCREEN_DEFECT.md) — How much rank can a failed screen lose?
 * [`SCREEN_TREE`](exchanges/SCREEN_TREE.md) — Screen overlapping regions in parallel
 * [`SEAL`](general/SEAL.md) — Closing a component when it grows too large
 * [`SEAM_REPAIR`](layouts/SEAM_REPAIR.md) — Finding the fewest low-depth pieces and paying for what crosses them
