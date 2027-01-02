@@ -1,5 +1,7 @@
 # One-sided matching through rank four
 
+[Many protected insertions](HALL_STAR.md) extends this argument to any number of singleton representatives.
+
 The [two-winner argument](HALL_TIMING.md) can dispense with
 maximality. The key is to keep the last column out of the scan.
 

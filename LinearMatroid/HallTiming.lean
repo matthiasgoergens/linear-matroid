@@ -116,10 +116,11 @@ theorem bridge {a b c : α} {L : Mask α} (s : Sub I K) (v : Sub L K)
 
 open ExchangeCover SwapComponents HallDelay
 
-theorem trigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
+theorem activeTrigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
     (hq : respects R q) (j : Nat)
     (anc : ∀ i, q.pos i < j → A i c ∧ q.pos i < q.pos c)
-    (targets : ∀ i, win M q i → q.pos i < j → S i)
+    (targets : ∀ i, win M q i → q.pos i < j → raises M i (scan L q (q.pos i)) →
+      ¬ raises M i (add c (scan L q (q.pos i))) → S i)
     (before : ∀ i, q.pos i < j → p.pos i < p.pos c → L i)
     (wc : win M p c) (legal : ideal R L) (free : avail R L c)
     (start : raises M c L) (dead : ¬ raises M c (scan L q j)) :
@@ -136,7 +137,11 @@ theorem trigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order �
   have step := M.step z (add c J)
   rw [comm] at step
   have wz : M.r J < M.r (add z J) := by omega
-  have sz := targets z (Rank.smaller (fun _ h => Or.inr h) wz) zj
+  have blocked : ¬ raises M z (add c J) := by
+    unfold raises
+    have := M.step z J
+    rw [comm]; omega
+  have sz := targets z (Rank.smaller (fun _ h => Or.inr h) wz) zj wz blocked
   obtain ⟨az,zc⟩ := anc z zj
   have nc : ¬ J c := by
     intro h
@@ -153,6 +158,16 @@ theorem trigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order �
   · exact fun i e => Or.inr (hq i z e)
   · exact fun i e => Or.inl (free.2 i e)
   · rw [comm]; omega
+
+theorem trigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
+    (hq : respects R q) (j : Nat)
+    (anc : ∀ i, q.pos i < j → A i c ∧ q.pos i < q.pos c)
+    (targets : ∀ i, win M q i → q.pos i < j → S i)
+    (before : ∀ i, q.pos i < j → p.pos i < p.pos c → L i)
+    (wc : win M p c) (legal : ideal R L) (free : avail R L c)
+    (start : raises M c L) (dead : ¬ raises M c (scan L q j)) :
+    partner M R A S p c := by
+  exact activeTrigger hq j anc (fun i w h _ _ => targets i w h) before wc legal free start dead
 
 /-- A later winner b cannot finish spanning the middle column c
 with help only from its compulsory ancestors. -/

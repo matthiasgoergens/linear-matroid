@@ -1,5 +1,7 @@
 # Research log
 
+[Many protected insertions](exchanges/HALL_STAR.md) exclude an arbitrary-rank family of Hall obstructions. A minimal failure needs at least two columns with multiple remaining ancestors.
+
 [One-sided matching through rank four](exchanges/HALL_TWO.md) removes maximality. Any three nonpartners together need at least three remaining weak ancestors. Lean checks the protected insertion and final contradiction.
 
 [Three nonpartners and two maximal winners](exchanges/HALL_TIMING.md) proves the Hall inequality for a test leaving two maximal winners. Lean checks the timing and final rank steps.
