@@ -5619,3 +5619,6 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalRows.halve
 #print axioms LinearMatroid.OrientedRows.charge
 #print axioms LinearMatroid.DirectedProbe.pass
+#print axioms LinearMatroid.AnswerRows.opposite
+#print axioms LinearMatroid.AnswerRows.nesting
+#print axioms LinearMatroid.AnswerRows.antichain

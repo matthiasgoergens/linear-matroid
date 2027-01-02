@@ -1,5 +1,7 @@
 # How long a list of exchange partners is necessary?
 
+[Answer row packings](../exchanges/ANSWER_ROWS.md) extend the single-pair conflict bound to any sorted star and give a fractional density obstruction.
+
 [Adaptive probe credit](PROBE_CREDIT.md) bounds log loss at the expected number of membership probes using an approximate reference mask.
 
 There is a choice of hard distribution on which competition must

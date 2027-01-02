@@ -1,5 +1,7 @@
 # An exchange pair needs a sorted list at only one end
 
+[Opposite answer packings](ANSWER_ROWS.md) give fractional row obstructions supported on tests forced in opposite directions by two answers.
+
 [Directed probes](DIRECTED_PROBES.md) improve the bound to O(nk) by charging failed searches to discarded basis records.
 
 Minimise in an arbitrary matroid. The current strict comparison order

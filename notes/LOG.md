@@ -1,5 +1,7 @@
 # Research log
 
+[Opposite answer comparisons](exchanges/ANSWER_ROWS.md) pack one possible exchange per lost winner with at most one edge on each sorted star. A hard answer law of information rate b would force fractional row density Ω(log(1/b)/b). Six binary columns rule out a two-sided matching.
+
 [Directed probes](exchanges/DIRECTED_PROBES.md) remove the logarithm from exchange row covers. One O(s+D) round with D rows and s ambiguous labels settles at least a quarter. The same comparisons work in the reversed dual.
 
 [Orienting exchange rows](exchanges/ORIENTED_ROWS.md) lets either endpoint host each edge. Linear hereditary row cover size gives deterministic linear comparisons. The fractional obstruction has large weighted degree everywhere yet at most unit mass on every sorted star.
