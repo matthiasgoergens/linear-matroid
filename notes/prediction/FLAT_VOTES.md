@@ -1,5 +1,7 @@
 # Finding the useful outsiders by set maxima
 
+[Common pivots](COMMON_PIVOT.md) handle linearly many hidden deletions in two-sided requests. Even uniform matroids can require exponential libraries if the flats are fixed in advance.
+
 [Sampling requests](BLOCKER_SAMPLE.md) recovers nearly full packings behind o(m/log m) unknown deletions, even beyond any fixed number of runners-up.
 
 The [fixed pool obstruction](SHIFT_POOL.md) uses special anchor orders.

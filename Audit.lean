@@ -5900,3 +5900,7 @@ open LinearMatroid
 #print axioms LinearMatroid.BlockerSample.survives
 #print axioms LinearMatroid.BlockerSample.extend
 #print axioms LinearMatroid.BlockerSample.transfer
+#print axioms LinearMatroid.CommonPivot.pay
+#print axioms LinearMatroid.CommonPivot.certify
+#print axioms LinearMatroid.CommonPivot.count
+#print axioms LinearMatroid.CommonPivot.discrepancy

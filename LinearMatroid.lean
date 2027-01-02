@@ -1384,3 +1384,4 @@ import LinearMatroid.MaskedRows
 import LinearMatroid.ShiftPool
 import LinearMatroid.FlatVotes
 import LinearMatroid.BlockerSample
+import LinearMatroid.CommonPivot

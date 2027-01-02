@@ -18,6 +18,7 @@
 * [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CLEAN_POSTERIOR`](CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap
+* [`COMMON_PIVOT`](COMMON_PIVOT.md) — Common extrema by matching, and why the flats must adapt
 * [`CONTEXT_MENU`](CONTEXT_MENU.md) — Testing many block partitions with one sorted sample
 * [`COPY_CUT`](COPY_CUT.md) — Copy membership along hidden comparison edges
 * [`CRITICAL_COPIES`](CRITICAL_COPIES.md) — What a hard prior can hide in adjacent pairs

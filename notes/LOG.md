@@ -1,5 +1,7 @@
 # Research log
 
+[Common pivots](prediction/COMMON_PIVOT.md) charge a constant per hidden deletion for two-sided extrema. A uniform matroid rules out small fixed flat libraries even with arbitrary thresholds.
+
 [Sampling requests](prediction/BLOCKER_SAMPLE.md) uses two transversal bases to find distinct extrema behind a growing hidden set of blockers.
 
 [Voting with flats](prediction/FLAT_VOTES.md) handles the translation orders with arbitrary outsider weights by one batch of set maxima.

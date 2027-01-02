@@ -1,5 +1,7 @@
 # Recovering distinct extrema behind unknown blockers
 
+[Common pivots](COMMON_PIVOT.md) remove the logarithmic deletion penalty for two-sided equality. For one-sided requests see also [transversal nomination](../certificates/TRANSVERSAL_NOMINATION.md).
+
 The [flat vote](FLAT_VOTES.md) can stall because a few keys dominate
 many requests. Looking at any fixed number of runners-up still misses
 answers behind a growing common prefix. We can compete with **unknown
