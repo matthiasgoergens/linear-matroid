@@ -5853,3 +5853,5 @@ open LinearMatroid
 #print axioms LinearMatroid.DeadlineTree.realize
 #print axioms LinearMatroid.DeadlineTree.explain
 #print axioms LinearMatroid.DeadlineTree.preserve
+#print axioms LinearMatroid.Runnable.ExchangeCuts.DeadlineProbe.threshold
+#print axioms LinearMatroid.Runnable.ExchangeCuts.DeadlineProbe.priority
