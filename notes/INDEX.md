@@ -662,6 +662,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MIXED_TABLE`](projections/MIXED_TABLE.md) — Combining a known hierarchy with default nominations
 * [`MIXED_TESTS`](exchanges/MIXED_TESTS.md) — Change the common basis before testing
 * [`MONOTONE_SLOTS`](entropy/MONOTONE_SLOTS.md) — Many copies of one shuffle, in arbitrary monotone layouts
+* [`MOVING_BAND`](projections/MOVING_BAND.md) — A moving band of winners makes the smoothing error sharp
 * [`MOVING_CUT`](batches/MOVING_CUT.md) — One visible obstruction per round
 * [`MOVING_MENU`](prediction/MOVING_MENU.md) — Let candidates correct themselves during the comparisons
 * [`MST_FLUSH`](graphic/MST_FLUSH.md) — Deterministic MST by pairing full arrays
@@ -922,6 +923,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`QUARTER_REPLAY`](projections/QUARTER_REPLAY.md) — One spare pair or two passes suffice to reach the optimum
 * [`QUOTA_CORNERS`](repair/QUOTA_CORNERS.md) — Move shared quotas in two directions
 * [`QUOTA_FORECAST`](ideals/QUOTA_FORECAST.md) — One comparison per query after sorting a shared sample
+* [`QUOTA_FORECAST`](projections/QUOTA_FORECAST.md) — Three shared price cuts for a batch of projections
 * [`QUOTA_FOREST`](heaps/QUOTA_FOREST.md) — Scheduling jobs on a tree of quotas
 * [`QUOTA_FRAME`](repair/QUOTA_FRAME.md) — Unit quotas, two supports and directed paths
 * [`QUOTA_GRID`](projections/QUOTA_GRID.md) — Hidden uniform blocks with arbitrary quotas and sizes

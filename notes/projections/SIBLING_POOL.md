@@ -1,5 +1,7 @@
 # Share the next training sample across siblings
 
+[A binary obstruction](MOVING_BAND.md) explains why larger local searches alone cannot lower the order of the smoothing estimate. [Shared selections](QUOTA_FORECAST.md) bypass it on the example.
+
 Let B be any reference basis of an n-label matroid, n ≥ 1, in a
 fixed strict cheap-first order. Contract B − T and write F(T) for
 the free greedy winners, including any winning released rows. Put

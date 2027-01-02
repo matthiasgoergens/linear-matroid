@@ -62,6 +62,7 @@
 * [`MERGE_WALK`](MERGE_WALK.md) — How far does the running answer move?
 * [`MIDDLE_CUTS`](MIDDLE_CUTS.md) — Where the sparse release argument stops
 * [`MIXED_TABLE`](MIXED_TABLE.md) — Combining a known hierarchy with default nominations
+* [`MOVING_BAND`](MOVING_BAND.md) — A moving band of winners makes the smoothing error sharp
 * [`NOMINATION_DEADLINE`](NOMINATION_DEADLINE.md) — Random representatives with overlapping groups
 * [`NOMINATION_DEPTH`](NOMINATION_DEPTH.md) — Random representatives reveal a path of splits
 * [`NOMINATION_TAIL`](NOMINATION_TAIL.md) — Skipping a chain of repeated nominations
@@ -97,6 +98,7 @@
 * [`PROJECTION_HOLES`](PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
 * [`PROJECTION_WIDTH`](PROJECTION_WIDTH.md) — When can we afford all projections?
 * [`QUARTER_REPLAY`](QUARTER_REPLAY.md) — One spare pair or two passes suffice to reach the optimum
+* [`QUOTA_FORECAST`](QUOTA_FORECAST.md) — Three shared price cuts for a batch of projections
 * [`QUOTA_GRID`](QUOTA_GRID.md) — Hidden uniform blocks with arbitrary quotas and sizes
 * [`RANDOM_ROWS`](RANDOM_ROWS.md) — Random pivots turn small rank gaps into exact optimisation
 * [`RANK_BAND`](RANK_BAND.md) — How many winners may a candidate list miss?

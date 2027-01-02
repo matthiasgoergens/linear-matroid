@@ -1,5 +1,7 @@
 # One extra quota can encode every matroid
 
+[Approximate rank with a common lift](../projections/QUOTA_FORECAST.md) bounds the number of misses of a two-selection forecast.
+
 [A symmetric rank table on pairs](../sampling/PAIR_KERNEL.md) lets two selections
 settle three quarters of the labels. The remaining quarter can carry
 an arbitrary balanced matroid. Even on ordinary lifted pairs, choosing

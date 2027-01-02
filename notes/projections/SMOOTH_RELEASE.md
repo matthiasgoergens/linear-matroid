@@ -1,5 +1,7 @@
 # A small training set and exact singleton predictions
 
+[A moving band of winners](MOVING_BAND.md) makes the order of this error sharp even with all bounded local additions, on two binary bases.
+
 [A padded colour test](SIBLING_POOL.md) applies this lemma once to prepare all the training problems for the next level.
 
 The [algorithm](SMOOTH_COLOURS.md) uses the following sampling

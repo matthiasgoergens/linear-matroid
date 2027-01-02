@@ -5951,3 +5951,9 @@ open LinearMatroid
 #print axioms LinearMatroid.SiblingPool.budgets
 #print axioms LinearMatroid.SiblingPool.padRate
 #print axioms LinearMatroid.SiblingPool.poolSize
+#print axioms LinearMatroid.ProjectionCuts.outside
+#print axioms LinearMatroid.ProjectionCuts.loss
+#print axioms LinearMatroid.ProjectionCuts.clip
+#print axioms LinearMatroid.ProjectionCuts.quantiles
+#print axioms LinearMatroid.ProjectionCuts.band
+#print axioms LinearMatroid.ProjectionCuts.width
