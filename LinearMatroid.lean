@@ -1365,3 +1365,4 @@ import LinearMatroid.ProjectionFan
 import LinearMatroid.ProjectionCache
 import LinearMatroid.ProjectionPorts
 import LinearMatroid.FrozenScreens
+import LinearMatroid.ScreenTree

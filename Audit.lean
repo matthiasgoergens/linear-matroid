@@ -5835,3 +5835,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FrozenScreens.blocks
 #print axioms LinearMatroid.FrozenScreens.bill
 #print axioms LinearMatroid.FrozenScreens.reserve
+#print axioms LinearMatroid.ScreenTree.traffic
+#print axioms LinearMatroid.ScreenTree.forks
+#print axioms LinearMatroid.ScreenTree.repeats
+#print axioms LinearMatroid.ScreenTree.overlap
