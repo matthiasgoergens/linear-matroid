@@ -1,5 +1,7 @@
 # Close a component at its first deadline
 
+[Two forecasts per group](BRACKET_LISTS.md) combine the common slot with a causal search to handle exponential rank lists.
+
 Suppose each label has a bracket on a sorted chain. Can we split
 the matroid into ordinary minors so that **all brackets in each
 minor have a common slot**? [Distance alone](INTERLEAVED_CUTS.md)

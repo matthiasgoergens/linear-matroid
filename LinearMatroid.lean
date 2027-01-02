@@ -1418,3 +1418,4 @@ import LinearMatroid.GridOmission
 import LinearMatroid.SparseAddresses
 import LinearMatroid.HindsightCuts
 import LinearMatroid.ProbeDictionary
+import LinearMatroid.BracketLists

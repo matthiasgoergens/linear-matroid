@@ -1,5 +1,7 @@
 # The unordered pairs carry almost all the information
 
+[Rank lists](../prices/BRACKET_LISTS.md) allow a hit anywhere in the bracket and give a deterministic comparison reduction with exponentially many guesses per target.
+
 Suppose linear comparisons fail. On the [hard split priors](../rivals/HARD_SPLITS.md)
 we can make a linear number of comparisons against a growing sorted
 chain and learn arbitrarily many bits per label, for a suitable

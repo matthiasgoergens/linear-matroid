@@ -118,6 +118,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BLOCK_WALK`](layouts/BLOCK_WALK.md) — Interpolate whole splits and merges by sorting the uncertain labels
 * [`BOUNDARY`](boundaries/BOUNDARY.md) — Live elements across a matroid cut
 * [`BRACKET`](pivots/BRACKET.md) — Stopping a sort at unknown, unequal blocks
+* [`BRACKET_LISTS`](prices/BRACKET_LISTS.md) — Two forecasts per group defeat exponential rank lists
 * [`BRACKET_LOSS`](structure/BRACKET_LOSS.md) — Disjoint threshold failures force a two-basis minor
 * [`BRACKET_RADIUS`](prices/BRACKET_RADIUS.md) — How far can an unresolved exchange path go?
 * [`BRANCH_BARRIER`](interleavings/BRANCH_BARRIER.md) — A sorting lower bound for nonadaptive laminar projections

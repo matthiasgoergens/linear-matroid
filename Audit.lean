@@ -6098,3 +6098,8 @@ open LinearMatroid
 #print axioms LinearMatroid.HindsightCuts.moved
 #print axioms LinearMatroid.ProbeDictionary.decode
 #print axioms LinearMatroid.ProbeDictionary.replay
+#print axioms LinearMatroid.BracketLists.left
+#print axioms LinearMatroid.BracketLists.right
+#print axioms LinearMatroid.BracketLists.stab
+#print axioms LinearMatroid.BracketLists.alphabet
+#print axioms LinearMatroid.BracketLists.budget

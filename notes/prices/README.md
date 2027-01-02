@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`BINARY_PACKING`](BINARY_PACKING.md) — Linear comparisons from excluding a fan and a staircase
+* [`BRACKET_LISTS`](BRACKET_LISTS.md) — Two forecasts per group defeat exponential rank lists
 * [`BRACKET_RADIUS`](BRACKET_RADIUS.md) — How far can an unresolved exchange path go?
 * [`CAP_PACKING`](CAP_PACKING.md) — Group overlapping offers before forecasting a rank
 * [`CAP_RETURNS`](CAP_RETURNS.md) — One bill for a whole run of falling caps
