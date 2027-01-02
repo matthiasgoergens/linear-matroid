@@ -1,5 +1,7 @@
 # Research log
 
+[Balanced path cancellation](exchanges/PROJECTION_PORTS.md) isolates at most twice the deficit in exposed path ends. Linear cost follows when pairs with a possible third contact have bounded strength, allowing dense clean regions.
+
 [Cached projection forests](exchanges/PROJECTION_CACHE.md) charge certified changes once and give linear cost under a bounded-load assignment of interior neighbours, with arbitrary additional common contacts.
 
 [Projection extensions](exchanges/PROJECTION_FAN.md) halve the uncertified count up to degree excess in the original improving graph. The bound is sharp on subcubic binary graphs.

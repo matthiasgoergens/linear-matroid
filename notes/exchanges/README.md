@@ -87,6 +87,7 @@
 * [`PROJECTED_SHORE`](PROJECTED_SHORE.md) — A projection in place of all predecessor searches
 * [`PROJECTION_CACHE`](PROJECTION_CACHE.md) — Pay once for certified changes
 * [`PROJECTION_FAN`](PROJECTION_FAN.md) — Testing all single extensions of a projection
+* [`PROJECTION_PORTS`](PROJECTION_PORTS.md) — Cancel balanced paths before testing pairs
 * [`PROJECTION_ROUTES`](PROJECTION_ROUTES.md) — Charge projection errors to disjoint paths between unknown changes
 * [`PROMOTION_PATHS`](PROMOTION_PATHS.md) — Routing disagreement through promoted pairs
 * [`RANK_PROFILE`](RANK_PROFILE.md) — Matching winners to losers by rectangular ranks

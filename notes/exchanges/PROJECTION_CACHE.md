@@ -1,5 +1,7 @@
 # Pay once for certified changes
 
+[Balanced path cancellation](PROJECTION_PORTS.md) handles the copied rows and combines the cache with lifted screens beyond the two-contact case.
+
 The [single-extension algorithm](PROJECTION_FAN.md) can have
 logarithmically many rounds even when its deficit halves every time.
 Here we eliminate the repeated linear cost of *certified* changes.
