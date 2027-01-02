@@ -1,5 +1,7 @@
 # Move each row just past its third improving neighbour
 
+[Deadline trees](DEADLINE_TREE.md) let a row use another as a predecessor even if their original prices run the wrong way.
+
 Fix a matroid, a reference basis B of rows, and a strict price order.
 Minimise, writing G for the answer, X = B−G and Y = G−B. The
 outsiders are the columns. An active neighbour of row x is a column

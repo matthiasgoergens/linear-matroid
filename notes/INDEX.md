@@ -270,6 +270,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DATE_FRONTIER`](prices/DATE_FRONTIER.md) — Encode dates by inserting into a live list
 * [`DATE_REPLAY`](projections/DATE_REPLAY.md) — Learn many gaps in parallel and replay them in order
 * [`DEADLINE`](prices/DEADLINE.md) — Which late replies are really needed?
+* [`DEADLINE_TREE`](exchanges/DEADLINE_TREE.md) — Passing deadlines along a maximum spanning tree
 * [`DECISION_PRICE`](entropy/DECISION_PRICE.md) — A price per certified decision on the hardest priors
 * [`DECISION_TEST`](prediction/DECISION_TEST.md) — What would decide the linear comparison question?
 * [`DEFECT_ROUTES`](adaptive-tests/DEFECT_ROUTES.md) — Pairing every prediction error through a distinct local rank loss
