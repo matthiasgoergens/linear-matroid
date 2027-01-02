@@ -1,5 +1,7 @@
 # Replay a whole group from its latest sampled member
 
+[Many exchangeable lists](CUBE_SEARCH.md) give an exact solver with one information bound for all adaptively chosen minors.
+
 [Exchangeable lists](EXCHANGE_VIEWS.md) force rare agreement between sparse suborders even when every matched pair can be swapped independently in a basis.
 
 [Hidden tiers](HIDDEN_TIERS.md) handles adversarial moves, erased samples and unknown per-label rates.

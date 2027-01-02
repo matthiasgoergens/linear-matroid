@@ -1420,3 +1420,4 @@ import LinearMatroid.HindsightCuts
 import LinearMatroid.ProbeDictionary
 import LinearMatroid.BracketLists
 import LinearMatroid.ExchangeViews
+import LinearMatroid.CubeSearch

@@ -6107,3 +6107,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ExchangeViews.popular
 #print axioms LinearMatroid.ExchangeViews.rare
 #print axioms LinearMatroid.ExchangeViews.diagonal
+#print axioms LinearMatroid.CubeSearch.tail
+#print axioms LinearMatroid.CubeSearch.coverage
+#print axioms LinearMatroid.CubeSearch.exponent
+#print axioms LinearMatroid.CubeSearch.rectangles
+#print axioms LinearMatroid.CubeSearch.unionBound
+#print axioms LinearMatroid.CubeSearch.depth

@@ -1,5 +1,7 @@
 # Rare agreement on independently swappable lists
 
+[Many exchangeable lists](CUBE_SEARCH.md) give an exact solver with one information bound for all adaptively chosen minors.
+
 Imagine two disjoint lists of labels A and B, matched one to one.
 There is a fixed set C such that **every choice of one label from
 each pair**, together with C, is a basis. I will call this a cube

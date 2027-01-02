@@ -1,5 +1,7 @@
 # Research log
 
+[Many exchangeable lists](entropy/CUBE_SEARCH.md) give an exact solver with one information bound for all adaptively chosen minors.
+
 [Exchangeable lists](entropy/EXCHANGE_VIEWS.md) force rare agreement between sparse suborders even when every matched pair can be swapped independently in a basis.
 
 [Two forecasts per group](prices/BRACKET_LISTS.md) give deterministic comparison progress from hits anywhere in the reported intervals. On hypothetical hard priors a sublinear number of common slots carries nearly all the search information.

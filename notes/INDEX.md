@@ -258,6 +258,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUBE_DECODE`](adaptive-tests/CUBE_DECODE.md) — Reading the hidden splits with comparisons
 * [`CUBE_DICTIONARY`](entropy/CUBE_DICTIONARY.md) — The cube lower bounds disappear with unrestricted adaptation
 * [`CUBE_ENTROPY`](lower-bounds/CUBE_ENTROPY.md) — Selecting the comparison graph adaptively matters even at entropy cost
+* [`CUBE_SEARCH`](entropy/CUBE_SEARCH.md) — Use many exchangeable lists to pay for adaptive minors
 * [`CUT_ATOMS`](prediction/CUT_ATOMS.md) — Screening a hidden cut at intermediate degrees
 * [`CUT_BARRIER`](lower-bounds/CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm
 * [`CUT_COVER`](entropy/CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut

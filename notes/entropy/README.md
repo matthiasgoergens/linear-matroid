@@ -14,6 +14,7 @@
 * [`COARSE_THRESHOLD`](COARSE_THRESHOLD.md) — Randomness in one coarse partition suffices
 * [`CONTACT_FOREST`](CONTACT_FOREST.md) — A short forest certificate removes pair coverage
 * [`CUBE_DICTIONARY`](CUBE_DICTIONARY.md) — The cube lower bounds disappear with unrestricted adaptation
+* [`CUBE_SEARCH`](CUBE_SEARCH.md) — Use many exchangeable lists to pay for adaptive minors
 * [`CUT_COVER`](CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut
 * [`DECISION_PRICE`](DECISION_PRICE.md) — A price per certified decision on the hardest priors
 * [`EXCHANGE_VIEWS`](EXCHANGE_VIEWS.md) — Rare agreement on independently swappable lists
