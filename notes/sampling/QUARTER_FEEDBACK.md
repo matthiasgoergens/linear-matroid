@@ -1,5 +1,7 @@
 # Two forecasts at the Karger sampling threshold
 
+[Smaller samples](SELECTIVE_TILT.md) quantify the remaining uncertainty even after a paid solve at rate just below one half.
+
 Use the [exact feedback prior](../prediction/FEEDBACK.md) with
 comparison rate R through size N, and let n,r denote its size and
 rank. A hard prior need not have rank near n/4. The tradeoff below

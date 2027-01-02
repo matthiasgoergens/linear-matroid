@@ -5927,3 +5927,8 @@ open LinearMatroid
 #print axioms LinearMatroid.Feedback.quarter
 #print axioms LinearMatroid.Feedback.transfer
 #print axioms LinearMatroid.Feedback.majority
+#print axioms LinearMatroid.SelectiveTilt.down
+#print axioms LinearMatroid.SelectiveTilt.up
+#print axioms LinearMatroid.SelectiveTilt.pin
+#print axioms LinearMatroid.SelectiveTilt.spill
+#print axioms LinearMatroid.SelectiveTilt.conversion

@@ -1,5 +1,7 @@
 # Converting weak predictions into certified progress
 
+[Selective edits](SELECTIVE_TILT.md) charge a small confident group according to its own size on the exact record prior.
+
 [Editing both groups together](JOINT_TILT.md) gives a stronger sample
 bound and a two-base retention criterion.
 
