@@ -97,6 +97,7 @@
 * [`SEED_ORDER`](SEED_ORDER.md) — When can two approximate bases explain the same local order?
 * [`SEPARATED_ORDERS`](SEPARATED_ORDERS.md) — One hidden row of a separated table
 * [`SHARED_CELLS`](SHARED_CELLS.md) — A symmetric rank formula for disagreement between two orders
+* [`SHIFT_POOL`](SHIFT_POOL.md) — Extra prescribed anchors still require nearly quadratic fixed pools
 * [`SHORT_CONFLICTS`](SHORT_CONFLICTS.md) — One sample distinguishes a large menu of representable bases
 * [`SHUFFLED_LIST`](SHUFFLED_LIST.md) — A public list of orders suffices to decide linearity
 * [`SLOT_PRICES`](SLOT_PRICES.md) — The cheapest claimant of a winning slot is a winner

@@ -5888,3 +5888,9 @@ open LinearMatroid
 #print axioms LinearMatroid.MaskedRows.unresolved
 #print axioms LinearMatroid.MaskedRows.path
 #print axioms LinearMatroid.MaskedRows.visits
+#print axioms LinearMatroid.ShiftPool.earlier
+#print axioms LinearMatroid.ShiftPool.privateBit
+#print axioms LinearMatroid.ShiftPool.gap
+#print axioms LinearMatroid.ShiftPool.hide
+#print axioms LinearMatroid.ShiftPool.cutoff
+#print axioms LinearMatroid.ShiftPool.total

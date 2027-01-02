@@ -1,5 +1,7 @@
 # Research log
 
+[Translation matchings](prediction/SHIFT_POOL.md) force nearly quadratic fixed pools even with 4k+1 prescribed anchors. The same orders admit a linear adaptive test.
+
 [Private masks](exchanges/MASKED_ROWS.md) remove the description of active rows from the posterior test. [Fixed stakes](prices/FIXED_PROBE.md) make signed deadline search and sparse signed prediction deterministic.
 
 [Exempting safe columns](certificates/STAR_ODDS.md) reduces the symmetric deletion factor to 1.455 for column degree two.

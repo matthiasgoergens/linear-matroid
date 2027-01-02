@@ -29,10 +29,10 @@ one-round tests with error at most 1/3 on every promised input.
 
 This strengthens the [coloured pool result](PROBE_POOL.md) in one
 respect. Its lower bound concerned preserving an auxiliary optimum.
-Here the output can be a **single bit**. The restriction to exactly
-2k+1 prescribed anchors matters. We have no such lower bound when
-the algorithm can choose its own anchors, use more anchors or
-inspect Z. The earlier adaptive algorithm using 4k+1 anchors still
+Here the output can be a **single bit**. [Translation matchings](SHIFT_POOL.md) also force
+nearly quadratic pools with more prescribed anchors, including 4k+1.
+Free choice of anchors and comparisons touching Z remain outside
+these lower bounds. The earlier adaptive algorithm using 4k+1 anchors still
 needs only O((k+1) log(2+k)) comparisons.
 
 ## Two scans and a single ambiguous anchor

@@ -1102,6 +1102,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHIFT_HEIGHT`](adaptive-tests/SHIFT_HEIGHT.md) — Even approximate prediction can require a long chain of deductions
 * [`SHIFT_LOAD`](certificates/SHIFT_LOAD.md) — Choosing the groups can take a linear number of comparisons
 * [`SHIFT_PAIRS`](adaptive-tests/SHIFT_PAIRS.md) — A quadratic cost for guessing where to compare
+* [`SHIFT_POOL`](prediction/SHIFT_POOL.md) — Extra prescribed anchors still require nearly quadratic fixed pools
 * [`SHORE_ANCHORS`](exchanges/SHORE_ANCHORS.md) — Shared deadlines for a projected solve
 * [`SHORE_FLIPS`](exchanges/SHORE_FLIPS.md) — One projection, then at most 2m maximum queries
 * [`SHORE_LAYERS`](exchanges/SHORE_LAYERS.md) — A failed projection and a way to peel layers

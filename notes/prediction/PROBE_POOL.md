@@ -31,8 +31,9 @@ comparisons in the represented case.
 At the heart of this argument is a stronger task. Preserve the
 entire coloured greedy answer and a way to realise it from the
 pool. The quadratic bound for that task is sharp up to a constant
-even over the binary field. This leaves open linear-sized inspection
-sets for the original question.
+even over the binary field. [Translation matchings](SHIFT_POOL.md) now exclude
+linear-sized fixed pools even for the original exact decision problem
+with prescribed anchors.
 
 ## A one-round prediction from a menu
 
