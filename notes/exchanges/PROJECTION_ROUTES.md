@@ -1,5 +1,7 @@
 # Charge projection errors to disjoint paths between unknown changes
 
+[All single extensions](PROJECTION_FAN.md) halve the deficit up to a charge for branching on the receiving shore.
+
 After [nominations](NOMINATION_CHAINS.md), many labels can still be
 undecided. We can sometimes predict all their memberships in two
 linear passes without learning any exchange partners. The obstruction

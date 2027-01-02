@@ -1,5 +1,7 @@
 # Research log
 
+[Projection extensions](exchanges/PROJECTION_FAN.md) halve the uncertified count up to degree excess in the original improving graph. The bound is sharp on subcubic binary graphs.
+
 [Projection paths](exchanges/PROJECTION_ROUTES.md) give a linear prediction with at most twice the packing of disjoint paths between opposite unknown changes plus two errors per overflowing change.
 
 [Surviving nominations](exchanges/NOMINATION_CHAINS.md) give sorted paths and a degree-free cache. Even with only Θ(√n) leaves, binary rank-profile matching can require Ω(n log n) comparisons.

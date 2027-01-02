@@ -882,6 +882,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PROJECTED_VARIATION`](adaptive-tests/PROJECTED_VARIATION.md) — Local errors survive submodular minimisation without amplification
 * [`PROJECTION`](structure/PROJECTION.md) — Provisional contractions for matroid certificates
 * [`PROJECTION_CHANNEL`](rivals/PROJECTION_CHANNEL.md) — Guess the projected matroid, allowing correlated exterior winners
+* [`PROJECTION_FAN`](exchanges/PROJECTION_FAN.md) — Testing all single extensions of a projection
 * [`PROJECTION_HOLES`](projections/PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
 * [`PROJECTION_LAYERS`](certificates/PROJECTION_LAYERS.md) — Even a linear number of released rows can be too few
 * [`PROJECTION_ROUTES`](exchanges/PROJECTION_ROUTES.md) — Charge projection errors to disjoint paths between unknown changes
