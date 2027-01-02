@@ -1,5 +1,7 @@
 # A cheap optimum with many unpredictable symmetric partners
 
+[Certified pivots](CHANGED_PIVOTS.md) extend the matching argument below to arbitrary bounded components and give a separate bound for paths and cycles.
+
 The final sufficient condition in [private spectral tests](PRIVATE_SPECTRAL.md)
 fails, even on simple connected binary matroids. Every changed label
 can have a **unique** symmetric exchange partner, yet the sum of

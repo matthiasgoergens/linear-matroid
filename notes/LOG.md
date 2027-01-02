@@ -1,5 +1,7 @@
 # Research log
 
+[Certified pivots](exchanges/CHANGED_PIVOTS.md) give expected linear comparisons on bounded difference components and O(n log₂(2 + log* n)) on paths and cycles, with no promises on other orders.
+
 [Star partners](exchanges/STAR_PARTNERS.md) disprove the universal partner entropy condition and prove a sharp logarithmic limit on separated candidate families with little exchange reuse.
 
 [Private spectral tests](exchanges/PRIVATE_SPECTRAL.md) hide designated reversals from simultaneous private lists and give a conditional partner entropy test for arbitrary matroids.

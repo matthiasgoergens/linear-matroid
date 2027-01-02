@@ -5747,3 +5747,9 @@ open LinearMatroid
 #print axioms LinearMatroid.StarPartners.moments
 #print axioms LinearMatroid.StarPartners.repeatBound
 #print axioms LinearMatroid.StarPartners.signature
+#print axioms LinearMatroid.ChangedPivots.noGain
+#print axioms LinearMatroid.ChangedPivots.spanHit
+#print axioms LinearMatroid.ChangedPivots.cover
+#print axioms LinearMatroid.ChangedPivots.progress
+#print axioms LinearMatroid.ChangedPivots.preserve
+#print axioms LinearMatroid.ChangedPivots.geometric

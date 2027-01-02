@@ -1351,3 +1351,4 @@ import LinearMatroid.WindowBatch
 import LinearMatroid.WindowSeeds
 import LinearMatroid.PrivateSpectral
 import LinearMatroid.StarPartners
+import LinearMatroid.ChangedPivots

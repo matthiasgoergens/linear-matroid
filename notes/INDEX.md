@@ -157,6 +157,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CHAIN_RIVALS`](rivals/CHAIN_RIVALS.md) — Perfect exchange pairings along a chain of ideals
 * [`CHAIN_SANDWICH`](entropy/CHAIN_SANDWICH.md) — Certifying almost all of a sorted subset
 * [`CHAIN_TIERS`](prices/CHAIN_TIERS.md) — The comparison rate can depend on the number of sorted lists
+* [`CHANGED_PIVOTS`](exchanges/CHANGED_PIVOTS.md) — Exchange certified labels without following their nominations
 * [`CHANGE_COVER`](general/CHANGE_COVER.md) — Recover signed changes by comparing a cover first
 * [`CHANGE_SCAN`](general/CHANGE_SCAN.md) — Find the changes without finding either basis
 * [`CHANNEL_ASSIGNMENT`](channels/CHANNEL_ASSIGNMENT.md) — Compare covariance rows using a regularised assignment
