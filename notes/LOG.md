@@ -1,5 +1,7 @@
 # Research log
 
+[Two targets always have distinct partners](exchanges/HALL_PAIR.md) in arbitrary rank. Lean verifies the full two-scan proof. Together with the two-winner result this proves one-sided matching through rank five.
+
 [Hall cuts into minors](exchanges/HALL_CUT.md) force a crossing dot at every proper ideal of a smallest disjoint or antichain obstruction. This reduces the two-target search to orders with just two minima.
 
 [Single-cycle Hall obstruction](exchanges/HALL_LOOP.md) uses overlapping branches. A minimal unicyclic failure needs a later losing exchange neighbour of the latest cycle column, before a column off the cycle.

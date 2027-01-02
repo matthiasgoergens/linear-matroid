@@ -451,6 +451,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HALL_DELAY`](exchanges/HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HALL_FOREST`](exchanges/HALL_FOREST.md) — Acyclic incidence forces the one-sided Hall bound
 * [`HALL_LOOP`](exchanges/HALL_LOOP.md) — Reusing a branch on a single cycle
+* [`HALL_PAIR`](exchanges/HALL_PAIR.md) — Two targets always have distinct partners
 * [`HALL_STAR`](exchanges/HALL_STAR.md) — Many protected insertions in one Hall test
 * [`HALL_SWITCH`](exchanges/HALL_SWITCH.md) — Coordinating Hall tests by adjacent swaps
 * [`HALL_TIMING`](exchanges/HALL_TIMING.md) — Three nonpartners and two maximal winners

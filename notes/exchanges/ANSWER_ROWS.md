@@ -1,5 +1,7 @@
 # Packing comparisons forced in opposite directions by two answers
 
+[The two-target theorem](HALL_PAIR.md) proves the one-sided conjecture through rank five together with the two-winner result.
+
 [The ideal cut argument](HALL_CUT.md) gives a necessary strong connectivity condition on minimal antichain obstructions.
 
 [The forest theorem](HALL_FOREST.md) proves a Hall test in arbitrary rank when the auxiliary incidence graph is acyclic.

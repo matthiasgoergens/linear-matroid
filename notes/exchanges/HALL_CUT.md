@@ -1,5 +1,7 @@
 # Cutting a Hall obstruction into two minors
 
+[Two scans](HALL_PAIR.md) settle all two-target tests without the minimality reduction.
+
 Fix the public order P, a first answer order A extending P with
 constant greedy answer G, and a P-extension p giving H. All orders
 are cheap first. A forbidden pair consists of y in S and x in X

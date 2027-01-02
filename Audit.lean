@@ -5644,3 +5644,4 @@ open LinearMatroid
 #print axioms LinearMatroid.HallCut.crossing
 #print axioms LinearMatroid.HallCut.transfer
 #print axioms LinearMatroid.HallCut.transferSize
+#print axioms LinearMatroid.HallPair.twoTargets

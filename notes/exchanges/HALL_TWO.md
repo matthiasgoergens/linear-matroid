@@ -1,5 +1,7 @@
 # One-sided matching through rank four
 
+[Two targets in arbitrary rank](HALL_PAIR.md) combines with this result to cover rank five.
+
 [Many protected insertions](HALL_STAR.md) extends this argument to any number of singleton representatives.
 
 The [two-winner argument](HALL_TIMING.md) can dispense with

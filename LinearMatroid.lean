@@ -1334,3 +1334,4 @@ import LinearMatroid.HallStar
 import LinearMatroid.HallForest
 import LinearMatroid.HallLoop
 import LinearMatroid.HallCut
+import LinearMatroid.HallPair
