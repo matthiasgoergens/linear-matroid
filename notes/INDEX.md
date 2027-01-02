@@ -561,6 +561,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`JOINT_SPLITS`](channels/JOINT_SPLITS.md) — Information in a full-rank prefix
 * [`JOINT_TILT`](sampling/JOINT_TILT.md) — Edit both sides of a Karger sample in one pass
 * [`JUMP_HISTOGRAM`](batches/JUMP_HISTOGRAM.md) — Comparing candidate bases without sorting the sample
+* [`JUMP_REPAIR`](repair/JUMP_REPAIR.md) — Send samples two stages ahead
 * [`KEY_DONORS`](packets/KEY_DONORS.md) — Pay for conflicting keys once across their entire bundles
 * [`KEY_FLOOD`](general/KEY_FLOOD.md) — Change the basis to save the message
 * [`KEY_SEAL`](general/KEY_SEAL.md) — Repair repeated keys at the ordinary single-use rate

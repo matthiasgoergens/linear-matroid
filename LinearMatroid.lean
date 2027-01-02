@@ -1422,3 +1422,4 @@ import LinearMatroid.BracketLists
 import LinearMatroid.ExchangeViews
 import LinearMatroid.CubeSearch
 import LinearMatroid.DiagonalRepair
+import LinearMatroid.JumpRepair

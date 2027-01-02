@@ -1,5 +1,7 @@
 # Five recursive calls spend only three cuts
 
+[A later schedule](JUMP_REPAIR.md) uses this same split and lowers the coefficient to √24.
+
 How much can blocks interact before we have to compare their
 weights at full resolution? Here is a stronger sufficient condition
 for linear comparisons on every input. It uses all four local pools

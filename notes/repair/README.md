@@ -26,6 +26,7 @@
 * [`IRREGULAR_VOTE`](IRREGULAR_VOTE.md) — Correct votes at a sparse sequence of sampling rates
 * [`JOINT_GUARDS`](JOINT_GUARDS.md) — Sharing the rank cost of missing comparisons
 * [`JOINT_REPAIR`](JOINT_REPAIR.md) — Correct a whole batch for the price of the distinct keys
+* [`JUMP_REPAIR`](JUMP_REPAIR.md) — Send samples two stages ahead
 * [`LATTICE_COLOUR`](LATTICE_COLOUR.md) — How many alarms can a lattice chain colour?
 * [`LOG_SCHEDULE`](LOG_SCHEDULE.md) — A sharp hierarchy of corrections to the square repair schedule
 * [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise

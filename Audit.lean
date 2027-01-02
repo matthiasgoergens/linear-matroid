@@ -6120,3 +6120,8 @@ open LinearMatroid
 #print axioms LinearMatroid.DiagonalRepair.level
 #print axioms LinearMatroid.DiagonalRepair.volume
 #print axioms LinearMatroid.DiagonalRepair.frontier
+#print axioms LinearMatroid.DiagonalRepair.frontierAt
+#print axioms LinearMatroid.JumpRepair.charge
+#print axioms LinearMatroid.JumpRepair.volume
+#print axioms LinearMatroid.JumpRepair.tangent
+#print axioms LinearMatroid.JumpRepair.descent

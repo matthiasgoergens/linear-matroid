@@ -125,13 +125,13 @@ theorem sumSwap {β : Type} (xs : List α) (ys : List β) (f : α → β → Nat
 
 /-- The factor of two for changing cuts is incurred just once.
 Each node can choose a different maximizer. -/
-theorem frontier {β : Type} (nodes : List β) (tests : List (Mask α))
+theorem frontierAt {β : Type} (nodes : List β) (tests : List (Mask α))
     (nonempty : 0 < tests.length) (rank : β → Mask α → Nat)
-    (peak : β → Mask α) (j K : Nat)
+    (peak : β → Mask α) (D K : Nat)
     (sub : ∀ i ∈ nodes, Submod (rank i))
     (flip : ∀ i ∈ nodes, (tests.map (toggle (peak i))).Perm tests)
-    (fixed : ∀ X ∈ tests, (nodes.map fun i => cost (rank i) X).sum ≤ 3^j*K) :
-    (nodes.map fun i => cost (rank i) (peak i)).sum ≤ 2*(3^j*K) := by
+    (fixed : ∀ X ∈ tests, (nodes.map fun i => cost (rank i) X).sum ≤ D*K) :
+    (nodes.map fun i => cost (rank i) (peak i)).sum ≤ 2*(D*K) := by
   have a : tests.length * (nodes.map fun i => cost (rank i) (peak i)).sum ≤
       2 * (nodes.map fun i => (tests.map (cost (rank i))).sum).sum := by
     clear fixed
@@ -145,7 +145,7 @@ theorem frontier {β : Type} (nodes : List β) (tests : List (Mask α))
       omega
   rw [sumSwap nodes tests (fun i => cost (rank i))] at a
   have b : (tests.map fun X => (nodes.map fun i => cost (rank i) X).sum).sum ≤
-      tests.length * (3^j*K) := by
+      tests.length * (D*K) := by
     clear flip nonempty a
     induction tests with
     | nil => simp
@@ -157,5 +157,14 @@ theorem frontier {β : Type} (nodes : List β) (tests : List (Mask α))
   apply Nat.le_of_mul_le_mul_left _ nonempty
   rw [Nat.mul_left_comm tests.length 2]
   exact Nat.le_trans a (Nat.mul_le_mul_left _ b)
+
+theorem frontier {β : Type} (nodes : List β) (tests : List (Mask α))
+    (nonempty : 0 < tests.length) (rank : β → Mask α → Nat)
+    (peak : β → Mask α) (j K : Nat)
+    (sub : ∀ i ∈ nodes, Submod (rank i))
+    (flip : ∀ i ∈ nodes, (tests.map (toggle (peak i))).Perm tests)
+    (fixed : ∀ X ∈ tests, (nodes.map fun i => cost (rank i) X).sum ≤ 3^j*K) :
+    (nodes.map fun i => cost (rank i) (peak i)).sum ≤ 2*(3^j*K) :=
+  frontierAt nodes tests nonempty rank peak (3^j) K sub flip fixed
 
 end LinearMatroid.DiagonalRepair

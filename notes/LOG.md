@@ -1,5 +1,7 @@
 # Research log
 
+[Sending samples two stages ahead](repair/JUMP_REPAIR.md) lowers the interaction coefficient to √24 and gives a matching limit for full binary accounting.
+
 [Five calls spend three cuts](repair/DIAGONAL_REPAIR.md) lowers the sufficient interaction exponent from √32 to 4√log₂ 3 by averaging the same future cut across all descendants.
 
 [Many exchangeable lists](entropy/CUBE_SEARCH.md) give an exact solver with one information bound for all adaptively chosen minors.
