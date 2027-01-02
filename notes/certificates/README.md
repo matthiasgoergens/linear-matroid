@@ -59,6 +59,7 @@
 * [`SPARSE_DELETION`](SPARSE_DELETION.md) — Removing vertices to leave a tractable graph
 * [`STABLE_MATCHING`](STABLE_MATCHING.md) — Pay the log-log factor only on matched pairs
 * [`STAR_DELETION`](STAR_DELETION.md) — Leave two improving exchanges per outsider
+* [`STAR_ODDS`](STAR_ODDS.md) — Exempt columns that cannot complete a star
 * [`STAR_SWEEP`](STAR_SWEEP.md) — A further error needs a fresh suspect
 * [`SWITCH_LISTS`](SWITCH_LISTS.md) — Trim an assignment from both ends
 * [`THIN_COVER`](THIN_COVER.md) — Sort a few endpoints and expose the remaining errors

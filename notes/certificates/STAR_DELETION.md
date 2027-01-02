@@ -1,5 +1,7 @@
 # Leave two improving exchanges per outsider
 
+[Exempting safe columns](STAR_ODDS.md) reduces the symmetric deletion factor to 1.455 for column degree two.
+
 [Choosing a reference basis](CAPACITY_MENU.md) from exp(O(n/log n))
 candidates costs expected linear comparisons. We pay for each outsider
 with more than two improving exchanges at the best basis, plus εn.

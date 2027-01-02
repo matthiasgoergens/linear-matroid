@@ -1189,6 +1189,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STAR_FILTER`](sampling/STAR_FILTER.md) — Deterministic optimisation beyond independent pairs
 * [`STAR_GAPS`](general/STAR_GAPS.md) — Localising exchanges while leaving a few competitors per row
 * [`STAR_GRID`](lower-bounds/STAR_GRID.md) — A star obstructs integral rounding of marginal values
+* [`STAR_ODDS`](certificates/STAR_ODDS.md) — Exempt columns that cannot complete a star
 * [`STAR_PARTNERS`](exchanges/STAR_PARTNERS.md) — A cheap optimum with many unpredictable symmetric partners
 * [`STAR_SPLIT`](repair/STAR_SPLIT.md) — A single shared quota gives a laminar correction
 * [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect

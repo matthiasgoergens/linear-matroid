@@ -1378,3 +1378,4 @@ import LinearMatroid.RankSparse
 import LinearMatroid.PooledRows
 import LinearMatroid.CellScreen
 import LinearMatroid.FlatScreen
+import LinearMatroid.StarOdds

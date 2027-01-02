@@ -1,5 +1,7 @@
 # Removing vertices to leave a tractable graph
 
+[Exempting safe columns](STAR_ODDS.md) reduces the symmetric deletion factor to 1.455 for column degree two.
+
 Suppose deleting a reference rows and b outsiders would leave at most
 two improving exchanges per outsider. We can find a deletion costing
 at most

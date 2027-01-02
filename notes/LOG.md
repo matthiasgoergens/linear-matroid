@@ -1,5 +1,7 @@
 # Research log
 
+[Exempting safe columns](certificates/STAR_ODDS.md) reduces the symmetric deletion factor to 1.455 for column degree two.
+
 [Sampling a flat](graphic/FLAT_SCREEN.md) competes with the minimum rank of delays in hindsight. A small-rank set can absorb overloads across many cells.
 
 [Screening by grounding class](graphic/CELL_SCREEN.md) removes the fixed column width bound. The joint delay and overload prediction costs at most twice the true pooled excess in errors.

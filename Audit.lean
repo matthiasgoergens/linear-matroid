@@ -5877,3 +5877,7 @@ open LinearMatroid
 #print axioms LinearMatroid.CellScreen.localBill
 #print axioms LinearMatroid.CellScreen.bill
 #print axioms LinearMatroid.FlatScreen.sample
+#print axioms LinearMatroid.StarOdds.cubic
+#print axioms LinearMatroid.StarOdds.column
+#print axioms LinearMatroid.StarOdds.exempt
+#print axioms LinearMatroid.StarOdds.coordinate
