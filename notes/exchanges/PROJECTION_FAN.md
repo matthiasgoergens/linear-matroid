@@ -1,5 +1,7 @@
 # Testing all single extensions of a projection
 
+[Caching projection forests](PROJECTION_CACHE.md) charges certified changes only once when H has maximum degree two.
+
 A [projection](PROJECTION_ROUTES.md) can miss both ends of a short
 path. Once we know its answer, try adding **every** remaining column
 separately. Many tests can displace the same row. How many different

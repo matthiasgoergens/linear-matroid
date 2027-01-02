@@ -881,6 +881,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PROJECTED_SHORE`](exchanges/PROJECTED_SHORE.md) — A projection in place of all predecessor searches
 * [`PROJECTED_VARIATION`](adaptive-tests/PROJECTED_VARIATION.md) — Local errors survive submodular minimisation without amplification
 * [`PROJECTION`](structure/PROJECTION.md) — Provisional contractions for matroid certificates
+* [`PROJECTION_CACHE`](exchanges/PROJECTION_CACHE.md) — Pay once for certified changes
 * [`PROJECTION_CHANNEL`](rivals/PROJECTION_CHANNEL.md) — Guess the projected matroid, allowing correlated exterior winners
 * [`PROJECTION_FAN`](exchanges/PROJECTION_FAN.md) — Testing all single extensions of a projection
 * [`PROJECTION_HOLES`](projections/PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
