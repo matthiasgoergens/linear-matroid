@@ -1,5 +1,7 @@
 # Optimise across arbitrary sibling shuffles without learning them
 
+[One random batch](WINDOW_BATCH.md) gives linear comparisons and expected O(d) error for binary shuffles, with a sharp separation from fixed batches.
+
 Give any matroid a rooted tree on its n labels. At each internal
 node v the kᵥ ≥ 2 children can be permuted arbitrarily. Concatenation
 recursively gives a leaf order. Define

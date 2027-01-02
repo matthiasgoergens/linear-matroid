@@ -1,5 +1,7 @@
 # Research log
 
+[Window votes](packets/WINDOW_BATCH.md) use fewer than 3n nonadaptive random comparisons for expected O(d) error on noisy binary shuffles of any matroid. Fixed batches need Θ(n log(D+2)) for a deletion budget D.
+
 [Dyadic prices](exchanges/DYADIC_PRICES.md) separate fractional products from sorted rows on simple connected binary matroids. The sharp cap on a product contribution is logarithmic on this family.
 
 [Switch advice](lower-bounds/SWITCH_ADVICE.md) proves a linear tradeoff between preliminary comparisons and bits beyond the answer for both posterior prediction criteria, even on connected binary matroids.

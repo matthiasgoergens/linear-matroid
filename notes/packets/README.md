@@ -46,3 +46,4 @@
 * [`VIRTUAL_RANGE`](VIRTUAL_RANGE.md) — Exact conditional decisions with a large boundary
 * [`VIRTUAL_SORTING`](VIRTUAL_SORTING.md) — A sharp range obstruction for conditional membership
 * [`VIRTUAL_SPLIT`](VIRTUAL_SPLIT.md) — Pretend the separator is sorted
+* [`WINDOW_BATCH`](WINDOW_BATCH.md) — One batch for noisy binary shuffles

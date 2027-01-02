@@ -1,5 +1,7 @@
 # How much can one reversed comparison have to pay?
 
+[Noisy binary shuffles](../packets/WINDOW_BATCH.md) give a sharp one-batch separation using independent swaps within each scale.
+
 Allow the [posterior prediction lists](POSTERIOR_ROWS.md) to depend
 on the **entire input order**. Even then, bounding each comparison's
 contribution by a constant fails. On one family of simple connected

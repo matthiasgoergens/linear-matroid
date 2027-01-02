@@ -44,6 +44,22 @@ def check(h):
         flipped[s] = {(b, a) for a, b in combinations(order, 2) if b < a}
         if s:
             assert len(flipped[s]) == 2 * size * s
+            # Window batch lower bound permits swapping an arbitrary subset.
+            blocks = size // (2 * s)
+            if blocks <= 10:
+                for mask in range(1 << blocks):
+                    mixed = [0]
+                    expected = {0}
+                    for i in range(size):
+                        swap = (mask >> (i // (2 * s))) & 1
+                        a = 1 + 2 * (i ^ (s * swap))
+                        mixed.extend([a, a + 1])
+                        if not swap:
+                            expected.add(1 + 2*i)
+                        elif i & s:
+                            expected.update([1 + 2*i, 2 + 2*i])
+                    assert greedy(columns, mixed) == expected
+                    assert len(bases[0] - expected) == mask.bit_count() * s
             for e in sorted(flipped[s])[:(size + h - 1) // h]:
                 assert e not in prices
                 prices[e] = s

@@ -5708,3 +5708,13 @@ open LinearMatroid
 #print axioms LinearMatroid.DyadicPrices.scale
 #print axioms LinearMatroid.DyadicPrices.allScales
 #print axioms LinearMatroid.DyadicPrices.boundary
+#print axioms LinearMatroid.WindowBatch.positive
+#print axioms LinearMatroid.WindowBatch.lg
+#print axioms LinearMatroid.WindowBatch.cost
+#print axioms LinearMatroid.WindowBatch.join
+#print axioms LinearMatroid.WindowBatch.fixedCost
+#print axioms LinearMatroid.WindowBatch.sparse
+#print axioms LinearMatroid.WindowBatch.overlap
+#print axioms LinearMatroid.WindowBatch.absorb
+#print axioms LinearMatroid.WindowBatch.dense
+#print axioms LinearMatroid.WindowBatch.hide
