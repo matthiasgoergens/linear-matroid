@@ -1414,3 +1414,4 @@ import LinearMatroid.PoolCredit
 import LinearMatroid.CoreThinning
 import LinearMatroid.PrefixPins
 import LinearMatroid.GridPins
+import LinearMatroid.GridOmission

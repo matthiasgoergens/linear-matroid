@@ -1,6 +1,24 @@
-"""Check whole-address bounds on three-bucket binary grids, all pairs of pin masks."""
+"""Check whole-address bounds on three-bucket binary grids, all pin pairs and omission/test pairs."""
 from itertools import product
 from check_core_thinning import ranks
+
+
+def check_deletions(r, grid):
+    # Each tuple (u,v) is the prefix before and after a bucket.
+    full = grid[-1]
+    def slices(mask):
+        cuts = [0]+[x & mask for x in grid]
+        return [sum(r[u | (v & y)]-r[u] for u,v in zip(cuts,cuts[1:]))
+                for y in range(full+1)]
+    old = slices(full)
+    for kept in range(full+1):
+        new = slices(kept)
+        b = old[full]-old[kept]
+        loss = old[full]-new[kept]
+        assert 0 <= loss <= b <= (full ^ kept).bit_count()
+        for y in range(full+1):
+            assert 0 <= new[y]-old[y & kept] <= b-loss
+            assert old[full]-old[y] <= new[kept]-new[y]+b
 
 
 def check(r, grid):
@@ -43,6 +61,7 @@ if __name__ == "__main__":
         r = ranks((1,2,4)+basis)
         if r[56] == 3:
             for grid in ((3,15,63),(9,27,63),(1,41,63)):
+                check_deletions(r,grid)
                 check(r,grid)
                 count += 1
-    print(count, "binary grids, all pairs of pin masks")
+    print(count, "binary grids, all pin pairs and omission/test pairs")

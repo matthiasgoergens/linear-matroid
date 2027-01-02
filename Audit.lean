@@ -6081,3 +6081,7 @@ open LinearMatroid
 #print axioms LinearMatroid.GridPins.late
 #print axioms LinearMatroid.GridPins.telescope
 #print axioms LinearMatroid.GridPins.terminal
+#print axioms LinearMatroid.GridOmission.growth
+#print axioms LinearMatroid.GridOmission.transfer
+#print axioms LinearMatroid.GridOmission.excess
+#print axioms LinearMatroid.GridOmission.survivors

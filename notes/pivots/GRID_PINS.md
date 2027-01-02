@@ -1,5 +1,7 @@
 # Predict whole bucket addresses from a sparse sample
 
+[Omitting pins](GRID_OMISSIONS.md) extends sparse access to a tower of buckets using the paid prior as advice and O(n) expected comparisons.
+
 The [positive-pin decoder](PREFIX_PINS.md) can charge an address
 **once**, however many boundaries it crosses. The two quantities
 controlling its error each correspond to an algorithm on the true

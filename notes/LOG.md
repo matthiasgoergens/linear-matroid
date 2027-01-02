@@ -1,5 +1,7 @@
 # Research log
 
+[Searching only the pins](pivots/GRID_OMISSIONS.md) extends sparse access to a tower of buckets on the one-sided paid prior. Linear comparisons on a vanishing fraction of labels predict almost all addresses.
+
 [Whole bucket addresses](pivots/GRID_PINS.md) from sampled labels cost one error per misplaced label. The paid critical prior permits any grid with log bucket count little-oh of the cubic game parameter.
 
 [Positive pins](pivots/PREFIX_PINS.md) recover price prefixes from sampled members alone, or a dual restriction yields profitable winner reports. On paid critical priors a sparse sample predicts almost all addresses in a slowly growing grid.

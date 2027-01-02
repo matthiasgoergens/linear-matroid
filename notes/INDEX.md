@@ -443,6 +443,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GREEDY_CONTRACTION`](projections/GREEDY_CONTRACTION.md) — Choose fractional contractions by running greedy on another matroid
 * [`GRID_DEFECT`](prediction/GRID_DEFECT.md) — Layouts that never quite fill a prefix
 * [`GRID_DEFICIT`](pivots/GRID_DEFICIT.md) — Transfer the full prediction budget across a grid
+* [`GRID_OMISSIONS`](pivots/GRID_OMISSIONS.md) — Sparse access to a tower of buckets on the paid prior
 * [`GRID_PINS`](pivots/GRID_PINS.md) — Predict whole bucket addresses from a sparse sample
 * [`GRID_RANK`](repair/GRID_RANK.md) — Round marginal counts and check the squares
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
