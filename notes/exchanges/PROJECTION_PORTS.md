@@ -1,5 +1,7 @@
 # Cancel balanced paths before testing pairs
 
+[Freezing failed screens](FROZEN_SCREENS.md) charges actual failures and gives linear cost even for some unbounded families of strong marked edges and disjoint claws.
+
 The [projection cache](PROJECTION_CACHE.md) pays for common labels
 until they retire. Its copied rows can survive logarithmically many
 passes. We can instead make almost every repeated visit pay for a

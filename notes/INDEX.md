@@ -404,6 +404,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FRONTIER_SLOPES`](boundaries/FRONTIER_SLOPES.md) — How many rank formulas must a frontier remember?
 * [`FRONT_CUT`](boundaries/FRONT_CUT.md) — A rank test at the current prefix
 * [`FRONT_EXACT`](boundaries/FRONT_EXACT.md) — The maximum gain is a longest path on marked frontiers
+* [`FROZEN_SCREENS`](exchanges/FROZEN_SCREENS.md) — One failed screen can protect every later pass
 * [`FULL_PAIRS`](rivals/FULL_PAIRS.md) — Pair both bases completely before seeing the weights
 * [`FUTURE_TREES`](general/FUTURE_TREES.md) — Pay for hidden splits by counting public continuations
 * [`GAP_CAPACITY`](packets/GAP_CAPACITY.md) — How many distinct keys can replace the winners in a gap?
