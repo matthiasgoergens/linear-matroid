@@ -5844,3 +5844,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ScreenDefect.charge
 #print axioms LinearMatroid.ScreenDefect.filtered
 #print axioms LinearMatroid.ScreenDefect.sandwich
+#print axioms LinearMatroid.PortNominees.nominate
+#print axioms LinearMatroid.PortNominees.falseCount
+#print axioms LinearMatroid.PortNominees.bill
