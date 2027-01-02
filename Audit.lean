@@ -5912,3 +5912,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ClusterTest.control
 #print axioms LinearMatroid.ClusterTest.start
 #print axioms LinearMatroid.ClusterTest.loss
+#print axioms LinearMatroid.SharedChecks.locate
+#print axioms LinearMatroid.SharedChecks.batch
+#print axioms LinearMatroid.SharedChecks.score

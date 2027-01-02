@@ -1091,6 +1091,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHARED_ANCHOR`](layouts/SHARED_ANCHOR.md) — One training sample for a whole hierarchy
 * [`SHARED_BOUNDARY`](boundaries/SHARED_BOUNDARY.md) — Sharing a boundary can still force sorting
 * [`SHARED_CELLS`](prediction/SHARED_CELLS.md) — A symmetric rank formula for disagreement between two orders
+* [`SHARED_CHECKS`](prediction/SHARED_CHECKS.md) — Share the membership checks across every prediction
 * [`SHARED_EXCEPTIONS`](pivots/SHARED_EXCEPTIONS.md) — Pay for the whole refinement with one set of exceptions
 * [`SHARED_PADDING`](structure/SHARED_PADDING.md) — Almost every half is a basis, yet prediction is as hard as in general
 * [`SHARED_PILOT`](batches/SHARED_PILOT.md) — Pay for a common set of demands once

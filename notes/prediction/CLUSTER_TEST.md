@@ -1,5 +1,7 @@
 # Clusters of possible answers and a test for rare successes
 
+[Shared checks](SHARED_CHECKS.md) extend the test to long lists with a double logarithmic cost and give a second exact cluster bound.
+
 Use strict orders on n ≥ 2 labels. Let G be the minimum basis and
 e(A,B) = |A−B| the exchange distance between bases. Hamming distance
 between their masks is 2e. Only weight comparisons cost anything.

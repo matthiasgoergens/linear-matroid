@@ -1,5 +1,7 @@
 # Research log
 
+[Shared membership checks](prediction/SHARED_CHECKS.md) select among L masks at fixed additive accuracy with O(n log log(4L)) comparisons and bound advice on hard priors.
+
 [Cluster prediction](prediction/CLUSTER_TEST.md) adapts exact repair to the mass near the answer. A sequential test bounds rare prediction successes on hard priors.
 
 [One random anchor](prediction/ANCHOR_BALLOT.md) gives a linear cost tournament for approximate bases and an exact expected bound that adapts to each candidate’s error and public weight.
