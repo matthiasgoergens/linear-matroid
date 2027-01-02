@@ -1,5 +1,7 @@
 # Send samples two stages ahead
 
+[Three copies of every future cut](CUT_COPIES.md) proves sharpness of the separate one-step cut charges for given blocks, even with sparse sampling.
+
 The four sample calls together can duplicate a future cut. The
 remaining call on the unresolved labels can only preserve it.
 We can use this asymmetry simply by **choosing a different block

@@ -6125,3 +6125,11 @@ open LinearMatroid
 #print axioms LinearMatroid.JumpRepair.volume
 #print axioms LinearMatroid.JumpRepair.tangent
 #print axioms LinearMatroid.JumpRepair.descent
+#print axioms LinearMatroid.CutCopies.diminishing
+#print axioms LinearMatroid.CutCopies.connected
+#print axioms LinearMatroid.CutCopies.missing
+#print axioms LinearMatroid.CutCopies.pool
+#print axioms LinearMatroid.CutCopies.cheap
+#print axioms LinearMatroid.CutCopies.prefixFree
+#print axioms LinearMatroid.CutCopies.copied
+#print axioms LinearMatroid.CutCopies.restore

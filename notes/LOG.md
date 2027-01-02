@@ -1,5 +1,7 @@
 # Research log
 
+[Three copies of every future cut](repair/CUT_COPIES.md) shows that both samples and the residual can retain every coarser cut simultaneously, even with arbitrarily high connectivity.
+
 [Sending samples two stages ahead](repair/JUMP_REPAIR.md) lowers the interaction coefficient to √24 and gives a matching limit for full binary accounting.
 
 [Five calls spend three cuts](repair/DIAGONAL_REPAIR.md) lowers the sufficient interaction exponent from √32 to 4√log₂ 3 by averaging the same future cut across all descendants.

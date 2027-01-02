@@ -261,6 +261,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CUBE_SEARCH`](entropy/CUBE_SEARCH.md) — Use many exchangeable lists to pay for adaptive minors
 * [`CUT_ATOMS`](prediction/CUT_ATOMS.md) — Screening a hidden cut at intermediate degrees
 * [`CUT_BARRIER`](lower-bounds/CUT_BARRIER.md) — Learning all the interval splits really costs a double logarithm
+* [`CUT_COPIES`](repair/CUT_COPIES.md) — Three copies of every future cut
 * [`CUT_COVER`](entropy/CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut
 * [`CUT_DECAY`](cuts/CUT_DECAY.md) — Halving the interaction between cells
 * [`CUT_DECODING`](boundaries/CUT_DECODING.md) — How much can the neighbours predict about a cut?
