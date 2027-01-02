@@ -1329,3 +1329,4 @@ import LinearMatroid.PartialHall
 import LinearMatroid.HallDelay
 import LinearMatroid.HallSwitch
 import LinearMatroid.HallTiming
+import LinearMatroid.HallTwo

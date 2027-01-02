@@ -1,5 +1,7 @@
 # Research log
 
+[One-sided matching through rank four](exchanges/HALL_TWO.md) removes maximality. Any three nonpartners together need at least three remaining weak ancestors. Lean checks the protected insertion and final contradiction.
+
 [Three nonpartners and two maximal winners](exchanges/HALL_TIMING.md) proves the Hall inequality for a test leaving two maximal winners. Lean checks the timing and final rank steps.
 
 [Adjacent swaps in a Hall test](exchanges/HALL_SWITCH.md) let different groups of nonpartners use separate orders. Lean checks the swap witness and injection. Any failure needs a connected deficient set of at least three columns.

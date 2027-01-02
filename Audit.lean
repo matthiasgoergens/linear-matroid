@@ -5631,3 +5631,4 @@ open LinearMatroid
 #print axioms LinearMatroid.HallSwitch.separate
 #print axioms LinearMatroid.HallTiming.bridge
 #print axioms LinearMatroid.HallTiming.eliminate
+#print axioms LinearMatroid.HallTwo.lastStep

@@ -116,28 +116,16 @@ theorem bridge {a b c : α} {L : Mask α} (s : Sub I K) (v : Sub L K)
 
 open ExchangeCover SwapComponents HallDelay
 
-/-- A later winner b cannot finish spanning the middle column c
-with help only from its compulsory ancestors. -/
-theorem eliminate {R A : α → α → Prop} {S L : Mask α} {b c : α} {q : Order α}
+theorem trigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
     (hq : respects R q) (j : Nat)
     (anc : ∀ i, q.pos i < j → A i c ∧ q.pos i < q.pos c)
     (targets : ∀ i, win M q i → q.pos i < j → S i)
     (before : ∀ i, q.pos i < j → p.pos i < p.pos c → L i)
-    (wc : win M p c) (wb : win M p b) (cb : p.pos c < p.pos b)
-    (prior : ∀ i, L i → p.pos i < p.pos b)
-    (legal : ideal R (add b L)) (free : avail R (add b L) c)
-    (live : raises M c L) (dead : ¬ raises M c (scan (add b L) q j)) :
+    (wc : win M p c) (legal : ideal R L) (free : avail R L c)
+    (start : raises M c L) (dead : ¬ raises M c (scan L q j)) :
     partner M R A S p c := by
-  have start : raises M c (add b L) := by
-    have rb : raises M b (add c L) := Rank.smaller
-      (fun i h => h.elim (fun e => e.symm ▸ cb) (prior i)) wb
-    have comm : add b (add c L) = add c (add b L) := by funext i; unfold add; grind
-    have := M.step b L
-    unfold raises at *
-    rw [comm] at rb
-    omega
   obtain ⟨z,zj,w,l⟩ := blocker start j dead
-  let J := scan (add b L) q (q.pos z)
+  let J := scan L q (q.pos z)
   have fresh : ¬ J z := by
     intro h
     have eq : add z J = J := by funext i; unfold add; grind
@@ -158,12 +146,35 @@ theorem eliminate {R A : α → α → Prop} {S L : Mask α} {b c : α} {q : Ord
   have same : z ≠ c := fun h => Nat.lt_irrefl _ (h ▸ zc)
   have lt : p.pos c < p.pos z := by
     have neq : p.pos z ≠ p.pos c := fun e => same (p.inj e)
-    have neg : ¬ p.pos z < p.pos c := fun e => fresh (Or.inl (Or.inr (before z zj e)))
+    have neg : ¬ p.pos z < p.pos c := fun e => fresh (Or.inl (before z zj e))
     omega
   refine ⟨wc,z,sz,⟨same,J,?_,⟨fresh,?_⟩,⟨nc,?_⟩,?_⟩,az,lt⟩
   · exact fun i k e h => h.imp (legal i k e) (Nat.lt_trans (hq i k e))
   · exact fun i e => Or.inr (hq i z e)
   · exact fun i e => Or.inl (free.2 i e)
   · rw [comm]; omega
+
+/-- A later winner b cannot finish spanning the middle column c
+with help only from its compulsory ancestors. -/
+theorem eliminate {R A : α → α → Prop} {S L : Mask α} {b c : α} {q : Order α}
+    (hq : respects R q) (j : Nat)
+    (anc : ∀ i, q.pos i < j → A i c ∧ q.pos i < q.pos c)
+    (targets : ∀ i, win M q i → q.pos i < j → S i)
+    (before : ∀ i, q.pos i < j → p.pos i < p.pos c → L i)
+    (wc : win M p c) (wb : win M p b) (cb : p.pos c < p.pos b)
+    (prior : ∀ i, L i → p.pos i < p.pos b)
+    (legal : ideal R (add b L)) (free : avail R (add b L) c)
+    (live : raises M c L) (dead : ¬ raises M c (scan (add b L) q j)) :
+    partner M R A S p c := by
+  have start : raises M c (add b L) := by
+    have rb : raises M b (add c L) := Rank.smaller
+      (fun i h => h.elim (fun e => e.symm ▸ cb) (prior i)) wb
+    have comm : add b (add c L) = add c (add b L) := by funext i; unfold add; grind
+    have := M.step b L
+    unfold raises at *
+    rw [comm] at rb
+    omega
+  exact trigger hq j anc targets (fun i h e => Or.inr (before i h e))
+    wc legal free start dead
 
 end LinearMatroid.HallTiming

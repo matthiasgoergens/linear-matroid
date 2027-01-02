@@ -1,5 +1,7 @@
 # Coordinating Hall tests by adjacent swaps
 
+[The rank-four result](HALL_TWO.md) removes the maximality condition on the two remaining winners.
+
 [The three-column timing argument](HALL_TIMING.md) excludes failure when T consists of two maximal winners.
 
 Fix [the one-sided matching problem](HALL_DELAY.md). We minimise.

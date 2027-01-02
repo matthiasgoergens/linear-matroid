@@ -1,5 +1,7 @@
 # Packing comparisons forced in opposite directions by two answers
 
+[One-sided matching through rank four](HALL_TWO.md) follows by keeping the last column out of the scan.
+
 [Delaying Hall test sets](HALL_DELAY.md) proves the one-sided matching for interval orders on the first winners and bounds the general defect.
 
 [Partial winner certificates](PARTIAL_HALL.md) do not suffice for the one-sided matching. The full answer case remains open.

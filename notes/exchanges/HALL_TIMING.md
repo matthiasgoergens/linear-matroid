@@ -1,5 +1,7 @@
 # Three nonpartners and two maximal winners
 
+[The protected insertion](HALL_TWO.md) removes the maximality assumption and gives one-sided matching through rank four.
+
 Use the [adjacent swap notation](HALL_SWITCH.md). The public order
 is P, the first answer G has order A, and the other order p gives H.
 Fix a test S ⊆ G−H, let T = G−S and let X consist of the winners in H

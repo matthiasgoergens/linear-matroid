@@ -34,6 +34,7 @@
 * [`HALL_DELAY`](HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HALL_SWITCH`](HALL_SWITCH.md) — Coordinating Hall tests by adjacent swaps
 * [`HALL_TIMING`](HALL_TIMING.md) — Three nonpartners and two maximal winners
+* [`HALL_TWO`](HALL_TWO.md) — One-sided matching through rank four
 * [`HIDDEN_SWEEP`](HIDDEN_SWEEP.md) — Discovering a tree of supports through a hidden quotient
 * [`HYBRID_CELLS`](HYBRID_CELLS.md) — Matching disagreements by switching whole rows
 * [`IMPROVING_CUTS`](IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges

@@ -450,6 +450,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HALL_DELAY`](exchanges/HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HALL_SWITCH`](exchanges/HALL_SWITCH.md) — Coordinating Hall tests by adjacent swaps
 * [`HALL_TIMING`](exchanges/HALL_TIMING.md) — Three nonpartners and two maximal winners
+* [`HALL_TWO`](exchanges/HALL_TWO.md) — One-sided matching through rank four
 * [`HALVING_STALL`](lower-bounds/HALVING_STALL.md) — A long pause in halving over bases
 * [`HARD_SPLITS`](rivals/HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs
 * [`HEAPS`](heaps/HEAPS.md) — Shy heaps, observable soft heaps and matroid certificates
