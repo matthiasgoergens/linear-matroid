@@ -1,5 +1,7 @@
 # Research log
 
+[Exchangeable lists](entropy/EXCHANGE_VIEWS.md) force rare agreement between sparse suborders even when every matched pair can be swapped independently in a basis.
+
 [Two forecasts per group](prices/BRACKET_LISTS.md) give deterministic comparison progress from hits anywhere in the reported intervals. On hypothetical hard priors a sublinear number of common slots carries nearly all the search information.
 
 [Unordered comparison pairs](entropy/PROBE_DICTIONARY.md) carry almost the entire adaptive transcript on hypothetical hard priors when a vertex cover can be sorted cheaply. Even a candidate list using the optimum captures only sublinear surprise if fixed before the search.

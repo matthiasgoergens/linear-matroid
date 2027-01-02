@@ -1,5 +1,7 @@
 # Replay a whole group from its latest sampled member
 
+[Exchangeable lists](EXCHANGE_VIEWS.md) force rare agreement between sparse suborders even when every matched pair can be swapped independently in a basis.
+
 [Hidden tiers](HIDDEN_TIERS.md) handles adversarial moves, erased samples and unknown per-label rates.
 
 The [sparse sampling extension](TOWER_REPLAY.md) allows adversarial erasures even when the sampling rate tends to zero.

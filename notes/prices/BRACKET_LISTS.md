@@ -1,5 +1,7 @@
 # Two forecasts per group defeat exponential rank lists
 
+[Exchangeable lists](../entropy/EXCHANGE_VIEWS.md) force rare agreement between sparse suborders even when every matched pair can be swapped independently in a basis.
+
 Give each label a list of ranks. Call it a hit if **any** of those
 ranks lies anywhere in the open bracket we return for that label.
 A hit need not guess the rank of the label, its membership or a

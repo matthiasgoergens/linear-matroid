@@ -6103,3 +6103,7 @@ open LinearMatroid
 #print axioms LinearMatroid.BracketLists.stab
 #print axioms LinearMatroid.BracketLists.alphabet
 #print axioms LinearMatroid.BracketLists.budget
+#print axioms LinearMatroid.ExchangeViews.incidence
+#print axioms LinearMatroid.ExchangeViews.popular
+#print axioms LinearMatroid.ExchangeViews.rare
+#print axioms LinearMatroid.ExchangeViews.diagonal

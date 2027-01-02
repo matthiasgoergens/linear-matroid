@@ -16,6 +16,7 @@
 * [`CUBE_DICTIONARY`](CUBE_DICTIONARY.md) — The cube lower bounds disappear with unrestricted adaptation
 * [`CUT_COVER`](CUT_COVER.md) — Two passes cover a whole exchange graph across a hidden cut
 * [`DECISION_PRICE`](DECISION_PRICE.md) — A price per certified decision on the hardest priors
+* [`EXCHANGE_VIEWS`](EXCHANGE_VIEWS.md) — Rare agreement on independently swappable lists
 * [`FRACTIONAL_REPLAY`](FRACTIONAL_REPLAY.md) — A sample can predict just half the information
 * [`GRAPH_ANCHORS`](GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
 * [`GRAPH_ENTROPY`](GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
