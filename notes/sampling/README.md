@@ -8,6 +8,7 @@
 * [`BLOCKED_EDGES`](BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample
 * [`BLOCK_SPONSOR`](BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
 * [`BUCKET_PATCH`](BUCKET_PATCH.md) — Hidden comparisons across price cuts are almost free
+* [`CORE_THINNING`](CORE_THINNING.md) — When a break-even half-sample implies a profitable smaller sample
 * [`CRITICAL_CUT`](CRITICAL_CUT.md) — Local tests for a minimal counterexample
 * [`DEEP_VICTIMS`](DEEP_VICTIMS.md) — A bounded number of insertions finds almost every unstable survivor
 * [`FILTER_CHANGES`](FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter

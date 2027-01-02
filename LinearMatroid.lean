@@ -1411,3 +1411,4 @@ import LinearMatroid.SeedPool
 import LinearMatroid.FractionalPools
 import LinearMatroid.MassCut
 import LinearMatroid.PoolCredit
+import LinearMatroid.CoreThinning

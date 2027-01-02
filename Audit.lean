@@ -6064,3 +6064,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PoolCredit.interval
 #print axioms LinearMatroid.PoolCredit.forest
 #print axioms LinearMatroid.PoolCredit.pathCredit
+#print axioms LinearMatroid.CoreThinning.cross
+#print axioms LinearMatroid.CoreThinning.intersection
+#print axioms LinearMatroid.CoreThinning.spanned
+#print axioms LinearMatroid.CoreThinning.reciprocal
+#print axioms LinearMatroid.CoreThinning.iterate
+#print axioms LinearMatroid.CoreThinning.sixteenth

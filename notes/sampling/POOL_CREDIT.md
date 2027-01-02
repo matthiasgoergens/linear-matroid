@@ -1,5 +1,7 @@
 # One unmarked group suffices in a prescribed direction
 
+[Omitting sample coloops](CORE_THINNING.md) and changing rates gives positive credit from near-tight sets inside a random restriction, even on two bases.
+
 Here is a simpler alternative to the [marked group](MASS_CUT.md)
 reduction. It only needs ordinary half-sampling. The direction matters.
 

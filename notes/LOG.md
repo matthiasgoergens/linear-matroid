@@ -1,5 +1,7 @@
 # Research log
 
+[Thinning near-tight sets](sampling/CORE_THINNING.md) shows how to turn a nearly break-even half-sample with many dependencies into a profitable smaller sample, choosing the rate from ranks alone.
+
 [Unmarked groups](sampling/POOL_CREDIT.md) suffice in a prescribed direction with mean half-sample rank below a quarter of expected group size. Allowing an arbitrarily small constant fraction of exclusions permits either direction.
 
 [One local question](sampling/MASS_CUT.md) is equivalent to linear comparisons. Mark 78% in each direction and seek any safe group of marked labels of rank at most 14% of its size, paying by output size.
