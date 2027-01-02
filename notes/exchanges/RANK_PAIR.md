@@ -1,5 +1,7 @@
 # Choosing both endpoints by rank alone
 
+[Rank-only sparse search](RANK_SPARSE.md) now extends this to any fixed number of endpoints.
+
 The [field algorithm](PAIR_ROUTE.md) searches for two vectors whose
 linear combination agrees longest with a target. We can drop the
 representation. The main hurdle is that fixing a different endpoint

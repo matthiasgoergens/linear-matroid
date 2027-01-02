@@ -1,5 +1,7 @@
 # Searching spans of any fixed number of endpoints
 
+[Rank-only sparse search](RANK_SPARSE.md) now removes the representation requirement.
+
 Let A and O be bases of rank r over any field. Order A by hidden
 dates. After contracting each suffix of A, suppose the nonloop
 parallel classes of O have independent representatives. Given q

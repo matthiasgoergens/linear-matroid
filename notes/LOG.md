@@ -1,5 +1,7 @@
 # Research log
 
+[Rank-only sparse search](exchanges/RANK_SPARSE.md) handles any fixed number of endpoints on arbitrary matroids under the prefix hypothesis. Tree bipartition bounds even infeasible speculative trials.
+
 [Sparse endpoint search](exchanges/SPARSE_ROUTE.md) finds the longest prefix spanned by any fixed number of rows over any field in expected linear comparisons. The first failed smaller budget determines the coefficients.
 
 [Rank-only pair search](exchanges/RANK_PAIR.md) optimises every endpoint pair request in expected linear comparisons on arbitrary matroids. Query-specific contractions share one search on parallel classes.

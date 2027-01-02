@@ -936,6 +936,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RANK_PILOT`](certificates/RANK_PILOT.md) — Paying for rank instead of the number of cheaper keys
 * [`RANK_PROFILE`](exchanges/RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
 * [`RANK_SLACK`](trees/RANK_SLACK.md) — One tree can tolerate extra rank
+* [`RANK_SPARSE`](exchanges/RANK_SPARSE.md) — Sparse prefix search by rank alone
 * [`RANK_SPLIT`](exchanges/RANK_SPLIT.md) — Splitting a strong component at a rank cost
 * [`RANK_TAIL`](sampling/RANK_TAIL.md) — How much can a contraction still change after a cheap prefix?
 * [`RARE_INSERTION`](lower-bounds/RARE_INSERTION.md) — The cost of choosing one order promise

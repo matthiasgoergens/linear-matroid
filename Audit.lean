@@ -5866,3 +5866,5 @@ open LinearMatroid
 #print axioms LinearMatroid.SparseRoute.count
 #print axioms LinearMatroid.SparseRoute.forced
 #print axioms LinearMatroid.SparseRoute.firstFailure
+#print axioms LinearMatroid.RankSparse.meetSpan
+#print axioms LinearMatroid.RankSparse.liftSlot
