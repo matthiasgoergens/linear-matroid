@@ -562,6 +562,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`LOCAL_DECISION_PRICE`](rivals/LOCAL_DECISION_PRICE.md) — One price vector for all local experiments
 * [`LOCAL_ENTROPY`](entropy/LOCAL_ENTROPY.md) — Local order entropy across matroid cuts
 * [`LOCAL_GUARD`](layouts/LOCAL_GUARD.md) — Retain local competitors permanently during thinning
+* [`LOCAL_HALL`](exchanges/LOCAL_HALL.md) — Which winners actually need delaying?
 * [`LOCAL_LIST`](prediction/LOCAL_LIST.md) — Testing a list of approximate bases
 * [`LOCAL_LOAD`](certificates/LOCAL_LOAD.md) — Exchange loads with local ranks and no minimum message length
 * [`LOCAL_OVERLOAD`](projections/LOCAL_OVERLOAD.md) — How often can a sparse release see small rank constraints?

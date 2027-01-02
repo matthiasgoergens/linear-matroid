@@ -1,5 +1,7 @@
 # One-sided matching by delaying a Hall test set
 
+[Local delay](LOCAL_HALL.md) weakens the nesting test by using only possible exchanges between winners.
+
 Let P be a public strict comparison order, G an attainable minimum
 basis, and A the order obtained by adding all fundamental exchange
 comparisons at G to P and closing transitively. Every A-extension

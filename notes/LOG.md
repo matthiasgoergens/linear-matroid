@@ -1,5 +1,7 @@
 # Research log
 
+[Local Hall tests](exchanges/LOCAL_HALL.md) need delay only across possible exchanges between winners. Lean checks the stronger inequality. A connected graphic family separates the nesting tests by a linear gap.
+
 [One-sided Hall matching](exchanges/HALL_DELAY.md) holds when the first answer order restricted to its winners is an interval order. Omitting rows to achieve nesting bounds the matching defect. This lets a prediction skip a small exceptional vertex set.
 
 [Partial Hall failure](exchanges/PARTIAL_HALL.md) on eight ternary columns. A comparison order certifying two winners gives them only one shared partner. All six full answer cells in the example permit the desired matching.
