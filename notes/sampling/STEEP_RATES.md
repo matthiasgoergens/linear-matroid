@@ -1,5 +1,7 @@
 # Can one order fit a stream of random requests?
 
+[Two matched experiments](TWO_SLOPES.md) avoid the extra stability assumption at 70.45% by charging forecast reversals against rank.
+
 [Matched switches](MATCHED_CUBE.md) show that §5 needs its freedom to choose the points or preliminary learning. Arbitrary matched points can be unstable for arbitrarily many rounds.
 
 The [nested certificate theorem](POOL_FEEDBACK.md) needs 70.5%

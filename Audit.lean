@@ -6013,3 +6013,9 @@ open LinearMatroid
 #print axioms LinearMatroid.MatchedCube.distance
 #print axioms LinearMatroid.MatchedCube.noise
 #print axioms LinearMatroid.MatchedCube.movement
+#print axioms LinearMatroid.TwoSlopes.transfer
+#print axioms LinearMatroid.TwoSlopes.unchanged
+#print axioms LinearMatroid.TwoSlopes.changed
+#print axioms LinearMatroid.TwoSlopes.margin
+#print axioms LinearMatroid.TwoSlopes.squeeze
+#print axioms LinearMatroid.TwoSlopes.depth

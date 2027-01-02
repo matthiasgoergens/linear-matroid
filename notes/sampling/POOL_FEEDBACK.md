@@ -1,5 +1,7 @@
 # Use the certificate again inside the sample
 
+[Two matched experiments](TWO_SLOPES.md) reduce sufficient retention to 70.45% without a new stability hypothesis.
+
 [Steeper rates](STEEP_RATES.md) give a conditional 69.5% calculation. The [binary cube](RATE_CUBE.md) defeats a proposed uniform stability argument. The threshold here uses no such assumption.
 
 **70.5% retention suffices on two bases**, improving the

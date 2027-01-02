@@ -1336,6 +1336,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`TWO_RANKS`](boundaries/TWO_RANKS.md) — Combining two rank functions without sorting
 * [`TWO_RATES`](repair/TWO_RATES.md) — Thin the predictable labels or promote the surprises
 * [`TWO_SIDED`](heaps/TWO_SIDED.md) — Linear comparisons for laminar lower and upper quotas
+* [`TWO_SLOPES`](sampling/TWO_SLOPES.md) — Change the sampling multiplier after the first forecast
 * [`TWO_SLOTS`](exchanges/TWO_SLOTS.md) — Two positions per label
 * [`TWO_SUSPECTS`](certificates/TWO_SUSPECTS.md) — Three errors need at least three suspects
 * [`UNBOUNDED_UNIFORM`](projections/UNBOUNDED_UNIFORM.md) — Hidden uniform blocks of unbounded size via two sampling rates

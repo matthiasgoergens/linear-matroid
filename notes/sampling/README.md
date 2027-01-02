@@ -50,4 +50,5 @@
 * [`STEEP_RATES`](STEEP_RATES.md) — Can one order fit a stream of random requests?
 * [`TILT_PAIR`](TILT_PAIR.md) — Converting weak predictions into certified progress
 * [`TRIM_REPLAY`](TRIM_REPLAY.md) — Predict only the uncertain part of the sample
+* [`TWO_SLOPES`](TWO_SLOPES.md) — Change the sampling multiplier after the first forecast
 * [`UNIFORM_FILTER`](UNIFORM_FILTER.md) — One deterministic sample for every surviving order

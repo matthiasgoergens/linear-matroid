@@ -1404,3 +1404,4 @@ import LinearMatroid.PoolFeedback
 import LinearMatroid.SteepRates
 import LinearMatroid.RateCube
 import LinearMatroid.MatchedCube
+import LinearMatroid.TwoSlopes
