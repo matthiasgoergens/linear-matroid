@@ -1,5 +1,7 @@
 # Research log
 
+[Overlapping screen trees](exchanges/SCREEN_TREE.md) charge failures to nested histories in one vertex-connected region. A pair can switch sides at a separator with linear total overhead.
+
 [Freezing failed screens](exchanges/FROZEN_SCREENS.md) forces later failure rows to avoid every previously frozen triple. The new bound charges the number of failed blocks and covers dense overlapping contact sets.
 
 [Balanced path cancellation](exchanges/PROJECTION_PORTS.md) isolates at most twice the deficit in exposed path ends. Linear cost follows when pairs with a possible third contact have bounded strength, allowing dense clean regions.

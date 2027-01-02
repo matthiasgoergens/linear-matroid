@@ -1,5 +1,7 @@
 # One failed screen can protect every later pass
 
+[Overlapping screen trees](SCREEN_TREE.md) localise the failure sequence to a single highly vertex-connected region, allowing unrelated regions to run in parallel.
+
 The [balanced path algorithm](PROJECTION_PORTS.md) bounds the cost
 of a failed pass by the strength of a single marked edge. Here we
 charge for the number of blocks actually affected. We also prevent
