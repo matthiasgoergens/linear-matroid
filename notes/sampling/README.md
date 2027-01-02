@@ -36,6 +36,7 @@
 * [`PAIR_KERNEL`](PAIR_KERNEL.md) — A symmetric rank table with an arbitrary residual matroid
 * [`PAIR_TRANSPORT`](PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?
 * [`PATH_FILTER`](PATH_FILTER.md) — One excluded sum of circuits suffices for deterministic filtering and optimisation
+* [`POOL_FEEDBACK`](POOL_FEEDBACK.md) — Use the certificate again inside the sample
 * [`QUARTER_FEEDBACK`](QUARTER_FEEDBACK.md) — Two forecasts at the Karger sampling threshold
 * [`RANDOM_MINOR`](RANDOM_MINOR.md) — Random minors as quantitative basis improvement
 * [`RANK_TAIL`](RANK_TAIL.md) — How much can a contraction still change after a cheap prefix?

@@ -1,5 +1,7 @@
 # Almost every half is a basis, yet prediction is as hard as in general
 
+[Nested certificates](../sampling/POOL_FEEDBACK.md) use the same padding to obtain pools in both orientations and charge their ranks jointly.
+
 [Posterior peeling](../prediction/POSTERIOR_PEEL.md) allows a common deletion of
 unlikely winners before counting hidden exceptions. Two supplied
 bases suffice even when the prediction can choose either polarity.

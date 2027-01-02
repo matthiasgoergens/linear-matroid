@@ -828,6 +828,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`POLAR_REPAIR`](repair/POLAR_REPAIR.md) — Repair by forcing the confident guesses twice
 * [`POOLED_ROWS`](graphic/POOLED_ROWS.md) — Two support occurrences per row, averaged over a class
 * [`POOL_CUTS`](projections/POOL_CUTS.md) — Intersecting winner lists across cuts
+* [`POOL_FEEDBACK`](sampling/POOL_FEEDBACK.md) — Use the certificate again inside the sample
 * [`POOL_PIVOT`](graphic/POOL_PIVOT.md) — Discovering supports along arbitrarily long predecessor chains
 * [`POOL_RELEASE`](projections/POOL_RELEASE.md) — Contract the local reports and solve on the shared pool
 * [`PORTAL_FLOOD`](general/PORTAL_FLOOD.md) — Recover the trigger order from two counts per block

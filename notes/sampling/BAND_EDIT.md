@@ -1,5 +1,7 @@
 # Compare two sampling experiments and pay for one
 
+[Nested certificates](POOL_FEEDBACK.md) further reduce sufficient retention to 70.5% by saving part of the sample bill.
+
 The [single-rate obstruction](TRIM_REPLAY.md#3-a-barrier-for-tuning-the-rate)
 at 70.94% can be crossed. The new sufficient two-base retention
 fraction is **70.938%**. The numerical gain is small. The point is a

@@ -5988,3 +5988,8 @@ open LinearMatroid
 #print axioms LinearMatroid.BandEdit.penalty
 #print axioms LinearMatroid.BandEdit.margin
 #print axioms LinearMatroid.BandEdit.surplus
+#print axioms LinearMatroid.PoolFeedback.overlap
+#print axioms LinearMatroid.PoolFeedback.penalty
+#print axioms LinearMatroid.PoolFeedback.margin
+#print axioms LinearMatroid.PoolFeedback.depth
+#print axioms LinearMatroid.PoolFeedback.contraction
