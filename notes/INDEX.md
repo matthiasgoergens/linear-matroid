@@ -788,6 +788,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOT_CUBE`](exchanges/PIVOT_CUBE.md) — One basis change restores many missing exchanges
 * [`PIVOT_CUT`](projections/PIVOT_CUT.md) — Let the matroid nominate the rows
 * [`PIVOT_DESCENT`](certificates/PIVOT_DESCENT.md) — Nearly minimum covers without learning the offending pairs
+* [`PIVOT_ENDPOINTS`](exchanges/PIVOT_ENDPOINTS.md) — Pair repeated nominations to avoid rescanning unchanged labels
 * [`PIVOT_ESCAPE`](pivots/PIVOT_ESCAPE.md) — How many actual competitions can many pivots catch?
 * [`PIVOT_GAIN`](prediction/PIVOT_GAIN.md) — A single comparison as a test of a prior
 * [`PIVOT_LOAD`](structure/PIVOT_LOAD.md) — Global pivots cannot guarantee a cheap hierarchy

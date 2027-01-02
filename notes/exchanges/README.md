@@ -69,6 +69,7 @@
 * [`PARALLEL_SPAN`](PARALLEL_SPAN.md) — Move the prerequisites of a mark first
 * [`PARTIAL_HALL`](PARTIAL_HALL.md) — A partial winner certificate does not suffice for the matching
 * [`PIVOT_CUBE`](PIVOT_CUBE.md) — One basis change restores many missing exchanges
+* [`PIVOT_ENDPOINTS`](PIVOT_ENDPOINTS.md) — Pair repeated nominations to avoid rescanning unchanged labels
 * [`PIVOT_PLAN`](PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
 * [`PIVOT_WINDOWS`](PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
 * [`POSTERIOR_ROWS`](POSTERIOR_ROWS.md) — Paying for rows after seeing the prediction

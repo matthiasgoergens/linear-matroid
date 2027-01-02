@@ -1,5 +1,7 @@
 # Exchange certified labels without following their nominations
 
+[Pairing repeated nominations](PIVOT_ENDPOINTS.md) removes the repeated charge for common labels touching just one change and gives a linear bound under a sparsity condition on double attachments.
+
 The [star example](STAR_PARTNERS.md) is easy when the fundamental
 graph on changed labels is a matching. What if each changed label
 has two changed neighbours? The answer below costs expected

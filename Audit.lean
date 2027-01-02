@@ -5753,3 +5753,15 @@ open LinearMatroid
 #print axioms LinearMatroid.ChangedPivots.progress
 #print axioms LinearMatroid.ChangedPivots.preserve
 #print axioms LinearMatroid.ChangedPivots.geometric
+#print axioms LinearMatroid.PivotEndpoints.Via.weaken
+#print axioms LinearMatroid.PivotEndpoints.fill
+#print axioms LinearMatroid.PivotEndpoints.first
+#print axioms LinearMatroid.PivotEndpoints.saturated
+#print axioms LinearMatroid.PivotEndpoints.shrink
+#print axioms LinearMatroid.PivotEndpoints.one
+#print axioms LinearMatroid.PivotEndpoints.many
+#print axioms LinearMatroid.PivotEndpoints.epoch
+#print axioms LinearMatroid.PivotEndpoints.tracePair
+#print axioms LinearMatroid.PivotEndpoints.pairSelf
+#print axioms LinearMatroid.PivotEndpoints.halve
+#print axioms LinearMatroid.PivotEndpoints.amortize
