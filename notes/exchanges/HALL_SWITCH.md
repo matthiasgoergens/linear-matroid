@@ -1,5 +1,7 @@
 # Coordinating Hall tests by adjacent swaps
 
+[The three-column timing argument](HALL_TIMING.md) excludes failure when T consists of two maximal winners.
+
 Fix [the one-sided matching problem](HALL_DELAY.md). We minimise.
 The first basis G has answer order A extending the public order P.
 The other order p gives H. Take S ⊆ G−H and T = G−S.

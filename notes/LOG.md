@@ -1,5 +1,7 @@
 # Research log
 
+[Three nonpartners and two maximal winners](exchanges/HALL_TIMING.md) proves the Hall inequality for a test leaving two maximal winners. Lean checks the timing and final rank steps.
+
 [Adjacent swaps in a Hall test](exchanges/HALL_SWITCH.md) let different groups of nonpartners use separate orders. Lean checks the swap witness and injection. Any failure needs a connected deficient set of at least three columns.
 
 [Local Hall tests](exchanges/LOCAL_HALL.md) need delay only across possible exchanges between winners. Lean checks the stronger inequality. A connected graphic family separates the nesting tests by a linear gap.

@@ -5629,3 +5629,5 @@ open LinearMatroid
 #print axioms LinearMatroid.HallDelay.localNestingHall
 #print axioms LinearMatroid.HallSwitch.switchHall
 #print axioms LinearMatroid.HallSwitch.separate
+#print axioms LinearMatroid.HallTiming.bridge
+#print axioms LinearMatroid.HallTiming.eliminate
