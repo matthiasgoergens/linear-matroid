@@ -5656,3 +5656,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ScanBarrier.gate
 #print axioms LinearMatroid.ScanBarrier.start
 #print axioms LinearMatroid.ScanBarrier.loss
+#print axioms LinearMatroid.HallSpread.earlierHit
+#print axioms LinearMatroid.HallSpread.hall
+#print axioms LinearMatroid.HallSpread.move
+#print axioms LinearMatroid.HallSpread.transcript

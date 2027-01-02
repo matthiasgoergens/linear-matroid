@@ -1,5 +1,7 @@
 # One-sided matching by delaying a Hall test set
 
+[Passing charges forward](HALL_SPREAD.md) — Allowing charges to pass to later winners in the second answer order gives an unconditional Hall inequality.
+
 [Local delay](LOCAL_HALL.md) weakens the nesting test by using only possible exchanges between winners.
 
 Let P be a public strict comparison order, G an attainable minimum

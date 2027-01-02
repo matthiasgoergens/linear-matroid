@@ -1,5 +1,7 @@
 # Packing comparisons forced in opposite directions by two answers
 
+[Passing charges forward](HALL_SPREAD.md) — A relaxed Hall theorem permits passing charges to later winners of the second answer order.
+
 [The two-target theorem](HALL_PAIR.md) proves the one-sided conjecture through rank five together with the two-winner result.
 
 [The ideal cut argument](HALL_CUT.md) gives a necessary strong connectivity condition on minimal antichain obstructions.

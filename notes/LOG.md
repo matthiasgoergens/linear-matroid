@@ -1,5 +1,7 @@
 # Research log
 
+[Passing charges forward](exchanges/HALL_SPREAD.md) — Distinct winners above the partners suffice for every Hall test. A separate transcript bound charges predicted winners above skipped labels.
+
 [Reordered nested scans](exchanges/SCAN_BARRIER.md) can lose nearly half the targets on connected binary matroids even with independently chosen orders. Separate witnesses match everything.
 
 [Nested scans](exchanges/NESTED_SCANS.md) fail for three targets on seven binary columns. One swap repairs the example. Reordering the second answer cell also strengthens the single-cycle obstruction.
