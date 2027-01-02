@@ -1,5 +1,7 @@
 # Research log
 
+[Cached parallel blocks](exchanges/ACTIVE_BLOCKS.md) allow arbitrary contacts at common labels. Bounded simultaneous reciprocal pivot count suffices for linear cost on active paths and cycles.
+
 [Caching reciprocal pivots](exchanges/ACTIVE_PIVOTS.md) gives expected linear comparisons when every label has at most two improving exchanges with changed labels. Inactive exchanges may be dense.
 
 [Parallel witness blocks](exchanges/PIVOT_BLOCKS.md) avoid restarting on failed projections. With k changes per shore and D possible claw centres the bound is O_ε(n + k D^ε) on paths and cycles.

@@ -1,5 +1,7 @@
 # Only improving exchanges need degree bounds
 
+[Parallel screens](ACTIVE_BLOCKS.md) remove the assumption on common labels with a charge for simultaneous pivots.
+
 The [two-copy screen](PIVOT_SCREEN.md) needs the graph on the changed
 labels to be paths and cycles. Here the full graph on those labels
 can be dense. We use a single copy, return to reciprocal exchanges

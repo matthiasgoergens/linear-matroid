@@ -5797,3 +5797,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ActivePivots.awake
 #print axioms LinearMatroid.ActivePivots.halve
 #print axioms LinearMatroid.ActivePivots.bill
+#print axioms LinearMatroid.ActiveBlocks.keys
+#print axioms LinearMatroid.ActiveBlocks.liveBill
+#print axioms LinearMatroid.ActiveBlocks.triple
