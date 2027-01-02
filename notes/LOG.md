@@ -1,5 +1,7 @@
 # Research log
 
+[Predicting only uncertain sample bits](sampling/TRIM_REPLAY.md) lowers sufficient two-base retention to 70.95%. A two-point obstruction rules out 70.94% from these scalar constraints for all nondecreasing rates with nonincreasing rate-to-survival ratio.
+
 [Bounded insertions](sampling/DEEP_VICTIMS.md) find almost every sample-sensitive survivor at arbitrarily small additional recursive volume. The sufficient two-base retention threshold is now 71.1%.
 
 [Hidden price cuts](sampling/BUCKET_PATCH.md) allow arbitrary certified pools with undisclosed comparisons. The optimal score splits exactly across ordered buckets, with a sharp rank and corank bound on disclosure gain.

@@ -1,5 +1,7 @@
 # A bounded number of insertions finds almost every unstable survivor
 
+[Trimming the replay experiment](TRIM_REPLAY.md) lowers sufficient retention to 70.95% and gives a numerical barrier at 70.94%.
+
 **Sufficient retention on two bases drops from 72.7% to 71.1%.**
 On each matroid presented as two disjoint bases of size r, choose
 r labels X and a matroid Q on X whose greedy losers are all global

@@ -44,4 +44,5 @@
 * [`SHARED_SAMPLE`](SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
 * [`STAR_FILTER`](STAR_FILTER.md) — Deterministic optimisation beyond independent pairs
 * [`TILT_PAIR`](TILT_PAIR.md) — Converting weak predictions into certified progress
+* [`TRIM_REPLAY`](TRIM_REPLAY.md) — Predict only the uncertain part of the sample
 * [`UNIFORM_FILTER`](UNIFORM_FILTER.md) — One deterministic sample for every surviving order

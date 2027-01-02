@@ -1398,3 +1398,4 @@ import LinearMatroid.ProjectionCuts
 import LinearMatroid.GroupCuts
 import LinearMatroid.BucketPatch
 import LinearMatroid.DeepVictims
+import LinearMatroid.TrimReplay

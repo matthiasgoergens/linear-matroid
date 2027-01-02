@@ -1,5 +1,7 @@
 # Converting weak predictions into certified progress
 
+[Replay on uncertain labels](TRIM_REPLAY.md) gives a stronger bound when a predictor works on arbitrary minors.
+
 [Selective edits](SELECTIVE_TILT.md) charge a small confident group according to its own size on the exact record prior.
 
 [Editing both groups together](JOINT_TILT.md) gives a stronger sample

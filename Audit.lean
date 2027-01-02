@@ -5973,3 +5973,13 @@ open LinearMatroid
 #print axioms LinearMatroid.DeepVictims.margin
 #print axioms LinearMatroid.DeepVictims.surplus
 #print axioms LinearMatroid.DeepVictims.fourth
+#print axioms LinearMatroid.TrimReplay.charge
+#print axioms LinearMatroid.TrimReplay.major
+#print axioms LinearMatroid.TrimReplay.margin
+#print axioms LinearMatroid.TrimReplay.freeErrors
+#print axioms LinearMatroid.TrimReplay.replay
+#print axioms LinearMatroid.TrimReplay.surplus
+#print axioms LinearMatroid.TrimReplay.squeeze
+#print axioms LinearMatroid.TrimReplay.weights
+#print axioms LinearMatroid.TrimReplay.before
+#print axioms LinearMatroid.TrimReplay.afterCap
