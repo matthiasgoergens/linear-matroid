@@ -22,6 +22,7 @@
 * [`DOT_LAYERS`](DOT_LAYERS.md) — What an exceptional set can disconnect
 * [`DOT_REACH`](DOT_REACH.md) — Rematching with partial orders
 * [`DOT_WINDOW`](DOT_WINDOW.md) — When thousands of new exchanges cost no pairs
+* [`DYADIC_PRICES`](DYADIC_PRICES.md) — How much can one reversed comparison have to pay?
 * [`EXCHANGE_BOUNDARY`](EXCHANGE_BOUNDARY.md) — Two local solves certify decisions through every larger release
 * [`EXCHANGE_COVER`](EXCHANGE_COVER.md) — Pay for missed winners with disjoint possible exchanges
 * [`EXCHANGE_GRID`](EXCHANGE_GRID.md) — Why a missed winner may need a partner that still wins

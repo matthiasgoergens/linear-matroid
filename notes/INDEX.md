@@ -306,6 +306,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DUEL_CUT`](prediction/DUEL_CUT.md) — A directed cut finds rival comparisons without sorting
 * [`DUEL_RACE`](prediction/DUEL_RACE.md) — A randomised test of two approximate bases
 * [`DUEL_SAMPLE`](prediction/DUEL_SAMPLE.md) — How few labels can distinguish two approximate bases?
+* [`DYADIC_PRICES`](exchanges/DYADIC_PRICES.md) — How much can one reversed comparison have to pay?
 * [`EDGE_SAMPLE`](certificates/EDGE_SAMPLE.md) — Finding a sparse remainder behind hidden vertices
 * [`EDGE_SCREEN`](batches/EDGE_SCREEN.md) — Keep a sparse superset of the wrong comparisons
 * [`ENVELOPE_COVER`](cuts/ENVELOPE_COVER.md) — Different orders on overlapping groups

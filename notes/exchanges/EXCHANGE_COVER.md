@@ -1,5 +1,7 @@
 # Pay for missed winners with disjoint possible exchanges
 
+[Dyadic prices](DYADIC_PRICES.md) give a tight Θ(n log n) bound on the total comparison price needed to pay for every possible loss from one fixed order.
+
 [One matching covers every mistaken label](EXCHANGE_SATURATION.md)
 using reversed possible exchanges. Two maxima per outsider bound the
 mistakes on a specified subset of the predicted basis.

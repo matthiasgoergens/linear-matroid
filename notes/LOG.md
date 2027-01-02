@@ -1,5 +1,7 @@
 # Research log
 
+[Dyadic prices](exchanges/DYADIC_PRICES.md) separate fractional products from sorted rows on simple connected binary matroids. The sharp cap on a product contribution is logarithmic on this family.
+
 [Switch advice](lower-bounds/SWITCH_ADVICE.md) proves a linear tradeoff between preliminary comparisons and bits beyond the answer for both posterior prediction criteria, even on connected binary matroids.
 
 [Switch prices](lower-bounds/SWITCH_PRICES.md) proves a sharp Θ(log log n) extra advice bound for fractional lists on a transversal family and gives deterministic matching discovery.

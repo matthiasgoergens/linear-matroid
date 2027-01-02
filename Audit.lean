@@ -5700,3 +5700,11 @@ open LinearMatroid
 #print axioms LinearMatroid.SwitchAdvice.member
 #print axioms LinearMatroid.SwitchAdvice.exponential
 #print axioms LinearMatroid.SwitchAdvice.retained
+#print axioms LinearMatroid.DyadicPrices.support
+#print axioms LinearMatroid.DyadicPrices.pivot
+#print axioms LinearMatroid.DyadicPrices.least
+#print axioms LinearMatroid.DyadicPrices.witness
+#print axioms LinearMatroid.DyadicPrices.point
+#print axioms LinearMatroid.DyadicPrices.scale
+#print axioms LinearMatroid.DyadicPrices.allScales
+#print axioms LinearMatroid.DyadicPrices.boundary
