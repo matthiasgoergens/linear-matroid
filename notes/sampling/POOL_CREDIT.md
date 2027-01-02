@@ -48,9 +48,43 @@ residual problem is at most
 
     x/2 + n − x + 2H(Q) = n − W(Q)/2.                       (1)
 
-For example a group of separately certified loops together with
-.4x independent free labels has rank .4x but H=.2x. Here credit
-is .2x. Trimming the free labels is better if we know them.
+### A gap even after optimising the subset
+
+Here is a binary Q on 63 labels. Take three copies of each of the
+16 coordinate vectors eᵢ, and one copy of eᵢ+eᵢ₊₁ for each of the
+15 edges of a path. Every nonempty restriction has rank **strictly
+above** one quarter of its size. Indeed look at the forest of
+selected edges, including isolated vertices carrying selected
+coordinate vectors. A component on v vertices with a coordinate
+vector spans all v coordinates but has at most 4v−1 labels.
+A component without one has v−1≥1 independent edges. Sum over
+the disjoint supports.
+
+Yet a coordinate vanishes from the entire sample whenever all
+its incident labels are absent, with probability at least 1/32.
+No independence between these events is needed. Each missing
+coordinate costs a full dimension, so H≤16−16/32=15.5.
+Consequently W≥1. Disjoint sums give linear credit with the same
+strict obstruction on **every** nonempty subset.
+
+One can even obtain this Q as a safe group on two supplied bases.
+Put the 63 columns in a 16 by 63 binary matrix A, choose 16
+pivot columns forming a basis, and append 47 rows to A so the
+square matrix is invertible (use identity rows on the nonpivots).
+Take this square basis and the identity basis. Put the 47 added
+coordinate vectors first in price, the square basis next and the
+remaining 16 coordinate vectors last. The two boundaries can be
+verified in linear comparisons by extrema. The middle interval
+after contracting its predecessors is exactly Q.
+
+For the partial order consisting of just these interval boundaries,
+**even changing the auxiliary matroid on any nonempty subset of
+the middle interval cannot pass the raw quarter test**. Put that
+subset first inside the interval. Exactly its restriction rank many
+labels win there, so safety requires at least that much rank.
+This last statement concerns the boundary information alone.
+Comparisons used to verify the boundaries may reveal more, and
+the other two intervals already contain easy decisions.
 
 ## Making all rejections real
 

@@ -6062,3 +6062,5 @@ open LinearMatroid
 #print axioms LinearMatroid.PoolCredit.real
 #print axioms LinearMatroid.PoolCredit.debit
 #print axioms LinearMatroid.PoolCredit.interval
+#print axioms LinearMatroid.PoolCredit.forest
+#print axioms LinearMatroid.PoolCredit.pathCredit

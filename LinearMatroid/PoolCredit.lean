@@ -74,6 +74,23 @@ theorem debit (n x paid kept finalRank residual : Rat)
     (realReports : residual + x ≤ n + kept) :
     2*(residual+paid) + (x-4*finalRank) ≤ 2*n := by grind
 
+/-- Strict density gap adds across components of the path example. -/
+theorem forest (parts : List (Nat × Nat)) (nonempty : parts ≠ [])
+    (each : ∀ p ∈ parts, p.1 < 4*p.2) :
+    (parts.map Prod.fst).sum < 4*(parts.map Prod.snd).sum := by
+  induction parts with
+  | nil => contradiction
+  | cons p ps ih =>
+    have lt := each p (by simp)
+    by_cases h : ps = []
+    · simpa [h] using lt
+    have := ih h (by grind)
+    simp only [List.map_cons,List.sum_cons]
+    omega
+
+theorem pathCredit (mean missing : Rat) (rank : mean+missing ≤ 16)
+    (absent : 16 ≤ 32*missing) : 1 ≤ 63-4*mean := by grind
+
 /-- Select an interval by maximum score. The number of intervals
 is fixed and each may encode a different orientation. -/
 theorem interval (scores : List Rat) (best : Rat)
