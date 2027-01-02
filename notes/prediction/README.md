@@ -39,6 +39,7 @@
 * [`FLAG_SAMPLE`](FLAG_SAMPLE.md) — A sorted sample recovers hidden blocks of varying sizes
 * [`FLAG_TRANSFER`](FLAG_TRANSFER.md) — Using solvers for hidden matroid minors
 * [`FLAT_GAME`](FLAT_GAME.md) — Strict balance and flat prefixes together, even for one report
+* [`FLAT_VOTES`](FLAT_VOTES.md) — Finding the useful outsiders by set maxima
 * [`FOUR_REFERENCES`](FOUR_REFERENCES.md) — Four public bases suffice for the partial prediction test
 * [`FRACTIONAL_PROBES`](FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
 * [`GRID_DEFECT`](GRID_DEFECT.md) — Layouts that never quite fill a prefix

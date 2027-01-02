@@ -5894,3 +5894,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ShiftPool.hide
 #print axioms LinearMatroid.ShiftPool.cutoff
 #print axioms LinearMatroid.ShiftPool.total
+#print axioms LinearMatroid.FlatVotes.force
+#print axioms LinearMatroid.FlatVotes.vote

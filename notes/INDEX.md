@@ -375,6 +375,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FLAT_SCREEN`](graphic/FLAT_SCREEN.md) — Delay a flat of columns
 * [`FLAT_SPLIT`](general/FLAT_SPLIT.md) — Charge split depths to rank by following the first spanning prefix
 * [`FLAT_SUPPORT`](general/FLAT_SUPPORT.md) — Charge flat searches to distinct winners
+* [`FLAT_VOTES`](prediction/FLAT_VOTES.md) — Finding the useful outsiders by set maxima
 * [`FLEXIBLE_BLOCK`](cuts/FLEXIBLE_BLOCK.md) — Certifying one block after arbitrary earlier decisions
 * [`FLOOD`](general/FLOOD.md) — Reuse the transcript to recover the hidden blocks
 * [`FLOW_SCREEN`](certificates/FLOW_SCREEN.md) — Testing many sets of competing pairs with one sample

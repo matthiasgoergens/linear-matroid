@@ -1,5 +1,7 @@
 # Research log
 
+[Voting with flats](prediction/FLAT_VOTES.md) handles the translation orders with arbitrary outsider weights by one batch of set maxima.
+
 [Translation matchings](prediction/SHIFT_POOL.md) force nearly quadratic fixed pools even with 4k+1 prescribed anchors. The same orders admit a linear adaptive test.
 
 [Private masks](exchanges/MASKED_ROWS.md) remove the description of active rows from the posterior test. [Fixed stakes](prices/FIXED_PROBE.md) make signed deadline search and sparse signed prediction deterministic.

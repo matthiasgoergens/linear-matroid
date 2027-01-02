@@ -1382,3 +1382,4 @@ import LinearMatroid.StarOdds
 import LinearMatroid.FixedProbe
 import LinearMatroid.MaskedRows
 import LinearMatroid.ShiftPool
+import LinearMatroid.FlatVotes

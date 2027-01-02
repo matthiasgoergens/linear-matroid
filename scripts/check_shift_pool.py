@@ -4,6 +4,21 @@ from random import Random
 from check_boundary import greedy
 
 
+def represent(rows, outgoing):
+    y = {a: i for i, a in enumerate(rows)}
+    m = len(rows)
+    edges = [e for block in outgoing.values() for e in block]
+    d = len(edges)
+    z = list(range(m, d))
+    cols = {i: 1 << i for i in range(d)}
+    cols.update({(a, b): 1 << y[a] for a, b in edges})
+    for i, e in zip(z, (e for e in edges if e[0] != e[1])):
+        cols[e] ^= 1 << i
+        cols[e[1], e[1]] ^= 1 << i
+    assert len(greedy(cols, [], edges)) == d
+    return edges, z, cols
+
+
 def check(t, q, width, height, rng):
     rows = list(product(*([range(width)] * t + [range(height)])))
     m = len(rows)
@@ -19,15 +34,8 @@ def check(t, q, width, height, rng):
             if b in y:
                 outgoing[a].append((a, b))
                 groups[v][a] = (a, b)
-    edges = [e for block in outgoing.values() for e in block]
+    edges, z, cols = represent(rows, outgoing)
     d = len(edges)
-    z = list(range(m, d))
-    cols = {i: 1 << i for i in range(d)}
-    cols.update({(a, b): 1 << y[a] for a, b in edges})
-    for i, e in zip(z, (e for e in edges if e[0] != e[1])):
-        cols[e] ^= 1 << i
-        cols[e[1], e[1]] ^= 1 << i
-    assert len(greedy(cols, [], edges)) == d
     trials = 0
     for v, active in groups.items():
         def score(a):

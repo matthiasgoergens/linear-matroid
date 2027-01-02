@@ -1,5 +1,7 @@
 # Extra prescribed anchors still require nearly quadratic fixed pools
 
+[Set maxima](FLAT_VOTES.md) also solve these anchor orders with arbitrary outsider weights, without identifying a direction.
+
 Two disjoint bases A and X have size d. Let G be the greedy minimum
 basis in a strict order. The task is to rule out at least one of
 
