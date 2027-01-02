@@ -1,5 +1,7 @@
 # Three shared price cuts for a batch of projections
 
+[Learning the cutoffs](../prediction/GROUP_CUTS.md) allows an unknown cap and arbitrary groups when the firsts and extras are known.
+
 A binary example shows why adding pair reports to the
 [smoothing lemma](SMOOTH_RELEASE.md) cannot in general make its
 quadratic error cubic. Yet on the same examples, three shared

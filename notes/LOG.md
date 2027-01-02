@@ -1,5 +1,7 @@
 # Research log
 
+[Unknown group cutoffs](prediction/GROUP_CUTS.md) can be learned with expected O(gd) wrong bits in O(n log(2g)) comparisons when the best g prefixes miss d membership bits.
+
 [Three shared price cuts](projections/QUOTA_FORECAST.md) solve batches of random projections on a binary family where [every bounded local release](projections/MOVING_BAND.md) still leaves the quadratic smoothing error.
 
 [Sibling pools](projections/SIBLING_POOL.md) share the next level’s training rows across colours. The release search now grows as every second Fibonacci number in the witness size.

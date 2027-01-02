@@ -440,6 +440,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GRID_RANK`](repair/GRID_RANK.md) — Round marginal counts and check the squares
 * [`GROUPED_PIVOT`](batches/GROUPED_PIVOT.md) — Vertex covers with many copies of the same key
 * [`GROUP_COLOURS`](projections/GROUP_COLOURS.md) — One proposed group and any two more rows
+* [`GROUP_CUTS`](prediction/GROUP_CUTS.md) — Learn one unknown cutoff per group
 * [`GROUP_FORECAST`](prices/GROUP_FORECAST.md) — Passing the sibling-order obstruction with chronological reports
 * [`GROUP_FUTURE`](general/GROUP_FUTURE.md) — One count per key for a whole adaptive traversal
 * [`GROUP_LEAKAGE`](rivals/GROUP_LEAKAGE.md) — Few external threshold partners imply small cuts

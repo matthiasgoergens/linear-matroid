@@ -5957,3 +5957,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionCuts.quantiles
 #print axioms LinearMatroid.ProjectionCuts.band
 #print axioms LinearMatroid.ProjectionCuts.width
+#print axioms LinearMatroid.GroupCuts.invariant
+#print axioms LinearMatroid.GroupCuts.vote
+#print axioms LinearMatroid.GroupCuts.squareSum
+#print axioms LinearMatroid.GroupCuts.shrink
+#print axioms LinearMatroid.GroupCuts.step
