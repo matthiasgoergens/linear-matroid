@@ -5896,3 +5896,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ShiftPool.total
 #print axioms LinearMatroid.FlatVotes.force
 #print axioms LinearMatroid.FlatVotes.vote
+#print axioms LinearMatroid.BlockerSample.intrusion
+#print axioms LinearMatroid.BlockerSample.survives
+#print axioms LinearMatroid.BlockerSample.extend
+#print axioms LinearMatroid.BlockerSample.transfer

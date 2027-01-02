@@ -9,6 +9,7 @@
 * [`AUXILIARY_PAIRS`](AUXILIARY_PAIRS.md) — How much can auxiliary problems cancel?
 * [`BATCH_SPILL`](BATCH_SPILL.md) — How much of a wrong prediction reaches the next minor?
 * [`BATCH_WINDOWS`](BATCH_WINDOWS.md) — Which wrong guesses can cancel together?
+* [`BLOCKER_SAMPLE`](BLOCKER_SAMPLE.md) — Recovering distinct extrema behind unknown blockers
 * [`BLOCK_TRAILS`](BLOCK_TRAILS.md) — Counting disagreement paths with a moving price threshold
 * [`BUCKET_DOTS`](BUCKET_DOTS.md) — Which exchanges can a bucket pay for?
 * [`BUCKET_PROBES`](BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample

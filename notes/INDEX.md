@@ -96,6 +96,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BLOCKED_EDGES`](sampling/BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample
 * [`BLOCKER_HALL`](certificates/BLOCKER_HALL.md) — Charge a mistaken nominee to a cheaper competitor
 * [`BLOCKER_MENU`](certificates/BLOCKER_MENU.md) — Selecting a plan when every proposed minimum can be wrong
+* [`BLOCKER_SAMPLE`](prediction/BLOCKER_SAMPLE.md) — Recovering distinct extrema behind unknown blockers
 * [`BLOCK_ANCHORS`](entropy/BLOCK_ANCHORS.md) — Arbitrary dependence inside independent blocks
 * [`BLOCK_ATOMS`](projections/BLOCK_ATOMS.md) — Linear comparisons with bounded hidden blocks of arbitrary local type
 * [`BLOCK_CELLS`](packets/BLOCK_CELLS.md) — Tolerating misplaced winners in overlapping blocks

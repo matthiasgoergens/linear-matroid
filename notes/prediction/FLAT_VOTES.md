@@ -1,5 +1,7 @@
 # Finding the useful outsiders by set maxima
 
+[Sampling requests](BLOCKER_SAMPLE.md) recovers nearly full packings behind o(m/log m) unknown deletions, even beyond any fixed number of runners-up.
+
 The [fixed pool obstruction](SHIFT_POOL.md) uses special anchor orders.
 Here is an expected linear comparison test that works without knowing
 a direction or even having a grid. It recognises its own success.

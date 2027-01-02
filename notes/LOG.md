@@ -1,5 +1,7 @@
 # Research log
 
+[Sampling requests](prediction/BLOCKER_SAMPLE.md) uses two transversal bases to find distinct extrema behind a growing hidden set of blockers.
+
 [Voting with flats](prediction/FLAT_VOTES.md) handles the translation orders with arbitrary outsider weights by one batch of set maxima.
 
 [Translation matchings](prediction/SHIFT_POOL.md) force nearly quadratic fixed pools even with 4k+1 prescribed anchors. The same orders admit a linear adaptive test.

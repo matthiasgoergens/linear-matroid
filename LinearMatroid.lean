@@ -1383,3 +1383,4 @@ import LinearMatroid.FixedProbe
 import LinearMatroid.MaskedRows
 import LinearMatroid.ShiftPool
 import LinearMatroid.FlatVotes
+import LinearMatroid.BlockerSample
