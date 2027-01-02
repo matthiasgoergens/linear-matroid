@@ -5777,3 +5777,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotScreen.keepTwo
 #print axioms LinearMatroid.PivotScreen.rows
 #print axioms LinearMatroid.PivotScreen.charge
+#print axioms LinearMatroid.PivotClaws.touches
+#print axioms LinearMatroid.PivotClaws.outside
+#print axioms LinearMatroid.PivotClaws.freeze
+#print axioms LinearMatroid.PivotClaws.freshOrigin
+#print axioms LinearMatroid.PivotClaws.shrink
+#print axioms LinearMatroid.PivotClaws.charge
+#print axioms LinearMatroid.PivotClaws.pivotBudget

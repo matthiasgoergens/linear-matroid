@@ -1,5 +1,7 @@
 # Screen paired witnesses with two spanning forests
 
+[Lifting rejected witnesses](PIVOT_CLAWS.md) repairs the counterexample and permits any bounded packing of disjoint three-contact stars.
+
 [Triple questions](PIVOT_TRIPLES.md) handle repeated pairs of contacts.
 Here is another way to use the pairs. **All distinct pairs can overlap
 arbitrarily**, including on dense and high-girth graphs. We impose a

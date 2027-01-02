@@ -783,6 +783,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOTAL_WINDOW`](rivals/PIVOTAL_WINDOW.md) — One round of real comparisons with guaranteed progress
 * [`PIVOTS`](heaps/PIVOTS.md) — When does random pivoting take linear comparisons?
 * [`PIVOT_CHAINS`](prediction/PIVOT_CHAINS.md) — Two candidate partners per label from three orders
+* [`PIVOT_CLAWS`](exchanges/PIVOT_CLAWS.md) — A failed projection exposes a third contact
 * [`PIVOT_COST`](prediction/PIVOT_COST.md) — When provisional exchanges force sorting
 * [`PIVOT_COVER`](certificates/PIVOT_COVER.md) — A linear comparison algorithm for covering improving exchanges
 * [`PIVOT_CUBE`](exchanges/PIVOT_CUBE.md) — One basis change restores many missing exchanges

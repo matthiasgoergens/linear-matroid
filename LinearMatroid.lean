@@ -1355,3 +1355,4 @@ import LinearMatroid.ChangedPivots
 import LinearMatroid.PivotEndpoints
 import LinearMatroid.PivotTriples
 import LinearMatroid.PivotScreen
+import LinearMatroid.PivotClaws
