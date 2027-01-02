@@ -1,5 +1,7 @@
 # One local question equivalent to the linear comparison problem
 
+[Half-sampling one group](POOL_CREDIT.md) removes marking in a prescribed direction and permits almost every label to be marked when the direction is flexible.
+
 Minimise in a strict order. Unweighted computation is free. The
 following question has a **yes** answer if and only if arbitrary
 matroid optimisation admits expected linear comparisons on every

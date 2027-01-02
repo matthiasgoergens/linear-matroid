@@ -1410,3 +1410,4 @@ import LinearMatroid.GraphPools
 import LinearMatroid.SeedPool
 import LinearMatroid.FractionalPools
 import LinearMatroid.MassCut
+import LinearMatroid.PoolCredit

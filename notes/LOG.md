@@ -1,5 +1,7 @@
 # Research log
 
+[Unmarked groups](sampling/POOL_CREDIT.md) suffice in a prescribed direction with mean half-sample rank below a quarter of expected group size. Allowing an arbitrarily small constant fraction of exclusions permits either direction.
+
 [One local question](sampling/MASS_CUT.md) is equivalent to linear comparisons. Mark 78% in each direction and seek any safe group of marked labels of rank at most 14% of its size, paying by output size.
 
 [Fractional pools](sampling/FRACTIONAL_POOLS.md) allow overlapping safe groups at a 29.15% weighted rank budget. Odd-cycle examples pass this test and fail the earlier single-pool test on the same transcript.

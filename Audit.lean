@@ -6056,3 +6056,9 @@ open LinearMatroid
 #print axioms LinearMatroid.MassCut.signedProgress
 #print axioms LinearMatroid.MassCut.progress
 #print axioms LinearMatroid.MassCut.marked
+#print axioms LinearMatroid.PoolCredit.accounting
+#print axioms LinearMatroid.PoolCredit.bound
+#print axioms LinearMatroid.PoolCredit.surplus
+#print axioms LinearMatroid.PoolCredit.real
+#print axioms LinearMatroid.PoolCredit.debit
+#print axioms LinearMatroid.PoolCredit.interval

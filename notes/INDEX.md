@@ -831,6 +831,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PLANTED_SPLIT`](lower-bounds/PLANTED_SPLIT.md) — Choosing even one listed reference and split can require sorting cost
 * [`POLAR_REPAIR`](repair/POLAR_REPAIR.md) — Repair by forcing the confident guesses twice
 * [`POOLED_ROWS`](graphic/POOLED_ROWS.md) — Two support occurrences per row, averaged over a class
+* [`POOL_CREDIT`](sampling/POOL_CREDIT.md) — One unmarked group suffices in a prescribed direction
 * [`POOL_CUTS`](projections/POOL_CUTS.md) — Intersecting winner lists across cuts
 * [`POOL_FEEDBACK`](sampling/POOL_FEEDBACK.md) — Use the certificate again inside the sample
 * [`POOL_PIVOT`](graphic/POOL_PIVOT.md) — Discovering supports along arbitrarily long predecessor chains
