@@ -6153,3 +6153,9 @@ open LinearMatroid
 #print axioms LinearMatroid.MatrixRepair.shared
 #print axioms LinearMatroid.MatrixRepair.refineBound
 #print axioms LinearMatroid.MatrixRepair.nested
+#print axioms LinearMatroid.AnchorSquare.eqn
+#print axioms LinearMatroid.AnchorSquare.balance
+#print axioms LinearMatroid.AnchorSquare.shared
+#print axioms LinearMatroid.AnchorSquare.shore
+#print axioms LinearMatroid.AnchorSquare.mixed
+#print axioms LinearMatroid.AnchorSquare.mixedRanks

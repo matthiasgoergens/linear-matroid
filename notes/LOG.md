@@ -1,5 +1,7 @@
 # Research log
 
+[Sharing a cut without a field](repair/ANCHOR_SQUARE.md) proves the joint connectivity identity for two contractions and gives a two-filter algorithm for any mixed deletion and contraction proxy.
+
 [Two quotient filters over any field](repair/MATRIX_REPAIR.md) give coefficient 4 under the original block condition for representable matroids. A refinement inequality nests the scales for all matroids.
 
 [Solve one order and sample the other](repair/ORDERED_REPAIR.md) gives a linear comparison criterion with coefficient 4 using summed costs of ordered slices.

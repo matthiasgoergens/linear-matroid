@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ANCHOR_SQUARE`](ANCHOR_SQUARE.md) — Sharing a cut without a field
 * [`BINARY_MARGIN`](BINARY_MARGIN.md) — Switch direction after every test
 * [`BINARY_ROWS`](BINARY_ROWS.md) — When a whole key wins or loses together
 * [`BINARY_TESTS`](BINARY_TESTS.md) — Adaptive tests for all-or-nothing keys

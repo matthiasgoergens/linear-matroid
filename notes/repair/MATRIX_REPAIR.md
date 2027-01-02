@@ -1,5 +1,7 @@
 # A shared cut for two filters over any field
 
+[Four contractions](ANCHOR_SQUARE.md) give a field-free proof of the shared cut inequality and a mixed-minor version for arbitrary matroids.
+
 For matroids representable over any field we can obtain the
 coefficient **4** of [ordered repair](ORDERED_REPAIR.md) under
 the **original block condition**. There is no cheap ordered

@@ -39,6 +39,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ANCHOR_LINKS`](projections/ANCHOR_LINKS.md) — All short releases from sampled winners and their nominees
 * [`ANCHOR_RADIUS`](ideals/ANCHOR_RADIUS.md) — One comparison per outsider is minimax against full slot information
 * [`ANCHOR_ROUNDS`](boundaries/ANCHOR_ROUNDS.md) — Replace the comparison height by a polylogarithm
+* [`ANCHOR_SQUARE`](repair/ANCHOR_SQUARE.md) — Sharing a cut without a field
 * [`ANSWER_ROWS`](exchanges/ANSWER_ROWS.md) — Packing comparisons forced in opposite directions by two answers
 * [`ANTICHAIN_LIFT`](exchanges/ANTICHAIN_LIFT.md) — Local optima on overlapping connected antichains determine the answer
 * [`AREA_GAIN`](ideals/AREA_GAIN.md) — Pricing comparisons by the area they save
