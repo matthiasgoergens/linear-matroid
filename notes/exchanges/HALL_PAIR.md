@@ -1,5 +1,7 @@
 # Two targets always have distinct partners
 
+[Seven columns](NESTED_SCANS.md) obstruct iterating nested scans with a fixed second order.
+
 [Reverse basis scans](HALL_REVERSE.md) give a rank invariant for longer runs, with a five-label obstruction to their public legality.
 
 **Theorem.** Let P be any public strict order, A a stronger strict

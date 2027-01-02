@@ -5646,3 +5646,10 @@ open LinearMatroid
 #print axioms LinearMatroid.HallCut.transferSize
 #print axioms LinearMatroid.HallPair.twoTargets
 #print axioms LinearMatroid.HallReverse.reverseRun
+#print axioms LinearMatroid.HallReorder.transport
+#print axioms LinearMatroid.HallReorder.subset
+#print axioms LinearMatroid.NestedScans.matroid
+#print axioms LinearMatroid.NestedScans.second
+#print axioms LinearMatroid.NestedScans.obstruction
+#print axioms LinearMatroid.NestedScans.repair
+#print axioms LinearMatroid.HallReorder.delay

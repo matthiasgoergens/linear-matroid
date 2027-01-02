@@ -1336,3 +1336,5 @@ import LinearMatroid.HallLoop
 import LinearMatroid.HallCut
 import LinearMatroid.HallPair
 import LinearMatroid.HallReverse
+import LinearMatroid.HallReorder
+import LinearMatroid.NestedScans

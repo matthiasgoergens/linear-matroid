@@ -1,5 +1,7 @@
 # Research log
 
+[Nested scans](exchanges/NESTED_SCANS.md) fail for three targets on seven binary columns. One swap repairs the example. Reordering the second answer cell also strengthens the single-cycle obstruction.
+
 [Reverse basis scans](exchanges/HALL_REVERSE.md) give distinct partners and forced comparisons. A five-label binary example defeats every pivot choice for the public exchange requirement.
 
 [Two targets always have distinct partners](exchanges/HALL_PAIR.md) in arbitrary rank. Lean verifies the full two-scan proof. Together with the two-winner result this proves one-sided matching through rank five.

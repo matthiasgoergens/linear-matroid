@@ -1,5 +1,7 @@
 # Reusing a branch on a single cycle
 
+[Reordering](NESTED_SCANS.md#a-stronger-single-cycle-restriction) forces a later losing exchange for every second-cell maximal cycle column.
+
 Use the [forest notation](HALL_FOREST.md). We study a minimal
 deficient set C of columns in the auxiliary graph joining x in X to
 its weak A-ancestors B(x) in T. Write W for its neighbours. The
