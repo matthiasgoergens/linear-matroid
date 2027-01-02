@@ -15,6 +15,7 @@
 * [`CONNECTED_ANTICHAIN`](CONNECTED_ANTICHAIN.md) — Resolving overlaps by the extremes of a connected antichain
 * [`CROSSING_PAIRS`](CROSSING_PAIRS.md) — Deleting a vanishing fraction can destroy every disagreement pair
 * [`DENSE_SPLIT`](DENSE_SPLIT.md) — A single hole defeats cheap splitting
+* [`DIRECTED_PROBES`](DIRECTED_PROBES.md) — Removing the logarithm from sorted exchange rows
 * [`DIRECT_EXCHANGE`](DIRECT_EXCHANGE.md) — Every changed winner has a changed neighbour
 * [`DOT_CELLS`](DOT_CELLS.md) — One matching inside two exchange partitions
 * [`DOT_LAYERS`](DOT_LAYERS.md) — What an exceptional set can disconnect

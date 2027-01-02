@@ -1,5 +1,7 @@
 # Linear comparisons from locally sorted exchange neighbourhoods
 
+[Directed probes](DIRECTED_PROBES.md) now give O(nk) deterministic comparisons, even when each edge appears at only one endpoint.
+
 [One endpoint suffices](ORIENTED_ROWS.md) for every exchange pair. The two row bills can differ by a linear factor.
 
 Fix an arbitrary matroid and a known partial order P. We minimise

@@ -5618,3 +5618,4 @@ open LinearMatroid
 #print axioms LinearMatroid.LocalRows.tieNest
 #print axioms LinearMatroid.LocalRows.halve
 #print axioms LinearMatroid.OrientedRows.charge
+#print axioms LinearMatroid.DirectedProbe.pass

@@ -1323,3 +1323,4 @@ import LinearMatroid.ChainBridges
 import LinearMatroid.ChainLosers
 import LinearMatroid.LocalRows
 import LinearMatroid.OrientedRows
+import LinearMatroid.DirectedProbe

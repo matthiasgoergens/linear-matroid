@@ -282,6 +282,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DEPTH_SCAN`](layouts/DEPTH_SCAN.md) — All prefix bases at bounded layout deficit
 * [`DESCENT`](heaps/DESCENT.md) — A sparse sample for arbitrary two-ended trees
 * [`DIRECT`](heaps/DIRECT.md) — Executable elementary two-ended solver
+* [`DIRECTED_PROBES`](exchanges/DIRECTED_PROBES.md) — Removing the logarithm from sorted exchange rows
 * [`DIRECTED_ROUNDING`](projections/DIRECTED_ROUNDING.md) — Round toward the cheaper endpoint
 * [`DIRECT_EXCHANGE`](exchanges/DIRECT_EXCHANGE.md) — Every changed winner has a changed neighbour
 * [`DIRECT_GAPS`](pivots/DIRECT_GAPS.md) — Go straight to the final gaps

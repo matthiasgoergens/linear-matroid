@@ -1,5 +1,7 @@
 # An exchange pair needs a sorted list at only one end
 
+[Directed probes](DIRECTED_PROBES.md) improve the bound to O(nk) by charging failed searches to discarded basis records.
+
 Minimise in an arbitrary matroid. The current strict comparison order
 is P, with public tie breaking. All work except comparisons is free.
 Draw the [possible exchange graph](SWAP_COMPONENTS.md) G. A row at x
