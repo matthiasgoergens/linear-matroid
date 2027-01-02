@@ -1,5 +1,7 @@
 # Research log
 
+[One random anchor](prediction/ANCHOR_BALLOT.md) gives a linear cost tournament for approximate bases and an exact expected bound that adapts to each candidate’s error and public weight.
+
 [Common pivots](prediction/COMMON_PIVOT.md) charge a constant per hidden deletion for two-sided extrema. A uniform matroid rules out small fixed flat libraries even with arbitrary thresholds.
 
 [Sampling requests](prediction/BLOCKER_SAMPLE.md) uses two transversal bases to find distinct extrema behind a growing hidden set of blockers.

@@ -28,6 +28,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ALTERNATING_PEEL`](pivots/ALTERNATING_PEEL.md) — The depth term is necessary for ordered partitions
 * [`AMBIGUOUS_FLOOD`](general/AMBIGUOUS_FLOOD.md) — Ask for advice only when a block test is ambiguous
 * [`ANCHORED_FOREST`](pivots/ANCHORED_FOREST.md) — Pay only for components that still need an address
+* [`ANCHOR_BALLOT`](prediction/ANCHOR_BALLOT.md) — One random anchor gives a linear cost tournament
 * [`ANCHOR_BARRIER`](prediction/ANCHOR_BARRIER.md) — Exactly how many labels must a duel inspect with prescribed anchors?
 * [`ANCHOR_BRIDGE`](projections/ANCHOR_BRIDGE.md) — One price from anywhere in the witness
 * [`ANCHOR_CHAIN`](heaps/ANCHOR_CHAIN.md) — Combining arbitrary local basis solvers with one nested heap

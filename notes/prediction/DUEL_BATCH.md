@@ -1,5 +1,7 @@
 # Linear lists of approximate bases
 
+[One random anchor](ANCHOR_BALLOT.md) gives bounded-error prediction in O(L(k+1)) comparisons and exact Las Vegas recovery in expected O(n + L(k+1) + Pk), with P the general repair rate.
+
 Suppose a list of L ≥ 1 bases of an n-element matroid contains a
 basis missing at most k winners. We need no indication which one.
 

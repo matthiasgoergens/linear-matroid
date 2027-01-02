@@ -5904,3 +5904,7 @@ open LinearMatroid
 #print axioms LinearMatroid.CommonPivot.certify
 #print axioms LinearMatroid.CommonPivot.count
 #print axioms LinearMatroid.CommonPivot.discrepancy
+#print axioms LinearMatroid.AnchorBallot.search
+#print axioms LinearMatroid.AnchorBallot.one
+#print axioms LinearMatroid.AnchorBallot.admission
+#print axioms LinearMatroid.AnchorBallot.credit

@@ -1,5 +1,7 @@
 # Putting outsiders in the wrong gaps, safely
 
+[One random anchor](ANCHOR_BALLOT.md) suffices for a bounded-error duel with a constant fractional gap, using fewer than twice the anchor count in comparisons.
+
 [A directed cut](DUEL_CUT.md) gives linear comparison duels for small maximum cuts or large median cuts. Greedy joint extensions expose the paired case.
 
 [Parallel sampling](PARALLEL_SLOTS.md) gives a round trade-off and a linear expected comparison bound for a single threshold in logarithmic rounds.
