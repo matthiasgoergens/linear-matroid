@@ -1,5 +1,7 @@
 # Research log
 
+[Adjacent swaps in a Hall test](exchanges/HALL_SWITCH.md) let different groups of nonpartners use separate orders. Lean checks the swap witness and injection. Any failure needs a connected deficient set of at least three columns.
+
 [Local Hall tests](exchanges/LOCAL_HALL.md) need delay only across possible exchanges between winners. Lean checks the stronger inequality. A connected graphic family separates the nesting tests by a linear gap.
 
 [One-sided Hall matching](exchanges/HALL_DELAY.md) holds when the first answer order restricted to its winners is an interval order. Omitting rows to achieve nesting bounds the matching defect. This lets a prediction skip a small exceptional vertex set.

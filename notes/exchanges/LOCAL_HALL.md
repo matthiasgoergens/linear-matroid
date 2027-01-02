@@ -1,5 +1,7 @@
 # Which winners actually need delaying?
 
+[Adjacent swaps](HALL_SWITCH.md) narrow the required arcs further and let different groups use separate orders.
+
 Use the [one-sided Hall problem](HALL_DELAY.md) with public order P,
 first basis G and its answer order A, and second order p with basis H.
 For S ⊆ G−H put T = G−S. Count as neighbours of S the distinct x in H
