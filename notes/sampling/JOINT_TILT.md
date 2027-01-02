@@ -1,5 +1,7 @@
 # Edit both sides of a Karger sample in one pass
 
+[Editing unequal rates](BAND_EDIT.md) gives a transfer inequality across product laws and crosses the single-rate barrier.
+
 [Matching rates to survival](MATCHED_RATES.md) improves the sufficient retention fraction below to 72.7% using one product sample.
 
 **Sufficient condition for expected linear comparisons on all

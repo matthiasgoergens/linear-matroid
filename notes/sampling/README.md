@@ -3,6 +3,7 @@
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
 * [`ARRIVAL_VOLUME`](ARRIVAL_VOLUME.md) — How many labels must recursive Karger filtering send to a solver?
+* [`BAND_EDIT`](BAND_EDIT.md) — Compare two sampling experiments and pay for one
 * [`BASIS_VOLUME`](BASIS_VOLUME.md) — Pay only for the logarithm of the number of bases
 * [`BLOCKED_EDGES`](BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample
 * [`BLOCK_SPONSOR`](BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases

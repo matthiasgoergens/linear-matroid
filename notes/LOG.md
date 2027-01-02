@@ -1,5 +1,7 @@
 # Research log
 
+[Editing the matched sample](sampling/BAND_EDIT.md) crosses the 70.94% scalar barrier. Coupling two product laws while paying for one yields 70.938% sufficient retention.
+
 [Predicting only uncertain sample bits](sampling/TRIM_REPLAY.md) lowers sufficient two-base retention to 70.95%. A two-point obstruction rules out 70.94% from these scalar constraints for all nondecreasing rates with nonincreasing rate-to-survival ratio.
 
 [Bounded insertions](sampling/DEEP_VICTIMS.md) find almost every sample-sensitive survivor at arbitrarily small additional recursive volume. The sufficient two-base retention threshold is now 71.1%.

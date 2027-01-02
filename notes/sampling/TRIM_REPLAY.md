@@ -1,5 +1,7 @@
 # Predict only the uncertain part of the sample
 
+[A second sampling experiment](BAND_EDIT.md) crosses the scalar barrier below by exploiting rank monotonicity across two laws.
+
 **70.95% retention suffices on two bases.** The earlier
 [bounded insertion argument](DEEP_VICTIMS.md) needed 71.1%.
 There is also a barrier at **70.94%** for the numerical argument,

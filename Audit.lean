@@ -5983,3 +5983,8 @@ open LinearMatroid
 #print axioms LinearMatroid.TrimReplay.weights
 #print axioms LinearMatroid.TrimReplay.before
 #print axioms LinearMatroid.TrimReplay.afterCap
+#print axioms LinearMatroid.BandEdit.transfer
+#print axioms LinearMatroid.BandEdit.lipschitz
+#print axioms LinearMatroid.BandEdit.penalty
+#print axioms LinearMatroid.BandEdit.margin
+#print axioms LinearMatroid.BandEdit.surplus

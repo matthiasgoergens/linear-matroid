@@ -56,6 +56,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BACKWARD_PROBE`](batches/BACKWARD_PROBE.md) — A later obstruction predicts an earlier probe
 * [`BALL_PREDICTION`](channels/BALL_PREDICTION.md) — Use balls of nearby mask bits to predict winners
 * [`BANDWIDTH`](batches/BANDWIDTH.md) — Recover short paths instead of listing improving exchanges
+* [`BAND_EDIT`](sampling/BAND_EDIT.md) — Compare two sampling experiments and pay for one
 * [`BAND_SWEEP`](lower-bounds/BAND_SWEEP.md) — Two tests per step remove the iterated logarithm
 * [`BASIS_PRICE`](rivals/BASIS_PRICE.md) — Pricing whole bases and conditioning on hidden groups
 * [`BASIS_VOLUME`](sampling/BASIS_VOLUME.md) — Pay only for the logarithm of the number of bases
