@@ -1424,3 +1424,4 @@ import LinearMatroid.CubeSearch
 import LinearMatroid.DiagonalRepair
 import LinearMatroid.JumpRepair
 import LinearMatroid.CutCopies
+import LinearMatroid.SmallPatchCopies

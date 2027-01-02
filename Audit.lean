@@ -6133,3 +6133,12 @@ open LinearMatroid
 #print axioms LinearMatroid.CutCopies.prefixFree
 #print axioms LinearMatroid.CutCopies.copied
 #print axioms LinearMatroid.CutCopies.restore
+#print axioms LinearMatroid.SmallPatchCopies.free
+#print axioms LinearMatroid.SmallPatchCopies.slots
+#print axioms LinearMatroid.SmallPatchCopies.spanning
+#print axioms LinearMatroid.SmallPatchCopies.loopOver
+#print axioms LinearMatroid.SmallPatchCopies.contract
+#print axioms LinearMatroid.SmallPatchCopies.trace
+#print axioms LinearMatroid.SmallPatchCopies.reserve
+#print axioms LinearMatroid.SmallPatchCopies.recover
+#print axioms LinearMatroid.SmallPatchCopies.connectivity

@@ -1185,6 +1185,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SLOT_PRIORITY`](ideals/SLOT_PRIORITY.md) — What if we skip sorting the anchors?
 * [`SLOT_TRANSFER`](ideals/SLOT_TRANSFER.md) — One comparison per outsider transfers every prefix bound
 * [`SLOT_TRANSPOSE`](heaps/SLOT_TRANSPOSE.md) — When eligible jobs form a laminar family
+* [`SMALL_PATCH_COPIES`](repair/SMALL_PATCH_COPIES.md) — Three copies survive local pruning at an optimal block size
 * [`SMALL_STABLE`](projections/SMALL_STABLE.md) — Find every small stable pivot batch in one deterministic pass
 * [`SMOOTH_COLOURS`](projections/SMOOTH_COLOURS.md) — All fixed-size releases for arbitrarily small recursive volume
 * [`SMOOTH_RELEASE`](projections/SMOOTH_RELEASE.md) — A small training set and exact singleton predictions

@@ -1,5 +1,7 @@
 # Three copies of every future cut
 
+[Small patch closure](SMALL_PATCH_COPIES.md) strengthens this example to optimal partitions and repeated local reductions for sparse samples.
+
 Can the [diagonal filters](DIAGONAL_REPAIR.md) share the cost of
 one future cut between the sample calls and the residual? Even
 arbitrarily sparse samples can retain **three full copies**. This

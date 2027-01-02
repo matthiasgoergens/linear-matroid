@@ -1,5 +1,7 @@
 # Research log
 
+[Three copies after patch closure](repair/SMALL_PATCH_COPIES.md) forces simultaneous cut duplication at an optimal block size, even after arbitrarily many small endpoint solves.
+
 [Three copies of every future cut](repair/CUT_COPIES.md) shows that both samples and the residual can retain every coarser cut simultaneously, even with arbitrarily high connectivity.
 
 [Sending samples two stages ahead](repair/JUMP_REPAIR.md) lowers the interaction coefficient to √24 and gives a matching limit for full binary accounting.
