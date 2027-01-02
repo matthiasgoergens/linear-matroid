@@ -1,5 +1,7 @@
 # Research log
 
+[Deadline probes](exchanges/DEADLINE_PROBE.md) choose the best predecessor support for each proposed endpoint pair in three batches. One request per row can beat all pairwise links.
+
 [Deadline trees](exchanges/DEADLINE_TREE.md) use a maximum spanning tree to choose predecessor rows and propagate later prices. A chain can increase three reports to all k.
 
 [Third-neighbour deadlines](exchanges/THIRD_DEADLINE.md) certify changes on arbitrary matroids with one two-contact solve per orientation. Two matchings at the optimum bound the errors, even for dense changed graphs.

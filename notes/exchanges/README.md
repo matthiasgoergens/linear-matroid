@@ -18,6 +18,7 @@
 * [`CONFLICT_SCAN`](CONFLICT_SCAN.md) — Test many incompatible pairs in one scan
 * [`CONNECTED_ANTICHAIN`](CONNECTED_ANTICHAIN.md) — Resolving overlaps by the extremes of a connected antichain
 * [`CROSSING_PAIRS`](CROSSING_PAIRS.md) — Deleting a vanishing fraction can destroy every disagreement pair
+* [`DEADLINE_PROBE`](DEADLINE_PROBE.md) — Two endpoints and any number of predecessors
 * [`DEADLINE_TREE`](DEADLINE_TREE.md) — Passing deadlines along a maximum spanning tree
 * [`DENSE_SPLIT`](DENSE_SPLIT.md) — A single hole defeats cheap splitting
 * [`DIRECTED_PROBES`](DIRECTED_PROBES.md) — Removing the logarithm from sorted exchange rows

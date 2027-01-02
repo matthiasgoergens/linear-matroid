@@ -1,5 +1,7 @@
 # Passing deadlines along a maximum spanning tree
 
+[Deadline probes](DEADLINE_PROBE.md) allow arbitrarily many predecessor rows for a specified pair of coordinates.
+
 The [third-neighbour pass](THIRD_DEADLINE.md) moves a row earlier
 when it sees too many cheap columns. Two such rows may have almost
 the same contacts. Using one as a predecessor can let the other keep
