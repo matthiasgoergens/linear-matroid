@@ -5830,3 +5830,8 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionPorts.lost
 #print axioms LinearMatroid.ProjectionPorts.simple
 #print axioms LinearMatroid.ProjectionPorts.pass
+#print axioms LinearMatroid.FrozenScreens.avoids
+#print axioms LinearMatroid.FrozenScreens.holes
+#print axioms LinearMatroid.FrozenScreens.blocks
+#print axioms LinearMatroid.FrozenScreens.bill
+#print axioms LinearMatroid.FrozenScreens.reserve
