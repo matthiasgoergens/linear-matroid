@@ -5653,3 +5653,6 @@ open LinearMatroid
 #print axioms LinearMatroid.NestedScans.obstruction
 #print axioms LinearMatroid.NestedScans.repair
 #print axioms LinearMatroid.HallReorder.delay
+#print axioms LinearMatroid.ScanBarrier.gate
+#print axioms LinearMatroid.ScanBarrier.start
+#print axioms LinearMatroid.ScanBarrier.loss

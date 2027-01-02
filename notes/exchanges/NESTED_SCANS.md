@@ -107,5 +107,5 @@ recomputes the table from the vectors and the first comparisons by
 enumerating orders. [HallReorder.lean](../../LinearMatroid/HallReorder.lean)
 proves the partner transfer and the stable order construction.
 The application to the cycle uses the earlier written graph argument.
-The example leaves open whether some choice of second order always
-permits nested scans.
+A [connected binary family](SCAN_BARRIER.md) rules out this repair
+in general, even with independently chosen second orders.

@@ -79,6 +79,7 @@
 * [`RESTORE_TEST`](RESTORE_TEST.md) — Setting matched pairs aside without a common basis
 * [`ROBUST_CELLS`](ROBUST_CELLS.md) — Robust matching when one order puts its basis first
 * [`ROW_WINDOW`](ROW_WINDOW.md) — Testing entire rows in disjoint windows
+* [`SCAN_BARRIER`](SCAN_BARRIER.md) — Even reordered nested scans can lose half the targets
 * [`SCAN_CREDIT`](SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
 * [`SCORE_LAYERS`](SCORE_LAYERS.md) — Guess a level for each label and pay for distance moved
 * [`SEED_COMPONENTS`](SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions

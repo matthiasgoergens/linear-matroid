@@ -1031,6 +1031,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SCALE_BARRIER`](rivals/SCALE_BARRIER.md) — Why one set of Gaussian mask prices pays for every scale
 * [`SCALE_REPAIR`](repair/SCALE_REPAIR.md) — Repair at progressively finer accuracy
 * [`SCAN_ADVICE`](general/SCAN_ADVICE.md) — How much must we learn before choosing the scans?
+* [`SCAN_BARRIER`](exchanges/SCAN_BARRIER.md) — Even reordered nested scans can lose half the targets
 * [`SCAN_CREDIT`](exchanges/SCAN_CREDIT.md) — Credit the other side of a Hall obstruction
 * [`SCAN_ROUNDS`](lower-bounds/SCAN_ROUNDS.md) — How many times must we choose new scans?
 * [`SCOPE_PRICES`](general/SCOPE_PRICES.md) — Local price searches on overlapping sets

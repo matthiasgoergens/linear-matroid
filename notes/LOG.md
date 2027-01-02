@@ -1,5 +1,7 @@
 # Research log
 
+[Reordered nested scans](exchanges/SCAN_BARRIER.md) can lose nearly half the targets on connected binary matroids even with independently chosen orders. Separate witnesses match everything.
+
 [Nested scans](exchanges/NESTED_SCANS.md) fail for three targets on seven binary columns. One swap repairs the example. Reordering the second answer cell also strengthens the single-cycle obstruction.
 
 [Reverse basis scans](exchanges/HALL_REVERSE.md) give distinct partners and forced comparisons. A five-label binary example defeats every pivot choice for the public exchange requirement.
