@@ -133,6 +133,9 @@ and maxima, preferring infinite scores. There is a full optimum
 among them. The fixed-optimum argument in the field proof bounds
 the expected number of trials by O(q). The feasibility check can also be omitted by charging
 unsuccessful trials to the [fixed failure witnesses](SPARSE_ROUTE.md#why-even-unsuccessful-trials-are-cheap).
+The prototype uses this shortcut. Skip splits with both children
+represented, and **include the incumbent** in the final maximum
+because every trial may be strictly worse.
 
 ## Searching for a mate after forcing z
 

@@ -145,19 +145,12 @@ def solve(rank, dates, ids, targets, least, greatest, rng):
         omit = keys - set(sub)
         ans = rec(lambda s: rk(s | omit) - len(omit), sample, sub)
         at = misses(rk, keys, [job(i,*ab) for i,ab in enumerate(ans)], least)
-        options = []
-        for i, j in enumerate(at):
-            if j is None or j in sub:
-                continue
-            pool = {root, *split[j], *ans[i]}
-            options.extend((i, job(i,a,b)) for a,b in combinations(pool,2))
-        score = misses(rk, keys, [t for _,t in options], least)
-        cmp = least([{at[i], d} for (i,_),d in zip(options,score,strict=True) if d is not None])
-        it = iter(cmp)
-        improve = {i for (i,_),d in zip(options,score,strict=True)
-                   if d is None or (next(it) == at[i] and d != at[i])}
+        # Even without improvement, j is then a fixed global failure.
+        # The block hits a witness of that split, so its expected size
+        # is bounded without scoring any local feasibility pairs.
+        probe = {i for i, j in enumerate(at) if j is not None and j not in sub}
         trials = []
-        for i in improve:
+        for i in probe:
             j = at[i]
             block = child[j] if j in child else missing[split[j][0]]
             trials.extend((i,z) for z in block)
@@ -168,12 +161,12 @@ def solve(rank, dates, ids, targets, least, greatest, rng):
         mates = route(rows, vertices, keys, bad, least, greatest, rng)
         jobs = [job(i,z,b) for (i,z),b in zip(trials,mates,strict=True)]
         scores = misses(rk, keys, jobs, least)
-        buckets = {i: {} for i in improve}
+        buckets = {i: {at[i]: ans[i]} for i in probe}
         for (i,z),b,d in zip(trials,mates,scores,strict=True):
             buckets[i][d] = z,b
-        live = [i for i in improve if None not in buckets[i]]
+        live = [i for i in probe if None not in buckets[i]]
         winners = dict(zip(live, greatest([set(buckets[i]) for i in live]), strict=True))
-        for i in improve:
+        for i in probe:
             ans[i] = buckets[i][winners.get(i)]
         return ans
 

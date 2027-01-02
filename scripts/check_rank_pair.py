@@ -47,7 +47,7 @@ def verify(rk, dates, ids, targets, rng, detailed=False):
         return k+1
     for x,(a,b) in enumerate(ans):
         got = score(x,a,b)
-        assert got == max(score(x,u,v) for u in ids for v in ids if u <= v), (x,a,b,rows)
+        assert got == max(score(x,u,v) for u in ids for v in ids if u <= v), (x,a,b,dates)
     if detailed:
         data = table(rk, set(dates), ids, least)
         tree,_ = build(data, ids, dates, least, greatest, rng)
