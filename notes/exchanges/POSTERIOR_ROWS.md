@@ -1,5 +1,7 @@
 # Paying for rows after seeing the prediction
 
+[A linear advice bound](../lower-bounds/SWITCH_ADVICE.md) applies to both sparse forecasts and fractional prices before preparation.
+
 [Switch prices](../lower-bounds/SWITCH_PRICES.md) shows why the optimum basis alone may not specify either fractional list.
 
 In [row variation](ROW_VARIATION.md) we can bound the damage a row

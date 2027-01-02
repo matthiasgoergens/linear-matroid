@@ -1,5 +1,7 @@
 # Research log
 
+[Switch advice](lower-bounds/SWITCH_ADVICE.md) proves a linear tradeoff between preliminary comparisons and bits beyond the answer for both posterior prediction criteria, even on connected binary matroids.
+
 [Switch prices](lower-bounds/SWITCH_PRICES.md) proves a sharp Θ(log log n) extra advice bound for fractional lists on a transversal family and gives deterministic matching discovery.
 
 [Posterior row probes](exchanges/POSTERIOR_ROWS.md) allow input-specific prices and sparse forecasts. For single comparisons a fractional overlap condition suffices without any record size bound.

@@ -1,5 +1,7 @@
 # How many different price lists does one basis need?
 
+[Many blocks](SWITCH_ADVICE.md) require linear extra advice or linear preliminary comparisons, even on simple connected binary matroids.
+
 For the [fractional overlap condition](../exchanges/POSTERIOR_ROWS.md#two-applications),
 the optimum basis can be too little information to specify even
 one side of the product. On a transversal family **Θ(log log n)

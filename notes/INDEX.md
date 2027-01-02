@@ -1196,6 +1196,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SWING_LAYERS`](ideals/SWING_LAYERS.md) — Charging prefix deficits to simultaneous switches
 * [`SWING_PEEL`](prices/SWING_PEEL.md) — Insert some labels and peel the rest
 * [`SWING_SAMPLE`](prices/SWING_SAMPLE.md) — How much of a sorted sample can we afford to lose?
+* [`SWITCH_ADVICE`](lower-bounds/SWITCH_ADVICE.md) — A linear tradeoff between preliminary comparisons and extra advice
 * [`SWITCH_BARRIER`](pivots/SWITCH_BARRIER.md) — One switch per label can still cost a double logarithm
 * [`SWITCH_COVER`](prediction/SWITCH_COVER.md) — One error budget across a whole tree of changing bases
 * [`SWITCH_LISTS`](certificates/SWITCH_LISTS.md) — Trim an assignment from both ends

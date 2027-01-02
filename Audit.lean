@@ -5693,3 +5693,10 @@ open LinearMatroid
 #print axioms LinearMatroid.SwitchPrices.dot
 #print axioms LinearMatroid.SwitchPrices.force
 #print axioms LinearMatroid.SwitchPrices.menu
+#print axioms LinearMatroid.SwitchAdvice.constSum
+#print axioms LinearMatroid.SwitchAdvice.step
+#print axioms LinearMatroid.SwitchAdvice.hits
+#print axioms LinearMatroid.SwitchAdvice.avoid
+#print axioms LinearMatroid.SwitchAdvice.member
+#print axioms LinearMatroid.SwitchAdvice.exponential
+#print axioms LinearMatroid.SwitchAdvice.retained
