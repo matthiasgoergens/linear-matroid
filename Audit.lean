@@ -6113,3 +6113,10 @@ open LinearMatroid
 #print axioms LinearMatroid.CubeSearch.rectangles
 #print axioms LinearMatroid.CubeSearch.unionBound
 #print axioms LinearMatroid.CubeSearch.depth
+#print axioms LinearMatroid.DiagonalRepair.triangle
+#print axioms LinearMatroid.DiagonalRepair.average
+#print axioms LinearMatroid.DiagonalRepair.ordered
+#print axioms LinearMatroid.DiagonalRepair.five
+#print axioms LinearMatroid.DiagonalRepair.level
+#print axioms LinearMatroid.DiagonalRepair.volume
+#print axioms LinearMatroid.DiagonalRepair.frontier

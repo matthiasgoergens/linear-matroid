@@ -1,5 +1,7 @@
 # How much does it cost to ignore the interleaving?
 
+[Five calls spend three cuts](../repair/DIAGONAL_REPAIR.md) lowers the sufficient interaction exponent from √32 to 4√log₂ 3 by averaging the same future cut across all descendants.
+
 [Overlapping envelopes](ENVELOPE_COVER.md) give an interleaving bound after arbitrary comparisons via fractional covers.
 
 [Interleaving diameter](../general/PACKED_FUTURE.md#a-sharp-interleaving-bound)

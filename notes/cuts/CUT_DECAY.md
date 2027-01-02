@@ -1,5 +1,7 @@
 # Halving the interaction between cells
 
+[Five calls spend three cuts](../repair/DIAGONAL_REPAIR.md) lowers the sufficient interaction exponent from √32 to 4√log₂ 3 by averaging the same future cut across all descendants.
+
 **Update.** [Zeros-first refinement](ZERO_FIRST.md) proves the additive
 bound and K ≤ 2s for every matroid. It orders equal-count signatures
 with zeros first, reversing the previous bit convention.

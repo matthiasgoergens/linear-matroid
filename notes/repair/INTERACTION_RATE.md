@@ -1,5 +1,7 @@
 # How weak must interactions be for linear comparisons?
 
+[Five calls spend three cuts](DIAGONAL_REPAIR.md) lowers the sufficient interaction exponent from √32 to 4√log₂ 3 by averaging the same future cut across all descendants.
+
 For a matroid M on n labels define K(b) by partitioning the labels
 into blocks of size at most b. Minimise, over such partitions, the
 maximum connectivity r(X)+r(E−X)−r(E) of a union X of blocks.

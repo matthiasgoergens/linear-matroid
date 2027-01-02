@@ -298,6 +298,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DEPTH_FIRST`](interleavings/DEPTH_FIRST.md) — The price of keeping subtrees together
 * [`DEPTH_SCAN`](layouts/DEPTH_SCAN.md) — All prefix bases at bounded layout deficit
 * [`DESCENT`](heaps/DESCENT.md) — A sparse sample for arbitrary two-ended trees
+* [`DIAGONAL_REPAIR`](repair/DIAGONAL_REPAIR.md) — Five recursive calls spend only three cuts
 * [`DIRECT`](heaps/DIRECT.md) — Executable elementary two-ended solver
 * [`DIRECTED_PROBES`](exchanges/DIRECTED_PROBES.md) — Removing the logarithm from sorted exchange rows
 * [`DIRECTED_ROUNDING`](projections/DIRECTED_ROUNDING.md) — Round toward the cheaper endpoint

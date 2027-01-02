@@ -1,5 +1,7 @@
 # A sharp hierarchy of corrections to the square repair schedule
 
+[Five calls spend three cuts](DIAGONAL_REPAIR.md) lowers the sufficient interaction exponent from √32 to 4√log₂ 3 by averaging the same future cut across all descendants.
+
 The [radius schedule](../adaptive-tests/RADIUS_SCHEDULE.md) located
 the leading constant √32. We can settle the next term, including
 equality, and any fixed number of further logarithmic terms. This

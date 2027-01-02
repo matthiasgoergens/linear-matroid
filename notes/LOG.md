@@ -1,5 +1,7 @@
 # Research log
 
+[Five calls spend three cuts](repair/DIAGONAL_REPAIR.md) lowers the sufficient interaction exponent from √32 to 4√log₂ 3 by averaging the same future cut across all descendants.
+
 [Many exchangeable lists](entropy/CUBE_SEARCH.md) give an exact solver with one information bound for all adaptively chosen minors.
 
 [Exchangeable lists](entropy/EXCHANGE_VIEWS.md) force rare agreement between sparse suborders even when every matched pair can be swapped independently in a basis.
