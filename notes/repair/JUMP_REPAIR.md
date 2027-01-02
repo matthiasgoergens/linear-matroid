@@ -1,5 +1,7 @@
 # Send samples two stages ahead
 
+[Two quotient filters](MATRIX_REPAIR.md) lower the coefficient to 4 for representable matroids under the same block condition.
+
 [Three copies of every future cut](CUT_COPIES.md) proves sharpness of the separate one-step cut charges for given blocks, even with sparse sampling.
 
 The four sample calls together can duplicate a future cut. The

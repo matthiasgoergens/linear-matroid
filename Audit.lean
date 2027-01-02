@@ -6146,3 +6146,10 @@ open LinearMatroid
 #print axioms LinearMatroid.OrderedRepair.routeCount
 #print axioms LinearMatroid.OrderedRepair.split
 #print axioms LinearMatroid.OrderedRepair.volume
+#print axioms LinearMatroid.MatrixRepair.certify
+#print axioms LinearMatroid.MatrixRepair.extra
+#print axioms LinearMatroid.MatrixRepair.completion
+#print axioms LinearMatroid.MatrixRepair.projected
+#print axioms LinearMatroid.MatrixRepair.shared
+#print axioms LinearMatroid.MatrixRepair.refineBound
+#print axioms LinearMatroid.MatrixRepair.nested

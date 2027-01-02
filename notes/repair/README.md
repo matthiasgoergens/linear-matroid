@@ -30,6 +30,7 @@
 * [`JUMP_REPAIR`](JUMP_REPAIR.md) — Send samples two stages ahead
 * [`LATTICE_COLOUR`](LATTICE_COLOUR.md) — How many alarms can a lattice chain colour?
 * [`LOG_SCHEDULE`](LOG_SCHEDULE.md) — A sharp hierarchy of corrections to the square repair schedule
+* [`MATRIX_REPAIR`](MATRIX_REPAIR.md) — A shared cut for two filters over any field
 * [`ORDERED_REPAIR`](ORDERED_REPAIR.md) — Solve one order and sample the other
 * [`ORDER_REPAIR`](ORDER_REPAIR.md) — Using a solver with an unreliable order promise
 * [`PILOT_SQUARE`](PILOT_SQUARE.md) — Predict on one minor to choose another

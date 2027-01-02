@@ -652,6 +652,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MATCHED_RATES`](sampling/MATCHED_RATES.md) — Match the sampling rate to the probability of surviving
 * [`MATCHING_ADVICE`](lower-bounds/MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
 * [`MATCHING_PILOT`](certificates/MATCHING_PILOT.md) — Finding a small set of exceptions to a matroid split
+* [`MATRIX_REPAIR`](repair/MATRIX_REPAIR.md) — A shared cut for two filters over any field
 * [`MATRIX_ROUNDS`](lower-bounds/MATRIX_ROUNDS.md) — Hiding almost every bit through repeated matrix translations
 * [`MAX_OVERLAP`](projections/MAX_OVERLAP.md) — Maximal overlap can hide an arbitrary instance
 * [`MEDIAN_REPAIR`](sampling/MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats

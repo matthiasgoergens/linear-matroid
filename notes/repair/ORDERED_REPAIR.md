@@ -1,5 +1,7 @@
 # Solve one order and sample the other
 
+[Matrix repair](MATRIX_REPAIR.md) obtains coefficient 4 under the original block condition over any field and separates the two hypotheses even for binary matroids.
+
 For the [small patch examples](SMALL_PATCH_COPIES.md) a good
 maximising cut is easy to find once we can change the partition.
 Take a basis whose complement spans, using the two spanning shores.

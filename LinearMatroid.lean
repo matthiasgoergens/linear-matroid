@@ -1426,3 +1426,4 @@ import LinearMatroid.JumpRepair
 import LinearMatroid.CutCopies
 import LinearMatroid.SmallPatchCopies
 import LinearMatroid.OrderedRepair
+import LinearMatroid.MatrixRepair

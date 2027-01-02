@@ -1,5 +1,7 @@
 # Research log
 
+[Two quotient filters over any field](repair/MATRIX_REPAIR.md) give coefficient 4 under the original block condition for representable matroids. A refinement inequality nests the scales for all matroids.
+
 [Solve one order and sample the other](repair/ORDERED_REPAIR.md) gives a linear comparison criterion with coefficient 4 using summed costs of ordered slices.
 
 [Three copies after patch closure](repair/SMALL_PATCH_COPIES.md) forces simultaneous cut duplication at an optimal block size, even after arbitrarily many small endpoint solves.
