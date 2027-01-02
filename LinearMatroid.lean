@@ -1348,3 +1348,4 @@ import LinearMatroid.SwitchPrices
 import LinearMatroid.SwitchAdvice
 import LinearMatroid.DyadicPrices
 import LinearMatroid.WindowBatch
+import LinearMatroid.WindowSeeds

@@ -1,5 +1,7 @@
 # How many random bits buy the one-batch speedup?
 
+[Cyclic colours](../packets/WINDOW_SEEDS.md) give a logarithmic seed support threshold for noisy tree shuffles.
+
 In the [clone prediction problem](CLONE_BATCH.md), allow a menu of
 at most t possible comparison batches. The choice may use any
 distribution, and the decoder may use unlimited random bits. On each

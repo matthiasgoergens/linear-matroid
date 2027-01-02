@@ -1,5 +1,7 @@
 # One batch for noisy binary shuffles
 
+[Shared window seeds](WINDOW_SEEDS.md) give the sharp interpolation for any number of possible batches.
+
 Take a known binary tree with n distinct labels as leaves, in any
 shape. At each fork the two children can be concatenated in either
 order. Let d be the fewest labels to delete from an input order to

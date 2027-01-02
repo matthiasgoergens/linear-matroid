@@ -5718,3 +5718,12 @@ open LinearMatroid
 #print axioms LinearMatroid.WindowBatch.absorb
 #print axioms LinearMatroid.WindowBatch.dense
 #print axioms LinearMatroid.WindowBatch.hide
+#print axioms LinearMatroid.WindowSeeds.forkCharge
+#print axioms LinearMatroid.WindowSeeds.capped
+#print axioms LinearMatroid.WindowSeeds.budget
+#print axioms LinearMatroid.WindowSeeds.colour
+#print axioms LinearMatroid.WindowSeeds.exponent
+#print axioms LinearMatroid.WindowSeeds.redundant
+#print axioms LinearMatroid.WindowSeeds.pay
+#print axioms LinearMatroid.WindowSeeds.separated
+#print axioms LinearMatroid.WindowSeeds.hide

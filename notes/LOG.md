@@ -1,5 +1,7 @@
 # Research log
 
+[Shared window seeds](packets/WINDOW_SEEDS.md) give the sharp Θ(n + n log(D+2)/t) cost of one-batch prediction on noisy binary shuffles with at most t possible batches.
+
 [Window votes](packets/WINDOW_BATCH.md) use fewer than 3n nonadaptive random comparisons for expected O(d) error on noisy binary shuffles of any matroid. Fixed batches need Θ(n log(D+2)) for a deletion budget D.
 
 [Dyadic prices](exchanges/DYADIC_PRICES.md) separate fractional products from sorted rows on simple connected binary matroids. The sharp cap on a product contribution is logarithmic on this family.

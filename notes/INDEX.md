@@ -1320,6 +1320,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
 * [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?
 * [`WINDOW_SAMPLE`](exchanges/WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too
+* [`WINDOW_SEEDS`](packets/WINDOW_SEEDS.md) — How many random bits does a noisy tree need?
 * [`WINDOW_SWEEP`](rivals/WINDOW_SWEEP.md) — What all the comparisons together rule out
 * [`WINNER_WINDOW`](general/WINNER_WINDOW.md) — An exact batch with equal inclusion probabilities
 * [`WIRE_FORECAST`](prices/WIRE_FORECAST.md) — Saving a rejected rank on a wire
