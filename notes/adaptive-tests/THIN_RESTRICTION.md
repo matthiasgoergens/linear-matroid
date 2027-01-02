@@ -1,7 +1,7 @@
 # A prediction that can be contracted after deleting its exceptions
 
-[A single edited sample](../sampling/JOINT_TILT.md) lowers the two-base
-retention requirement to 73.5% in expectation.
+[Sampling at matched rates](../sampling/MATCHED_RATES.md) lowers the two-base
+retention requirement to 72.7% in expectation.
 
 [Optimal retention](BUCKET_RETENTION.md) has a closed formula for
 ordered buckets. General comparison transcripts can guarantee 99%

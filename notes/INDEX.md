@@ -631,6 +631,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MASK_TRANSPORT`](cuts/MASK_TRANSPORT.md) — Pairing basis disagreements by the cost of separating them
 * [`MASK_UNION`](channels/MASK_UNION.md) — Amplify rare bits before choosing neighbourhoods
 * [`MATCHED_CUT`](projections/MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
+* [`MATCHED_RATES`](sampling/MATCHED_RATES.md) — Match the sampling rate to the probability of surviving
 * [`MATCHING_ADVICE`](lower-bounds/MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
 * [`MATCHING_PILOT`](certificates/MATCHING_PILOT.md) — Finding a small set of exceptions to a matroid split
 * [`MATRIX_ROUNDS`](lower-bounds/MATRIX_ROUNDS.md) — Hiding almost every bit through repeated matrix translations

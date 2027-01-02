@@ -1,5 +1,7 @@
 # Edit both sides of a Karger sample in one pass
 
+[Matching rates to survival](MATCHED_RATES.md) improves the sufficient retention fraction below to 72.7% using one product sample.
+
 **Sufficient condition for expected linear comparisons on all
 matroids.** On every matroid presented as two disjoint bases of
 size r, in expected O(r) comparisons on every strict order, find

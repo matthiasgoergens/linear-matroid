@@ -5932,3 +5932,8 @@ open LinearMatroid
 #print axioms LinearMatroid.SelectiveTilt.pin
 #print axioms LinearMatroid.SelectiveTilt.spill
 #print axioms LinearMatroid.SelectiveTilt.conversion
+#print axioms LinearMatroid.MatchedRates.squeeze
+#print axioms LinearMatroid.MatchedRates.boundary
+#print axioms LinearMatroid.MatchedRates.excess
+#print axioms LinearMatroid.MatchedRates.ratio
+#print axioms LinearMatroid.MatchedRates.margin

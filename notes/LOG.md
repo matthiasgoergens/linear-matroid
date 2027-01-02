@@ -1,5 +1,7 @@
 # Research log
 
+[Matched sampling rates](sampling/MATCHED_RATES.md) use posterior survival probabilities to lower the sufficient two-base retention fraction to 72.7%.
+
 [Selective sampling](sampling/SELECTIVE_TILT.md) bounds what a smaller paid sample can reveal about a fair filter and what confident forecasts buy before sampling.
 
 [Quarter rank](sampling/QUARTER_FEEDBACK.md) forces a stable Karger filter and two hard forecasts on the exact record prior, one before and one after the sample solve.
