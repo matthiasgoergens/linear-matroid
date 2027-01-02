@@ -5824,3 +5824,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionCache.contract
 #print axioms LinearMatroid.ProjectionCache.anchor
 #print axioms LinearMatroid.ProjectionCache.bill
+#print axioms LinearMatroid.ProjectionPorts.room
+#print axioms LinearMatroid.ProjectionPorts.cancel
+#print axioms LinearMatroid.ProjectionPorts.expose
+#print axioms LinearMatroid.ProjectionPorts.lost
+#print axioms LinearMatroid.ProjectionPorts.simple
+#print axioms LinearMatroid.ProjectionPorts.pass
