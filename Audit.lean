@@ -5811,3 +5811,12 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionRoutes.sourceSum
 #print axioms LinearMatroid.ProjectionRoutes.charge
 #print axioms LinearMatroid.ProjectionRoutes.prediction
+#print axioms LinearMatroid.ProjectionFan.mono
+#print axioms LinearMatroid.ProjectionFan.add
+#print axioms LinearMatroid.ProjectionFan.constMass
+#print axioms LinearMatroid.ProjectionFan.swap
+#print axioms LinearMatroid.ProjectionFan.one
+#print axioms LinearMatroid.ProjectionFan.two
+#print axioms LinearMatroid.ProjectionFan.endpoint
+#print axioms LinearMatroid.ProjectionFan.fan
+#print axioms LinearMatroid.ProjectionFan.decay
