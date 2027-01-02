@@ -5636,3 +5636,5 @@ open LinearMatroid
 #print axioms LinearMatroid.HallStar.protect
 #print axioms LinearMatroid.HallForest.lift
 #print axioms LinearMatroid.HallForest.descent
+#print axioms LinearMatroid.HallForest.supply
+#print axioms LinearMatroid.HallLoop.obstruction

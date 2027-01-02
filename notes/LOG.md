@@ -1,5 +1,7 @@
 # Research log
 
+[Single-cycle Hall obstruction](exchanges/HALL_LOOP.md) uses overlapping branches. A minimal unicyclic failure needs a later losing exchange neighbour of the latest cycle column, before a column off the cycle.
+
 [Acyclic Hall incidence](exchanges/HALL_FOREST.md) forces an auxiliary matching in arbitrary rank. Recursive scans handle branching and arbitrarily long paths. Removing k columns to reach a forest costs at most k partners.
 
 [Many protected insertions](exchanges/HALL_STAR.md) exclude an arbitrary-rank family of Hall obstructions. A minimal failure needs at least two columns with multiple remaining ancestors.

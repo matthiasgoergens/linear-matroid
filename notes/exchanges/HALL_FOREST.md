@@ -1,5 +1,7 @@
 # Acyclic incidence forces the one-sided Hall bound
 
+[Branch reuse](HALL_LOOP.md) gives a further obstruction when there is exactly one cycle.
+
 Fix the [one-sided Hall test](HALL_TWO.md) S ⊆ G−H. The first answer
 order A extends the public order P. The second order p has basis H.
 Let T = G−S and X = H−N(S). A column x in X has no possible exchange

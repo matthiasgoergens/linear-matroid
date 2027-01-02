@@ -84,6 +84,27 @@ theorem incompatible {n m : Node α} {i : α} (e : link n m i)
     (x : fires M S n i) (y : fires M S m i) : False :=
   y.2.2 (Rank.smaller e x.2.1)
 
+/-- A branch with a single boundary supplies its connecting label. -/
+theorem supply (nodes : ι → Node α) (height : ι → Nat)
+    (incoming : ι → Mask α)
+    (valid : ∀ k, Valid M R A S p (nodes k))
+    (route : ∀ k i, candidate M S (nodes k) i → ¬ incoming k i →
+      ∃ m, height m < height k ∧ link (nodes k) (nodes m) i ∧
+        ∀ j, incoming m j → j = i)
+    (bad : ∀ k, ¬ partner M R A S p (nodes k).col)
+    (root : ι) : ∃ i, incoming root i ∧ fires M S (nodes root) i := by
+  have up (h : Nat) (k : ι) (eq : height k = h) :
+      ∃ i, incoming k i ∧ fires M S (nodes k) i := by
+    induction h using Nat.strongRecOn generalizing k with
+    | ind h ih =>
+      obtain ⟨i,f⟩ := find (valid k) (bad k)
+      by_cases yes : incoming k i
+      · exact ⟨i,yes,f⟩
+      obtain ⟨m,lt,e,only⟩ := route k i f.1 yes
+      obtain ⟨j,a,b⟩ := ih (height m) (by omega) m rfl
+      exact False.elim (incompatible e f (only j a ▸ b))
+  exact up _ root rfl
+
 /-- A root with no incoming label forces a partner somewhere in
 the finite family. A nonroot need only route labels other than
 its own incoming one. -/
@@ -97,17 +118,8 @@ theorem descent (nodes : ι → Node α) (height : ι → Nat)
     ∃ k, partner M R A S p (nodes k).col := by
   apply Classical.byContradiction
   intro none
-  have up (h : Nat) (k : ι) (eq : height k = h) :
-      ∃ i, incoming k i ∧ fires M S (nodes k) i := by
-    induction h using Nat.strongRecOn generalizing k with
-    | ind h ih =>
-      obtain ⟨i,f⟩ := find (valid k) (fun e => none ⟨k,e⟩)
-      by_cases yes : incoming k i
-      · exact ⟨i,yes,f⟩
-      obtain ⟨m,lt,e,only⟩ := route k i f.1 yes
-      obtain ⟨j,a,b⟩ := ih (height m) (by omega) m rfl
-      exact False.elim (incompatible e f (only j a ▸ b))
-  obtain ⟨i,hi,_⟩ := up _ root rfl
+  obtain ⟨i,hi,_⟩ := supply nodes height incoming valid route
+    (fun k e => none ⟨k,e⟩) root
   exact empty i hi
 
 end LinearMatroid.HallForest
