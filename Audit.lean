@@ -5638,3 +5638,9 @@ open LinearMatroid
 #print axioms LinearMatroid.HallForest.descent
 #print axioms LinearMatroid.HallForest.supply
 #print axioms LinearMatroid.HallLoop.obstruction
+#print axioms LinearMatroid.HallCut.inheritTest
+#print axioms LinearMatroid.HallCut.keep
+#print axioms LinearMatroid.HallCut.gap
+#print axioms LinearMatroid.HallCut.crossing
+#print axioms LinearMatroid.HallCut.transfer
+#print axioms LinearMatroid.HallCut.transferSize

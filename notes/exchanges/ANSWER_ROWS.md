@@ -1,5 +1,7 @@
 # Packing comparisons forced in opposite directions by two answers
 
+[The ideal cut argument](HALL_CUT.md) gives a necessary strong connectivity condition on minimal antichain obstructions.
+
 [The forest theorem](HALL_FOREST.md) proves a Hall test in arbitrary rank when the auxiliary incidence graph is acyclic.
 
 [One-sided matching through rank four](HALL_TWO.md) follows by keeping the last column out of the scan.

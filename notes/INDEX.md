@@ -447,6 +447,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HALF_GROUPS`](entropy/HALF_GROUPS.md) — Independent on half of each group is enough
 * [`HALF_RELEASE`](projections/HALF_RELEASE.md) — Predict from the excess movement of two bases
 * [`HALF_VOTES`](projections/HALF_VOTES.md) — One unit of prediction advantage per released label
+* [`HALL_CUT`](exchanges/HALL_CUT.md) — Cutting a Hall obstruction into two minors
 * [`HALL_DELAY`](exchanges/HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HALL_FOREST`](exchanges/HALL_FOREST.md) — Acyclic incidence forces the one-sided Hall bound
 * [`HALL_LOOP`](exchanges/HALL_LOOP.md) — Reusing a branch on a single cycle

@@ -1,5 +1,7 @@
 # Research log
 
+[Hall cuts into minors](exchanges/HALL_CUT.md) force a crossing dot at every proper ideal of a smallest disjoint or antichain obstruction. This reduces the two-target search to orders with just two minima.
+
 [Single-cycle Hall obstruction](exchanges/HALL_LOOP.md) uses overlapping branches. A minimal unicyclic failure needs a later losing exchange neighbour of the latest cycle column, before a column off the cycle.
 
 [Acyclic Hall incidence](exchanges/HALL_FOREST.md) forces an auxiliary matching in arbitrary rank. Recursive scans handle branching and arbitrarily long paths. Removing k columns to reach a forest costs at most k partners.

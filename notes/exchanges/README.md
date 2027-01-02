@@ -31,6 +31,7 @@
 * [`FACE_COMPONENTS`](FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
 * [`FLAG_RADIUS`](FLAG_RADIUS.md) — How well can we predict a whole chain of greedy answers from ranks?
 * [`FREE_SHORE`](FREE_SHORE.md) — Two extreme orders outside a vertex cover
+* [`HALL_CUT`](HALL_CUT.md) — Cutting a Hall obstruction into two minors
 * [`HALL_DELAY`](HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HALL_FOREST`](HALL_FOREST.md) — Acyclic incidence forces the one-sided Hall bound
 * [`HALL_LOOP`](HALL_LOOP.md) — Reusing a branch on a single cycle
