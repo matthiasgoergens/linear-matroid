@@ -26,6 +26,7 @@
 * [`MANY_PARTNERS`](MANY_PARTNERS.md) — Stable filters withstand deletion of any linear number of pairs
 * [`MASK_BOUNDARY`](MASK_BOUNDARY.md) — When two samples disagree, certify more labels
 * [`MASK_REPLAY`](MASK_REPLAY.md) — Moving comparisons before a random restriction
+* [`MATCHED_CUBE`](MATCHED_CUBE.md) — A comparison can invalidate a matched sampling plan
 * [`MATCHED_RATES`](MATCHED_RATES.md) — Match the sampling rate to the probability of surviving
 * [`MEDIAN_REPAIR`](MEDIAN_REPAIR.md) — Median repair with a logarithmic dependence on missing flats
 * [`MIXED_FIBRES`](MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?

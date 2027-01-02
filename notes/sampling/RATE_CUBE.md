@@ -1,5 +1,7 @@
 # One binary matroid switches between all cube pairings
 
+[Matched switches](MATCHED_CUBE.md) preserve the instability even at exact fixed points of the steep sampling rule.
+
 **A counterexample to uniform stability.** In the
 [restriction game](STEEP_RATES.md#a-game-on-a-single-matroid)
 we have R(T) ≥ 1/4 for every T. Even nonadaptive product

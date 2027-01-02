@@ -1,5 +1,7 @@
 # Can one order fit a stream of random requests?
 
+[Matched switches](MATCHED_CUBE.md) show that §5 needs its freedom to choose the points or preliminary learning. Arbitrary matched points can be unstable for arbitrarily many rounds.
+
 The [nested certificate theorem](POOL_FEEDBACK.md) needs 70.5%
 retention on two bases. **69.5% would suffice if the following
 game has sublinear score in the number of rounds**, uniformly in

@@ -6004,3 +6004,12 @@ open LinearMatroid
 #print axioms LinearMatroid.RateCube.linear
 #print axioms LinearMatroid.RateCube.inverse
 #print axioms LinearMatroid.RateCube.kernel
+#print axioms LinearMatroid.MatchedCube.controls
+#print axioms LinearMatroid.MatchedCube.bounds
+#print axioms LinearMatroid.MatchedCube.upper
+#print axioms LinearMatroid.MatchedCube.lower
+#print axioms LinearMatroid.MatchedCube.switch
+#print axioms LinearMatroid.MatchedCube.repair
+#print axioms LinearMatroid.MatchedCube.distance
+#print axioms LinearMatroid.MatchedCube.noise
+#print axioms LinearMatroid.MatchedCube.movement

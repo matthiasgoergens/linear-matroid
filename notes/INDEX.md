@@ -634,6 +634,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MASK_SWITCH`](channels/MASK_SWITCH.md) — Switching whole blocks between bases
 * [`MASK_TRANSPORT`](cuts/MASK_TRANSPORT.md) — Pairing basis disagreements by the cost of separating them
 * [`MASK_UNION`](channels/MASK_UNION.md) — Amplify rare bits before choosing neighbourhoods
+* [`MATCHED_CUBE`](sampling/MATCHED_CUBE.md) — A comparison can invalidate a matched sampling plan
 * [`MATCHED_CUT`](projections/MATCHED_CUT.md) — When can a paired design remove all outsider ambiguity?
 * [`MATCHED_RATES`](sampling/MATCHED_RATES.md) — Match the sampling rate to the probability of surviving
 * [`MATCHING_ADVICE`](lower-bounds/MATCHING_ADVICE.md) — A short description of which pairs to compare can arrive too late
