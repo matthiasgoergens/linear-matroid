@@ -1369,3 +1369,4 @@ import LinearMatroid.ScreenTree
 import LinearMatroid.ScreenDefect
 import LinearMatroid.PortNominees
 import LinearMatroid.ThirdDeadline
+import LinearMatroid.DeadlineTree

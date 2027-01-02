@@ -5849,3 +5849,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PortNominees.bill
 #print axioms LinearMatroid.Runnable.ExchangeCuts.ThirdDeadline.recover
 #print axioms LinearMatroid.Runnable.ExchangeCuts.ThirdDeadline.certify
+#print axioms LinearMatroid.DeadlineTree.maximal
+#print axioms LinearMatroid.DeadlineTree.realize
+#print axioms LinearMatroid.DeadlineTree.explain
+#print axioms LinearMatroid.DeadlineTree.preserve
