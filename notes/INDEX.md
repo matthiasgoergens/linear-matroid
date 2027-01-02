@@ -402,6 +402,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FOUR_PATHS`](rivals/FOUR_PATHS.md) — Four arc-disjoint covers by increasing paths
 * [`FOUR_REFERENCES`](prediction/FOUR_REFERENCES.md) — Four public bases suffice for the partial prediction test
 * [`FRACTIONAL_CLAIMS`](lower-bounds/FRACTIONAL_CLAIMS.md) — Short proofs on just one side
+* [`FRACTIONAL_POOLS`](sampling/FRACTIONAL_POOLS.md) — Overlapping certificates suffice
 * [`FRACTIONAL_PROBES`](prediction/FRACTIONAL_PROBES.md) — A sorted sample tests approximate bases at the cost of the radius
 * [`FRACTIONAL_RELEASE`](projections/FRACTIONAL_RELEASE.md) — What must a winning release hit?
 * [`FRACTIONAL_REPLAY`](entropy/FRACTIONAL_REPLAY.md) — A sample can predict just half the information

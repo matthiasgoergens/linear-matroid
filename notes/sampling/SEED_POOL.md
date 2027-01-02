@@ -1,5 +1,7 @@
 # Switching to the complementary pool
 
+[Fractional pools](FRACTIONAL_POOLS.md) allow overlapping groups with a slightly tighter rank budget.
+
 The [70.1% reduction](UNION_RATES.md) can use a certificate in
 **either direction, chosen after the comparisons**. It can even
 use different pool sizes at three different prices. This matters

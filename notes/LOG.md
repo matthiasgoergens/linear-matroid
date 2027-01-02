@@ -1,5 +1,7 @@
 # Research log
 
+[Fractional pools](sampling/FRACTIONAL_POOLS.md) allow overlapping safe groups at a 29.15% weighted rank budget. Odd-cycle examples pass this test and fail the earlier single-pool test on the same transcript.
+
 [Complementary pools](sampling/SEED_POOL.md) allow a direction chosen after comparisons at three separate prices. A rank-two seed on the Vámos matroid costs rank three on the original targets, but switching halves keeps rank two.
 
 [Graph pools](sampling/GRAPH_POOLS.md) separate a 16% prediction error from a 30% minimum safe rank on any half. A second batch of comparisons bypasses this rank obstruction.
