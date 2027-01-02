@@ -1,5 +1,7 @@
 # Charging distinct winners above the partners
 
+[Independent representatives](HALL_PREREQ.md) bound the cost of skipped labels by rank instead of a successor count.
+
 The [one-sided matching question](HALL_DELAY.md) asks for distinct
 partners. Here is a relaxation valid for all matroids. Allow a
 partner to pass its charge forward in the second answer order.

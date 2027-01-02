@@ -1340,3 +1340,4 @@ import LinearMatroid.HallReorder
 import LinearMatroid.NestedScans
 import LinearMatroid.ScanBarrier
 import LinearMatroid.HallSpread
+import LinearMatroid.HallPrereq

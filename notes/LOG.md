@@ -1,5 +1,7 @@
 # Research log
 
+[Independent representatives](exchanges/HALL_PREREQ.md) give a rank bound on Hall tests and on errors from skipped rows. Common winners keep themselves.
+
 [Passing charges forward](exchanges/HALL_SPREAD.md) — Distinct winners above the partners suffice for every Hall test. A separate transcript bound charges predicted winners above skipped labels.
 
 [Reordered nested scans](exchanges/SCAN_BARRIER.md) can lose nearly half the targets on connected binary matroids even with independently chosen orders. Separate witnesses match everything.

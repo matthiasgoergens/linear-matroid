@@ -5660,3 +5660,9 @@ open LinearMatroid
 #print axioms LinearMatroid.HallSpread.hall
 #print axioms LinearMatroid.HallSpread.move
 #print axioms LinearMatroid.HallSpread.transcript
+#print axioms LinearMatroid.HallPrereq.kill
+#print axioms LinearMatroid.HallPrereq.extract
+#print axioms LinearMatroid.HallPrereq.pickOne
+#print axioms LinearMatroid.HallPrereq.maintain
+#print axioms LinearMatroid.HallPrereq.build
+#print axioms LinearMatroid.HallPrereq.bound

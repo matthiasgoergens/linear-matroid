@@ -1,5 +1,7 @@
 # Processing the second basis backwards
 
+[Independent representatives](HALL_PREREQ.md) let the reverse procedure keep common winners and obtain a basis using public predecessors of actual exchange candidates.
+
 The [two-target proof](HALL_PAIR.md) uses two scans whose starting
 sets grow. Can we obtain a whole sequence automatically by running
 a basis exchange algorithm backwards?

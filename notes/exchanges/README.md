@@ -36,6 +36,7 @@
 * [`HALL_FOREST`](HALL_FOREST.md) — Acyclic incidence forces the one-sided Hall bound
 * [`HALL_LOOP`](HALL_LOOP.md) — Reusing a branch on a single cycle
 * [`HALL_PAIR`](HALL_PAIR.md) — Two targets always have distinct partners
+* [`HALL_PREREQ`](HALL_PREREQ.md) — Independent representatives from public predecessors
 * [`HALL_REVERSE`](HALL_REVERSE.md) — Processing the second basis backwards
 * [`HALL_SPREAD`](HALL_SPREAD.md) — Charging distinct winners above the partners
 * [`HALL_STAR`](HALL_STAR.md) — Many protected insertions in one Hall test
