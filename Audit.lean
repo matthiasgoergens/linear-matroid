@@ -5924,3 +5924,6 @@ open LinearMatroid
 #print axioms LinearMatroid.Feedback.rebate
 #print axioms LinearMatroid.Feedback.total
 #print axioms LinearMatroid.Feedback.record
+#print axioms LinearMatroid.Feedback.quarter
+#print axioms LinearMatroid.Feedback.transfer
+#print axioms LinearMatroid.Feedback.majority

@@ -71,3 +71,34 @@ theorem record {n v h p repair rate overhead : Rat} (t : Bill v h p)
   grind
 
 end LinearMatroid.Feedback
+
+namespace LinearMatroid.Feedback
+
+/-- The two paid calls are the random restriction and the survivors
+after all single-insertion victims have been removed. -/
+theorem quarter {n r short bonus hits z paid rate scan : Rat}
+    (sample : z = 2*(r-short)) (volume : paid = n/2 + z - bonus)
+    (bound : (n-paid+hits/48)*rate ≤ scan) :
+    (2*short + bonus + hits/48)*rate ≤ (2*r-n/2)*rate + scan := by
+  rw [volume, sample] at bound
+  grind
+
+/-- A winning target list before the restriction can fail to transfer
+only on an atypical sample or a large deviation of the filter. -/
+theorem transfer {n sampled wrong drift : Nat}
+    (size : 5*sampled ≥ 2*n) (good : 50*wrong ≤ n) (close : 50*drift ≤ n) :
+    10*(wrong+drift) ≤ sampled := by omega
+
+/-- On a fresh independent mask the two filters nearly agree with
+the majority vector, even though the second solve can remain hard. -/
+theorem majority (q : Rat) (lo : 0 ≤ q) (hi : q ≤ 1) :
+    (if q ≤ 1-q then q else 1-q) ≤ 2*q*(1-q) := by
+  by_cases h : q ≤ 1-q
+  · have := Rat.mul_nonneg lo (show 0 ≤ 1-2*q by grind)
+    rw [ite_eq_left h]
+    grind
+  · have := Rat.mul_nonneg (show 0 ≤ 1-q by grind) (show 0 ≤ 2*q-1 by grind)
+    rw [ite_eq_right h]
+    grind
+
+end LinearMatroid.Feedback

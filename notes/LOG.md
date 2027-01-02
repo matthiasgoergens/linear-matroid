@@ -1,5 +1,7 @@
 # Research log
 
+[Quarter rank](sampling/QUARTER_FEEDBACK.md) forces a stable Karger filter and two hard forecasts on the exact record prior, one before and one after the sample solve.
+
 [Exact feedback](prediction/FEEDBACK.md) prices successful approximate forecasts of adaptive requests even when every earlier optimum is disclosed.
 
 [Climbing price intervals](prediction/WINDOW_LIST.md) tests large lists in linear comparisons when matching a child leaves few distinct predictions on its parent.

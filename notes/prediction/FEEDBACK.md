@@ -1,5 +1,7 @@
 # Guess each block, then see its exact answer
 
+[Two forecasts at quarter rank](../sampling/QUARTER_FEEDBACK.md) apply the rule to a Karger sample and its survivors.
+
 Suppose a client may ask for an exact minimum basis, see the answer
 and use it to design the next question. Before each answer arrives,
 it may offer a list of guesses. Can it predict just **one** answer

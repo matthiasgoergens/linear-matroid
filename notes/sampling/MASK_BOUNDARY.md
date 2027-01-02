@@ -1,5 +1,7 @@
 # When two samples disagree, certify more labels
 
+[Exact feedback](QUARTER_FEEDBACK.md) charges the insertion bonus and two list forecasts together at quarter rank.
+
 [All filter changes](FILTER_CHANGES.md) recover the entire table of
 one-bit effects with expected linear overhead at constant sampling rate.
 
