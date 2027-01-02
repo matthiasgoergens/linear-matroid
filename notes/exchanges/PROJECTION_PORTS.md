@@ -1,5 +1,7 @@
 # Cancel balanced paths before testing pairs
 
+[Port nominations](PORT_NOMINEES.md) replace lifted tests by a single batch of votes and bound all false nominees simultaneously.
+
 [Freezing failed screens](FROZEN_SCREENS.md) charges actual failures and gives linear cost even for some unbounded families of strong marked edges and disjoint claws.
 
 The [projection cache](PROJECTION_CACHE.md) pays for common labels

@@ -80,6 +80,7 @@
 * [`PIVOT_SCREEN`](PIVOT_SCREEN.md) — Screen paired witnesses with two spanning forests
 * [`PIVOT_TRIPLES`](PIVOT_TRIPLES.md) — Three rows cancel two columns
 * [`PIVOT_WINDOWS`](PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
+* [`PORT_NOMINEES`](PORT_NOMINEES.md) — One deletion bounds all false nominations
 * [`POSTERIOR_ROWS`](POSTERIOR_ROWS.md) — Paying for rows after seeing the prediction
 * [`PREFIX_PIVOT`](PREFIX_PIVOT.md) — Match the prefix and keep its surplus
 * [`PRIVATE_SPECTRAL`](PRIVATE_SPECTRAL.md) — Hiding disagreement partners even from the full orders

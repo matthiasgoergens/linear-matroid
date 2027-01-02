@@ -1,5 +1,7 @@
 # Research log
 
+[Port nominations](exchanges/PORT_NOMINEES.md) bound distinct false nominees by one deletion. Bounded popularity of losing outsiders in the first three choices suffices for linear comparisons.
+
 [Rank loss in lifted screens](exchanges/SCREEN_DEFECT.md) bounds the number of distinct failures across all projected bases. A binary clique separates this bound from the local triple count.
 
 [Overlapping screen trees](exchanges/SCREEN_TREE.md) charge failures to nested histories in one vertex-connected region. A pair can switch sides at a separator with linear total overhead.
