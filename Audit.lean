@@ -5727,3 +5727,11 @@ open LinearMatroid
 #print axioms LinearMatroid.WindowSeeds.pay
 #print axioms LinearMatroid.WindowSeeds.separated
 #print axioms LinearMatroid.WindowSeeds.hide
+#print axioms LinearMatroid.PrivateSpectral.square
+#print axioms LinearMatroid.PrivateSpectral.form
+#print axioms LinearMatroid.PrivateSpectral.cauchy
+#print axioms LinearMatroid.PrivateSpectral.localPay
+#print axioms LinearMatroid.PrivateSpectral.leafBound
+#print axioms LinearMatroid.PrivateSpectral.average
+#print axioms LinearMatroid.PrivateSpectral.independent
+#print axioms LinearMatroid.PrivateSpectral.ledger

@@ -1,5 +1,7 @@
 # Guessing exchange partners after adaptive comparisons
 
+[Two private lists](../exchanges/PRIVATE_SPECTRAL.md) may see their own entire orders for free if both have to name the same witness.
+
 **Update.** [Extrema packing](../adaptive-tests/EXTREMA_PACKING.md) handles whole
 stars of inequalities and bounded rounds of set-minimum tests.
 

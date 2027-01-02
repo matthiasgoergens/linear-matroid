@@ -1,5 +1,7 @@
 # How widely must the disagreements spread?
 
+[Spectral packing](PRIVATE_SPECTRAL.md) forces high marginal partner entropy even conditional on one complete input order if the general linear conjecture fails.
+
 [Frame routes](../adaptive-tests/FRAME_ROUTES.md) use the feasible matching after a small row projection to localise disagreements in graphic and frame matroids.
 
 [A weighted extension](../rivals/CHAIN_RIVALS.md) bounds the price of a perfect feasible inversion matching on a chain of common ideals.

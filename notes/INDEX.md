@@ -853,6 +853,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRIORITY_RADIUS`](prices/PRIORITY_RADIUS.md) — Shrink in a measure chosen after the comparisons
 * [`PRIVATE_COINS`](prediction/PRIVATE_COINS.md) — Shared witnesses can only improve the sampling guarantee
 * [`PRIVATE_FORECAST`](repair/PRIVATE_FORECAST.md) — A different list of forecasts for every label
+* [`PRIVATE_SPECTRAL`](exchanges/PRIVATE_SPECTRAL.md) — Hiding disagreement partners even from the full orders
 * [`PROBE_CREDIT`](prediction/PROBE_CREDIT.md) — What can a verification test learn per comparison?
 * [`PROBE_PACKING`](prediction/PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
 * [`PROBE_POOL`](prediction/PROBE_POOL.md) — Choose the inspected labels before learning any anchor prices

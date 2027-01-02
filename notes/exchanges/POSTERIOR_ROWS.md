@@ -1,5 +1,7 @@
 # Paying for rows after seeing the prediction
 
+[Private spectral tests](PRIVATE_SPECTRAL.md) give a single learner against all pairs of private score lists for a prescribed disagreement rule.
+
 [Dyadic prices](DYADIC_PRICES.md) separate the two criteria. Even unlimited row advice can require superlinear total capacity before preparation, while products succeed with logarithmic contributions.
 
 [A linear advice bound](../lower-bounds/SWITCH_ADVICE.md) applies to both sparse forecasts and fractional prices before preparation.

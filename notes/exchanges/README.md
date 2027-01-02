@@ -72,6 +72,7 @@
 * [`PIVOT_WINDOWS`](PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
 * [`POSTERIOR_ROWS`](POSTERIOR_ROWS.md) — Paying for rows after seeing the prediction
 * [`PREFIX_PIVOT`](PREFIX_PIVOT.md) — Match the prefix and keep its surplus
+* [`PRIVATE_SPECTRAL`](PRIVATE_SPECTRAL.md) — Hiding disagreement partners even from the full orders
 * [`PROFILE_BUDGET`](PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
 * [`PROFILE_THINNING`](PROFILE_THINNING.md) — A single matching controls every release
 * [`PROJECTED_SHORE`](PROJECTED_SHORE.md) — A projection in place of all predecessor searches
