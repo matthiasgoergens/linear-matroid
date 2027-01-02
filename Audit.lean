@@ -5735,3 +5735,15 @@ open LinearMatroid
 #print axioms LinearMatroid.PrivateSpectral.average
 #print axioms LinearMatroid.PrivateSpectral.independent
 #print axioms LinearMatroid.PrivateSpectral.ledger
+#print axioms LinearMatroid.StarPartners.privateRow
+#print axioms LinearMatroid.StarPartners.outside
+#print axioms LinearMatroid.StarPartners.inside
+#print axioms LinearMatroid.StarPartners.partner
+#print axioms LinearMatroid.StarPartners.recover
+#print axioms LinearMatroid.StarPartners.address
+#print axioms LinearMatroid.StarPartners.uniqueDeletion
+#print axioms LinearMatroid.StarPartners.fingerprint
+#print axioms LinearMatroid.StarPartners.capacity
+#print axioms LinearMatroid.StarPartners.moments
+#print axioms LinearMatroid.StarPartners.repeatBound
+#print axioms LinearMatroid.StarPartners.signature

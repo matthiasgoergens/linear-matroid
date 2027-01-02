@@ -1,5 +1,7 @@
 # Research log
 
+[Star partners](exchanges/STAR_PARTNERS.md) disprove the universal partner entropy condition and prove a sharp logarithmic limit on separated candidate families with little exchange reuse.
+
 [Private spectral tests](exchanges/PRIVATE_SPECTRAL.md) hide designated reversals from simultaneous private lists and give a conditional partner entropy test for arbitrary matroids.
 
 [Shared window seeds](packets/WINDOW_SEEDS.md) give the sharp Θ(n + n log(D+2)/t) cost of one-batch prediction on noisy binary shuffles with at most t possible batches.

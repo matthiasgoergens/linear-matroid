@@ -1,5 +1,7 @@
 # Hiding disagreement partners even from the full orders
 
+[A binary example](STAR_PARTNERS.md) refutes the proposed universal entropy bound and gives a sharp limit on rare membership changes.
+
 A tester sees the entire first weight order P. Another sees the
 entire second order Q. They know the joint law, may agree on their
 strategies and may compute the exact bases for free. How many of
@@ -150,7 +152,10 @@ worst-input expected misses at most n/24 and linear expected
 cost. [Thinned repair](../repair/THINNED_SQUARE.md) finishes with
 fresh predictions on minors. Equivalently the conditional hard
 record argument rules out such a uniform entropy bound if
-linearity fails. We have no general construction of the rule.
+linearity fails. [Star partners](STAR_PARTNERS.md) disprove this sufficient condition
+for the stated symmetric exchanges. Even the empty transcript can
+give superlinear marginal entropy when every partner is forced.
+The more restricted hard record conclusion above is unaffected.
 
 ## Formal scope
 
