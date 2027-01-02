@@ -1,5 +1,7 @@
 # Sublinear entropy and comparisons for a tower of buckets
 
+[Hindsight cuts](HINDSIGHT_CUTS.md) extends the entropy bound to cuts chosen after the experiment and to separate orders in a prepared direct sum.
+
 Suppose linear comparisons fail. Use the [paid critical prior](../prediction/PAID_DENSITY.md)
 with fixed d≥2, game parameter j and mistake penalty K=16d+1.
 Let G be the true minimum basis. Prepare an ordered grid of B≤n

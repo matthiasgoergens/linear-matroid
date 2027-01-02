@@ -6091,3 +6091,8 @@ open LinearMatroid
 #print axioms LinearMatroid.SparseAddresses.search
 #print axioms LinearMatroid.SparseAddresses.sandwich
 #print axioms LinearMatroid.SparseAddresses.prediction
+#print axioms LinearMatroid.HindsightCuts.refine
+#print axioms LinearMatroid.HindsightCuts.same
+#print axioms LinearMatroid.HindsightCuts.loss
+#print axioms LinearMatroid.HindsightCuts.decrease
+#print axioms LinearMatroid.HindsightCuts.moved

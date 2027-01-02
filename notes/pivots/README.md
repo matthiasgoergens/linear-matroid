@@ -16,6 +16,7 @@
 * [`GRID_DEFICIT`](GRID_DEFICIT.md) — Transfer the full prediction budget across a grid
 * [`GRID_OMISSIONS`](GRID_OMISSIONS.md) — Sparse access to a tower of buckets on the paid prior
 * [`GRID_PINS`](GRID_PINS.md) — Predict whole bucket addresses from a sparse sample
+* [`HINDSIGHT_CUTS`](HINDSIGHT_CUTS.md) — One forecast for cuts chosen in hindsight
 * [`HINDSIGHT_SLACK`](HINDSIGHT_SLACK.md) — Bound the worst prefix after seeing the order
 * [`IDEAL_CORE`](IDEAL_CORE.md) — A majority of winners from another matroid
 * [`LAZY_PIVOTS`](LAZY_PIVOTS.md) — How far does a lazy pivot buffer need to descend?

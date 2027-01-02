@@ -1416,3 +1416,4 @@ import LinearMatroid.PrefixPins
 import LinearMatroid.GridPins
 import LinearMatroid.GridOmission
 import LinearMatroid.SparseAddresses
+import LinearMatroid.HindsightCuts

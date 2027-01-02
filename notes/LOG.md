@@ -1,5 +1,7 @@
 # Research log
 
+[Hindsight cuts](pivots/HINDSIGHT_CUTS.md) lets one sublinear forecast serve arbitrary later interval cuts in every summand of a prepared matroid close to the true optimum.
+
 [Sublinear bucket entropy](pivots/SPARSE_ADDRESSES.md) removes the conditioning on the optimum from a sparse forest code. On the paid critical prior, sublinear comparisons predict almost all addresses in a tower of buckets.
 
 [Searching only the pins](pivots/GRID_OMISSIONS.md) extends sparse access to a tower of buckets on the one-sided paid prior. Linear comparisons on a vanishing fraction of labels predict almost all addresses.
