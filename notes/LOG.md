@@ -1,5 +1,7 @@
 # Research log
 
+[Sibling pools](projections/SIBLING_POOL.md) share the next level’s training rows across colours. The release search now grows as every second Fibonacci number in the witness size.
+
 [Shared pools](projections/POOL_RELEASE.md) reduce the search cost for h-row releases from a factor of 5^h to 3^h by contracting each child’s certified nominees before the common solve.
 
 [Matched sampling rates](sampling/MATCHED_RATES.md) use posterior survival probabilities to lower the sufficient two-base retention fraction to 72.7%.

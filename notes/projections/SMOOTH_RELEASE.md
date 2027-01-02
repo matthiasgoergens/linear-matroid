@@ -1,5 +1,7 @@
 # A small training set and exact singleton predictions
 
+[A padded colour test](SIBLING_POOL.md) applies this lemma once to prepare all the training problems for the next level.
+
 The [algorithm](SMOOTH_COLOURS.md) uses the following sampling
 lemma to cover **every fixed release size**. The key change is
 to randomise the density of a common starting set. A new winner

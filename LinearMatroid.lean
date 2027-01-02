@@ -1393,3 +1393,4 @@ import LinearMatroid.Feedback
 import LinearMatroid.SelectiveTilt
 import LinearMatroid.MatchedRates
 import LinearMatroid.PoolRelease
+import LinearMatroid.SiblingPool

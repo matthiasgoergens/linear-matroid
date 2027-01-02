@@ -1130,6 +1130,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SHUFFLE_COUNTS`](packets/SHUFFLE_COUNTS.md) — Optimise across arbitrary sibling shuffles without learning them
 * [`SHUFFLE_CUT`](exchanges/SHUFFLE_CUT.md) — One shuffle splits every other shuffle
 * [`SIBLING_ORDER`](prices/SIBLING_ORDER.md) — A sharp tradeoff for lists allowed to use every true direction
+* [`SIBLING_POOL`](projections/SIBLING_POOL.md) — Share the next training sample across siblings
 * [`SIGNATURE_JOIN`](rivals/SIGNATURE_JOIN.md) — Pairing across partitions without requiring a direct exchange
 * [`SIGNATURE_PACKETS`](packets/SIGNATURE_PACKETS.md) — Many rank functions in nearly linear comparisons
 * [`SIGNED_JUMPS`](batches/SIGNED_JUMPS.md) — Repairing signed errors once for a whole tree

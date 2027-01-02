@@ -5945,3 +5945,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PoolRelease.missed
 #print axioms LinearMatroid.PoolRelease.errors
 #print axioms LinearMatroid.PoolRelease.schedule
+#print axioms LinearMatroid.SiblingPool.cover
+#print axioms LinearMatroid.SiblingPool.shared
+#print axioms LinearMatroid.SiblingPool.fibonacci
+#print axioms LinearMatroid.SiblingPool.budgets
+#print axioms LinearMatroid.SiblingPool.padRate
+#print axioms LinearMatroid.SiblingPool.poolSize

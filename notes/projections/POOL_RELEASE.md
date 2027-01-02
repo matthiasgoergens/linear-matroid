@@ -1,5 +1,7 @@
 # Contract the local reports and solve on the shared pool
 
+[Sharing the next training sample](SIBLING_POOL.md) improves the growth factor from 3 to (3+√5)/2 by paying for the union of the child pools.
+
 Fix a reference basis B in an arbitrary n-label matroid, n ≥ 1.
 Minimise in a fixed strict order. For T ⊆ B, let F(T) be the free
 optimum after contracting B − T. Write
