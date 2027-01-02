@@ -359,6 +359,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FIRST_ERRORS`](batches/FIRST_ERRORS.md) — Find the first k wrong predictions in a comparison list
 * [`FIRST_HIT`](projections/FIRST_HIT.md) — What can the first successful threshold tell us?
 * [`FIVE_PATHS`](rivals/FIVE_PATHS.md) — Five disjoint covers and a treewidth finish
+* [`FIXED_PROBE`](prices/FIXED_PROBE.md) — Deterministic probes with a fixed stake
 * [`FLAG_LOADS`](layouts/FLAG_LOADS.md) — A public scan from the sizes of hidden groups
 * [`FLAG_PATHS`](prediction/FLAG_PATHS.md) — A flag can miss almost every winner in an orderly way
 * [`FLAG_RADIUS`](exchanges/FLAG_RADIUS.md) — How well can we predict a whole chain of greedy answers from ranks?
@@ -608,6 +609,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`MARKED_WITNESS`](certificates/MARKED_WITNESS.md) — Keeping the two witnesses together
 * [`MARK_LEVELS`](lower-bounds/MARK_LEVELS.md) — Recovering one side of the short proofs after any transcript
 * [`MARK_SPAN`](exchanges/MARK_SPAN.md) — Reordering across marks using a small matroid
+* [`MASKED_ROWS`](exchanges/MASKED_ROWS.md) — The useful rows need no description
 * [`MASKED_TRANSCRIPT`](entropy/MASKED_TRANSCRIPT.md) — Recovering an adaptive transcript from hidden projections
 * [`MASK_BOUNDARY`](sampling/MASK_BOUNDARY.md) — When two samples disagree, certify more labels
 * [`MASK_COVER`](certificates/MASK_COVER.md) — One sample per row buys a guarantee on fresh comparisons

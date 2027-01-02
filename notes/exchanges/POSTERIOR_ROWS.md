@@ -1,5 +1,7 @@
 # Paying for rows after seeing the prediction
 
+[Private masks](MASKED_ROWS.md) only encode proposed positions. [Deterministic discounting](../prices/FIXED_PROBE.md) gives a simultaneous radius when the record names its signed requests.
+
 [Private spectral tests](PRIVATE_SPECTRAL.md) give a single learner against all pairs of private score lists for a prescribed disagreement rule.
 
 [Dyadic prices](DYADIC_PRICES.md) separate the two criteria. Even unlimited row advice can require superlinear total capacity before preparation, while products succeed with logarithmic contributions.

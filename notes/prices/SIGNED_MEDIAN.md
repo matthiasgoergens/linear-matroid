@@ -1,5 +1,7 @@
 # A signed forecast pays only for its description, even with deadlines
 
+[Fixed stakes](FIXED_PROBE.md) give a deterministic pathwise bound and tolerate incorrect forecasts.
+
 The [deadline game](../lower-bounds/FORECAST_DEADLINES.md) has a
 different answer for dense **signed** requests. Give the algorithm
 a public menu of at most 2^C plans. At each of at most V visits it

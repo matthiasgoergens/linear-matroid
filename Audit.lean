@@ -5881,3 +5881,10 @@ open LinearMatroid
 #print axioms LinearMatroid.StarOdds.column
 #print axioms LinearMatroid.StarOdds.exempt
 #print axioms LinearMatroid.StarOdds.coordinate
+#print axioms LinearMatroid.FixedProbe.deadlines
+#print axioms LinearMatroid.FixedProbe.discount
+#print axioms LinearMatroid.FixedProbe.sparseBound
+#print axioms LinearMatroid.FixedProbe.radius
+#print axioms LinearMatroid.MaskedRows.unresolved
+#print axioms LinearMatroid.MaskedRows.path
+#print axioms LinearMatroid.MaskedRows.visits

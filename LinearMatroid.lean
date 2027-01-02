@@ -1379,3 +1379,5 @@ import LinearMatroid.PooledRows
 import LinearMatroid.CellScreen
 import LinearMatroid.FlatScreen
 import LinearMatroid.StarOdds
+import LinearMatroid.FixedProbe
+import LinearMatroid.MaskedRows

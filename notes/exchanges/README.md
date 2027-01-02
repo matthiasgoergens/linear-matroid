@@ -65,6 +65,7 @@
 * [`LOCAL_ROWS`](LOCAL_ROWS.md) — Linear comparisons from locally sorted exchange neighbourhoods
 * [`LONG_DETOURS`](LONG_DETOURS.md) — Short paths really can lose a logarithm
 * [`MARK_SPAN`](MARK_SPAN.md) — Reordering across marks using a small matroid
+* [`MASKED_ROWS`](MASKED_ROWS.md) — The useful rows need no description
 * [`MIXED_TESTS`](MIXED_TESTS.md) — Change the common basis before testing
 * [`MULTI_RESERVE`](MULTI_RESERVE.md) — Two marks per timed path
 * [`NESTED_SCANS`](NESTED_SCANS.md) — A nested scan obstruction and the freedom to reorder

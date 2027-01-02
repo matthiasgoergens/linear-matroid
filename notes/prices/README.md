@@ -14,6 +14,7 @@
 * [`DATE_FRONTIER`](DATE_FRONTIER.md) — Encode dates by inserting into a live list
 * [`DEADLINE`](DEADLINE.md) — Which late replies are really needed?
 * [`EXPIRY`](EXPIRY.md) — Close a component at its first deadline
+* [`FIXED_PROBE`](FIXED_PROBE.md) — Deterministic probes with a fixed stake
 * [`FORECAST_CHAIN`](FORECAST_CHAIN.md) — Deterministically enforcing the predictions of a causal code
 * [`FOREST_LISTS`](FOREST_LISTS.md) — One forest covers a matching at the optimal description cost
 * [`FOREST_RADIUS`](FOREST_RADIUS.md) — Refine both ends of an exchange with one shared forest
