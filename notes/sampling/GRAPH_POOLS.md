@@ -1,5 +1,7 @@
 # How much rank must a safe prediction cost?
 
+[A common seed](SEED_POOL.md) gives a complementary pool of the same cost on balanced halves. Keeping the original half can cost more even on eight labels.
+
 A good prediction need not give us the low-rank auxiliary matroid
 needed for [matched sampling](UNION_RATES.md). Here are two exact
 separations, even if arbitrary nonrepresentable auxiliary matroids

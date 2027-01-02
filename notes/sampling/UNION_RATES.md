@@ -1,5 +1,7 @@
 # The union rank controls squared forecast changes
 
+[Complementary pools](SEED_POOL.md) allow either direction after the comparisons, variable pool sizes and three separate score tests.
+
 [Graph pools](GRAPH_POOLS.md) show why guaranteeing even 84% correct predictions can leave every half above this rank threshold.
 
 **70.1% retention suffices.** Suppose on every matroid supplied as

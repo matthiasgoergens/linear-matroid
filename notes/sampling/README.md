@@ -45,6 +45,7 @@
 * [`RATE_CUBE`](RATE_CUBE.md) — One binary matroid switches between all cube pairings
 * [`SAMPLED_PARTNERS`](SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases
 * [`SAMPLE_CUT`](SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut
+* [`SEED_POOL`](SEED_POOL.md) — Switching to the complementary pool
 * [`SELECTIVE_TILT`](SELECTIVE_TILT.md) — What a smaller sample still has to hide
 * [`SHARED_SAMPLE`](SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
 * [`STAR_FILTER`](STAR_FILTER.md) — Deterministic optimisation beyond independent pairs

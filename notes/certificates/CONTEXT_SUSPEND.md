@@ -1,5 +1,7 @@
 # How many suspended labels could win together?
 
+[Complementary pools](../sampling/SEED_POOL.md) transfer a common suspension to a safe auxiliary matroid. On the original targets this works with a representation and can fail without one.
+
 [Hidden deletions](../lower-bounds/HIDDEN_PEEL.md) let even losers count towards the
 short-proof target. Each label may have its own unknown bounded set
 of blockers. Repeated searches recover progress despite shared blockers.

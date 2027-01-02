@@ -1098,6 +1098,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SECOND_CHOICE`](certificates/SECOND_CHOICE.md) — Two nominations for the price of one suspension round
 * [`SEED_COMPONENTS`](exchanges/SEED_COMPONENTS.md) — Localising disagreement after deleting the exceptions
 * [`SEED_ORDER`](prediction/SEED_ORDER.md) — When can two approximate bases explain the same local order?
+* [`SEED_POOL`](sampling/SEED_POOL.md) — Switching to the complementary pool
 * [`SELECTION_BARRIER`](lower-bounds/SELECTION_BARRIER.md) — How much can batches of unordered selections learn?
 * [`SELECTIVE_MELD`](heaps/SELECTIVE_MELD.md) — Let winners from one heap compete with losers from another
 * [`SELECTIVE_TILT`](sampling/SELECTIVE_TILT.md) — What a smaller sample still has to hide

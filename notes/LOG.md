@@ -1,5 +1,7 @@
 # Research log
 
+[Complementary pools](sampling/SEED_POOL.md) allow a direction chosen after comparisons at three separate prices. A rank-two seed on the Vámos matroid costs rank three on the original targets, but switching halves keeps rank two.
+
 [Graph pools](sampling/GRAPH_POOLS.md) separate a 16% prediction error from a 30% minimum safe rank on any half. A second batch of comparisons bypasses this rank obstruction.
 
 [Union rank](sampling/UNION_RATES.md) controls squared forecast changes and lowers sufficient two-base retention to 70.1%.

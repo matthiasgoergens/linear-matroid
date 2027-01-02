@@ -6040,3 +6040,10 @@ open LinearMatroid
 #print axioms LinearMatroid.GraphPools.anyPool
 #print axioms LinearMatroid.GraphPools.sevenHalf
 #print axioms LinearMatroid.GraphPools.selfMinimum
+#print axioms LinearMatroid.SeedPool.obstruction
+#print axioms LinearMatroid.SeedPool.fourTests
+#print axioms LinearMatroid.SeedPool.replaceOne
+#print axioms LinearMatroid.SeedPool.collapse
+#print axioms LinearMatroid.SeedPool.drop
+#print axioms LinearMatroid.SeedPool.complementCost
+#print axioms LinearMatroid.SeedPool.price
