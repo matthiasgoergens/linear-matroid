@@ -1,5 +1,7 @@
 # Two endpoints and any number of predecessors
 
+[Rank-only pair search](RANK_PAIR.md) now solves endpoint choice on arbitrary matroids.
+
 [Pair search](PAIR_ROUTE.md) solves the endpoint choice in expected linear comparisons for represented matroids.
 
 A [deadline tree](DEADLINE_TREE.md) allows one row to use another.

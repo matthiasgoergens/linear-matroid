@@ -95,6 +95,7 @@
 * [`PROJECTION_PORTS`](PROJECTION_PORTS.md) — Cancel balanced paths before testing pairs
 * [`PROJECTION_ROUTES`](PROJECTION_ROUTES.md) — Charge projection errors to disjoint paths between unknown changes
 * [`PROMOTION_PATHS`](PROMOTION_PATHS.md) — Routing disagreement through promoted pairs
+* [`RANK_PAIR`](RANK_PAIR.md) — Choosing both endpoints by rank alone
 * [`RANK_PROFILE`](RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
 * [`RANK_SPLIT`](RANK_SPLIT.md) — Splitting a strong component at a rank cost
 * [`RECTANGLE_PAIRS`](RECTANGLE_PAIRS.md) — Two perfect matchings with no common edge

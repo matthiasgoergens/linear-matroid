@@ -1,5 +1,7 @@
 # Finding the best two coordinates without enumerating pairs
 
+[Rank-only pair search](RANK_PAIR.md) removes the field assumption by sharing the mate searches across different contractions.
+
 [Deadline probes](DEADLINE_PROBE.md) optimise over all predecessors
 once we name two coordinates. Here we also choose the coordinates.
 

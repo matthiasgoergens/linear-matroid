@@ -1,5 +1,7 @@
 # Research log
 
+[Rank-only pair search](exchanges/RANK_PAIR.md) optimises every endpoint pair request in expected linear comparisons on arbitrary matroids. Query-specific contractions share one search on parallel classes.
+
 [Pair search](exchanges/PAIR_ROUTE.md) finds the best two endpoints for every deadline probe in expected linear comparisons on represented matroids. It uses one split per date and allows arbitrary fields.
 
 [Deadline probes](exchanges/DEADLINE_PROBE.md) choose the best predecessor support for each proposed endpoint pair in three batches. One request per row can beat all pairwise links.

@@ -931,6 +931,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RANK_CUBE`](interleavings/RANK_CUBE.md) — Hidden interleavings survive true rank quotas
 * [`RANK_LADDER`](repair/RANK_LADDER.md) — Refine two rounded ranks together
 * [`RANK_LIST`](repair/RANK_LIST.md) — Catch any positive fraction of the winners in a short list
+* [`RANK_PAIR`](exchanges/RANK_PAIR.md) — Choosing both endpoints by rank alone
 * [`RANK_PATH`](projections/RANK_PATH.md) — When random contractions must expose the same winners
 * [`RANK_PILOT`](certificates/RANK_PILOT.md) — Paying for rank instead of the number of cheaper keys
 * [`RANK_PROFILE`](exchanges/RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
