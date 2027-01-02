@@ -178,6 +178,24 @@ the weighted killings of sampled winners. Each absent j can kill
 at most one sampled winner, and only if it survives. This proves
 (8) without assuming independence of different victims.
 
+There is a direct rational proof of the first inequality in (8).
+For one fixed order, track the triple (mean, expected boundary
+weight, probability of nonempty boundary) on each slice. Suppose
+the zero slice has triple (A,u,v) before adding the pivot coin.
+Let z be the probability of the union of its old boundary and the
+event that this coin kills the bit. Then z ≥ v and z ≥ d. With
+w = t/(2−t), the same coefficient inequality gives
+
+    (v(A) + t d²)² ≤ v(A)² + w d² ≤ vu + w d² ≤ z(u+w d).
+
+Here v(A) denotes the variance function and plain v the old
+boundary probability. Mix this estimate with the one-slice bound.
+The relation x² ≤ UV for U,V ≥ 0 is preserved under averaging,
+since it is equivalent to 2cx ≤ U+c²V for all rational c on
+rational inputs. The mixed left quantity before squaring is exactly
+the variance of the parent. Finally mix over orders. This proof
+needs only two lower bounds on the union probability.
+
 Use [all one-bit changes](FILTER_CHANGES.md) to identify every
 victim counted by W = Σ W_i, sampled or absent. The expected cost
 is O(n/a) after the sample solve. Indeed the table algorithm costs
@@ -283,8 +301,12 @@ almost sure termination and exactness by induction on finite trees.
 
 Lean checks the coordinate squeeze (6), the coefficient in (7),
 the scalar inequalities in (10) and the rate ratio, and (12).
-The probabilistic induction, posterior stabilisation, filtering
-implementation and full recursive theorem are written proofs.
+It also checks the direct induction for (8) on abstract slice
+summaries (theorem `victimBound`), the quadratic payment in (11),
+and the final addition of the expected inequalities with both
+error budgets (theorem `surplus`). The connection from actual
+filter events to those summaries, posterior stabilisation, filtering
+implementation and full recursive theorem remain written proofs.
 
 An independent [small-instance check](../../experiments/matched_rates.py)
 enumerates all masks for 70 uniform and binary examples with unequal

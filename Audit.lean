@@ -5937,3 +5937,8 @@ open LinearMatroid
 #print axioms LinearMatroid.MatchedRates.excess
 #print axioms LinearMatroid.MatchedRates.ratio
 #print axioms LinearMatroid.MatchedRates.margin
+#print axioms LinearMatroid.MatchedRates.zeroSlice
+#print axioms LinearMatroid.MatchedRates.mixSlices
+#print axioms LinearMatroid.MatchedRates.victimBound
+#print axioms LinearMatroid.MatchedRates.pay
+#print axioms LinearMatroid.MatchedRates.surplus

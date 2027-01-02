@@ -79,4 +79,123 @@ theorem margin (q p d : Rat) (_ql : 0 ≤ q) (qh : q ≤ 1)
   · subst p
     grind
 
+open Posterior
+
+/-- Zero slice of the product induction. z is the mass of the union
+of the old boundary and the newly pivotal event of probability d. -/
+theorem zeroSlice (p a d w u v z : Rat) (pl : 0 ≤ p) (ph : p ≤ 1)
+    (dl : 0 ≤ d) (dh : d ≤ a) (weight : (2-p)*w = p)
+    (wl : 0 ≤ w) (ul : 0 ≤ u) (old : var a * var a ≤ v*u)
+    (vz : v ≤ z) (dz : d ≤ z) :
+    (var a+p*d*d)*(var a+p*d*d) ≤ z*(u+w*d) := by
+  have := Rat.mul_le_mul_of_nonneg_right (boundary p a d w pl ph dl dh weight) (sq d)
+  have := Rat.mul_le_mul_of_nonneg_right vz ul
+  have := Rat.mul_le_mul_of_nonneg_right dz (Rat.mul_nonneg wl dl)
+  unfold var at *
+  grind
+
+/-- Young's inequality in the form needed after the mask is disclosed.
+x bounds the weighted gain in excess of the marginal bias, after
+removing the contribution of the rate error. -/
+theorem pay (x W A : Rat) (hw : 0 ≤ W) (ha : 0 ≤ A)
+    (cs : x*x ≤ 11/5*W*A) : 4/5*x ≤ W+352/1000*A := by
+  have := sq (W-352/1000*A)
+  apply Classical.byContradiction
+  intro hn
+  have h : W+352/1000*A < 4/5*x := by grind
+  have := Rat.mul_pos (show 0 < 4/5*x-(W+352/1000*A) by grind)
+    (show 0 < 4/5*x+(W+352/1000*A) by grind)
+  grind
+
+/-- Combine expectations. All counts are means over the preparation
+and the fresh product sample. P is sample size, Q is survivor count,
+R is sample rank, D is weighted bias, B is disclosed advantage.
+The two errors (replay and rate matching) are budgeted separately. -/
+theorem surplus (n k P Q R D B W A delta err : Rat)
+    (size : 0 ≤ n) (rank : R ≤ k)
+    (rates : delta ≤ n/100000) (replay : err ≤ n/100000)
+    (predict : 227/1000*P-err ≤ B)
+    (disclose : 4/5*(B-D-2*delta) ≤ W+352/1000*A)
+    (pointwise : (187/100*(273/1000)+1/2000)*n ≤
+      n-Q-P+187/100*R+4/5*(227/1000*P-D)-352/1000*A+5*delta) :
+    187/100*(273/1000*n-k)+n/4000+n/10000 ≤ n-Q-P+W := by
+  grind
+
+private theorem support (x u v t : Rat) (ul : 0 ≤ u) (vl : 0 ≤ v)
+    (bound : x*x ≤ u*v) : 2*t*x ≤ u+t*t*v := by
+  have := Rat.mul_nonneg (sq t) vl
+  have := Rat.mul_le_mul_of_nonneg_left bound (sq (2*t))
+  have := sq (u-t*t*v)
+  apply Classical.byContradiction
+  intro hn
+  have := Rat.mul_pos (show 0 < 2*t*x-(u+t*t*v) by grind)
+    (show 0 < 2*t*x+(u+t*t*v) by grind)
+  grind
+
+private theorem unsupport (x u v : Rat) (vl : 0 ≤ v)
+    (h : ∀ t : Rat, 2*t*x ≤ u+t*t*v) : x*x ≤ u*v := by
+  by_cases hz : v = 0
+  · subst v
+    by_cases hx : x = 0
+    · grind
+    have := h ((u+1)/x)
+    have e : (u+1)/x*x = u+1 := Rat.div_mul_cancel hx
+    have := h 0
+    grind
+  have e : x/v*v = x := Rat.div_mul_cancel hz
+  have := Rat.mul_le_mul_of_nonneg_right (h (x/v)) vl
+  have := congrArg (fun z => z*z) e
+  have := congrArg (fun z => z*x) e
+  grind
+
+/-- Mix the slice estimates, paying the between-slice variance
+on the zero slice. Works with different rates at each level. -/
+theorem mixSlices (p a b u v w z : Rat) (pl : 0 ≤ p) (ph : p ≤ 1)
+    (ul : 0 ≤ u) (vl : 0 ≤ v) (wl : 0 ≤ w) (zl : 0 ≤ z)
+    (zero : (var a+p*(a-b)*(a-b))*(var a+p*(a-b)*(a-b)) ≤ u*v)
+    (one : var b*var b ≤ w*z) :
+    var (mix p a b)*var (mix p a b) ≤ mix p u w * mix p v z := by
+  apply unsupport
+  · have := combine p 0 0 v z pl ph vl zl
+    unfold mix at *
+    grind
+  intro t
+  have := combine _ _ _ _ _ pl ph (support _ _ _ t ul vl zero) (support _ _ _ t wl zl one)
+  unfold var mix at *
+  grind
+
+/-- Summary of a decreasing Boolean decision on independent coins.
+The fields are its mean, expected boundary weight and probability of
+a nonempty boundary. We allow any union mass z covering both events,
+so a construction from a concrete Boolean cube need only give lower
+bounds on that union. -/
+inductive Slice : Rat → Rat → Rat → Prop
+  | leaf (b : Rat) (bit : b = 0 ∨ b = 1) : Slice b 0 0
+  | fork {a b u v s t : Rat} (p w z : Rat)
+      (left : Slice a u v) (right : Slice b s t)
+      (pl : 0 ≤ p) (ph : p ≤ 1) (wl : 0 ≤ w) (weight : (2-p)*w = p)
+      (down : b ≤ a) (old : v ≤ z) (new : a-b ≤ z) :
+      Slice (mix p a b) (mix p (u+w*(a-b)) s) (mix p z t)
+
+private theorem mixPos {p x y : Rat} (pl : 0 ≤ p) (ph : p ≤ 1)
+    (xl : 0 ≤ x) (yl : 0 ≤ y) : 0 ≤ mix p x y := by
+  have := combine p 0 0 x y pl ph xl yl
+  unfold mix at *
+  grind
+
+theorem victimBound {a u v : Rat} (tree : Slice a u v) :
+    0 ≤ a ∧ 0 ≤ u ∧ 0 ≤ v ∧ var a*var a ≤ u*v := by
+  induction tree with
+  | leaf b bit => unfold var; grind
+  | @fork a b u v s t p w z _ _ pl ph wl weight down old new ih jh =>
+    obtain ⟨al,ul,vl,h⟩ := ih
+    obtain ⟨bl,sl,tl,g⟩ := jh
+    have dl : 0 ≤ a-b := by grind
+    have left := zeroSlice p a (a-b) w u v z pl ph dl (by grind)
+      weight wl ul (by grind) old new
+    have pos : 0 ≤ u+w*(a-b) := by have := Rat.mul_nonneg wl dl; grind
+    have zl : 0 ≤ z := by grind
+    exact ⟨mixPos pl ph al bl, mixPos pl ph pos sl, mixPos pl ph zl tl,
+      mixSlices _ _ _ _ _ _ _ pl ph pos zl sl tl (by grind) g⟩
+
 end LinearMatroid.MatchedRates
