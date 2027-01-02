@@ -1,5 +1,7 @@
 # Independent representatives from public predecessors
 
+[Intersecting losses](HALL_INTERIOR.md) also allows ideals that merely span the candidates, with a hyperplane characterisation.
+
 We can relax the [one-sided matching problem](HALL_DELAY.md) on
 the first side as well as the [second side](HALL_SPREAD.md).
 This version uses only **public** predecessors. The representatives

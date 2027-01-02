@@ -1,5 +1,7 @@
 # Research log
 
+[Intersecting losses](exchanges/HALL_INTERIOR.md) gives a hyperplane criterion for one-sided matching and a prediction bound for arbitrary skipped edges. Two prefixes can beat any single rank bound by an unbounded factor.
+
 [Independent representatives](exchanges/HALL_PREREQ.md) give a rank bound on Hall tests and on errors from skipped rows. Common winners keep themselves.
 
 [Passing charges forward](exchanges/HALL_SPREAD.md) — Distinct winners above the partners suffice for every Hall test. A separate transcript bound charges predicted winners above skipped labels.

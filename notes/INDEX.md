@@ -450,6 +450,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HALL_CUT`](exchanges/HALL_CUT.md) — Cutting a Hall obstruction into two minors
 * [`HALL_DELAY`](exchanges/HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HALL_FOREST`](exchanges/HALL_FOREST.md) — Acyclic incidence forces the one-sided Hall bound
+* [`HALL_INTERIOR`](exchanges/HALL_INTERIOR.md) — Intersecting the losses from several public prefixes
 * [`HALL_LOOP`](exchanges/HALL_LOOP.md) — Reusing a branch on a single cycle
 * [`HALL_PAIR`](exchanges/HALL_PAIR.md) — Two targets always have distinct partners
 * [`HALL_PREREQ`](exchanges/HALL_PREREQ.md) — Independent representatives from public predecessors

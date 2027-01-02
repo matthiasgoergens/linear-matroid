@@ -5666,3 +5666,9 @@ open LinearMatroid
 #print axioms LinearMatroid.HallPrereq.maintain
 #print axioms LinearMatroid.HallPrereq.build
 #print axioms LinearMatroid.HallPrereq.bound
+#print axioms LinearMatroid.HallInterior.inner
+#print axioms LinearMatroid.HallInterior.avoid
+#print axioms LinearMatroid.HallInterior.forced
+#print axioms LinearMatroid.HallInterior.extendLive
+#print axioms LinearMatroid.HallInterior.criterion
+#print axioms LinearMatroid.HallInterior.crossing
