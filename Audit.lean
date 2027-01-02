@@ -5839,3 +5839,6 @@ open LinearMatroid
 #print axioms LinearMatroid.ScreenTree.forks
 #print axioms LinearMatroid.ScreenTree.repeats
 #print axioms LinearMatroid.ScreenTree.overlap
+#print axioms LinearMatroid.ScreenDefect.lift
+#print axioms LinearMatroid.ScreenDefect.omitted
+#print axioms LinearMatroid.ScreenDefect.charge
