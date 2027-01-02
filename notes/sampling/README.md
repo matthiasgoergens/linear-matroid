@@ -20,6 +20,7 @@
 * [`FILTER_RESIDUAL`](FILTER_RESIDUAL.md) — A fresh half of the survivors is almost a basis when sampling stalls
 * [`FOUR_FILTER`](FOUR_FILTER.md) — Deterministic optimisation excluding a sum of four-element circuits
 * [`FOUR_PARTNERS`](FOUR_PARTNERS.md) — Four exchange partners for disagreements between stable filters
+* [`GRAPH_POOLS`](GRAPH_POOLS.md) — How much rank must a safe prediction cost?
 * [`GROUP_VICTIMS`](GROUP_VICTIMS.md) — Certifying extra losers with correlated samples
 * [`HYBRID_STAIR`](HYBRID_STAIR.md) — When both half-sampling and weight cuts stall
 * [`JOINT_TILT`](JOINT_TILT.md) — Edit both sides of a Karger sample in one pass

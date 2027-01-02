@@ -1406,3 +1406,4 @@ import LinearMatroid.RateCube
 import LinearMatroid.MatchedCube
 import LinearMatroid.TwoSlopes
 import LinearMatroid.UnionRates
+import LinearMatroid.GraphPools

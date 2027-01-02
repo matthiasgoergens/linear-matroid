@@ -437,6 +437,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`GEOMETRIC_PATHS`](rivals/GEOMETRIC_PATHS.md) — A discount at every finite exchange degree
 * [`GRAPH_ANCHORS`](entropy/GRAPH_ANCHORS.md) — Overlapping neighbourhoods suffice for exact basis selection
 * [`GRAPH_ENTROPY`](entropy/GRAPH_ENTROPY.md) — Learning the directions of an arbitrary graph
+* [`GRAPH_POOLS`](sampling/GRAPH_POOLS.md) — How much rank must a safe prediction cost?
 * [`GREEDY_CONTRACTION`](projections/GREEDY_CONTRACTION.md) — Choose fractional contractions by running greedy on another matroid
 * [`GRID_DEFECT`](prediction/GRID_DEFECT.md) — Layouts that never quite fill a prefix
 * [`GRID_DEFICIT`](pivots/GRID_DEFICIT.md) — Transfer the full prediction budget across a grid

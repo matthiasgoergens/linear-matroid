@@ -1,5 +1,7 @@
 # Charging errors jointly can beat every mixture of contractions
 
+[Graph pools](../sampling/GRAPH_POOLS.md) give exact minimum safe auxiliary ranks on these graph transcripts, even when the pool may mix sources and targets.
+
 [Sampling whole predecessor sets](../sampling/PACKET_SURPLUS.md) converts joint price directly into certified decisions with a recursive bill depending on the distribution of the first users.
 
 Take a basis of sources and a disjoint basis of targets. We minimise.

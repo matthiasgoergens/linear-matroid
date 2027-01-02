@@ -1,5 +1,7 @@
 # Research log
 
+[Graph pools](sampling/GRAPH_POOLS.md) separate a 16% prediction error from a 30% minimum safe rank on any half. A second batch of comparisons bypasses this rank obstruction.
+
 [Union rank](sampling/UNION_RATES.md) controls squared forecast changes and lowers sufficient two-base retention to 70.1%.
 
 [Two matched experiments](sampling/TWO_SLOPES.md) lower sufficient retention to 70.45%. A joint rank inequality pays for forecast reversals when the second multiplier depends on the first forecast.

@@ -1,5 +1,7 @@
 # The union rank controls squared forecast changes
 
+[Graph pools](GRAPH_POOLS.md) show why guaranteeing even 84% correct predictions can leave every half above this rank threshold.
+
 **70.1% retention suffices.** Suppose on every matroid supplied as
 two disjoint bases of size r we can choose r labels X and a matroid
 Q on X in expected O(r) comparisons. Require that every greedy loser

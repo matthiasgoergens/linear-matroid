@@ -6029,3 +6029,14 @@ open LinearMatroid
 #print axioms LinearMatroid.UnionRates.depth
 #print axioms LinearMatroid.UnionRates.ordered
 #print axioms LinearMatroid.UnionRates.clipped
+#print axioms LinearMatroid.GraphPools.test
+#print axioms LinearMatroid.GraphPools.contractTest
+#print axioms LinearMatroid.GraphPools.step
+#print axioms LinearMatroid.GraphPools.pairing
+#print axioms LinearMatroid.GraphPools.mixed
+#print axioms LinearMatroid.GraphPools.twoLevels
+#print axioms LinearMatroid.GraphPools.parallelStep
+#print axioms LinearMatroid.GraphPools.seven
+#print axioms LinearMatroid.GraphPools.anyPool
+#print axioms LinearMatroid.GraphPools.sevenHalf
+#print axioms LinearMatroid.GraphPools.selfMinimum
