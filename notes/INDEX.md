@@ -965,6 +965,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`RARE_PROBE`](batches/RARE_PROBE.md) — Failed probes pay for themselves
 * [`RARE_SCALE`](prediction/RARE_SCALE.md) — A comparison can move many marginals while revealing very few bits
 * [`RARE_TREE`](channels/RARE_TREE.md) — A full tree of correlated rare moves
+* [`RATE_CUBE`](sampling/RATE_CUBE.md) — One binary matroid switches between all cube pairings
 * [`REACH_CLAIMS`](lower-bounds/REACH_CLAIMS.md) — Short proofs after a sparse graph of known comparisons
 * [`READ_DIVERGENCE`](entropy/READ_DIVERGENCE.md) — Charge departures from a bounded-sharing model once
 * [`READ_KEYS`](entropy/READ_KEYS.md) — Linear comparisons when random inputs are shared a bounded number of times
@@ -1217,6 +1218,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`STAR_SPLIT`](repair/STAR_SPLIT.md) — A single shared quota gives a laminar correction
 * [`STAR_SWEEP`](certificates/STAR_SWEEP.md) — A further error needs a fresh suspect
 * [`STATIC_CATALOGUE`](projections/STATIC_CATALOGUE.md) — A fixed catalogue must essentially contain everything
+* [`STEEP_RATES`](sampling/STEEP_RATES.md) — Can one order fit a stream of random requests?
 * [`STOPPED_PATHS`](channels/STOPPED_PATHS.md) — Learning all the splits up to each label's stopping time
 * [`STOPPED_PRICES`](cuts/STOPPED_PRICES.md) — What fraction of the masks separate each pair?
 * [`STOP_GAME`](prediction/STOP_GAME.md) — One linear feasibility test for both sides of the comparison question

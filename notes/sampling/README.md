@@ -40,11 +40,13 @@
 * [`QUARTER_FEEDBACK`](QUARTER_FEEDBACK.md) — Two forecasts at the Karger sampling threshold
 * [`RANDOM_MINOR`](RANDOM_MINOR.md) — Random minors as quantitative basis improvement
 * [`RANK_TAIL`](RANK_TAIL.md) — How much can a contraction still change after a cheap prefix?
+* [`RATE_CUBE`](RATE_CUBE.md) — One binary matroid switches between all cube pairings
 * [`SAMPLED_PARTNERS`](SAMPLED_PARTNERS.md) — Test a proposed survivor set with a constant number of unweighted bases
 * [`SAMPLE_CUT`](SAMPLE_CUT.md) — The two sides of Karger filtering measure a random cut
 * [`SELECTIVE_TILT`](SELECTIVE_TILT.md) — What a smaller sample still has to hide
 * [`SHARED_SAMPLE`](SHARED_SAMPLE.md) — One sorted sample tests exponentially many predictions
 * [`STAR_FILTER`](STAR_FILTER.md) — Deterministic optimisation beyond independent pairs
+* [`STEEP_RATES`](STEEP_RATES.md) — Can one order fit a stream of random requests?
 * [`TILT_PAIR`](TILT_PAIR.md) — Converting weak predictions into certified progress
 * [`TRIM_REPLAY`](TRIM_REPLAY.md) — Predict only the uncertain part of the sample
 * [`UNIFORM_FILTER`](UNIFORM_FILTER.md) — One deterministic sample for every surviving order

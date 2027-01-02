@@ -1,5 +1,7 @@
 # Use the certificate again inside the sample
 
+[Steeper rates](STEEP_RATES.md) give a conditional 69.5% calculation. The [binary cube](RATE_CUBE.md) defeats a proposed uniform stability argument. The threshold here uses no such assumption.
+
 **70.5% retention suffices on two bases**, improving the
 [70.938% bound](BAND_EDIT.md). The useful change is that the
 certificate can help pay for an exact sample answer. Previously

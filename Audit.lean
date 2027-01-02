@@ -5993,3 +5993,14 @@ open LinearMatroid
 #print axioms LinearMatroid.PoolFeedback.margin
 #print axioms LinearMatroid.PoolFeedback.depth
 #print axioms LinearMatroid.PoolFeedback.contraction
+#print axioms LinearMatroid.SteepRates.band0
+#print axioms LinearMatroid.SteepRates.band1
+#print axioms LinearMatroid.SteepRates.band2
+#print axioms LinearMatroid.SteepRates.band3
+#print axioms LinearMatroid.SteepRates.band4
+#print axioms LinearMatroid.SteepRates.band5
+#print axioms LinearMatroid.SteepRates.band6
+#print axioms LinearMatroid.SteepRates.interpolate
+#print axioms LinearMatroid.RateCube.linear
+#print axioms LinearMatroid.RateCube.inverse
+#print axioms LinearMatroid.RateCube.kernel

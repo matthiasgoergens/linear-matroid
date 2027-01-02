@@ -1,5 +1,7 @@
 # Research log
 
+[A binary cube](sampling/RATE_CUBE.md) lets one matroid switch between all coordinate pairings. It disproves uniform stability even for fixed product samples. [Steeper sampling rates](sampling/STEEP_RATES.md) would give 69.5% sufficient retention with stability only at matched rates.
+
 [Using certificates inside the sample](sampling/POOL_FEEDBACK.md) lowers sufficient two-base retention to 70.5%. A nested call on a reversed dual pool saves exact request volume.
 
 [Editing the matched sample](sampling/BAND_EDIT.md) crosses the 70.94% scalar barrier. Coupling two product laws while paying for one yields 70.938% sufficient retention.

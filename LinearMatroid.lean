@@ -1401,3 +1401,5 @@ import LinearMatroid.DeepVictims
 import LinearMatroid.TrimReplay
 import LinearMatroid.BandEdit
 import LinearMatroid.PoolFeedback
+import LinearMatroid.SteepRates
+import LinearMatroid.RateCube
