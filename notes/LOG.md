@@ -1,5 +1,7 @@
 # Research log
 
+[Exact feedback](prediction/FEEDBACK.md) prices successful approximate forecasts of adaptive requests even when every earlier optimum is disclosed.
+
 [Climbing price intervals](prediction/WINDOW_LIST.md) tests large lists in linear comparisons when matching a child leaves few distinct predictions on its parent.
 
 [Shared membership checks](prediction/SHARED_CHECKS.md) select among L masks at fixed additive accuracy with O(n log log(4L)) comparisons and bound advice on hard priors.

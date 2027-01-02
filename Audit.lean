@@ -5919,3 +5919,8 @@ open LinearMatroid
 #print axioms LinearMatroid.WindowList.filter
 #print axioms LinearMatroid.WindowList.unique
 #print axioms LinearMatroid.WindowList.budget
+#print axioms LinearMatroid.Feedback.control
+#print axioms LinearMatroid.Feedback.start
+#print axioms LinearMatroid.Feedback.rebate
+#print axioms LinearMatroid.Feedback.total
+#print axioms LinearMatroid.Feedback.record

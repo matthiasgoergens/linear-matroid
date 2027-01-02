@@ -347,6 +347,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`FACE_VOTES`](projections/FACE_VOTES.md) — Recover the split votes and price a whole face
 * [`FACE_WIDTH`](projections/FACE_WIDTH.md) — When is an approximate sample solve good enough?
 * [`FAR_HALVING`](prediction/FAR_HALVING.md) — Halving the number of distant pairs
+* [`FEEDBACK`](prediction/FEEDBACK.md) — Guess each block, then see its exact answer
 * [`FEEDBACK_SQUARE`](repair/FEEDBACK_SQUARE.md) — Reuse the first coins when choosing a sample
 * [`FIBRE_REPLAY`](trees/FIBRE_REPLAY.md) — Test a rival basis against every order that realises it
 * [`FIELD_BATCH`](lower-bounds/FIELD_BATCH.md) — How many decisions can share the field search?

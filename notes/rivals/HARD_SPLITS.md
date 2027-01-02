@@ -1,5 +1,7 @@
 # What a cheap split must preserve on the hardest inputs
 
+[Exact feedback](../prediction/FEEDBACK.md) gives a quantitative test for lossy lists with all earlier answers available.
+
 [Critical density](../prediction/CRITICAL_DENSITY.md) gives a uniformly dense
 hard sequence if linear optimisation fails. Even an auxiliary problem
 whose winners almost all lift cannot gain a linear rank excess.

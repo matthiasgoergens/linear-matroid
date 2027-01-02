@@ -1,5 +1,7 @@
 # Read one small interval, then climb back up
 
+[Exact feedback](FEEDBACK.md) allows a whole sibling answer before forecasting the next block, even after unsuccessful guesses.
+
 The [shared checks](SHARED_CHECKS.md) algorithm pays a double logarithm
 of the number of proposed masks. Here is a case where that factor
 disappears, even for exponentially many proposals and **a linear
