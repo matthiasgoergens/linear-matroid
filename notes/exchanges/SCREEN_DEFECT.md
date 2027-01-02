@@ -123,3 +123,56 @@ support and price facts, and the count by telescoping rank. The
 circuit support argument, algorithm and infinite family are written
 proofs. The degree promise and unbounded possible rank loss remain
 obstacles to a general linear bound.
+
+## Delaying coordinates gives a sharper bound
+
+For each y in Z replace L by
+
+    L(y) = {a in W dearer than y}
+         ∪ {p in P with some a in W strictly between y and p, y cheaper}.
+
+Scan Z from dearest to cheapest, counting a miss when y lies in the
+span of L(y) and all earlier Z. Write φ(P,W) for the count. This is
+one greedy scan with extra insertions. Insert each row at its price
+and each P coordinate just before the first row cheaper than it, if
+any. There is no need to find this order in the algorithm.
+
+Every possible failed return y is a miss. All rows in its circuit
+are dearer than y. For every P coordinate in that circuit the
+rejected row w lies strictly between y and the coordinate, by the
+omitted-coordinate argument above. Conversely every miss is a zero
+increment in the static scan since L(y) ⊆ L. Consequently
+
+    number of distinct possible failed returns ≤ φ(P,W) ≤ Δ(P,W).
+
+The theorem holds with δ(d) replaced by the maximum of φ over the
+same pools. This retains the cost of a single maximum along a chain,
+even when the price intervals for successive failures differ.
+The Lean results `filtered` and `sandwich` check the two inequalities
+given the circuit facts, allowing arbitrary nested or non-nested
+subsets of L for the second inequality.
+
+### Quadratic rank loss, zero misses
+
+Extend the clique example by continuing the bidiagonal path with
+one new column per extra row. In the extra rows put a one in each
+row's own new column only. Price the new columns *after* the extra
+rows and *before* the original path rows. All old columns still
+precede the extra rows. Triangularity still gives the same description
+of the optimum. The extra incidences are inactive, so the argument
+eliminating all path edges and all fully visible pairs still applies.
+
+For P consisting of the p_i and W all extra rows, r(W) is now
+binom(s,2) by the private coordinates. Projecting onto P leaves the
+binary edge vectors of a clique, of rank s−1 (even parity, with
+an independent star). Thus Δ = binom(s,2) − s + 1.
+
+Nevertheless φ is zero for **every** qualifying pool at d = 2.
+When a new column in Z is scanned, no row has appeared, so that
+column is independent of its predecessors. When an old column in Z
+is scanned, all new coordinates are available, either as earlier Z
+or as delayed P. No old P coordinate has been inserted. Modulo the
+new coordinates, projection onto the old visible coordinates is
+injective on the row span as before. Thus no combination of rows
+can supply the current column modulo earlier outside columns.
+The reverse orientation still has no qualifying graph.

@@ -5842,3 +5842,5 @@ open LinearMatroid
 #print axioms LinearMatroid.ScreenDefect.lift
 #print axioms LinearMatroid.ScreenDefect.omitted
 #print axioms LinearMatroid.ScreenDefect.charge
+#print axioms LinearMatroid.ScreenDefect.filtered
+#print axioms LinearMatroid.ScreenDefect.sandwich
