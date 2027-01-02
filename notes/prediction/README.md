@@ -19,6 +19,7 @@
 * [`CHAIN_CONFLICTS`](CHAIN_CONFLICTS.md) — A sorted sample forces disagreements outside it
 * [`CHOICE_TREE`](CHOICE_TREE.md) — Choosing among exponentially many candidate bases
 * [`CLEAN_POSTERIOR`](CLEAN_POSTERIOR.md) — A hard conditional distribution in every surviving gap
+* [`CLUSTER_TEST`](CLUSTER_TEST.md) — Clusters of possible answers and a test for rare successes
 * [`COMMON_PIVOT`](COMMON_PIVOT.md) — Common extrema by matching, and why the flats must adapt
 * [`CONTEXT_MENU`](CONTEXT_MENU.md) — Testing many block partitions with one sorted sample
 * [`COPY_CUT`](COPY_CUT.md) — Copy membership along hidden comparison edges

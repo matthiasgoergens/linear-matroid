@@ -196,6 +196,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`CLONE_FORECAST`](repair/CLONE_FORECAST.md) — Fixed forecasts can miss almost every label
 * [`CLONE_SAMPLE`](projections/CLONE_SAMPLE.md) — Even a one-percent sample can encode the whole problem
 * [`CLOSURE_SPAN`](batches/CLOSURE_SPAN.md) — Learning the consequences of true comparisons
+* [`CLUSTER_TEST`](prediction/CLUSTER_TEST.md) — Clusters of possible answers and a test for rare successes
 * [`COARSE_GRAPH`](batches/COARSE_GRAPH.md) — Find almost exactly the wrong guesses in linear comparisons
 * [`COARSE_REPLAY`](entropy/COARSE_REPLAY.md) — Replay from unordered batches, even with moving errors
 * [`COARSE_THRESHOLD`](entropy/COARSE_THRESHOLD.md) — Randomness in one coarse partition suffices

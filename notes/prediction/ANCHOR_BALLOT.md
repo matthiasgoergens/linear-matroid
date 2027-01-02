@@ -1,5 +1,7 @@
 # One random anchor gives a linear cost tournament
 
+[Cluster prediction](CLUSTER_TEST.md) replaces the weight of a single candidate by the total mass near the optimum.
+
 Let G be the minimum basis on n labels with strict prices. Distances
 are exchanges, so e(A,G) = |A−G|. Only weight comparisons are charged.
 

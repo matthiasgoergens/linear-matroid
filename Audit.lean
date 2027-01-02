@@ -5908,3 +5908,7 @@ open LinearMatroid
 #print axioms LinearMatroid.AnchorBallot.one
 #print axioms LinearMatroid.AnchorBallot.admission
 #print axioms LinearMatroid.AnchorBallot.credit
+#print axioms LinearMatroid.ClusterTest.packing
+#print axioms LinearMatroid.ClusterTest.control
+#print axioms LinearMatroid.ClusterTest.start
+#print axioms LinearMatroid.ClusterTest.loss

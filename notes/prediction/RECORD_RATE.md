@@ -1,5 +1,7 @@
 # What would the hardest priors have to look like?
 
+[Sequential testing](CLUSTER_TEST.md) gives a quantitative rate for adaptive lists and overlapping balls.
+
 For a complementary argument allowing disjoint subproblems of total
 size n, see [hard splits](../rivals/HARD_SPLITS.md).
 

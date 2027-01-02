@@ -1,5 +1,7 @@
 # Research log
 
+[Cluster prediction](prediction/CLUSTER_TEST.md) adapts exact repair to the mass near the answer. A sequential test bounds rare prediction successes on hard priors.
+
 [One random anchor](prediction/ANCHOR_BALLOT.md) gives a linear cost tournament for approximate bases and an exact expected bound that adapts to each candidate’s error and public weight.
 
 [Common pivots](prediction/COMMON_PIVOT.md) charge a constant per hidden deletion for two-sided extrema. A uniform matroid rules out small fixed flat libraries even with arbitrary thresholds.
