@@ -794,6 +794,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOT_LOAD`](structure/PIVOT_LOAD.md) — Global pivots cannot guarantee a cheap hierarchy
 * [`PIVOT_PLAN`](exchanges/PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
 * [`PIVOT_TAGS`](pivots/PIVOT_TAGS.md) — Random pivots can split components independently
+* [`PIVOT_TRIPLES`](exchanges/PIVOT_TRIPLES.md) — Three rows cancel two columns
 * [`PIVOT_WINDOWS`](exchanges/PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
 * [`PLANTED_LEVEL`](lower-bounds/PLANTED_LEVEL.md) — Choosing one almost true matching takes a tower of tests
 * [`PLANTED_SPLIT`](lower-bounds/PLANTED_SPLIT.md) — Choosing even one listed reference and split can require sorting cost

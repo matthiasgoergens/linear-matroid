@@ -1,5 +1,7 @@
 # Pair repeated nominations to avoid rescanning unchanged labels
 
+[Three rows cancel two columns](PIVOT_TRIPLES.md) removes the multiplicity cost for double attachments.
+
 Take the [certified pivot algorithm](CHANGED_PIVOTS.md). A long
 path of changes can keep arbitrarily many common labels active at
 one end. Pair the labels nominating the same neighbour and ask one

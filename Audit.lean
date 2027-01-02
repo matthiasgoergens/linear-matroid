@@ -5765,3 +5765,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotEndpoints.pairSelf
 #print axioms LinearMatroid.PivotEndpoints.halve
 #print axioms LinearMatroid.PivotEndpoints.amortize
+#print axioms LinearMatroid.PivotTriples.room
+#print axioms LinearMatroid.PivotTriples.escape
+#print axioms LinearMatroid.PivotTriples.transfer
+#print axioms LinearMatroid.PivotTriples.distinct
+#print axioms LinearMatroid.PivotTriples.reduction
+#print axioms LinearMatroid.PivotTriples.amortize

@@ -1,5 +1,7 @@
 # Research log
 
+[Three rows cancel two columns](exchanges/PIVOT_TRIPLES.md) removes the multiplicity charge for double attachments and gives a stronger small-subgraph criterion.
+
 [Pairing repeated nominations](exchanges/PIVOT_ENDPOINTS.md) gives expected linear comparisons on paths and cycles of changes with sparse double attachments, even with arbitrarily many single attachments.
 
 [Certified pivots](exchanges/CHANGED_PIVOTS.md) give expected linear comparisons on bounded difference components and O(n log₂(2 + log* n)) on paths and cycles, with no promises on other orders.
