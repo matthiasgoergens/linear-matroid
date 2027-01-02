@@ -1,5 +1,7 @@
 # Research log
 
+[Reverse basis scans](exchanges/HALL_REVERSE.md) give distinct partners and forced comparisons. A five-label binary example defeats every pivot choice for the public exchange requirement.
+
 [Two targets always have distinct partners](exchanges/HALL_PAIR.md) in arbitrary rank. Lean verifies the full two-scan proof. Together with the two-winner result this proves one-sided matching through rank five.
 
 [Hall cuts into minors](exchanges/HALL_CUT.md) force a crossing dot at every proper ideal of a smallest disjoint or antichain obstruction. This reduces the two-target search to orders with just two minima.

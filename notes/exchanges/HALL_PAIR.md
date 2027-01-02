@@ -1,5 +1,7 @@
 # Two targets always have distinct partners
 
+[Reverse basis scans](HALL_REVERSE.md) give a rank invariant for longer runs, with a five-label obstruction to their public legality.
+
 **Theorem.** Let P be any public strict order, A a stronger strict
 order all of whose extensions give the same greedy basis G, and p
 any P-extension with basis H. Minimise with strict priorities. For
