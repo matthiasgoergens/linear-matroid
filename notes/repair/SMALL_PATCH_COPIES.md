@@ -1,5 +1,7 @@
 # Three copies survive local pruning at an optimal block size
 
+[Solving one order](ORDERED_REPAIR.md) avoids the duplication here by changing the partition and its maximising cut together.
+
 The [first duplication example](CUT_COPIES.md) left two obvious
 ways to avoid the example. Minimise the maximum connectivity over
 partitions, and [solve local patches](../cuts/PATCH_COVER.md) before

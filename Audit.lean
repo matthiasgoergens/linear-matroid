@@ -6142,3 +6142,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SmallPatchCopies.reserve
 #print axioms LinearMatroid.SmallPatchCopies.recover
 #print axioms LinearMatroid.SmallPatchCopies.connectivity
+#print axioms LinearMatroid.OrderedRepair.pools
+#print axioms LinearMatroid.OrderedRepair.routeCount
+#print axioms LinearMatroid.OrderedRepair.split
+#print axioms LinearMatroid.OrderedRepair.volume

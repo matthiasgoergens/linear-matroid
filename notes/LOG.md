@@ -1,5 +1,7 @@
 # Research log
 
+[Solve one order and sample the other](repair/ORDERED_REPAIR.md) gives a linear comparison criterion with coefficient 4 using summed costs of ordered slices.
+
 [Three copies after patch closure](repair/SMALL_PATCH_COPIES.md) forces simultaneous cut duplication at an optimal block size, even after arbitrarily many small endpoint solves.
 
 [Three copies of every future cut](repair/CUT_COPIES.md) shows that both samples and the residual can retain every coarser cut simultaneously, even with arbitrarily high connectivity.
