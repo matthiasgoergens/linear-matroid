@@ -1,5 +1,7 @@
 # All fixed-size releases for arbitrarily small recursive volume
 
+[Sample-sensitive survivors](../sampling/DEEP_VICTIMS.md) use the paid release theorem in the reversed dual to improve the sufficient two-base retention threshold to 71.1%.
+
 [Contracting local reports](POOL_RELEASE.md) improves the unconditional factor from 5^h to 3^h and gives a smaller fanout for an exact level.
 
 [Hidden changes of rank](LEAF_PROXY.md) allow different exceptions per price interval and charge a shared matrix error once per leaf.

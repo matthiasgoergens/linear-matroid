@@ -5969,3 +5969,7 @@ open LinearMatroid
 #print axioms LinearMatroid.BucketPatch.transfer
 #print axioms LinearMatroid.BucketPatch.gap
 #print axioms LinearMatroid.BucketPatch.gainsFromScore
+#print axioms LinearMatroid.DeepVictims.chord
+#print axioms LinearMatroid.DeepVictims.margin
+#print axioms LinearMatroid.DeepVictims.surplus
+#print axioms LinearMatroid.DeepVictims.fourth

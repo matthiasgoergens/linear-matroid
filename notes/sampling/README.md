@@ -8,6 +8,7 @@
 * [`BLOCK_SPONSOR`](BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
 * [`BUCKET_PATCH`](BUCKET_PATCH.md) — Hidden comparisons across price cuts are almost free
 * [`CRITICAL_CUT`](CRITICAL_CUT.md) — Local tests for a minimal counterexample
+* [`DEEP_VICTIMS`](DEEP_VICTIMS.md) — A bounded number of insertions finds almost every unstable survivor
 * [`FILTER_CHANGES`](FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter
 * [`FILTER_COUPLING`](FILTER_COUPLING.md) — One paid sample, a different extension for each label
 * [`FILTER_HITS`](FILTER_HITS.md) — What can one basis hide from all its single exchanges?

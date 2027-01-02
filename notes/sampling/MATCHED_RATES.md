@@ -1,5 +1,7 @@
 # Match the sampling rate to the probability of surviving
 
+[Bounded insertions](DEEP_VICTIMS.md) improve the sufficient retention threshold to 71.1% by allowing a small extra recursive budget.
+
 [Variable pools](OUTWARD_CUTS.md) separate the prediction and certification requirements and allow cutoffs chosen in hindsight.
 
 **A sufficient condition for linear expected comparisons.** On every

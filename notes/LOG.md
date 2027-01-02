@@ -1,5 +1,7 @@
 # Research log
 
+[Bounded insertions](sampling/DEEP_VICTIMS.md) find almost every sample-sensitive survivor at arbitrarily small additional recursive volume. The sufficient two-base retention threshold is now 71.1%.
+
 [Hidden price cuts](sampling/BUCKET_PATCH.md) allow arbitrary certified pools with undisclosed comparisons. The optimal score splits exactly across ordered buckets, with a sharp rank and corank bound on disclosure gain.
 
 [Outward rounding](sampling/OUTWARD_CUTS.md) separates the predictor from the certified rejection pool. The pool can have any positive constant fraction and unknown group cutoffs.

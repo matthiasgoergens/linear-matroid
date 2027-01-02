@@ -280,6 +280,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`DEADLINE_TREE`](exchanges/DEADLINE_TREE.md) — Passing deadlines along a maximum spanning tree
 * [`DECISION_PRICE`](entropy/DECISION_PRICE.md) — A price per certified decision on the hardest priors
 * [`DECISION_TEST`](prediction/DECISION_TEST.md) — What would decide the linear comparison question?
+* [`DEEP_VICTIMS`](sampling/DEEP_VICTIMS.md) — A bounded number of insertions finds almost every unstable survivor
 * [`DEFECT_ROUTES`](adaptive-tests/DEFECT_ROUTES.md) — Pairing every prediction error through a distinct local rank loss
 * [`DEFERRED`](boundaries/DEFERRED.md) — How much order does a reusable summary need?
 * [`DELAYED_BOUNDARY`](boundaries/DELAYED_BOUNDARY.md) — Choosing two cuts independently at every merge

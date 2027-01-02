@@ -1,5 +1,7 @@
 # Hidden comparisons across price cuts are almost free
 
+[More insertion witnesses](DEEP_VICTIMS.md) allow expected rank 0.289 times the pool size in the single-witness consequence.
+
 The [outward rounding argument](OUTWARD_CUTS.md) needed its rejection
 rule to work without knowing the exact boundary of a group prefix.
 We can remove this qualification. In fact the pool may now be an
