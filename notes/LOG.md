@@ -1,5 +1,7 @@
 # Research log
 
+[Hidden price cuts](sampling/BUCKET_PATCH.md) allow arbitrary certified pools with undisclosed comparisons. The optimal score splits exactly across ordered buckets, with a sharp rank and corank bound on disclosure gain.
+
 [Outward rounding](sampling/OUTWARD_CUTS.md) separates the predictor from the certified rejection pool. The pool can have any positive constant fraction and unknown group cutoffs.
 
 [Unknown group cutoffs](prediction/GROUP_CUTS.md) can be learned with expected O(gd) wrong bits in O(n log(2g)) comparisons when the best g prefixes miss d membership bits.

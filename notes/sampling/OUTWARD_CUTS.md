@@ -1,5 +1,7 @@
 # Separate the prediction and the certified pool
 
+[A global price grid](BUCKET_PATCH.md) removes the hidden boundary qualification below and allows arbitrary pools.
+
 The [matched sampling theorem](MATCHED_RATES.md) used one set of half
 the labels for two jobs. We can separate them. This permits a pool
 of *any* positive constant fraction, chosen with hindsight by unknown

@@ -124,6 +124,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`BUCKET_ADVICE`](entropy/BUCKET_ADVICE.md) — Learning ordered buckets from unreliable advice
 * [`BUCKET_DOTS`](prediction/BUCKET_DOTS.md) — Which exchanges can a bucket pay for?
 * [`BUCKET_GRAPH`](batches/BUCKET_GRAPH.md) — Correcting guessed comparisons using only set extrema
+* [`BUCKET_PATCH`](sampling/BUCKET_PATCH.md) — Hidden comparisons across price cuts are almost free
 * [`BUCKET_PROBES`](prediction/BUCKET_PROBES.md) — Testing approximate bases with an unsorted sample
 * [`BUCKET_RETENTION`](adaptive-tests/BUCKET_RETENTION.md) — How much of a prediction can we contract?
 * [`BUCKET_RETRY`](entropy/BUCKET_RETRY.md) — Deterministic bucket recovery with unknown deletions

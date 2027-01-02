@@ -5965,3 +5965,7 @@ open LinearMatroid
 #print axioms LinearMatroid.GroupCuts.inward
 #print axioms LinearMatroid.GroupCuts.rounded
 #print axioms LinearMatroid.GroupCuts.maskBill
+#print axioms LinearMatroid.BucketPatch.ordered
+#print axioms LinearMatroid.BucketPatch.transfer
+#print axioms LinearMatroid.BucketPatch.gap
+#print axioms LinearMatroid.BucketPatch.gainsFromScore

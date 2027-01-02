@@ -1,5 +1,7 @@
 # How much of a prediction can we contract?
 
+[Additive pool scores](../sampling/BUCKET_PATCH.md) allow arbitrary comparisons inside buckets and arbitrary auxiliary matroids.
+
 Fix a matroid M of rank r, a partial order of known comparisons,
 and a proposed set Y. Keep X = E − Y. We may name I ⊆ Y and delete
 the other proposed labels. Require **every** compatible order to

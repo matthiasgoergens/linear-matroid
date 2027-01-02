@@ -6,6 +6,7 @@
 * [`BASIS_VOLUME`](BASIS_VOLUME.md) — Pay only for the logarithm of the number of bases
 * [`BLOCKED_EDGES`](BLOCKED_EDGES.md) — Reopen a constant fraction of a solved mixed sample
 * [`BLOCK_SPONSOR`](BLOCK_SPONSOR.md) — One sample certifies a common set of decisions for later releases
+* [`BUCKET_PATCH`](BUCKET_PATCH.md) — Hidden comparisons across price cuts are almost free
 * [`CRITICAL_CUT`](CRITICAL_CUT.md) — Local tests for a minimal counterexample
 * [`FILTER_CHANGES`](FILTER_CHANGES.md) — Learn all one-bit changes to a random minor's filter
 * [`FILTER_COUPLING`](FILTER_COUPLING.md) — One paid sample, a different extension for each label
