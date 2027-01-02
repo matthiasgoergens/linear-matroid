@@ -5858,3 +5858,8 @@ open LinearMatroid
 #print axioms LinearMatroid.PairRoute.rigid
 #print axioms LinearMatroid.PairRoute.missing
 #print axioms LinearMatroid.PairRoute.improve
+#print axioms LinearMatroid.RankPair.omitDate
+#print axioms LinearMatroid.RankPair.diverge
+#print axioms LinearMatroid.RankPair.departure
+#print axioms LinearMatroid.RankPair.safe
+#print axioms LinearMatroid.RankPair.tournament
