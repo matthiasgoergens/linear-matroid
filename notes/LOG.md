@@ -1,5 +1,7 @@
 # Research log
 
+[Sparse endpoint search](exchanges/SPARSE_ROUTE.md) finds the longest prefix spanned by any fixed number of rows over any field in expected linear comparisons. The first failed smaller budget determines the coefficients.
+
 [Rank-only pair search](exchanges/RANK_PAIR.md) optimises every endpoint pair request in expected linear comparisons on arbitrary matroids. Query-specific contractions share one search on parallel classes.
 
 [Pair search](exchanges/PAIR_ROUTE.md) finds the best two endpoints for every deadline probe in expected linear comparisons on represented matroids. It uses one split per date and allows arbitrary fields.

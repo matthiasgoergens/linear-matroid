@@ -1,5 +1,7 @@
 # Finding the best two coordinates without enumerating pairs
 
+[Sparse endpoint search](SPARSE_ROUTE.md) extends the result to any fixed number of terms, including unknown coefficients.
+
 [Rank-only pair search](RANK_PAIR.md) removes the field assumption by sharing the mate searches across different contractions.
 
 [Deadline probes](DEADLINE_PROBE.md) optimise over all predecessors

@@ -131,8 +131,8 @@ For each endpoint z in this block, find its best mate by the next
 procedure. Compare the resulting pairs by batched failure dates
 and maxima, preferring infinite scores. There is a full optimum
 among them. The fixed-optimum argument in the field proof bounds
-the expected number of trials by O(q). It is important to check
-that improvement is possible before enumerating a block.
+the expected number of trials by O(q). The feasibility check can also be omitted by charging
+unsuccessful trials to the [fixed failure witnesses](SPARSE_ROUTE.md#why-even-unsuccessful-trials-are-cheap).
 
 ## Searching for a mate after forcing z
 

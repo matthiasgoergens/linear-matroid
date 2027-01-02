@@ -1373,3 +1373,4 @@ import LinearMatroid.DeadlineTree
 import LinearMatroid.DeadlineProbe
 import LinearMatroid.PairRoute
 import LinearMatroid.RankPair
+import LinearMatroid.SparseRoute

@@ -1159,6 +1159,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SPARSE_PACKETS`](batches/SPARSE_PACKETS.md) — Repair by the number of wrong coordinates
 * [`SPARSE_PROJECTIONS`](entropy/SPARSE_PROJECTIONS.md) — Projections can miss a graph of pairs
 * [`SPARSE_QUOTAS`](heaps/SPARSE_QUOTAS.md) — Selection with crossing quotas and a prefix guarantee
+* [`SPARSE_ROUTE`](exchanges/SPARSE_ROUTE.md) — Searching spans of any fixed number of endpoints
 * [`SPARSE_SCOPES`](general/SPARSE_SCOPES.md) — Linear comparisons for fractional covers by local exchange graphs
 * [`SPLITS`](heaps/SPLITS.md) — Splitting and shared heap views
 * [`SPLIT_CODE`](general/SPLIT_CODE.md) — One forest for every split

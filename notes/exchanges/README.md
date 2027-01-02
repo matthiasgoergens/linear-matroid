@@ -120,6 +120,7 @@
 * [`SHORE_VARIATION`](SHORE_VARIATION.md) — A linear total prediction error across projected solves
 * [`SHUFFLE_CUT`](SHUFFLE_CUT.md) — One shuffle splits every other shuffle
 * [`SLOT_BARRIER`](SLOT_BARRIER.md) — Eight exceptions can force linearly many false pairs
+* [`SPARSE_ROUTE`](SPARSE_ROUTE.md) — Searching spans of any fixed number of endpoints
 * [`STABLE_CELLS`](STABLE_CELLS.md) — One partition works for every interleaving of two orders
 * [`STABLE_PIVOTS`](STABLE_PIVOTS.md) — Pivot a set without sorting its pairs
 * [`STAR_PARTNERS`](STAR_PARTNERS.md) — A cheap optimum with many unpredictable symmetric partners

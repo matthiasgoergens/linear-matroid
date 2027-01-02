@@ -5863,3 +5863,6 @@ open LinearMatroid
 #print axioms LinearMatroid.RankPair.departure
 #print axioms LinearMatroid.RankPair.safe
 #print axioms LinearMatroid.RankPair.tournament
+#print axioms LinearMatroid.SparseRoute.count
+#print axioms LinearMatroid.SparseRoute.forced
+#print axioms LinearMatroid.SparseRoute.firstFailure
