@@ -669,6 +669,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`NOISY_PIVOTS`](boundaries/NOISY_PIVOTS.md) — Chain pivots with hidden exceptions
 * [`NOISY_PROBES`](prediction/NOISY_PROBES.md) — Can a comparison recognise an exchange?
 * [`NOMINATION`](certificates/NOMINATION.md) — Repairing collisions in Borůvka nominations
+* [`NOMINATION_CHAINS`](exchanges/NOMINATION_CHAINS.md) — What surviving nominations tell us for free
 * [`NOMINATION_DEADLINE`](projections/NOMINATION_DEADLINE.md) — Random representatives with overlapping groups
 * [`NOMINATION_DEPTH`](projections/NOMINATION_DEPTH.md) — Random representatives reveal a path of splits
 * [`NOMINATION_TAIL`](projections/NOMINATION_TAIL.md) — Skipping a chain of repeated nominations

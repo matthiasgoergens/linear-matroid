@@ -1,5 +1,7 @@
 # Research log
 
+[Surviving nominations](exchanges/NOMINATION_CHAINS.md) give sorted paths and a degree-free cache. Even with only Θ(√n) leaves, binary rank-profile matching can require Ω(n log n) comparisons.
+
 [Cached parallel blocks](exchanges/ACTIVE_BLOCKS.md) allow arbitrary contacts at common labels. Bounded simultaneous reciprocal pivot count suffices for linear cost on active paths and cycles.
 
 [Caching reciprocal pivots](exchanges/ACTIVE_PIVOTS.md) gives expected linear comparisons when every label has at most two improving exchanges with changed labels. Inactive exchanges may be dense.
