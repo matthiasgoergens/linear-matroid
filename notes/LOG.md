@@ -1,5 +1,7 @@
 # Research log
 
+[Unordered comparison pairs](entropy/PROBE_DICTIONARY.md) carry almost the entire adaptive transcript on hypothetical hard priors when a vertex cover can be sorted cheaply. Even a candidate list using the optimum captures only sublinear surprise if fixed before the search.
+
 [Hindsight cuts](pivots/HINDSIGHT_CUTS.md) lets one sublinear forecast serve arbitrary later interval cuts in every summand of a prepared matroid close to the true optimum.
 
 [Sublinear bucket entropy](pivots/SPARSE_ADDRESSES.md) removes the conditioning on the optimum from a sparse forest code. On the paid critical prior, sublinear comparisons predict almost all addresses in a tower of buckets.

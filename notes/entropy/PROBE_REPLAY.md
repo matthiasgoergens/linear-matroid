@@ -1,5 +1,7 @@
 # A small random suborder must predict a long adaptive transcript
 
+[Unordered pairs](PROBE_DICTIONARY.md) recover adaptive transcripts up to sublinear entropy, even with a linear number of spurious pairs and no per-target cap.
+
 [Fractional replay](FRACTIONAL_REPLAY.md) gives a deterministic
 per-input simulation bound for many rounds on one fixed chain.
 

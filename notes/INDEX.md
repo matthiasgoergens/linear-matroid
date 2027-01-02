@@ -899,6 +899,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PRIVATE_FORECAST`](repair/PRIVATE_FORECAST.md) — A different list of forecasts for every label
 * [`PRIVATE_SPECTRAL`](exchanges/PRIVATE_SPECTRAL.md) — Hiding disagreement partners even from the full orders
 * [`PROBE_CREDIT`](prediction/PROBE_CREDIT.md) — What can a verification test learn per comparison?
+* [`PROBE_DICTIONARY`](entropy/PROBE_DICTIONARY.md) — The unordered pairs carry almost all the information
 * [`PROBE_PACKING`](prediction/PROBE_PACKING.md) — Comparisons that charge genuine mistakes at either end
 * [`PROBE_POOL`](prediction/PROBE_POOL.md) — Choose the inspected labels before learning any anchor prices
 * [`PROBE_REPLAY`](entropy/PROBE_REPLAY.md) — A small random suborder must predict a long adaptive transcript

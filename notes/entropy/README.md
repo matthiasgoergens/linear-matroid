@@ -28,6 +28,7 @@
 * [`ORDER_ENTROPY`](ORDER_ENTROPY.md) — How much randomness does matroid greedy need?
 * [`ORDER_PROMISES`](ORDER_PROMISES.md) — Does entropy sensitivity imply linear decision-tree depth?
 * [`PILOT_ORDERS`](PILOT_ORDERS.md) — Only the order seen by the pilots matters
+* [`PROBE_DICTIONARY`](PROBE_DICTIONARY.md) — The unordered pairs carry almost all the information
 * [`PROBE_REPLAY`](PROBE_REPLAY.md) — A small random suborder must predict a long adaptive transcript
 * [`PRODUCT_EXACT`](PRODUCT_EXACT.md) — Exact matroid optimisation for independent nonidentical weights
 * [`PROJECTED_PRIORS`](PROJECTED_PRIORS.md) — Paying entropy deficit on a projection

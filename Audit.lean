@@ -6096,3 +6096,5 @@ open LinearMatroid
 #print axioms LinearMatroid.HindsightCuts.loss
 #print axioms LinearMatroid.HindsightCuts.decrease
 #print axioms LinearMatroid.HindsightCuts.moved
+#print axioms LinearMatroid.ProbeDictionary.decode
+#print axioms LinearMatroid.ProbeDictionary.replay
