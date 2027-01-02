@@ -1362,3 +1362,4 @@ import LinearMatroid.ActiveBlocks
 import LinearMatroid.NominationChains
 import LinearMatroid.ProjectionRoutes
 import LinearMatroid.ProjectionFan
+import LinearMatroid.ProjectionCache

@@ -5820,3 +5820,7 @@ open LinearMatroid
 #print axioms LinearMatroid.ProjectionFan.endpoint
 #print axioms LinearMatroid.ProjectionFan.fan
 #print axioms LinearMatroid.ProjectionFan.decay
+#print axioms LinearMatroid.ProjectionCache.suppress
+#print axioms LinearMatroid.ProjectionCache.contract
+#print axioms LinearMatroid.ProjectionCache.anchor
+#print axioms LinearMatroid.ProjectionCache.bill
