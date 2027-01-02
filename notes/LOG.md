@@ -1,5 +1,7 @@
 # Research log
 
+[Outward rounding](sampling/OUTWARD_CUTS.md) separates the predictor from the certified rejection pool. The pool can have any positive constant fraction and unknown group cutoffs.
+
 [Unknown group cutoffs](prediction/GROUP_CUTS.md) can be learned with expected O(gd) wrong bits in O(n log(2g)) comparisons when the best g prefixes miss d membership bits.
 
 [Three shared price cuts](projections/QUOTA_FORECAST.md) solve batches of random projections on a binary family where [every bounded local release](projections/MOVING_BAND.md) still leaves the quadratic smoothing error.

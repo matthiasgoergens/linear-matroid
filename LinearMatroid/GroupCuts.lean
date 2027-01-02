@@ -79,3 +79,26 @@ theorem step (m t d now later : Rat) (hd : 0 ≤ d) (big : 8*d < m)
   grind
 
 end LinearMatroid.GroupCuts
+
+namespace LinearMatroid.GroupCuts
+
+/-- A certified rejection rule on X stays sound on any smaller pool. -/
+theorem inward {α : Type} (M Q : Rank α) (X A : Mask α) (sub : Sub A X)
+    (safe : ∀ x t, X x → takeItem M allItems x t → takeItem Q X x t)
+    (x : α) (t : List α) (a : A x) (win : takeItem M allItems x t) :
+    takeItem Q A x t :=
+  restrict_take sub a (safe x t (sub x a) win)
+
+/-- All sizes are means. Rounding X down loses at most one
+ten-thousandth of its expected volume. -/
+theorem rounded (x small k gain : Rat) (pos : 0 ≤ x)
+    (size : 9999*x ≤ 10000*small)
+    (rank : k ≤ 2731/10000*x)
+    (matched : 187/100*(273/1000*small-k)+small/4000 ≤ gain) :
+    x/100000 ≤ gain := by grind
+
+theorem maskBill (r x k missed extra : Nat)
+    (rank : missed ≤ k) (balance : extra+x = r+missed) :
+    missed+extra+x ≤ r+2*k := by omega
+
+end LinearMatroid.GroupCuts

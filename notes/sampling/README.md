@@ -28,6 +28,7 @@
 * [`MIXED_FIBRES`](MIXED_FIBRES.md) — Which mixed samples give the same greedy answer?
 * [`MIXED_FILTER`](MIXED_FILTER.md) — Packing connected minors with a long circuit and a long cocircuit
 * [`NOISY_CORE`](NOISY_CORE.md) — A majority can afford mistakes
+* [`OUTWARD_CUTS`](OUTWARD_CUTS.md) — Separate the prediction and the certified pool
 * [`PACKET_SURPLUS`](PACKET_SURPLUS.md) — A Karger sample priced by joint mistakes and the first users of evidence
 * [`PAIR_KERNEL`](PAIR_KERNEL.md) — A symmetric rank table with an arbitrary residual matroid
 * [`PAIR_TRANSPORT`](PAIR_TRANSPORT.md) — How far can the survivor set move when we change the sample?

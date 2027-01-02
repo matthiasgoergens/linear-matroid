@@ -5962,3 +5962,6 @@ open LinearMatroid
 #print axioms LinearMatroid.GroupCuts.squareSum
 #print axioms LinearMatroid.GroupCuts.shrink
 #print axioms LinearMatroid.GroupCuts.step
+#print axioms LinearMatroid.GroupCuts.inward
+#print axioms LinearMatroid.GroupCuts.rounded
+#print axioms LinearMatroid.GroupCuts.maskBill

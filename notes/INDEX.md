@@ -709,6 +709,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ORIENTED_ROWS`](exchanges/ORIENTED_ROWS.md) — An exchange pair needs a sorted list at only one end
 * [`OUTSIDER_SPAN`](projections/OUTSIDER_SPAN.md) — Contract an outsider or keep it in the smaller problem?
 * [`OUTSIDE_ANSWER`](prediction/OUTSIDE_ANSWER.md) — How long a list of exchange partners is necessary?
+* [`OUTWARD_CUTS`](sampling/OUTWARD_CUTS.md) — Separate the prediction and the certified pool
 * [`OVERLAP_DISTANCE`](exchanges/OVERLAP_DISTANCE.md) — Charging global changes to distinct local changes
 * [`OVERLAP_SCOPES`](general/OVERLAP_SCOPES.md) — Overlapping groups and much wider hidden rectangles
 * [`PACKED_FUTURE`](general/PACKED_FUTURE.md) — Pay for the average number of visits in a packing decomposition

@@ -1,5 +1,7 @@
 # Match the sampling rate to the probability of surviving
 
+[Variable pools](OUTWARD_CUTS.md) separate the prediction and certification requirements and allow cutoffs chosen in hindsight.
+
 **A sufficient condition for linear expected comparisons.** On every
 matroid presented as two disjoint bases of size r, choose a set Y of
 r labels and name I ⊆ Y in expected O(r) comparisons. Write X for

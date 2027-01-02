@@ -1,5 +1,7 @@
 # Learn one unknown cutoff per group
 
+[Rounding outwards](../sampling/OUTWARD_CUTS.md) preserves certified rejection rules and avoids the factor g for prediction at fixed additive tolerance.
+
 Partition the labels of an arbitrary matroid into g nonempty groups.
 Within each group imagine listing the labels from cheapest to dearest,
 breaking ties publicly. Mark each label by its membership in the global
