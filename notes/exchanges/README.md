@@ -68,6 +68,7 @@
 * [`PAIR_BUDGET`](PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
 * [`PARALLEL_SPAN`](PARALLEL_SPAN.md) — Move the prerequisites of a mark first
 * [`PARTIAL_HALL`](PARTIAL_HALL.md) — A partial winner certificate does not suffice for the matching
+* [`PIVOT_BLOCKS`](PIVOT_BLOCKS.md) — Process many failed projections in parallel
 * [`PIVOT_CLAWS`](PIVOT_CLAWS.md) — A failed projection exposes a third contact
 * [`PIVOT_CUBE`](PIVOT_CUBE.md) — One basis change restores many missing exchanges
 * [`PIVOT_ENDPOINTS`](PIVOT_ENDPOINTS.md) — Pair repeated nominations to avoid rescanning unchanged labels

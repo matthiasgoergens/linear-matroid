@@ -1,5 +1,7 @@
 # A failed projection exposes a third contact
 
+[Parallel blocks](PIVOT_BLOCKS.md) handle unbounded claw packings by charging each failed projection only for its own block.
+
 The [paired witness screen](PIVOT_SCREEN.md) can discard a needed row
 when a common row has a third cheaper changed neighbour. We can detect
 this problem **during the screen**. One extra batch either certifies

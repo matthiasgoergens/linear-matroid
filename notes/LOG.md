@@ -1,5 +1,7 @@
 # Research log
 
+[Parallel witness blocks](exchanges/PIVOT_BLOCKS.md) avoid restarting on failed projections. With k changes per shore and D possible claw centres the bound is O_ε(n + k D^ε) on paths and cycles.
+
 [Lifting the witness screen](exchanges/PIVOT_CLAWS.md) charges retries to disjoint three-contact stars in the original graph. Bounded packing gives linear comparisons even with arbitrarily many third contacts.
 
 [Projecting paired witnesses](exchanges/PIVOT_SCREEN.md) gives expected linear comparisons with arbitrary overlap of double attachments. Only cheaper changed neighbours count at a common row, and dually at a common column.

@@ -5784,3 +5784,10 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotClaws.shrink
 #print axioms LinearMatroid.PivotClaws.charge
 #print axioms LinearMatroid.PivotClaws.pivotBudget
+#print axioms LinearMatroid.PivotBlocks.amplify
+#print axioms LinearMatroid.PivotBlocks.lift
+#print axioms LinearMatroid.PivotBlocks.scale
+#print axioms LinearMatroid.PivotBlocks.exponent
+#print axioms LinearMatroid.PivotBlocks.failures
+#print axioms LinearMatroid.PivotBlocks.absorb
+#print axioms LinearMatroid.PivotBlocks.roundBill

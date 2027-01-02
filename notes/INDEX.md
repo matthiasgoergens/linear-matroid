@@ -782,6 +782,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOTAL_TREE`](rivals/PIVOTAL_TREE.md) — Pay once for frequent partners throughout a recursion
 * [`PIVOTAL_WINDOW`](rivals/PIVOTAL_WINDOW.md) — One round of real comparisons with guaranteed progress
 * [`PIVOTS`](heaps/PIVOTS.md) — When does random pivoting take linear comparisons?
+* [`PIVOT_BLOCKS`](exchanges/PIVOT_BLOCKS.md) — Process many failed projections in parallel
 * [`PIVOT_CHAINS`](prediction/PIVOT_CHAINS.md) — Two candidate partners per label from three orders
 * [`PIVOT_CLAWS`](exchanges/PIVOT_CLAWS.md) — A failed projection exposes a third contact
 * [`PIVOT_COST`](prediction/PIVOT_COST.md) — When provisional exchanges force sorting
