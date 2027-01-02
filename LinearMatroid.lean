@@ -1344,3 +1344,4 @@ import LinearMatroid.HallPrereq
 import LinearMatroid.HallInterior
 import LinearMatroid.RowVariation
 import LinearMatroid.PosteriorRows
+import LinearMatroid.SwitchPrices

@@ -65,6 +65,7 @@
 * [`STAR_GRID`](STAR_GRID.md) — A star obstructs integral rounding of marginal values
 * [`SWING`](SWING.md) — When short proofs fail, the remaining order can be cheap to describe
 * [`SWING_COST`](SWING_COST.md) — Local costs for the order of difficult labels
+* [`SWITCH_PRICES`](SWITCH_PRICES.md) — How many different price lists does one basis need?
 * [`TORUS_REPORTS`](TORUS_REPORTS.md) — Finding the first reliable winner can cost logarithmically many comparisons
 * [`TRACE_ERASURE`](TRACE_ERASURE.md) — Charge just the failed tests
 * [`TRANSLATION_LIFT`](TRANSLATION_LIFT.md) — Hiding arbitrary binary matroids by translation

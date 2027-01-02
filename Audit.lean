@@ -5689,3 +5689,7 @@ open LinearMatroid
 #print axioms LinearMatroid.PosteriorRows.billing
 #print axioms LinearMatroid.PosteriorRows.offset
 #print axioms LinearMatroid.PosteriorRows.leaf
+#print axioms LinearMatroid.SwitchPrices.cut
+#print axioms LinearMatroid.SwitchPrices.dot
+#print axioms LinearMatroid.SwitchPrices.force
+#print axioms LinearMatroid.SwitchPrices.menu

@@ -1199,6 +1199,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`SWITCH_BARRIER`](pivots/SWITCH_BARRIER.md) — One switch per label can still cost a double logarithm
 * [`SWITCH_COVER`](prediction/SWITCH_COVER.md) — One error budget across a whole tree of changing bases
 * [`SWITCH_LISTS`](certificates/SWITCH_LISTS.md) — Trim an assignment from both ends
+* [`SWITCH_PRICES`](lower-bounds/SWITCH_PRICES.md) — How many different price lists does one basis need?
 * [`SWITCH_TIMES`](pivots/SWITCH_TIMES.md) — A soft reporting problem equivalent to matroid optimisation
 * [`SYNC`](heaps/SYNC.md) — Sync heaps without soft heaps
 * [`TABLE_CUTOFF`](prediction/TABLE_CUTOFF.md) — When predicting a basis requires almost identifying the row

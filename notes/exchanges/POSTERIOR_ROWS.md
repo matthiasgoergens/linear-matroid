@@ -1,5 +1,7 @@
 # Paying for rows after seeing the prediction
 
+[Switch prices](../lower-bounds/SWITCH_PRICES.md) shows why the optimum basis alone may not specify either fractional list.
+
 In [row variation](ROW_VARIATION.md) we can bound the damage a row
 does once we have a predicted order p. Unfortunately the order we
 like before probing may be impossible afterwards. Here is a way to

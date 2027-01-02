@@ -1,5 +1,7 @@
 # A sparse exchange graph must learn where to look
 
+[Switch prices](SWITCH_PRICES.md) gives deterministic discovery in O(log log n) comparisons and a sharp price menu bound.
+
 For transversal matroids, a fixed graph of comparison candidates
 may need Ω(n log n) edges just to capture a constant fraction of
 the disagreements between two orders. This holds for **arbitrary
