@@ -1,5 +1,7 @@
 # Research log
 
+[One local question](sampling/MASS_CUT.md) is equivalent to linear comparisons. Mark 78% in each direction and seek any safe group of marked labels of rank at most 14% of its size, paying by output size.
+
 [Fractional pools](sampling/FRACTIONAL_POOLS.md) allow overlapping safe groups at a 29.15% weighted rank budget. Odd-cycle examples pass this test and fail the earlier single-pool test on the same transcript.
 
 [Complementary pools](sampling/SEED_POOL.md) allow a direction chosen after comparisons at three separate prices. A rank-two seed on the Vámos matroid costs rank three on the original targets, but switching halves keeps rank two.

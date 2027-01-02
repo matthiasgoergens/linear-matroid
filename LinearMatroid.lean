@@ -1409,3 +1409,4 @@ import LinearMatroid.UnionRates
 import LinearMatroid.GraphPools
 import LinearMatroid.SeedPool
 import LinearMatroid.FractionalPools
+import LinearMatroid.MassCut

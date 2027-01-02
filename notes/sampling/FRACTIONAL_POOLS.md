@@ -1,5 +1,7 @@
 # Overlapping certificates suffice
 
+[Local cuts](MASS_CUT.md) reduce the required preparation to finding one group at a time, charging comparisons to its size.
+
 Suppose we know many small groups in which only a few labels can win.
 A group comes with its own matroid explaining which labels can be
 discarded. A single label can occur in many different explanations.

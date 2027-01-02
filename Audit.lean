@@ -6052,3 +6052,7 @@ open LinearMatroid
 #print axioms LinearMatroid.FractionalPools.unitPower
 #print axioms LinearMatroid.FractionalPools.repeatBound
 #print axioms LinearMatroid.FractionalPools.price
+#print axioms LinearMatroid.MassCut.expand
+#print axioms LinearMatroid.MassCut.signedProgress
+#print axioms LinearMatroid.MassCut.progress
+#print axioms LinearMatroid.MassCut.marked
