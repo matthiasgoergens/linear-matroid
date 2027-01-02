@@ -1,5 +1,7 @@
 # Research log
 
+[Union rank](sampling/UNION_RATES.md) controls squared forecast changes and lowers sufficient two-base retention to 70.1%.
+
 [Two matched experiments](sampling/TWO_SLOPES.md) lower sufficient retention to 70.45%. A joint rank inequality pays for forecast reversals when the second multiplier depends on the first forecast.
 
 [Matched switches](sampling/MATCHED_CUBE.md) on a binary two-base matroid can force every new matched rate vector far from the previous one, for arbitrarily many rounds. The choice of starting fixed point matters.

@@ -6019,3 +6019,11 @@ open LinearMatroid
 #print axioms LinearMatroid.TwoSlopes.margin
 #print axioms LinearMatroid.TwoSlopes.squeeze
 #print axioms LinearMatroid.TwoSlopes.depth
+#print axioms LinearMatroid.UnionRates.sandwich
+#print axioms LinearMatroid.UnionRates.square
+#print axioms LinearMatroid.UnionRates.chord
+#print axioms LinearMatroid.UnionRates.rootBound
+#print axioms LinearMatroid.UnionRates.interpolation
+#print axioms LinearMatroid.UnionRates.cross
+#print axioms LinearMatroid.UnionRates.squeeze
+#print axioms LinearMatroid.UnionRates.depth

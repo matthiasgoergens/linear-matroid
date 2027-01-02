@@ -52,3 +52,4 @@
 * [`TRIM_REPLAY`](TRIM_REPLAY.md) — Predict only the uncertain part of the sample
 * [`TWO_SLOPES`](TWO_SLOPES.md) — Change the sampling multiplier after the first forecast
 * [`UNIFORM_FILTER`](UNIFORM_FILTER.md) — One deterministic sample for every surviving order
+* [`UNION_RATES`](UNION_RATES.md) — The union rank controls squared forecast changes

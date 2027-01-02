@@ -1,5 +1,7 @@
 # Change the sampling multiplier after the first forecast
 
+[Union rank](UNION_RATES.md) controls squared forecast changes and lowers sufficient two-base retention to 70.1%.
+
 **70.45% retention on two bases suffices for general expected
 linear comparisons.** The [previous bound](POOL_FEEDBACK.md)
 was 70.5%. This uses the same open hypothesis with a slightly

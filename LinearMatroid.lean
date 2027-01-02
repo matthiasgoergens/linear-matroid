@@ -1405,3 +1405,4 @@ import LinearMatroid.SteepRates
 import LinearMatroid.RateCube
 import LinearMatroid.MatchedCube
 import LinearMatroid.TwoSlopes
+import LinearMatroid.UnionRates

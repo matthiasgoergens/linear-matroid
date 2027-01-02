@@ -1352,6 +1352,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`UNION_CHARGE`](batches/UNION_CHARGE.md) — When many projections keep picking the same winners
 * [`UNION_OBSTRUCTION`](adaptive-tests/UNION_OBSTRUCTION.md) — Can padding turn every matroid into a repeated union?
 * [`UNION_PILOT`](adaptive-tests/UNION_PILOT.md) — Scale the number of copies of an arbitrary matroid
+* [`UNION_RATES`](sampling/UNION_RATES.md) — The union rank controls squared forecast changes
 * [`UNION_ROUTES`](adaptive-tests/UNION_ROUTES.md) — Unions with large, overlapping operands
 * [`UNIVERSAL_CONFLICTS`](prediction/UNIVERSAL_CONFLICTS.md) — A common sample for arbitrary matroids
 * [`UNIVERSAL_PAIRS`](rivals/UNIVERSAL_PAIRS.md) — Pair almost two entire bases before seeing prices
