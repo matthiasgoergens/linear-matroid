@@ -1,5 +1,7 @@
 # Exchange certified labels without following their nominations
 
+[Two copies and a projection](PIVOT_SCREEN.md) allow all pairs of changed contacts to overlap, with a directional bound at common labels.
+
 [Pairing repeated nominations](PIVOT_ENDPOINTS.md) removes the repeated charge for common labels touching just one change and gives a linear bound under a sparsity condition on double attachments.
 
 The [star example](STAR_PARTNERS.md) is easy when the fundamental

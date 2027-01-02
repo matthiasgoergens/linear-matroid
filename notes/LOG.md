@@ -1,5 +1,7 @@
 # Research log
 
+[Projecting paired witnesses](exchanges/PIVOT_SCREEN.md) gives expected linear comparisons with arbitrary overlap of double attachments. Only cheaper changed neighbours count at a common row, and dually at a common column.
+
 [Three rows cancel two columns](exchanges/PIVOT_TRIPLES.md) removes the multiplicity charge for double attachments and gives a stronger small-subgraph criterion.
 
 [Pairing repeated nominations](exchanges/PIVOT_ENDPOINTS.md) gives expected linear comparisons on paths and cycles of changes with sparse double attachments, even with arbitrarily many single attachments.

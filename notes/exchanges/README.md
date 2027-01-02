@@ -71,6 +71,7 @@
 * [`PIVOT_CUBE`](PIVOT_CUBE.md) — One basis change restores many missing exchanges
 * [`PIVOT_ENDPOINTS`](PIVOT_ENDPOINTS.md) — Pair repeated nominations to avoid rescanning unchanged labels
 * [`PIVOT_PLAN`](PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
+* [`PIVOT_SCREEN`](PIVOT_SCREEN.md) — Screen paired witnesses with two spanning forests
 * [`PIVOT_TRIPLES`](PIVOT_TRIPLES.md) — Three rows cancel two columns
 * [`PIVOT_WINDOWS`](PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
 * [`POSTERIOR_ROWS`](POSTERIOR_ROWS.md) — Paying for rows after seeing the prediction

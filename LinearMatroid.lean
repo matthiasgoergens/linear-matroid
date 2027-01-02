@@ -1354,3 +1354,4 @@ import LinearMatroid.StarPartners
 import LinearMatroid.ChangedPivots
 import LinearMatroid.PivotEndpoints
 import LinearMatroid.PivotTriples
+import LinearMatroid.PivotScreen

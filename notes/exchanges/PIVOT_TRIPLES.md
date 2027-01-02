@@ -1,5 +1,7 @@
 # Three rows cancel two columns
 
+[Projecting witnesses](PIVOT_SCREEN.md) handles arbitrary graphs of pairs under a directional two-contact condition.
+
 [Pairing repeated nominations](PIVOT_ENDPOINTS.md) pays for every
 common label attached to two changes. One more batch lets us count
 **distinct pairs of attachments**. This works over arbitrary matroids,

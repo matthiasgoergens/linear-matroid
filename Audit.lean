@@ -5771,3 +5771,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotTriples.distinct
 #print axioms LinearMatroid.PivotTriples.reduction
 #print axioms LinearMatroid.PivotTriples.amortize
+#print axioms LinearMatroid.PivotScreen.stillFresh
+#print axioms LinearMatroid.PivotScreen.screen
+#print axioms LinearMatroid.PivotScreen.orderedFill
+#print axioms LinearMatroid.PivotScreen.keepTwo
+#print axioms LinearMatroid.PivotScreen.rows
+#print axioms LinearMatroid.PivotScreen.charge

@@ -793,6 +793,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PIVOT_GAIN`](prediction/PIVOT_GAIN.md) — A single comparison as a test of a prior
 * [`PIVOT_LOAD`](structure/PIVOT_LOAD.md) — Global pivots cannot guarantee a cheap hierarchy
 * [`PIVOT_PLAN`](exchanges/PIVOT_PLAN.md) — Predicting with a sequence of provisional exchanges
+* [`PIVOT_SCREEN`](exchanges/PIVOT_SCREEN.md) — Screen paired witnesses with two spanning forests
 * [`PIVOT_TAGS`](pivots/PIVOT_TAGS.md) — Random pivots can split components independently
 * [`PIVOT_TRIPLES`](exchanges/PIVOT_TRIPLES.md) — Three rows cancel two columns
 * [`PIVOT_WINDOWS`](exchanges/PIVOT_WINDOWS.md) — Moving the basis between adjacent swaps
