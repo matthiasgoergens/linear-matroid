@@ -1331,3 +1331,4 @@ import LinearMatroid.HallSwitch
 import LinearMatroid.HallTiming
 import LinearMatroid.HallTwo
 import LinearMatroid.HallStar
+import LinearMatroid.HallForest

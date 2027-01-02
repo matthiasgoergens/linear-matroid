@@ -5634,3 +5634,5 @@ open LinearMatroid
 #print axioms LinearMatroid.HallTwo.lastStep
 #print axioms LinearMatroid.HallStar.many
 #print axioms LinearMatroid.HallStar.protect
+#print axioms LinearMatroid.HallForest.lift
+#print axioms LinearMatroid.HallForest.descent

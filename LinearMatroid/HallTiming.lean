@@ -116,9 +116,9 @@ theorem bridge {a b c : α} {L : Mask α} (s : Sub I K) (v : Sub L K)
 
 open ExchangeCover SwapComponents HallDelay
 
-theorem activeTrigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
+theorem targetTrigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
     (hq : respects R q) (j : Nat)
-    (anc : ∀ i, q.pos i < j → A i c ∧ q.pos i < q.pos c)
+    (anc : ∀ i, q.pos i < j → S i → A i c ∧ i ≠ c)
     (targets : ∀ i, win M q i → q.pos i < j → raises M i (scan L q (q.pos i)) →
       ¬ raises M i (add c (scan L q (q.pos i))) → S i)
     (before : ∀ i, q.pos i < j → p.pos i < p.pos c → L i)
@@ -142,13 +142,12 @@ theorem activeTrigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : O
     have := M.step z J
     rw [comm]; omega
   have sz := targets z (Rank.smaller (fun _ h => Or.inr h) wz) zj wz blocked
-  obtain ⟨az,zc⟩ := anc z zj
+  obtain ⟨az,same⟩ := anc z zj sz
   have nc : ¬ J c := by
     intro h
     have eq : add c J = J := by funext i; unfold add; grind
     rw [eq] at w
     omega
-  have same : z ≠ c := fun h => Nat.lt_irrefl _ (h ▸ zc)
   have lt : p.pos c < p.pos z := by
     have neq : p.pos z ≠ p.pos c := fun e => same (p.inj e)
     have neg : ¬ p.pos z < p.pos c := fun e => fresh (Or.inl (before z zj e))
@@ -158,6 +157,18 @@ theorem activeTrigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : O
   · exact fun i e => Or.inr (hq i z e)
   · exact fun i e => Or.inl (free.2 i e)
   · rw [comm]; omega
+
+theorem activeTrigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
+    (hq : respects R q) (j : Nat)
+    (anc : ∀ i, q.pos i < j → A i c ∧ q.pos i < q.pos c)
+    (targets : ∀ i, win M q i → q.pos i < j → raises M i (scan L q (q.pos i)) →
+      ¬ raises M i (add c (scan L q (q.pos i))) → S i)
+    (before : ∀ i, q.pos i < j → p.pos i < p.pos c → L i)
+    (wc : win M p c) (legal : ideal R L) (free : avail R L c)
+    (start : raises M c L) (dead : ¬ raises M c (scan L q j)) :
+    partner M R A S p c := by
+  exact targetTrigger hq j (fun i h _ => ⟨(anc i h).1,
+    fun e => Nat.lt_irrefl _ (e ▸ (anc i h).2)⟩) targets before wc legal free start dead
 
 theorem trigger {R A : α → α → Prop} {S L : Mask α} {c : α} {q : Order α}
     (hq : respects R q) (j : Nat)

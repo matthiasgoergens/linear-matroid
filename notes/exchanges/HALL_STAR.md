@@ -1,5 +1,7 @@
 # Many protected insertions in one Hall test
 
+[The forest theorem](HALL_FOREST.md) handles arbitrary paths and branching by coordinating scans recursively.
+
 Use the [one-sided matching notation](HALL_TWO.md). Fix a test S,
 remaining first winners T = G−S and second winners X outside the
 partner set of S. For each x in X write B(x) for the weak A-ancestors

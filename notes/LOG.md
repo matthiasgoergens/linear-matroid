@@ -1,5 +1,7 @@
 # Research log
 
+[Acyclic Hall incidence](exchanges/HALL_FOREST.md) forces an auxiliary matching in arbitrary rank. Recursive scans handle branching and arbitrarily long paths. Removing k columns to reach a forest costs at most k partners.
+
 [Many protected insertions](exchanges/HALL_STAR.md) exclude an arbitrary-rank family of Hall obstructions. A minimal failure needs at least two columns with multiple remaining ancestors.
 
 [One-sided matching through rank four](exchanges/HALL_TWO.md) removes maximality. Any three nonpartners together need at least three remaining weak ancestors. Lean checks the protected insertion and final contradiction.
