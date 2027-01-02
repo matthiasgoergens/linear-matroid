@@ -1358,6 +1358,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`WINDOW_DECODER`](exchanges/WINDOW_DECODER.md) — Pay once for a label across a sequence of overlapping windows
 * [`WINDOW_GAP`](cuts/WINDOW_GAP.md) — Why disjoint reversible windows miss nested uncertainty
 * [`WINDOW_GRAPH`](projections/WINDOW_GRAPH.md) — How many edges do two cutoffs need?
+* [`WINDOW_LIST`](prediction/WINDOW_LIST.md) — Read one small interval, then climb back up
 * [`WINDOW_SAMPLE`](exchanges/WINDOW_SAMPLE.md) — Count the candidates outside the obstruction too
 * [`WINDOW_SEEDS`](packets/WINDOW_SEEDS.md) — How many random bits does a noisy tree need?
 * [`WINDOW_SWEEP`](rivals/WINDOW_SWEEP.md) — What all the comparisons together rule out

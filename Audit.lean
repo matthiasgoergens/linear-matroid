@@ -5915,3 +5915,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SharedChecks.locate
 #print axioms LinearMatroid.SharedChecks.batch
 #print axioms LinearMatroid.SharedChecks.score
+#print axioms LinearMatroid.WindowList.maximal
+#print axioms LinearMatroid.WindowList.filter
+#print axioms LinearMatroid.WindowList.unique
+#print axioms LinearMatroid.WindowList.budget

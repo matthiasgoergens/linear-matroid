@@ -1,5 +1,7 @@
 # Share the membership checks across every prediction
 
+[Climbing price intervals](WINDOW_LIST.md) removes the double logarithm under a local covering condition, even with a linear number of errors.
+
 Let G be the minimum basis in a strict order on n ≥ 2 labels. Write
 D for Hamming distance. A prediction can be any mask, including an
 infeasible one. Only comparisons cost anything.

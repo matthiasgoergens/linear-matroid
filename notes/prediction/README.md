@@ -123,4 +123,5 @@
 * [`UNIFORM_SWEEP`](UNIFORM_SWEEP.md) — Selection in hidden blocks with outliers
 * [`UNIVERSAL_CONFLICTS`](UNIVERSAL_CONFLICTS.md) — A common sample for arbitrary matroids
 * [`WIDE_CAP`](WIDE_CAP.md) — Five bases turn any profit into a linear margin
+* [`WINDOW_LIST`](WINDOW_LIST.md) — Read one small interval, then climb back up
 * [`WITNESS_RUNS`](WITNESS_RUNS.md) — Changing the reference basis after every decision
