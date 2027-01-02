@@ -5800,3 +5800,9 @@ open LinearMatroid
 #print axioms LinearMatroid.ActiveBlocks.keys
 #print axioms LinearMatroid.ActiveBlocks.liveBill
 #print axioms LinearMatroid.ActiveBlocks.triple
+#print axioms LinearMatroid.NominationChains.keep
+#print axioms LinearMatroid.NominationChains.rise
+#print axioms LinearMatroid.NominationChains.fromLeaf
+#print axioms LinearMatroid.NominationChains.sorted
+#print axioms LinearMatroid.NominationChains.stays
+#print axioms LinearMatroid.NominationChains.unique
