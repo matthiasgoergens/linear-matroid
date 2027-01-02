@@ -1,5 +1,7 @@
 # Packing comparisons forced in opposite directions by two answers
 
+[Delaying Hall test sets](HALL_DELAY.md) proves the one-sided matching for interval orders on the first winners and bounds the general defect.
+
 [Partial winner certificates](PARTIAL_HALL.md) do not suffice for the one-sided matching. The full answer case remains open.
 
 Fix a matroid and a public partial order P. Minimise with strict

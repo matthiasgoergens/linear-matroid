@@ -5625,3 +5625,4 @@ open LinearMatroid
 #print axioms LinearMatroid.PartialHall.matroid
 #print axioms LinearMatroid.PartialHall.first
 #print axioms LinearMatroid.PartialHall.obstruction
+#print axioms LinearMatroid.HallDelay.hall

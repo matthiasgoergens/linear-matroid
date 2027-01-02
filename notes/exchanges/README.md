@@ -31,6 +31,7 @@
 * [`FACE_COMPONENTS`](FACE_COMPONENTS.md) — Finding all exact ordered splits without guessing the reference
 * [`FLAG_RADIUS`](FLAG_RADIUS.md) — How well can we predict a whole chain of greedy answers from ranks?
 * [`FREE_SHORE`](FREE_SHORE.md) — Two extreme orders outside a vertex cover
+* [`HALL_DELAY`](HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HIDDEN_SWEEP`](HIDDEN_SWEEP.md) — Discovering a tree of supports through a hidden quotient
 * [`HYBRID_CELLS`](HYBRID_CELLS.md) — Matching disagreements by switching whole rows
 * [`IMPROVING_CUTS`](IMPROVING_CUTS.md) — Splitting at a reference basis using only improving exchanges

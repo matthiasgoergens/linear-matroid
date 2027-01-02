@@ -1,5 +1,7 @@
 # Research log
 
+[One-sided Hall matching](exchanges/HALL_DELAY.md) holds when the first answer order restricted to its winners is an interval order. Omitting rows to achieve nesting bounds the matching defect. This lets a prediction skip a small exceptional vertex set.
+
 [Partial Hall failure](exchanges/PARTIAL_HALL.md) on eight ternary columns. A comparison order certifying two winners gives them only one shared partner. All six full answer cells in the example permit the desired matching.
 
 [Opposite answer comparisons](exchanges/ANSWER_ROWS.md) pack one possible exchange per lost winner with at most one edge on each sorted star. A hard answer law of information rate b would force fractional row density Ω(log(1/b)/b). Six binary columns rule out a two-sided matching.

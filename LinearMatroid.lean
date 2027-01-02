@@ -1326,3 +1326,4 @@ import LinearMatroid.OrientedRows
 import LinearMatroid.DirectedProbe
 import LinearMatroid.AnswerRows
 import LinearMatroid.PartialHall
+import LinearMatroid.HallDelay

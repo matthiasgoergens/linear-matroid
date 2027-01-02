@@ -1,5 +1,7 @@
 # A partial winner certificate does not suffice for the matching
 
+[Full answer matching](HALL_DELAY.md) holds when the first winners have no induced 2+2 in their answer order.
+
 In the [one-sided question](ANSWER_ROWS.md#A-six-label-obstruction-to-a-matching)
 we know a basis G and can use every comparison forced by G. Can we
 get by with a partial order A extending the public comparisons P

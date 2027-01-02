@@ -447,6 +447,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`HALF_GROUPS`](entropy/HALF_GROUPS.md) — Independent on half of each group is enough
 * [`HALF_RELEASE`](projections/HALF_RELEASE.md) — Predict from the excess movement of two bases
 * [`HALF_VOTES`](projections/HALF_VOTES.md) — One unit of prediction advantage per released label
+* [`HALL_DELAY`](exchanges/HALL_DELAY.md) — One-sided matching by delaying a Hall test set
 * [`HALVING_STALL`](lower-bounds/HALVING_STALL.md) — A long pause in halving over bases
 * [`HARD_SPLITS`](rivals/HARD_SPLITS.md) — What a cheap split must preserve on the hardest inputs
 * [`HEAPS`](heaps/HEAPS.md) — Shy heaps, observable soft heaps and matroid certificates
