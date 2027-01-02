@@ -1,5 +1,7 @@
 # Two endpoints and any number of predecessors
 
+[Pair search](PAIR_ROUTE.md) solves the endpoint choice in expected linear comparisons for represented matroids.
+
 A [deadline tree](DEADLINE_TREE.md) allows one row to use another.
 Here a row can use **every** available predecessor simultaneously.
 Instead of specifying the predecessors, name at most two exceptional

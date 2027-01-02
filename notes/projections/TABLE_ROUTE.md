@@ -1,5 +1,7 @@
 # A linear comparison algorithm for all splitting columns
 
+[Two-term searches](../exchanges/PAIR_ROUTE.md) allow a target to match a linear combination of two stored vectors when each date splits at most one class into two.
+
 [Many tables on shared columns](TALL_TABLE.md) cost O(n log₂(2 + r/n)) expected comparisons for n columns and r rows in total.
 
 [Leaving out the largest child](LIGHT_QUERIES.md) charges only pairs

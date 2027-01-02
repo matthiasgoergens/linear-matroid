@@ -12,7 +12,7 @@ def test(rows, targets, order, rng):
         return [min(s, key=weights.get) for s in batch]
     def greatest(batch):
         return [max(s, key=weights.get) for s in batch]
-    ans = pairs(rows, targets, list(weights.keys())[::-1], least, greatest, rng)
+    ans = pairs(rows, targets, list(range(len(order))), least, greatest, rng)
     for q, (a, b) in zip(targets, ans, strict=True):
         def score(i, j):
             return next((k for k, c in enumerate(order)

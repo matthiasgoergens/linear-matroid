@@ -1,5 +1,7 @@
 # Research log
 
+[Pair search](exchanges/PAIR_ROUTE.md) finds the best two endpoints for every deadline probe in expected linear comparisons on represented matroids. It uses one split per date and allows arbitrary fields.
+
 [Deadline probes](exchanges/DEADLINE_PROBE.md) choose the best predecessor support for each proposed endpoint pair in three batches. One request per row can beat all pairwise links.
 
 [Deadline trees](exchanges/DEADLINE_TREE.md) use a maximum spanning tree to choose predecessor rows and propagate later prices. A chain can increase three reports to all k.

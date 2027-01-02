@@ -747,6 +747,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PAIR_PILOTS`](lower-bounds/PAIR_PILOTS.md) — Pair thresholds below sorting cost
 * [`PAIR_PROJECTION`](projections/PAIR_PROJECTION.md) — A sharp bound on the union of projected answers
 * [`PAIR_PRUNING`](projections/PAIR_PRUNING.md) — Localise hidden pivotal pairs by pruning open wedges
+* [`PAIR_ROUTE`](exchanges/PAIR_ROUTE.md) — Finding the best two coordinates without enumerating pairs
 * [`PAIR_SLACK`](projections/PAIR_SLACK.md) — Requiring feasibility in both directions can destroy the gain
 * [`PAIR_STAIR`](structure/PAIR_STAIR.md) — Two unavoidable minors in a long sequence of pairs
 * [`PAIR_SWITCH`](pivots/PAIR_SWITCH.md) — One binary matroid can change the competitors at every stage

@@ -72,6 +72,7 @@
 * [`ORIENTED_ROWS`](ORIENTED_ROWS.md) — An exchange pair needs a sorted list at only one end
 * [`OVERLAP_DISTANCE`](OVERLAP_DISTANCE.md) — Charging global changes to distinct local changes
 * [`PAIR_BUDGET`](PAIR_BUDGET.md) — Charging broken pairs to ranks on a line
+* [`PAIR_ROUTE`](PAIR_ROUTE.md) — Finding the best two coordinates without enumerating pairs
 * [`PARALLEL_SPAN`](PARALLEL_SPAN.md) — Move the prerequisites of a mark first
 * [`PARTIAL_HALL`](PARTIAL_HALL.md) — A partial winner certificate does not suffice for the matching
 * [`PIVOT_BLOCKS`](PIVOT_BLOCKS.md) — Process many failed projections in parallel
