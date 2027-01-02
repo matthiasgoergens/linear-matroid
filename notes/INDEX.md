@@ -4,6 +4,7 @@
 
 Search for a filename from an earlier revision or a source comment.
 
+* [`ACTIVE_PIVOTS`](exchanges/ACTIVE_PIVOTS.md) — Only improving exchanges need degree bounds
 * [`ACTIVE_RELEASE`](projections/ACTIVE_RELEASE.md) — Choosing the next releases after seeing the winners
 * [`ACTIVE_SCALE`](certificates/ACTIVE_SCALE.md) — Only the unmarked vertices set the sampling scale
 * [`ACTIVE_SPAN`](batches/ACTIVE_SPAN.md) — A basis of all true comparisons

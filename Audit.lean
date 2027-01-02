@@ -5791,3 +5791,9 @@ open LinearMatroid
 #print axioms LinearMatroid.PivotBlocks.failures
 #print axioms LinearMatroid.PivotBlocks.absorb
 #print axioms LinearMatroid.PivotBlocks.roundBill
+#print axioms LinearMatroid.ActivePivots.rectangle
+#print axioms LinearMatroid.ActivePivots.unchanged
+#print axioms LinearMatroid.ActivePivots.boundary
+#print axioms LinearMatroid.ActivePivots.awake
+#print axioms LinearMatroid.ActivePivots.halve
+#print axioms LinearMatroid.ActivePivots.bill

@@ -1,5 +1,7 @@
 # Screen paired witnesses with two spanning forests
 
+[Caching reciprocal pivots](ACTIVE_PIVOTS.md) removes the degree condition on inactive exchanges between changed labels.
+
 [Lifting rejected witnesses](PIVOT_CLAWS.md) repairs the counterexample and permits any bounded packing of disjoint three-contact stars.
 
 [Triple questions](PIVOT_TRIPLES.md) handle repeated pairs of contacts.

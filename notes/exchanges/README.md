@@ -2,6 +2,7 @@
 
 [All topics](../README.md) · [Alphabetical index](../INDEX.md)
 
+* [`ACTIVE_PIVOTS`](ACTIVE_PIVOTS.md) — Only improving exchanges need degree bounds
 * [`ADJACENT_BUDGET`](ADJACENT_BUDGET.md) — What changes when two consecutive elements trade places?
 * [`ANSWER_ROWS`](ANSWER_ROWS.md) — Packing comparisons forced in opposite directions by two answers
 * [`ANTICHAIN_LIFT`](ANTICHAIN_LIFT.md) — Local optima on overlapping connected antichains determine the answer
