@@ -6085,3 +6085,9 @@ open LinearMatroid
 #print axioms LinearMatroid.GridOmission.transfer
 #print axioms LinearMatroid.GridOmission.excess
 #print axioms LinearMatroid.GridOmission.survivors
+#print axioms LinearMatroid.SparseAddresses.unique
+#print axioms LinearMatroid.SparseAddresses.nominations
+#print axioms LinearMatroid.SparseAddresses.split
+#print axioms LinearMatroid.SparseAddresses.search
+#print axioms LinearMatroid.SparseAddresses.sandwich
+#print axioms LinearMatroid.SparseAddresses.prediction

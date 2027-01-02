@@ -1,5 +1,7 @@
 # Research log
 
+[Sublinear bucket entropy](pivots/SPARSE_ADDRESSES.md) removes the conditioning on the optimum from a sparse forest code. On the paid critical prior, sublinear comparisons predict almost all addresses in a tower of buckets.
+
 [Searching only the pins](pivots/GRID_OMISSIONS.md) extends sparse access to a tower of buckets on the one-sided paid prior. Linear comparisons on a vanishing fraction of labels predict almost all addresses.
 
 [Whole bucket addresses](pivots/GRID_PINS.md) from sampled labels cost one error per misplaced label. The paid critical prior permits any grid with log bucket count little-oh of the cubic game parameter.

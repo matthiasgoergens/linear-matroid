@@ -1,5 +1,7 @@
 # Sparse access to a tower of buckets on the paid prior
 
+[Sublinear address entropy](SPARSE_ADDRESSES.md) reduces prediction to o(n) expected comparisons for the same tower range when preparation costs o(jn).
+
 Suppose linear comparisons fail. Use the **one-sided**
 [paid critical prior](../prediction/PAID_DENSITY.md) with fixed
 d≥2 and game parameter j tending to infinity. Write A(a) for
