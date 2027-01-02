@@ -1013,6 +1013,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`ROW_SPLIT`](projections/ROW_SPLIT.md) — What the union of two-row projections computes
 * [`ROW_STARS`](projections/ROW_STARS.md) — Sampling one endpoint of a two-row witness
 * [`ROW_VARIANCE`](prediction/ROW_VARIANCE.md) — How much does narrowing the list teach us about the basis?
+* [`ROW_VARIATION`](exchanges/ROW_VARIATION.md) — Different starting ideals on one sorted row
 * [`ROW_VOTE`](repair/ROW_VOTE.md) — Five passes recover the minority scale
 * [`ROW_WINDOW`](exchanges/ROW_WINDOW.md) — Testing entire rows in disjoint windows
 * [`RUN_ADVICE`](boundaries/RUN_ADVICE.md) — Learning just enough order to break up large exchanges

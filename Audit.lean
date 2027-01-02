@@ -5672,3 +5672,9 @@ open LinearMatroid
 #print axioms LinearMatroid.HallInterior.extendLive
 #print axioms LinearMatroid.HallInterior.criterion
 #print axioms LinearMatroid.HallInterior.crossing
+#print axioms LinearMatroid.RowVariation.lift
+#print axioms LinearMatroid.RowVariation.bound
+#print axioms LinearMatroid.RowVariation.variation
+#print axioms LinearMatroid.RowVariation.nested
+#print axioms LinearMatroid.RowVariation.Weighted.budget
+#print axioms LinearMatroid.RowVariation.Weighted.errors

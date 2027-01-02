@@ -81,6 +81,7 @@
 * [`RESTART`](RESTART.md) — Rematching between greedy disagreements
 * [`RESTORE_TEST`](RESTORE_TEST.md) — Setting matched pairs aside without a common basis
 * [`ROBUST_CELLS`](ROBUST_CELLS.md) — Robust matching when one order puts its basis first
+* [`ROW_VARIATION`](ROW_VARIATION.md) — Different starting ideals on one sorted row
 * [`ROW_WINDOW`](ROW_WINDOW.md) — Testing entire rows in disjoint windows
 * [`SCAN_BARRIER`](SCAN_BARRIER.md) — Even reordered nested scans can lose half the targets
 * [`SCAN_CREDIT`](SCAN_CREDIT.md) — Credit the other side of a Hall obstruction

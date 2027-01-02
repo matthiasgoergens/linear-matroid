@@ -1,5 +1,7 @@
 # Intersecting the losses from several public prefixes
 
+[Variation within a row](ROW_VARIATION.md) allows individual starting ideals and exhibits a sharp obstruction to unit charges.
+
 The [predecessor bound](HALL_PREREQ.md) pays rank for a public
 ideal containing all candidate partners. We can use any ideal
 **spanning** the candidates and intersect the sets of winners lost

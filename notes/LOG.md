@@ -1,5 +1,7 @@
 # Research log
 
+[Variation within a row](exchanges/ROW_VARIATION.md) bounds repeated charges by rank and supports unequal probe budgets. A binary family attains the bound with arbitrarily many errors on one forecast.
+
 [Intersecting losses](exchanges/HALL_INTERIOR.md) gives a hyperplane criterion for one-sided matching and a prediction bound for arbitrary skipped edges. Two prefixes can beat any single rank bound by an unbounded factor.
 
 [Independent representatives](exchanges/HALL_PREREQ.md) give a rank bound on Hall tests and on errors from skipped rows. Common winners keep themselves.
