@@ -1,5 +1,7 @@
 # Turning predecessor supports around
 
+[Pooling occurrences](POOLED_ROWS.md) allows unbounded individual loads when rows become parallel before grounding.
+
 [Predecessor forests](PREDECESSOR_FOREST.md) allow each column to
 name two rows after using any known cheaper labels. Here we allow
 each **row to be named by at most two nonsingleton supports**. A column can

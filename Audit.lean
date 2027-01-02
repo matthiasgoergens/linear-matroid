@@ -5868,3 +5868,7 @@ open LinearMatroid
 #print axioms LinearMatroid.SparseRoute.firstFailure
 #print axioms LinearMatroid.RankSparse.meetSpan
 #print axioms LinearMatroid.RankSparse.liftSlot
+#print axioms LinearMatroid.PooledRows.pivot
+#print axioms LinearMatroid.PooledRows.prune
+#print axioms LinearMatroid.PooledRows.core
+#print axioms LinearMatroid.PooledRows.singleton

@@ -1,5 +1,7 @@
 # Sparse prefix search by rank alone
 
+[Pooling row loads](../graphic/POOLED_ROWS.md) uses these supports to predict the optimum without a prefix assumption on the new order.
+
 Take two bases A and O of rank r. The dates A have a hidden strict
 order. At each cut contract the suffix of A. Assume the nonloop
 parallel classes of O have independent representatives at every cut.

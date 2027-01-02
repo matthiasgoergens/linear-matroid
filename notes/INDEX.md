@@ -809,6 +809,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PLANTED_LEVEL`](lower-bounds/PLANTED_LEVEL.md) — Choosing one almost true matching takes a tower of tests
 * [`PLANTED_SPLIT`](lower-bounds/PLANTED_SPLIT.md) — Choosing even one listed reference and split can require sorting cost
 * [`POLAR_REPAIR`](repair/POLAR_REPAIR.md) — Repair by forcing the confident guesses twice
+* [`POOLED_ROWS`](graphic/POOLED_ROWS.md) — Two support occurrences per row, averaged over a class
 * [`POOL_CUTS`](projections/POOL_CUTS.md) — Intersecting winner lists across cuts
 * [`POOL_PIVOT`](graphic/POOL_PIVOT.md) — Discovering supports along arbitrarily long predecessor chains
 * [`PORTAL_FLOOD`](general/PORTAL_FLOOD.md) — Recover the trigger order from two counts per block

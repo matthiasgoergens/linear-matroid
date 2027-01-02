@@ -9,6 +9,7 @@
 * [`MST_ROOT`](MST_ROOT.md) — Forget the search history when building an MST
 * [`MST_RUNS`](MST_RUNS.md) — Deterministic MST with a terminal check
 * [`MST_TABLES`](MST_TABLES.md) — Deterministic MST with no approximate queue at runtime
+* [`POOLED_ROWS`](POOLED_ROWS.md) — Two support occurrences per row, averaged over a class
 * [`POOL_PIVOT`](POOL_PIVOT.md) — Discovering supports along arbitrarily long predecessor chains
 * [`PREDECESSOR_FOREST`](PREDECESSOR_FOREST.md) — Two forests with arbitrary known predecessors
 * [`SPLIT_FOREST`](SPLIT_FOREST.md) — Two spanning forests find the splitting columns
