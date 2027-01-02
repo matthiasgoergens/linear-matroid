@@ -6070,3 +6070,9 @@ open LinearMatroid
 #print axioms LinearMatroid.CoreThinning.reciprocal
 #print axioms LinearMatroid.CoreThinning.iterate
 #print axioms LinearMatroid.CoreThinning.sixteenth
+#print axioms LinearMatroid.PrefixPins.lattice
+#print axioms LinearMatroid.PrefixPins.unionCharge
+#print axioms LinearMatroid.PrefixPins.omitted
+#print axioms LinearMatroid.PrefixPins.nested
+#print axioms LinearMatroid.PrefixPins.tilt
+#print axioms LinearMatroid.PrefixPins.priceTwo

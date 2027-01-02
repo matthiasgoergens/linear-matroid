@@ -1,5 +1,7 @@
 # When a break-even half-sample implies a profitable smaller sample
 
+[Prefix reconstruction](../pivots/PREFIX_PINS.md) uses thinning on a reversed dual slice to recover a hidden prefix from positive examples.
+
 We can sometimes construct a local step on two bases **before
 comparing anything**. The key is to omit the coloops from the
 recursive sample solve, then vary the sampling rate. A nearly

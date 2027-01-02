@@ -863,6 +863,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PREFIX_MENU`](pivots/PREFIX_MENU.md) — How far short prefix lists take us
 * [`PREFIX_NET`](lower-bounds/PREFIX_NET.md) — Short win proofs can only be hidden by cuts of intermediate size
 * [`PREFIX_ORACLE`](pivots/PREFIX_ORACLE.md) — Trading adaptive prefix queries for small matroid solves
+* [`PREFIX_PINS`](pivots/PREFIX_PINS.md) — Reconstruct cheap prefixes from positive examples alone
 * [`PREFIX_PIVOT`](exchanges/PREFIX_PIVOT.md) — Match the prefix and keep its surplus
 * [`PREFIX_PROBE`](batches/PREFIX_PROBE.md) — Searching unsorted lists for useful exchange comparisons
 * [`PREFIX_REBUILD`](projections/PREFIX_REBUILD.md) — Rebuild a prefix after contracting a newly elected outsider

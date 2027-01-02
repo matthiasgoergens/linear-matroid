@@ -1,5 +1,7 @@
 # Research log
 
+[Positive pins](pivots/PREFIX_PINS.md) recover price prefixes from sampled members alone, or a dual restriction yields profitable winner reports. On paid critical priors a sparse sample predicts almost all addresses in a slowly growing grid.
+
 [Thinning near-tight sets](sampling/CORE_THINNING.md) shows how to turn a nearly break-even half-sample with many dependencies into a profitable smaller sample, choosing the rate from ranks alone.
 
 [Unmarked groups](sampling/POOL_CREDIT.md) suffice in a prescribed direction with mean half-sample rank below a quarter of expected group size. Allowing an arbitrarily small constant fraction of exclusions permits either direction.

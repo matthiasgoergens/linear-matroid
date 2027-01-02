@@ -1,5 +1,7 @@
 # Charging exact calls inside a partial prediction
 
+[Positive pins](../pivots/PREFIX_PINS.md) recover almost all coarse price addresses by comparing only a vanishing fraction of the labels on these priors.
+
 [A fresh half of the survivors](../sampling/FILTER_RESIDUAL.md) is almost a
 basis when sampling stalls. A certificate algorithm just on balanced
 instances with small random rank deficit would lower the paid threshold

@@ -1412,3 +1412,4 @@ import LinearMatroid.FractionalPools
 import LinearMatroid.MassCut
 import LinearMatroid.PoolCredit
 import LinearMatroid.CoreThinning
+import LinearMatroid.PrefixPins

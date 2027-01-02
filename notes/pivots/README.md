@@ -27,6 +27,7 @@
 * [`PREFIX_FORECAST`](PREFIX_FORECAST.md) — Predicting positions among many pivots by rank alone
 * [`PREFIX_MENU`](PREFIX_MENU.md) — How far short prefix lists take us
 * [`PREFIX_ORACLE`](PREFIX_ORACLE.md) — Trading adaptive prefix queries for small matroid solves
+* [`PREFIX_PINS`](PREFIX_PINS.md) — Reconstruct cheap prefixes from positive examples alone
 * [`PRUNED_FORECAST`](PRUNED_FORECAST.md) — Stop forecasting a block as soon as it finishes
 * [`PUBLIC_BUCKETS`](PUBLIC_BUCKETS.md) — One fixed balanced partition for a hard prior
 * [`PURE_VOLUME`](PURE_VOLUME.md) — Hidden intervals without a stopping test
