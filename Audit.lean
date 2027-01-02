@@ -6027,3 +6027,5 @@ open LinearMatroid
 #print axioms LinearMatroid.UnionRates.cross
 #print axioms LinearMatroid.UnionRates.squeeze
 #print axioms LinearMatroid.UnionRates.depth
+#print axioms LinearMatroid.UnionRates.ordered
+#print axioms LinearMatroid.UnionRates.clipped

@@ -26,6 +26,40 @@ theorem square (t q v : Rat) (tl : 0 ≤ t) :
   rw [show max (t*q) (t*v) = t*q by grind, show min q v = v by grind]
   grind
 
+-- For q <= v the hypotheses say P is nondecreasing, P(x)/x
+-- nonincreasing and P(v) >= a*v. No differentiability is needed.
+theorem ordered (p q r v a : Rat) (ql : 0 ≤ q) (qv : q ≤ v)
+    (pr : p ≤ r) (ratio : r*q ≤ p*v) (floor : a*v ≤ r) :
+    a*(q-v)*(q-v) ≤ charge p q r v := by
+  unfold charge
+  rw [show max p r = r by grind, show min q v = q by grind]
+  by_cases h : 0 < v
+  · have := Rat.mul_le_mul_of_nonneg_right ratio ql
+    have := Rat.mul_le_mul_of_nonneg_right floor (sq (q-v))
+    by_cases bad : p*q+r*v-2*r*q < a*(q-v)*(q-v)
+    · have := Rat.mul_lt_mul_of_pos_left bad h
+      grind
+    grind
+  have : v = 0 := by grind
+  have : q = 0 := by grind
+  grind
+
+theorem clipped (t q v a : Rat) (ql : 0 ≤ q) (qv : q ≤ v) (vh : v ≤ 1)
+    (al : 0 ≤ a) (at' : a ≤ t) (ah : a ≤ 1) :
+    a*(q-v)*(q-v) ≤ charge (min 1 (t*q)) q (min 1 (t*v)) v := by
+  have vl : 0 ≤ v := by grind
+  have := Rat.mul_le_mul_of_nonneg_left qv (show 0 ≤ t by grind)
+  have := Rat.mul_le_mul_of_nonneg_right at' vl
+  have := Rat.mul_le_mul_of_nonneg_right ah vl
+  have := Rat.mul_le_mul_of_nonneg_right (show min 1 (t*v) ≤ t*v by grind) ql
+  have := Rat.mul_le_mul_of_nonneg_right (show min 1 (t*v) ≤ 1 by grind) ql
+  apply ordered _ _ _ _ _ ql qv (by grind) _ (by grind)
+  by_cases h : t*q ≤ 1
+  · rw [show min 1 (t*q) = t*q by grind]
+    grind
+  rw [show min 1 (t*q) = 1 by grind]
+  grind
+
 -- Write u=(x-z)/(1-z), y=1-u. This eliminates z from the chord.
 theorem chord (x z u a h G : Rat) (zh : z < 1) (ux : u*(1-z) = x-z)
     (ch : (a*z-h)*(1-x) ≤ (1-z)*(G-h)) :

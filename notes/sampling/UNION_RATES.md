@@ -36,6 +36,41 @@ If the two rates differ from those formulas by absolute errors
 inequality. This statement needs a common posterior. It does not
 assert stability through arbitrary learning.
 
+## Uniqueness and stability through a posterior update
+
+More generally, give each label a continuous nondecreasing rate rule
+P on [0,1], with P(x)/x nonincreasing for x>0 and P(x) ≥ ax for
+a common a>0. This covers P(x)=min(1,tx) with a=min(1,t).
+For q ≤ v, substitute p=P(q), r=P(v). Then
+
+    v D = q(pv−rq) + r(q−v)² ≥ av(q−v)².
+
+For v=0 both forecasts vanish. Exchange the roles for q>v.
+Consequently there is a **unique matched plan**. Existence follows
+by Brouwer applied to rates mapped to P of their forecasts, which
+are continuous since the latter are finite coin polynomials.
+Uniqueness follows by summing the lower bound on D.
+
+Suppose we use a matched plan p, take some observations and wonder
+how far a fresh match might move. Let q be the old forecast, Q the
+forecast **at p** under the new posterior, and v the forecast of
+its new matched plan. Apply the rank argument under the new
+posterior to p and the new plan. Replacing Q by q in the charge
+changes it by at most 3|Q−q| per label. Thus
+
+    a Σ(q−v)² ≤ 3 Σ|Q−q|.
+
+This also works for changing the rule. At the same posterior,
+if p is the old plan and R is the new rule, then
+
+    a Σ(q−v)² ≤ 3 Σ|p−R(q)|,
+
+using the lower bound for R after replacing p by R(q) in D.
+Only the **new** rule needs the shape assumptions here. These
+estimates do not control how much is learned at the old rates.
+In particular the [steep switching example](MATCHED_CUBE.md)
+uses a rule outside this class.
+
 ## How to spend the charge
 
 Follow the [two-experiment reduction](TWO_SLOPES.md#3-local-gain-and-numerical-proof).
