@@ -85,6 +85,7 @@
 * [`PILOT_TILT`](PILOT_TILT.md) — Put the height inside the square root
 * [`PIVOT_CUT`](PIVOT_CUT.md) — Let the matroid nominate the rows
 * [`POOL_CUTS`](POOL_CUTS.md) — Intersecting winner lists across cuts
+* [`POOL_RELEASE`](POOL_RELEASE.md) — Contract the local reports and solve on the shared pool
 * [`PREFIX_BLOCKS`](PREFIX_BLOCKS.md) — Discovering independent selections without sorting either basis
 * [`PREFIX_REBUILD`](PREFIX_REBUILD.md) — Rebuild a prefix after contracting a newly elected outsider
 * [`PREFIX_ROWS`](PREFIX_ROWS.md) — Two copies and the circuits of an unknown order

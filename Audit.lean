@@ -5942,3 +5942,6 @@ open LinearMatroid
 #print axioms LinearMatroid.MatchedRates.victimBound
 #print axioms LinearMatroid.MatchedRates.pay
 #print axioms LinearMatroid.MatchedRates.surplus
+#print axioms LinearMatroid.PoolRelease.missed
+#print axioms LinearMatroid.PoolRelease.errors
+#print axioms LinearMatroid.PoolRelease.schedule

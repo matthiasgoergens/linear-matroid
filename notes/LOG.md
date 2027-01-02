@@ -1,5 +1,7 @@
 # Research log
 
+[Shared pools](projections/POOL_RELEASE.md) reduce the search cost for h-row releases from a factor of 5^h to 3^h by contracting each child’s certified nominees before the common solve.
+
 [Matched sampling rates](sampling/MATCHED_RATES.md) use posterior survival probabilities to lower the sufficient two-base retention fraction to 72.7%.
 
 [Selective sampling](sampling/SELECTIVE_TILT.md) bounds what a smaller paid sample can reveal about a fair filter and what confident forecasts buy before sampling.

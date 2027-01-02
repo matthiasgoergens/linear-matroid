@@ -1,5 +1,7 @@
 # Choosing the next releases after seeing the winners
 
+[Solving on the shared pool](POOL_RELEASE.md) reduces the number of colours needed for linear cost at one parent.
+
 The [smooth colour algorithm](SMOOTH_COLOURS.md) can answer a whole
 level of adaptive requests in expected linear comparisons, **even
 with arbitrarily many parents**. The budget is the sum of the
