@@ -1,5 +1,7 @@
 # What surviving nominations tell us for free
 
+[Disjoint projection paths](PROJECTION_ROUTES.md) bound membership errors by a separator in the hidden graph of changes and the number of true changes that overflow the two-contact screen.
+
 Fix a reference basis and a strict order, minimising. Can we keep the
 [reciprocal pivot](RANK_PROFILE.md) cache without a degree bound?
 Yes. The catch is the difference between learning membership and

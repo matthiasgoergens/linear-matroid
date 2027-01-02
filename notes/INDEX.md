@@ -884,6 +884,7 @@ Search for a filename from an earlier revision or a source comment.
 * [`PROJECTION_CHANNEL`](rivals/PROJECTION_CHANNEL.md) — Guess the projected matroid, allowing correlated exterior winners
 * [`PROJECTION_HOLES`](projections/PROJECTION_HOLES.md) — Four released rows can test arbitrary graphs
 * [`PROJECTION_LAYERS`](certificates/PROJECTION_LAYERS.md) — Even a linear number of released rows can be too few
+* [`PROJECTION_ROUTES`](exchanges/PROJECTION_ROUTES.md) — Charge projection errors to disjoint paths between unknown changes
 * [`PROJECTION_SPLIT`](interleavings/PROJECTION_SPLIT.md) — Replacing a batch of overlapping projections by one solve
 * [`PROJECTION_TREE`](certificates/PROJECTION_TREE.md) — A limit on collecting winners from small row projections
 * [`PROJECTION_WIDTH`](projections/PROJECTION_WIDTH.md) — When can we afford all projections?

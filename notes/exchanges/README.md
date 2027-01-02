@@ -85,6 +85,7 @@
 * [`PROFILE_BUDGET`](PROFILE_BUDGET.md) — Charging a two-sided random minor to the original errors
 * [`PROFILE_THINNING`](PROFILE_THINNING.md) — A single matching controls every release
 * [`PROJECTED_SHORE`](PROJECTED_SHORE.md) — A projection in place of all predecessor searches
+* [`PROJECTION_ROUTES`](PROJECTION_ROUTES.md) — Charge projection errors to disjoint paths between unknown changes
 * [`PROMOTION_PATHS`](PROMOTION_PATHS.md) — Routing disagreement through promoted pairs
 * [`RANK_PROFILE`](RANK_PROFILE.md) — Matching winners to losers by rectangular ranks
 * [`RANK_SPLIT`](RANK_SPLIT.md) — Splitting a strong component at a rank cost

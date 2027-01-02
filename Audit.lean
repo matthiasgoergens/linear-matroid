@@ -5806,3 +5806,8 @@ open LinearMatroid
 #print axioms LinearMatroid.NominationChains.sorted
 #print axioms LinearMatroid.NominationChains.stays
 #print axioms LinearMatroid.NominationChains.unique
+#print axioms LinearMatroid.ProjectionRoutes.permSum
+#print axioms LinearMatroid.ProjectionRoutes.arcSum
+#print axioms LinearMatroid.ProjectionRoutes.sourceSum
+#print axioms LinearMatroid.ProjectionRoutes.charge
+#print axioms LinearMatroid.ProjectionRoutes.prediction

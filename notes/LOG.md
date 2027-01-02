@@ -1,5 +1,7 @@
 # Research log
 
+[Projection paths](exchanges/PROJECTION_ROUTES.md) give a linear prediction with at most twice the packing of disjoint paths between opposite unknown changes plus two errors per overflowing change.
+
 [Surviving nominations](exchanges/NOMINATION_CHAINS.md) give sorted paths and a degree-free cache. Even with only Θ(√n) leaves, binary rank-profile matching can require Ω(n log n) comparisons.
 
 [Cached parallel blocks](exchanges/ACTIVE_BLOCKS.md) allow arbitrary contacts at common labels. Bounded simultaneous reciprocal pivot count suffices for linear cost on active paths and cycles.

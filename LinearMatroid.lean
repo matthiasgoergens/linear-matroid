@@ -1360,3 +1360,4 @@ import LinearMatroid.PivotBlocks
 import LinearMatroid.ActivePivots
 import LinearMatroid.ActiveBlocks
 import LinearMatroid.NominationChains
+import LinearMatroid.ProjectionRoutes
